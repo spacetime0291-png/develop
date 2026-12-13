@@ -193,9 +193,40 @@
       };
     }
 
+    /**
+     * Resolve an ordered word array from a full contiguous sentence/phrase so
+     * repeated words (e.g. "yang", "ini", "kata") never match an earlier sentence.
+     */
+    function phraseWordSpans(phrase, occurrence = 1, opts = {}) {
+      const tokens = tokenizePhrase(phrase);
+      const pool = opts.blockId && blockWordsMap.has(opts.blockId)
+        ? blockWordsMap.get(opts.blockId)
+        : allWords;
+
+      const exact = searchInPool(pool, tokens, occurrence);
+      if (exact && exact.matched && Array.isArray(exact.words) && exact.words.length === tokens.length) {
+        stats.totalQueries += 1;
+        stats.exactHits += 1;
+        return exact.words;
+      }
+
+      // Monotonic fallback: advance cursor forward through pool in order
+      let cursor = 0;
+      return tokens.map((tok) => {
+        for (let i = cursor; i < pool.length; i++) {
+          if (pool[i].norm === tok) {
+            cursor = i + 1;
+            return pool[i];
+          }
+        }
+        return wordSpan(tok, 1, opts);
+      });
+    }
+
     return {
       atWord,
       wordSpan,
+      phraseWordSpans,
       blockSpan,
       getStats: () => ({
         totalQueries: stats.totalQueries,

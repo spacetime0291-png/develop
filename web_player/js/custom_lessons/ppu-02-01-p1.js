@@ -43,6 +43,10 @@
       clock.atWord(phrase, occ, lead, blockId ? { blockId } : {});
     const span = (phrase, occ = 1, blockId = null) =>
       clock.wordSpan(phrase, occ, blockId ? { blockId } : {});
+    const sentenceSpans = (phrase, occ = 1, blockId = null) =>
+      typeof clock.phraseWordSpans === "function"
+        ? clock.phraseWordSpans(phrase, occ, blockId ? { blockId } : {})
+        : phrase.split(/\s+/).map((w) => span(w, 1, blockId));
     const blk = (blockId) => clock.blockSpan(blockId);
 
     const qp = timeline.quiz_pause || { start: 300.0, end: 304.5, answer_start: 304.5, duration_sec: 4.5 };
@@ -83,14 +87,30 @@
       });
       lineSvg.appendChild(line);
       const h2 = htmlEl("div", { class: "sp-v10-title", style: "text-align:center;font-size:32px;" }, titleText);
-      card.append(badge, lineSvg, h2);
+      const track = htmlEl("div", { class: "sp-v10-stinger-track" });
+      const fill = htmlEl("div", { class: "sp-v10-stinger-fill" });
+      track.appendChild(fill);
+      const dotsWrap = htmlEl("div", { class: "sp-v10-stinger-dots" });
+      const dots = [0, 1, 2].map(() => htmlEl("span", { class: "sp-v10-stinger-dot" }));
+      dots.forEach((d) => dotsWrap.appendChild(d));
+      card.append(badge, lineSvg, h2, track, dotsWrap);
       wrap.appendChild(card);
       activeZone.appendChild(wrap);
 
+      const holdDur = Math.max(0.6, endAt - (startAt + 0.25));
       gsap.set(wrap, { autoAlpha: 0, scale: 0.94 });
+      gsap.set(fill, { scaleX: 0 });
+      gsap.set(dots, { opacity: 0.35, scale: 0.85 });
       masterTl.to(wrap, { autoAlpha: 1, scale: 1, duration: 0.28, ease: "power3.out" }, startAt);
       drawSvgStroke(masterTl, line, startAt + 0.08, 0.52);
       writeText(masterTl, h2, startAt + 0.14, { duration: 0.72 });
+      masterTl.to(fill, { scaleX: 1, duration: holdDur, ease: "none" }, startAt + 0.22);
+      const dotReps = Math.max(1, Math.floor(holdDur / 0.55) - 1);
+      masterTl.to(
+        dots,
+        { opacity: 1, scale: 1.25, duration: 0.32, stagger: 0.12, repeat: dotReps, yoyo: true, ease: "sine.inOut" },
+        startAt + 0.26
+      );
       masterTl.to(wrap, { autoAlpha: 0, scale: 1.03, duration: 0.26, ease: "power2.in" }, endAt);
     }
 
@@ -1340,11 +1360,16 @@
         { phrase: "posko", text: "posko." },
       ];
 
+      const setupSpans = sentenceSpans(
+        "Pemandangan alam yang mempesona tidak mempengaruhi niat panitia saat menugaskan relawan menuju posko",
+        1,
+        "b2_setup"
+      );
       const tokenNodes = [];
       const defectRefs = {};
 
       setupTokens.forEach((tk, idx) => {
-        const sp = span(tk.phrase, 1, "b2_setup");
+        const sp = setupSpans[idx] || span(tk.phrase, 1, "b2_setup");
         if (tk.defectId) {
           const slot = htmlEl("span", { class: "sp-v10-surg-slot", id: `surg-${tk.defectId}` });
           const bad = htmlEl("span", { class: "sp-v10-surg-bad" }, tk.text);
@@ -1458,7 +1483,7 @@
       masterTl.to(pane1.pane, { autoAlpha: 1, x: 0, duration: 0.32 }, tS1 + 0.55);
 
       const tAwalEnd = span("awal.", 1, "b2_step1").end;
-      const tKataStart = span("Kata", 1, "b2_step1").start;
+      const tKataStart = span("Kata dasarnya", 1, "b2_step1").start;
       if (tKataStart - tAwalEnd > 1.2) {
         const gapMid = (tAwalEnd + tKataStart) * 0.5;
         vocalHighlight(masterTl, d1P, tAwalEnd + 0.15, gapMid, { tone: "danger" });
@@ -1666,8 +1691,10 @@
       // Pair 1 sync
       writeText(masterTl, titleEl, bW1.start, { duration: 0.7 });
       p1Rows.revealSlot(masterTl, 0, at("Warga desa", 1, -0.15, "b3_wrong1"), 0.3);
-      const w1Words = ["Warga", "desa", "berupaya", "merubah", "pola", "tanam", "untuk", "mensukseskan", "program", "ketahanan", "pangan", "tahun", "ini"].map((w) => {
-        const sp = span(w, 1, "b3_wrong1");
+      const w1Raw = ["Warga", "desa", "berupaya", "merubah", "pola", "tanam", "untuk", "mensukseskan", "program", "ketahanan", "pangan", "tahun", "ini"];
+      const w1Spans = sentenceSpans(w1Raw.join(" "), 1, "b3_wrong1");
+      const w1Words = w1Raw.map((w, idx) => {
+        const sp = w1Spans[idx] || span(w, 1, "b3_wrong1");
         return {
           text: w === "ini" ? "ini." : w,
           start: sp.start,
@@ -1686,8 +1713,10 @@
       masterTl.to(ubahGrp, { autoAlpha: 1, y: 0, duration: 0.36 }, tR1);
       vocalHighlight(masterTl, p1Good1, at("WAJIB menjadi mengubah", 1, -0.1, "b3_right1"), at("dan es diikuti", 1, 0, "b3_right1"), { tone: "correct" });
       vocalHighlight(masterTl, p1Good2, at("menyukseskan", 1, -0.1, "b3_right1"), at("Kalimat bakunya", 1, 0, "b3_right1"), { tone: "correct" });
-      const r1Words = ["Warga", "desa", "berupaya", "mengubah", "pola", "tanam", "untuk", "menyukseskan", "program", "ketahanan", "pangan", "tahun", "ini"].map((w) => {
-        const sp = span(w, w === "mengubah" || w === "menyukseskan" ? 2 : 1, "b3_right1");
+      const r1Raw = ["Warga", "desa", "berupaya", "mengubah", "pola", "tanam", "untuk", "menyukseskan", "program", "ketahanan", "pangan", "tahun", "ini"];
+      const r1Spans = sentenceSpans(r1Raw.join(" "), 1, "b3_right1");
+      const r1Words = r1Raw.map((w, idx) => {
+        const sp = r1Spans[idx] || span(w, w === "mengubah" || w === "menyukseskan" ? 2 : 1, "b3_right1");
         return {
           text: w === "ini" ? "ini." : w,
           start: sp.start,
@@ -1770,8 +1799,10 @@
       masterTl.call(() => { badgeEl.textContent = "JEBAKAN 2 / 2"; }, null, tW2);
 
       p2Rows.revealSlot(masterTl, 0, at("Tim peneliti", 1, -0.15, "b3_wrong2"), 0.3);
-      const w2Words = ["Tim", "peneliti", "sedang", "mengaji", "dampak", "polusi", "udara", "sambil", "memerhatikan", "kesehatan", "warga", "sekitar", "pabrik"].map((w) => {
-        const sp = span(w, 1, "b3_wrong2");
+      const w2Raw = ["Tim", "peneliti", "sedang", "mengaji", "dampak", "polusi", "udara", "sambil", "memerhatikan", "kesehatan", "warga", "sekitar", "pabrik"];
+      const w2Spans = sentenceSpans(w2Raw.join(" "), 1, "b3_wrong2");
+      const w2Words = w2Raw.map((w, idx) => {
+        const sp = w2Spans[idx] || span(w, 1, "b3_wrong2");
         return {
           text: w === "pabrik" ? "pabrik." : w,
           start: sp.start,
@@ -1790,8 +1821,10 @@
       masterTl.to(labGrp, { autoAlpha: 1, y: 0, duration: 0.36 }, tR2);
       vocalHighlight(masterTl, p2Good1, at("mengkaji", 1, -0.1, "b3_right2"), at("dan awalan per", 1, 0, "b3_right2"), { tone: "correct" });
       vocalHighlight(masterTl, p2Good2, at("memperhatikan", 1, -0.1, "b3_right2"), at("Kalimat tepatnya", 1, 0, "b3_right2"), { tone: "correct" });
-      const r2Words = ["Tim", "peneliti", "sedang", "mengkaji", "dampak", "polusi", "udara", "sambil", "memperhatikan", "kesehatan", "warga", "sekitar", "pabrik"].map((w) => {
-        const sp = span(w, w === "mengkaji" || w === "memperhatikan" ? 2 : 1, "b3_right2");
+      const r2Raw = ["Tim", "peneliti", "sedang", "mengkaji", "dampak", "polusi", "udara", "sambil", "memperhatikan", "kesehatan", "warga", "sekitar", "pabrik"];
+      const r2Spans = sentenceSpans(r2Raw.join(" "), 1, "b3_right2");
+      const r2Words = r2Raw.map((w, idx) => {
+        const sp = r2Spans[idx] || span(w, w === "mengkaji" || w === "memperhatikan" ? 2 : 1, "b3_right2");
         return {
           text: w === "pabrik" ? "pabrik." : w,
           start: sp.start,
@@ -2102,9 +2135,12 @@
     const crestRing = svgEl("circle", { cx: 160, cy: 126, r: 78, fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", "stroke-width": 4.5 });
     const crestTick = svgEl("path", { d: "M124 128 L150 154 L198 100", fill: "none", stroke: "var(--v-correct)", "stroke-width": 8, "stroke-linecap": "round", "stroke-linejoin": "round" });
     const crestRibbon = svgEl("path", { d: "M124 198 L138 228 L160 214 L182 228 L196 198", fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", "stroke-width": 2.5, "stroke-linejoin": "round" });
+    const crestSpark1 = svgEl("path", { d: "M58 56 L62 46 L66 56 L76 60 L66 64 L62 74 L58 64 L48 60 Z", fill: "var(--v-accent)" });
+    const crestSpark2 = svgEl("path", { d: "M260 66 L263 58 L266 66 L274 69 L266 72 L263 80 L260 72 L252 69 Z", fill: "var(--v-correct)" });
+    const crestSpark3 = svgEl("path", { d: "M248 182 L251 174 L254 182 L262 185 L254 188 L251 196 L248 188 L240 185 Z", fill: "var(--v-accent)" });
     const crestBrand = svgEl("text", { x: 160, y: 274, "text-anchor": "middle", "font-size": 25, "font-weight": 800, fill: "var(--v-accent)" }, "skolace.my.id");
     const crestSub = svgEl("text", { x: 160, y: 306, "text-anchor": "middle", "font-size": 17, "font-weight": 700, fill: "var(--v-muted)" }, "PPU • Afiksasi Bag. 1 Selesai");
-    ancSvg.append(crestHalo, crestRibbon, crestRing, crestTick, crestBrand, crestSub);
+    ancSvg.append(crestHalo, crestRibbon, crestRing, crestTick, crestSpark1, crestSpark2, crestSpark3, crestBrand, crestSub);
     ancArt.appendChild(ancSvg);
 
     const ancRulesCol = htmlEl("div", { class: "sp-v10-anchor-rules" });
@@ -2127,6 +2163,11 @@
     ancStage.appendChild(ancWrap);
 
     gsap.set([rAnchor1, rAnchor2, rAnchor3, replayBtn], { autoAlpha: 0, y: 10 });
+    gsap.set([crestHalo, crestRing, crestTick, crestRibbon, crestSpark1, crestSpark2, crestSpark3], {
+      transformBox: "fill-box",
+      transformOrigin: "center center",
+    });
+    gsap.set([crestSpark1, crestSpark2, crestSpark3], { autoAlpha: 0, scale: 0.4 });
     drawSvgStroke(masterTl, crestRing, bAnc.start + 0.05, 0.55);
     drawSvgStroke(masterTl, crestTick, bAnc.start + 0.35, 0.42);
     const tA1 = at("Huruf kedua vokal luluh", 1, -0.12, "b4_anchor");
@@ -2138,7 +2179,39 @@
     const tA3 = at("penerima diam wajib", 1, -0.12, "b4_anchor");
     masterTl.to(rAnchor3, { autoAlpha: 1, y: 0, duration: 0.3 }, tA3);
     writeText(masterTl, rAnchor3.children[1], tA3 + 0.04, { duration: 0.85 });
-    masterTl.to(replayBtn, { autoAlpha: 1, y: 0, duration: 0.3 }, Math.min(totalEnd - 1.2, bAnc.end - 0.5));
+
+    const tReplayIn = Math.min(totalEnd - 1.5, Math.max(tA3 + 0.65, bAnc.end - 0.6));
+    masterTl.to(replayBtn, { autoAlpha: 1, y: 0, duration: 0.3 }, tReplayIn);
+
+    // Bounded scrub-safe ambient life through the end hold so the closing screen never feels frozen
+    const tAmbStart = bAnc.start + 0.9;
+    const ambSpan = Math.max(1.8, totalEnd - tAmbStart - 0.15);
+    const haloHalf = 0.9;
+    const haloReps = Math.max(1, Math.floor(ambSpan / haloHalf) - 1);
+    masterTl.to(
+      crestHalo,
+      { scale: 1.09, fillOpacity: 0.82, duration: haloHalf, repeat: haloReps, yoyo: true, ease: "sine.inOut" },
+      tAmbStart
+    );
+    masterTl.to(
+      crestRibbon,
+      { y: -3.5, duration: 1.0, repeat: Math.max(1, Math.floor(ambSpan / 1.0) - 1), yoyo: true, ease: "sine.inOut" },
+      tAmbStart
+    );
+    const sparkHalf = 0.65;
+    const sparkReps = Math.max(1, Math.floor(ambSpan / sparkHalf) - 1);
+    masterTl.to(
+      [crestSpark1, crestSpark2, crestSpark3],
+      { autoAlpha: 0.95, scale: 1.15, rotation: 18, duration: sparkHalf, stagger: 0.22, repeat: sparkReps, yoyo: true, ease: "sine.inOut" },
+      tAmbStart
+    );
+    const btnSpan = Math.max(0.8, totalEnd - (tReplayIn + 0.35) - 0.1);
+    const btnReps = Math.max(1, Math.floor(btnSpan / 0.55) - 1);
+    masterTl.to(
+      replayBtn,
+      { scale: 1.04, duration: 0.55, repeat: btnReps, yoyo: true, ease: "sine.inOut" },
+      tReplayIn + 0.35
+    );
 
     // =========================================================================
     // RUNTIME TICK HOOK (Quiz Interaction + Auto-Pause + End Replay)
