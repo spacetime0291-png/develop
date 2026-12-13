@@ -320,6 +320,559 @@
     }
   }
 
+  function spellLetters(tl, charEls, atTime, stagger = 0.045, sfxCtx = null) {
+    const els = Array.isArray(charEls) ? charEls : Array.from(charEls || []);
+    if (els.length === 0) return;
+    gsap.set(els, { opacity: 0, y: 28, scale: 0.6 });
+    if (sfxCtx && typeof sfxCtx.sfx === "function") {
+      tl.call(() => sfxCtx.sfx("pop"), null, atTime);
+    }
+    els.forEach((el, idx) => {
+      tl.to(
+        el,
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.34,
+          ease: "back.out(1.7)",
+        },
+        atTime + idx * stagger
+      );
+    });
+  }
+
+  function microShakeEl(tl, el, atTime, amp = 5, dur = 0.22) {
+    if (!el) return;
+    const q = dur / 4;
+    tl.to(el, { x: -amp, duration: q, ease: "none" }, atTime)
+      .to(el, { x: amp, duration: q, ease: "none" }, atTime + q)
+      .to(el, { x: -amp * 0.6, duration: q, ease: "none" }, atTime + q * 2)
+      .to(el, { x: 0, duration: q, ease: "none" }, atTime + q * 3);
+  }
+
+  function collapseTile(tl, el, atTime, dur = 0.26) {
+    if (!el) return;
+    tl.to(
+      el,
+      {
+        maxWidth: 0,
+        opacity: 0,
+        scale: 0.2,
+        paddingLeft: 0,
+        paddingRight: 0,
+        marginLeft: 0,
+        marginRight: 0,
+        borderLeftWidth: 0,
+        borderRightWidth: 0,
+        duration: dur,
+        ease: "power2.in",
+      },
+      atTime
+    );
+  }
+
+  function expandTile(tl, el, atTime, dur = 0.36, maxW = 240, padX = 12) {
+    if (!el) return;
+    gsap.set(el, {
+      maxWidth: 0,
+      opacity: 0,
+      scale: 0.35,
+      y: -18,
+      paddingLeft: 0,
+      paddingRight: 0,
+      marginLeft: 0,
+      marginRight: 0,
+      borderLeftWidth: 0,
+      borderRightWidth: 0,
+    });
+    tl.to(
+      el,
+      {
+        maxWidth: maxW,
+        opacity: 1,
+        scale: 1,
+        y: 0,
+        paddingLeft: padX,
+        paddingRight: padX,
+        borderLeftWidth: 2,
+        borderRightWidth: 2,
+        duration: dur,
+        ease: "back.out(1.85)",
+      },
+      atTime
+    );
+  }
+
+  // =========================================================================
+  // V7 EDITORIAL MOTION 3-LAYER PRIMITIVES
+  // =========================================================================
+
+  /** Layer 1: Natural 3-5 word phrase chunk upward glide + unblur */
+  function phraseReveal(tl, chunkEls, atTime, stagger = 0.22, sfxCtx = null) {
+    const els = Array.isArray(chunkEls) ? chunkEls : Array.from(chunkEls || []);
+    if (els.length === 0) return;
+    gsap.set(els, { opacity: 0, y: 10, filter: "blur(4px)" });
+    if (sfxCtx && typeof sfxCtx.sfx === "function") {
+      tl.call(() => sfxCtx.sfx("pop"), null, atTime);
+    }
+    els.forEach((el, idx) => {
+      tl.to(
+        el,
+        {
+          opacity: 1,
+          y: 0,
+          filter: "blur(0px)",
+          duration: 0.42,
+          ease: "power3.out",
+        },
+        atTime + idx * stagger
+      );
+    });
+  }
+
+  /** Layer 2: Softly dim context chunks and scale target focus word (1.06) */
+  function focusDim(tl, dimEls, focusEl, atTime, dur = 0.26, dimOpacity = 0.28) {
+    const dims = Array.isArray(dimEls) ? dimEls : Array.from(dimEls || []);
+    if (dims.length > 0) {
+      tl.to(dims, { opacity: dimOpacity, scale: 1, duration: dur, ease: "power2.out" }, atTime);
+    }
+    if (focusEl) {
+      tl.to(focusEl, { opacity: 1, scale: 1.06, duration: dur, ease: "power2.out" }, atTime);
+    }
+  }
+
+  /** Restore all elements to full clarity after surgical dissection */
+  function restoreFocus(tl, allEls, atTime, dur = 0.3) {
+    const els = Array.isArray(allEls) ? allEls : Array.from(allEls || []);
+    if (els.length > 0) {
+      tl.to(els, { opacity: 1, scale: 1, duration: dur, ease: "power2.out" }, atTime);
+    }
+  }
+
+  /** Layer 3A: Letter swap / insert / suffix replace with smooth layout glide */
+  function letterSwapGlide(tl, wrongGroup, strikeLine, rightGroup, atTime, sfxCtx = null) {
+    if (wrongGroup) {
+      if (sfxCtx && typeof sfxCtx.sfx === "function") {
+        tl.call(() => sfxCtx.sfx("cross"), null, atTime);
+      }
+      tl.to(
+        wrongGroup,
+        {
+          scale: 1.15,
+          color: "var(--v-danger)",
+          duration: 0.16,
+          ease: "power2.out",
+        },
+        atTime
+      );
+      if (strikeLine) {
+        drawPath(tl, strikeLine, atTime + 0.06, 0.2, "power2.out", 140);
+      }
+      tl.to(
+        wrongGroup,
+        {
+          y: 12,
+          opacity: 0,
+          maxWidth: 0,
+          paddingLeft: 0,
+          paddingRight: 0,
+          marginLeft: 0,
+          marginRight: 0,
+          borderLeftWidth: 0,
+          borderRightWidth: 0,
+          duration: 0.28,
+          ease: "power2.in",
+        },
+        atTime + 0.24
+      );
+    }
+    if (rightGroup) {
+      const insAt = atTime + (wrongGroup ? 0.28 : 0.02);
+      gsap.set(rightGroup, { maxWidth: 0, opacity: 0, y: -10, scale: 0.92 });
+      tl.to(
+        rightGroup,
+        {
+          maxWidth: 340,
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          paddingLeft: 8,
+          paddingRight: 8,
+          borderLeftWidth: 1.5,
+          borderRightWidth: 1.5,
+          duration: 0.38,
+          ease: "power3.out",
+        },
+        insAt
+      );
+      if (sfxCtx && typeof sfxCtx.sfx === "function") {
+        tl.call(() => sfxCtx.sfx("correct"), null, insAt + 0.06);
+      }
+    }
+  }
+
+  /** Layer 3B: Morpheme fusion & K-P-T-S melting / locking */
+  function morphMelt(tl, opts, atTime, mode = "morph_melt", sfxCtx = null) {
+    const { prefixEl, headEl, vowelEl, tailEl, lockEl, resultEl } = opts || {};
+    if (vowelEl) {
+      tl.to(
+        vowelEl,
+        {
+          scale: 1.16,
+          color: "var(--v-accent)",
+          backgroundColor: "var(--v-accent-soft)",
+          borderColor: "var(--v-accent)",
+          duration: 0.22,
+          ease: "power2.out",
+        },
+        atTime
+      );
+    }
+    if (mode === "morph_melt" && headEl) {
+      if (sfxCtx && typeof sfxCtx.sfx === "function") {
+        tl.call(() => sfxCtx.sfx("cross"), null, atTime + 0.14);
+      }
+      tl.to(
+        headEl,
+        {
+          color: "var(--v-danger)",
+          backgroundColor: "var(--v-danger-bg)",
+          scale: 0.45,
+          opacity: 0,
+          maxWidth: 0,
+          paddingLeft: 0,
+          paddingRight: 0,
+          marginLeft: 0,
+          marginRight: 0,
+          borderLeftWidth: 0,
+          borderRightWidth: 0,
+          duration: 0.32,
+          ease: "power2.in",
+        },
+        atTime + 0.18
+      );
+    } else if (lockEl) {
+      if (sfxCtx && typeof sfxCtx.sfx === "function") {
+        tl.call(() => sfxCtx.sfx("correct"), null, atTime + 0.18);
+      }
+      gsap.set(lockEl, { autoAlpha: 0, scale: 0.5 });
+      tl.to(lockEl, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, atTime + 0.18);
+    }
+    if (resultEl) {
+      const resAt = atTime + 0.42;
+      if (sfxCtx && typeof sfxCtx.sfx === "function") {
+        tl.call(() => sfxCtx.sfx("correct"), null, resAt);
+      }
+      gsap.set(resultEl, { opacity: 0, y: 6, scale: 0.9 });
+      tl.to(resultEl, { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "power3.out" }, resAt);
+    }
+    if (prefixEl && tailEl) {
+      tl.to([prefixEl, tailEl], { borderColor: "var(--v-correct)", duration: 0.3 }, atTime + 0.42);
+    }
+  }
+
+  /** V8 Pillar 1: Split text into kerning-safe .sp-word > .sp-char spans and animate organically */
+  function splitTextToWordChars(el) {
+    if (!el) return [];
+    const existing = el.querySelectorAll(".sp-char");
+    if (existing.length > 0) return Array.from(existing);
+    const raw = (el.textContent || "").trim();
+    if (!raw) return [];
+    el.textContent = "";
+    const chars = [];
+    const words = raw.split(/\s+/);
+    words.forEach((word, wIdx) => {
+      const wSpan = document.createElement("span");
+      wSpan.className = "sp-word";
+      for (const ch of Array.from(word)) {
+        const cSpan = document.createElement("span");
+        cSpan.className = "sp-char";
+        cSpan.textContent = ch;
+        wSpan.appendChild(cSpan);
+        chars.push(cSpan);
+      }
+      el.appendChild(wSpan);
+      if (wIdx < words.length - 1) {
+        el.appendChild(document.createTextNode(" "));
+      }
+    });
+    return chars;
+  }
+
+  function revealLetters(tl, target, atTime, opts = {}) {
+    if (!target || !tl) return [];
+    const els = Array.isArray(target) ? target : [target];
+    const isSentence = opts.mode === "sentence";
+    const stagger = opts.stagger ?? (isSentence ? 0.014 : 0.032);
+    const duration = opts.duration ?? (isSentence ? 0.24 : 0.32);
+    const ease = opts.ease ?? (isSentence ? "power3.out" : "back.out(1.65)");
+    const fromY = opts.y ?? (isSentence ? 8 : 20);
+    const fromScale = opts.scale ?? (isSentence ? 0.96 : 0.72);
+    const useBlur = opts.blur ?? !isSentence;
+
+    const allChars = [];
+    els.forEach((el) => {
+      if (!el) return;
+      allChars.push(...splitTextToWordChars(el));
+    });
+    if (allChars.length === 0) return [];
+
+    // Cap total stagger window on very long headlines/sentences so text settles within speech cadence
+    const maxWindow = isSentence ? 0.95 : 0.72;
+    const effStagger = allChars.length > 1 ? Math.min(stagger, maxWindow / allChars.length) : stagger;
+
+    const initVars = {
+      display: "inline-block",
+      opacity: 0,
+      y: fromY,
+      scale: fromScale,
+    };
+    if (useBlur) initVars.filter = "blur(3px)";
+    gsap.set(allChars, initVars);
+
+    const toVars = {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      duration,
+      stagger: effStagger,
+      ease,
+    };
+    if (useBlur) toVars.filter = "blur(0px)";
+    tl.to(allChars, toVars, atTime);
+    return allChars;
+  }
+
+  /** V8 Pillar 1: Hero Letter Surgery (enlarge danger + micro-shake + SVG stroke strike + spark + drop-out + spring pop-in + pill) */
+  function heroLetterOp(tl, opts, atTime, mode = "char_swap", sfxCtx = null) {
+    if (!tl || !opts) return;
+    const {
+      wrongGroup,
+      rightGroup,
+      strikeEl,
+      pillEl,
+      overlaySvg,
+      burstX = 0,
+      burstY = 0,
+    } = opts;
+
+    if (wrongGroup) {
+      gsap.set(wrongGroup, { display: "inline-flex", transformOrigin: "center center" });
+      tl.to(
+        wrongGroup,
+        {
+          scale: 1.3,
+          color: "var(--v-danger)",
+          backgroundColor: "var(--v-danger-bg)",
+          borderColor: "var(--v-danger)",
+          duration: 0.16,
+          ease: "power2.out",
+        },
+        atTime
+      );
+      microShakeEl(tl, wrongGroup, atTime + 0.06, 3, 0.2);
+
+      if (strikeEl) {
+        if (strikeEl.tagName && strikeEl.tagName.toLowerCase() !== "span") {
+          drawPath(tl, strikeEl, atTime + 0.14, 0.22, "power2.out");
+        } else {
+          gsap.set(strikeEl, { scaleX: 0, transformOrigin: "left center" });
+          tl.to(strikeEl, { scaleX: 1, duration: 0.22, ease: "power2.out" }, atTime + 0.14);
+        }
+      }
+      if (overlaySvg) {
+        sparkBurst(tl, overlaySvg, burstX, burstY, "var(--v-danger)", atTime + 0.16, 6, 26);
+      }
+      if (sfxCtx && typeof sfxCtx.sfx === "function") {
+        tl.call(() => sfxCtx.sfx("cross"), null, atTime + 0.14);
+      }
+
+      if (mode !== "keep_wrong") {
+        tl.to(
+          wrongGroup,
+          {
+            y: 26,
+            opacity: 0,
+            scale: 0.65,
+            maxWidth: 0,
+            paddingLeft: 0,
+            paddingRight: 0,
+            marginLeft: 0,
+            marginRight: 0,
+            borderLeftWidth: 0,
+            borderRightWidth: 0,
+            duration: 0.26,
+            ease: "power2.in",
+          },
+          atTime + 0.3
+        );
+      }
+    }
+
+    if (rightGroup) {
+      const insAt = atTime + (wrongGroup ? 0.36 : 0.04);
+      gsap.set(rightGroup, {
+        display: "inline-flex",
+        maxWidth: 0,
+        opacity: 0,
+        y: -24,
+        scale: 1.25,
+        transformOrigin: "center center",
+      });
+      tl.to(
+        rightGroup,
+        {
+          maxWidth: 360,
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          paddingLeft: 8,
+          paddingRight: 8,
+          borderLeftWidth: 1.5,
+          borderRightWidth: 1.5,
+          duration: 0.38,
+          ease: "back.out(1.9)",
+        },
+        insAt
+      );
+      if (overlaySvg) {
+        sparkBurst(tl, overlaySvg, burstX, burstY, "var(--v-correct)", insAt + 0.14, 6, 28);
+      }
+      if (sfxCtx && typeof sfxCtx.sfx === "function") {
+        tl.call(() => sfxCtx.sfx("correct"), null, insAt + 0.08);
+      }
+    }
+
+    if (pillEl) {
+      const pillAt = atTime + (wrongGroup ? 0.52 : 0.22);
+      gsap.set(pillEl, { autoAlpha: 0, y: 6, scale: 0.84 });
+      tl.to(pillEl, { autoAlpha: 1, y: 0, scale: 1, duration: 0.28, ease: "back.out(1.7)" }, pillAt);
+    }
+  }
+
+  /** V8 Pillar 2: Unified Audio-Synced Visual Spotlight (HTML or SVG <g data-part>) */
+  function highlightTarget(tl, targetEl, siblingEls = [], atTime, endTime = null, opts = {}) {
+    if (!tl || !targetEl) return;
+    const tone = opts.tone || "accent";
+    const scaleVal = opts.scale ?? 1.06;
+    const dimOpacity = opts.dimOpacity ?? 0.28;
+    const isSvg = targetEl instanceof SVGElement;
+    const colorVar =
+      tone === "correct"
+        ? "var(--v-correct)"
+        : tone === "danger"
+        ? "var(--v-danger)"
+        : tone === "warn"
+        ? "var(--v-warn)"
+        : "var(--v-accent)";
+
+    const targetTo = {
+      opacity: 1,
+      scale: scaleVal,
+      duration: 0.26,
+      ease: "power2.out",
+    };
+    if (isSvg) {
+      gsap.set(targetEl, { transformBox: "fill-box", transformOrigin: "center center" });
+    } else if (!opts.skipBorderGlow) {
+      targetTo.borderColor = colorVar;
+      targetTo.boxShadow = `0 10px 26px rgba(15, 23, 42, 0.10), 0 0 0 2px ${colorVar}`;
+    }
+
+    tl.to(targetEl, targetTo, atTime);
+    if (opts.markEl) {
+      sweepHighlighter(tl, opts.markEl, atTime + 0.02, opts.markDuration ?? 0.48);
+    }
+
+    const validSibs = (siblingEls || []).filter((s) => s && s !== targetEl);
+    if (validSibs.length > 0) {
+      tl.to(validSibs, { opacity: dimOpacity, scale: 0.99, duration: 0.24, ease: "power2.out" }, atTime);
+    }
+
+    if (endTime !== null && endTime > atTime + 0.35 && !opts.keepFocused) {
+      const resetTarget = { scale: 1, opacity: 1, duration: 0.28, ease: "power2.inOut" };
+      if (!isSvg && !opts.skipBorderGlow) {
+        resetTarget.boxShadow = "0 0 0 0 rgba(0,0,0,0)";
+      }
+      tl.to(targetEl, resetTarget, endTime);
+      if (validSibs.length > 0) {
+        tl.to(validSibs, { opacity: 1, scale: 1, duration: 0.28, ease: "power2.inOut" }, endTime);
+      }
+    }
+  }
+
+  /** V8 Pillar 2: Word-Synced Active Sentence Reading with wavy SVG underline on error tokens */
+  function activeWordSweep(tl, wordItems = [], sfxCtx = null) {
+    if (!tl || !Array.isArray(wordItems) || wordItems.length === 0) return;
+    wordItems.forEach((item) => {
+      if (!item || !item.el) return;
+      const tStart = Number(item.start ?? 0);
+      const tEnd = Math.max(tStart + 0.18, Number(item.end ?? tStart + 0.32));
+      const el = item.el;
+      if (item.isWrong) {
+        tl.to(
+          el,
+          {
+            color: "var(--v-danger)",
+            backgroundColor: "var(--v-danger-bg)",
+            borderRadius: "6px",
+            scale: 1.07,
+            duration: 0.16,
+            ease: "power2.out",
+          },
+          tStart
+        );
+        if (item.waveEl) {
+          drawPath(tl, item.waveEl, tStart + 0.04, 0.24, "power2.out");
+        }
+        if (sfxCtx && typeof sfxCtx.sfx === "function" && item.playSfx) {
+          tl.call(() => sfxCtx.sfx("cross"), null, tStart + 0.04);
+        }
+        tl.to(el, { scale: 1.0, duration: 0.22, ease: "power2.inOut" }, tEnd + 0.18);
+      } else if (item.isRight) {
+        tl.to(
+          el,
+          {
+            color: "var(--v-correct)",
+            backgroundColor: "var(--v-correct-bg)",
+            borderRadius: "6px",
+            scale: 1.06,
+            duration: 0.16,
+            ease: "power2.out",
+          },
+          tStart
+        );
+        if (item.markEl) {
+          sweepHighlighter(tl, item.markEl, tStart + 0.02, Math.max(0.22, tEnd - tStart));
+        }
+        tl.to(el, { scale: 1.0, duration: 0.22, ease: "power2.inOut" }, tEnd + 0.15);
+      } else {
+        tl.to(
+          el,
+          {
+            color: "var(--v-accent)",
+            backgroundColor: "var(--v-accent-soft)",
+            borderRadius: "5px",
+            duration: 0.12,
+            ease: "power1.out",
+          },
+          tStart
+        );
+        tl.to(
+          el,
+          {
+            color: "var(--v-ink)",
+            backgroundColor: "transparent",
+            duration: 0.18,
+            ease: "power1.in",
+          },
+          tEnd + 0.08
+        );
+      }
+    });
+  }
+
   window.SkolAceMotionKit = {
     svgEl,
     prepDraw,
@@ -337,5 +890,19 @@
     scheduleFocusSequence,
     sweepHighlighter,
     strikeMultiLine,
+    spellLetters,
+    microShakeEl,
+    collapseTile,
+    expandTile,
+    phraseReveal,
+    focusDim,
+    restoreFocus,
+    letterSwapGlide,
+    morphMelt,
+    splitTextToWordChars,
+    revealLetters,
+    heroLetterOp,
+    highlightTarget,
+    activeWordSweep,
   };
 })();

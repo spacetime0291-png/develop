@@ -391,6 +391,7 @@
     tl.call(() => ctx.sfx("cross"), null, strAt);
     mk.drawPath(tl, strike, strAt, 0.42);
     tl.to(panR, { opacity: 0.45, duration: 0.35 }, strAt + 0.15);
+    mk.ambientFloat(tl, pivot, t0 + 0.55, t1 - 0.2, 2.2);
 
     return { svg };
   }
@@ -777,6 +778,7 @@
     tl.to(out, { autoAlpha: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, t0 + 1.2);
     mk.sparkBurst(tl, rig, 430, 175, "var(--v-correct)", t0 + 1.35, 6, 44);
     tl.to(caption, { autoAlpha: 1, y: 0, duration: 0.4 }, t0 + 1.45);
+    mk.ambientFloat(tl, out, t0 + 1.8, t1 - 0.2, 2.5);
 
     return { svg };
   }
@@ -818,6 +820,7 @@
     mk.drawPath(tl, hop2, h2At, 0.6);
     tl.to(sumPill, { autoAlpha: 1, y: 0, duration: 0.45 }, pillAt);
     mk.pulseHalo(tl, dotMid, pillAt + 0.4, 2);
+    mk.ambientFloat(tl, line, t0 + 0.55, t1 - 0.2, 2.2);
 
     return { svg };
   }
@@ -872,6 +875,7 @@
       .to(scanBar, { y: 116, duration: 0.65, ease: "power2.inOut" }, t0 + Math.min(1.9, dur * 0.45));
     tl.call(() => ctx.sfx("correct"), null, t0 + Math.min(2.6, dur * 0.55));
     mk.sparkBurst(tl, rig, 430, 178, "var(--v-correct)", t0 + Math.min(2.6, dur * 0.55), 6, 36);
+    mk.ambientFloat(tl, scanBar, t0 + 0.7, t1 - 0.2, 2.0);
 
     return { svg };
   }
@@ -914,6 +918,7 @@
       tl.call(() => ctx.sfx("correct"), null, fixAt);
       mk.springSwing(tl, goodWord, fixAt, { scale: 0.82 });
       mk.sparkBurst(tl, rig, 670, 70, "var(--v-correct)", fixAt + 0.1, 6, 42);
+      mk.ambientFloat(tl, badWord, t0 + 0.55, t1 - 0.2, 2.2);
       return { svg };
     }
 
@@ -1013,7 +1018,8 @@
 
   // 19. split_mirror_fix (520x250)
   function buildSplitMirrorFix(opts, anim) {
-    const { tl, t0, ctx, mk } = anim;
+    const { tl, t0, t1, ctx, mk } = anim;
+    const dur = Math.max(2.5, t1 - t0);
     const svg = makeSvg("0 0 520 250");
     const rig = el("g", { "data-part": "camera-rig" });
     svg.appendChild(rig);
@@ -1027,13 +1033,18 @@
     const midArr = el("path", { d: "M228 125 L296 125 M282 113 L298 125 L282 137", fill: "none", stroke: "var(--v-accent)", "stroke-width": 4.5, "stroke-linecap": "round", "stroke-linejoin": "round" });
     const strikeL = el("line", { x1: 34, y1: 125, x2: 202, y2: 125, stroke: "var(--v-danger)", "stroke-width": 5, "stroke-linecap": "round" });
 
+    const c = anim.cues || opts.cues || {};
+    const strikeAt = c.strike_at ?? (t0 + Math.min(1.6, dur * 0.25));
+    const rightAt = c.right_at ?? Math.max(strikeAt + 0.45, t0 + Math.min(2.8, dur * 0.42));
+
     gsap.set([cardL, cardR], { autoAlpha: 0, y: 12 });
     rig.append(cardL, cardR, midArr, strikeL);
     tl.to(cardL, { autoAlpha: 1, y: 0, duration: 0.4 }, t0 + 0.15);
-    mk.drawPath(tl, strikeL, t0 + 0.55, 0.38);
-    mk.marchingDash(tl, midArr, t0 + 0.8, t0 + 3.0, "8 6", 28);
-    tl.call(() => ctx.sfx("correct"), null, t0 + 1.0);
-    tl.to(cardR, { autoAlpha: 1, y: 0, duration: 0.45, ease: "back.out(1.4)" }, t0 + 1.0);
+    mk.drawPath(tl, strikeL, strikeAt, 0.38);
+    mk.marchingDash(tl, midArr, strikeAt + 0.2, t1 - 0.2, "8 6", 28);
+    tl.call(() => ctx.sfx("correct"), null, rightAt);
+    tl.to(cardR, { autoAlpha: 1, y: 0, duration: 0.45, ease: "back.out(1.4)" }, rightAt);
+    mk.ambientFloat(tl, cardL, t0 + 0.55, t1 - 0.2, 2.2);
 
     return { svg };
   }
@@ -1068,7 +1079,7 @@
 
   // 21. trap_stamp_card (520x240)
   function buildTrapStampCard(opts, anim) {
-    const { tl, t0, ctx, mk } = anim;
+    const { tl, t0, t1, ctx, mk } = anim;
     const svg = makeSvg("0 0 520 240");
     const rig = el("g", { "data-part": "camera-rig" });
     svg.appendChild(rig);
@@ -1082,11 +1093,15 @@
     }));
     gsap.set(stamp, { x: 260, y: 168, rotation: -6, autoAlpha: 0, scale: 1.45, transformOrigin: "0px 0px" });
 
+    const c = anim.cues || opts.cues || {};
+    const stampAt = c.strike_at ?? (t0 + 0.65);
+
     rig.append(card, stamp);
-    tl.call(() => ctx.sfx("cross"), null, t0 + 0.65);
-    tl.to(stamp, { autoAlpha: 1, scale: 1, duration: 0.32, ease: "power3.in" }, t0 + 0.65);
-    mk.shakeCamera(tl, rig, t0 + 0.95, 3.5, 0.16);
-    mk.sparkBurst(tl, rig, 260, 168, "var(--v-danger)", t0 + 0.95, 7, 50);
+    tl.call(() => ctx.sfx("cross"), null, stampAt);
+    tl.to(stamp, { autoAlpha: 1, scale: 1, duration: 0.32, ease: "power3.in" }, stampAt);
+    mk.shakeCamera(tl, rig, stampAt + 0.3, 3.5, 0.16);
+    mk.sparkBurst(tl, rig, 260, 168, "var(--v-danger)", stampAt + 0.3, 7, 50);
+    mk.ambientFloat(tl, card, t0 + 0.5, t1 - 0.2, 2.2, 0.6);
 
     return { svg };
   }
@@ -1243,7 +1258,7 @@
 
   // 26. chain_cause_effect (520x240)
   function buildChainCauseEffect(opts, anim) {
-    const { tl, t0, ctx, mk } = anim;
+    const { tl, t0, t1, ctx, mk } = anim;
     const svg = makeSvg("0 0 520 240");
     const rig = el("g", { "data-part": "camera-rig" });
     svg.appendChild(rig);
@@ -1267,6 +1282,7 @@
     tl.to(l3, { x: 14, rotation: 6, duration: 0.4, transformOrigin: "407px 92px" }, t0 + 1.05);
     mk.sparkBurst(tl, rig, 260, 92, "var(--v-danger)", t0 + 1.05, 6, 46);
     tl.to(lbl, { autoAlpha: 1, y: 0, duration: 0.4 }, t0 + 1.25);
+    mk.ambientFloat(tl, l2, t0 + 0.6, t1 - 0.2, 2.2);
 
     return { svg };
   }
@@ -1348,6 +1364,53 @@
       tl.to(vDot, { autoAlpha: 1, duration: 0.4 }, c.question_at ?? (t0 + 1.3));
       tl.to(defTag, { autoAlpha: 1, duration: 0.45 }, c.answer_at ?? (t0 + 1.5));
       mk.ambientFloat(tl, curve, t0 + 1.6, t1 - 0.3, 3);
+    } else if (mode === "eyd_word_diff") {
+      const rows = Array.isArray(opts.diff_rows) && opts.diff_rows.length
+        ? opts.diff_rows.slice(0, 3)
+        : [
+            { right: "hipotesis", wrong: "hipotesa", tag: "-sis" },
+            { right: "memengaruhi", wrong: "mempengaruhi", tag: "p luluh" },
+            { right: "produktivitas", wrong: "produktifitas", tag: "v + -itas" },
+          ];
+      const cuesList = Array.isArray(opts.reveal_cues) ? opts.reveal_cues : [];
+      const scanList = Array.isArray(opts.scan_cues) ? opts.scan_cues : [];
+      const wrongList = Array.isArray(opts.wrong_cues) ? opts.wrong_cues : [];
+      const sheet = el("rect", { x: 24, y: 74, width: 356, height: 302, rx: 18, fill: "var(--v-surface-alt)", stroke: "var(--v-border)", "stroke-width": 2 });
+      svg.appendChild(sheet);
+      mk.drawPath(tl, sheet, t0 + 0.2, 0.55);
+
+      rows.forEach((rw, idx) => {
+        const ry = 102 + idx * 92;
+        const card = el("g", {});
+        const box = el("rect", { x: 40, y: ry, width: 324, height: 76, rx: 14, fill: "var(--v-surface)", stroke: "var(--v-border)", "stroke-width": 2 });
+        const wTxt = el("text", { x: 56, y: ry + 32, "font-size": 19, "font-weight": 800, fill: "var(--v-danger)" }, `✕ ${rw.wrong}`);
+        const rTxt = el("text", { x: 56, y: ry + 58, "font-size": 20, "font-weight": 800, fill: "var(--v-correct)" }, `✓ ${rw.right}`);
+        const tagBg = el("rect", { x: 256, y: ry + 22, width: 96, height: 28, rx: 14, fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", "stroke-width": 1.5 });
+        const tagTxt = el("text", { x: 304, y: ry + 41, "text-anchor": "middle", "font-size": 13, "font-weight": 800, fill: "var(--v-accent)" }, rw.tag || "EYD V");
+        card.append(box, wTxt, rTxt, tagBg, tagTxt);
+        gsap.set(card, { autoAlpha: 0.35 });
+        gsap.set(rTxt, { autoAlpha: 0.35 });
+        svg.appendChild(card);
+
+        const cueAt = Number(cuesList[idx] ?? ((c.answer_at ?? (t0 + 25)) + 2 + idx * 4.0));
+        tl.to(card, { autoAlpha: 1, duration: 0.35 }, (c.premise_at ?? (t0 + 1.0)) + idx * 0.4);
+        scanList.forEach((scAt, si) => {
+          if (si % 3 === idx) {
+            tl.to(box, { stroke: "var(--v-accent)", duration: 0.22 }, Number(scAt));
+            tl.to(box, { stroke: "var(--v-border)", duration: 0.25 }, Number(scAt) + 0.7);
+          }
+        });
+        tl.to(box, { stroke: "var(--v-correct)", duration: 0.35 }, cueAt);
+        tl.to(rTxt, { autoAlpha: 1, duration: 0.35 }, cueAt);
+        tl.to(wTxt, { opacity: 0.55, duration: 0.35 }, cueAt);
+        if (wrongList[idx] != null) {
+          const wAt = Number(wrongList[idx]);
+          tl.to(box, { stroke: "var(--v-danger)", duration: 0.22 }, wAt);
+          tl.to(wTxt, { opacity: 1, duration: 0.22 }, wAt);
+          tl.to(box, { stroke: "var(--v-correct)", duration: 0.35 }, wAt + 1.4);
+        }
+        mk.ambientFloat(tl, card, t0 + 1.5 + idx * 0.3, t1 - 0.3, 1.8);
+      });
     } else if (mode === "eyd_magnifier") {
       const sheet = el("rect", { x: 48, y: 92, width: 308, height: 226, rx: 18, fill: "var(--v-surface-alt)", stroke: "var(--v-border)", "stroke-width": 2.5 });
       const p1 = pill(202, 146, 210, 42, "jeruk bali", { pill: false, fill: "var(--v-surface)", stroke: "var(--v-accent)", ink: "var(--v-ink)", fontSize: 21 });
@@ -1390,6 +1453,786 @@
     return { svg };
   }
 
+  // =========================================================================
+  // KELOMPOK E — BESPOKE RICH SVG V8 (pbm-01-03 & ppu-02-01-p1)
+  // =========================================================================
+
+  // 29. ear_vs_eye_trap (pbm-01-03 Segmen 1 Hook)
+  function buildEarVsEyeTrap(opts, anim) {
+    const { tl, t0, t1, mk } = anim;
+    const svg = makeSvg("0 0 640 230", "sp-prop-svg sp-prop-wide");
+    const rig = el("g", { "data-part": "camera-rig" });
+    gsap.set(rig, { transformOrigin: "320px 115px" });
+    svg.appendChild(rig);
+
+    // Left: Ear + deceptive sound waves
+    const earG = el("g", { "data-part": "ear-trap" });
+    earG.appendChild(el("rect", { x: 26, y: 20, width: 224, height: 190, rx: 22, fill: "var(--v-surface-alt)", stroke: "var(--v-danger)", "stroke-width": 2.5 }));
+    const earOuter = el("path", {
+      d: "M108 72 C76 72 68 112 86 136 C96 149 94 168 114 168 C130 168 134 152 128 140 C122 128 134 118 134 102 C134 82 122 72 108 72 Z",
+      fill: "none", stroke: "var(--v-ink)", "stroke-width": 3, "stroke-linecap": "round",
+    });
+    const earInner = el("path", {
+      d: "M108 92 C94 92 92 114 104 124",
+      fill: "none", stroke: "var(--v-danger)", "stroke-width": 2.8, "stroke-linecap": "round",
+    });
+    const wave1 = el("path", { d: "M154 88 Q168 114 154 140", fill: "none", stroke: "var(--v-danger)", "stroke-width": 3, "stroke-linecap": "round" });
+    const wave2 = el("path", { d: "M172 74 Q192 114 172 154", fill: "none", stroke: "var(--v-danger)", "stroke-width": 2.6, "stroke-linecap": "round" });
+    const earBadge = pill(138, 186, 178, 30, "TERDENGAR AKRAB", { fill: "var(--v-danger-bg)", stroke: "var(--v-danger)", ink: "var(--v-danger)", fontSize: 13 });
+    earG.append(earOuter, earInner, wave1, wave2, earBadge);
+
+    // Center mismatch bridge
+    const midG = el("g", { "data-part": "trap-vs" });
+    const bridgeLine = el("line", { x1: 260, y1: 115, x2: 380, y2: 115, stroke: "var(--v-border)", "stroke-width": 3, "stroke-linecap": "round" });
+    const vsBadge = pill(320, 115, 62, 42, "≠", { fill: "var(--v-mark-bg)", stroke: "var(--v-danger)", ink: "var(--v-mark-ink)", fontSize: 22 });
+    midG.append(bridgeLine, vsBadge);
+
+    // Right: Eye + Magnifier inspecting EYD V
+    const eyeG = el("g", { "data-part": "eye-lens" });
+    eyeG.appendChild(el("rect", { x: 390, y: 20, width: 224, height: 190, rx: 22, fill: "var(--v-surface-alt)", stroke: "var(--v-accent)", "stroke-width": 2.5 }));
+    const eyeArc = el("path", {
+      d: "M424 108 Q476 58 528 108 Q476 158 424 108 Z",
+      fill: "var(--v-surface)", stroke: "var(--v-accent)", "stroke-width": 3, "stroke-linejoin": "round",
+    });
+    const iris = el("circle", { cx: 476, cy: 108, r: 17, fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", "stroke-width": 2.8 });
+    const pupil = el("circle", { cx: 476, cy: 108, r: 7, fill: "var(--v-accent)" });
+    const loupe = el("circle", { cx: 560, cy: 100, r: 24, fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", "stroke-width": 3 });
+    const loupeHandle = el("line", { x1: 577, y1: 117, x2: 594, y2: 134, stroke: "var(--v-correct)", "stroke-width": 3.2, "stroke-linecap": "round" });
+    const loupeTxt = el("text", { x: 560, y: 106, "text-anchor": "middle", "font-size": 13, "font-weight": 800, fill: "var(--v-correct)" }, "EYD V");
+    const eyeBadge = pill(502, 186, 178, 30, "EJAAN BAKU RESMI", { fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", ink: "var(--v-correct)", fontSize: 13 });
+    eyeG.append(eyeArc, iris, pupil, loupe, loupeHandle, loupeTxt, eyeBadge);
+
+    rig.append(earG, midG, eyeG);
+
+    mk.drawPath(tl, earOuter, t0 + 0.15, 0.55);
+    mk.drawPath(tl, eyeArc, t0 + 0.3, 0.55);
+    mk.marchingDash(tl, wave1, t0 + 0.4, t1 - 0.2, "6 5", 24);
+    mk.marchingDash(tl, wave2, t0 + 0.45, t1 - 0.2, "6 6", 28);
+    mk.marchingDash(tl, bridgeLine, t0 + 0.5, t1 - 0.2, "8 6", 26);
+    mk.ambientFloat(tl, vsBadge, t0 + 0.6, t1 - 0.3, 4, 0);
+    mk.ambientFloat(tl, loupe, t0 + 0.8, t1 - 0.3, 3, 0);
+
+    return { svg };
+  }
+
+  // 30. eyd_four_pillars (pbm-01-03 Segmen 2 — 4 Kelas Pola)
+  function buildEydFourPillars(opts, anim) {
+    const { tl, t0, t1, mk } = anim;
+    const svg = makeSvg("0 0 920 156", "sp-prop-svg sp-prop-wide");
+    const rig = el("g", { "data-part": "camera-rig" });
+    gsap.set(rig, { transformOrigin: "460px 78px" });
+    svg.appendChild(rig);
+
+    const rail = el("line", { x1: 60, y1: 142, x2: 860, y2: 142, stroke: "var(--v-border)", "stroke-width": 3, "stroke-linecap": "round" });
+    rig.appendChild(rail);
+    mk.marchingDash(tl, rail, t0 + 0.2, t1 - 0.2, "10 8", 24);
+
+    const pillars = [
+      { id: "pilar-1", x: 24, num: "1", title: "Akhiran Asing", badge: "-sis / -ik", drawIcon: (cx) => {
+        const g = el("g");
+        g.appendChild(el("circle", { cx: cx - 10, cy: 52, r: 11, fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", "stroke-width": 2.6 }));
+        g.appendChild(el("path", { d: `M${cx + 1} 52 h22 m-6 0 v8 m-6 -8 v6`, fill: "none", stroke: "var(--v-accent)", "stroke-width": 2.8, "stroke-linecap": "round" }));
+        return g;
+      }},
+      { id: "pilar-2", x: 248, num: "2", title: "Bunyi f / v / p", badge: "f ⇄ v", drawIcon: (cx) => {
+        const g = el("g");
+        g.appendChild(el("rect", { x: cx - 26, y: 39, width: 52, height: 24, rx: 12, fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", "stroke-width": 2.6 }));
+        g.appendChild(el("circle", { cx: cx + 12, cy: 51, r: 8, fill: "var(--v-correct)" }));
+        return g;
+      }},
+      { id: "pilar-3", x: 472, num: "3", title: "Vokal Jebakan", badge: "i / e / ie", drawIcon: (cx) => {
+        const g = el("g");
+        g.appendChild(el("circle", { cx: cx - 4, cy: 49, r: 12, fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", "stroke-width": 2.6 }));
+        g.appendChild(el("line", { x1: cx + 5, y1: 58, x2: cx + 15, y2: 68, stroke: "var(--v-accent)", "stroke-width": 3, "stroke-linecap": "round" }));
+        return g;
+      }},
+      { id: "pilar-4", x: 696, num: "4", title: "Konsonan Serapan", badge: "z • s • ks", drawIcon: (cx) => {
+        const g = el("g");
+        g.appendChild(el("path", { d: `M${cx} 36 L${cx + 18} 44 V56 C${cx + 18} 66 ${cx} 72 ${cx} 72 C${cx} 72 ${cx - 18} 66 ${cx - 18} 56 V44 Z`, fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", "stroke-width": 2.6, "stroke-linejoin": "round" }));
+        return g;
+      }},
+    ];
+
+    pillars.forEach((p, i) => {
+      const g = el("g", { "data-part": p.id });
+      const cx = p.x + 100;
+      g.appendChild(el("rect", { x: p.x, y: 12, width: 200, height: 118, rx: 16, fill: "var(--v-surface-alt)", stroke: "var(--v-border)", "stroke-width": 2.5 }));
+      g.appendChild(el("circle", { cx: p.x + 26, cy: 36, r: 13, fill: "var(--v-accent)", stroke: "var(--v-surface)", "stroke-width": 2 }));
+      g.appendChild(el("text", { x: p.x + 26, y: 41, "text-anchor": "middle", "font-size": 14, "font-weight": 800, fill: "var(--v-surface)" }, p.num));
+      g.appendChild(p.drawIcon(cx + 12));
+      g.appendChild(el("text", { x: cx, y: 92, "text-anchor": "middle", "font-size": 15, "font-weight": 800, fill: "var(--v-ink)" }, p.title));
+      g.appendChild(pill(cx, 114, 134, 22, p.badge, { fill: "var(--v-surface)", stroke: "var(--v-accent)", ink: "var(--v-accent)", fontSize: 12, mono: true }));
+      rig.appendChild(g);
+      mk.revealSlide(tl, g, t0 + 0.1 + i * 0.12, "pop", 0.36);
+      mk.ambientFloat(tl, g, t0 + 0.7 + i * 0.2, t1 - 0.3, 2.5);
+    });
+
+    return { svg };
+  }
+
+  // 31. proofread_workbench (pbm-01-03 Segmen 3 Multi-Defect Rail)
+  function buildProofreadWorkbench(opts, anim) {
+    const { tl, t0, t1, mk, cues = {} } = anim;
+    const svg = makeSvg("0 0 920 128", "sp-prop-svg sp-prop-wide");
+    const rig = el("g", { "data-part": "camera-rig" });
+    gsap.set(rig, { transformOrigin: "460px 64px" });
+    svg.appendChild(rig);
+
+    const track = el("line", { x1: 110, y1: 68, x2: 810, y2: 68, stroke: "var(--v-border)", "stroke-width": 4, "stroke-linecap": "round" });
+    rig.appendChild(track);
+    mk.marchingDash(tl, track, t0 + 0.2, t1 - 0.2, "10 8", 26);
+
+    const stations = [
+      { id: "station-1", x: 160, wrong: "analisa", right: "analisis", tag: "Cacat 1 • -sis" },
+      { id: "station-2", x: 460, wrong: "aktifitas", right: "aktivitas", tag: "Cacat 2 • f → v" },
+      { id: "station-3", x: 760, wrong: "resiko", right: "risiko", tag: "Cacat 3 • e → i" },
+    ];
+    const stationAt = [
+      cues.step1_at ?? (t0 + 2.5),
+      cues.step2_at ?? (t0 + 18.0),
+      cues.step3_at ?? (t0 + 34.0),
+    ];
+
+    stations.forEach((st, idx) => {
+      const g = el("g", { "data-part": st.id });
+      const card = el("rect", { x: st.x - 118, y: 18, width: 236, height: 84, rx: 14, fill: "var(--v-surface-alt)", stroke: "var(--v-border)", "stroke-width": 2.4 });
+      const tag = el("text", { x: st.x, y: 40, "text-anchor": "middle", "font-size": 12, "font-weight": 800, fill: "var(--v-muted)" }, st.tag);
+      const wrongTxt = el("text", { x: st.x, y: 74, "text-anchor": "middle", "font-size": 21, "font-weight": 800, class: "mono", fill: "var(--v-danger)" }, st.wrong);
+      const rightTxt = el("text", { x: st.x, y: 74, "text-anchor": "middle", "font-size": 22, "font-weight": 800, class: "mono", fill: "var(--v-correct)" }, `✓ ${st.right}`);
+      gsap.set(rightTxt, { autoAlpha: 0, y: -6 });
+      g.append(card, tag, wrongTxt, rightTxt);
+      rig.appendChild(g);
+
+      const fixAt = stationAt[idx];
+      tl.to(card, { stroke: "var(--v-danger)", duration: 0.25 }, Math.max(t0 + 0.3, fixAt - 1.5));
+      tl.to(wrongTxt, { autoAlpha: 0, y: 8, duration: 0.25 }, fixAt);
+      tl.to(rightTxt, { autoAlpha: 1, y: 0, duration: 0.35, ease: "back.out(1.7)" }, fixAt + 0.12);
+      tl.to(card, { stroke: "var(--v-correct)", fill: "var(--v-correct-bg)", duration: 0.3 }, fixAt + 0.12);
+    });
+
+    // Sliding magnifying lens + red-to-green pen nib
+    const loupe = el("g", { "data-part": "sliding-loupe" });
+    loupe.appendChild(el("circle", { cx: 0, cy: 102, r: 15, fill: "var(--v-surface)", stroke: "var(--v-accent)", "stroke-width": 3 }));
+    loupe.appendChild(el("line", { x1: 11, y1: 113, x2: 22, y2: 124, stroke: "var(--v-accent)", "stroke-width": 3.4, "stroke-linecap": "round" }));
+    loupe.appendChild(el("path", { d: "M-5 102 L-1 106 L6 97", fill: "none", stroke: "var(--v-correct)", "stroke-width": 2.6, "stroke-linecap": "round" }));
+    rig.appendChild(loupe);
+    gsap.set(loupe, { x: stations[0].x });
+    tl.to(loupe, { x: stations[1].x, duration: 0.65, ease: "power2.inOut" }, Math.max(t0 + 0.5, stationAt[1] - 1.2));
+    tl.to(loupe, { x: stations[2].x, duration: 0.65, ease: "power2.inOut" }, Math.max(t0 + 0.5, stationAt[2] - 1.2));
+    mk.ambientFloat(tl, loupe, t0 + 0.4, t1 - 0.3, 2.5);
+
+    return { svg };
+  }
+
+  // 32. contrast_radar_lens (pbm-01-03 Segmen 4 Radar Jebakan)
+  function buildContrastRadarLens(opts, anim) {
+    const { tl, t0, t1, mk } = anim;
+    const isPair2 = String(opts.pair_key || "").includes("2");
+    const svg = makeSvg("0 0 380 280", "sp-prop-svg");
+    const rig = el("g", { "data-part": "camera-rig" });
+    gsap.set(rig, { transformOrigin: "190px 140px" });
+    svg.appendChild(rig);
+
+    const radarG = el("g", { "data-part": "radar-rings" });
+    [104, 74, 44].forEach((r, idx) => {
+      const ring = el("circle", {
+        cx: 190, cy: 126, r,
+        fill: idx === 2 ? "var(--v-accent-soft)" : "none",
+        stroke: idx === 0 ? "var(--v-border)" : "var(--v-accent)",
+        "stroke-width": 2.2,
+      });
+      radarG.appendChild(ring);
+      if (idx === 1) mk.marchingDash(tl, ring, t0 + 0.2, t1 - 0.2, "10 8", 22);
+    });
+    const sweepBeam = el("line", { x1: 190, y1: 126, x2: 274, y2: 72, stroke: "var(--v-accent)", "stroke-width": 2.8, "stroke-linecap": "round" });
+    radarG.appendChild(sweepBeam);
+    gsap.set(sweepBeam, { transformOrigin: "190px 126px" });
+    tl.to(sweepBeam, { rotation: 360, duration: Math.max(6, (t1 - t0) * 0.8), ease: "none" }, t0 + 0.2);
+    rig.appendChild(radarG);
+
+    const topicG = el("g", { "data-part": isPair2 ? "pair-2-icon" : "pair-1-icon" });
+    if (!isPair2) {
+      // Ladder + stairs climbing for karier + sekadar
+      const stairs = el("path", {
+        d: "M138 164 H164 V142 H190 V120 H216 V98 H244",
+        fill: "none", stroke: "var(--v-correct)", "stroke-width": 4, "stroke-linecap": "round", "stroke-linejoin": "round",
+      });
+      const star = el("circle", { cx: 244, cy: 84, r: 9, fill: "var(--v-accent)", stroke: "var(--v-surface)", "stroke-width": 2 });
+      topicG.append(stairs, star);
+      mk.drawPath(tl, stairs, t0 + 0.35, 0.75);
+    } else {
+      // Mountain breath + gate for napas & izin
+      const peak = el("path", {
+        d: "M126 164 L168 102 L198 136 L224 94 L256 164 Z",
+        fill: "var(--v-surface-alt)", stroke: "var(--v-accent)", "stroke-width": 3, "stroke-linejoin": "round",
+      });
+      const breathArc = el("path", { d: "M142 82 Q190 64 238 82", fill: "none", stroke: "var(--v-correct)", "stroke-width": 3, "stroke-linecap": "round" });
+      topicG.append(peak, breathArc);
+      mk.drawPath(tl, peak, t0 + 0.35, 0.75);
+      mk.marchingDash(tl, breathArc, t0 + 0.7, t1 - 0.3, "7 6", 20);
+    }
+    rig.appendChild(topicG);
+
+    const badgeTop = pill(190, 224, 290, 32, opts.radar_top || (isPair2 ? "❌ nafas / ijin" : "❌ sekedar / karir"), {
+      fill: "var(--v-danger-bg)", stroke: "var(--v-danger)", ink: "var(--v-danger)", fontSize: 14, mono: true, part: "radar-wrong",
+    });
+    const badgeBot = pill(190, 260, 290, 32, opts.radar_bot || (isPair2 ? "✅ napas / izin" : "✅ sekadar / karier"), {
+      fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", ink: "var(--v-correct)", fontSize: 14, mono: true, part: "radar-right",
+    });
+    rig.append(badgeTop, badgeBot);
+    mk.ambientFloat(tl, topicG, t0 + 0.8, t1 - 0.3, 3.5);
+
+    return { svg };
+  }
+
+  // 33. medical_quiz_scene (pbm-01-03 Segmen 5 Kuis)
+  function buildMedicalQuizScene(opts, anim) {
+    const { tl, t0, t1, mk, cues = {} } = anim;
+    const svg = makeSvg("0 0 404 486", "sp-prop-svg");
+    const c = cues || opts.cues || {};
+
+    svg.appendChild(el("rect", { x: 8, y: 8, width: 388, height: 470, rx: 22, fill: "var(--v-surface)", stroke: "var(--v-border)", "stroke-width": 2 }));
+    svg.appendChild(pill(202, 46, 336, 40, "Konteks Medis & Apotek • 3 Titik Uji", { fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", ink: "var(--v-accent)", fontSize: 15 }));
+
+    // 1. Stethoscope + pulse -> diagnosis
+    const stethoG = el("g", { "data-part": "quiz-stethoscope" });
+    stethoG.appendChild(el("rect", { x: 26, y: 84, width: 352, height: 92, rx: 16, fill: "var(--v-surface-alt)", stroke: "var(--v-border)", "stroke-width": 2 }));
+    stethoG.appendChild(el("path", { d: "M64 108 V136 A20 20 0 0 0 104 136 V108 M84 156 V164 H120", fill: "none", stroke: "var(--v-accent)", "stroke-width": 3, "stroke-linecap": "round" }));
+    stethoG.appendChild(el("circle", { cx: 128, cy: 164, r: 8, fill: "var(--v-accent)" }));
+    const pulseLine = el("path", { d: "M154 132 H178 L188 112 L198 152 L208 132 H234", fill: "none", stroke: "var(--v-correct)", "stroke-width": 2.8, "stroke-linecap": "round", "stroke-linejoin": "round" });
+    stethoG.appendChild(pulseLine);
+    stethoG.appendChild(pill(302, 130, 128, 34, "diagnosis", { fill: "var(--v-surface)", stroke: "var(--v-accent)", ink: "var(--v-ink)", fontSize: 15, mono: true }));
+    svg.appendChild(stethoG);
+
+    // 2. Prescription Rx pad -> nasihat
+    const rxG = el("g", { "data-part": "quiz-rx" });
+    rxG.appendChild(el("rect", { x: 26, y: 188, width: 352, height: 92, rx: 16, fill: "var(--v-surface-alt)", stroke: "var(--v-border)", "stroke-width": 2 }));
+    rxG.appendChild(el("rect", { x: 52, y: 204, width: 56, height: 60, rx: 10, fill: "var(--v-surface)", stroke: "var(--v-accent)", "stroke-width": 2.5 }));
+    rxG.appendChild(el("text", { x: 80, y: 242, "text-anchor": "middle", "font-size": 22, "font-weight": 800, fill: "var(--v-accent)" }, "Rx"));
+    rxG.appendChild(el("line", { x1: 128, y1: 222, x2: 220, y2: 222, stroke: "var(--v-muted)", "stroke-width": 4, "stroke-linecap": "round" }));
+    rxG.appendChild(el("line", { x1: 128, y1: 242, x2: 204, y2: 242, stroke: "var(--v-muted)", "stroke-width": 4, "stroke-linecap": "round" }));
+    rxG.appendChild(pill(302, 234, 128, 34, "nasihat", { fill: "var(--v-surface)", stroke: "var(--v-accent)", ink: "var(--v-ink)", fontSize: 15, mono: true }));
+    svg.appendChild(rxG);
+
+    // 3. Apotek sign -> apotek
+    const apotekG = el("g", { "data-part": "quiz-apotek" });
+    apotekG.appendChild(el("rect", { x: 26, y: 292, width: 352, height: 92, rx: 16, fill: "var(--v-surface-alt)", stroke: "var(--v-border)", "stroke-width": 2 }));
+    apotekG.appendChild(el("rect", { x: 54, y: 310, width: 52, height: 52, rx: 12, fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", "stroke-width": 2.6 }));
+    apotekG.appendChild(el("path", { d: "M80 322 V350 M66 336 H94", stroke: "var(--v-correct)", "stroke-width": 5, "stroke-linecap": "round" }));
+    apotekG.appendChild(el("text", { x: 124, y: 342, "font-size": 15, "font-weight": 700, fill: "var(--v-muted)" }, "Bukan -tik"));
+    apotekG.appendChild(pill(302, 338, 128, 34, "apotek", { fill: "var(--v-surface)", stroke: "var(--v-accent)", ink: "var(--v-ink)", fontSize: 15, mono: true }));
+    svg.appendChild(apotekG);
+
+    const footBox = el("g", { "data-autofit": "1" });
+    footBox.appendChild(el("rect", { x: 26, y: 398, width: 352, height: 68, rx: 14, "data-autofit-rect": "1", fill: "var(--v-surface-alt)", stroke: "var(--v-border)", "stroke-width": 1.5 }));
+    footBox.appendChild(el("text", { x: 202, y: 426, "text-anchor": "middle", "font-size": 15, "font-weight": 700, fill: "var(--v-ink)" }, opts.left_footer_1 || "Bandingkan Opsi A vs Opsi B"));
+    footBox.appendChild(el("text", { x: 202, y: 450, "text-anchor": "middle", "font-size": 15, "font-weight": 800, fill: "var(--v-accent)" }, opts.left_footer_2 || "Uji 3 kata serapan EYD V!"));
+    svg.appendChild(footBox);
+
+    mk.marchingDash(tl, pulseLine, t0 + 0.3, t1 - 0.2, "10 6", 26);
+    mk.revealSlide(tl, stethoG, t0 + 0.15, "left", 0.36);
+    mk.revealSlide(tl, rxG, t0 + 0.3, "left", 0.36);
+    mk.revealSlide(tl, apotekG, t0 + 0.45, "left", 0.36);
+    if (c.spot1_at) mk.highlightTarget(tl, stethoG, [rxG, apotekG], c.spot1_at, c.spot2_at || (c.spot1_at + 2.8), { tone: "correct", scale: 1.03 });
+    if (c.spot2_at) mk.highlightTarget(tl, rxG, [stethoG, apotekG], c.spot2_at, c.spot3_at || (c.spot2_at + 2.8), { tone: "correct", scale: 1.03 });
+    if (c.spot3_at) mk.highlightTarget(tl, apotekG, [stethoG, rxG], c.spot3_at, c.spot3_at + 3.2, { tone: "correct", scale: 1.03 });
+    mk.ambientFloat(tl, footBox, t0 + 0.9, t1 - 0.3, 2);
+
+    return { svg };
+  }
+
+  // 34. affix_position_map (ppu-02-01-p1 Segmen 2a Peta 4 Golongan)
+  function buildAffixPositionMap(opts, anim) {
+    const { tl, t0, t1, mk } = anim;
+    const svg = makeSvg("0 0 920 170", "sp-prop-svg sp-prop-wide");
+    const rig = el("g", { "data-part": "camera-rig" });
+    gsap.set(rig, { transformOrigin: "460px 85px" });
+    svg.appendChild(rig);
+
+    // Central root word anvil
+    const rootG = el("g", { "data-part": "root-block" });
+    rootG.appendChild(el("rect", { x: 356, y: 58, width: 208, height: 54, rx: 14, fill: "var(--v-surface-alt)", stroke: "var(--v-ink)", "stroke-width": 2.8 }));
+    rootG.appendChild(el("text", { x: 460, y: 92, "text-anchor": "middle", "font-size": 19, "font-weight": 800, class: "mono", fill: "var(--v-ink)" }, "KATA DASAR"));
+    rig.appendChild(rootG);
+
+    // 1. Prefiks (left)
+    const prefG = el("g", { "data-part": "pos-prefiks" });
+    prefG.appendChild(pill(196, 85, 166, 46, "1. Prefiks [meN-]", { fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", ink: "var(--v-accent)", fontSize: 15, mono: true }));
+    const prefArr = el("path", { d: "M284 85 H346 M336 77 L346 85 L336 93", fill: "none", stroke: "var(--v-accent)", "stroke-width": 3, "stroke-linecap": "round" });
+    prefG.appendChild(prefArr);
+
+    // 2. Infiks (top center wedge)
+    const infG = el("g", { "data-part": "pos-infiks" });
+    infG.appendChild(pill(460, 22, 188, 34, "2. Infiks [-el-/-em-]", { fill: "var(--v-mark-bg)", stroke: "var(--v-accent)", ink: "var(--v-mark-ink)", fontSize: 14, mono: true }));
+    const infArr = el("path", { d: "M460 39 V56 M454 49 L460 56 L466 49", fill: "none", stroke: "var(--v-accent)", "stroke-width": 2.8, "stroke-linecap": "round" });
+    infG.appendChild(infArr);
+
+    // 3. Sufiks (right)
+    const sufG = el("g", { "data-part": "pos-sufiks" });
+    sufG.appendChild(pill(724, 85, 166, 46, "3. Sufiks [-kan/-i]", { fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", ink: "var(--v-correct)", fontSize: 15, mono: true }));
+    const sufArr = el("path", { d: "M636 85 H574 M584 77 L574 85 L584 93", fill: "none", stroke: "var(--v-correct)", "stroke-width": 3, "stroke-linecap": "round" });
+    sufG.appendChild(sufArr);
+
+    // 4. Konfiks (bracket arc clamping both sides below)
+    const konfG = el("g", { "data-part": "pos-konfiks" });
+    const clampArc = el("path", { d: "M314 114 V142 H606 V114", fill: "none", stroke: "var(--v-accent)", "stroke-width": 3, "stroke-linecap": "round", "stroke-linejoin": "round" });
+    konfG.appendChild(clampArc);
+    konfG.appendChild(pill(460, 146, 210, 32, "4. Konfiks [ke-...-an]", { fill: "var(--v-surface)", stroke: "var(--v-accent)", ink: "var(--v-accent)", fontSize: 14, mono: true }));
+
+    rig.append(prefG, infG, sufG, konfG);
+    mk.drawPath(tl, clampArc, t0 + 0.35, 0.7);
+    mk.marchingDash(tl, prefArr, t0 + 0.5, t1 - 0.2, "6 5", 20);
+    mk.marchingDash(tl, sufArr, t0 + 0.5, t1 - 0.2, "6 5", 20);
+    mk.ambientFloat(tl, infG, t0 + 0.6, t1 - 0.3, 3);
+
+    return { svg };
+  }
+
+  // 35. kpts_morph_forge (ppu-02-01-p1 Segmen 2b 3 Syarat Peluluhan K-P-T-S)
+  function buildKptsMorphForge(opts, anim) {
+    const { tl, t0, t1, mk } = anim;
+    const svg = makeSvg("0 0 920 176", "sp-prop-svg sp-prop-wide");
+    const rig = el("g", { "data-part": "camera-rig" });
+    gsap.set(rig, { transformOrigin: "460px 88px" });
+    svg.appendChild(rig);
+
+    // Station 1: Syarat 1 - Huruf ke-2 VOKAL -> LULUH
+    const f1 = el("g", { "data-part": "forge-1" });
+    f1.appendChild(el("rect", { x: 18, y: 12, width: 282, height: 152, rx: 18, fill: "var(--v-surface-alt)", stroke: "var(--v-correct)", "stroke-width": 2.5 }));
+    f1.appendChild(el("text", { x: 159, y: 38, "text-anchor": "middle", "font-size": 13, "font-weight": 800, fill: "var(--v-correct)" }, "SYARAT 1 • HURUF KE-2 VOKAL"));
+    f1.appendChild(pill(80, 74, 84, 34, "meN-", { fill: "var(--v-surface)", stroke: "var(--v-accent)", ink: "var(--v-accent)", fontSize: 15, mono: true }));
+    f1.appendChild(pill(156, 74, 42, 34, "p", { fill: "var(--v-danger-bg)", stroke: "var(--v-danger)", ink: "var(--v-danger)", fontSize: 16, mono: true }));
+    f1.appendChild(pill(228, 74, 88, 34, "esona", { fill: "var(--v-surface)", stroke: "var(--v-correct)", ink: "var(--v-ink)", fontSize: 15, mono: true }));
+    f1.appendChild(el("circle", { cx: 156, cy: 74, r: 22, fill: "none", stroke: "var(--v-danger)", "stroke-width": 2, "stroke-dasharray": "4 4" }));
+    f1.appendChild(pill(159, 132, 210, 34, "LULUH → memesona", { fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", ink: "var(--v-correct)", fontSize: 14, mono: true }));
+
+    // Station 2: Syarat 2 - Gugus Konsonan + GEMBOK HIJAU
+    const f2 = el("g", { "data-part": "forge-2" });
+    f2.appendChild(el("rect", { x: 319, y: 12, width: 282, height: 152, rx: 18, fill: "var(--v-surface-alt)", stroke: "var(--v-accent)", "stroke-width": 2.5 }));
+    f2.appendChild(el("text", { x: 460, y: 38, "text-anchor": "middle", "font-size": 13, "font-weight": 800, fill: "var(--v-accent)" }, "SYARAT 2 • GUGUS KONSONAN"));
+    f2.appendChild(pill(372, 74, 76, 34, "meN-", { fill: "var(--v-surface)", stroke: "var(--v-accent)", ink: "var(--v-accent)", fontSize: 14, mono: true }));
+    f2.appendChild(pill(516, 74, 98, 34, "pr-oses", { fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", ink: "var(--v-correct)", fontSize: 14, mono: true }));
+    // Green Padlock icon positioned cleanly between meN- and pr-oses
+    const lockG = el("g");
+    lockG.appendChild(el("path", { d: "M432 66 V60 A6 6 0 0 1 444 60 V66", fill: "none", stroke: "var(--v-correct)", "stroke-width": 2.8, "stroke-linecap": "round" }));
+    lockG.appendChild(el("rect", { x: 428, y: 66, width: 20, height: 15, rx: 4, fill: "var(--v-correct)", stroke: "var(--v-surface)", "stroke-width": 1.6 }));
+    f2.appendChild(lockG);
+    f2.appendChild(pill(460, 132, 224, 34, "GEMBOK → memproses", { fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", ink: "var(--v-correct)", fontSize: 14, mono: true }));
+
+    // Station 3: Syarat 3 - Awalan per- PERISAI vs kata dasar pengaruh
+    const f3 = el("g", { "data-part": "forge-3" });
+    f3.appendChild(el("rect", { x: 620, y: 12, width: 282, height: 152, rx: 18, fill: "var(--v-surface-alt)", stroke: "var(--v-accent)", "stroke-width": 2.5 }));
+    f3.appendChild(el("text", { x: 761, y: 38, "text-anchor": "middle", "font-size": 13, "font-weight": 800, fill: "var(--v-accent)" }, "SYARAT 3 • PER- vs DASAR"));
+    // Shield icon
+    const shieldG = el("g");
+    shieldG.appendChild(el("path", { d: "M668 56 L688 64 V78 C688 90 668 97 668 97 C668 97 648 90 648 78 V64 Z", fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", "stroke-width": 2.6, "stroke-linejoin": "round" }));
+    shieldG.appendChild(el("text", { x: 668, y: 80, "text-anchor": "middle", "font-size": 11, "font-weight": 800, fill: "var(--v-accent)" }, "per-"));
+    f3.appendChild(shieldG);
+    f3.appendChild(pill(788, 76, 174, 32, "memperhatikan", { fill: "var(--v-surface)", stroke: "var(--v-accent)", ink: "var(--v-ink)", fontSize: 14, mono: true }));
+    f3.appendChild(pill(761, 132, 228, 34, "dasar → memengaruhi", { fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", ink: "var(--v-correct)", fontSize: 14, mono: true }));
+
+    rig.append(f1, f2, f3);
+    mk.ambientFloat(tl, lockG, t0 + 0.4, t1 - 0.3, 2.5);
+    mk.ambientFloat(tl, shieldG, t0 + 0.6, t1 - 0.3, 2.5);
+
+    return { svg };
+  }
+
+  // 36. action_direction_lab (ppu-02-01-p1 Segmen 2c -kan vs -i)
+  function buildActionDirectionLab(opts, anim) {
+    const { tl, t0, t1, mk } = anim;
+    const svg = makeSvg("0 0 920 176", "sp-prop-svg sp-prop-wide");
+    const rig = el("g", { "data-part": "camera-rig" });
+    gsap.set(rig, { transformOrigin: "460px 88px" });
+    svg.appendChild(rig);
+
+    // Left: -kan (Objek Bergerak)
+    const kanG = el("g", { "data-part": "dir-kan" });
+    kanG.appendChild(el("rect", { x: 24, y: 14, width: 416, height: 148, rx: 18, fill: "var(--v-surface-alt)", stroke: "var(--v-accent)", "stroke-width": 2.6 }));
+    kanG.appendChild(pill(148, 42, 208, 30, "-kan • OBJEK BERGERAK", { fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", ink: "var(--v-accent)", fontSize: 13 }));
+    const throwArc = el("path", { d: "M76 116 Q176 54 276 96", fill: "none", stroke: "var(--v-accent)", "stroke-width": 3.4, "stroke-linecap": "round" });
+    const movingObj = pill(318, 98, 128, 34, "batu / proyek", { fill: "var(--v-surface)", stroke: "var(--v-accent)", ink: "var(--v-ink)", fontSize: 13, mono: true });
+    kanG.append(throwArc, movingObj);
+    kanG.appendChild(el("text", { x: 232, y: 142, "text-anchor": "middle", "font-size": 14, "font-weight": 800, fill: "var(--v-ink)" }, "melemparkan • menugaskan proyek"));
+
+    // Right: -i (Sasaran Diam)
+    const iG = el("g", { "data-part": "dir-i" });
+    iG.appendChild(el("rect", { x: 480, y: 14, width: 416, height: 148, rx: 18, fill: "var(--v-surface-alt)", stroke: "var(--v-correct)", "stroke-width": 2.6 }));
+    iG.appendChild(pill(604, 42, 208, 30, "-i • SASARAN DIAM", { fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", ink: "var(--v-correct)", fontSize: 13 }));
+    const targetOuter = el("circle", { cx: 804, cy: 96, r: 26, fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", "stroke-width": 2.6 });
+    const targetInner = el("circle", { cx: 804, cy: 96, r: 12, fill: "var(--v-correct)" });
+    const aimArrow = el("path", { d: "M696 96 H766 M756 88 L766 96 L756 104", fill: "none", stroke: "var(--v-correct)", "stroke-width": 3.2, "stroke-linecap": "round" });
+    iG.append(aimArrow, targetOuter, targetInner);
+    iG.appendChild(pill(604, 96, 152, 34, "relawan ◎", { fill: "var(--v-surface)", stroke: "var(--v-correct)", ink: "var(--v-correct)", fontSize: 14, mono: true }));
+    iG.appendChild(el("text", { x: 688, y: 142, "text-anchor": "middle", "font-size": 14, "font-weight": 800, fill: "var(--v-correct)" }, "melempari • menugasi relawan"));
+
+    rig.append(kanG, iG);
+    mk.drawPath(tl, throwArc, t0 + 0.3, 0.65);
+    mk.marchingDash(tl, throwArc, t0 + 1.0, t1 - 0.2, "8 6", 24);
+    mk.marchingDash(tl, aimArrow, t0 + 0.4, t1 - 0.2, "8 6", 24);
+    mk.ambientFloat(tl, movingObj, t0 + 0.5, t1 - 0.3, 4);
+    mk.pulseHalo(tl, targetOuter, t0 + 1.2, 3);
+
+    return { svg };
+  }
+
+  // 37. surgery_workbench_affix (ppu-02-01-p1 Segmen 3 Multi-Defect Rail)
+  function buildSurgeryWorkbenchAffix(opts, anim) {
+    const { tl, t0, t1, mk, cues = {} } = anim;
+    const svg = makeSvg("0 0 920 128", "sp-prop-svg sp-prop-wide");
+    const rig = el("g", { "data-part": "camera-rig" });
+    gsap.set(rig, { transformOrigin: "460px 64px" });
+    svg.appendChild(rig);
+
+    const track = el("line", { x1: 110, y1: 68, x2: 810, y2: 68, stroke: "var(--v-border)", "stroke-width": 4, "stroke-linecap": "round" });
+    rig.appendChild(track);
+    mk.marchingDash(tl, track, t0 + 0.2, t1 - 0.2, "10 8", 26);
+
+    const stations = [
+      { id: "station-1", x: 160, wrong: "mempesona", right: "memesona", tag: "Cacat 1 • p luluh" },
+      { id: "station-2", x: 460, wrong: "mempengaruhi", right: "memengaruhi", tag: "Cacat 2 • bukan per-" },
+      { id: "station-3", x: 760, wrong: "menugaskan", right: "menugasi", tag: "Cacat 3 • -i sasaran" },
+    ];
+    const stationAt = [
+      cues.step1_at ?? (t0 + 2.5),
+      cues.step2_at ?? (t0 + 22.0),
+      cues.step3_at ?? (t0 + 40.0),
+    ];
+
+    stations.forEach((st, idx) => {
+      const g = el("g", { "data-part": st.id });
+      const card = el("rect", { x: st.x - 122, y: 18, width: 244, height: 84, rx: 14, fill: "var(--v-surface-alt)", stroke: "var(--v-border)", "stroke-width": 2.4 });
+      const tag = el("text", { x: st.x, y: 40, "text-anchor": "middle", "font-size": 12, "font-weight": 800, fill: "var(--v-muted)" }, st.tag);
+      const wrongTxt = el("text", { x: st.x, y: 74, "text-anchor": "middle", "font-size": 19, "font-weight": 800, class: "mono", fill: "var(--v-danger)" }, st.wrong);
+      const rightTxt = el("text", { x: st.x, y: 74, "text-anchor": "middle", "font-size": 20, "font-weight": 800, class: "mono", fill: "var(--v-correct)" }, `✓ ${st.right}`);
+      gsap.set(rightTxt, { autoAlpha: 0, y: -6 });
+      g.append(card, tag, wrongTxt, rightTxt);
+      rig.appendChild(g);
+
+      const fixAt = stationAt[idx];
+      tl.to(card, { stroke: "var(--v-danger)", duration: 0.25 }, Math.max(t0 + 0.3, fixAt - 1.5));
+      tl.to(wrongTxt, { autoAlpha: 0, y: 8, duration: 0.25 }, fixAt);
+      tl.to(rightTxt, { autoAlpha: 1, y: 0, duration: 0.35, ease: "back.out(1.7)" }, fixAt + 0.12);
+      tl.to(card, { stroke: "var(--v-correct)", fill: "var(--v-correct-bg)", duration: 0.3 }, fixAt + 0.12);
+    });
+
+    const scalpel = el("g", { "data-part": "sliding-scalpel" });
+    scalpel.appendChild(el("path", { d: "M-14 114 L0 94 L14 114 Z", fill: "var(--v-accent)", stroke: "var(--v-surface)", "stroke-width": 2 }));
+    scalpel.appendChild(el("circle", { cx: 0, cy: 118, r: 6, fill: "var(--v-correct)" }));
+    rig.appendChild(scalpel);
+    gsap.set(scalpel, { x: stations[0].x });
+    tl.to(scalpel, { x: stations[1].x, duration: 0.65, ease: "power2.inOut" }, Math.max(t0 + 0.5, stationAt[1] - 1.2));
+    tl.to(scalpel, { x: stations[2].x, duration: 0.65, ease: "power2.inOut" }, Math.max(t0 + 0.5, stationAt[2] - 1.2));
+    mk.ambientFloat(tl, scalpel, t0 + 0.4, t1 - 0.3, 2.5);
+
+    return { svg };
+  }
+
+  // 38. trap_meaning_duel (ppu-02-01-p1 Segmen 4 Radar Jebakan)
+  function buildTrapMeaningDuel(opts, anim) {
+    const { tl, t0, t1, mk } = anim;
+    const isPair2 = String(opts.pair_key || "").includes("2");
+    const svg = makeSvg("0 0 380 280", "sp-prop-svg");
+    const rig = el("g", { "data-part": "camera-rig" });
+    gsap.set(rig, { transformOrigin: "190px 140px" });
+    svg.appendChild(rig);
+
+    const frame = el("rect", { x: 24, y: 18, width: 332, height: 174, rx: 20, fill: "var(--v-surface-alt)", stroke: "var(--v-border)", "stroke-width": 2.4 });
+    rig.appendChild(frame);
+
+    const iconG = el("g", { "data-part": isPair2 ? "duel-kaji" : "duel-ubah" });
+    if (!isPair2) {
+      // Change arrow cycle for mengubah vs false rubah
+      const cycleArc = el("path", { d: "M138 112 A54 54 0 1 1 242 112", fill: "none", stroke: "var(--v-correct)", "stroke-width": 4, "stroke-linecap": "round" });
+      const head = el("path", { d: "M232 104 L242 114 L252 100", fill: "none", stroke: "var(--v-correct)", "stroke-width": 3.5, "stroke-linecap": "round" });
+      iconG.append(cycleArc, head);
+      iconG.appendChild(el("text", { x: 190, y: 122, "text-anchor": "middle", "font-size": 16, "font-weight": 800, class: "mono", fill: "var(--v-ink)" }, "ubah ≠ rubah"));
+      mk.drawPath(tl, cycleArc, t0 + 0.35, 0.7);
+    } else {
+      // Research magnifier (mengkaji) vs Book (mengaji)
+      const book = el("path", { d: "M108 82 H152 V146 H108 Z M152 82 H196 V146 H152 Z", fill: "var(--v-surface)", stroke: "var(--v-muted)", "stroke-width": 2.6, "stroke-linejoin": "round" });
+      const loupe = el("circle", { cx: 246, cy: 104, r: 22, fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", "stroke-width": 3 });
+      const handle = el("line", { x1: 262, y1: 120, x2: 278, y2: 136, stroke: "var(--v-correct)", "stroke-width": 3.5, "stroke-linecap": "round" });
+      iconG.append(book, loupe, handle);
+      iconG.appendChild(el("text", { x: 246, y: 109, "text-anchor": "middle", "font-size": 12, "font-weight": 800, fill: "var(--v-correct)" }, "RISET"));
+      mk.drawPath(tl, book, t0 + 0.35, 0.65);
+    }
+    rig.appendChild(iconG);
+
+    const badgeTop = pill(190, 224, 300, 32, opts.radar_top || (isPair2 ? "❌ mengaji / memerhatikan" : "❌ merubah / mensukseskan"), {
+      fill: "var(--v-danger-bg)", stroke: "var(--v-danger)", ink: "var(--v-danger)", fontSize: 14, mono: true, part: "duel-wrong",
+    });
+    const badgeBot = pill(190, 260, 300, 32, opts.radar_bot || (isPair2 ? "✅ mengkaji / memperhatikan" : "✅ mengubah / menyukseskan"), {
+      fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", ink: "var(--v-correct)", fontSize: 14, mono: true, part: "duel-right",
+    });
+    rig.append(badgeTop, badgeBot);
+    mk.ambientFloat(tl, iconG, t0 + 0.6, t1 - 0.3, 3);
+
+    return { svg };
+  }
+
+  // 39. survey_farm_quiz_scene (ppu-02-01-p1 Segmen 5 Kuis)
+  function buildSurveyFarmQuizScene(opts, anim) {
+    const { tl, t0, t1, mk, cues = {} } = anim;
+    const svg = makeSvg("0 0 404 486", "sp-prop-svg");
+    const c = cues || opts.cues || {};
+
+    svg.appendChild(el("rect", { x: 8, y: 8, width: 388, height: 470, rx: 22, fill: "var(--v-surface)", stroke: "var(--v-border)", "stroke-width": 2 }));
+    svg.appendChild(pill(202, 46, 336, 40, "Konteks Riset & Desa • 3 Titik Uji", { fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", ink: "var(--v-accent)", fontSize: 15 }));
+
+    // 1. Survey clipboard -> menyurvei
+    const survG = el("g", { "data-part": "quiz-survey" });
+    survG.appendChild(el("rect", { x: 26, y: 84, width: 352, height: 92, rx: 16, fill: "var(--v-surface-alt)", stroke: "var(--v-border)", "stroke-width": 2 }));
+    survG.appendChild(el("rect", { x: 54, y: 100, width: 46, height: 60, rx: 8, fill: "var(--v-surface)", stroke: "var(--v-accent)", "stroke-width": 2.5 }));
+    survG.appendChild(el("path", { d: "M64 124 L72 132 L88 114", fill: "none", stroke: "var(--v-correct)", "stroke-width": 3, "stroke-linecap": "round" }));
+    survG.appendChild(el("text", { x: 118, y: 136, "font-size": 14, "font-weight": 700, fill: "var(--v-muted)" }, "s + vokal → luluh"));
+    survG.appendChild(pill(302, 130, 128, 34, "menyurvei", { fill: "var(--v-surface)", stroke: "var(--v-accent)", ink: "var(--v-ink)", fontSize: 14, mono: true }));
+    svg.appendChild(survG);
+
+    // 2. Process gear + lock -> memproses
+    const procG = el("g", { "data-part": "quiz-process" });
+    procG.appendChild(el("rect", { x: 26, y: 188, width: 352, height: 92, rx: 16, fill: "var(--v-surface-alt)", stroke: "var(--v-border)", "stroke-width": 2 }));
+    const gear = el("circle", { cx: 77, cy: 234, r: 22, fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", "stroke-width": 3, "stroke-dasharray": "8 5" });
+    procG.appendChild(gear);
+    procG.appendChild(el("circle", { cx: 77, cy: 234, r: 8, fill: "var(--v-accent)" }));
+    procG.appendChild(el("text", { x: 118, y: 240, "font-size": 14, "font-weight": 700, fill: "var(--v-muted)" }, "gugus pr utuh"));
+    procG.appendChild(pill(302, 234, 128, 34, "memproses", { fill: "var(--v-surface)", stroke: "var(--v-accent)", ink: "var(--v-ink)", fontSize: 14, mono: true }));
+    svg.appendChild(procG);
+
+    // 3. Farm sprout + target -> menghadiahi
+    const farmG = el("g", { "data-part": "quiz-farm" });
+    farmG.appendChild(el("rect", { x: 26, y: 292, width: 352, height: 92, rx: 16, fill: "var(--v-surface-alt)", stroke: "var(--v-border)", "stroke-width": 2 }));
+    farmG.appendChild(el("path", { d: "M77 358 V324 M77 338 Q56 320 56 308 Q77 314 77 338 M77 332 Q98 314 98 302 Q77 308 77 332", fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", "stroke-width": 2.8, "stroke-linecap": "round" }));
+    farmG.appendChild(el("text", { x: 118, y: 342, "font-size": 14, "font-weight": 700, fill: "var(--v-muted)" }, "sasaran diam -i"));
+    farmG.appendChild(pill(302, 338, 128, 34, "menghadiahi", { fill: "var(--v-surface)", stroke: "var(--v-accent)", ink: "var(--v-ink)", fontSize: 14, mono: true }));
+    svg.appendChild(farmG);
+
+    const footBox = el("g", { "data-autofit": "1" });
+    footBox.appendChild(el("rect", { x: 26, y: 398, width: 352, height: 68, rx: 14, "data-autofit-rect": "1", fill: "var(--v-surface-alt)", stroke: "var(--v-border)", "stroke-width": 1.5 }));
+    footBox.appendChild(el("text", { x: 202, y: 426, "text-anchor": "middle", "font-size": 15, "font-weight": 700, fill: "var(--v-ink)" }, opts.left_footer_1 || "Bandingkan Opsi A vs Opsi B"));
+    footBox.appendChild(el("text", { x: 202, y: 450, "text-anchor": "middle", "font-size": 15, "font-weight": 800, fill: "var(--v-accent)" }, opts.left_footer_2 || "Uji peluluhan & -kan/-i!"));
+    svg.appendChild(footBox);
+
+    mk.marchingDash(tl, gear, t0 + 0.3, t1 - 0.2, "8 5", 18);
+    mk.revealSlide(tl, survG, t0 + 0.15, "left", 0.36);
+    mk.revealSlide(tl, procG, t0 + 0.3, "left", 0.36);
+    mk.revealSlide(tl, farmG, t0 + 0.45, "left", 0.36);
+    if (c.spot1_at) mk.highlightTarget(tl, survG, [procG, farmG], c.spot1_at, c.spot2_at || (c.spot1_at + 3.0), { tone: "correct", scale: 1.03 });
+    if (c.spot2_at) mk.highlightTarget(tl, procG, [survG, farmG], c.spot2_at, c.spot3_at || (c.spot2_at + 3.0), { tone: "correct", scale: 1.03 });
+    if (c.spot3_at) mk.highlightTarget(tl, farmG, [survG, procG], c.spot3_at, c.spot3_at + 3.4, { tone: "correct", scale: 1.03 });
+    mk.ambientFloat(tl, footBox, t0 + 0.9, t1 - 0.3, 2);
+
+    return { svg };
+  }
+
+  // 40. affix_hook_trio (ppu-02-01-p1 Segmen 1 Hook — pesona / proses / perhati)
+  function buildAffixHookTrio(opts, anim) {
+    const { tl, t0, t1, mk } = anim;
+    const svg = makeSvg("0 0 920 124", "sp-prop-svg sp-prop-wide");
+    const rig = el("g", { "data-part": "camera-rig" });
+    gsap.set(rig, { transformOrigin: "460px 62px" });
+    svg.appendChild(rig);
+
+    const rail = el("line", { x1: 80, y1: 112, x2: 840, y2: 112, stroke: "var(--v-border)", "stroke-width": 3, "stroke-linecap": "round" });
+    rig.appendChild(rail);
+    mk.marchingDash(tl, rail, t0 + 0.2, t1 - 0.2, "10 8", 24);
+
+    const cards = [
+      { id: "hook-1", x: 30, tag: "p + vokal → LULUH", word: "memesona", fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", ink: "var(--v-correct)" },
+      { id: "hook-2", x: 325, tag: "gugus pr → UTUH 🔒", word: "memproses", fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", ink: "var(--v-accent)" },
+      { id: "hook-3", x: 620, tag: "awalan per- → UTUH 🛡️", word: "memperhatikan", fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", ink: "var(--v-correct)" },
+    ];
+    cards.forEach((c, i) => {
+      const g = el("g", { "data-part": c.id });
+      g.appendChild(el("rect", { x: c.x, y: 12, width: 270, height: 88, rx: 16, fill: "var(--v-surface-alt)", stroke: c.stroke, "stroke-width": 2.6 }));
+      g.appendChild(pill(c.x + 135, 38, 220, 26, c.tag, { fill: c.fill, stroke: c.stroke, ink: c.ink, fontSize: 12.5 }));
+      g.appendChild(el("text", { x: c.x + 135, y: 79, "text-anchor": "middle", "font-size": 21, "font-weight": 800, class: "mono", fill: "var(--v-ink)" }, c.word));
+      rig.appendChild(g);
+      mk.revealSlide(tl, g, t0 + 0.1 + i * 0.25, "pop", 0.36);
+      mk.ambientFloat(tl, g, t0 + 0.8 + i * 0.2, t1 - 0.3, 2.5);
+    });
+    return { svg };
+  }
+
+  // 41. eyd_vowel_consonant_lens (pbm-01-03 Segmen 2b Kelas 3 & 4)
+  function buildEydVowelConsonantLens(opts, anim) {
+    const { tl, t0, t1, mk } = anim;
+    const svg = makeSvg("0 0 920 116", "sp-prop-svg sp-prop-wide");
+    const rig = el("g", { "data-part": "camera-rig" });
+    gsap.set(rig, { transformOrigin: "460px 58px" });
+    svg.appendChild(rig);
+
+    const g1 = el("g", { "data-part": "lens-vowel" });
+    g1.appendChild(el("rect", { x: 24, y: 10, width: 422, height: 96, rx: 16, fill: "var(--v-surface-alt)", stroke: "var(--v-accent)", "stroke-width": 2.6 }));
+    g1.appendChild(el("circle", { cx: 68, cy: 58, r: 22, fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", "stroke-width": 2.8 }));
+    g1.appendChild(el("line", { x1: 84, y1: 74, x2: 96, y2: 86, stroke: "var(--v-accent)", "stroke-width": 3.4, "stroke-linecap": "round" }));
+    g1.appendChild(el("text", { x: 68, y: 64, "text-anchor": "middle", "font-size": 15, "font-weight": 800, class: "mono", fill: "var(--v-accent)" }, "i/a/ie"));
+    g1.appendChild(pill(264, 38, 290, 28, "KELAS 3 • VOKAL JEBAKAN", { fill: "var(--v-surface)", stroke: "var(--v-accent)", ink: "var(--v-accent)", fontSize: 13 }));
+    g1.appendChild(el("text", { x: 264, y: 82, "text-anchor": "middle", "font-size": 17, "font-weight": 800, class: "mono", fill: "var(--v-ink)" }, "risiko • sekadar • karier"));
+
+    const g2 = el("g", { "data-part": "shield-cons" });
+    g2.appendChild(el("rect", { x: 474, y: 10, width: 422, height: 96, rx: 16, fill: "var(--v-surface-alt)", stroke: "var(--v-correct)", "stroke-width": 2.6 }));
+    g2.appendChild(el("path", { d: "M518 34 L540 42 V58 C540 72 518 82 518 82 C518 82 496 72 496 58 V42 Z", fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", "stroke-width": 2.6, "stroke-linejoin": "round" }));
+    g2.appendChild(el("text", { x: 518, y: 63, "text-anchor": "middle", "font-size": 13, "font-weight": 800, class: "mono", fill: "var(--v-correct)" }, "z•s"));
+    g2.appendChild(pill(714, 38, 290, 28, "KELAS 4 • KONSONAN SERAPAN", { fill: "var(--v-surface)", stroke: "var(--v-correct)", ink: "var(--v-correct)", fontSize: 13 }));
+    g2.appendChild(el("text", { x: 714, y: 82, "text-anchor": "middle", "font-size": 17, "font-weight": 800, class: "mono", fill: "var(--v-ink)" }, "izin • asas • kompleks"));
+
+    rig.append(g1, g2);
+    mk.revealSlide(tl, g1, t0 + 0.15, "left", 0.36);
+    mk.revealSlide(tl, g2, t0 + 0.35, "right", 0.36);
+    mk.ambientFloat(tl, g1, t0 + 0.7, t1 - 0.3, 2);
+    mk.ambientFloat(tl, g2, t0 + 0.9, t1 - 0.3, 2);
+    return { svg };
+  }
+
+  // 42. eyd_table_bridge (pbm-01-03 Segmen 2c — split_left bridge)
+  function buildEydTableBridge(opts, anim) {
+    const { tl, t0, t1, mk } = anim;
+    const svg = makeSvg("0 0 400 320", "sp-prop-svg");
+    const rig = el("g", { "data-part": "camera-rig" });
+    svg.appendChild(rig);
+
+    rig.appendChild(el("rect", { x: 18, y: 12, width: 364, height: 244, rx: 18, fill: "var(--v-surface)", stroke: "var(--v-accent)", "stroke-width": 2.6 }));
+    rig.appendChild(pill(200, 42, 310, 32, "PETA TABEL BAKU (4 KELAS)", { fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", ink: "var(--v-accent)", fontSize: 14 }));
+
+    const rows = [
+      { y: 84, lbl: "1. Akhiran -sis / -ik", ex: "analisis" },
+      { y: 128, lbl: "2. Bunyi f / v / p", ex: "aktivitas" },
+      { y: 172, lbl: "3. Vokal i / a / ie", ex: "risiko • sekadar" },
+      { y: 216, lbl: "4. Konsonan z / s / ks", ex: "izin • asas" },
+    ];
+    rows.forEach((r, i) => {
+      const rg = el("g", { "data-part": `tbl-row-${i + 1}` });
+      rg.appendChild(el("rect", { x: 34, y: r.y - 16, width: 332, height: 34, rx: 9, fill: "var(--v-surface-alt)", stroke: "var(--v-border)", "stroke-width": 1.6 }));
+      rg.appendChild(el("text", { x: 46, y: r.y + 6, "font-size": 14, "font-weight": 700, fill: "var(--v-ink)" }, r.lbl));
+      rg.appendChild(el("text", { x: 354, y: r.y + 6, "text-anchor": "end", "font-size": 14, "font-weight": 800, class: "mono", fill: "var(--v-correct)" }, r.ex));
+      rig.appendChild(rg);
+      mk.revealSlide(tl, rg, t0 + 0.25 + i * 0.2, "left", 0.34);
+    });
+
+    const arrow = el("path", { d: "M200 264 V290 M190 280 L200 292 L210 280", fill: "none", stroke: "var(--v-correct)", "stroke-width": 3.4, "stroke-linecap": "round" });
+    const bot = pill(200, 304, 286, 28, "62 Entri Lengkap di Tabel Bawah ↓", { fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", ink: "var(--v-correct)", fontSize: 13 });
+    rig.append(arrow, bot);
+    mk.marchingDash(tl, arrow, t0 + 0.5, t1 - 0.2, "5 4", 20);
+    mk.ambientFloat(tl, bot, t0 + 0.9, t1 - 0.2, 2.5);
+    return { svg };
+  }
+
+  // 43. affix_table_bridge (ppu-02-01-p1 Segmen 2d bridge)
+  function buildAffixTableBridge(opts, anim) {
+    const { tl, t0, t1, mk } = anim;
+    const svg = makeSvg("0 0 920 112", "sp-prop-svg sp-prop-wide");
+    const rig = el("g", { "data-part": "camera-rig" });
+    svg.appendChild(rig);
+
+    const rail = el("line", { x1: 90, y1: 88, x2: 830, y2: 88, stroke: "var(--v-border)", "stroke-width": 3, "stroke-linecap": "round" });
+    rig.appendChild(rail);
+    mk.marchingDash(tl, rail, t0 + 0.2, t1 - 0.2, "10 8", 24);
+
+    const pills = [
+      { id: "br-p1", cx: 125, txt: "1. Prefiks (Awalan)", c: "var(--v-accent)" },
+      { id: "br-p2", cx: 348, txt: "2. Infiks (Sisipan)", c: "var(--v-correct)" },
+      { id: "br-p3", cx: 572, txt: "3. Sufiks (-kan/-i)", c: "var(--v-accent)" },
+      { id: "br-p4", cx: 795, txt: "4. Konfiks (Apit)", c: "var(--v-correct)" },
+    ];
+    pills.forEach((p, i) => {
+      const g = pill(p.cx, 44, 198, 42, p.txt, { fill: "var(--v-surface-alt)", stroke: p.c, ink: "var(--v-ink)", fontSize: 14, part: p.id });
+      rig.appendChild(g);
+      mk.revealSlide(tl, g, t0 + 0.15 + i * 0.2, "pop", 0.34);
+      mk.ambientFloat(tl, g, t0 + 0.6 + i * 0.15, t1 - 0.2, 2);
+    });
+    return { svg };
+  }
+
+  // 44. napas_izin_radar (pbm-01-03 Segmen 4 Pair 2 — napas & izin)
+  function buildNapasIzinRadar(opts, anim) {
+    const { tl, t0, t1, mk } = anim;
+    const svg = makeSvg("0 0 380 280", "sp-prop-svg");
+    const rig = el("g", { "data-part": "camera-rig" });
+    gsap.set(rig, { transformOrigin: "190px 140px" });
+    svg.appendChild(rig);
+
+    rig.appendChild(el("rect", { x: 22, y: 16, width: 336, height: 178, rx: 20, fill: "var(--v-surface-alt)", stroke: "var(--v-accent)", "stroke-width": 2.4 }));
+    // Mountain peak + breath curve for napas
+    const peak = el("path", { d: "M58 148 L108 82 L144 122 L176 74 L216 148 Z", fill: "var(--v-surface)", stroke: "var(--v-accent)", "stroke-width": 2.8, "stroke-linejoin": "round" });
+    const breathArc = el("path", { d: "M72 62 Q132 42 194 62", fill: "none", stroke: "var(--v-correct)", "stroke-width": 3, "stroke-linecap": "round" });
+    // Permit stamp seal for izin
+    const seal = el("g", { "data-part": "right-fixed" });
+    seal.appendChild(el("circle", { cx: 284, cy: 108, r: 38, fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", "stroke-width": 3 }));
+    seal.appendChild(el("path", { d: "M268 108 L279 119 L302 95", fill: "none", stroke: "var(--v-correct)", "stroke-width": 4.2, "stroke-linecap": "round", "stroke-linejoin": "round" }));
+    seal.appendChild(el("text", { x: 284, y: 164, "text-anchor": "middle", "font-size": 14, "font-weight": 800, class: "mono", fill: "var(--v-correct)" }, "izin (Arab z)"));
+
+    const peakG = el("g", { "data-part": "left-broken" });
+    peakG.append(peak, breathArc);
+    peakG.appendChild(el("text", { x: 136, y: 170, "text-anchor": "middle", "font-size": 14, "font-weight": 800, class: "mono", fill: "var(--v-accent)" }, "napas (lama p)"));
+
+    rig.append(peakG, seal);
+    rig.appendChild(pill(190, 224, 290, 32, "❌ nafas / ijin", { fill: "var(--v-danger-bg)", stroke: "var(--v-danger)", ink: "var(--v-danger)", fontSize: 14, mono: true }));
+    rig.appendChild(pill(190, 260, 290, 32, "✅ napas / izin", { fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", ink: "var(--v-correct)", fontSize: 14, mono: true }));
+
+    mk.drawPath(tl, peak, t0 + 0.25, 0.7);
+    mk.marchingDash(tl, breathArc, t0 + 0.5, t1 - 0.2, "7 5", 22);
+    mk.ambientFloat(tl, seal, t0 + 0.6, t1 - 0.2, 3);
+    return { svg };
+  }
+
+  // 45. research_vs_recite_duel (ppu-02-01-p1 Segmen 4 Pair 2 — mengkaji vs mengaji & per-)
+  function buildResearchVsReciteDuel(opts, anim) {
+    const { tl, t0, t1, mk } = anim;
+    const svg = makeSvg("0 0 380 280", "sp-prop-svg");
+    const rig = el("g", { "data-part": "camera-rig" });
+    gsap.set(rig, { transformOrigin: "190px 140px" });
+    svg.appendChild(rig);
+
+    rig.appendChild(el("rect", { x: 22, y: 16, width: 336, height: 178, rx: 20, fill: "var(--v-surface-alt)", stroke: "var(--v-accent)", "stroke-width": 2.4 }));
+    // Book vs Research lens
+    const bookG = el("g", { "data-part": "left-broken" });
+    bookG.appendChild(el("path", { d: "M48 64 H94 V128 H48 Z M94 64 H140 V128 H94 Z", fill: "var(--v-surface)", stroke: "var(--v-muted)", "stroke-width": 2.6, "stroke-linejoin": "round" }));
+    bookG.appendChild(el("text", { x: 94, y: 152, "text-anchor": "middle", "font-size": 13, "font-weight": 800, class: "mono", fill: "var(--v-danger)" }, "mengaji ≠ riset"));
+
+    const resG = el("g", { "data-part": "right-fixed" });
+    resG.appendChild(el("circle", { cx: 244, cy: 84, r: 26, fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", "stroke-width": 3 }));
+    resG.appendChild(el("line", { x1: 263, y1: 103, x2: 280, y2: 120, stroke: "var(--v-correct)", "stroke-width": 3.5, "stroke-linecap": "round" }));
+    resG.appendChild(el("text", { x: 244, y: 89, "text-anchor": "middle", "font-size": 12, "font-weight": 800, fill: "var(--v-correct)" }, "RISET"));
+    // Per- shield next to it
+    resG.appendChild(el("path", { d: "M314 66 L336 74 V90 C336 102 314 112 314 112 C314 112 292 102 292 90 V74 Z", fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", "stroke-width": 2.5 }));
+    resG.appendChild(el("text", { x: 314, y: 92, "text-anchor": "middle", "font-size": 11, "font-weight": 800, fill: "var(--v-accent)" }, "per-"));
+    resG.appendChild(el("text", { x: 264, y: 152, "text-anchor": "middle", "font-size": 13, "font-weight": 800, class: "mono", fill: "var(--v-correct)" }, "mengkaji • per-"));
+
+    rig.append(bookG, resG);
+    rig.appendChild(pill(190, 224, 304, 32, "❌ mengaji / memerhatikan", { fill: "var(--v-danger-bg)", stroke: "var(--v-danger)", ink: "var(--v-danger)", fontSize: 13.5, mono: true }));
+    rig.appendChild(pill(190, 260, 304, 32, "✅ mengkaji / memperhatikan", { fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", ink: "var(--v-correct)", fontSize: 13.5, mono: true }));
+
+    mk.ambientFloat(tl, resG, t0 + 0.4, t1 - 0.2, 3);
+    return { svg };
+  }
+
+  // 46. checklist_shield_radar (Segmen 4 Summary Rekap — zero KLAIM EKSTREM!)
+  function buildChecklistShieldRadar(opts, anim) {
+    const { tl, t0, t1, mk } = anim;
+    const svg = makeSvg("0 0 420 260", "sp-prop-svg");
+    const rig = el("g", { "data-part": "camera-rig" });
+    svg.appendChild(rig);
+
+    const shield = el("path", {
+      d: "M210 24 L318 56 V126 C318 184 210 226 210 226 C210 226 102 184 102 126 V56 Z",
+      fill: "var(--v-surface-alt)", stroke: "var(--v-accent)", "stroke-width": 3, "stroke-linejoin": "round",
+    });
+    const check = el("path", {
+      d: "M166 126 L196 156 L256 92",
+      fill: "none", stroke: "var(--v-correct)", "stroke-width": 7, "stroke-linecap": "round", "stroke-linejoin": "round",
+    });
+    const badge = pill(210, 232, 324, 38, opts.stamp || "✓ LOLOS RADAR JEBAKAN", {
+      fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", ink: "var(--v-correct)", fontSize: 15,
+    });
+
+    rig.append(shield, check, badge);
+    mk.drawPath(tl, shield, t0 + 0.15, 0.55);
+    mk.drawPath(tl, check, t0 + 0.5, 0.45);
+    mk.ambientFloat(tl, rig, t0 + 0.8, t1 - 0.2, 2.8);
+    return { svg };
+  }
+
   const builders = {
     cafe_neon_scene: buildCafeNeonScene,
     cracking_bridge: buildCrackingBridge,
@@ -1419,6 +2262,24 @@
     chain_cause_effect: buildChainCauseEffect,
     step_stairs_climb: buildStepStairsClimb,
     quiz_context_badge: buildQuizContextBadge,
+    ear_vs_eye_trap: buildEarVsEyeTrap,
+    eyd_four_pillars: buildEydFourPillars,
+    proofread_workbench: buildProofreadWorkbench,
+    contrast_radar_lens: buildContrastRadarLens,
+    medical_quiz_scene: buildMedicalQuizScene,
+    affix_position_map: buildAffixPositionMap,
+    kpts_morph_forge: buildKptsMorphForge,
+    action_direction_lab: buildActionDirectionLab,
+    surgery_workbench_affix: buildSurgeryWorkbenchAffix,
+    trap_meaning_duel: buildTrapMeaningDuel,
+    survey_farm_quiz_scene: buildSurveyFarmQuizScene,
+    affix_hook_trio: buildAffixHookTrio,
+    eyd_vowel_consonant_lens: buildEydVowelConsonantLens,
+    eyd_table_bridge: buildEydTableBridge,
+    affix_table_bridge: buildAffixTableBridge,
+    napas_izin_radar: buildNapasIzinRadar,
+    research_vs_recite_duel: buildResearchVsReciteDuel,
+    checklist_shield_radar: buildChecklistShieldRadar,
   };
 
   function renderProp(propName, opts, anim) {

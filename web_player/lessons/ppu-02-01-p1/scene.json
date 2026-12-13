@@ -1,0 +1,2397 @@
+{
+  "episode_id": "ppu-02-01-p1",
+  "subbab_id": "ppu-02-01",
+  "subtes": "PPU",
+  "judul": "Afiksasi (Bag. 1: Peluluhan K-P-T-S & Pembeda Akhiran -kan vs -i)",
+  "voice": "Sulafat",
+  "teaching_mode": "POLA_B_RULE_MATRIX",
+  "companion_sheet": "TABLE_IMBUHAN",
+  "choreography_version": "v7",
+  "director_mode": "stage_payload_v7",
+  "duration_sec": 335.014,
+  "preview_only": false,
+  "badge_text": "PPU • Afiksasi",
+  "quiz_pause": {
+    "start": 299.862,
+    "end": 304.362,
+    "answer_start": 304.362,
+    "duration_sec": 4.5
+  },
+  "scenes": [
+    {
+      "id": "scene-babak-1a",
+      "template": "syntax_blocks",
+      "start": 0.0,
+      "end": 18.686,
+      "module": "A",
+      "data": {
+        "editorial_v7": true,
+        "editorial_v8": true,
+        "primitive": "morph_split",
+        "title": "Mengapa P Luluh, Utuh, atau Tetap?",
+        "badge": "BABAK 1 • KONTRAS AFIKSASI",
+        "svg_prop": "affix_hook_trio",
+        "svg_highlights": [
+          {
+            "part": "hook-1",
+            "at": 2.0,
+            "end": 4.427,
+            "tone": "correct",
+            "scale": 1.04
+          },
+          {
+            "part": "hook-2",
+            "at": 4.577,
+            "end": 7.219,
+            "tone": "accent",
+            "scale": 1.04
+          },
+          {
+            "part": "hook-3",
+            "at": 7.369,
+            "end": 18.436,
+            "tone": "correct",
+            "scale": 1.04
+          }
+        ],
+        "morph_parts": [
+          {
+            "id": "h1",
+            "prefix": "meN-",
+            "stem_head": "p",
+            "trigger_vowel": "e",
+            "stem_tail": "sona",
+            "result": "memesona",
+            "mode": "morph_melt",
+            "pill": "p + e → luluh",
+            "sync_phrase": "pesona berubah",
+            "at": 2.0,
+            "focus_end": 4.427
+          },
+          {
+            "id": "h2",
+            "prefix": "meN-",
+            "stem_head": "pr",
+            "trigger_vowel": "o",
+            "stem_tail": "ses",
+            "result": "memproses",
+            "mode": "lock_cluster",
+            "pill": "pr- rangkap → utuh",
+            "sync_phrase": "proses tetap",
+            "at": 4.577,
+            "focus_end": 7.219
+          },
+          {
+            "id": "h3",
+            "prefix": "meN-",
+            "affix_mid": "per-",
+            "stem_tail": "hati + -kan",
+            "result": "memperhatikan",
+            "mode": "keep_per",
+            "pill": "awalan per- → utuh",
+            "sync_phrase": "perhati menjadi",
+            "at": 7.369,
+            "focus_end": 18.436
+          }
+        ],
+        "rows": [
+          {
+            "tokens": [
+              {
+                "text": "meN-",
+                "role": "AFIKS",
+                "tone": "affix"
+              },
+              {
+                "text": "pesona",
+                "role": "DASAR",
+                "tone": "neutral"
+              },
+              {
+                "text": "memesona",
+                "role": "HASIL",
+                "tone": "correct"
+              }
+            ],
+            "has_result": true,
+            "meaning": "p + e → luluh",
+            "at": 2.0,
+            "focus_end": 4.427
+          },
+          {
+            "tokens": [
+              {
+                "text": "meN-",
+                "role": "AFIKS",
+                "tone": "affix"
+              },
+              {
+                "text": "proses",
+                "role": "DASAR",
+                "tone": "neutral"
+              },
+              {
+                "text": "memproses",
+                "role": "HASIL",
+                "tone": "correct"
+              }
+            ],
+            "has_result": true,
+            "meaning": "pr- rangkap → utuh",
+            "at": 4.577,
+            "focus_end": 7.219
+          },
+          {
+            "tokens": [
+              {
+                "text": "meN-",
+                "role": "AFIKS",
+                "tone": "affix"
+              },
+              {
+                "text": "hati + -kan",
+                "role": "DASAR",
+                "tone": "neutral"
+              },
+              {
+                "text": "memperhatikan",
+                "role": "HASIL",
+                "tone": "correct"
+              }
+            ],
+            "has_result": true,
+            "meaning": "awalan per- → utuh",
+            "at": 7.369,
+            "focus_end": 18.436
+          }
+        ],
+        "actions": [
+          {
+            "type": "morph_reveal",
+            "at": 2.0,
+            "target": "h1"
+          },
+          {
+            "type": "morph_reveal",
+            "at": 4.577,
+            "target": "h2"
+          },
+          {
+            "type": "morph_reveal",
+            "at": 7.369,
+            "target": "h3"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 10.056,
+            "word": "ini"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 12.743,
+            "word": "kuasai"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 14.243,
+            "word": "beserta"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 15.785,
+            "word": "sekarang!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-babak-1b",
+      "template": "rule_transform_lab",
+      "start": 18.686,
+      "end": 47.435,
+      "module": "A",
+      "data": {
+        "editorial_v7": true,
+        "editorial_v8": true,
+        "primitive": "taxonomy_tree",
+        "title": "Peta 4 Golongan Afiks Bahasa Indonesia",
+        "badge": "BABAK 1 • PETA 4 GOLONGAN AFIKS",
+        "svg_prop": "affix_position_map",
+        "svg_highlights": [
+          {
+            "part": "pos-prefiks",
+            "at": 21.66,
+            "end": 25.301,
+            "tone": "accent",
+            "scale": 1.06
+          },
+          {
+            "part": "pos-infiks",
+            "at": 25.451,
+            "end": 29.592,
+            "tone": "accent",
+            "scale": 1.06
+          },
+          {
+            "part": "pos-sufiks",
+            "at": 29.742,
+            "end": 33.217,
+            "tone": "accent",
+            "scale": 1.06
+          },
+          {
+            "part": "pos-konfiks",
+            "at": 33.367,
+            "end": 47.185,
+            "tone": "accent",
+            "scale": 1.06
+          }
+        ],
+        "branches": [
+          {
+            "id": "g1",
+            "tag": "1. Prefiks (Awalan)",
+            "label": "meN-, ber-, ter-, di-, peN- (Fokus Bag. 1)",
+            "example": "pesona → memesona",
+            "at": 21.66,
+            "svg_part": "pos-prefiks",
+            "focus_end": 25.301
+          },
+          {
+            "id": "g2",
+            "tag": "2. Infiks (Sisipan)",
+            "label": "-el-, -em-, -er-, -in- (di tengah dasar)",
+            "example": "gembung → gelembung",
+            "at": 25.451,
+            "svg_part": "pos-infiks",
+            "focus_end": 29.592
+          },
+          {
+            "id": "g3",
+            "tag": "3. Sufiks (Akhiran)",
+            "label": "-kan, -i, -an, -nya (Fokus Bag. 1)",
+            "example": "menugasi vs menugaskan",
+            "at": 29.742,
+            "svg_part": "pos-sufiks",
+            "focus_end": 33.217
+          },
+          {
+            "id": "g4",
+            "tag": "4. Konfiks (Apit)",
+            "label": "ke-an, peN-an, per-an (Fokus Bag. 2–3)",
+            "example": "keadilan, perhatian",
+            "at": 33.367,
+            "svg_part": "pos-konfiks",
+            "focus_end": 47.185
+          }
+        ],
+        "rows": [
+          {
+            "id": "g1",
+            "tag": "1. Prefiks (Awalan)",
+            "label": "meN-, ber-, ter-, di-, peN- (Fokus Bag. 1)",
+            "at": 21.66,
+            "focus_end": 25.301,
+            "blocks": [
+              {
+                "text": "pesona → memesona",
+                "tone": "correct"
+              }
+            ]
+          },
+          {
+            "id": "g2",
+            "tag": "2. Infiks (Sisipan)",
+            "label": "-el-, -em-, -er-, -in- (di tengah dasar)",
+            "at": 25.451,
+            "focus_end": 29.592,
+            "blocks": [
+              {
+                "text": "gembung → gelembung",
+                "tone": "correct"
+              }
+            ]
+          },
+          {
+            "id": "g3",
+            "tag": "3. Sufiks (Akhiran)",
+            "label": "-kan, -i, -an, -nya (Fokus Bag. 1)",
+            "at": 29.742,
+            "focus_end": 33.217,
+            "blocks": [
+              {
+                "text": "menugasi vs menugaskan",
+                "tone": "correct"
+              }
+            ]
+          },
+          {
+            "id": "g4",
+            "tag": "4. Konfiks (Apit)",
+            "label": "ke-an, peN-an, per-an (Fokus Bag. 2–3)",
+            "at": 33.367,
+            "focus_end": 47.185,
+            "blocks": [
+              {
+                "text": "keadilan, perhatian",
+                "tone": "correct"
+              }
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "type": "word_spotlight",
+            "at": 20.222,
+            "word": "golongan"
+          },
+          {
+            "type": "branch_focus",
+            "at": 21.66,
+            "target": "g1"
+          },
+          {
+            "type": "svg_spotlight",
+            "at": 21.66,
+            "target": "pos-prefiks"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 23.472,
+            "word": "seperti"
+          },
+          {
+            "type": "branch_focus",
+            "at": 25.451,
+            "target": "g2"
+          },
+          {
+            "type": "svg_spotlight",
+            "at": 25.451,
+            "target": "pos-infiks"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 27.805,
+            "word": "el"
+          },
+          {
+            "type": "branch_focus",
+            "at": 29.742,
+            "target": "g3"
+          },
+          {
+            "type": "svg_spotlight",
+            "at": 29.742,
+            "target": "pos-sufiks"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 31.701,
+            "word": "kan"
+          },
+          {
+            "type": "branch_focus",
+            "at": 33.367,
+            "target": "g4"
+          },
+          {
+            "type": "svg_spotlight",
+            "at": 33.367,
+            "target": "pos-konfiks"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 35.159,
+            "word": "seperti"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 36.825,
+            "word": "per"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 38.659,
+            "word": "ini"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 40.429,
+            "word": "serta"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 42.2,
+            "word": "konfiks"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 44.033,
+            "word": "pada"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 45.262,
+            "word": "tiga."
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-babak-1c",
+      "template": "syntax_blocks",
+      "start": 47.435,
+      "end": 79.329,
+      "module": "A",
+      "data": {
+        "editorial_v7": true,
+        "editorial_v8": true,
+        "primitive": "morph_split",
+        "title": "3 Syarat K-P-T-S & Tes -kan vs -i",
+        "badge": "BABAK 1 • BENGKEL PELULUHAN K-P-T-S",
+        "svg_prop": "kpts_morph_forge",
+        "svg_highlights": [
+          {
+            "part": "forge-1",
+            "at": 52.804,
+            "end": 60.486,
+            "tone": "correct",
+            "scale": 1.05
+          },
+          {
+            "part": "forge-2",
+            "at": 60.636,
+            "end": 68.382,
+            "tone": "accent",
+            "scale": 1.05
+          },
+          {
+            "part": "forge-3",
+            "at": 68.532,
+            "end": 79.079,
+            "tone": "accent",
+            "scale": 1.05
+          }
+        ],
+        "morph_parts": [
+          {
+            "id": "s1",
+            "prefix": "meN-",
+            "stem_head": "p",
+            "trigger_vowel": "e",
+            "stem_tail": "ngaruh + -i",
+            "result": "memengaruhi",
+            "mode": "morph_melt",
+            "pill": "1. Huruf ke-2 Vokal → Luluh",
+            "sync_phrase": "Syarat pertama",
+            "at": 52.804,
+            "focus_end": 60.486
+          },
+          {
+            "id": "s2",
+            "prefix": "meN-",
+            "stem_head": "pr",
+            "trigger_vowel": "o",
+            "stem_tail": "ses",
+            "result": "memproses",
+            "mode": "lock_cluster",
+            "pill": "2. Gugus Konsonan → Utuh",
+            "sync_phrase": "Syarat kedua",
+            "at": 60.636,
+            "focus_end": 68.382
+          },
+          {
+            "id": "s3",
+            "prefix": "meN-",
+            "affix_mid": "per-",
+            "stem_tail": "hati + -kan",
+            "result": "memperhatikan",
+            "mode": "keep_per",
+            "pill": "3. Awalan per- → Utuh",
+            "sync_phrase": "Syarat ketiga",
+            "at": 68.532,
+            "focus_end": 79.079
+          }
+        ],
+        "rows": [
+          {
+            "tokens": [
+              {
+                "text": "meN-",
+                "role": "AFIKS",
+                "tone": "affix"
+              },
+              {
+                "text": "pengaruh + -i",
+                "role": "DASAR",
+                "tone": "neutral"
+              },
+              {
+                "text": "memengaruhi",
+                "role": "HASIL",
+                "tone": "correct"
+              }
+            ],
+            "has_result": true,
+            "meaning": "1. Huruf ke-2 Vokal → Luluh",
+            "at": 52.804,
+            "focus_end": 60.486
+          },
+          {
+            "tokens": [
+              {
+                "text": "meN-",
+                "role": "AFIKS",
+                "tone": "affix"
+              },
+              {
+                "text": "proses",
+                "role": "DASAR",
+                "tone": "neutral"
+              },
+              {
+                "text": "memproses",
+                "role": "HASIL",
+                "tone": "correct"
+              }
+            ],
+            "has_result": true,
+            "meaning": "2. Gugus Konsonan → Utuh",
+            "at": 60.636,
+            "focus_end": 68.382
+          },
+          {
+            "tokens": [
+              {
+                "text": "meN-",
+                "role": "AFIKS",
+                "tone": "affix"
+              },
+              {
+                "text": "hati + -kan",
+                "role": "DASAR",
+                "tone": "neutral"
+              },
+              {
+                "text": "memperhatikan",
+                "role": "HASIL",
+                "tone": "correct"
+              }
+            ],
+            "has_result": true,
+            "meaning": "3. Awalan per- → Utuh",
+            "at": 68.532,
+            "focus_end": 79.079
+          }
+        ],
+        "actions": [
+          {
+            "type": "word_spotlight",
+            "at": 50.283,
+            "word": "pe,"
+          },
+          {
+            "type": "morph_step",
+            "at": 52.804,
+            "target": "s1"
+          },
+          {
+            "type": "svg_spotlight",
+            "at": 52.804,
+            "target": "forge-1"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 54.741,
+            "word": "kata"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 56.658,
+            "word": "pertamanya"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 58.324,
+            "word": "pesona"
+          },
+          {
+            "type": "morph_step",
+            "at": 60.636,
+            "target": "s2"
+          },
+          {
+            "type": "svg_spotlight",
+            "at": 60.636,
+            "target": "forge-2"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 62.699,
+            "word": "konsonan"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 64.615,
+            "word": "pada"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 66.594,
+            "word": "menjadi"
+          },
+          {
+            "type": "morph_step",
+            "at": 68.532,
+            "target": "s3"
+          },
+          {
+            "type": "svg_spotlight",
+            "at": 68.532,
+            "target": "forge-3"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 71.323,
+            "word": "memperhatikan"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 73.532,
+            "word": "imbuhan,"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 76.219,
+            "word": "luluh"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 77.699,
+            "word": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-babak-1d",
+      "template": "story_flow",
+      "start": 79.329,
+      "end": 98.203,
+      "module": "A",
+      "data": {
+        "editorial_v8": true,
+        "layout": "top_bottom",
+        "title": "3 Syarat K-P-T-S & Tes -kan vs -i",
+        "badge": "BABAK 1 • ARAH GERAK -KAN VS -I",
+        "svg_prop": "action_direction_lab",
+        "svg_highlights": [
+          {
+            "part": "dir-kan",
+            "at": 85.739,
+            "end": 92.935,
+            "tone": "accent",
+            "scale": 1.05
+          },
+          {
+            "part": "dir-i",
+            "at": 93.135,
+            "end": 97.953,
+            "tone": "correct",
+            "scale": 1.05
+          }
+        ],
+        "cards": [
+          {
+            "tag": "-kan",
+            "title": "Objek BERGERAK",
+            "text": "melemparkan batu • menugaskan proyek",
+            "tone": "accent",
+            "at": 85.739,
+            "focus_end": 92.935
+          },
+          {
+            "tag": "-i",
+            "title": "Sasaran DIAM",
+            "text": "melempari jendela • menugasi relawan",
+            "tone": "correct",
+            "at": 93.135,
+            "focus_end": 97.953
+          }
+        ],
+        "card_spotlights": [
+          {
+            "idx": 0,
+            "at": 85.739,
+            "end": 92.935,
+            "tone": "accent"
+          },
+          {
+            "idx": 1,
+            "at": 93.135,
+            "end": 97.953,
+            "tone": "correct"
+          }
+        ],
+        "actions": [
+          {
+            "type": "word_spotlight",
+            "at": 80.885,
+            "word": "akhiran"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 82.427,
+            "word": "arah"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 84.031,
+            "word": "Akhiran"
+          },
+          {
+            "type": "card_focus",
+            "at": 85.739,
+            "target": "-kan"
+          },
+          {
+            "type": "svg_spotlight",
+            "at": 85.739,
+            "target": "dir-kan"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 87.781,
+            "word": "lain,"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 89.614,
+            "word": "proyek."
+          },
+          {
+            "type": "word_spotlight",
+            "at": 91.489,
+            "word": "akhiran"
+          },
+          {
+            "type": "card_focus",
+            "at": 93.135,
+            "target": "-i"
+          },
+          {
+            "type": "svg_spotlight",
+            "at": 93.135,
+            "target": "dir-i"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 95.551,
+            "word": "menugasi"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-babak-1e",
+      "template": "rule_transform_lab",
+      "start": 98.203,
+      "end": 106.494,
+      "module": "A",
+      "data": {
+        "editorial_v7": true,
+        "editorial_v8": true,
+        "primitive": "taxonomy_tree",
+        "title": "Peta Lengkap 4 Golongan Afiks",
+        "badge": "BABAK 1 • JEMBATAN TABEL",
+        "svg_prop": "affix_table_bridge",
+        "branches": [
+          {
+            "id": "b1",
+            "tag": "1. Prefiks",
+            "label": "meN- • ber- • ter- • peN-",
+            "example": "memproses",
+            "at": 100.322,
+            "focus_end": 101.197
+          },
+          {
+            "id": "b2",
+            "tag": "2. Infiks",
+            "label": "-el- • -em- • -er-",
+            "example": "gelembung",
+            "at": 101.197,
+            "focus_end": 101.884
+          },
+          {
+            "id": "b3",
+            "tag": "3. Sufiks",
+            "label": "-kan (gerak) vs -i (diam)",
+            "example": "menugasi",
+            "at": 101.884,
+            "focus_end": 102.488
+          },
+          {
+            "id": "b4",
+            "tag": "4. Konfiks",
+            "label": "ke-an • peN-an • per-an",
+            "example": "kesejahteraan",
+            "at": 102.488,
+            "focus_end": 106.244
+          }
+        ],
+        "rows": [
+          {
+            "id": "b1",
+            "tag": "1. Prefiks",
+            "label": "meN- • ber- • ter- • peN-",
+            "at": 100.322,
+            "focus_end": 101.197,
+            "blocks": [
+              {
+                "text": "memproses",
+                "tone": "correct"
+              }
+            ]
+          },
+          {
+            "id": "b2",
+            "tag": "2. Infiks",
+            "label": "-el- • -em- • -er-",
+            "at": 101.197,
+            "focus_end": 101.884,
+            "blocks": [
+              {
+                "text": "gelembung",
+                "tone": "correct"
+              }
+            ]
+          },
+          {
+            "id": "b3",
+            "tag": "3. Sufiks",
+            "label": "-kan (gerak) vs -i (diam)",
+            "at": 101.884,
+            "focus_end": 102.488,
+            "blocks": [
+              {
+                "text": "menugasi",
+                "tone": "correct"
+              }
+            ]
+          },
+          {
+            "id": "b4",
+            "tag": "4. Konfiks",
+            "label": "ke-an • peN-an • per-an",
+            "at": 102.488,
+            "focus_end": 106.244,
+            "blocks": [
+              {
+                "text": "kesejahteraan",
+                "tone": "correct"
+              }
+            ]
+          }
+        ],
+        "table_bridge_hint": "Lengkap di Tabel Bawah ↓",
+        "cues": {
+          "bridge_at": 105.196
+        },
+        "actions": [
+          {
+            "type": "branch_focus",
+            "at": 100.322,
+            "target": "b1"
+          },
+          {
+            "type": "branch_focus",
+            "at": 101.197,
+            "target": "b2"
+          },
+          {
+            "type": "branch_focus",
+            "at": 101.884,
+            "target": "b3"
+          },
+          {
+            "type": "branch_focus",
+            "at": 102.488,
+            "target": "b4"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 103.801,
+            "word": "sudah"
+          },
+          {
+            "type": "bridge_hint",
+            "at": 105.196,
+            "target": "companion_table"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chapter-2",
+      "template": "chapter_stinger",
+      "start": 106.494,
+      "end": 108.994,
+      "module": "A",
+      "data": {
+        "modul_label": "BABAK 02",
+        "title": "02 • Bedah Kalimat Multi-Cacat"
+      }
+    },
+    {
+      "id": "scene-babak-2",
+      "template": "sentence_surgery",
+      "start": 108.994,
+      "end": 194.468,
+      "module": "A",
+      "data": {
+        "editorial_v7": true,
+        "editorial_v8": true,
+        "primitive": "sentence_surgery",
+        "title": "Bedah Kalimat Multi-Cacat (3 Imbuhan)",
+        "badge": "BABAK 2 • BEDAH KALIMAT",
+        "svg_prop": "surgery_workbench_affix",
+        "svg_highlights": [
+          {
+            "part": "station-1",
+            "at": 126.043,
+            "end": 150.695,
+            "tone": "correct",
+            "scale": 1.05
+          },
+          {
+            "part": "station-2",
+            "at": 150.895,
+            "end": 168.528,
+            "tone": "correct",
+            "scale": 1.05
+          },
+          {
+            "part": "station-3",
+            "at": 168.728,
+            "end": 194.168,
+            "tone": "correct",
+            "scale": 1.05
+          }
+        ],
+        "cues": {
+          "step1_at": 146.871,
+          "step2_at": 165.735,
+          "step3_at": 181.859
+        },
+        "sentence": "Pemandangan alam yang mempesona tidak mempengaruhi niat panitia saat menugaskan relawan menuju posko.",
+        "read_words": [
+          {
+            "word": "Pemandangan",
+            "start": 114.268,
+            "end": 114.743
+          },
+          {
+            "word": "alam",
+            "start": 114.663,
+            "end": 115.139
+          },
+          {
+            "word": "yang",
+            "start": 115.059,
+            "end": 115.264
+          },
+          {
+            "word": "mempesona",
+            "start": 115.184,
+            "end": 115.91
+          },
+          {
+            "word": "tidak",
+            "start": 115.83,
+            "end": 116.264
+          },
+          {
+            "word": "mempengaruhi",
+            "start": 116.184,
+            "end": 116.827
+          },
+          {
+            "word": "niat",
+            "start": 116.747,
+            "end": 117.035
+          },
+          {
+            "word": "panitia",
+            "start": 116.955,
+            "end": 117.556
+          },
+          {
+            "word": "saat",
+            "start": 117.476,
+            "end": 117.764
+          },
+          {
+            "word": "menugaskan",
+            "start": 117.684,
+            "end": 118.389
+          },
+          {
+            "word": "relawan",
+            "start": 118.309,
+            "end": 118.743
+          },
+          {
+            "word": "menuju",
+            "start": 118.663,
+            "end": 119.014
+          },
+          {
+            "word": "posko.",
+            "start": 118.934,
+            "end": 119.556
+          },
+          {
+            "word": "Sekilas",
+            "start": 120.205,
+            "end": 120.597
+          },
+          {
+            "word": "kalimat",
+            "start": 120.517,
+            "end": 120.951
+          }
+        ],
+        "segments": [
+          {
+            "text": "Pemandangan alam yang"
+          },
+          {
+            "text": "mempesona",
+            "id": "def_1",
+            "wrong": "mempesona",
+            "right": "memesona",
+            "bad_part": "p",
+            "good_part": "",
+            "action_type": "morph_melt",
+            "pill": "p + e → luluh"
+          },
+          {
+            "text": "tidak"
+          },
+          {
+            "text": "mempengaruhi",
+            "id": "def_2",
+            "wrong": "mempengaruhi",
+            "right": "memengaruhi",
+            "bad_part": "p",
+            "good_part": "",
+            "action_type": "morph_melt",
+            "pill": "Dasar pengaruh → luluh"
+          },
+          {
+            "text": "niat panitia saat"
+          },
+          {
+            "text": "menugaskan",
+            "id": "def_3",
+            "wrong": "menugaskan",
+            "right": "menugasi",
+            "bad_part": "kan",
+            "good_part": "i",
+            "action_type": "replace_suffix",
+            "pill": "Relawan = sasaran diam → -i"
+          },
+          {
+            "text": "relawan menuju posko."
+          }
+        ],
+        "actions": [
+          {
+            "type": "word_spotlight",
+            "at": 111.529,
+            "word": "memuat"
+          },
+          {
+            "type": "phrase_reveal",
+            "at": 114.238
+          },
+          {
+            "type": "word_spotlight",
+            "at": 115.8,
+            "word": "tidak"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 117.446,
+            "word": "saat"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 120.175,
+            "word": "Sekilas"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 121.445,
+            "word": "wajar,"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 123.195,
+            "word": "kata"
+          },
+          {
+            "type": "focus_defect",
+            "target": "def_1",
+            "at": 126.043,
+            "note": "Fokus: mempesona",
+            "tag": "SOROT CACAT",
+            "tone": "danger"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 128.633,
+            "word": "awal."
+          },
+          {
+            "type": "word_spotlight",
+            "at": 131.119,
+            "word": ""
+          },
+          {
+            "type": "word_spotlight",
+            "at": 133.528,
+            "word": "Kata"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 136.195,
+            "word": "pesona,"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 138.403,
+            "word": "konsonan"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 141.007,
+            "word": "e."
+          },
+          {
+            "type": "word_spotlight",
+            "at": 142.569,
+            "word": "kedua"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 144.152,
+            "word": "fonem"
+          },
+          {
+            "type": "fix_defect",
+            "letter_type": "morph_melt",
+            "target": "def_1",
+            "from": "mempesona",
+            "to": "memesona",
+            "pill": "p + e (vokal) → huruf p luluh",
+            "at": 146.871,
+            "note": "meN- + pesona → memesona",
+            "tag": "p + e (vokal) → huruf p luluh",
+            "tone": "correct"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 148.548,
+            "word": "memesona."
+          },
+          {
+            "type": "focus_defect",
+            "target": "def_2",
+            "at": 150.895,
+            "note": "Fokus: mempengaruhi",
+            "tag": "SOROT CACAT",
+            "tone": "danger"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 152.277,
+            "word": "mempengaruhi"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 154.694,
+            "word": "Ingat,"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 156.548,
+            "word": "awal"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 158.318,
+            "word": "per"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 160.443,
+            "word": "kata"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 162.381,
+            "word": "Karena"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 163.631,
+            "word": "e,"
+          },
+          {
+            "type": "fix_defect",
+            "letter_type": "morph_melt",
+            "target": "def_2",
+            "from": "mempengaruhi",
+            "to": "memengaruhi",
+            "pill": "Dasar 'pengaruh' (p+e) → luluh",
+            "at": 165.735,
+            "note": "meN- + pengaruh + -i → memengaruhi",
+            "tag": "Dasar 'pengaruh' (p+e) → luluh",
+            "tone": "correct"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 167.232,
+            "word": ""
+          },
+          {
+            "type": "focus_defect",
+            "target": "def_3",
+            "at": 168.728,
+            "note": "Fokus: menugaskan",
+            "tag": "SOROT CACAT",
+            "tone": "danger"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 169.984,
+            "word": "menugaskan"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 172.109,
+            "word": "Kata"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 173.797,
+            "word": "tugas"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 175.484,
+            "word": "langsung,"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 176.921,
+            "word": "tugas"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 178.567,
+            "word": "Maka"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 180.505,
+            "word": "diganti"
+          },
+          {
+            "type": "fix_defect",
+            "letter_type": "replace_suffix",
+            "target": "def_3",
+            "from": "kan",
+            "to": "i",
+            "pill": "Objek penerima diam → -i",
+            "at": 181.859,
+            "note": "menugaskan relawan → menugasi relawan",
+            "tag": "Objek penerima diam → -i",
+            "tone": "correct"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 183.546,
+            "word": "relawan."
+          },
+          {
+            "type": "all_clean",
+            "at": 186.317,
+            "badge": "✓ 100% BAKU AFIKSASI",
+            "note": "Seluruh 3 cacat imbuhan sudah tepat!",
+            "tag": "SELESAI",
+            "tone": "correct"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 188.212,
+            "word": "alam"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 190.025,
+            "word": "memengaruhi"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 192.066,
+            "word": "menugasi"
+          }
+        ],
+        "initial_hint": "Amati sapuan baca per kata & bedah huruf target."
+      }
+    },
+    {
+      "id": "chapter-3",
+      "template": "chapter_stinger",
+      "start": 194.468,
+      "end": 196.968,
+      "module": "B",
+      "data": {
+        "modul_label": "BABAK 03",
+        "title": "03 • Radar Jebakan Sejajar"
+      }
+    },
+    {
+      "id": "scene-babak-3a",
+      "template": "sentence_compare",
+      "start": 196.968,
+      "end": 228.437,
+      "module": "B",
+      "data": {
+        "editorial_v7": true,
+        "editorial_v8": true,
+        "primitive": "sentence_diff",
+        "variant": "contrast",
+        "title": "Radar Jebakan: Bandingkan Sejajar",
+        "badge": "BABAK 3 • PASANGAN 1",
+        "svg_prop": "trap_meaning_duel",
+        "prop_opts": {
+          "pair_key": "pair1"
+        },
+        "svg_highlights": [
+          {
+            "part": "duel-wrong",
+            "at": 197.118,
+            "end": 211.566,
+            "tone": "danger",
+            "scale": 1.05
+          },
+          {
+            "part": "duel-right",
+            "at": 211.766,
+            "end": 228.187,
+            "tone": "correct",
+            "scale": 1.05
+          }
+        ],
+        "wrong_label": "SALAH ❌",
+        "right_label": "BENAR ✅",
+        "wrong_sentence": "Warga desa berupaya merubah pola tanam untuk mensukseskan program ketahanan pangan tahun ini.",
+        "right_sentence": "Warga desa berupaya mengubah pola tanam untuk menyukseskan program ketahanan pangan tahun ini.",
+        "pairs": [
+          {
+            "id": "pair_1",
+            "wrong_sentence": "Warga desa berupaya merubah pola tanam untuk mensukseskan program ketahanan pangan tahun ini.",
+            "right_sentence": "Warga desa berupaya mengubah pola tanam untuk menyukseskan program ketahanan pangan tahun ini.",
+            "diff_pairs": [
+              {
+                "wrong": "merubah",
+                "right": "mengubah",
+                "reason": "Kata dasar 'ubah' (bukan 'rubah')",
+                "at": 214.536,
+                "end": 217.736
+              },
+              {
+                "wrong": "mensukseskan",
+                "right": "menyukseskan",
+                "reason": "s + u (vokal) → wajib luluh meny-",
+                "at": 219.098,
+                "end": 222.298
+              }
+            ],
+            "wrong_read_words": [
+              {
+                "word": "Warga",
+                "start": 198.825,
+                "end": 199.051
+              },
+              {
+                "word": "desa",
+                "start": 198.971,
+                "end": 199.405
+              },
+              {
+                "word": "berupaya",
+                "start": 199.325,
+                "end": 200.009
+              },
+              {
+                "word": "merubah",
+                "start": 199.929,
+                "end": 200.634
+              },
+              {
+                "word": "pola",
+                "start": 200.554,
+                "end": 200.968
+              },
+              {
+                "word": "tanam",
+                "start": 200.888,
+                "end": 201.405
+              },
+              {
+                "word": "untuk",
+                "start": 201.325,
+                "end": 201.697
+              },
+              {
+                "word": "mensukseskan",
+                "start": 201.679,
+                "end": 202.53
+              },
+              {
+                "word": "program",
+                "start": 202.45,
+                "end": 202.884
+              },
+              {
+                "word": "ketahanan",
+                "start": 202.804,
+                "end": 203.405
+              },
+              {
+                "word": "pangan",
+                "start": 203.325,
+                "end": 203.697
+              },
+              {
+                "word": "tahun",
+                "start": 203.617,
+                "end": 204.03
+              },
+              {
+                "word": "ini.",
+                "start": 203.95,
+                "end": 204.342
+              },
+              {
+                "word": "Banyak",
+                "start": 205.116,
+                "end": 205.301
+              },
+              {
+                "word": "pelajar",
+                "start": 205.221,
+                "end": 205.696
+              }
+            ],
+            "right_read_words": [
+              {
+                "word": "warga",
+                "start": 222.253,
+                "end": 222.5
+              },
+              {
+                "word": "desa",
+                "start": 222.42,
+                "end": 222.833
+              },
+              {
+                "word": "berupaya",
+                "start": 222.753,
+                "end": 223.291
+              },
+              {
+                "word": "mengubah",
+                "start": 223.211,
+                "end": 224.02
+              },
+              {
+                "word": "pola",
+                "start": 224.044,
+                "end": 224.333
+              },
+              {
+                "word": "tanam",
+                "start": 224.253,
+                "end": 224.77
+              },
+              {
+                "word": "untuk",
+                "start": 224.69,
+                "end": 225.083
+              },
+              {
+                "word": "menyukseskan",
+                "start": 225.003,
+                "end": 225.916
+              },
+              {
+                "word": "program",
+                "start": 225.836,
+                "end": 226.249
+              },
+              {
+                "word": "ketahanan",
+                "start": 226.169,
+                "end": 226.791
+              },
+              {
+                "word": "pangan",
+                "start": 226.711,
+                "end": 227.041
+              },
+              {
+                "word": "tahun",
+                "start": 226.961,
+                "end": 227.374
+              },
+              {
+                "word": "ini.",
+                "start": 227.294,
+                "end": 227.645
+              }
+            ],
+            "wrong_at": 197.118,
+            "right_at": 211.766,
+            "at": 197.118
+          }
+        ],
+        "cues": {
+          "wrong_at": 197.118,
+          "right_at": 211.766
+        },
+        "actions": [
+          {
+            "type": "reveal_wrong",
+            "at": 197.118,
+            "target": "pair1_wrong"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 198.795,
+            "word": "Warga"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 200.524,
+            "word": "pola"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 202.42,
+            "word": "program"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 203.92,
+            "word": "ini."
+          },
+          {
+            "type": "word_spotlight",
+            "at": 205.961,
+            "word": "kata"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 208.003,
+            "word": "es"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 209.94,
+            "word": "yang"
+          },
+          {
+            "type": "reveal_right",
+            "at": 211.766,
+            "target": "pair1_right"
+          },
+          {
+            "type": "badge_spot",
+            "at": 214.536,
+            "target": "mengubah"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 216.869,
+            "word": "vokal"
+          },
+          {
+            "type": "badge_spot",
+            "at": 219.098,
+            "target": "menyukseskan"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 221.202,
+            "word": "bakunya,"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 222.723,
+            "word": "berupaya"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 224.014,
+            "word": "pola"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 226.139,
+            "word": "ketahanan"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-babak-3b",
+      "template": "sentence_compare",
+      "start": 228.437,
+      "end": 259.468,
+      "module": "B",
+      "data": {
+        "editorial_v7": true,
+        "editorial_v8": true,
+        "primitive": "sentence_diff",
+        "variant": "contrast",
+        "title": "Radar Jebakan: Bandingkan Sejajar",
+        "badge": "BABAK 3 • PASANGAN 2",
+        "svg_prop": "research_vs_recite_duel",
+        "prop_opts": {
+          "pair_key": "pair2"
+        },
+        "svg_highlights": [
+          {
+            "part": "left-broken",
+            "at": 228.587,
+            "end": 243.16,
+            "tone": "danger",
+            "scale": 1.05
+          },
+          {
+            "part": "right-fixed",
+            "at": 243.36,
+            "end": 259.218,
+            "tone": "correct",
+            "scale": 1.05
+          }
+        ],
+        "wrong_label": "SALAH ❌",
+        "right_label": "BENAR ✅",
+        "wrong_sentence": "Tim peneliti sedang mengaji dampak polusi udara sambil memerhatikan kesehatan warga sekitar pabrik.",
+        "right_sentence": "Tim peneliti sedang mengkaji dampak polusi udara sambil memperhatikan kesehatan warga sekitar pabrik.",
+        "pairs": [
+          {
+            "id": "pair_2",
+            "wrong_sentence": "Tim peneliti sedang mengaji dampak polusi udara sambil memerhatikan kesehatan warga sekitar pabrik.",
+            "right_sentence": "Tim peneliti sedang mengkaji dampak polusi udara sambil memperhatikan kesehatan warga sekitar pabrik.",
+            "diff_pairs": [
+              {
+                "wrong": "mengaji",
+                "right": "mengkaji",
+                "reason": "Pengecualian makna 'menelaah' → tetap k",
+                "at": 245.838,
+                "end": 249.038
+              },
+              {
+                "wrong": "memerhatikan",
+                "right": "memperhatikan",
+                "reason": "Awalan per- TIDAK luluh",
+                "at": 249.755,
+                "end": 252.955
+              }
+            ],
+            "wrong_read_words": [
+              {
+                "word": "Tim",
+                "start": 231.523,
+                "end": 231.663
+              },
+              {
+                "word": "peneliti",
+                "start": 231.554,
+                "end": 232.041
+              },
+              {
+                "word": "sedang",
+                "start": 231.961,
+                "end": 232.416
+              },
+              {
+                "word": "mengaji",
+                "start": 232.336,
+                "end": 232.978
+              },
+              {
+                "word": "dampak",
+                "start": 232.898,
+                "end": 233.416
+              },
+              {
+                "word": "polusi",
+                "start": 233.44,
+                "end": 233.811
+              },
+              {
+                "word": "udara",
+                "start": 233.731,
+                "end": 234.27
+              },
+              {
+                "word": "sambil",
+                "start": 234.19,
+                "end": 234.728
+              },
+              {
+                "word": "memerhatikan",
+                "start": 234.648,
+                "end": 235.728
+              },
+              {
+                "word": "kesehatan",
+                "start": 235.648,
+                "end": 236.332
+              },
+              {
+                "word": "warga",
+                "start": 236.252,
+                "end": 236.645
+              },
+              {
+                "word": "sekitar",
+                "start": 236.565,
+                "end": 236.957
+              },
+              {
+                "word": "pabrik.",
+                "start": 236.877,
+                "end": 237.415
+              },
+              {
+                "word": "Makna",
+                "start": 238.19,
+                "end": 238.436
+              },
+              {
+                "word": "menelaah",
+                "start": 238.356,
+                "end": 238.957
+              }
+            ],
+            "right_read_words": [
+              {
+                "word": "tim",
+                "start": 252.576,
+                "end": 252.802
+              },
+              {
+                "word": "peneliti",
+                "start": 252.722,
+                "end": 253.198
+              },
+              {
+                "word": "sedang",
+                "start": 253.118,
+                "end": 253.552
+              },
+              {
+                "word": "mengkaji",
+                "start": 253.472,
+                "end": 254.177
+              },
+              {
+                "word": "dampak",
+                "start": 254.097,
+                "end": 254.573
+              },
+              {
+                "word": "polusi",
+                "start": 254.576,
+                "end": 254.927
+              },
+              {
+                "word": "udara",
+                "start": 254.847,
+                "end": 255.364
+              },
+              {
+                "word": "sambil",
+                "start": 255.284,
+                "end": 255.802
+              },
+              {
+                "word": "memperhatikan",
+                "start": 255.722,
+                "end": 256.781
+              },
+              {
+                "word": "kesehatan",
+                "start": 256.701,
+                "end": 257.427
+              },
+              {
+                "word": "warga",
+                "start": 257.347,
+                "end": 257.698
+              },
+              {
+                "word": "sekitar",
+                "start": 257.805,
+                "end": 257.989
+              },
+              {
+                "word": "pabrik.",
+                "start": 257.909,
+                "end": 258.281
+              }
+            ],
+            "wrong_at": 228.587,
+            "right_at": 243.36,
+            "at": 228.587
+          }
+        ],
+        "cues": {
+          "wrong_at": 228.587,
+          "right_at": 243.36
+        },
+        "actions": [
+          {
+            "type": "reveal_wrong",
+            "at": 228.587,
+            "target": "pair2_wrong"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 230.264,
+            "word": "berikut."
+          },
+          {
+            "type": "word_spotlight",
+            "at": 232.306,
+            "word": "mengaji"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 234.16,
+            "word": "sambil"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 236.222,
+            "word": "warga"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 238.16,
+            "word": "Makna"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 239.764,
+            "word": "tertukar"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 241.451,
+            "word": "SALAH."
+          },
+          {
+            "type": "reveal_right",
+            "at": 243.36,
+            "target": "pair2_right"
+          },
+          {
+            "type": "badge_spot",
+            "at": 245.838,
+            "target": "mengkaji"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 247.796,
+            "word": "per"
+          },
+          {
+            "type": "badge_spot",
+            "at": 249.755,
+            "target": "memperhatikan"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 252.546,
+            "word": "tim"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 254.546,
+            "word": "polusi"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 256.671,
+            "word": "kesehatan"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-babak-3c",
+      "template": "story_flow",
+      "start": 259.468,
+      "end": 267.218,
+      "module": "B",
+      "data": {
+        "editorial_v8": true,
+        "layout": "split_right",
+        "title": "Radar Jebakan: Bandingkan Sejajar",
+        "badge": "BABAK 3 • REKAP RADAR",
+        "svg_prop": "checklist_shield_radar",
+        "prop_opts": {
+          "stamp": "✓ LOLOS RADAR • PPU"
+        },
+        "cards": [
+          {
+            "tag": "CEK 1",
+            "title": "ubah vs rubah",
+            "text": "makna & peluluhan s + u",
+            "tone": "correct",
+            "at": 259.868,
+            "focus_end": 261.868
+          },
+          {
+            "tag": "CEK 2",
+            "title": "kaji vs aji • per-",
+            "text": "mengkaji (riset) & awalan per-",
+            "tone": "accent",
+            "at": 261.868,
+            "focus_end": 266.968
+          }
+        ],
+        "takeaway": "Kupas kata dasar → cek huruf ke-2 → cek objek gerak/diam!",
+        "takeaway_at": 263.268,
+        "actions": [
+          {
+            "type": "card_focus",
+            "at": 259.868,
+            "target": "CEK 1"
+          },
+          {
+            "type": "card_focus",
+            "at": 261.868,
+            "target": "CEK 2"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 263.191,
+            "word": "konsonan,"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 264.4,
+            "word": "tentukan"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 265.775,
+            "word": "sebelum"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chapter-4",
+      "template": "chapter_stinger",
+      "start": 267.218,
+      "end": 269.718,
+      "module": "C",
+      "data": {
+        "modul_label": "BABAK 04",
+        "title": "04 • Kuis Kilat UTBK"
+      }
+    },
+    {
+      "id": "scene-quiz",
+      "template": "quiz_split",
+      "start": 269.718,
+      "end": 335.014,
+      "module": "C",
+      "data": {
+        "variant": "2opt",
+        "badge": "BABAK 4 • VERBAL_2OPT",
+        "premise_fact": "Afiksasi (Bag. 1: Peluluhan K-P-T-S & Pembeda Akhiran -kan vs -i)",
+        "premise_conc": "",
+        "question": "Manakah kalimat yang seluruh kata berimbuhannya baku dan tepat?",
+        "option_a": "Lembaga riset menyurvei desa untuk memproses bantuan lalu menghadiahi petani alat panen.",
+        "option_b": "Lembaga riset mensurvei desa untuk memroses bantuan lalu menghadiahkan petani alat panen.",
+        "correct": "A",
+        "anchor_title_correct": "✓ Tepat Sekali! — Kunci A",
+        "anchor_title_wrong": "✕ Kurang Tepat — Jawabannya A",
+        "anchor_title_default": "Kunci Jawaban: A",
+        "anchor_sub": "Huruf ke-2 vokal luluh, gugus & per- utuh, penerima diam wajib berakhiran -i.",
+        "svg_prop": "survey_farm_quiz_scene",
+        "left_badge": "PPU",
+        "left_footer_1": "POLA_B_RULE_MATRIX",
+        "left_footer_2": "VERBAL_2OPT",
+        "quiz_pause": {
+          "start": 299.862,
+          "end": 304.362,
+          "answer_start": 304.362,
+          "duration_sec": 4.5
+        },
+        "cues": {
+          "spot1_at": 310.98,
+          "spot2_at": 316.834,
+          "spot3_at": 323.792
+        },
+        "actions": [
+          {
+            "type": "quiz_premise",
+            "at": 270.218,
+            "target": "quiz-premise-row"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 272.128,
+            "word": "kalimat"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 273.941,
+            "word": "baku"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 275.92,
+            "word": "Opsi"
+          },
+          {
+            "type": "quiz_opt",
+            "at": 277.753,
+            "target": "A"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 279.815,
+            "word": "bantuan"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 281.836,
+            "word": "petani"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 283.815,
+            "word": "Opsi"
+          },
+          {
+            "type": "quiz_opt",
+            "at": 285.648,
+            "target": "B"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 287.502,
+            "word": "memroses"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 289.69,
+            "word": "menghadiahkan"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 291.606,
+            "word": "alat"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 293.231,
+            "word": "Cek"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 294.773,
+            "word": "objeknya."
+          },
+          {
+            "type": "word_spotlight",
+            "at": 296.148,
+            "word": "sejenak,"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 297.981,
+            "word": "pilihanmu"
+          },
+          {
+            "type": "quiz_pause",
+            "at": 299.862,
+            "target": "quiz-wait-bar"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 305.647,
+            "word": "A."
+          },
+          {
+            "type": "word_spotlight",
+            "at": 307.689,
+            "word": "diawali"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 309.293,
+            "word": "u"
+          },
+          {
+            "type": "quiz_reveal_spot",
+            "at": 310.98,
+            "target": "quiz-survey"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 312.647,
+            "word": "kata"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 314.001,
+            "word": "konsonan"
+          },
+          {
+            "type": "quiz_reveal_spot",
+            "at": 316.834,
+            "target": "quiz-process"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 318.709,
+            "word": "dan"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 320.501,
+            "word": "diam"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 322.313,
+            "word": "akhiran"
+          },
+          {
+            "type": "quiz_reveal_spot",
+            "at": 323.792,
+            "target": "quiz-farm"
+          },
+          {
+            "type": "quiz_anchor",
+            "at": 326.631,
+            "target": "quiz-answer-banner"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 328.5,
+            "word": "gugus"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 330.583,
+            "word": "utuh,"
+          },
+          {
+            "type": "word_spotlight",
+            "at": 332.562,
+            "word": "wajib"
+          }
+        ],
+        "timings": {
+          "overlay_in": 270.068,
+          "premise_in": 270.218,
+          "question_in": 269.718,
+          "opt_a_in": 270.918,
+          "eliminate_wrong": 306.162
+        }
+      }
+    },
+    {
+      "id": "scene-end",
+      "template": "end_card",
+      "start": 335.014,
+      "end": 337.014,
+      "module": "C",
+      "data": {
+        "title": "skolace.my.id",
+        "subtitle": "Materi Selesai • Afiksasi (Bag. 1: Peluluhan K-P-T-S… (PPU-02-01-P1)",
+        "button_label": "↻ Ulangi Materi"
+      }
+    }
+  ],
+  "companion_reference_table": {
+    "title": "Matriks Klasifikasi Imbuhan UTBK (4 Golongan Afiks)",
+    "columns": [
+      "Golongan Afiks",
+      "Imbuhan",
+      "Aturan / Makna Inti",
+      "Contoh Kalimat Singkat",
+      "Jebakan ❌ → ✅"
+    ],
+    "rows": [
+      [
+        "1. Prefiks (Awalan)",
+        "meN- (K/P/T/S + vokal)",
+        "Fonem K-P-T-S tunggal diikuti vokal wajib luluh",
+        "Penyanyi itu memesona penonton.",
+        "mempesona → memesona"
+      ],
+      [
+        "1. Prefiks (Awalan)",
+        "meN- (gugus konsonan)",
+        "Gugus rangkap kr-, pr-, tr-, st- TIDAK luluh",
+        "Panitia memproses berkas peserta.",
+        "memroses → memproses"
+      ],
+      [
+        "1. Prefiks (Awalan)",
+        "meN- (dasar pengaruh)",
+        "p + e adalah kata dasar, bukan awalan per-",
+        "Cuaca buruk memengaruhi jadwal.",
+        "mempengaruhi → memengaruhi"
+      ],
+      [
+        "1. Prefiks (Awalan)",
+        "memper-",
+        "Awalan per- pada memper- TIDAK pernah luluh",
+        "Siswa memperhatikan penjelasan tutor.",
+        "memerhatikan → memperhatikan"
+      ],
+      [
+        "1. Prefiks (Awalan)",
+        "meN- (pengecualian)",
+        "mengkaji (menelaah) dibedakan dari mengaji; punya tetap utuh",
+        "Tim peneliti mengkaji dampak banjir.",
+        "mengaji data → mengkaji data"
+      ],
+      [
+        "1. Prefiks (Awalan)",
+        "di- (pasif kanonik)",
+        "Kembali ke kata dasar asli (ubah, bukan rubah)",
+        "Aturan lama telah diubah hari ini.",
+        "dirubah → diubah"
+      ],
+      [
+        "1. Prefiks (Awalan)",
+        "ber-",
+        "Menyatakan tindakan aktif intransitif atau memiliki",
+        "Desa itu berkembang sangat pesat.",
+        "berkerja → bekerja"
+      ],
+      [
+        "1. Prefiks (Awalan)",
+        "ter-",
+        "Menyatakan ketidaksengajaan, paling, atau dapat di-",
+        "Dokumen penting itu terbawa pulang.",
+        "terubah → terubah / terpantau"
+      ],
+      [
+        "2. Infiks (Sisipan)",
+        "-el-",
+        "Sisipan pembentuk kata benda/sifat bermakna banyak atau alat",
+        "Gelembung udara naik ke permukaan.",
+        "gembung → gelembung"
+      ],
+      [
+        "2. Infiks (Sisipan)",
+        "-em-",
+        "Menyatakan keadaan berulang atau menyebar",
+        "Tangannya gemetar saat presentasi.",
+        "getar → gemetar"
+      ],
+      [
+        "2. Infiks (Sisipan)",
+        "-er-",
+        "Menyatakan alat atau bunyi bergetar",
+        "Nada seruling terdengar merdu.",
+        "suling → seruling"
+      ],
+      [
+        "2. Infiks (Sisipan)",
+        "-in-",
+        "Sisipan serapan Jawa Kuno bermakna hasil kerja",
+        "Kinerja tim meningkat bulan ini.",
+        "kerja → kinerja"
+      ],
+      [
+        "3. Sufiks (Akhiran)",
+        "-kan",
+        "Kausatif/benefaktif: objek bergerak atau untuk orang lain",
+        "Ketua menugaskan proyek baru ke tim.",
+        "menugasi proyek → menugaskan proyek"
+      ],
+      [
+        "3. Sufiks (Akhiran)",
+        "-i",
+        "Lokatif/repetitif: objek diam sebagai sasaran/penerima",
+        "Kepala sekolah menugasi guru piket.",
+        "menugaskan guru → menugasi guru"
+      ],
+      [
+        "3. Sufiks (Akhiran)",
+        "-an",
+        "Membentuk nomina bermakna hasil, alat, atau tempat",
+        "Catatan ringkas memudahkan belajar.",
+        "catat → catatan"
+      ],
+      [
+        "3. Sufiks (Akhiran)",
+        "-nya",
+        "Penentu kata benda atau penegasan situasi",
+        "Hadirnya bukti baru mengubah simpulan.",
+        "keberadaan + -nya"
+      ],
+      [
+        "4. Konfiks (Apit)",
+        "ke-an",
+        "Membentuk nomina abstrak atau verba pasif terkena",
+        "Keadilan sosial menjadi tujuan utama.",
+        "keadilannya → keadilan"
+      ],
+      [
+        "4. Konfiks (Apit)",
+        "peN-an",
+        "Menyatakan proses atau cara melakukan perbuatan (luluh K-P-T-S)",
+        "Pengubahan jadwal diumumkan resmi.",
+        "perubahan (hasil) vs pengubahan (proses)"
+      ],
+      [
+        "4. Konfiks (Apit)",
+        "per-an",
+        "Menyatakan hasil perbuatan, hal, atau tempat",
+        "Perhatian pembaca tertuju pada grafik.",
+        "pemerhatian → perhatian"
+      ],
+      [
+        "4. Konfiks (Apit)",
+        "ber-an",
+        "Menyatakan tindakan timbal balik (saling) atau banyak pelaku",
+        "Kedua tim bersalaman seusai lomba.",
+        "saling bersalaman (pleonasme) → bersalaman"
+      ]
+    ]
+  }
+}

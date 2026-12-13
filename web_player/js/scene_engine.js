@@ -44,7 +44,7 @@
       svgEl(
         "text",
         { x: 84, y: 42, "font-size": 19, "font-weight": 800, fill: "var(--v-ink)" },
-        sceneData.badge_text || `${sceneData.subtes || "UTBK"} • ${sceneData.judul || sceneData.subbab_id}`
+        sceneData.badge_text || `${sceneData.subtes || "UTBK"} • ${sceneData.judul || sceneData.episode_id || sceneData.subbab_id}`
       )
     );
     gsap.set(badgeGrp, { autoAlpha: 0 });
@@ -140,10 +140,9 @@
         onTick(ctx.state.currentTime);
       },
       onReset() {
-        const optAEl = document.getElementById("quiz-opt-a");
-        const optBEl = document.getElementById("quiz-opt-b");
-        optAEl?.classList.remove("is-shaking");
-        optBEl?.classList.remove("is-shaking");
+        document.querySelectorAll("#quiz-overlay .quiz-option-card").forEach((el) => {
+          el.classList.remove("is-shaking");
+        });
         onTick(ctx.state.currentTime);
       },
       autoFit: runAutoFit,

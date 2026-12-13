@@ -12,6 +12,7 @@
   "use strict";
 
   window.SkolAceScenes = window.SkolAceScenes || {};
+  window.SkolAceCustomLessons = window.SkolAceCustomLessons || {};
 
   const SVG_NS = "http://www.w3.org/2000/svg";
   const END_CARD_HOLD_SEC = 2.0;
@@ -196,7 +197,6 @@
 
   async function initPlayer() {
     const params = new URLSearchParams(window.location.search);
-    const subbabId = params.get("lesson") || "pu-01-04";
 
     const playerShell = document.getElementById("player-shell");
     const stageViewport = document.getElementById("stage-viewport");
@@ -226,28 +226,49 @@
     }
     window.addEventListener("resize", updateStageScale);
 
-    // Load manifest.json for preview lesson dropdown (optional)
+    // Load manifest.json first (no-store + cache-buster) so default lesson always resolves from manifest
     const lessonSelector = document.getElementById("lesson-selector");
     const previewModePill = document.getElementById("preview-mode-pill");
+    let manifestItems = [];
     try {
-      const mResp = await fetch("lessons/manifest.json");
-      if (mResp.ok && lessonSelector) {
+      const mResp = await fetch(`lessons/manifest.json?t=${Date.now()}`, { cache: "no-store" });
+      if (mResp.ok) {
         const manifest = await mResp.json();
-        const items = Array.isArray(manifest.lessons) ? manifest.lessons : [];
-        if (items.length > 0) {
-          lessonSelector.innerHTML = "";
-          items.forEach((item) => {
-            const opt = document.createElement("option");
-            opt.value = item.subbab_id;
-            const tag = item.preview_only ? " [Preview]" : "";
-            opt.textContent = `${item.subtes || ""} • ${item.subbab_id.toUpperCase()} — ${item.judul || item.subbab_id}${tag}`;
-            opt.selected = item.subbab_id === subbabId;
-            lessonSelector.appendChild(opt);
-          });
-        }
+        manifestItems = Array.isArray(manifest.lessons) ? manifest.lessons : [];
       }
     } catch {
-      // Optional manifest
+      // Optional manifest when ?lesson= is explicitly supplied
+    }
+
+    const firstManifestId =
+      manifestItems.length > 0
+        ? String(manifestItems[0].episode_id || manifestItems[0].subbab_id || "").trim()
+        : "";
+    let subbabId = params.get("lesson") || firstManifestId;
+    if (subbabId && manifestItems.length > 0) {
+      const matchedItem = manifestItems.find(
+        (it) => it.episode_id === subbabId || it.subbab_id === subbabId
+      );
+      if (matchedItem && matchedItem.episode_id) {
+        subbabId = String(matchedItem.episode_id).trim();
+      }
+    }
+    if (!subbabId) {
+      throw new Error("Tidak ada pelajaran pada manifest.json dan parameter ?lesson= tidak diberikan.");
+    }
+
+    if (lessonSelector && manifestItems.length > 0) {
+      lessonSelector.innerHTML = "";
+      manifestItems.forEach((item) => {
+        const optId = item.episode_id || item.subbab_id;
+        if (!optId) return;
+        const opt = document.createElement("option");
+        opt.value = optId;
+        const tag = item.preview_only ? " [Preview]" : "";
+        opt.textContent = `${item.subtes || ""} • ${optId.toUpperCase()} — ${item.judul || optId}${tag}`;
+        opt.selected = optId === subbabId;
+        lessonSelector.appendChild(opt);
+      });
     }
     if (lessonSelector) {
       lessonSelector.value = subbabId;
@@ -260,12 +281,13 @@
       });
     }
 
-    // Load timeline.json and scene.json (bandwidth-friendly: audio stays preload="none" until user interacts)
-    const timelineUrl = `lessons/${subbabId}/timeline.json`;
-    const sceneUrl = `lessons/${subbabId}/scene.json`;
+    // Load timeline.json and scene.json (no-store + cache-buster; audio stays preload="none" until user interacts)
+    const cacheBust = `t=${Date.now()}`;
+    const timelineUrl = `lessons/${subbabId}/timeline.json?${cacheBust}`;
+    const sceneUrl = `lessons/${subbabId}/scene.json?${cacheBust}`;
     const [timelineResp, sceneResp] = await Promise.all([
-      fetch(timelineUrl),
-      fetch(sceneUrl).catch(() => null),
+      fetch(timelineUrl, { cache: "no-store" }),
+      fetch(sceneUrl, { cache: "no-store" }).catch(() => null),
     ]);
     if (!timelineResp.ok) {
       throw new Error(`Gagal memuat timeline.json (${timelineResp.status})`);
@@ -288,7 +310,7 @@
     const lessonTitleEl = document.getElementById("lesson-title");
     const voiceLabelEl = document.querySelector(".voice-pulse-label");
     const voiceName = (sceneData && sceneData.voice) || timeline.voice || "Varo";
-    const lessonTitleText = (sceneData && sceneData.judul) || timeline.judul_subbab || subbabId;
+    const lessonTitleText = (sceneData && sceneData.judul) || timeline.judul_episode || timeline.judul_subbab || subbabId;
     if (lessonCodeEl) {
       lessonCodeEl.textContent = `${(sceneData && sceneData.subtes) || timeline.subtes || "PU"} • ${subbabId.toUpperCase()} • ${voiceName}`;
     }
@@ -299,6 +321,112 @@
       voiceLabelEl.textContent = String(voiceName).toUpperCase();
     }
     document.title = `SkolAce Motion Lesson Player — ${subbabId.toUpperCase()}`;
+
+    // Layer 2: Companion Cheat Sheet Table (Generasi 2.5 Dual-Layer Web Learning)
+    const compSection = document.getElementById("companion-sheet-section");
+    const compTitle = document.getElementById("companion-title");
+    const compThead = document.getElementById("companion-thead");
+    const compTbody = document.getElementById("companion-tbody");
+    const compSearchWrap = document.getElementById("companion-search-wrap");
+    const compSearchInput = document.getElementById("companion-search-input");
+    const compCountBadge = document.getElementById("companion-count-badge");
+    const compFilterBar = document.getElementById("companion-filter-bar");
+    const compTableData = sceneData && sceneData.companion_reference_table;
+    if (
+      compSection &&
+      compThead &&
+      compTbody &&
+      compTableData &&
+      Array.isArray(compTableData.columns) &&
+      Array.isArray(compTableData.rows) &&
+      compTableData.rows.length > 0
+    ) {
+      compSection.hidden = false;
+      if (compTitle) compTitle.textContent = compTableData.title || "Tabel Referensi Pendamping";
+      compThead.innerHTML = "";
+      const headTr = document.createElement("tr");
+      compTableData.columns.forEach((col) => {
+        const th = document.createElement("th");
+        th.textContent = String(col || "");
+        headTr.appendChild(th);
+      });
+      compThead.appendChild(headTr);
+
+      const allRows = compTableData.rows;
+      let activeCategory = "ALL";
+      let currentQuery = "";
+
+      const categories = [];
+      allRows.forEach((row) => {
+        if (!Array.isArray(row) || row.length === 0) return;
+        const cat = String(row[0] || "").trim();
+        if (cat && !categories.includes(cat)) categories.push(cat);
+      });
+
+      const renderCompRows = () => {
+        const q = String(currentQuery || "").trim().toLowerCase();
+        const filtered = allRows.filter((row) => {
+          if (!Array.isArray(row)) return false;
+          if (activeCategory !== "ALL" && String(row[0] || "").trim() !== activeCategory) return false;
+          if (q && !row.some((cell) => String(cell || "").toLowerCase().includes(q))) return false;
+          return true;
+        });
+        compTbody.innerHTML = "";
+        filtered.forEach((row) => {
+          const tr = document.createElement("tr");
+          compTableData.columns.forEach((_, ci) => {
+            const td = document.createElement("td");
+            td.textContent = String(row[ci] ?? "");
+            tr.appendChild(td);
+          });
+          compTbody.appendChild(tr);
+        });
+        if (compCountBadge) {
+          compCountBadge.textContent = q || activeCategory !== "ALL"
+            ? `${filtered.length} / ${allRows.length} baris`
+            : `${allRows.length} baris`;
+        }
+      };
+
+      if (compFilterBar) {
+        compFilterBar.innerHTML = "";
+        if (categories.length >= 2 && categories.length <= 8) {
+          compFilterBar.hidden = false;
+          const pillDefs = [{ label: "Semua", value: "ALL" }, ...categories.map((c) => ({ label: c, value: c }))];
+          pillDefs.forEach((pDef) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = `companion-filter-pill${pDef.value === "ALL" ? " active" : ""}`;
+            btn.textContent = pDef.label;
+            btn.addEventListener("click", () => {
+              activeCategory = pDef.value;
+              compFilterBar.querySelectorAll(".companion-filter-pill").forEach((el) => {
+                el.classList.toggle("active", el === btn);
+              });
+              renderCompRows();
+            });
+            compFilterBar.appendChild(btn);
+          });
+        } else {
+          compFilterBar.hidden = true;
+        }
+      }
+
+      renderCompRows();
+      if (compSearchWrap && compSearchInput) {
+        const showSearch = allRows.length > 12;
+        compSearchWrap.hidden = !showSearch;
+        if (showSearch) {
+          compSearchInput.value = "";
+          compSearchInput.oninput = () => {
+            currentQuery = compSearchInput.value;
+            renderCompRows();
+          };
+        }
+      }
+    } else if (compSection) {
+      compSection.hidden = true;
+    }
 
     // DOM refs
     const svg = document.getElementById("lesson-svg");
@@ -392,7 +520,7 @@
         audio.seekable.end(0) > 5;
       if (canSeek) return;
       if (!lazyBlobPromise) {
-        lazyBlobPromise = fetch(audioUrl)
+        lazyBlobPromise = fetch(audioUrl, { cache: "no-store" })
           .then((r) => (r.ok ? r.blob() : null))
           .then((blob) => {
             if (!blob) return;
@@ -427,10 +555,11 @@
     const quizScene = sceneData && Array.isArray(sceneData.scenes)
       ? sceneData.scenes.find((s) => s.template === "quiz_split")
       : null;
-    const correctOption =
+    const correctOption = String(
       (quizScene && quizScene.data && quizScene.data.correct) ||
-      (timeline.visual_cues && timeline.visual_cues.modul_c_correct) ||
-      "B";
+      (timeline.visual_cues && (timeline.visual_cues.modul_c_correct || (timeline.visual_cues.babak_4_quiz && timeline.visual_cues.babak_4_quiz.correct))) ||
+      "B"
+    ).trim().toUpperCase();
     const subtitleCues = buildSubtitleCues(timeline.sentences || []);
 
     let savedInteractive = true;
@@ -831,15 +960,23 @@
 
     // Build GSAP Master Timeline
     const masterTl = gsap.timeline({ paused: true });
+    const customModule = window.SkolAceCustomLessons && window.SkolAceCustomLessons[subbabId];
+    const useCustomLesson = Boolean(customModule && typeof customModule.build === "function");
     const useDataDriven = Boolean(
-      sceneData &&
+      !useCustomLesson &&
+        sceneData &&
         window.SkolAceSceneEngine &&
         typeof window.SkolAceSceneEngine.build === "function"
     );
     const sceneModule = window.SkolAceScenes[subbabId];
-    if (!useDataDriven && (!sceneModule || typeof sceneModule.build !== "function")) {
+    if (!useCustomLesson && !useDataDriven && (!sceneModule || typeof sceneModule.build !== "function")) {
       throw new Error(`Scene builder untuk '${subbabId}' belum terdaftar.`);
     }
+
+    const syncClock =
+      window.SkolAceWritingKit && typeof window.SkolAceWritingKit.createSyncClock === "function"
+        ? window.SkolAceWritingKit.createSyncClock(timeline)
+        : null;
 
     const ctx = {
       svg,
@@ -847,6 +984,7 @@
       svgEl,
       timeline,
       sceneData,
+      syncClock,
       audioDuration,
       totalDuration,
       state,
@@ -877,7 +1015,7 @@
         if (quizPause) {
           state.quizAutoTimer = setTimeout(() => {
             state.quizAutoTimer = null;
-            seekTo(quizPause.answer_start, { preserveQuiz: true });
+            seekTo(Math.max(quizPause.start, quizPause.answer_start - 0.25), { preserveQuiz: true });
             play();
           }, 850);
         }
@@ -890,7 +1028,7 @@
         state.isWaitingQuizAnswer = false;
         state.quizAnswered = true;
         if (quizPause) {
-          seekTo(quizPause.answer_start, { preserveQuiz: true });
+          seekTo(Math.max(quizPause.start, quizPause.answer_start - 0.25), { preserveQuiz: true });
           play();
         }
       },
@@ -908,7 +1046,9 @@
       },
     };
 
-    const sceneHooks = useDataDriven
+    const sceneHooks = useCustomLesson
+      ? customModule.build(masterTl, timeline, ctx, sceneData) || {}
+      : useDataDriven
       ? window.SkolAceSceneEngine.build(masterTl, sceneData, timeline, ctx) || {}
       : sceneModule.build(masterTl, timeline, ctx) || {};
     masterTl.to({}, { duration: 0.01 }, totalDuration);
@@ -1651,6 +1791,8 @@
     const playerApi = {
       timeline,
       sceneData,
+      syncClock,
+      useCustomLesson,
       previewOnly,
       masterTl,
       seekTo,
