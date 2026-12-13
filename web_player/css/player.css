@@ -582,10 +582,11 @@
   align-items: flex-start;
   gap: 5px;
   padding: 12px 18px;
-  border-radius: 14px;
-  background: var(--v-surface);
-  border: 1.5px solid var(--v-border);
-  box-shadow: var(--v-card-shadow);
+  border-radius: 18px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--v-surface) 88%, white 12%) 0%, var(--v-surface) 100%);
+  border: 1.5px solid color-mix(in srgb, var(--v-border) 85%, transparent);
+  border-bottom: 4px solid color-mix(in srgb, var(--v-border) 90%, var(--v-ink) 16%);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--v-ink) 8%, transparent), 0 2px 6px color-mix(in srgb, var(--v-ink) 5%, transparent);
   flex-shrink: 0;
   opacity: 0;
   transform: translateY(10px);
@@ -671,17 +672,18 @@
   justify-content: center;
   gap: 5px;
   padding: 12px 18px;
-  border-radius: 14px;
-  background: var(--v-surface);
-  border: 2px solid var(--v-border);
-  box-shadow: var(--v-card-shadow);
+  border-radius: 18px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--v-surface) 88%, white 12%) 0%, var(--v-surface) 100%);
+  border: 1.5px solid color-mix(in srgb, var(--v-border) 85%, transparent);
+  border-bottom: 4px solid color-mix(in srgb, var(--v-border) 90%, var(--v-ink) 16%);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--v-ink) 8%, transparent), 0 2px 6px color-mix(in srgb, var(--v-ink) 5%, transparent);
   text-align: left;
   font-family: inherit;
   color: var(--v-ink);
   cursor: default;
   pointer-events: none;
   opacity: 0;
-  transition: border-color 0.2s ease, background 0.2s ease, transform 0.18s ease, opacity 0.35s ease;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.18s ease, opacity 0.35s ease, box-shadow 0.2s ease;
 }
 
 .skolace-player .quiz-option-card.is-interactive {
@@ -691,21 +693,26 @@
 
 .skolace-player .quiz-option-card.is-interactive:hover {
   border-color: var(--v-accent);
-  transform: translateY(-2px);
+  border-bottom-color: var(--v-accent);
+  box-shadow: 0 12px 26px color-mix(in srgb, var(--v-accent) 16%, transparent), 0 0 0 3px color-mix(in srgb, var(--v-accent) 18%, transparent);
+  transform: translateY(-3px);
 }
 
 .skolace-player .quiz-option-card.is-selected {
   border-color: var(--v-accent);
+  border-bottom-color: var(--v-accent);
   background: var(--v-accent-soft);
 }
 
 .skolace-player .quiz-option-card.is-correct {
   border-color: var(--v-correct);
+  border-bottom-color: var(--v-correct);
   background: var(--v-correct-bg);
 }
 
 .skolace-player .quiz-option-card.is-wrong {
   border-color: var(--v-danger);
+  border-bottom-color: var(--v-danger);
   background: var(--v-danger-bg);
 }
 
@@ -3455,13 +3462,14 @@
   display: block;
 }
 
-/* Layer 2: Companion Cheat Sheet Table (below player, outside 1280x720 stage) */
+/* Layer 2: Modern Companion Cheat Sheet Table (below player, outside 1280x720 stage) */
 .skolace-demo-shell .companion-card {
-  background: var(--v-surface);
-  border: 1.5px solid var(--v-border);
-  border-radius: 16px;
-  padding: 16px 18px;
-  box-shadow: var(--v-card-shadow);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--v-surface) 90%, white 10%) 0%, var(--v-surface) 100%);
+  border: 1.5px solid color-mix(in srgb, var(--v-border) 85%, transparent);
+  border-bottom: 4px solid color-mix(in srgb, var(--v-border) 90%, var(--v-ink) 14%);
+  border-radius: 20px;
+  padding: 24px 28px;
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--v-ink) 7%, transparent), 0 2px 6px color-mix(in srgb, var(--v-ink) 4%, transparent);
 }
 
 .skolace-demo-shell .companion-card[hidden] {
@@ -3470,77 +3478,128 @@
 
 .skolace-demo-shell .companion-header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.skolace-demo-shell .companion-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
 }
 
 .skolace-demo-shell .companion-eyebrow {
   font-family: "JetBrains Mono", monospace;
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   color: var(--v-accent);
-  margin-bottom: 2px;
+  text-transform: uppercase;
 }
 
 .skolace-demo-shell .companion-header h2 {
   margin: 0;
-  font-size: 15.5px;
+  font-size: 20px;
   font-weight: 800;
+  letter-spacing: -0.02em;
   color: var(--v-ink);
+}
+
+.skolace-demo-shell .companion-subtitle {
+  margin: 2px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--v-muted);
+}
+
+.skolace-demo-shell .companion-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
 }
 
 .skolace-demo-shell .companion-search-wrap {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
 .skolace-demo-shell .companion-search-wrap[hidden] {
   display: none;
 }
 
+.skolace-demo-shell .companion-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.skolace-demo-shell .companion-search-icon {
+  position: absolute;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  color: var(--v-muted);
+  pointer-events: none;
+}
+
 .skolace-demo-shell .companion-search-input {
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--v-border);
+  padding: 9px 14px 9px 36px;
+  border-radius: 12px;
+  border: 1.5px solid var(--v-border);
   background: var(--v-surface-alt);
   color: var(--v-ink);
   font-family: inherit;
-  font-size: 12.5px;
-  min-width: 210px;
+  font-size: 13.5px;
+  font-weight: 500;
+  min-width: 245px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.skolace-demo-shell .companion-search-input::placeholder {
+  color: var(--v-muted);
 }
 
 .skolace-demo-shell .companion-search-input:focus {
-  outline: 2px solid var(--v-accent);
+  outline: none;
+  background: var(--v-surface);
   border-color: var(--v-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--v-accent) 18%, transparent);
 }
 
 .skolace-demo-shell .companion-count-badge {
   font-family: "JetBrains Mono", monospace;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  padding: 4px 10px;
+  padding: 6px 12px;
   border-radius: 999px;
   background: var(--v-accent-soft);
   color: var(--v-accent);
+  border: 1px solid color-mix(in srgb, var(--v-accent) 28%, transparent);
+  white-space: nowrap;
 }
 
 .skolace-demo-shell .companion-table-wrap {
   overflow-x: auto;
-  max-height: 360px;
+  max-height: 560px;
   overflow-y: auto;
-  border: 1px solid var(--v-border);
-  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--v-border) 80%, transparent);
+  border-radius: 16px;
+  background: var(--v-surface);
 }
 
 .skolace-demo-shell .companion-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--v-ink);
 }
 
@@ -3548,28 +3607,199 @@
   position: sticky;
   top: 0;
   background: var(--v-surface-alt);
-  color: var(--v-accent);
+  color: var(--v-muted);
   font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   text-align: left;
-  padding: 9px 12px;
+  padding: 13px 16px;
   border-bottom: 1.5px solid var(--v-border);
-  font-size: 12.5px;
-  z-index: 1;
+  font-size: 12px;
+  z-index: 2;
 }
 
 .skolace-demo-shell .companion-table td {
-  padding: 8px 12px;
-  border-bottom: 1px solid var(--v-border);
-  vertical-align: top;
-  line-height: 1.38;
+  padding: 14px 16px;
+  border-bottom: 1px solid color-mix(in srgb, var(--v-border) 62%, transparent);
+  vertical-align: middle;
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+.skolace-demo-shell .companion-table tbody tr:not(.companion-group-row):hover {
+  background: color-mix(in srgb, var(--v-accent-soft) 35%, transparent);
 }
 
 .skolace-demo-shell .companion-table tbody tr:last-child td {
   border-bottom: none;
 }
 
-.skolace-demo-shell .companion-table tbody tr:nth-child(even) {
-  background: var(--v-surface-alt);
+.skolace-demo-shell .companion-group-row td {
+  background: color-mix(in srgb, var(--v-accent-soft) 52%, var(--v-surface-alt));
+  color: var(--v-accent);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 10px 16px;
+  border-top: 1px solid color-mix(in srgb, var(--v-accent) 18%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--v-accent) 22%, transparent);
+}
+
+.skolace-demo-shell .companion-group-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.skolace-demo-shell .companion-group-count {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--v-surface);
+  color: var(--v-accent);
+  border: 1px solid color-mix(in srgb, var(--v-accent) 28%, transparent);
+}
+
+.skolace-demo-shell .companion-affix-pill {
+  display: inline-flex;
+  align-items: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 9px;
+  background: var(--v-accent-soft);
+  color: var(--v-accent);
+  border: 1px solid color-mix(in srgb, var(--v-accent) 28%, transparent);
+  line-height: 1.35;
+}
+
+.skolace-demo-shell .companion-example-highlight {
+  font-weight: 800;
+  color: var(--v-accent);
+  background: color-mix(in srgb, var(--v-accent-soft) 65%, transparent);
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+.skolace-demo-shell .companion-trap-pair {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.skolace-demo-shell .companion-pill-bad {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: var(--v-danger-bg);
+  color: var(--v-danger);
+  border: 1px solid color-mix(in srgb, var(--v-danger) 35%, transparent);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  line-height: 1.35;
+}
+
+.skolace-demo-shell .companion-pill-good {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: var(--v-correct-bg);
+  color: var(--v-correct);
+  border: 1px solid color-mix(in srgb, var(--v-correct) 40%, transparent);
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.skolace-demo-shell .companion-trap-arrow {
+  font-weight: 800;
+  color: var(--v-muted);
+  font-size: 14px;
+}
+
+.skolace-demo-shell .companion-empty-state {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--v-muted);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .skolace-demo-shell .companion-card {
+    padding: 18px 14px;
+    border-radius: 16px;
+  }
+  .skolace-demo-shell .companion-search-input {
+    min-width: 180px;
+    width: 100%;
+  }
+  .skolace-demo-shell .companion-table-wrap {
+    max-height: none;
+    border: none;
+    background: transparent;
+    overflow: visible;
+  }
+  .skolace-demo-shell .companion-table,
+  .skolace-demo-shell .companion-table tbody {
+    display: block;
+    width: 100%;
+  }
+  .skolace-demo-shell .companion-table thead {
+    display: none;
+  }
+  .skolace-demo-shell .companion-table tr.companion-group-row {
+    display: block;
+    margin: 14px 0 8px;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .skolace-demo-shell .companion-table tr.companion-group-row td {
+    display: block;
+    border-radius: 12px;
+  }
+  .skolace-demo-shell .companion-table tr:not(.companion-group-row) {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    background: var(--v-surface);
+    border: 1.5px solid color-mix(in srgb, var(--v-border) 85%, transparent);
+    border-bottom: 3.5px solid color-mix(in srgb, var(--v-border) 90%, var(--v-ink) 14%);
+    border-radius: 14px;
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--v-ink) 5%, transparent);
+  }
+  .skolace-demo-shell .companion-table tr:not(.companion-group-row) td {
+    display: block;
+    padding: 0;
+    border-bottom: none;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .skolace-demo-shell .companion-table tr:not(.companion-group-row) td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 4px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--v-muted);
+  }
 }
 
 /* ============================================================================
@@ -4169,8 +4399,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 7px;
-  margin-bottom: 12px;
+  gap: 8px;
 }
 
 .skolace-demo-shell .companion-filter-bar[hidden] {
@@ -4178,13 +4407,17 @@
 }
 
 .skolace-demo-shell .companion-filter-pill {
-  border: 1.5px solid var(--v-border);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1.5px solid color-mix(in srgb, var(--v-border) 88%, transparent);
+  border-bottom: 3px solid color-mix(in srgb, var(--v-border) 88%, var(--v-ink) 12%);
   background: var(--v-surface-alt);
   color: var(--v-muted);
   font-family: inherit;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
-  padding: 5px 12px;
+  padding: 6px 14px;
   border-radius: 999px;
   cursor: pointer;
   transition: all 0.16s ease;
@@ -4197,8 +4430,24 @@
 
 .skolace-demo-shell .companion-filter-pill.active {
   background: var(--v-accent);
-  color: #ffffff;
+  color: var(--v-surface);
   border-color: var(--v-accent);
+  border-bottom-color: color-mix(in srgb, var(--v-accent) 75%, var(--v-ink) 25%);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--v-accent) 25%, transparent);
+}
+
+.skolace-demo-shell .companion-pill-count {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--v-ink) 10%, transparent);
+}
+
+.skolace-demo-shell .companion-filter-pill.active .companion-pill-count {
+  background: color-mix(in srgb, var(--v-surface) 24%, transparent);
+  color: var(--v-surface);
 }
 
 /* 1. Editorial Sentence Surgery (NO heavy outer card border!) */
@@ -4853,49 +5102,30 @@
 .skolace-player .sp-vocal-mark {
   position: relative;
   display: inline-block;
-  padding: 0 4px;
-  border-radius: 6px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
   z-index: 1;
 }
 
 .skolace-player .sp-vocal-mark::before {
   content: "";
   position: absolute;
-  inset: 1px 0;
-  border-radius: 6px;
+  inset: 0;
+  border-radius: 8px;
   background: var(--v-mark-bg);
   transform: scaleX(var(--mark-progress, 0));
   transform-origin: left center;
   z-index: -1;
 }
 
-.skolace-player .sp-vocal-mark::after {
-  content: "";
-  position: absolute;
-  left: 2px;
-  right: 2px;
-  bottom: 0;
-  height: 2.5px;
-  border-radius: 2px;
-  background: var(--v-accent);
-  transform: scaleX(var(--mark-progress, 0));
-  transform-origin: left center;
-}
-
 .skolace-player .sp-vocal-mark.is-tone-correct::before {
   background: var(--v-correct-bg);
 }
 
-.skolace-player .sp-vocal-mark.is-tone-correct::after {
-  background: var(--v-correct);
-}
-
 .skolace-player .sp-vocal-mark.is-tone-danger::before {
   background: var(--v-danger-bg);
-}
-
-.skolace-player .sp-vocal-mark.is-tone-danger::after {
-  background: var(--v-danger);
 }
 
 .skolace-player .sp-reserved-grid {
@@ -4910,321 +5140,483 @@
   position: relative;
 }
 
-/* V9 Custom Layer Wrapper inside #active-zone (1200x513) */
-.skolace-player .sp-v9-stage {
+/* ============================================================================
+ * V10 TACTILE EDITORIAL CRAFT — Stage Choreography & 3D Morpheme Blocks
+ * 100% var(--v-*) & color-mix(in srgb, ...) — ZERO hardcoded hex colors.
+ * Active Zone: 1200 x 513 (x=40..1240, y=72..585). Minimum text size >= 16px (micro-pills >= 14.5px).
+ * ============================================================================ */
+
+.skolace-player .sp-v10-stage {
   position: absolute;
   inset: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
+  padding-bottom: 4px;
   overflow: hidden;
   pointer-events: none;
 }
 
-.skolace-player .sp-v9-head {
+.skolace-player .sp-v10-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
   min-height: 44px;
-  padding: 2px 8px;
+  padding: 2px 6px;
   flex-shrink: 0;
 }
 
-.skolace-player .sp-v9-title {
+.skolace-player .sp-v10-title {
   margin: 0;
-  font-size: 27px;
+  font-size: 32px;
   font-weight: 800;
-  line-height: 1.22;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
   color: var(--v-ink);
   flex: 1;
   min-width: 0;
 }
 
-.skolace-player .sp-v9-pill {
+.skolace-player .sp-v10-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-family: "JetBrains Mono", monospace;
-  font-size: 12.5px;
+  font-size: 14.5px;
   font-weight: 800;
-  letter-spacing: 0.04em;
-  padding: 4px 12px;
+  letter-spacing: 0.03em;
+  padding: 5px 14px;
   border-radius: 999px;
   background: var(--v-accent-soft);
   color: var(--v-accent);
-  border: 1.5px solid var(--v-border);
+  border: 1.5px solid color-mix(in srgb, var(--v-accent) 42%, var(--v-border));
+  border-bottom: 3px solid color-mix(in srgb, var(--v-accent) 55%, var(--v-border));
   white-space: nowrap;
   flex-shrink: 0;
 }
 
-.skolace-player .sp-v9-pill.is-correct {
+.skolace-player .sp-v10-pill.is-correct {
   background: var(--v-correct-bg);
   color: var(--v-correct);
-  border-color: var(--v-correct);
+  border-color: color-mix(in srgb, var(--v-correct) 55%, var(--v-border));
+  border-bottom-color: var(--v-correct);
 }
 
-.skolace-player .sp-v9-pill.is-danger {
+.skolace-player .sp-v10-pill.is-danger {
   background: var(--v-danger-bg);
   color: var(--v-danger);
+  border-color: color-mix(in srgb, var(--v-danger) 55%, var(--v-border));
+  border-bottom-color: var(--v-danger);
+}
+
+.skolace-player .sp-v10-pill.is-neutral {
+  background: var(--v-surface-alt);
+  color: var(--v-muted);
+  border-color: var(--v-border);
+  border-bottom-color: color-mix(in srgb, var(--v-border) 88%, var(--v-ink) 14%);
+}
+
+/* Shared Tactile Card Surface */
+.skolace-player .v10-card {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--v-surface) 85%, white 15%) 0%, var(--v-surface) 100%);
+  border: 1.5px solid color-mix(in srgb, var(--v-border) 85%, transparent);
+  border-bottom: 4px solid color-mix(in srgb, var(--v-border) 90%, var(--v-ink) 16%);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 28%, transparent),
+    0 10px 24px color-mix(in srgb, var(--v-ink) 8%, transparent),
+    0 2px 6px color-mix(in srgb, var(--v-ink) 5%, transparent);
+  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.skolace-player .v10-card.is-active-accent {
+  border-color: var(--v-accent);
+  border-bottom-color: var(--v-accent);
+  box-shadow:
+    0 14px 28px color-mix(in srgb, var(--v-accent) 18%, transparent),
+    0 0 0 3px color-mix(in srgb, var(--v-accent) 22%, transparent);
+  transform: translateY(-3px);
+}
+
+.skolace-player .v10-card.is-active-correct {
+  border-color: var(--v-correct);
+  border-bottom-color: var(--v-correct);
+  box-shadow:
+    0 14px 28px color-mix(in srgb, var(--v-correct) 18%, transparent),
+    0 0 0 3px color-mix(in srgb, var(--v-correct) 22%, transparent);
+  transform: translateY(-3px);
+}
+
+.skolace-player .v10-card.is-active-danger {
   border-color: var(--v-danger);
+  border-bottom-color: var(--v-danger);
+  box-shadow:
+    0 14px 28px color-mix(in srgb, var(--v-danger) 18%, transparent),
+    0 0 0 3px color-mix(in srgb, var(--v-danger) 22%, transparent);
+  transform: translateY(-3px);
 }
 
-/* Stage 01: Hook Triad Chambers */
-.skolace-player .sp-v9-hook-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+/* Tactile 3D Morpheme Tile */
+.skolace-player .v10-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 16px;
+  border-radius: 14px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.2;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--v-surface-alt) 88%, white 12%) 0%, var(--v-surface-alt) 100%);
+  border: 1.5px solid color-mix(in srgb, var(--v-border) 88%, transparent);
+  border-bottom: 3.5px solid color-mix(in srgb, var(--v-border) 82%, var(--v-ink) 18%);
+  color: var(--v-ink);
+  box-shadow: 0 3px 8px color-mix(in srgb, var(--v-ink) 6%, transparent);
+}
+
+.skolace-player .v10-tile.is-affix {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--v-accent-soft) 84%, white 16%) 0%, var(--v-accent-soft) 100%);
+  border-color: color-mix(in srgb, var(--v-accent) 65%, var(--v-border));
+  border-bottom-color: var(--v-accent);
+  color: var(--v-accent);
+}
+
+.skolace-player .v10-tile.is-danger {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--v-danger-bg) 86%, white 14%) 0%, var(--v-danger-bg) 100%);
+  border-color: color-mix(in srgb, var(--v-danger) 65%, var(--v-border));
+  border-bottom-color: var(--v-danger);
+  color: var(--v-danger);
+}
+
+.skolace-player .v10-tile.is-correct {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--v-correct-bg) 86%, white 14%) 0%, var(--v-correct-bg) 100%);
+  border-color: color-mix(in srgb, var(--v-correct) 65%, var(--v-border));
+  border-bottom-color: var(--v-correct);
+  color: var(--v-correct);
+}
+
+/* ============================================================================
+ * STAGE 01: HOOK TRIAD CHAMBERS (Proportional ~370px cards, zero empty voids)
+ * ============================================================================ */
+.skolace-player .sp-v10-hook-body {
   flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
 }
 
-.skolace-player .sp-v9-chamber {
+.skolace-player .sp-v10-hook-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  height: 368px;
+  flex-shrink: 0;
+}
+
+.skolace-player .sp-v10-chamber {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 8px;
-  padding: 14px 16px;
-  border-radius: 16px;
-  background: var(--v-surface);
-  border: 2px solid var(--v-border);
-  box-shadow: var(--v-card-shadow);
+  padding: 0;
   overflow: hidden;
 }
 
-.skolace-player .sp-v9-chamber-svg {
-  height: 120px;
+.skolace-player .sp-v10-chamber-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 16px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  border-bottom: 1.5px solid color-mix(in srgb, var(--v-border) 75%, transparent);
+}
+
+.skolace-player .sp-v10-chamber-ribbon.is-danger {
+  background: color-mix(in srgb, var(--v-danger-bg) 72%, var(--v-surface));
+  color: var(--v-danger);
+}
+
+.skolace-player .sp-v10-chamber-ribbon.is-accent {
+  background: color-mix(in srgb, var(--v-accent-soft) 72%, var(--v-surface));
+  color: var(--v-accent);
+}
+
+.skolace-player .sp-v10-chamber-ribbon.is-correct {
+  background: color-mix(in srgb, var(--v-correct-bg) 72%, var(--v-surface));
+  color: var(--v-correct);
+}
+
+.skolace-player .sp-v10-chamber-inner {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px 14px;
+  gap: 8px;
+}
+
+.skolace-player .sp-v10-chamber-svg {
+  width: 100%;
+  height: 128px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 
-.skolace-player .sp-v9-chamber-svg svg,
-.skolace-player .sp-v9-kpts-top svg,
-.skolace-player .sp-v9-dir-svg svg,
-.skolace-player .sp-v9-surg-rail svg,
-.skolace-player .sp-v9-quiz-left svg,
-.skolace-player .sp-v9-anchor-art svg {
+.skolace-player .sp-v10-chamber-svg svg,
+.skolace-player .sp-v10-kpts-top svg,
+.skolace-player .sp-v10-dir-svg svg,
+.skolace-player .sp-v10-surg-rail svg,
+.skolace-player .sp-v10-quiz-left svg,
+.skolace-player .sp-v10-anchor-art svg {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-.skolace-player .sp-v9-morph-eq {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
+.skolace-player .sp-v10-morph-out-badge {
+  display: inline-flex;
   align-items: center;
-  text-align: center;
-}
-
-.skolace-player .sp-v9-morph-base {
-  font-size: 19px;
-  font-weight: 700;
-  color: var(--v-muted);
-}
-
-.skolace-player .sp-v9-morph-out {
-  font-size: 25px;
+  justify-content: center;
+  font-size: 30px;
   font-weight: 800;
+  letter-spacing: -0.02em;
+  padding: 6px 20px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--v-correct-bg) 88%, white 12%) 0%, var(--v-correct-bg) 100%);
+  border: 1.5px solid color-mix(in srgb, var(--v-correct) 65%, var(--v-border));
+  border-bottom: 3.5px solid var(--v-correct);
+  color: var(--v-correct);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--v-correct) 14%, transparent);
+}
+
+.skolace-player .sp-v10-chamber-rule {
+  width: 100%;
+  text-align: center;
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  background: var(--v-surface-alt);
+  border: 1px solid color-mix(in srgb, var(--v-border) 80%, transparent);
   color: var(--v-ink);
-  padding: 3px 12px;
-  border-radius: 10px;
-  background: var(--v-correct-bg);
-  border: 1.5px solid var(--v-correct);
+}
+
+.skolace-player .sp-v10-chamber-rule.is-danger {
+  background: color-mix(in srgb, var(--v-danger-bg) 55%, var(--v-surface));
+  border-color: color-mix(in srgb, var(--v-danger) 40%, var(--v-border));
+  color: var(--v-danger);
+}
+
+.skolace-player .sp-v10-chamber-rule.is-correct {
+  background: color-mix(in srgb, var(--v-correct-bg) 55%, var(--v-surface));
+  border-color: color-mix(in srgb, var(--v-correct) 40%, var(--v-border));
   color: var(--v-correct);
 }
 
-.skolace-player .sp-v9-hook-foot {
+.skolace-player .sp-v10-hook-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 10px 16px;
-  border-radius: 14px;
-  background: var(--v-surface);
-  border: 1.5px solid var(--v-border);
-  box-shadow: var(--v-card-shadow);
+  gap: 14px;
+  padding: 11px 18px;
   flex-shrink: 0;
 }
 
-.skolace-player .sp-v9-hook-mission {
-  font-size: 18px;
+.skolace-player .sp-v10-hook-mission {
+  font-size: 18.5px;
   font-weight: 800;
   color: var(--v-ink);
 }
 
-.skolace-player .sp-v9-teaser-row {
+.skolace-player .sp-v10-teaser-row {
   display: flex;
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
 }
 
-.skolace-player .sp-v9-mini-chip {
+.skolace-player .sp-v10-mini-chip {
   font-family: "JetBrains Mono", monospace;
-  font-size: 12.5px;
+  font-size: 16px;
   font-weight: 800;
-  padding: 4px 10px;
+  padding: 5px 14px;
   border-radius: 999px;
   background: var(--v-surface-alt);
-  border: 1.5px solid var(--v-border);
+  border: 1.5px solid color-mix(in srgb, var(--v-border) 88%, transparent);
+  border-bottom: 3px solid color-mix(in srgb, var(--v-border) 84%, var(--v-ink) 16%);
   color: var(--v-ink);
 }
 
-/* Stage 02A: Persistent 4-Quadrant Taxonomy Canvas */
-.skolace-player .sp-v9-tax-canvas {
-  position: relative;
+.skolace-player .sp-v10-mini-chip.is-correct {
+  background: var(--v-correct-bg);
+  border-color: color-mix(in srgb, var(--v-correct) 60%, var(--v-border));
+  border-bottom-color: var(--v-correct);
+  color: var(--v-correct);
+}
+
+/* ============================================================================
+ * STAGE 02A: SYMMETRIC 2x2 EDITORIAL AFFIX MAP (Zero Hub, Zero Tangled Cables)
+ * 4 cards: 584px x 198px, gap: 14px 24px, 0px layout shift
+ * ============================================================================ */
+.skolace-player .sp-v10-tax-wrap {
   flex: 1 1 0;
   min-height: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
 }
 
-.skolace-player .sp-v9-tax-bg-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 1;
+.skolace-player .sp-v10-tax-grid {
+  width: 1192px;
+  margin: 0 auto;
+  grid-template-columns: repeat(2, 584px);
+  grid-template-rows: repeat(2, 190px);
+  gap: 12px 24px;
+  flex-shrink: 0;
 }
 
-.skolace-player .sp-v9-tax-grid {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: 1fr 220px 1fr;
-  grid-template-rows: 1fr 1fr;
-  gap: 14px 16px;
-  flex: 1 1 0;
-  min-height: 0;
-  align-items: stretch;
-}
-
-.skolace-player .sp-v9-tax-slot {
+.skolace-player .sp-v10-tax-slot {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 6px;
-  padding: 12px 16px;
-  border-radius: 16px;
-  background: var(--v-surface);
-  border: 2px solid var(--v-border);
-  box-shadow: var(--v-card-shadow);
+  padding: 13px 18px;
   overflow: hidden;
 }
 
-.skolace-player .sp-v9-tax-slot[data-quad="0"] { grid-column: 1; grid-row: 1; }
-.skolace-player .sp-v9-tax-slot[data-quad="1"] { grid-column: 3; grid-row: 1; }
-.skolace-player .sp-v9-tax-slot[data-quad="2"] { grid-column: 1; grid-row: 2; }
-.skolace-player .sp-v9-tax-slot[data-quad="3"] { grid-column: 3; grid-row: 2; }
+.skolace-player .sp-v10-tax-slot.is-active-accent,
+.skolace-player .sp-v10-tax-slot.is-active-correct {
+  transform: none;
+}
 
-.skolace-player .sp-v9-tax-slot-head {
+.skolace-player .sp-v10-tax-slot-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
+}
+
+.skolace-player .sp-v10-tax-name {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--v-ink);
+}
+
+.skolace-player .sp-v10-tax-diagram {
+  height: 64px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-shrink: 0;
+}
+
+.skolace-player .sp-v10-tax-diagram svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.skolace-player .sp-v10-tax-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
-.skolace-player .sp-v9-tax-name {
-  font-size: 19px;
-  font-weight: 800;
-  color: var(--v-ink);
-}
-
-.skolace-player .sp-v9-tax-examples {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 15.5px;
-  font-weight: 700;
-  color: var(--v-accent);
-  line-height: 1.3;
-}
-
-.skolace-player .sp-v9-tax-demo {
-  display: flex;
+.skolace-player .sp-v10-affix-chip {
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--v-correct);
-  background: var(--v-correct-bg);
-  border: 1px solid var(--v-correct);
-  border-radius: 9px;
-  padding: 4px 10px;
-  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: 10px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 18px;
+  font-weight: 800;
+  background: var(--v-surface-alt);
+  border: 1.5px solid color-mix(in srgb, var(--v-border) 88%, transparent);
+  border-bottom: 2.5px solid color-mix(in srgb, var(--v-border) 84%, var(--v-ink) 16%);
+  color: var(--v-accent);
 }
 
-.skolace-player .sp-v9-tax-foot {
-  position: relative;
-  z-index: 2;
+.skolace-player .sp-v10-tax-foot {
+  width: 1192px;
+  height: 44px;
+  margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 7px 14px;
-  border-radius: 12px;
+  gap: 14px;
+  padding: 0 18px;
+  border-radius: 14px;
   background: var(--v-surface-alt);
-  border: 1.5px solid var(--v-border);
+  border: 1.5px solid color-mix(in srgb, var(--v-border) 85%, transparent);
+  border-bottom: 3px solid color-mix(in srgb, var(--v-border) 88%, var(--v-ink) 14%);
   flex-shrink: 0;
-  font-size: 14.5px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--v-ink);
 }
 
-/* Stage 02B: K-P-T-S Forge */
-.skolace-player .sp-v9-kpts-top {
-  height: 78px;
+/* ============================================================================
+ * STAGE 02B: K-P-T-S FORGE (3D Keyboard Keys + Tactile Rule Rows)
+ * ============================================================================ */
+.skolace-player .sp-v10-kpts-top {
+  height: 74px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.skolace-player .sp-v9-kpts-top svg {
-  width: 100%;
-  height: 100%;
-}
-
-.skolace-player .sp-v9-kpts-grid {
+.skolace-player .sp-v10-kpts-grid {
   grid-template-columns: 1fr;
   grid-template-rows: repeat(3, minmax(0, 1fr));
   gap: 10px;
   flex: 1 1 0;
 }
 
-.skolace-player .sp-v9-kpts-row {
+.skolace-player .sp-v10-kpts-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  padding: 10px 16px;
-  border-radius: 15px;
-  background: var(--v-surface);
-  border: 2px solid var(--v-border);
-  box-shadow: var(--v-card-shadow);
+  gap: 16px;
+  padding: 12px 20px;
   overflow: hidden;
 }
 
-.skolace-player .sp-v9-kpts-rule-col {
+.skolace-player .sp-v10-kpts-rule-col {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  width: 280px;
+  gap: 4px;
+  width: 316px;
   flex-shrink: 0;
 }
 
-.skolace-player .sp-v9-kpts-rule-title {
-  font-size: 17.5px;
+.skolace-player .sp-v10-kpts-rule-title {
+  font-size: 20px;
   font-weight: 800;
   color: var(--v-ink);
+  line-height: 1.2;
 }
 
-.skolace-player .sp-v9-kpts-rule-sub {
-  font-size: 13.5px;
+.skolace-player .sp-v10-kpts-rule-sub {
+  font-size: 16px;
   font-weight: 600;
   color: var(--v-muted);
+  line-height: 1.25;
 }
 
-.skolace-player .sp-v9-kpts-demo {
+.skolace-player .sp-v10-kpts-demo {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -5233,345 +5625,366 @@
   flex-wrap: wrap;
 }
 
-.skolace-player .sp-v9-tile {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4px 10px;
-  border-radius: 9px;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 18px;
-  font-weight: 800;
-  background: var(--v-surface-alt);
-  border: 1.5px solid var(--v-border);
-  color: var(--v-ink);
+.skolace-player .sp-v10-kpts-demo .v10-tile {
+  font-size: 22px;
+  padding: 6px 13px;
 }
 
-.skolace-player .sp-v9-tile.is-affix {
-  background: var(--v-accent-soft);
-  border-color: var(--v-accent);
-  color: var(--v-accent);
-}
-
-.skolace-player .sp-v9-tile.is-danger {
-  background: var(--v-danger-bg);
-  border-color: var(--v-danger);
-  color: var(--v-danger);
-}
-
-.skolace-player .sp-v9-tile.is-correct {
-  background: var(--v-correct-bg);
-  border-color: var(--v-correct);
-  color: var(--v-correct);
-}
-
-/* Stage 02C: Direction Lab (-kan vs -i) */
-.skolace-player .sp-v9-dir-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+/* ============================================================================
+ * STAGE 02C: DIRECTION LAB (-kan vs -i — Duotone Flat-3D & Zero Collision)
+ * ============================================================================ */
+.skolace-player .sp-v10-dir-body {
   flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
 }
 
-.skolace-player .sp-v9-dir-card {
+.skolace-player .sp-v10-dir-grid {
+  width: 1196px;
+  margin: 0 auto;
+  grid-template-columns: repeat(2, 586px);
+  gap: 24px;
+  height: 368px;
+  flex-shrink: 0;
+}
+
+.skolace-player .sp-v10-dir-card {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 10px;
-  padding: 14px 18px;
-  border-radius: 18px;
-  background: var(--v-surface);
-  border: 2px solid var(--v-border);
-  box-shadow: var(--v-card-shadow);
+  padding: 0;
   overflow: hidden;
 }
 
-.skolace-player .sp-v9-dir-svg {
-  height: 155px;
+.skolace-player .sp-v10-dir-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 20px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  border-bottom: 1.5px solid color-mix(in srgb, var(--v-border) 75%, transparent);
+}
+
+.skolace-player .sp-v10-dir-ribbon.is-accent {
+  background: color-mix(in srgb, var(--v-accent-soft) 78%, var(--v-surface));
+  color: var(--v-accent);
+}
+
+.skolace-player .sp-v10-dir-ribbon.is-correct {
+  background: color-mix(in srgb, var(--v-correct-bg) 78%, var(--v-surface));
+  color: var(--v-correct);
+}
+
+.skolace-player .sp-v10-dir-svg {
+  height: 192px;
+  padding: 6px 16px 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
-.skolace-player .sp-v9-dir-svg svg {
-  width: 100%;
-  height: 100%;
+.skolace-player .sp-v10-dir-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px 14px;
 }
 
-.skolace-player .sp-v9-dir-ex {
-  font-size: 23px;
+.skolace-player .sp-v10-dir-ex {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 28px;
   font-weight: 800;
   color: var(--v-ink);
   text-align: center;
 }
 
-.skolace-player .sp-v9-bridge-dock {
+.skolace-player .sp-v10-dir-sub {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--v-muted);
+}
+
+.skolace-player .sp-v10-bridge-dock {
+  width: 1196px;
+  margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 9px 16px;
-  border-radius: 14px;
-  background: var(--v-surface);
-  border: 2px solid var(--v-accent);
-  box-shadow: var(--v-card-shadow);
+  padding: 10px 18px;
+  border-color: var(--v-accent);
+  border-bottom-color: var(--v-accent);
   flex-shrink: 0;
 }
 
-/* Stage 03: Sentence Surgery Lab */
-.skolace-player .sp-v9-surg-wrap {
+/* ============================================================================
+ * STAGE 03: SENTENCE SURGERY LAB (Editorial Paper Card + Smooth Lens)
+ * ============================================================================ */
+.skolace-player .sp-v10-surg-wrap {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   flex: 1 1 0;
   min-height: 0;
 }
 
-.skolace-player .sp-v9-surg-rail {
-  height: 68px;
+.skolace-player .sp-v10-surg-rail {
+  height: 70px;
   flex-shrink: 0;
   overflow: hidden;
 }
 
-.skolace-player .sp-v9-surg-sentence {
-  padding: 14px 20px;
-  border-radius: 16px;
-  background: var(--v-surface);
-  border: 2px solid var(--v-border);
-  box-shadow: var(--v-card-shadow);
+.skolace-player .sp-v10-surg-sentence {
+  padding: 20px 26px;
+  border-left: 6px solid var(--v-accent);
   font-size: 31px;
   font-weight: 700;
-  line-height: 1.56;
+  line-height: 1.54;
   color: var(--v-ink);
 }
 
-.skolace-player .sp-v9-surg-slot {
+.skolace-player .sp-v10-surg-slot {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  margin: 0 6px;
+  gap: 6px;
+  margin: 0 5px;
   vertical-align: baseline;
+  border-radius: 10px;
+  transition: box-shadow 0.25s ease;
 }
 
-.skolace-player .sp-v9-surg-bad {
+.skolace-player .sp-v10-surg-slot.is-spot-danger {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--v-danger) 28%, transparent);
+}
+
+.skolace-player .sp-v10-surg-slot.is-spot-correct {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--v-correct) 28%, transparent);
+}
+
+.skolace-player .sp-v10-surg-bad {
   position: relative;
   display: inline-block;
-  padding: 0 7px;
-  border-radius: 8px;
+  padding: 1px 10px;
+  border-radius: 10px;
   background: var(--v-danger-bg);
   border: 1.5px solid var(--v-danger);
   color: var(--v-danger);
   font-weight: 800;
 }
 
-.skolace-player .sp-v9-surg-strike {
+.skolace-player .sp-v10-surg-strike {
   position: absolute;
-  left: 4px;
-  right: 4px;
+  left: 3px;
+  right: 3px;
   top: 50%;
-  height: 3px;
+  height: 3.5px;
   border-radius: 2px;
   background: var(--v-danger);
   transform-origin: left center;
+  transform: rotate(-4deg);
 }
 
-.skolace-player .sp-v9-surg-good {
+.skolace-player .sp-v10-surg-good {
   display: inline-block;
-  padding: 0 8px;
-  border-radius: 8px;
+  padding: 1px 10px;
+  border-radius: 10px;
   background: var(--v-correct-bg);
   border: 1.5px solid var(--v-correct);
+  border-bottom: 3px solid var(--v-correct);
   color: var(--v-correct);
   font-weight: 800;
 }
 
-.skolace-player .sp-v9-inspector {
+.skolace-player .sp-v10-inspector {
   position: relative;
-  height: 112px;
+  height: 114px;
   flex-shrink: 0;
-  border-radius: 14px;
-  background: var(--v-surface-alt);
-  border: 1.5px solid var(--v-border);
-  border-left: 5px solid var(--v-accent);
+  border-left: 6px solid var(--v-accent);
   overflow: hidden;
 }
 
-.skolace-player .sp-v9-insp-pane {
+.skolace-player .sp-v10-insp-pane {
   position: absolute;
   inset: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding: 10px 18px;
+  padding: 12px 22px;
 }
 
-/* Stage 04: Trap Radar (Unique SVG + Reserved Wrong/Right Stack) */
-.skolace-player .sp-v9-trap-stage {
+/* ============================================================================
+ * STAGE 04: TRAP RADAR (Duotone Artwork + Semantic Tinted Cards)
+ * ============================================================================ */
+.skolace-player .sp-v10-trap-stage {
   position: relative;
   flex: 1 1 0;
   min-height: 0;
+  padding-bottom: 4px;
 }
 
-.skolace-player .sp-v9-trap-pane {
+.skolace-player .sp-v10-trap-pane {
   position: absolute;
-  inset: 0;
+  inset: 0 0 4px 0;
   display: grid;
-  grid-template-columns: 330px 1fr;
-  gap: 18px;
+  grid-template-columns: 336px 1fr;
+  gap: 20px;
   align-items: stretch;
 }
 
-.skolace-player .sp-v9-trap-art {
+.skolace-player .sp-v10-trap-art {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 12px;
-  border-radius: 18px;
-  background: var(--v-surface);
-  border: 2px solid var(--v-border);
-  box-shadow: var(--v-card-shadow);
+  padding: 14px;
 }
 
-.skolace-player .sp-v9-trap-art svg {
+.skolace-player .sp-v10-trap-art svg {
   width: 100%;
   height: 100%;
-  max-height: 360px;
+  max-height: 390px;
 }
 
-.skolace-player .sp-v9-trap-rows {
+.skolace-player .sp-v10-trap-rows {
   grid-template-columns: 1fr;
   grid-template-rows: 1fr 1fr;
-  gap: 14px;
+  gap: 12px;
 }
 
-.skolace-player .sp-v9-trap-card {
+.skolace-player .sp-v10-trap-card {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 8px;
-  padding: 14px 18px;
-  border-radius: 16px;
-  background: var(--v-surface);
-  border: 2px solid var(--v-border);
-  box-shadow: var(--v-card-shadow);
+  gap: 10px;
+  padding: 16px 22px;
   overflow: hidden;
 }
 
-.skolace-player .sp-v9-trap-card.is-wrong {
+.skolace-player .sp-v10-trap-card.is-wrong {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--v-danger-bg) 40%, var(--v-surface)) 0%, var(--v-surface) 100%);
   border-left: 6px solid var(--v-danger);
 }
 
-.skolace-player .sp-v9-trap-card.is-right {
+.skolace-player .sp-v10-trap-card.is-right {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--v-correct-bg) 40%, var(--v-surface)) 0%, var(--v-surface) 100%);
   border-left: 6px solid var(--v-correct);
 }
 
-.skolace-player .sp-v9-trap-sent {
-  font-size: 24px;
+.skolace-player .sp-v10-trap-sent {
+  font-size: 24.5px;
   font-weight: 700;
-  line-height: 1.42;
+  line-height: 1.44;
   color: var(--v-ink);
 }
 
-.skolace-player .sp-v9-trik-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  height: 100%;
+.skolace-player .sp-v10-trik-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
-.skolace-player .sp-v9-trik-card {
+.skolace-player .sp-v10-trik-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  height: 332px;
+}
+
+.skolace-player .sp-v10-trik-card {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 10px;
-  padding: 18px;
-  border-radius: 18px;
-  background: var(--v-surface);
-  border: 2px solid var(--v-border);
-  box-shadow: var(--v-card-shadow);
+  align-items: flex-start;
+  padding: 20px 22px;
 }
 
-/* Stage 05: Quiz Left SVG Panel & Anchor Card */
-.skolace-player .sp-v9-quiz-left {
+/* ============================================================================
+ * STAGE 05: QUIZ LEFT PANEL & MEMORY ANCHOR
+ * ============================================================================ */
+.skolace-player .sp-v10-quiz-left {
   position: absolute;
   left: 8px;
   top: 10px;
   width: 404px;
   height: 484px;
-  border-radius: 20px;
-  background: var(--v-surface);
-  border: 2px solid var(--v-border);
-  box-shadow: var(--v-card-shadow);
   padding: 10px;
   overflow: hidden;
   display: flex;
 }
 
-.skolace-player .sp-v9-anchor-wrap {
+.skolace-player .sp-v10-anchor-wrap {
   display: grid;
-  grid-template-columns: 360px 1fr;
-  gap: 20px;
+  grid-template-columns: 356px 1fr;
+  gap: 22px;
   flex: 1 1 0;
   min-height: 0;
   align-items: stretch;
 }
 
-.skolace-player .sp-v9-anchor-art {
+.skolace-player .sp-v10-anchor-art {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
-  border-radius: 20px;
-  background: var(--v-surface);
-  border: 2px solid var(--v-accent);
-  box-shadow: var(--v-card-shadow);
+  padding: 18px;
+  border-color: var(--v-accent);
+  border-bottom-color: var(--v-accent);
 }
 
-.skolace-player .sp-v9-anchor-art svg {
-  width: 100%;
-  height: 100%;
-}
-
-.skolace-player .sp-v9-anchor-rules {
+.skolace-player .sp-v10-anchor-rules {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
 }
 
-.skolace-player .sp-v9-anchor-rule {
+.skolace-player .sp-v10-anchor-rule {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 14px 18px;
-  border-radius: 16px;
-  background: var(--v-surface);
-  border: 2px solid var(--v-border);
-  box-shadow: var(--v-card-shadow);
-  font-size: 21px;
+  gap: 16px;
+  padding: 16px 20px;
+  font-size: 22px;
   font-weight: 800;
+  line-height: 1.3;
   color: var(--v-ink);
 }
 
-.skolace-player .sp-v9-replay-btn {
+.skolace-player .sp-v10-replay-btn {
   align-self: flex-end;
   pointer-events: auto;
-  border: 2px solid var(--v-accent);
+  border: 1.5px solid var(--v-accent);
+  border-bottom: 4px solid color-mix(in srgb, var(--v-accent) 72%, var(--v-ink) 28%);
   background: var(--v-accent);
   color: var(--v-surface);
   font-family: inherit;
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 800;
-  padding: 10px 22px;
+  padding: 11px 24px;
   border-radius: 999px;
   cursor: pointer;
-  box-shadow: var(--v-card-shadow);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--v-accent) 28%, transparent);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.skolace-player .sp-v10-replay-btn:hover {
+  transform: translateY(-2px);
 }
 
 /* Chapter Stinger Banner */
-.skolace-player .sp-v9-stinger {
+.skolace-player .sp-v10-stinger {
   position: absolute;
   inset: 0;
   display: flex;
@@ -5582,17 +5995,16 @@
   pointer-events: none;
 }
 
-.skolace-player .sp-v9-stinger-card {
+.skolace-player .sp-v10-stinger-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  padding: 28px 44px;
-  border-radius: 22px;
-  background: var(--v-surface);
-  border: 2.5px solid var(--v-accent);
-  box-shadow: var(--v-card-shadow);
+  gap: 12px;
+  padding: 30px 48px;
+  border-color: var(--v-accent);
+  border-bottom-color: var(--v-accent);
   text-align: center;
 }
+
 
 

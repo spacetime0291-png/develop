@@ -20,8 +20,8 @@
     href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
     crossorigin="anonymous"
   />
-  <link rel="stylesheet" href="css/tokens.css?v=9.0" />
-  <link rel="stylesheet" href="css/player.css?v=9.0" />
+  <link rel="stylesheet" href="css/tokens.css?v=10.0" />
+  <link rel="stylesheet" href="css/player.css?v=10.0" />
 </head>
 <body class="skolace-demo-body">
   <div class="skolace-demo-shell">
@@ -466,19 +466,28 @@
       </div>
     </main>
 
-    <!-- Layer 2: Companion Cheat Sheet Table (Generasi 2.5 Dual-Layer Web Learning) -->
+    <!-- Layer 2: Modern Companion Cheat Sheet Table (Generasi 2.5 Dual-Layer Web Learning) -->
     <section id="companion-sheet-section" class="companion-card" aria-label="Tabel Referensi Pendamping" hidden>
       <div class="companion-header">
-        <div>
-          <div class="companion-eyebrow">RINGKASAN REFERENSI CEPAT</div>
+        <div class="companion-title-group">
+          <div class="companion-eyebrow">RINGKASAN REFERENSI CEPAT • CHEAT SHEET</div>
           <h2 id="companion-title">Tabel Pendamping Materi</h2>
+          <p id="companion-subtitle" class="companion-subtitle">Pindai kaidah, contoh kalimat, dan jebakan UTBK dalam satu tabel terkelompok.</p>
         </div>
         <div id="companion-search-wrap" class="companion-search-wrap" hidden>
-          <input id="companion-search-input" class="companion-search-input" type="search" placeholder="Cari kata / pola cepat..." aria-label="Filter tabel pendamping" />
+          <div class="companion-search-box">
+            <svg class="companion-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="companion-search-input" class="companion-search-input" type="search" placeholder="Cari imbuhan, kata, atau aturan..." aria-label="Filter tabel pendamping" />
+          </div>
           <span id="companion-count-badge" class="companion-count-badge">0 baris</span>
         </div>
       </div>
-      <div id="companion-filter-bar" class="companion-filter-bar" hidden></div>
+      <div class="companion-controls-row">
+        <div id="companion-filter-bar" class="companion-filter-bar" hidden></div>
+      </div>
       <div class="companion-table-wrap">
         <table class="companion-table">
           <thead id="companion-thead"></thead>
@@ -501,12 +510,12 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
-  <script src="js/motion_kit.js?v=9.0"></script>
-  <script src="js/writing_kit.js?v=9.0"></script>
-  <script src="js/svg_props.js?v=9.0"></script>
-  <script src="js/templates/index.js?v=9.0"></script>
-  <script src="js/scene_engine.js?v=9.0"></script>
-  <script src="js/custom_lessons/ppu-02-01-p1.js?v=9.0"></script>
-  <script src="js/engine.js?v=9.0"></script>
+  <script src="js/motion_kit.js?v=10.0"></script>
+  <script src="js/writing_kit.js?v=10.0"></script>
+  <script src="js/svg_props.js?v=10.0"></script>
+  <script src="js/templates/index.js?v=10.0"></script>
+  <script src="js/scene_engine.js?v=10.0"></script>
+  <script src="js/custom_lessons/ppu-02-01-p1.js?v=10.0"></script>
+  <script src="js/engine.js?v=10.0"></script>
 </body>
 </html>

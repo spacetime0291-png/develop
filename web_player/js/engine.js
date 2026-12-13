@@ -322,9 +322,10 @@
     }
     document.title = `SkolAce Motion Lesson Player — ${subbabId.toUpperCase()}`;
 
-    // Layer 2: Companion Cheat Sheet Table (Generasi 2.5 Dual-Layer Web Learning)
+    // Layer 2: Modern Companion Cheat Sheet Table (Generasi 2.5 Dual-Layer Web Learning)
     const compSection = document.getElementById("companion-sheet-section");
     const compTitle = document.getElementById("companion-title");
+    const compSubtitle = document.getElementById("companion-subtitle");
     const compThead = document.getElementById("companion-thead");
     const compTbody = document.getElementById("companion-tbody");
     const compSearchWrap = document.getElementById("companion-search-wrap");
@@ -343,25 +344,97 @@
     ) {
       compSection.hidden = false;
       if (compTitle) compTitle.textContent = compTableData.title || "Tabel Referensi Pendamping";
-      compThead.innerHTML = "";
-      const headTr = document.createElement("tr");
-      compTableData.columns.forEach((col) => {
-        const th = document.createElement("th");
-        th.textContent = String(col || "");
-        headTr.appendChild(th);
-      });
-      compThead.appendChild(headTr);
+      if (compSubtitle && compTableData.subtitle) compSubtitle.textContent = compTableData.subtitle;
 
       const allRows = compTableData.rows;
       let activeCategory = "ALL";
       let currentQuery = "";
 
       const categories = [];
+      const catCounts = {};
       allRows.forEach((row) => {
         if (!Array.isArray(row) || row.length === 0) return;
         const cat = String(row[0] || "").trim();
-        if (cat && !categories.includes(cat)) categories.push(cat);
+        if (cat) {
+          if (!categories.includes(cat)) categories.push(cat);
+          catCounts[cat] = (catCounts[cat] || 0) + 1;
+        }
       });
+
+      const isGrouped4Col = compTableData.columns.length >= 4 && categories.length >= 2 && categories.length <= 8;
+      const visibleColIndices = isGrouped4Col
+        ? compTableData.columns.map((_, i) => i).slice(1)
+        : compTableData.columns.map((_, i) => i);
+
+      const colWidths4 = ["16%", "28%", "32%", "24%"];
+
+      compThead.innerHTML = "";
+      const headTr = document.createElement("tr");
+      visibleColIndices.forEach((origIdx, visIdx) => {
+        const th = document.createElement("th");
+        th.textContent = String(compTableData.columns[origIdx] || "");
+        if (isGrouped4Col && visibleColIndices.length === 4) {
+          th.style.width = colWidths4[visIdx];
+        }
+        headTr.appendChild(th);
+      });
+      compThead.appendChild(headTr);
+
+      const renderTrapCell = (td, rawText) => {
+        const text = String(rawText ?? "").trim();
+        if (text.includes("→")) {
+          const parts = text.split("→").map((p) => p.trim()).filter(Boolean);
+          if (parts.length >= 2) {
+            const pair = document.createElement("div");
+            pair.className = "companion-trap-pair";
+            const bad = document.createElement("span");
+            bad.className = "companion-pill-bad";
+            bad.textContent = parts[0];
+            const arr = document.createElement("span");
+            arr.className = "companion-trap-arrow";
+            arr.setAttribute("aria-hidden", "true");
+            arr.textContent = "→";
+            const good = document.createElement("span");
+            good.className = "companion-pill-good";
+            good.textContent = parts.slice(1).join(" → ");
+            pair.append(bad, arr, good);
+            td.appendChild(pair);
+            return;
+          }
+        }
+        td.textContent = text;
+      };
+
+      const renderExampleCell = (td, rawText, trapText) => {
+        const sentence = String(rawText ?? "");
+        const trap = String(trapText ?? "");
+        let targetWord = "";
+        if (trap.includes("→")) {
+          const rightPart = trap.split("→").slice(1).join(" ").trim();
+          const cand = rightPart.replace(/[()]/g, "").split(/\s+/)[0] || "";
+          if (cand.length >= 4 && sentence.toLowerCase().includes(cand.toLowerCase())) {
+            targetWord = cand;
+          }
+        }
+        if (!targetWord) {
+          td.textContent = sentence;
+          return;
+        }
+        const idx = sentence.toLowerCase().indexOf(targetWord.toLowerCase());
+        if (idx === -1) {
+          td.textContent = sentence;
+          return;
+        }
+        const before = sentence.slice(0, idx);
+        const match = sentence.slice(idx, idx + targetWord.length);
+        const after = sentence.slice(idx + targetWord.length);
+        if (before) td.appendChild(document.createTextNode(before));
+        const hi = document.createElement("span");
+        hi.className = "companion-example-highlight";
+        hi.textContent = match;
+        td.appendChild(hi);
+        if (after) td.appendChild(document.createTextNode(after));
+      };
 
       const renderCompRows = () => {
         const q = String(currentQuery || "").trim().toLowerCase();
@@ -371,20 +444,79 @@
           if (q && !row.some((cell) => String(cell || "").toLowerCase().includes(q))) return false;
           return true;
         });
+
         compTbody.innerHTML = "";
-        filtered.forEach((row) => {
-          const tr = document.createElement("tr");
-          compTableData.columns.forEach((_, ci) => {
-            const td = document.createElement("td");
-            td.textContent = String(row[ci] ?? "");
-            tr.appendChild(td);
+        if (filtered.length === 0) {
+          const emptyTr = document.createElement("tr");
+          const emptyTd = document.createElement("td");
+          emptyTd.colSpan = Math.max(1, visibleColIndices.length);
+          emptyTd.className = "companion-empty-state";
+          emptyTd.textContent = "Tidak ada aturan yang cocok dengan pencarianmu.";
+          emptyTr.appendChild(emptyTd);
+          compTbody.appendChild(emptyTr);
+        } else {
+          let lastGroup = null;
+          const groupCountsInFiltered = {};
+          if (isGrouped4Col) {
+            filtered.forEach((r) => {
+              const g = String(r[0] || "").trim();
+              groupCountsInFiltered[g] = (groupCountsInFiltered[g] || 0) + 1;
+            });
+          }
+
+          filtered.forEach((row) => {
+            if (isGrouped4Col) {
+              const grpName = String(row[0] || "").trim();
+              if (grpName && grpName !== lastGroup) {
+                lastGroup = grpName;
+                const grpTr = document.createElement("tr");
+                grpTr.className = "companion-group-row";
+                const grpTd = document.createElement("td");
+                grpTd.colSpan = visibleColIndices.length;
+                const inner = document.createElement("div");
+                inner.className = "companion-group-inner";
+                const lbl = document.createElement("span");
+                lbl.textContent = grpName;
+                const cnt = document.createElement("span");
+                cnt.className = "companion-group-count";
+                cnt.textContent = `${groupCountsInFiltered[grpName] || 0} aturan`;
+                inner.append(lbl, cnt);
+                grpTd.appendChild(inner);
+                grpTr.appendChild(grpTd);
+                compTbody.appendChild(grpTr);
+              }
+            }
+
+            const tr = document.createElement("tr");
+            visibleColIndices.forEach((origIdx) => {
+              const td = document.createElement("td");
+              const colLabel = String(compTableData.columns[origIdx] || "");
+              td.setAttribute("data-label", colLabel);
+              const val = String(row[origIdx] ?? "");
+              const lowCol = colLabel.toLowerCase();
+
+              if (origIdx === 1 && isGrouped4Col) {
+                const pill = document.createElement("span");
+                pill.className = "companion-affix-pill";
+                pill.textContent = val;
+                td.appendChild(pill);
+              } else if (lowCol.includes("jebakan") || val.includes("→")) {
+                renderTrapCell(td, val);
+              } else if (lowCol.includes("contoh") && row[origIdx + 1]) {
+                renderExampleCell(td, val, row[origIdx + 1]);
+              } else {
+                td.textContent = val;
+              }
+              tr.appendChild(td);
+            });
+            compTbody.appendChild(tr);
           });
-          compTbody.appendChild(tr);
-        });
+        }
+
         if (compCountBadge) {
           compCountBadge.textContent = q || activeCategory !== "ALL"
-            ? `${filtered.length} / ${allRows.length} baris`
-            : `${allRows.length} baris`;
+            ? `${filtered.length} / ${allRows.length} aturan`
+            : `${allRows.length} aturan`;
         }
       };
 
@@ -392,12 +524,21 @@
         compFilterBar.innerHTML = "";
         if (categories.length >= 2 && categories.length <= 8) {
           compFilterBar.hidden = false;
-          const pillDefs = [{ label: "Semua", value: "ALL" }, ...categories.map((c) => ({ label: c, value: c }))];
+          const shortCatLabel = (c) => c.replace(/\s*\([^)]*\)\s*/g, "").trim() || c;
+          const pillDefs = [
+            { label: "Semua", value: "ALL", count: allRows.length },
+            ...categories.map((c) => ({ label: shortCatLabel(c), value: c, count: catCounts[c] || 0 })),
+          ];
           pillDefs.forEach((pDef) => {
             const btn = document.createElement("button");
             btn.type = "button";
             btn.className = `companion-filter-pill${pDef.value === "ALL" ? " active" : ""}`;
-            btn.textContent = pDef.label;
+            const lblSpan = document.createElement("span");
+            lblSpan.textContent = pDef.label;
+            const cntSpan = document.createElement("span");
+            cntSpan.className = "companion-pill-count";
+            cntSpan.textContent = String(pDef.count);
+            btn.append(lblSpan, cntSpan);
             btn.addEventListener("click", () => {
               activeCategory = pDef.value;
               compFilterBar.querySelectorAll(".companion-filter-pill").forEach((el) => {
@@ -414,7 +555,7 @@
 
       renderCompRows();
       if (compSearchWrap && compSearchInput) {
-        const showSearch = allRows.length > 12;
+        const showSearch = allRows.length >= 6;
         compSearchWrap.hidden = !showSearch;
         if (showSearch) {
           compSearchInput.value = "";
@@ -549,9 +690,9 @@
       return lazyBlobPromise;
     }
 
-    const audioDuration = Number((sceneData && sceneData.duration_sec) || timeline.duration_sec);
+    const audioDuration = Number(timeline.duration_sec || (sceneData && sceneData.duration_sec));
     const totalDuration = audioDuration + END_CARD_HOLD_SEC;
-    const quizPause = (sceneData && sceneData.quiz_pause) || timeline.quiz_pause || null;
+    const quizPause = timeline.quiz_pause || (sceneData && sceneData.quiz_pause) || null;
     const quizScene = sceneData && Array.isArray(sceneData.scenes)
       ? sceneData.scenes.find((s) => s.template === "quiz_split")
       : null;
