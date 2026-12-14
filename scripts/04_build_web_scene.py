@@ -47,9 +47,9 @@ from src.scene_linter import (
 )
 
 try:
-    from scripts.v10_compiler_bahasa import compile_bahasa_v10_scene
+    from scripts.v10_compiler_bahasa import compile_bahasa_v10_scene, load_v10_blueprint
 except ImportError:
-    from v10_compiler_bahasa import compile_bahasa_v10_scene
+    from v10_compiler_bahasa import compile_bahasa_v10_scene, load_v10_blueprint
 
 SCRIPTS_JSON_DIR = PROJECT_ROOT / "output" / "scripts_json"
 SPECS_DIR = PROJECT_ROOT / "curriculum_specs"
@@ -2570,12 +2570,15 @@ def build_scene_for_episode(
 
     spec_ep = _load_episode_spec(row)
     tipe_materi = str(row.get("tipe_materi") or script_data.get("tipe_materi") or "").strip().upper()
-    if (use_v10 or (tipe_materi in ("T07", "T08") and not legacy_v7)) and not director_plan:
-        raw_v10 = compile_bahasa_v10_scene(episode_id, row, script_data, timeline, spec_ep=spec_ep)
+    if use_v10 or (tipe_materi in ("T07", "T08") and not legacy_v7):
+        blueprint = director_plan if (isinstance(director_plan, dict) and director_plan.get("stage_props")) else load_v10_blueprint(episode_id)
+        raw_v10 = compile_bahasa_v10_scene(episode_id, row, script_data, timeline, spec_ep=spec_ep, blueprint=blueprint)
         raw_v10["preview_only"] = preview_only
         ok_v10, v10_errors, v10_metrics = validate_v10_scene(raw_v10, timeline)
         v10_warnings = [
             f"V10 lint metrics: exact={v10_metrics['exact_hits']}/{v10_metrics['total_queries']}, "
+            f"cues={v10_metrics.get('total_cues')}, write={v10_metrics.get('write_cues')}, "
+            f"svg={v10_metrics.get('svg_cues')}, props={v10_metrics.get('unique_svg_props')}, "
             f"gap={v10_metrics['max_speech_gap_sec']}s, syn={v10_metrics['synthetic_cue_ratio']}"
         ]
         if ok_v10:
@@ -3035,7 +3038,32 @@ def main() -> int:
 
     director_plans: dict[str, dict[str, Any]] = {}
     if args.run_cdp:
-        director_plans = _run_cdp_visual_director(target_ids, all_rows, config, args)
+        v10_ids = [
+            eid for eid in target_ids
+            if args.v10 or (str((all_rows.get(eid) or {}).get("tipe_materi") or "").strip().upper() in ("T07", "T08") and not args.legacy_v7)
+        ]
+        v6_ids = [eid for eid in target_ids if eid not in v10_ids]
+        if v10_ids:
+            try:
+                from scripts.v10_visual_director_cdp import run_cdp_for_episodes as _run_v10_cdp
+            except ImportError:
+                from v10_visual_director_cdp import run_cdp_for_episodes as _run_v10_cdp
+            director_plans.update(
+                _run_v10_cdp(
+                    v10_ids,
+                    all_rows,
+                    cdp_url=args.cdp_url,
+                    chat_url=args.chat_url,
+                    target_model=args.model,
+                    no_model_switch=args.no_model_switch,
+                    max_rpm=args.max_rpm,
+                    delay_min=args.delay_min,
+                    delay_max=args.delay_max,
+                    force=args.force_cdp,
+                )
+            )
+        if v6_ids:
+            director_plans.update(_run_cdp_visual_director(v6_ids, all_rows, config, args))
 
     had_error = False
     for eid in target_ids:
@@ -3068,7 +3096,7 @@ def main() -> int:
                 is_v10 = str(scene_data.get("schema_version") or "") == "10.0"
                 count_val = len(scene_data.get("stages") or []) if is_v10 else len(scene_data.get("scenes") or [])
                 count_lbl = "stages" if is_v10 else "scenes"
-                dir_mode = "v10" if is_v10 else scene_data.get("director_mode", "v6")
+                dir_mode = scene_data.get("director_mode") or ("v10" if is_v10 else "v6")
                 print(
                     f"[OK] {eid} ({scene_data['subtes']}) | {count_lbl}={count_val} "
                     f"| dur={scene_data['duration_sec']:.2f}s | mode={mode} | director={dir_mode} | companion={comp_flag}"

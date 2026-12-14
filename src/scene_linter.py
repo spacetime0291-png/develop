@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import copy
+import json
 import re
 import unicodedata
+from pathlib import Path
 from typing import Any
 
 CONTENT_TEMPLATES = frozenset(
@@ -111,7 +113,46 @@ V10_CUE_OPS = frozenset(
 )
 
 MAX_V10_SPEECH_GAP_SEC = 2.2
+MAX_V10_SYNTHETIC_RATIO = 0.05
+MIN_V10_WRITE_CUES = 12
 _HEX_COLOR_RE = re.compile(r"#[0-9a-fA-F]{3,8}\b")
+_V10_CATALOG_PATH = Path(__file__).resolve().parent.parent / "web_player" / "js" / "v10" / "svg_packs" / "catalog.json"
+_V10_CATALOG_IDS_CACHE: set[str] | None = None
+
+
+def _get_v10_catalog_ids() -> set[str]:
+    global _V10_CATALOG_IDS_CACHE
+    if _V10_CATALOG_IDS_CACHE is None:
+        if _V10_CATALOG_PATH.exists():
+            raw = json.loads(_V10_CATALOG_PATH.read_text(encoding="utf-8"))
+            _V10_CATALOG_IDS_CACHE = {str(it["id"]) for it in raw if isinstance(it, dict) and it.get("id")}
+        else:
+            _V10_CATALOG_IDS_CACHE = set()
+    return _V10_CATALOG_IDS_CACHE
+
+
+def _collect_v10_svg_props(data: dict[str, Any]) -> list[str]:
+    props: list[str] = []
+    for stage in data.get("stages") or []:
+        if not isinstance(stage, dict):
+            continue
+        for actor in stage.get("actors") or []:
+            if not isinstance(actor, dict):
+                continue
+            params = actor.get("params")
+            if not isinstance(params, dict):
+                continue
+            for key in ("svg_prop", "icon_prop", "prop_id"):
+                val = str(params.get(key) or "").strip()
+                if val:
+                    props.append(val)
+            for pair in params.get("pairs") or []:
+                if isinstance(pair, dict):
+                    for key in ("svg_prop", "prop_id"):
+                        val = str(pair.get(key) or "").strip()
+                        if val:
+                            props.append(val)
+    return props
 
 
 def _norm_v10(s: str) -> str:
@@ -354,7 +395,7 @@ def validate_v10_scene(
     scene_data: dict[str, Any],
     timeline_data: dict[str, Any],
 ) -> tuple[bool, list[str], dict[str, Any]]:
-    """Validate V10 scene.json against timeline.json (0 misses, <= 2.2s speech gap, 0 hex)."""
+    """Validate V10 scene.json against timeline.json, catalog.json, write/slot rules, and 0 hex."""
     data = scene_data if isinstance(scene_data, dict) else {}
     tl = timeline_data if isinstance(timeline_data, dict) else {}
     errors, hex_count = _validate_v10_structure(data)
@@ -362,6 +403,33 @@ def validate_v10_scene(
     cues_raw = data.get("cues") if isinstance(data.get("cues"), list) else []
     synthetic_cue_count = sum(1 for c in cues_raw if isinstance(c, dict) and c.get("synthetic") is True)
     synthetic_cue_ratio = round(synthetic_cue_count / max(1, len(cues_raw)), 4)
+    write_cues = sum(1 for c in cues_raw if isinstance(c, dict) and c.get("op") in ("writeText", "writeWordSequence"))
+    svg_cues = sum(1 for c in cues_raw if isinstance(c, dict) and c.get("op") in ("drawSvgStroke", "svgPartSpotlight"))
+    surgery_cues = sum(1 for c in cues_raw if isinstance(c, dict) and c.get("op") in ("charSurgery", "strikethrough"))
+
+    used_props = _collect_v10_svg_props(data)
+    catalog_ids = _get_v10_catalog_ids()
+    if catalog_ids:
+        unknown_props = [p for p in used_props if p not in catalog_ids]
+        if unknown_props:
+            errors.append(f"svg_prop tidak terdaftar di catalog.json: {unknown_props}")
+    seen_props: set[str] = set()
+    dup_props: list[str] = []
+    for p in used_props:
+        if p in seen_props and p not in dup_props:
+            dup_props.append(p)
+        seen_props.add(p)
+    if dup_props:
+        errors.append(f"Duplikasi svg_prop dalam 1 episode dilarang: {dup_props}")
+
+    if synthetic_cue_ratio > MAX_V10_SYNTHETIC_RATIO:
+        errors.append(
+            f"synthetic_cue_ratio terlalu tinggi: {synthetic_cue_ratio:.4f} (> {MAX_V10_SYNTHETIC_RATIO}, target 0.0)."
+        )
+    if write_cues < MIN_V10_WRITE_CUES:
+        errors.append(
+            f"Jumlah cue penulisan (writeText + writeWordSequence) terlalu sedikit: {write_cues} (< {MIN_V10_WRITE_CUES})."
+        )
 
     metrics: dict[str, Any] = {
         "total_queries": 0,
@@ -370,8 +438,14 @@ def validate_v10_scene(
         "max_speech_gap_sec": 0.0,
         "max_gap_pair": [],
         "hex_count": hex_count,
+        "total_cues": len(cues_raw),
+        "write_cues": write_cues,
+        "svg_cues": svg_cues,
+        "surgery_cues": surgery_cues,
         "synthetic_cue_count": synthetic_cue_count,
         "synthetic_cue_ratio": synthetic_cue_ratio,
+        "unique_svg_props": len(seen_props),
+        "svg_props": used_props,
     }
 
     blocks = tl.get("blocks")
@@ -440,10 +514,33 @@ def validate_v10_scene(
                     "block_id": eff_bid,
                     "babak": babak,
                     "role": role,
+                    "op": str(cue.get("op") or ""),
+                    "target": cue.get("target"),
+                    "restore_all": bool(cue.get("restore_all")),
                     "start": c_start,
                     "end": c_end,
                 }
             )
+
+    first_slot_times: dict[int, float] = {}
+    for rc in resolved_cues:
+        if rc["restore_all"]:
+            continue
+        tgt = str(rc.get("target") or "")
+        m_slot = re.match(r"^tax-slot-(\d+)$", tgt)
+        if m_slot:
+            s_num = int(m_slot.group(1))
+            if s_num not in first_slot_times or rc["start"] < first_slot_times[s_num]:
+                first_slot_times[s_num] = rc["start"]
+    if len(first_slot_times) >= 2:
+        prev_num, prev_t = None, -1.0
+        for s_num in sorted(first_slot_times):
+            t_first = first_slot_times[s_num]
+            if prev_num is not None and t_first + 1e-3 < prev_t:
+                errors.append(
+                    f"Urutan pembukaan slot tax-slot-{prev_num} ({prev_t:.3f}s) -> tax-slot-{s_num} ({t_first:.3f}s) melompat/tidak kronologis."
+                )
+            prev_num, prev_t = s_num, t_first
 
     if len(resolved_cues) >= 2:
         resolved_cues.sort(key=lambda item: (item["start"], item["end"], item["idx"]))

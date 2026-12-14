@@ -1,0 +1,527 @@
+{
+  "episode_id": "pbm-01-03",
+  "schema_version": "10.0",
+  "director_mode": "ai_cdp",
+  "stage_props": {
+    "stage-01-hook": {
+      "svg_prop": "mt_ear_vs_eye"
+    },
+    "stage-02-pillars": {
+      "svg_prop": "st_matrix_board"
+    },
+    "stage-03-surgery": {
+      "svg_prop": "ed_loupe_rail"
+    },
+    "stage-04-contrast": {
+      "svg_prop": "mt_radar_compass"
+    },
+    "stage-05-quiz": {
+      "svg_prop": "qz_clinic_pharmacy"
+    },
+    "stage-06-anchor": {
+      "svg_prop": "qz_anchor_trophy",
+      "prop_variant": "trophy"
+    }
+  },
+  "cues": [
+    {
+      "block_id": "b1_hook",
+      "trigger_word": "Setiap hari",
+      "op": "writeText",
+      "target": "stage-01-hook:title",
+      "note": "Tulis judul pembuka saat narasi mulai"
+    },
+    {
+      "block_id": "b1_hook",
+      "trigger_word": "analisa",
+      "op": "writeText",
+      "target": "hook-card-1",
+      "note": "Munculkan kartu contoh kata analisa"
+    },
+    {
+      "block_id": "b1_hook",
+      "trigger_word": "aktifitas",
+      "op": "writeText",
+      "target": "hook-card-2",
+      "note": "Munculkan kartu contoh kata aktifitas"
+    },
+    {
+      "block_id": "b1_hook",
+      "trigger_word": "resiko",
+      "op": "writeText",
+      "target": "hook-card-3",
+      "note": "Munculkan kartu contoh kata resiko"
+    },
+    {
+      "block_id": "b1_hook",
+      "trigger_word": "karir",
+      "op": "writeText",
+      "target": "hook-card-4",
+      "note": "Munculkan kartu contoh kata karir"
+    },
+    {
+      "block_id": "b1_hook",
+      "trigger_word": "Telingamu",
+      "op": "drawSvgStroke",
+      "target": "hook:ear_contour",
+      "note": "Gambar telinga simbol jebakan pelafalan"
+    },
+    {
+      "block_id": "b1_hook",
+      "trigger_word": "wajar",
+      "op": "svgPartSpotlight",
+      "target": "hook:sound_waves",
+      "note": "Sorot gelombang bunyi yang menipu telinga"
+    },
+    {
+      "block_id": "b1_hook",
+      "trigger_word": "ujian tulis",
+      "op": "drawSvgStroke",
+      "target": "hook:eye_contour",
+      "note": "Gambar mata simbol ketelitian ejaan tulis"
+    },
+    {
+      "block_id": "b1_hook",
+      "trigger_word": "SALAH telak",
+      "op": "svgPartSpotlight",
+      "target": "hook:pupil_lens",
+      "note": "Fokuskan lensa mata pada kesalahan ejaan"
+    },
+    {
+      "block_id": "b1_hook",
+      "trigger_word": "empat kelas",
+      "op": "writeText",
+      "target": "hook-mission",
+      "note": "Tampilkan misi bedah empat kelas pola"
+    },
+    {
+      "block_id": "b1_sub1",
+      "trigger_word": "empat kelas",
+      "op": "writeText",
+      "target": "stage-02-pillars:title",
+      "note": "Tulis judul peta empat kelas pola"
+    },
+    {
+      "block_id": "b1_sub1",
+      "trigger_word": "EYD lima",
+      "op": "drawSvgStroke",
+      "target": "tax-slot-1:frame",
+      "note": "Gambar bingkai matriks empat kelas"
+    },
+    {
+      "block_id": "b1_sub1",
+      "trigger_word": "Kelas satu",
+      "op": "focusSlot",
+      "target": "tax-slot-1",
+      "note": "Fokus pada slot kelas pertama"
+    },
+    {
+      "block_id": "b1_sub1",
+      "trigger_word": "akhiran asing",
+      "op": "writeText",
+      "target": "tax-slot-1-title",
+      "note": "Tulis judul kelas akhiran asing"
+    },
+    {
+      "block_id": "b1_sub1",
+      "trigger_word": "analisis",
+      "op": "svgPartSpotlight",
+      "target": "tax-slot-1:quad_1",
+      "note": "Sorot kuadran satu untuk pola sis"
+    },
+    {
+      "block_id": "b1_sub1",
+      "trigger_word": "Kelas dua",
+      "op": "focusSlot",
+      "target": "tax-slot-2",
+      "note": "Fokus pada slot kelas kedua"
+    },
+    {
+      "block_id": "b1_sub1",
+      "trigger_word": "bunyi ef",
+      "op": "writeText",
+      "target": "tax-slot-2-title",
+      "note": "Tulis judul kelas bunyi f v p"
+    },
+    {
+      "block_id": "b1_sub1",
+      "trigger_word": "aktivitas",
+      "op": "svgPartSpotlight",
+      "target": "tax-slot-1:quad_2",
+      "note": "Sorot kuadran dua untuk transformasi v"
+    },
+    {
+      "block_id": "b1_sub2",
+      "trigger_word": "Kelas tiga",
+      "op": "focusSlot",
+      "target": "tax-slot-3",
+      "note": "Fokus pada slot kelas ketiga"
+    },
+    {
+      "block_id": "b1_sub2",
+      "trigger_word": "vokal jebakan",
+      "op": "writeText",
+      "target": "tax-slot-3-title",
+      "note": "Tulis judul kelas vokal jebakan"
+    },
+    {
+      "block_id": "b1_sub2",
+      "trigger_word": "risiko",
+      "op": "svgPartSpotlight",
+      "target": "tax-slot-1:quad_3",
+      "note": "Sorot kuadran tiga untuk vokal asli"
+    },
+    {
+      "block_id": "b1_sub2",
+      "trigger_word": "Kelas empat",
+      "op": "focusSlot",
+      "target": "tax-slot-4",
+      "note": "Fokus pada slot kelas keempat"
+    },
+    {
+      "block_id": "b1_sub2",
+      "trigger_word": "konsonan serapan",
+      "op": "writeText",
+      "target": "tax-slot-4-title",
+      "note": "Tulis judul kelas konsonan serapan"
+    },
+    {
+      "block_id": "b1_sub2",
+      "trigger_word": "izin",
+      "op": "svgPartSpotlight",
+      "target": "tax-slot-1:quad_4",
+      "note": "Sorot kuadran empat untuk konsonan baku"
+    },
+    {
+      "block_id": "b1_sub3",
+      "trigger_word": "Logika pembedanya",
+      "op": "writeText",
+      "target": "tax-foot-text",
+      "note": "Tulis prinsip inti pembeda ejaan baku"
+    },
+    {
+      "block_id": "b1_end",
+      "trigger_word": "tabel rujukan",
+      "op": "vocalHighlight",
+      "target": "tax-foot-pill",
+      "note": "Sorot tautan tabel rujukan bawah layar"
+    },
+    {
+      "block_id": "b2_setup",
+      "trigger_word": "bedah satu",
+      "op": "writeText",
+      "target": "stage-03-surgery:title",
+      "note": "Tulis judul panggung bedah kalimat"
+    },
+    {
+      "block_id": "b2_setup",
+      "trigger_word": "tiga cacat",
+      "op": "drawSvgStroke",
+      "target": "surg:rail",
+      "note": "Gambar rel inspeksi untuk pemindaian kalimat"
+    },
+    {
+      "block_id": "b2_setup",
+      "trigger_word": "Analisa pakar",
+      "op": "writeWordSequence",
+      "target": "surg-sentence",
+      "note": "Tulis kalimat utuh kata demi kata"
+    },
+    {
+      "block_id": "b2_setup",
+      "trigger_word": "melanggar",
+      "op": "drawSvgStroke",
+      "target": "surg:loupe_frame",
+      "note": "Tampilkan kaca pembesar deteksi cacat ejaan"
+    },
+    {
+      "block_id": "b2_step1",
+      "trigger_word": "Cacat pertama",
+      "op": "svgPartSpotlight",
+      "target": "surg:lens_glow",
+      "note": "Sorot lensa pada cacat ejaan pertama"
+    },
+    {
+      "block_id": "b2_step1",
+      "trigger_word": "akhiran asing",
+      "op": "writeText",
+      "target": "insp-p1-rule",
+      "note": "Tulis kaidah akhiran sis di inspektor"
+    },
+    {
+      "block_id": "b2_step1",
+      "trigger_word": "menjadi analisis",
+      "op": "charSurgery",
+      "target": "surg-def_1",
+      "note": "Bedah huruf analisa menjadi analisis"
+    },
+    {
+      "block_id": "b2_step2",
+      "trigger_word": "Cacat kedua",
+      "op": "svgPartSpotlight",
+      "target": "surg:target_glyph",
+      "note": "Sorot target huruf pada cacat kedua"
+    },
+    {
+      "block_id": "b2_step2",
+      "trigger_word": "akhiran itas",
+      "op": "writeText",
+      "target": "insp-p2-rule",
+      "note": "Tulis kaidah perubahan f menjadi v"
+    },
+    {
+      "block_id": "b2_step2",
+      "trigger_word": "menjadi aktivitas",
+      "op": "charSurgery",
+      "target": "surg-def_2",
+      "note": "Bedah huruf aktifitas menjadi aktivitas"
+    },
+    {
+      "block_id": "b2_step3",
+      "trigger_word": "Cacat ketiga",
+      "op": "svgPartSpotlight",
+      "target": "surg:lens_glow",
+      "note": "Sorot lensa pada cacat ejaan ketiga"
+    },
+    {
+      "block_id": "b2_step3",
+      "trigger_word": "bahasa Belanda",
+      "op": "writeText",
+      "target": "insp-p3-rule",
+      "note": "Tulis kaidah vokal i asli risiko"
+    },
+    {
+      "block_id": "b2_step3",
+      "trigger_word": "menjadi risiko",
+      "op": "charSurgery",
+      "target": "surg-def_3",
+      "note": "Bedah huruf resiko menjadi risiko"
+    },
+    {
+      "block_id": "b2_end",
+      "trigger_word": "dibedah tuntas",
+      "op": "svgPartSpotlight",
+      "target": "surg:status_dot",
+      "note": "Nyalakan indikator status kalimat bersih baku"
+    },
+    {
+      "block_id": "b2_end",
+      "trigger_word": "kalimat bakunya",
+      "op": "writeText",
+      "target": "insp-clean-rule",
+      "note": "Tampilkan status seratus persen baku"
+    },
+    {
+      "block_id": "b3_wrong1",
+      "trigger_word": "jebakan pertama",
+      "op": "writeText",
+      "target": "stage-04-contrast:title",
+      "note": "Tulis judul panggung radar jebakan"
+    },
+    {
+      "block_id": "b3_wrong1",
+      "trigger_word": "kalimat berikut",
+      "op": "setTrapPane",
+      "target": "trap-pane-1",
+      "note": "Aktifkan panel kontras jebakan pertama"
+    },
+    {
+      "block_id": "b3_wrong1",
+      "trigger_word": "Keputusan pindah",
+      "op": "writeWordSequence",
+      "target": "trap1-wsent",
+      "note": "Tulis kalimat salah sekedar dan karir"
+    },
+    {
+      "block_id": "b3_wrong1",
+      "trigger_word": "BUKAN",
+      "op": "svgPartSpotlight",
+      "target": "trap-pane-1:blip_danger",
+      "note": "Sorot titik bahaya radar kata salah"
+    },
+    {
+      "block_id": "b3_right1",
+      "trigger_word": "kadar",
+      "op": "drawSvgStroke",
+      "target": "trap-pane-1:sweep_beam",
+      "note": "Sapukan radar menuju bentuk baku"
+    },
+    {
+      "block_id": "b3_right1",
+      "trigger_word": "keputusan pindah",
+      "op": "writeWordSequence",
+      "target": "trap1-rsent",
+      "note": "Tulis kalimat baku sekadar dan karier"
+    },
+    {
+      "block_id": "b3_right1",
+      "trigger_word": "strategi karier",
+      "op": "svgPartSpotlight",
+      "target": "trap-pane-1:blip_safe",
+      "note": "Sorot titik aman radar bentuk baku"
+    },
+    {
+      "block_id": "b3_wrong2",
+      "trigger_word": "Jebakan kedua",
+      "op": "setTrapPane",
+      "target": "trap-pane-2",
+      "note": "Pindah ke panel kontras jebakan kedua"
+    },
+    {
+      "block_id": "b3_wrong2",
+      "trigger_word": "Penyelam senior",
+      "op": "writeWordSequence",
+      "target": "trap2-wsent",
+      "note": "Tulis kalimat salah nafas dan ijin"
+    },
+    {
+      "block_id": "b3_wrong2",
+      "trigger_word": "SALAH",
+      "op": "svgPartSpotlight",
+      "target": "trap-pane-1:blip_danger",
+      "note": "Sorot titik bahaya radar jebakan kedua"
+    },
+    {
+      "block_id": "b3_right2",
+      "trigger_word": "menjadi napas",
+      "op": "drawSvgStroke",
+      "target": "trap-pane-1:needle",
+      "note": "Arahkan jarum kompas ke kaidah baku"
+    },
+    {
+      "block_id": "b3_right2",
+      "trigger_word": "penyelam senior",
+      "op": "writeWordSequence",
+      "target": "trap2-rsent",
+      "note": "Tulis kalimat baku napas dan izin"
+    },
+    {
+      "block_id": "b3_right2",
+      "trigger_word": "mengantongi izin",
+      "op": "svgPartSpotlight",
+      "target": "trap-pane-1:blip_safe",
+      "note": "Sorot titik aman radar setelah koreksi"
+    },
+    {
+      "block_id": "b3_end",
+      "trigger_word": "lacak huruf",
+      "op": "focusSlot",
+      "target": "contrast-summary",
+      "note": "Tampilkan ringkasan strategi cek cepat"
+    },
+    {
+      "block_id": "b3_end",
+      "trigger_word": "kelas polanya",
+      "op": "writeText",
+      "target": "rule-sum-1-title",
+      "note": "Tulis poin ringkasan pelacakan huruf pembeda"
+    },
+    {
+      "block_id": "b4_premise",
+      "trigger_word": "tiga kata",
+      "op": "drawSvgStroke",
+      "target": "quiz-ctx:rx_board",
+      "note": "Gambar papan resep konteks soal medis"
+    },
+    {
+      "block_id": "b4_premise",
+      "trigger_word": "Opsi A",
+      "op": "focusSlot",
+      "target": "qrow-0",
+      "note": "Tampilkan opsi A pada baris pertama"
+    },
+    {
+      "block_id": "b4_premise",
+      "trigger_word": "diagnosa",
+      "op": "writeText",
+      "target": "qrow-0-title",
+      "note": "Tulis teks kalimat pilihan opsi A"
+    },
+    {
+      "block_id": "b4_premise",
+      "trigger_word": "Opsi B",
+      "op": "focusSlot",
+      "target": "qrow-1",
+      "note": "Tampilkan opsi B pada baris kedua"
+    },
+    {
+      "block_id": "b4_premise",
+      "trigger_word": "diagnosis",
+      "op": "writeText",
+      "target": "qrow-1-title",
+      "note": "Tulis teks kalimat pilihan opsi B"
+    },
+    {
+      "block_id": "b4_cue",
+      "trigger_word": "huruf pembedanya",
+      "op": "svgPartSpotlight",
+      "target": "quiz-ctx:stethoscope",
+      "note": "Sorot stetoskop saat siswa meneliti opsi"
+    },
+    {
+      "block_id": "b4_cue",
+      "trigger_word": "Jeda sejenak",
+      "op": "drawSvgStroke",
+      "target": "quiz-ctx:pulse_line",
+      "note": "Gambar garis detak untuk jeda berpikir"
+    },
+    {
+      "block_id": "b4_reveal",
+      "trigger_word": "opsi B",
+      "op": "vocalHighlight",
+      "target": "qrow-1-status",
+      "note": "Sorot status benar pada opsi B"
+    },
+    {
+      "block_id": "b4_reveal",
+      "trigger_word": "diagnosis",
+      "op": "svgPartSpotlight",
+      "target": "quiz-ctx:cross_badge",
+      "note": "Sorot lencana medis untuk jawaban tepat"
+    },
+    {
+      "block_id": "b4_reveal",
+      "trigger_word": "apotek",
+      "op": "svgPartSpotlight",
+      "target": "quiz-ctx:pill_bottle",
+      "note": "Sorot botol obat terkait kata apotek"
+    },
+    {
+      "block_id": "b4_anchor",
+      "trigger_word": "rumus kuncinya",
+      "op": "showAnchor",
+      "target": "anchor-rule-1",
+      "note": "Tampilkan kartu jangkar memori pertama"
+    },
+    {
+      "block_id": "b4_anchor",
+      "trigger_word": "pertahankan sis",
+      "op": "writeText",
+      "target": "anchor-rule-1-text",
+      "note": "Tulis rumus jangkar pertama akhiran sis"
+    },
+    {
+      "block_id": "b4_anchor",
+      "trigger_word": "ubah ef",
+      "op": "writeText",
+      "target": "anchor-rule-2-text",
+      "note": "Tulis rumus jangkar kedua huruf v"
+    },
+    {
+      "block_id": "b4_anchor",
+      "trigger_word": "kunci vokal",
+      "op": "writeText",
+      "target": "anchor-rule-3-text",
+      "note": "Tulis rumus jangkar ketiga vokal asli"
+    },
+    {
+      "block_id": "b4_anchor",
+      "trigger_word": "kata sumbernya",
+      "op": "svgPartSpotlight",
+      "target": "anchor:spark_stars",
+      "note": "Sorot bintang penutup penguat ingatan"
+    }
+  ],
+  "model": "Neon Medium",
+  "generated_at": "2026-12-14T17:39:47"
+}

@@ -163,6 +163,40 @@
     });
   }
 
+  function animateExistingSurgerySequence(opCtx, cue, target, items, tStart) {
+    const { masterTl } = opCtx;
+    const leadSec = Number(cue.lead ?? -0.14);
+    const children = Array.from(target.children);
+    const firstClipAt = items.length > 0
+      ? Math.min(tStart, ...items.map((it) => Math.max(0, Number(it.start ?? tStart) + leadSec)))
+      : tStart;
+    ensureAncestorsVisible(opCtx, target, firstClipAt);
+    children.forEach((node, idx) => {
+      const it = items[Math.min(idx, Math.max(0, items.length - 1))] || { start: tStart + idx * 0.15, end: tStart + idx * 0.15 + 0.25 };
+      const wStart = Math.max(0, Number(it.start ?? tStart) + leadSec);
+      const wDur = Math.max(0.16, Math.min(0.45, Number(it.end ?? wStart + 0.25) - Number(it.start ?? wStart) + 0.12));
+      if (node.classList?.contains("sp-v10-surg-slot")) {
+        if (typeof gsap !== "undefined") gsap.set(node, { autoAlpha: 0 });
+        masterTl.to(node, { autoAlpha: 1, duration: 0.25, ease: "power2.out" }, wStart);
+        return;
+      }
+      const inner = node.querySelector?.(".sp-ink-glyphs");
+      const nib = node.querySelector?.(".sp-ink-nib");
+      if (inner && typeof gsap !== "undefined") {
+        gsap.set(inner, { clipPath: "inset(0 100% 0 0)", opacity: 0 });
+        if (nib) gsap.set(nib, { autoAlpha: 0, left: "0%" });
+        masterTl.set(inner, { opacity: 1 }, wStart)
+          .fromTo(inner, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: wDur, ease: "power1.out" }, wStart);
+        if (nib) {
+          masterTl.set(nib, { autoAlpha: 1, left: "0%" }, wStart)
+            .to(nib, { left: "100%", duration: wDur, ease: "power1.out" }, wStart)
+            .set(nib, { autoAlpha: 0 }, wStart + wDur + 0.02);
+        }
+      }
+    });
+    recordWriteCue(opCtx, cue, target, firstClipAt, { items: children.length, mode: "surgery_tokens" });
+  }
+
   function opWriteWordSequence(opCtx, cue, tStart) {
     const target = resolveOne(opCtx, cue.target);
     if (!target) {
@@ -198,6 +232,10 @@
           noSpace: rw.noSpace,
         };
       });
+    }
+    if (target.id === "surg-sentence" || target.querySelector?.(".sp-v10-surg-slot")) {
+      animateExistingSurgerySequence(opCtx, cue, target, items, tStart);
+      return;
     }
     const leadSec = Number(cue.lead ?? -0.18);
     const firstClipAt = items.length > 0
