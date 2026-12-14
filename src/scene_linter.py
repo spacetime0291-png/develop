@@ -87,6 +87,7 @@ MAX_TIME_OVERLAP_SEC = 0.05
 
 V10_LAYOUT_PRESETS = frozenset(
     {
+        "living_canvas",
         "hero_hook",
         "grid_2x2_tactile",
         "workbench_rail",
@@ -95,40 +96,115 @@ V10_LAYOUT_PRESETS = frozenset(
     }
 )
 
-V10_CUE_OPS = frozenset(
-    {
-        "writeText",
-        "writeWordSequence",
-        "drawSvgStroke",
-        "vocalHighlight",
-        "svgPartSpotlight",
-        "charSurgery",
-        "strikethrough",
-        "focusSlot",
-        "dimSiblings",
-        "revealQuizOption",
-        "revealQuizAnswer",
-        "showAnchor",
-    }
-)
+V10_WRITE_OPS = frozenset({"writeText", "writeWordSequence"})
+V10_HIGHLIGHT_OPS = frozenset({"vocalHighlight", "focusItem", "focusSlot", "dimSiblings", "markRowStatus"})
+V10_SURGERY_OPS = frozenset({"charSurgery", "wordTransform", "strikethrough"})
+V10_SVG_OPS = frozenset({"drawSvgStroke", "svgPartSpotlight"})
+V10_TEXT_CONTENT_OPS = V10_WRITE_OPS | V10_HIGHLIGHT_OPS | V10_SURGERY_OPS | frozenset({"showAnchor"})
+V10_CUE_OPS = V10_TEXT_CONTENT_OPS | V10_SVG_OPS | frozenset({"revealQuizOption", "revealQuizAnswer"})
 
 MAX_V10_SPEECH_GAP_SEC = 2.2
-MAX_V10_SYNTHETIC_RATIO = 0.05
+MAX_V10_SYNTHETIC_RATIO = 0.0
+MIN_V10_CONTENT_RATIO = 0.75
+MAX_V10_SVG_RATIO = 0.22
+MIN_V10_STAGES = 8
 MIN_V10_WRITE_CUES = 12
+MIN_V10_WRITE_CUES_LONG = 45
 _HEX_COLOR_RE = re.compile(r"#[0-9a-fA-F]{3,8}\b")
 _V10_CATALOG_PATH = Path(__file__).resolve().parent.parent / "web_player" / "js" / "v10" / "svg_packs" / "catalog.json"
-_V10_CATALOG_IDS_CACHE: set[str] | None = None
+_V10_CONTRACT_PATH = Path(__file__).resolve().parent.parent / "web_player" / "js" / "v10" / "living_canvas_contract.json"
+_V10_CATALOG_CACHE: dict[str, dict[str, Any]] | None = None
+_V10_CONTRACT_CACHE: dict[str, Any] | None = None
+
+
+def _get_v10_catalog_by_id() -> dict[str, dict[str, Any]]:
+    global _V10_CATALOG_CACHE
+    if _V10_CATALOG_CACHE is None:
+        if _V10_CATALOG_PATH.exists():
+            raw = json.loads(_V10_CATALOG_PATH.read_text(encoding="utf-8"))
+            _V10_CATALOG_CACHE = {str(it["id"]): it for it in raw if isinstance(it, dict) and it.get("id")}
+        else:
+            _V10_CATALOG_CACHE = {}
+    return _V10_CATALOG_CACHE
 
 
 def _get_v10_catalog_ids() -> set[str]:
-    global _V10_CATALOG_IDS_CACHE
-    if _V10_CATALOG_IDS_CACHE is None:
-        if _V10_CATALOG_PATH.exists():
-            raw = json.loads(_V10_CATALOG_PATH.read_text(encoding="utf-8"))
-            _V10_CATALOG_IDS_CACHE = {str(it["id"]) for it in raw if isinstance(it, dict) and it.get("id")}
+    return set(_get_v10_catalog_by_id().keys())
+
+
+def load_living_canvas_contract() -> dict[str, Any]:
+    """Load and cache web_player/js/v10/living_canvas_contract.json."""
+    global _V10_CONTRACT_CACHE
+    if _V10_CONTRACT_CACHE is None:
+        if _V10_CONTRACT_PATH.exists():
+            _V10_CONTRACT_CACHE = json.loads(_V10_CONTRACT_PATH.read_text(encoding="utf-8"))
         else:
-            _V10_CATALOG_IDS_CACHE = set()
-    return _V10_CATALOG_IDS_CACHE
+            _V10_CONTRACT_CACHE = {"primitives": {}, "supported_ops": {}}
+    return _V10_CONTRACT_CACHE
+
+
+def compile_contract_ref_patterns(
+    primitive_name: str,
+    actor_id: str,
+    valid_parts: set[str] | list[str] | None = None,
+) -> list[re.Pattern[str]]:
+    """Compile regex patterns for valid cue targets from living_canvas_contract.json refs_by_id."""
+    contract = load_living_canvas_contract()
+    prim = (contract.get("primitives") or {}).get(primitive_name) or {}
+    refs = prim.get("refs_by_id") or []
+    parts_list = sorted({str(p).strip() for p in (valid_parts or []) if str(p).strip()})
+    part_pat = f"(?:{'|'.join(re.escape(p) for p in parts_list)})" if parts_list else r"[A-Za-z0-9_-]+"
+    aid_esc = re.escape(str(actor_id or prim.get("default_id") or "lc"))
+    patterns: list[re.Pattern[str]] = []
+    for raw_pat in refs:
+        p = str(raw_pat)
+        # Escape literal characters first, then substitute placeholders
+        esc = re.escape(p)
+        esc = esc.replace(re.escape("<id>"), aid_esc)
+        esc = esc.replace(re.escape("<i>"), r"\d+")
+        esc = esc.replace(re.escape("<idx>"), r"\d+")
+        esc = esc.replace(re.escape("<m>"), r"\d+")
+        esc = esc.replace(re.escape("<part>"), part_pat)
+        patterns.append(re.compile(f"^{esc}$"))
+    return patterns
+
+
+def collect_living_canvas_target_patterns(
+    stages: list[dict[str, Any]],
+    catalog_by_id: dict[str, dict[str, Any]] | None = None,
+) -> tuple[bool, list[re.Pattern[str]]]:
+    """Return (uses_living_canvas, compiled_patterns) for all actors across stages."""
+    contract = load_living_canvas_contract()
+    primitives = contract.get("primitives") or {}
+    cat = catalog_by_id if catalog_by_id is not None else _get_v10_catalog_by_id()
+    patterns: list[re.Pattern[str]] = []
+    uses_lc = False
+    for st in stages or []:
+        if not isinstance(st, dict) or st.get("type") == "stinger":
+            continue
+        sid = str(st.get("id") or "").strip()
+        if sid:
+            patterns.append(re.compile(f"^{re.escape(sid)}:title$"))
+        for actor in st.get("actors") or []:
+            if not isinstance(actor, dict):
+                continue
+            atype = str(actor.get("type") or "").strip()
+            if atype not in primitives:
+                continue
+            uses_lc = True
+            params = actor.get("params") if isinstance(actor.get("params"), dict) else {}
+            aid = str(params.get("id") or primitives[atype].get("default_id") or sid or "lc")
+            pid = str(params.get("svg_prop") or params.get("prop_id") or "").strip()
+            parts = (cat.get(pid) or {}).get("parts") or []
+            patterns.extend(compile_contract_ref_patterns(atype, aid, parts))
+    return uses_lc, patterns
+
+
+def is_valid_living_canvas_target(target: str, patterns: list[re.Pattern[str]]) -> bool:
+    t = str(target or "").strip()
+    if not t:
+        return False
+    return any(rx.match(t) for rx in patterns)
 
 
 def _collect_v10_svg_props(data: dict[str, Any]) -> list[str]:
@@ -401,14 +477,22 @@ def validate_v10_scene(
     errors, hex_count = _validate_v10_structure(data)
 
     cues_raw = data.get("cues") if isinstance(data.get("cues"), list) else []
+    stages_raw = data.get("stages") if isinstance(data.get("stages"), list) else []
+    content_stages = [s for s in stages_raw if isinstance(s, dict) and s.get("type") != "stinger"]
+
     synthetic_cue_count = sum(1 for c in cues_raw if isinstance(c, dict) and c.get("synthetic") is True)
     synthetic_cue_ratio = round(synthetic_cue_count / max(1, len(cues_raw)), 4)
-    write_cues = sum(1 for c in cues_raw if isinstance(c, dict) and c.get("op") in ("writeText", "writeWordSequence"))
-    svg_cues = sum(1 for c in cues_raw if isinstance(c, dict) and c.get("op") in ("drawSvgStroke", "svgPartSpotlight"))
-    surgery_cues = sum(1 for c in cues_raw if isinstance(c, dict) and c.get("op") in ("charSurgery", "strikethrough"))
+    write_cues = sum(1 for c in cues_raw if isinstance(c, dict) and c.get("op") in V10_WRITE_OPS)
+    highlight_cues = sum(1 for c in cues_raw if isinstance(c, dict) and c.get("op") in V10_HIGHLIGHT_OPS)
+    surgery_cues = sum(1 for c in cues_raw if isinstance(c, dict) and c.get("op") in V10_SURGERY_OPS)
+    svg_cues = sum(1 for c in cues_raw if isinstance(c, dict) and c.get("op") in V10_SVG_OPS)
+    content_cues = sum(1 for c in cues_raw if isinstance(c, dict) and c.get("op") in V10_TEXT_CONTENT_OPS)
+    content_ratio = round(content_cues / max(1, len(cues_raw)), 4)
+    svg_ratio = round(svg_cues / max(1, len(cues_raw)), 4)
 
     used_props = _collect_v10_svg_props(data)
-    catalog_ids = _get_v10_catalog_ids()
+    catalog_by_id = _get_v10_catalog_by_id()
+    catalog_ids = set(catalog_by_id.keys())
     if catalog_ids:
         unknown_props = [p for p in used_props if p not in catalog_ids]
         if unknown_props:
@@ -422,14 +506,61 @@ def validate_v10_scene(
     if dup_props:
         errors.append(f"Duplikasi svg_prop dalam 1 episode dilarang: {dup_props}")
 
-    if synthetic_cue_ratio > MAX_V10_SYNTHETIC_RATIO:
+    if len(content_stages) < MIN_V10_STAGES:
         errors.append(
-            f"synthetic_cue_ratio terlalu tinggi: {synthetic_cue_ratio:.4f} (> {MAX_V10_SYNTHETIC_RATIO}, target 0.0)."
+            f"Jumlah stage konten terlalu sedikit: {len(content_stages)} (< {MIN_V10_STAGES}, target 10-14)."
         )
-    if write_cues < MIN_V10_WRITE_CUES:
+
+    if synthetic_cue_count > 0 or synthetic_cue_ratio > MAX_V10_SYNTHETIC_RATIO:
         errors.append(
-            f"Jumlah cue penulisan (writeText + writeWordSequence) terlalu sedikit: {write_cues} (< {MIN_V10_WRITE_CUES})."
+            f"synthetic_cue wajib 0 (ditemukan {synthetic_cue_count}, ratio={synthetic_cue_ratio:.4f})."
         )
+    if content_ratio < MIN_V10_CONTENT_RATIO:
+        errors.append(
+            f"Dominasi cue konten aktif terlalu rendah: {content_ratio:.4f} (< {MIN_V10_CONTENT_RATIO})."
+        )
+    if svg_ratio > MAX_V10_SVG_RATIO:
+        errors.append(
+            f"Rasio cue SVG terlalu tinggi (SVG-blink spam): {svg_ratio:.4f} (> {MAX_V10_SVG_RATIO})."
+        )
+
+    blocks_tl = [b for b in (tl.get("blocks") or []) if isinstance(b, dict)]
+    speech_dur = sum(max(0.0, float(b.get("end") or 0.0) - float(b.get("start") or 0.0)) for b in blocks_tl if b.get("words"))
+    dur_sec = float(data.get("duration_sec") or tl.get("duration_sec") or 0.0)
+    if dur_sec >= 180.0:
+        min_writes = max(MIN_V10_WRITE_CUES_LONG, int(speech_dur / 8.5))
+    else:
+        min_writes = max(MIN_V10_WRITE_CUES, int(speech_dur / 8.5))
+    if write_cues < min_writes:
+        errors.append(
+            f"Jumlah cue penulisan (writeText + writeWordSequence) kurang merata: {write_cues} (< {min_writes})."
+        )
+
+    uses_lc, lc_patterns = collect_living_canvas_target_patterns(stages_raw, catalog_by_id)
+    if uses_lc and lc_patterns:
+        invalid_targets: list[str] = []
+        for idx, c in enumerate(cues_raw):
+            if not isinstance(c, dict):
+                continue
+            op = str(c.get("op") or "")
+            if op in ("revealQuizOption", "revealQuizAnswer"):
+                continue
+            cand_tgts: list[str] = []
+            for key in ("target", "reason_target", "wrong_target", "right_target", "strike_target", "arrow_target", "summary_target", "badge_target", "prop_target", "replay_target"):
+                val = c.get(key)
+                if isinstance(val, str) and val.strip():
+                    cand_tgts.append(val.strip())
+            if isinstance(c.get("targets"), list):
+                for val in c["targets"]:
+                    if isinstance(val, str) and val.strip():
+                        cand_tgts.append(val.strip())
+            for tgt in cand_tgts:
+                if not is_valid_living_canvas_target(tgt, lc_patterns):
+                    invalid_targets.append(f"cue[{idx}:{c.get('id')}]={tgt}")
+        if invalid_targets:
+            errors.append(
+                f"Target cue di luar pola living_canvas_contract.json ({len(invalid_targets)}): {invalid_targets[:5]}"
+            )
 
     metrics: dict[str, Any] = {
         "total_queries": 0,
@@ -438,10 +569,16 @@ def validate_v10_scene(
         "max_speech_gap_sec": 0.0,
         "max_gap_pair": [],
         "hex_count": hex_count,
+        "content_stages": len(content_stages),
         "total_cues": len(cues_raw),
         "write_cues": write_cues,
-        "svg_cues": svg_cues,
+        "highlight_cues": highlight_cues,
         "surgery_cues": surgery_cues,
+        "svg_cues": svg_cues,
+        "content_cues": content_cues,
+        "content_ratio": content_ratio,
+        "svg_ratio": svg_ratio,
+        "audio_block_coverage": 0.0,
         "synthetic_cue_count": synthetic_cue_count,
         "synthetic_cue_ratio": synthetic_cue_ratio,
         "unique_svg_props": len(seen_props),
@@ -572,6 +709,32 @@ def validate_v10_scene(
             errors.append(
                 f"Celah visual antar-cue terlalu lebar: {max_gap:.3f}s (> {MAX_V10_SPEECH_GAP_SEC}s) pada {max_pair}."
             )
+
+    # 100% Audio-block content coverage check (every non-transition speech block needs >= 1 text content cue)
+    speech_blocks = [
+        b for b in blocks
+        if isinstance(b, dict)
+        and (b.get("words") or [])
+        and str(b.get("role") or "") not in ("stinger", "transition")
+    ]
+    uncovered_blocks: list[str] = []
+    for blk in speech_blocks:
+        bid = str(blk.get("id") or "")
+        bs = float(blk.get("start") or 0.0)
+        be = float(blk.get("end") or bs)
+        has_content = any(
+            rc["op"] in V10_TEXT_CONTENT_OPS
+            and (rc["block_id"] == bid or (bs - 0.35 <= rc["start"] <= be + 0.35))
+            for rc in resolved_cues
+        )
+        if not has_content:
+            uncovered_blocks.append(bid)
+    if speech_blocks:
+        metrics["audio_block_coverage"] = round((len(speech_blocks) - len(uncovered_blocks)) / len(speech_blocks), 4)
+    if uncovered_blocks:
+        errors.append(
+            f"Blok bicara berikut tidak memiliki cue konten teks aktif (kosong / SVG-only): {uncovered_blocks}"
+        )
 
     return len(errors) == 0, errors, metrics
 

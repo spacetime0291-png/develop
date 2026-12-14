@@ -1,7 +1,8 @@
-"""AI Visual Director V10 via Chrome CDP (:9222) for Kit Bahasa (T07/T08).
+"""AI Visual Director V10 via Chrome CDP (:9222) — Audio-Complete Living Canvas.
 
-Reads script JSON, summarized timeline.json (no raw word arrays), and the 30-prop
-catalog.json to produce a semantic V10 blueprint:
+Reads output/scripts_json/{episode_id}.json, full block+sentence timeline.json
+(without bloated words[]), living_canvas_contract.json, and catalog.json to produce
+a 10-14 stage dynamic Living Canvas blueprint:
   output/visual_director/{episode_id}_v10_blueprint.json
 Validated locally with up to 2x auto-repair retries, then compiled into scene.json.
 """
@@ -26,15 +27,21 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from src.csv_manager import get_batch_rows, load_rows, update_row
 from src.manifest_sync import sync_manifest_with_timelines
-from src.scene_linter import _find_word_span_v10, _norm_v10, validate_v10_scene
+from src.scene_linter import (
+    V10_SVG_OPS,
+    V10_TEXT_CONTENT_OPS,
+    _find_word_span_v10,
+    _norm_v10,
+    _scan_hex_colors,
+    compile_contract_ref_patterns,
+    is_valid_living_canvas_target,
+    load_living_canvas_contract,
+    validate_v10_scene,
+)
 
 try:
     from scripts.v10_compiler_bahasa import (
         BLUEPRINT_DIR,
-        STAGE_ACTOR_ID,
-        STAGE_ORDER,
-        STAGE_ROLE,
-        STAGE_TO_BABAK,
         compile_bahasa_v10_scene,
         load_svg_catalog,
         load_v10_blueprint,
@@ -42,10 +49,6 @@ try:
 except ImportError:
     from v10_compiler_bahasa import (
         BLUEPRINT_DIR,
-        STAGE_ACTOR_ID,
-        STAGE_ORDER,
-        STAGE_ROLE,
-        STAGE_TO_BABAK,
         compile_bahasa_v10_scene,
         load_svg_catalog,
         load_v10_blueprint,
@@ -59,13 +62,14 @@ ALLOWED_BLUEPRINT_OPS = frozenset(
     {
         "writeText",
         "writeWordSequence",
+        "wordTransform",
         "charSurgery",
+        "vocalHighlight",
+        "focusItem",
+        "markRowStatus",
         "drawSvgStroke",
         "svgPartSpotlight",
-        "focusSlot",
-        "vocalHighlight",
         "showAnchor",
-        "setTrapPane",
     }
 )
 
@@ -87,19 +91,42 @@ def _load_cdp_helpers() -> Any:
     return mod
 
 
+def _summarize_contract_for_prompt() -> dict[str, Any]:
+    """Extract concise 8-primitive schema, limits, and ops from living_canvas_contract.json."""
+    contract = load_living_canvas_contract()
+    prims_out: dict[str, Any] = {}
+    for pname, pdef in (contract.get("primitives") or {}).items():
+        ps = pdef.get("params_schema") or {}
+        prims_out[pname] = {
+            "purpose": pdef.get("purpose"),
+            "repeatable": pdef.get("repeatable"),
+            "default_id": pdef.get("default_id"),
+            "required": ps.get("required"),
+            "optional": ps.get("optional"),
+            "limits": ps.get("limits"),
+            "refs_by_id": pdef.get("refs_by_id"),
+        }
+    return {
+        "schema_version": contract.get("schema_version"),
+        "stage_count_range": [10, 14],
+        "supported_ops": contract.get("supported_ops"),
+        "op_options": contract.get("op_options"),
+        "primitives": prims_out,
+    }
+
+
 def _summarize_script_for_prompt(script_data: dict[str, Any]) -> dict[str, Any]:
-    """Return compact script metadata + blocks without bloated reference tables."""
-    blocks_summary = []
-    for b in script_data.get("blocks") or []:
-        blocks_summary.append(
-            {
-                "id": b.get("id"),
-                "babak": b.get("babak"),
-                "role": b.get("role"),
-                "visual_hint": b.get("visual_hint"),
-                "stage_payload": b.get("stage_payload"),
-            }
-        )
+    """Return compact script metadata + blocks + quiz data."""
+    blocks_summary = [
+        {
+            "id": b.get("id"),
+            "babak": b.get("babak"),
+            "role": b.get("role"),
+            "visual_hint": b.get("visual_hint"),
+            "stage_payload": b.get("stage_payload"),
+        }
+        for b in (script_data.get("blocks") or [])
+    ]
     return {
         "episode_id": script_data.get("episode_id"),
         "subtes": script_data.get("subtes"),
@@ -113,101 +140,46 @@ def _summarize_script_for_prompt(script_data: dict[str, Any]) -> dict[str, Any]:
 
 
 def _summarize_timeline_for_prompt(timeline: dict[str, Any]) -> list[dict[str, Any]]:
-    """Summarize timeline blocks cleanly (id, babak, role, start, end, text) without words[]."""
+    """Summarize all timeline blocks + numbered sentences (no raw words[])."""
+    sents_by_block: dict[str, list[dict[str, Any]]] = {}
+    for s in timeline.get("sentences") or []:
+        if not isinstance(s, dict):
+            continue
+        bid = str(s.get("block_id") or "")
+        sents_by_block.setdefault(bid, []).append(
+            {
+                "start": round(float(s.get("start") or 0.0), 2),
+                "end": round(float(s.get("end") or 0.0), 2),
+                "text": str(s.get("text") or "").strip(),
+            }
+        )
+
     out: list[dict[str, Any]] = []
+    sent_counter = 1
     for blk in timeline.get("blocks") or []:
+        bid = str(blk.get("id") or "")
+        raw_sents = sents_by_block.get(bid)
+        if not raw_sents:
+            parts = [p.strip() for p in re.split(r"(?<=[.!?])\s+", str(blk.get("text") or "").strip()) if p.strip()]
+            raw_sents = [
+                {"start": round(float(blk.get("start") or 0.0), 2), "end": round(float(blk.get("end") or 0.0), 2), "text": p}
+                for p in parts
+            ]
+        numbered = []
+        for s in raw_sents:
+            numbered.append({"no": sent_counter, "start": s["start"], "end": s["end"], "text": s["text"]})
+            sent_counter += 1
         out.append(
             {
-                "id": blk.get("id"),
+                "block_id": bid,
                 "babak": blk.get("babak"),
                 "role": blk.get("role"),
                 "start": round(float(blk.get("start") or 0.0), 2),
                 "end": round(float(blk.get("end") or 0.0), 2),
-                "text": str(blk.get("text") or "").strip(),
+                "sentences": numbered,
             }
         )
     return out
-
-
-def _describe_valid_targets(script_data: dict[str, Any]) -> dict[str, list[str]]:
-    """Derive exact non-SVG-<text> target IDs per stage directly from script_data."""
-    blocks = list(script_data.get("blocks") or [])
-    hook_blk = next((b for b in blocks if b.get("role") == "hook"), blocks[0] if blocks else {})
-    h_pl = hook_blk.get("stage_payload") or {}
-    h_items = list(h_pl.get("items") or h_pl.get("morph_parts") or [])
-    h_count = max(2, min(6, len(h_items) or len((script_data.get("visual_cues") or {}).get("babak_1_points") or []) or 2))
-
-    sub_blks = [b for b in blocks if b.get("babak") == 1 and b.get("role") == "subconcept"]
-    primary_sub = next((b for b in sub_blks if len((b.get("stage_payload") or {}).get("items") or []) >= 2), sub_blks[0] if sub_blks else {})
-    p_count = max(2, min(6, len((primary_sub.get("stage_payload") or {}).get("items") or []) or 4))
-
-    b2_setup = next((b for b in blocks if b.get("babak") == 2 and b.get("role") == "setup"), {})
-    defects = [str(it.get("id")) for it in (b2_setup.get("stage_payload") or {}).get("items") or [] if it.get("id") and it.get("wrong")]
-    b2_steps = [b for b in blocks if b.get("babak") == 2 and b.get("role") == "step"]
-
-    b3_wrongs = [b for b in blocks if b.get("babak") == 3 and b.get("role") == "wrong_example"]
-    n_pairs = max(1, len(b3_wrongs))
-
-    b4_prem = next((b for b in blocks if b.get("babak") == 4 and b.get("role") == "quiz_premise"), {})
-    pts = list(dict.fromkeys(str(x) for it in (b4_prem.get("stage_payload") or {}).get("items") or [] for x in (it.get("fixes") or it.get("defects") or []) if x))
-    q_rows = max(2, min(3, len(pts) or 2))
-
-    qmeta = (script_data.get("visual_cues") or {}).get("babak_4_quiz") or {}
-    b4_anc = next((b for b in blocks if b.get("babak") == 4 and b.get("role") == "memory_anchor"), {})
-    raw_anc = str(qmeta.get("anchor_text") or b4_anc.get("text") or script_data.get("judul_episode") or "")
-    r_parts = [p.strip() for p in re.split(r"[,;.]|\bsedangkan\b|\bdan\b", raw_anc) if len(p.strip()) >= 5] or [raw_anc]
-    a_count = max(1, min(4, len(r_parts)))
-
-    return {
-        "stage-01-hook": [
-            "stage-01-hook:title",
-            *[f"hook-card-{i}" for i in range(1, h_count + 1)],
-            *[f"hook-card-{i}_tag" for i in range(1, h_count + 1)],
-            *[f"hook-card-{i}_rule" for i in range(1, h_count + 1)],
-            "hook-mission",
-            "hook:<part>",
-        ],
-        "stage-02-pillars": [
-            "stage-02-pillars:title",
-            *[f"tax-slot-{i}" for i in range(1, p_count + 1)],
-            *[f"tax-slot-{i}-title" for i in range(1, p_count + 1)],
-            *[f"tax-slot-{i}-badge" for i in range(1, p_count + 1)],
-            *[f"tax-slot-{i}-diagram-arrow" for i in range(1, p_count + 1)],
-            "tax-foot-text",
-            "tax-foot-pill",
-            "tax-slot-1:<part>",
-        ],
-        "stage-03-surgery": [
-            "stage-03-surgery:title",
-            "rail-track",
-            "surg-sentence",
-            *[f"surg-{d}" for d in defects],
-            *[f"insp-p{i+1}-rule" for i in range(len(b2_steps))],
-            "insp-clean-rule",
-            "surg:<part>",
-        ],
-        "stage-04-contrast": [
-            "stage-04-contrast:title",
-            *[f"trap-pane-{i}" for i in range(1, n_pairs + 1)],
-            "contrast-summary",
-            *[f"trap{i}-wsent" for i in range(1, n_pairs + 1)],
-            *[f"trap{i}-rsent" for i in range(1, n_pairs + 1)],
-            *[f"rule-sum-{k}-title" for k in range(1, 4)],
-            *[f"rule-sum-{k}-icon-stroke" for k in range(1, 4)],
-            "trap-pane-1:<part>",
-        ],
-        "stage-05-quiz": [
-            *[f"qrow-{i}" for i in range(q_rows)],
-            *[f"qrow-{i}-title" for i in range(q_rows)],
-            *[f"qrow-{i}-status" for i in range(q_rows)],
-            "quiz-ctx:<part>",
-        ],
-        "stage-06-anchor": [
-            *[f"anchor-rule-{i}" for i in range(1, a_count + 1)],
-            *[f"anchor-rule-{i}-text" for i in range(1, a_count + 1)],
-            "anchor:<part>",
-        ],
-    }
 
 
 def build_director_prompt(
@@ -215,61 +187,66 @@ def build_director_prompt(
     script_data: dict[str, Any],
     timeline: dict[str, Any],
 ) -> str:
-    """Assemble a concise, self-contained AI Visual Director V10 prompt."""
+    """Assemble Audio-Complete Living Canvas AI Visual Director prompt."""
     catalog, _ = load_svg_catalog()
+    compact_contract = _summarize_contract_for_prompt()
     compact_script = _summarize_script_for_prompt(script_data)
     tl_summary = _summarize_timeline_for_prompt(timeline)
-    valid_targets = _describe_valid_targets(script_data)
 
     return (
-        "Anda adalah **Sutradara Visual Semantik V10** untuk Motion Lesson Player SkolAce (Kit Bahasa T07/T08, 1280x720, audio-synced GSAP).\n"
+        "Anda adalah **Sutradara Visual Semantik V10 (Audio-Complete Living Canvas)** untuk Motion Lesson Player SkolAce (1280x720, audio-synced GSAP).\n"
         f"Episode: {episode_id} | Subtes: {compact_script.get('subtes')} | Tipe: {compact_script.get('tipe_materi')} | Judul: {compact_script.get('judul_episode')}\n\n"
+        "=== KONTRAK 8 PRIMITIF LIVING CANVAS (living_canvas_contract.json) ===\n"
+        f"{json.dumps(compact_contract, ensure_ascii=False, separators=(',', ':'))}\n\n"
         "=== KATALOG 30 SVG PROPS (catalog.json) ===\n"
         f"{json.dumps(catalog, ensure_ascii=False, separators=(',', ':'))}\n\n"
-        "=== TARGET ID VALID PER PANGGUNG ===\n"
-        "(Ganti `<part>` dengan nama part nyata milik `svg_prop` panggung tersebut di catalog.json)\n"
-        f"{json.dumps(valid_targets, ensure_ascii=False, indent=2)}\n\n"
-        "=== ATURAN KOREOGRAFI WAJIB ===\n"
-        "1. **stage_props**: Pilih tepat 1 `svg_prop` dari `catalog.json` untuk masing-masing 6 panggung "
-        "(`stage-01-hook`, `stage-02-pillars`, `stage-03-surgery`, `stage-04-contrast`, `stage-05-quiz`, `stage-06-anchor`).\n"
-        "   - Wajib relevan dengan topik & cerita soal (misalnya topik medis/klinis memilih `qz_clinic_pharmacy`, riset memilih `qz_research_desk`, dst.).\n"
-        "   - **0 duplikat `svg_prop`** dalam 1 episode (keenam prop wajib berbeda!).\n"
-        "   - **0 `style` sama pada babak berurutan**: `style(stage-01) != style(stage-02)`, `style(stage-02) != style(stage-03)`, `style(stage-03) != style(stage-04)`, `style(stage-04) != style(stage-05)`. Untuk `stage-06-anchor`, gunakan `qz_anchor_trophy` dengan `prop_variant` (`trophy`, `shield`, atau `compass_seal`).\n"
-        "2. **cues**: Susun array instruksi koreografi kronologis berurutan per `block_id`:\n"
-        "   - `block_id`: harus sama persis dengan `id` blok di ringkasan timeline.\n"
-        "   - `trigger_word`: 1–3 kata verbatim yang BENAR-BENAR ada di `block.text` (sebagai jangkar waktu exact-match).\n"
-        "   - `op`: HANYA boleh dari: `writeText`, `writeWordSequence`, `charSurgery`, `drawSvgStroke`, `svgPartSpotlight`, `focusSlot`, `vocalHighlight`, `showAnchor`, `setTrapPane`.\n"
-        "   - `target`: ID ref/slot/part valid di atas.\n"
-        "   - `note`: alasan pedagogis singkat (<10 kata).\n"
-        "3. **WAJIB aktif memakai `writeText` & `writeWordSequence`** (minimal 12 cue penulisan!) saat judul, label/aturan kartu (`hook-card-1_tag`/`hook-card-1_rule`), pilar konsep (`tax-slot-1-title`), kalimat bedah (`surg-sentence`), pasangan kontras (`trap1-wsent`, `trap1-rsent`, dst.), dan aturan jangkar (`anchor-rule-1-text`) mulai dibicarakan. Gunakan `focusSlot` (bukan `writeText`) untuk membuka kontainer kartu `hook-card-*` dan `tax-slot-*`.\n"
-        "4. **WAJIB aktif memakai `drawSvgStroke` & `svgPartSpotlight`** pada `<actor>:<part>` nyata sesuai `parts` dari `svg_prop` terpilih.\n"
-        "5. **DILARANG KERAS**:\n"
-        "   - Menyuntikkan highlight stabilo acak (`synthetic: true`).\n"
-        "   - Melompati urutan slot (`tax-slot-3` tidak boleh muncul sebelum `tax-slot-1` dan `tax-slot-2`!).\n"
-        "   - Menarget elemen SVG `<text>` (untuk kuis, `vocalHighlight` hanya boleh menarget elemen HTML `qrow-*-status`).\n\n"
+        "=== ATURAN SUTRADARA WAJIB ===\n"
+        "1. **BEBAS 10–14 STAGE DINAMIS**: Rancang rangkaian **10 hingga 14 stage** kronologis dari 8 primitif (`live_hook_board`, `pillar_overview_board`, `concept_deep_dive`, `sentence_surgery_board`, `contrast_duel_board`, `strategy_steps_board`, `quiz_live_board`, `anchor_recap_board`).\n"
+        "   - WAJIB memanggil `concept_deep_dive` berulang kali (**2–4×**) untuk setiap sub-aturan atau kelas konsep yang dibahas rinci di audio.\n"
+        "   - WAJIB memanggil `contrast_duel_board` **terpisah (1 pasang jebakan ❌ vs ✅ per kanvas)** agar ukuran font besar dan lega.\n"
+        "   - Setiap stage memiliki `block_ids` berurutan dan seluruh blok bicara di timeline WAJIB terpetakan habis tanpa ada blok terlewat.\n"
+        "   - Setiap stage memiliki `params.id` UNIK (mis. `hook`, `pillars`, `deep1`, `deep2`, `deep3`, `surg`, `duel1`, `duel2`, `steps`, `quiz-live`, `anchor`).\n"
+        "2. **100% AUDIO-TO-VISUAL CONTENT COVERAGE**:\n"
+        "   - SELURUH aturan, contoh kata, pasangan salah→benar, contoh kalimat, langkah strategi, dan poin pembahasan kunci yang diucapkan narator WAJIB muncul sebagai teks di `params` stage yang aktif pada blok tersebut. DILARANG membuang contoh kalimat atau pembahasan penting ke luar layar!\n"
+        "   - Patuhi batas jumlah & panjang karakter `params_schema.limits` untuk setiap primitif.\n"
+        "3. **KOREOGRAFI PER-KALIMAT (`beats[]`)**:\n"
+        "   - Untuk SETIAP kalimat bernomor di timeline, buat minimal 1–2 beat konkret dengan `block_id` dan `trigger_phrase` (2–5 kata persis verbatim dari `sentences[].text` di blok itu).\n"
+        "   - Saat konten baru pertama disebut → `writeText` / `writeWordSequence` (atau `wordTransform` pada `<id>-card-<i>`/`<id>-ex-<i>`, atau `charSurgery` pada `<id>-tok-<i>`).\n"
+        "   - Saat konten yang sudah ditulis sedang dijelaskan/dirujuk ulang → `vocalHighlight` / `focusItem` (`dimSiblings: true`) pada kartu/baris/slot/kata kunci tersebut.\n"
+        "   - Saat pembahasan kunci kuis (`quiz_reveal`) → `writeText` + `markRowStatus` (`status: 'correct'|'wrong'`) pada `<id>-row-<i>` + `vocalHighlight`.\n"
+        "   - Setiap `target` WAJIB cocok persis dengan pola `refs_by_id` milik primitif stage tersebut (ganti `<id>` dengan `params.id` stage itu, dan `<part>` dengan nama part nyata milik `svg_prop_id` terpilih di `catalog.json`).\n"
+        "4. **LARANGAN SVG-BLINK SPAM**:\n"
+        "   - Setiap stage memilih tepat **1 `svg_prop_id` UNIK** dari `catalog.json` (**0 duplikat antar-stage**, `anchor_recap_board` memakai `qz_anchor_trophy`).\n"
+        "   - Cukup 1 `drawSvgStroke` (`target: '<id>-svg'`) saat kanvas terbuka + maksimal **1–2** `svgPartSpotlight` (`target: '<id>-svg:<part>'`) pada momen puncak. DILARANG menambal jeda bicara dengan kedip SVG!\n"
+        "5. **DILARANG KERAS**: `synthetic: true`, hardcoded hex `#...`, atau menarget elemen di luar `refs_by_id`.\n\n"
         "=== FORMAT OUTPUT WAJIB ===\n"
-        "Keluarkan HANYA JSON valid yang diapit delimiter persis `<<<JSON_START>>>` dan `<<<JSON_END>>>`:\n"
+        "Keluarkan HANYA JSON valid diapit `<<<JSON_START>>>` dan `<<<JSON_END>>>`:\n"
         "<<<JSON_START>>>\n"
         "{\n"
         f'  "episode_id": "{episode_id}",\n'
         '  "schema_version": "10.0",\n'
+        '  "preset": "living_canvas",\n'
         '  "director_mode": "ai_cdp",\n'
-        '  "stage_props": {\n'
-        '    "stage-01-hook": {"svg_prop": "..."},\n'
-        '    "stage-02-pillars": {"svg_prop": "..."},\n'
-        '    "stage-03-surgery": {"svg_prop": "..."},\n'
-        '    "stage-04-contrast": {"svg_prop": "..."},\n'
-        '    "stage-05-quiz": {"svg_prop": "..."},\n'
-        '    "stage-06-anchor": {"svg_prop": "qz_anchor_trophy", "prop_variant": "trophy"}\n'
-        "  },\n"
-        '  "cues": [\n'
-        '    {"block_id": "b1_hook", "trigger_word": "...", "op": "writeText", "target": "stage-01-hook:title", "note": "Tulis judul pembuka saat narasi mulai"}\n'
+        '  "stages": [\n'
+        "    {\n"
+        '      "id": "stage-01-hook",\n'
+        '      "primitive": "live_hook_board",\n'
+        '      "block_ids": ["b1_hook"],\n'
+        '      "svg_prop_id": "mt_ear_vs_eye",\n'
+        '      "badge": "BABAK 1 • PEMBUKA",\n'
+        '      "params": {"id": "hook", "title": "...", "badge": "...", "cards": [{"tag": "...", "wrong": "...", "right": "...", "note": "...", "tone": "danger"}], "takeaway": "..."},\n'
+        '      "beats": [\n'
+        '        {"block_id": "b1_hook", "trigger_phrase": "...", "op": "writeText", "target": "hook-title"},\n'
+        '        {"block_id": "b1_hook", "trigger_phrase": "...", "op": "drawSvgStroke", "target": "hook-svg"},\n'
+        '        {"block_id": "b1_hook", "trigger_phrase": "...", "op": "wordTransform", "target": "hook-card-1"}\n'
+        "      ]\n"
+        "    }\n"
         "  ]\n"
         "}\n"
         "<<<JSON_END>>>\n\n"
-        "=== NASKAH & PAYLOAD EPISODE ===\n"
+        "=== NASKAH, PAYLOAD & KUIS EPISODE ===\n"
         f"{json.dumps(compact_script, ensure_ascii=False, indent=2)}\n\n"
-        "=== RINGKASAN TIMELINE BLOK (TANPA words[]) ===\n"
+        "=== TIMELINE LENGKAP PER BLOK & KALIMAT BERNOMOR ===\n"
         f"{json.dumps(tl_summary, ensure_ascii=False, indent=2)}\n"
     )
 
@@ -291,136 +268,203 @@ def extract_blueprint_json(raw_text: str) -> dict[str, Any]:
     return data
 
 
+def _validate_stage_params_basic(
+    primitive: str,
+    params: dict[str, Any],
+    stage_id: str,
+    errors: list[str],
+) -> None:
+    if not str(params.get("title") or "").strip():
+        errors.append(f"stage '{stage_id}' ({primitive}): params.title wajib diisi.")
+    if primitive == "live_hook_board":
+        cards = params.get("cards")
+        if not isinstance(cards, list) or not (2 <= len(cards) <= 5):
+            errors.append(f"stage '{stage_id}' (live_hook_board): params.cards wajib 2..5 item.")
+    elif primitive == "pillar_overview_board":
+        pil = params.get("pillars")
+        if not isinstance(pil, list) or not (2 <= len(pil) <= 6):
+            errors.append(f"stage '{stage_id}' (pillar_overview_board): params.pillars wajib 2..6 item.")
+    elif primitive == "concept_deep_dive":
+        if not str(params.get("rule") or "").strip():
+            errors.append(f"stage '{stage_id}' (concept_deep_dive): params.rule wajib diisi.")
+        exs = params.get("examples")
+        if not isinstance(exs, list) or not (2 <= len(exs) <= 5):
+            errors.append(f"stage '{stage_id}' (concept_deep_dive): params.examples wajib 2..5 item.")
+    elif primitive == "sentence_surgery_board":
+        toks = params.get("tokens")
+        if not isinstance(toks, list) or not toks:
+            errors.append(f"stage '{stage_id}' (sentence_surgery_board): params.tokens wajib non-kosong.")
+        else:
+            def_cnt = sum(1 for t in toks if isinstance(t, dict) and (t.get("defect_id") or (t.get("wrong") and (t.get("right") or t.get("good")))))
+            if not (1 <= def_cnt <= 5):
+                errors.append(f"stage '{stage_id}' (sentence_surgery_board): wajib 1..5 token cacat (ditemukan {def_cnt}).")
+    elif primitive == "contrast_duel_board":
+        for req in ("wrong_sentence", "right_sentence"):
+            if not str(params.get(req) or "").strip():
+                errors.append(f"stage '{stage_id}' (contrast_duel_board): params.{req} wajib diisi.")
+    elif primitive == "strategy_steps_board":
+        steps = params.get("steps")
+        if not isinstance(steps, list) or not (2 <= len(steps) <= 4):
+            errors.append(f"stage '{stage_id}' (strategy_steps_board): params.steps wajib 2..4 item.")
+    elif primitive == "quiz_live_board":
+        rows = params.get("rows")
+        if not isinstance(rows, list) or not (2 <= len(rows) <= 4):
+            errors.append(f"stage '{stage_id}' (quiz_live_board): params.rows wajib 2..4 item.")
+    elif primitive == "anchor_recap_board":
+        rules = params.get("rules")
+        if not isinstance(rules, list) or not (2 <= len(rules) <= 4):
+            errors.append(f"stage '{stage_id}' (anchor_recap_board): params.rules wajib 2..4 item.")
+
+
 def validate_blueprint(
     blueprint: dict[str, Any],
     episode_id: str,
     script_data: dict[str, Any],
     timeline: dict[str, Any],
 ) -> tuple[bool, list[str]]:
-    """Strictly validate AI Visual Director blueprint against catalog.json & timeline.json."""
+    """Strictly validate Audio-Complete Living Canvas blueprint against contract, catalog, & timeline."""
     errors: list[str] = []
+    if _scan_hex_colors(blueprint):
+        errors.append("Blueprint mengandung hardcoded hex color (#...). Wajib 0 hex.")
+
+    contract = load_living_canvas_contract()
+    primitives = contract.get("primitives") or {}
     _, by_id = load_svg_catalog()
     tl_blocks = {str(b.get("id")): b for b in (timeline.get("blocks") or []) if b.get("id")}
     words_map = {bid: list(blk.get("words") or []) for bid, blk in tl_blocks.items()}
 
-    sp = blueprint.get("stage_props")
-    if not isinstance(sp, dict):
-        return False, ["Field 'stage_props' wajib berupa object."]
-
-    used_props: list[str] = []
-    stage_styles: dict[str, str] = {}
-    stage_parts: dict[str, set[str]] = {}
-
-    for stg_id in STAGE_ORDER:
-        entry = sp.get(stg_id)
-        if not isinstance(entry, dict):
-            errors.append(f"stage_props['{stg_id}'] wajib berupa object.")
-            continue
-        pid = str(entry.get("svg_prop") or "").strip()
-        if pid not in by_id:
-            errors.append(f"stage_props['{stg_id}'].svg_prop '{pid}' tidak terdaftar di catalog.json.")
-            continue
-        if pid in used_props:
-            errors.append(f"Duplikasi svg_prop '{pid}' dalam 1 episode.")
-        used_props.append(pid)
-        prop_meta = by_id[pid]
-        stage_styles[stg_id] = str(prop_meta.get("style") or "")
-        stage_parts[stg_id] = set(str(p) for p in (prop_meta.get("parts") or []))
-        for p_icon in entry.get("pillar_icons") or []:
-            if str(p_icon) not in by_id:
-                errors.append(f"pillar_icons '{p_icon}' tidak terdaftar di catalog.json.")
-
-    # Check 0 same style on consecutive stages / babak (allow Stage 5 + Stage 6 trophy in Babak 4)
-    consecutive_pairs = [
-        ("stage-01-hook", "stage-02-pillars"),
-        ("stage-02-pillars", "stage-03-surgery"),
-        ("stage-03-surgery", "stage-04-contrast"),
-        ("stage-04-contrast", "stage-05-quiz"),
-    ]
-    for s_a, s_b in consecutive_pairs:
-        if stage_styles.get(s_a) and stage_styles.get(s_a) == stage_styles.get(s_b):
-            errors.append(
-                f"Style berurutan sama antara '{s_a}' dan '{s_b}' ({stage_styles[s_a]}). Wajib berbeda!"
-            )
-
-    cues = blueprint.get("cues")
-    if not isinstance(cues, list) or not cues:
-        errors.append("Field 'cues' wajib berupa array non-kosong.")
+    stages = blueprint.get("stages")
+    if not isinstance(stages, list) or not (8 <= len(stages) <= 16):
+        cnt = len(stages) if isinstance(stages, list) else 0
+        errors.append(f"Field 'stages' wajib berisi 8–16 stage (target 10–14), ditemukan {cnt}.")
         return False, errors
 
-    actor_to_stage = {v: k for k, v in STAGE_ACTOR_ID.items()}
-    actor_to_stage["hook-art"] = "stage-01-hook"
+    used_props: set[str] = set()
+    used_actor_ids: set[str] = set()
+    covered_blocks: set[str] = set()
+    blocks_with_content_beat: set[str] = set()
+    total_beats = 0
+    total_svg_beats = 0
+    write_beats = 0
 
-    write_count = 0
-    svg_count = 0
-    max_slot_seen = 0
-    valid_targets_map = _describe_valid_targets(script_data)
-    non_part_targets = {t for tlist in valid_targets_map.values() for t in tlist if ":<part>" not in t}
-
-    for idx, cue in enumerate(cues):
-        if not isinstance(cue, dict):
-            errors.append(f"cue[{idx}] bukan object.")
+    for s_idx, st in enumerate(stages):
+        if not isinstance(st, dict):
+            errors.append(f"stages[{s_idx}] bukan object.")
             continue
-        if cue.get("synthetic") is True:
-            errors.append(f"cue[{idx}] dilarang memiliki synthetic: true.")
-        bid = str(cue.get("block_id") or "").strip()
-        if bid not in tl_blocks:
-            errors.append(f"cue[{idx}].block_id '{bid}' tidak ada di timeline.json.")
+        sid = str(st.get("id") or f"stage-{s_idx+1}").strip()
+        prim = str(st.get("primitive") or "").strip()
+        if prim not in primitives:
+            errors.append(f"stages[{s_idx}:{sid}].primitive '{prim}' tidak terdaftar di living_canvas_contract.json.")
             continue
-        op = str(cue.get("op") or "").strip()
-        if op not in ALLOWED_BLUEPRINT_OPS:
-            errors.append(f"cue[{idx}].op '{op}' tidak valid.")
-        if op in ("writeText", "writeWordSequence"):
-            write_count += 1
-        if op in ("drawSvgStroke", "svgPartSpotlight"):
-            svg_count += 1
 
-        trig = str(cue.get("trigger_word") or "").strip()
-        if not trig:
-            errors.append(f"cue[{idx}].trigger_word kosong.")
-        elif _find_word_span_v10(words_map[bid], trig, occ=1) is None:
-            blk_norm = " ".join(_norm_v10(w.get("word", "")) for w in words_map[bid])
-            trig_norm = " ".join(_norm_v10(t) for t in trig.split() if _norm_v10(t))
-            if not trig_norm or trig_norm not in blk_norm:
-                errors.append(f"cue[{idx}].trigger_word '{trig}' tidak ditemukan di block '{bid}'.")
-
-        tgt = str(cue.get("target") or "").strip()
-        if not tgt:
-            errors.append(f"cue[{idx}].target kosong.")
+        pid = str(st.get("svg_prop_id") or st.get("svg_prop") or "").strip()
+        if pid not in by_id:
+            errors.append(f"stages[{s_idx}:{sid}].svg_prop_id '{pid}' tidak ada di catalog.json.")
             continue
-        if "<text" in tgt.lower() or tgt.lower().endswith(":text"):
-            errors.append(f"cue[{idx}].target '{tgt}' dilarang menarget elemen SVG <text>.")
+        if pid in used_props:
+            errors.append(f"Duplikasi svg_prop_id '{pid}' antar-stage dilarang.")
+        used_props.add(pid)
+        prop_parts = list(by_id[pid].get("parts") or [])
 
-        if ":" in tgt and tgt not in non_part_targets:
-            actor_prefix, part_name = tgt.split(":", 1)
-            stg_for_actor = actor_to_stage.get(actor_prefix)
-            if stg_for_actor is None:
-                errors.append(f"cue[{idx}].target '{tgt}' memakai prefix aktor tidak dikenal.")
-            elif part_name not in stage_parts.get(stg_for_actor, set()):
-                errors.append(
-                    f"cue[{idx}].target '{tgt}': part '{part_name}' tidak ada pada prop '{sp.get(stg_for_actor, {}).get('svg_prop')}' ({sorted(stage_parts.get(stg_for_actor, set()))})."
-                )
+        bids = st.get("block_ids")
+        if not isinstance(bids, list) or not bids:
+            errors.append(f"stages[{s_idx}:{sid}].block_ids wajib array non-kosong.")
+            continue
+        for b in bids:
+            bs = str(b).strip()
+            if bs not in tl_blocks:
+                errors.append(f"stages[{s_idx}:{sid}] block_id '{bs}' tidak ada di timeline.json.")
+            else:
+                covered_blocks.add(bs)
 
-        m_slot = re.match(r"^tax-slot-(\d+)$", tgt)
-        if m_slot and op == "focusSlot":
-            s_num = int(m_slot.group(1))
-            if s_num < max_slot_seen:
-                errors.append(f"cue[{idx}] melompati urutan slot: '{tgt}' muncul setelah 'tax-slot-{max_slot_seen}'.")
-            max_slot_seen = max(max_slot_seen, s_num)
+        params = st.get("params")
+        if not isinstance(params, dict):
+            errors.append(f"stages[{s_idx}:{sid}].params wajib object.")
+            continue
+        aid = str(params.get("id") or "").strip()
+        if not aid:
+            errors.append(f"stages[{s_idx}:{sid}].params.id wajib diisi unik.")
+            aid = str(primitives[prim].get("default_id") or sid)
+        elif aid in used_actor_ids:
+            errors.append(f"stages[{s_idx}:{sid}].params.id '{aid}' duplikat dengan stage lain.")
+        used_actor_ids.add(aid)
+        _validate_stage_params_basic(prim, params, sid, errors)
 
-    if write_count < 12:
-        errors.append(f"Minimal 12 cue writeText/writeWordSequence wajib ada (ditemukan {write_count}).")
-    if svg_count < 4:
-        errors.append(f"Minimal 4 cue drawSvgStroke/svgPartSpotlight wajib ada (ditemukan {svg_count}).")
+        patterns = compile_contract_ref_patterns(prim, aid, prop_parts)
+        beats = st.get("beats")
+        if not isinstance(beats, list) or not beats:
+            errors.append(f"stages[{s_idx}:{sid}].beats wajib array non-kosong.")
+            continue
+
+        stage_svg_beats = 0
+        for b_idx, bt in enumerate(beats):
+            if not isinstance(bt, dict):
+                errors.append(f"{sid}.beats[{b_idx}] bukan object.")
+                continue
+            if bt.get("synthetic") is True:
+                errors.append(f"{sid}.beats[{b_idx}] dilarang memiliki synthetic: true.")
+            total_beats += 1
+            bid = str(bt.get("block_id") or "").strip()
+            if bid not in tl_blocks:
+                errors.append(f"{sid}.beats[{b_idx}].block_id '{bid}' tidak ada di timeline.json.")
+                continue
+            op = str(bt.get("op") or "").strip()
+            if op not in ALLOWED_BLUEPRINT_OPS:
+                errors.append(f"{sid}.beats[{b_idx}].op '{op}' tidak valid.")
+                continue
+            if op in ("writeText", "writeWordSequence", "wordTransform", "charSurgery", "showAnchor"):
+                write_beats += 1
+            if op in V10_TEXT_CONTENT_OPS:
+                blocks_with_content_beat.add(bid)
+            if op in V10_SVG_OPS:
+                total_svg_beats += 1
+                stage_svg_beats += 1
+
+            trig = str(bt.get("trigger_phrase") or bt.get("trigger_word") or "").strip()
+            if not trig:
+                errors.append(f"{sid}.beats[{b_idx}].trigger_phrase kosong.")
+            elif _find_word_span_v10(words_map[bid], trig, occ=1) is None:
+                blk_norm = " ".join(_norm_v10(w.get("word", "")) for w in words_map[bid])
+                trig_norm = " ".join(_norm_v10(t) for t in trig.split() if _norm_v10(t))
+                if not trig_norm or trig_norm not in blk_norm:
+                    errors.append(f"{sid}.beats[{b_idx}].trigger_phrase '{trig}' tidak ditemukan di block '{bid}'.")
+
+            tgt = str(bt.get("target") or "").strip()
+            if op not in ("showAnchor",):
+                if not tgt:
+                    errors.append(f"{sid}.beats[{b_idx}].target kosong.")
+                elif not is_valid_living_canvas_target(tgt, patterns):
+                    errors.append(
+                        f"{sid}.beats[{b_idx}].target '{tgt}' tidak cocok pola living_canvas_contract.json untuk '{prim}' (id='{aid}') atau part '{pid}'."
+                    )
+
+        if stage_svg_beats > 3:
+            errors.append(f"stage '{sid}' memiliki {stage_svg_beats} beat SVG (> maks 3, dilarang SVG spam).")
+
+    missing_blocks = [bid for bid, blk in tl_blocks.items() if (blk.get("words") or []) and bid not in covered_blocks]
+    if missing_blocks:
+        errors.append(f"Blok audio berikut belum terpetakan ke stage mana pun: {missing_blocks}")
+
+    uncovered_content_blocks = [
+        bid for bid, blk in tl_blocks.items()
+        if (blk.get("words") or []) and str(blk.get("role") or "") != "quiz_pause_cue" and bid not in blocks_with_content_beat
+    ]
+    if uncovered_content_blocks:
+        errors.append(f"Blok bicara berikut belum punya beat konten teks: {uncovered_content_blocks}")
+
+    if write_beats < 20:
+        errors.append(f"Jumlah beat tulis/transform terlalu sedikit ({write_beats} < 20).")
+    if total_beats > 0 and (total_svg_beats / total_beats) > 0.25:
+        errors.append(f"Rasio beat SVG terlalu tinggi ({total_svg_beats}/{total_beats} > 25%).")
 
     return len(errors) == 0, errors
 
 
 def _build_repair_prompt(base_prompt: str, errors: list[str], last_raw: str) -> str:
-    err_lines = "\n".join(f"{i}. {e}" for i, e in enumerate(errors[:12], start=1))
-    snippet = (last_raw or "").strip()[:2600]
+    err_lines = "\n".join(f"{i}. {e}" for i, e in enumerate(errors[:15], start=1))
+    snippet = (last_raw or "").strip()[:3000]
     return (
-        "Output JSON blueprint V10 sebelumnya GAGAL validasi:\n"
+        "Output JSON blueprint Living Canvas sebelumnya GAGAL validasi:\n"
         f"{err_lines}\n\n"
         "Perbaiki seluruh kesalahan tersebut dan keluarkan JSON lengkap valid diapit `<<<JSON_START>>>` dan `<<<JSON_END>>>`.\n\n"
         f"Cuplikan output gagal sebelumnya:\n{snippet}\n\n"
@@ -432,6 +476,7 @@ def _normalize_blueprint(parsed: dict[str, Any], episode_id: str, model_name: st
     out = dict(parsed)
     out["episode_id"] = episode_id
     out["schema_version"] = "10.0"
+    out["preset"] = "living_canvas"
     out["director_mode"] = "ai_cdp"
     out["model"] = model_name
     out["generated_at"] = datetime.now().isoformat(timespec="seconds")
@@ -521,7 +566,7 @@ def run_cdp_for_episodes(
             last_errors: list[str] = []
             bp_ok: dict[str, Any] | None = None
 
-            for attempt in range(3):  # initial + max 2x auto-repair retry
+            for attempt in range(3):
                 label = f"{eid}#v10#{attempt}" if attempt > 0 else f"{eid}#v10"
                 try:
                     if attempt > 0:
@@ -644,9 +689,11 @@ def main() -> int:
         if not args.no_csv_update:
             update_row(eid, status_scene="DONE")
         print(
-            f"[COMPILED V10] {eid} | mode={scene.get('director_mode')} | cues={metrics.get('total_cues')} "
-            f"| write={metrics.get('write_cues')} | svg={metrics.get('svg_cues')} | syn={metrics.get('synthetic_cue_ratio')} "
-            f"| props={metrics.get('unique_svg_props')}"
+            f"[COMPILED V10] {eid} | mode={scene.get('director_mode')} | stages={metrics.get('content_stages')} "
+            f"| cues={metrics.get('total_cues')} | write={metrics.get('write_cues')} | hl={metrics.get('highlight_cues')} "
+            f"| surg={metrics.get('surgery_cues')} | svg={metrics.get('svg_cues')} ({metrics.get('svg_ratio'):.1%}) "
+            f"| content={metrics.get('content_ratio'):.1%} | cov={metrics.get('audio_block_coverage'):.0%} "
+            f"| syn={metrics.get('synthetic_cue_ratio')} | gap={metrics.get('max_speech_gap_sec')}s"
         )
 
     sync_manifest_with_timelines(WEB_LESSONS_DIR)

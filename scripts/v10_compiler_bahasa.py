@@ -1,4 +1,15 @@
-"""Data-driven Kit Bahasa (T07/T08) V10 scene.json compiler (blueprint + catalog driven, 0 synthetic spam)."""
+"""Data-driven Kit Bahasa (T07/T08) V10 Living Canvas scene.json compiler.
+
+Supports:
+1. AI Visual Director CDP blueprints (10-14 dynamic Living Canvas stages + per-sentence beats).
+2. Generic data-driven fallback (8-12 dynamic Living Canvas stages from scripts_json + timeline.json).
+
+Enforces:
+- Write-as-spoken coverage on all text elements (0 dead static text).
+- Active vocalHighlight / focusItem choreography with 100% audio block coverage.
+- 0 synthetic cues, SVG cues <= 20% of total cues, 0 duplicate svg_prop, 0 hardcoded hex.
+- Strict target validation against web_player/js/v10/living_canvas_contract.json + catalog.json.
+"""
 
 from __future__ import annotations
 
@@ -14,59 +25,24 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.scene_linter import (
+    V10_SVG_OPS,
+    V10_TEXT_CONTENT_OPS,
+    V10_WRITE_OPS,
     _find_word_span_v10,
     _norm_v10,
     _resolve_anchor_v10,
+    collect_living_canvas_target_patterns,
     compact_text,
-    validate_v10_scene,
+    is_valid_living_canvas_target,
+    load_living_canvas_contract,
 )
 
 CATALOG_PATH = PROJECT_ROOT / "web_player" / "js" / "v10" / "svg_packs" / "catalog.json"
 BLUEPRINT_DIR = PROJECT_ROOT / "output" / "visual_director"
 
-STAGE_ORDER = (
-    "stage-01-hook",
-    "stage-02-pillars",
-    "stage-03-surgery",
-    "stage-04-contrast",
-    "stage-05-quiz",
-    "stage-06-anchor",
-)
-STAGE_TO_BABAK = {
-    "stage-01-hook": 1,
-    "stage-02-pillars": 1,
-    "stage-03-surgery": 2,
-    "stage-04-contrast": 3,
-    "stage-05-quiz": 4,
-    "stage-06-anchor": 4,
-}
-STAGE_ROLE = {
-    "stage-01-hook": "hook",
-    "stage-02-pillars": "pillars",
-    "stage-03-surgery": "surgery",
-    "stage-04-contrast": "contrast",
-    "stage-05-quiz": "quiz",
-    "stage-06-anchor": "anchor",
-}
-STAGE_ACTOR_ID = {
-    "stage-01-hook": "hook",
-    "stage-02-pillars": "tax-slot-1",
-    "stage-03-surgery": "surg",
-    "stage-04-contrast": "trap-pane-1",
-    "stage-05-quiz": "quiz-ctx",
-    "stage-06-anchor": "anchor",
-}
-
-PILLAR_ICONS = (
-    "suffix_tag",
-    "fv_switch",
-    "vowel_loupe",
-    "consonant_lock",
-    "affix_prefix",
-    "rule_card",
-)
 QUIZ_VARIANT_MAP = {"VERBAL_2OPT": "2opt", "PQ_4OPT": "pq_4opt", "DS_5OPT": "ds_5opt"}
 ANCHOR_VARIANTS = ("trophy", "shield", "compass_seal")
+
 GENERIC_TAG_SYNONYMS: dict[str, tuple[str, ...]] = {
     "kesehatan": ("dokter", "pasien", "klinik", "rumah sakit", "obat", "resep", "medis", "penyakit", "terapi"),
     "medis": ("dokter", "pasien", "klinik", "terapi", "farmasi", "perawatan", "kesehatan"),
@@ -80,6 +56,17 @@ GENERIC_TAG_SYNONYMS: dict[str, tuple[str, ...]] = {
     "tanda_baca": ("koma", "titik", "tanda hubung", "petik", "baca", "jeda", "klausa"),
     "konjungsi": ("penghubung", "antarkalimat", "intrakalimat", "koherensi", "padahal", "sedangkan"),
     "kata_baku": ("baku", "serapan", "ejaan", "kamus", "eyd", "lafal", "huruf"),
+}
+
+PRIMITIVE_ROLE_MAP = {
+    "live_hook_board": "hook",
+    "pillar_overview_board": "pillars",
+    "concept_deep_dive": "pillars",
+    "sentence_surgery_board": "surgery",
+    "contrast_duel_board": "contrast",
+    "strategy_steps_board": "pillars",
+    "quiz_live_board": "quiz",
+    "anchor_recap_board": "anchor",
 }
 
 _CATALOG_CACHE: tuple[list[dict[str, Any]], dict[str, dict[str, Any]]] | None = None
@@ -97,13 +84,18 @@ def load_svg_catalog() -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]
 
 
 def load_v10_blueprint(episode_id: str) -> dict[str, Any] | None:
-    """Load cached AI Visual Director V10 blueprint if present on disk."""
+    """Load cached Living Canvas AI Visual Director blueprint if present and schema-valid."""
     bp_path = BLUEPRINT_DIR / f"{episode_id}_v10_blueprint.json"
     if not bp_path.exists():
         return None
     try:
         data = json.loads(bp_path.read_text(encoding="utf-8"))
-        if isinstance(data, dict) and isinstance(data.get("stage_props"), dict):
+        if (
+            isinstance(data, dict)
+            and str(data.get("preset") or "") == "living_canvas"
+            and isinstance(data.get("stages"), list)
+            and len(data["stages"]) >= 8
+        ):
             return data
     except Exception:
         return None
@@ -119,32 +111,12 @@ def _det_score_hash(seed_key: str) -> int:
     return int.from_bytes(digest[:4], "big")
 
 
-def _extract_stage_text(script_data: dict[str, Any], stage_id: str) -> str:
-    blocks = list(script_data.get("blocks") or [])
-    babak = STAGE_TO_BABAK[stage_id]
-    selected: list[str] = [str(script_data.get("judul_episode") or ""), str(script_data.get("subtes") or "")]
-    for blk in blocks:
-        role = str(blk.get("role") or "")
-        b_num = int(blk.get("babak") or 1)
-        if stage_id == "stage-01-hook" and role == "hook":
-            selected.append(str(blk.get("text") or ""))
-        elif stage_id == "stage-02-pillars" and b_num == 1 and role != "hook":
-            selected.append(str(blk.get("text") or ""))
-        elif stage_id == "stage-03-surgery" and b_num == 2:
-            selected.append(str(blk.get("text") or ""))
-        elif stage_id == "stage-04-contrast" and b_num == 3:
-            selected.append(str(blk.get("text") or ""))
-        elif stage_id == "stage-05-quiz" and b_num == 4 and role != "memory_anchor":
-            selected.append(str(blk.get("text") or ""))
-            selected.append(json.dumps(blk.get("stage_payload") or {}, ensure_ascii=False))
-        elif stage_id == "stage-06-anchor" and role == "memory_anchor":
-            selected.append(str(blk.get("text") or ""))
-    if stage_id == "stage-05-quiz":
-        qmeta = (script_data.get("visual_cues") or {}).get("babak_4_quiz") or {}
-        selected.append(json.dumps(qmeta, ensure_ascii=False))
-    if not any(s.strip() for s in selected[2:]):
-        selected.extend(str(b.get("text") or "") for b in blocks if int(b.get("babak") or 1) == babak)
-    return " ".join(selected).lower()
+def _split_sentences(text: str) -> list[str]:
+    cleaned = re.sub(r"\s+", " ", str(text or "")).strip()
+    if not cleaned:
+        return []
+    parts = re.split(r"(?<=[.!?])\s+", cleaned)
+    return [p.strip() for p in parts if p.strip()]
 
 
 def _tag_relevance_score(prop: dict[str, Any], stage_text_lower: str) -> int:
@@ -164,79 +136,47 @@ def _tag_relevance_score(prop: dict[str, Any], stage_text_lower: str) -> int:
     return score
 
 
-def select_stage_props(
+def _pick_unique_svg_prop(
     episode_id: str,
-    script_data: dict[str, Any],
-    blueprint: dict[str, Any] | None = None,
-) -> dict[str, dict[str, Any]]:
-    """Select 6 distinct catalog SVG props with 0 consecutive-babak style collisions."""
+    stage_id: str,
+    primitive: str,
+    preferred_id: str | None,
+    stage_text: str,
+    used_ids: set[str],
+    prev_style: str | None,
+) -> dict[str, Any]:
+    """Select 1 unique catalog SVG prop, respecting preferred_id if unused."""
     catalog, by_id = load_svg_catalog()
-    bp_props = (blueprint or {}).get("stage_props") if isinstance((blueprint or {}).get("stage_props"), dict) else {}
-    chosen: dict[str, dict[str, Any]] = {}
-    used_ids: set[str] = set()
-    prev_style: str | None = None
-    babak_style: dict[int, str] = {}
+    pref = str(preferred_id or "").strip()
+    if pref and pref in by_id and pref not in used_ids:
+        chosen = by_id[pref]
+        used_ids.add(pref)
+        return chosen
 
-    for stage_id in STAGE_ORDER:
-        role = STAGE_ROLE[stage_id]
-        babak = STAGE_TO_BABAK[stage_id]
-        prev_babak_style = babak_style.get(babak - 1) if babak > 1 else None
-        forbidden_styles = {s for s in (prev_style, prev_babak_style) if s}
+    if primitive == "anchor_recap_board" and "qz_anchor_trophy" in by_id and "qz_anchor_trophy" not in used_ids:
+        used_ids.add("qz_anchor_trophy")
+        return by_id["qz_anchor_trophy"]
 
-        bp_entry = bp_props.get(stage_id) if isinstance(bp_props.get(stage_id), dict) else {}
-        bp_pid = str(bp_entry.get("svg_prop") or "").strip()
-        bp_prop = by_id.get(bp_pid)
-        if (
-            bp_prop is not None
-            and bp_pid not in used_ids
-            and (
-                bp_prop.get("style") not in forbidden_styles
-                or (stage_id == "stage-06-anchor" and bp_pid == "qz_anchor_trophy")
-            )
-        ):
-            chosen_prop = bp_prop
-        else:
-            stage_txt = _extract_stage_text(script_data, stage_id)
-            if stage_id == "stage-06-anchor" and "qz_anchor_trophy" not in used_ids:
-                chosen_prop = by_id.get("qz_anchor_trophy", catalog[-1])
-            else:
-                pool = [p for p in catalog if p["id"] not in used_ids]
-                fresh = [p for p in pool if p.get("style") not in forbidden_styles]
-                if fresh:
-                    pool = fresh
-                role_pool = [p for p in pool if role in (p.get("roles") or [])]
-                if role_pool:
-                    pool = role_pool
-                elif any(role in (p.get("roles") or []) for p in catalog if p["id"] not in used_ids):
-                    pool = [p for p in catalog if p["id"] not in used_ids and role in (p.get("roles") or [])]
+    role = PRIMITIVE_ROLE_MAP.get(primitive, "pillars")
+    pool = [p for p in catalog if p["id"] not in used_ids]
+    if not pool:
+        pool = list(catalog)
+    fresh = [p for p in pool if p.get("style") != prev_style]
+    if fresh:
+        pool = fresh
+    role_pool = [p for p in pool if role in (p.get("roles") or [])]
+    if role_pool:
+        pool = role_pool
 
-                scored = []
-                for p in pool:
-                    rel = _tag_relevance_score(p, stage_txt)
-                    tie = _det_score_hash(f"{episode_id}::{stage_id}::{p['id']}") % 1000
-                    scored.append((rel, -tie, p))
-                scored.sort(key=lambda item: (item[0], item[1]), reverse=True)
-                chosen_prop = scored[0][2]
-
-        pid = str(chosen_prop["id"])
-        used_ids.add(pid)
-        prev_style = str(chosen_prop.get("style") or "")
-        if babak not in babak_style:
-            babak_style[babak] = prev_style
-
-        variant = bp_entry.get("prop_variant")
-        if stage_id == "stage-06-anchor" and pid == "qz_anchor_trophy" and not variant:
-            variant = ANCHOR_VARIANTS[_det_score_hash(f"{episode_id}::anchor_variant") % len(ANCHOR_VARIANTS)]
-
-        pillar_icons = list(bp_entry.get("pillar_icons") or []) if isinstance(bp_entry.get("pillar_icons"), list) else []
-        chosen[stage_id] = {
-            "svg_prop": pid,
-            "style": prev_style,
-            "parts": list(chosen_prop.get("parts") or []),
-            "prop_variant": variant,
-            "pillar_icons": pillar_icons,
-        }
-
+    txt_low = stage_text.lower()
+    scored = []
+    for p in pool:
+        rel = _tag_relevance_score(p, txt_low)
+        tie = _det_score_hash(f"{episode_id}::{stage_id}::{p['id']}") % 1000
+        scored.append((rel, -tie, p))
+    scored.sort(key=lambda item: (item[0], item[1]), reverse=True)
+    chosen = scored[0][2]
+    used_ids.add(str(chosen["id"]))
     return chosen
 
 
@@ -244,12 +184,16 @@ def _char_diff(word: str, part: str, kind: str) -> dict[str, str] | None:
     if not word or not part:
         return None
     idx = word.lower().rfind(part.lower()) if kind == "old" else word.lower().find(part.lower())
-    idx = word.lower().find(part.lower()) if idx < 0 else idx
-    return (
-        None
-        if idx < 0
-        else {"prefix": word[:idx], "diff": word[idx : idx + len(part)], "suffix": word[idx + len(part) :], "kind": kind}
-    )
+    if idx < 0:
+        idx = word.lower().find(part.lower())
+    if idx < 0:
+        return None
+    return {
+        "prefix": word[:idx],
+        "diff": word[idx : idx + len(part)],
+        "suffix": word[idx + len(part) :],
+        "kind": kind,
+    }
 
 
 def _phrase_at(words: list[dict[str, Any]], bid: str, idx: int, span: int = 3, lead: float = -0.11) -> dict[str, Any]:
@@ -257,7 +201,8 @@ def _phrase_at(words: list[dict[str, Any]], bid: str, idx: int, span: int = 3, l
         return {"block": bid, "edge": "start"}
     i0 = max(0, min(len(words) - 1, idx))
     i1 = min(len(words), i0 + max(1, span))
-    i0 = max(0, i1 - 2) if (i1 - i0 < 2 and i0 > 0) else i0
+    if i1 - i0 < 2 and i0 > 0:
+        i0 = max(0, i1 - 2)
     toks = [str(w.get("word") or "") for w in words[i0:i1]]
     norm_t = [_norm_v10(t) for t in toks if _norm_v10(t)]
     wnorms = [_norm_v10(w.get("word", "")) for w in words]
@@ -271,29 +216,70 @@ def _phrase_at(words: list[dict[str, Any]], bid: str, idx: int, span: int = 3, l
     return {"phrase": " ".join(toks).strip(), "occ": occ, "block_id": bid, "lead": lead}
 
 
-def _match_phrase(words: list[dict[str, Any]], bid: str, desired: str | None, lead: float = -0.11) -> dict[str, Any] | None:
+def _match_phrase(
+    words: list[dict[str, Any]],
+    bid: str,
+    desired: str | None,
+    lead: float = -0.11,
+    min_start: float = 0.0,
+) -> dict[str, Any] | None:
     cand = str(desired or "").strip()
     if not cand or not words:
         return None
-    if _find_word_span_v10(words, cand, occ=1) is not None:
+    hit = _find_word_span_v10(words, cand, occ=1)
+    if hit is not None and hit[0] >= min_start - 0.05:
         return {"phrase": cand, "occ": 1, "block_id": bid, "lead": lead}
     c_toks = [_norm_v10(t) for t in cand.split() if _norm_v10(t)]
     wnorms = [_norm_v10(w.get("word", "")) for w in words]
-    for width in (min(3, len(c_toks)), min(2, len(c_toks)), 1):
-        for s in range(max(0, len(c_toks) - width + 1)) if width > 0 else ():
+    for width in (min(4, len(c_toks)), min(3, len(c_toks)), min(2, len(c_toks)), 1):
+        if width <= 0:
+            continue
+        for s in range(max(0, len(c_toks) - width + 1)):
+            sub = c_toks[s : s + width]
+            if width == 1 and len(sub[0]) < 3:
+                continue
             for i in range(len(wnorms) - width + 1):
-                if wnorms[i : i + width] == c_toks[s : s + width]:
+                if float(words[i]["start"]) >= min_start - 0.05 and wnorms[i : i + width] == sub:
                     return _phrase_at(words, bid, i, width, lead=lead)
     return None
 
 
-def _find_anchor(words: list[dict[str, Any]], bid: str, desired: str | None = None, frac: float = 0.0, lead: float = -0.11) -> dict[str, Any]:
-    return _match_phrase(words, bid, desired, lead=lead) or _phrase_at(
-        words, bid, int((len(words) - 1) * max(0.0, min(1.0, frac))), 3, lead=lead
-    )
+def _best_anchor_for_text(
+    text: str,
+    block_ids: list[str],
+    words_map: dict[str, list[dict[str, Any]]],
+    frac_hint: float = 0.2,
+) -> tuple[str, dict[str, Any]]:
+    """Find best block_id & anchor matching tokens of text; fallback to frac_hint."""
+    t_toks = _toks(text)
+    best_bid = block_ids[0]
+    best_idx = 0
+    best_score = 0
+    if t_toks:
+        for bid in block_ids:
+            words = words_map.get(bid) or []
+            for i, w in enumerate(words):
+                wn = _norm_v10(w.get("word", ""))
+                if not wn or wn not in t_toks:
+                    continue
+                win_toks = {_norm_v10(x.get("word", "")) for x in words[i : min(len(words), i + 6)]}
+                sc = len(t_toks & win_toks) * 10 + len(wn)
+                if sc > best_score:
+                    best_score = sc
+                    best_bid = bid
+                    best_idx = i
+    if best_score > 0:
+        words = words_map.get(best_bid) or []
+        return best_bid, _phrase_at(words, best_bid, best_idx, min(3, max(1, len(words) - best_idx)))
+
+    target_pos = int(max(0, min(len(block_ids) - 1, round(frac_hint * max(0, len(block_ids) - 1)))))
+    bid = block_ids[target_pos]
+    words = words_map.get(bid) or []
+    w_idx = int((len(words) - 1) * max(0.0, min(0.9, frac_hint))) if words else 0
+    return bid, _phrase_at(words, bid, w_idx, 3)
 
 
-def _end_span_anchor(words: list[dict[str, Any]], bid: str, start_anc: dict[str, Any], max_sec: float = 1.8) -> dict[str, Any] | None:
+def _end_span_anchor(words: list[dict[str, Any]], bid: str, start_anc: dict[str, Any], max_sec: float = 1.6) -> dict[str, Any] | None:
     if not words or "phrase" not in start_anc:
         return None
     hit = _find_word_span_v10(words, str(start_anc["phrase"]), int(start_anc.get("occ") or 1))
@@ -332,878 +318,1145 @@ def _resolve_cue_span(cue: dict[str, Any], timeline: dict[str, Any]) -> tuple[fl
     return (t0, max(t0, t1))
 
 
-def _infer_icon(label: str, rule: str, idx: int) -> str:
-    txt = f"{label} {rule}".lower()
-    icons = (
-        ("prefiks", "affix_prefix"),
-        ("awalan", "affix_prefix"),
-        ("infiks", "affix_infix"),
-        ("sisipan", "affix_infix"),
-        ("sufiks", "suffix_tag"),
-        ("akhiran", "suffix_tag"),
-        ("konfiks", "affix_confix"),
-        ("apit", "affix_confix"),
-        ("vokal", "vowel_loupe"),
-        ("konsonan", "consonant_lock"),
-    )
-    return next((ic for kw, ic in icons if kw in txt), PILLAR_ICONS[idx % len(PILLAR_ICONS)])
+def _sanitize_actor_id(raw_id: str, fallback: str, used_actor_ids: set[str]) -> str:
+    base = re.sub(r"[^a-zA-Z0-9_-]+", "-", str(raw_id or fallback).strip()).strip("-") or fallback
+    cand = base
+    n = 2
+    while cand in used_actor_ids:
+        cand = f"{base}-{n}"
+        n += 1
+    used_actor_ids.add(cand)
+    return cand
 
 
-def _parse_diagram(example: str, rule: str, label: str) -> dict[str, Any]:
-    seg = re.split(r"[|;]", str(example or "").strip())[0].strip()
-    if "→" in seg:
-        left, right = [p.strip() for p in seg.split("→", 1)]
-        if "+" in left:
-            l1, l2 = [p.strip() for p in left.split("+", 1)]
-            return {"mode": "prefix", "left": compact_text(l1, 10)[0], "mid": compact_text(l2, 10)[0], "right": compact_text(right, 15)[0]}
-        return {"mode": "transform", "left": compact_text(left, 16)[0], "right": compact_text(right, 15)[0]}
-    if " vs " in seg.lower():
-        p0, p1 = re.split(r"\s+vs\s+", seg, maxsplit=1, flags=re.IGNORECASE)
-        return {"mode": "transform", "left": compact_text(p0, 16)[0], "right": compact_text(p1, 15)[0]}
-    return {"mode": "transform", "left": compact_text(re.sub(r"^\d+\.\s*", "", label or rule), 16)[0], "right": compact_text(seg or rule, 15)[0]}
+def _build_word_seq_items(
+    sentence: str,
+    keys: list[str],
+    key_prefix: str,
+    tone: str,
+) -> list[dict[str, Any]]:
+    """Build writeWordSequence items[] preserving key span IDs so key refs remain valid."""
+    words = [w for w in str(sentence or "").split() if w]
+    key_norms = [(_norm_v10(k), idx + 1) for idx, k in enumerate(keys or []) if _norm_v10(k)]
+    assigned: set[int] = set()
+    items: list[dict[str, Any]] = []
+    for w in words:
+        wn = _norm_v10(w)
+        entry: dict[str, Any] = {"text": w}
+        for kn, m_idx in key_norms:
+            if m_idx not in assigned and wn == kn:
+                entry["id"] = f"{key_prefix}-{m_idx}" if key_prefix else ""
+                entry["vocalMark"] = True
+                entry["tone"] = tone
+                assigned.add(m_idx)
+                break
+        if not entry.get("id"):
+            entry.pop("id", None)
+        items.append(entry)
+    return items
 
 
-def _build_hook_stage(
-    hook_blk: dict[str, Any],
-    next_bid: str,
-    pillars: list[dict[str, Any]],
-    words_map: dict[str, list[dict[str, Any]]],
-    vc: dict[str, Any],
-    judul: str,
-    prop_cfg: dict[str, Any],
-) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
-    bid, pl = str(hook_blk["id"]), hook_blk.get("stage_payload") or {}
-    words, cards, sync_ph = words_map.get(bid, []), [], []
-    if isinstance(pl.get("items"), list) and pl["items"]:
-        for i, it in enumerate(pl["items"][:6]):
-            w, r = str(it.get("wrong") or ""), str(it.get("right") or "")
-            pill = str(it.get("pill") or it.get("action_type") or "Pola").strip()
-            cards.append({
-                "id": f"hook-card-{i+1}", "slot_id": f"hook-card-{i+1}", "tag": compact_text(pill, 22)[0],
-                "tone": "danger" if i % 2 == 0 else "accent", "bad": w, "good": r,
-                "bad_diff": _char_diff(w, str(it.get("bad_part") or ""), "old"),
-                "good_diff": _char_diff(r, str(it.get("good_part") or ""), "new"),
-                "rule": compact_text(pill, 28)[0],
-            })
-            sync_ph.append(str(it.get("sync_phrase") or w))
-    elif isinstance(pl.get("morph_parts"), list) and pl["morph_parts"]:
-        for i, mp in enumerate(pl["morph_parts"][:6]):
-            stem = f"{mp.get('affix_mid','')}{mp.get('stem_head','')}{mp.get('trigger_vowel','')}{mp.get('stem_tail','')}".strip()
-            res, mode, pill = str(mp.get("result") or "").strip(), str(mp.get("mode") or ""), str(mp.get("pill") or "Pola").strip()
-            cards.append({
-                "id": f"hook-card-{i+1}", "slot_id": f"hook-card-{i+1}", "tag": compact_text(pill, 22)[0],
-                "tone": "danger" if "melt" in mode else "accent" if "lock" in mode else "correct",
-                "bad": compact_text(f"{mp.get('prefix','')} + {stem}".strip(), 22)[0],
-                "good": res, "rule": compact_text(pill, 28)[0],
-            })
-            sync_ph.append(str(mp.get("sync_phrase") or res))
+def _normalize_stage_params(
+    primitive: str,
+    raw_params: dict[str, Any],
+    actor_id: str,
+    svg_prop_id: str,
+    script_data: dict[str, Any],
+    row: dict[str, str],
+    block_ids: list[str],
+    blocks_by_id: dict[str, dict[str, Any]],
+) -> tuple[dict[str, Any], set[str], list[str]]:
+    """Normalize params to match living_canvas_contract.json limits & record instantiated refs."""
+    contract = load_living_canvas_contract()
+    limits = ((contract.get("primitives") or {}).get(primitive) or {}).get("params_schema", {}).get("limits") or {}
+    vc = script_data.get("visual_cues") or {}
+    judul = str(row.get("judul_episode") or script_data.get("judul_episode") or "").strip()
+
+    p = dict(raw_params or {})
+    p["id"] = actor_id
+    p["svg_prop"] = svg_prop_id
+    p["init_hidden"] = True
+
+    instantiated_text_refs: list[str] = []
+    valid_refs: set[str] = {actor_id, f"{actor_id}-svg"}
+
+    def _reg_text(ref_id: str) -> None:
+        valid_refs.add(ref_id)
+        if ref_id not in instantiated_text_refs:
+            instantiated_text_refs.append(ref_id)
+
+    p["title"] = compact_text(str(p.get("title") or judul or "Ringkasan Materi"), 64)[0]
+    _reg_text(f"{actor_id}-title")
+
+    if p.get("subtitle"):
+        p["subtitle"] = compact_text(str(p["subtitle"]), 96)[0]
+        _reg_text(f"{actor_id}-subtitle")
     else:
-        for i, pt in enumerate(list(vc.get("babak_1_points") or [])[:4]):
-            cards.append({"id": f"hook-card-{i+1}", "slot_id": f"hook-card-{i+1}", "tag": f"Pola {i+1}", "tone": "accent", "good": compact_text(str(pt), 28)[0]})
-            sync_ph.append("")
-    if len(cards) < 2:
-        cards.append({"id": "hook-card-2", "slot_id": "hook-card-2", "tag": "Kaidah", "tone": "correct", "good": compact_text(judul, 28)[0]})
-        sync_ph.append("")
+        p.pop("subtitle", None)
 
-    chips = [{"id": f"hook-chip-{i+1}", "text": compact_text(re.sub(r"^\d+\.\s*", "", p["title"]), 20)[0], "tone": "correct" if i == 0 else ""} for i, p in enumerate(pillars[:3])]
-    title = compact_text(str(pl.get("headline") or vc.get("babak_1_title") or judul), 52)[0]
-    hint_cap = str((hook_blk.get("visual_hint") or {}).get("caption") or "TELINGA ≠ KAIDAH")
-    actor_params: dict[str, Any] = {
-        "id": "hook",
-        "svg_prop": prop_cfg["svg_prop"],
-        "badge": compact_text(hint_cap, 24)[0],
-        "badge_tone": "danger",
-        "vs_symbol": "≠",
-        "cards": cards,
-    }
-    if prop_cfg.get("prop_variant"):
-        actor_params["prop_variant"] = prop_cfg["prop_variant"]
+    if primitive == "live_hook_board":
+        p["badge"] = compact_text(str(p.get("badge") or p.get("kicker") or "PEMBUKA"), 32)[0]
+        p["badge_tone"] = str(p.get("badge_tone") or "danger")
+        valid_refs.update({f"{actor_id}-badge", f"{actor_id}-kicker"})
+        _reg_text(f"{actor_id}-badge")
+        raw_cards = list(p.get("cards") or [])[: int(limits.get("cards_max", 5))]
+        while len(raw_cards) < 2:
+            raw_cards.append({"tag": "Pola", "wrong": "Bentuk A", "right": "Bentuk B", "note": "Perhatikan kaidah baku.", "tone": "accent"})
+        cards: list[dict[str, Any]] = []
+        for idx, c in enumerate(raw_cards):
+            cid = f"{actor_id}-card-{idx + 1}"
+            tag = compact_text(str(c.get("tag") or f"Pola {idx + 1}"), 24)[0]
+            wrong = compact_text(str(c.get("wrong") or c.get("bad") or "Keliru"), int(limits.get("word_chars", 28)))[0]
+            right = compact_text(str(c.get("right") or c.get("good") or "Baku"), int(limits.get("word_chars", 28)))[0]
+            note = compact_text(str(c.get("note") or c.get("reason") or tag), int(limits.get("note_chars", 64)))[0]
+            cards.append({
+                "id": cid,
+                "tag": tag,
+                "tone": str(c.get("tone") or ("danger" if idx % 2 == 0 else "accent")),
+                "wrong": wrong,
+                "right": right,
+                "note": note,
+            })
+            valid_refs.update({cid, f"{cid}-tag", f"{cid}-wrong", f"{cid}-strike", f"{cid}-arrow", f"{cid}-right", f"{cid}-note"})
+            instantiated_text_refs.extend([f"{cid}-tag", f"{cid}-wrong", f"{cid}-right", f"{cid}-note"])
+        p["cards"] = cards
+        if p.get("takeaway"):
+            p["takeaway"] = compact_text(str(p["takeaway"]), 96)[0]
+            _reg_text(f"{actor_id}-takeaway")
+        else:
+            p.pop("takeaway", None)
 
-    stage = {
-        "id": "stage-01-hook",
-        "block_id": bid,
-        "title": title,
-        "badge": "BABAK 1 • PEMBUKA",
-        "enter": 0.0,
-        "exit": {"block": next_bid, "edge": "start", "offset": -0.35},
-        "layout": {
-            "preset": "hero_hook",
-            "mode": "split",
-            "hero_id": "hook-hero",
-            "grid_id": "hook-cards-grid",
-            "slots": [{"id": c["slot_id"]} for c in cards],
-            "foot": {"id": "hook-foot", "text_id": "hook-mission", "text": title, "chips": chips},
-        },
-        "actors": [{"type": "ear_vs_eye_duotone", "region": "hero", "params": actor_params}],
-    }
+    elif primitive == "pillar_overview_board":
+        raw_pil = list(p.get("pillars") or p.get("slots") or [])[: int(limits.get("pillars_max", 6))]
+        while len(raw_pil) < 2:
+            raw_pil.append({"badge": f"Pilar {len(raw_pil)+1}", "title": "Aturan Inti", "rule": "Kenali pola dasar.", "example": "Contoh baku"})
+        pillars: list[dict[str, Any]] = []
+        for idx, pl in enumerate(raw_pil):
+            sid = f"{actor_id}-slot-{idx + 1}"
+            badge = compact_text(str(pl.get("badge") or f"Pilar {idx + 1}"), 24)[0]
+            title = compact_text(str(pl.get("title") or f"Kaidah {idx + 1}"), 36)[0]
+            rule = compact_text(str(pl.get("rule") or title), int(limits.get("rule_chars", 72)))[0]
+            example = compact_text(str(pl.get("example") or rule), int(limits.get("example_chars", 48)))[0]
+            pillars.append({
+                "id": sid,
+                "badge": badge,
+                "title": title,
+                "rule": rule,
+                "example": example,
+                "tone": str(pl.get("tone") or ("correct" if idx % 2 else "accent")),
+            })
+            valid_refs.update({sid, f"{sid}-badge", f"{sid}-title", f"{sid}-rule", f"{sid}-example"})
+            instantiated_text_refs.extend([f"{sid}-badge", f"{sid}-title", f"{sid}-rule", f"{sid}-example"])
+        p["pillars"] = pillars
+        if p.get("takeaway"):
+            p["takeaway"] = compact_text(str(p["takeaway"]), 96)[0]
+            _reg_text(f"{actor_id}-takeaway")
+        else:
+            p.pop("takeaway", None)
 
-    parts = list(prop_cfg.get("parts") or [])
-    cues: list[dict[str, Any]] = [
-        _cue("c-hook-title", bid, 1, "writeText", _phrase_at(words, bid, 0, 4), target="stage-01-hook:title"),
-    ]
-    if parts:
-        cues.append(_cue("c-hook-svg-0", bid, 1, "drawSvgStroke", _phrase_at(words, bid, 1, 3), target=f"hook:{parts[0]}"))
-    for i, c in enumerate(cards):
-        anc = _find_anchor(words, bid, sync_ph[i] if i < len(sync_ph) else "", (i + 1) / (len(cards) + 1.8))
-        cues.append(_cue(f"c-hook-card-{i+1}", bid, 1, "focusSlot", anc, target=c["slot_id"], tone=c.get("tone") or "accent", dim_others=False))
-        cues.append(_cue(f"c-hook-w-{i+1}", bid, 1, "writeText", anc, target=f"{c['slot_id']}_tag"))
-        if c.get("rule"):
-            cues.append(_cue(f"c-hook-wr-{i+1}", bid, 1, "writeText", anc, target=f"{c['slot_id']}_rule"))
-    if len(parts) > 1:
-        mid_anc = _find_anchor(words, bid, pl.get("sync_anchor_phrase"), 0.58)
-        cues.append(_cue("c-hook-svg-1", bid, 1, "drawSvgStroke", mid_anc, target=f"hook:{parts[1]}"))
-        cues.append(_cue("c-hook-spot-1", bid, 1, "svgPartSpotlight", mid_anc, target=f"hook:{parts[min(2, len(parts) - 1)]}", tone="danger", end_anchor=_end_span_anchor(words, bid, mid_anc, 1.4)))
-    miss_anc = _phrase_at(words, bid, max(0, len(words) - 6), 5)
-    cues.append(_cue("c-hook-mission", bid, 1, "writeText", miss_anc, target="hook-mission", end_anchor=_phrase_at(words, bid, max(0, len(words) - 2), 2)))
+    elif primitive == "concept_deep_dive":
+        p["kicker"] = compact_text(str(p.get("kicker") or p.get("badge") or "KUPAS TUNTAS"), 32)[0]
+        p["badge_tone"] = str(p.get("badge_tone") or "accent")
+        _reg_text(f"{actor_id}-kicker")
+        p["rule"] = compact_text(str(p.get("rule") or p["title"]), 140)[0]
+        _reg_text(f"{actor_id}-rule")
+        raw_ex = list(p.get("examples") or [])[: int(limits.get("examples_max", 5))]
+        while len(raw_ex) < 2:
+            raw_ex.append({"mode": "sentence", "text": p["rule"], "reason": "Terapkan kaidah ini pada soal."})
+        examples: list[dict[str, Any]] = []
+        for idx, ex in enumerate(raw_ex):
+            eid = f"{actor_id}-ex-{idx + 1}"
+            mode = str(ex.get("mode") or ("sentence" if (ex.get("text") or ex.get("sentence")) and not (ex.get("wrong") or ex.get("right")) else "pair"))
+            if mode == "sentence":
+                txt = compact_text(str(ex.get("text") or ex.get("sentence") or p["rule"]), int(limits.get("sentence_chars", 110)))[0]
+                reason = compact_text(str(ex.get("reason") or ex.get("note") or "Perhatikan struktur kata."), int(limits.get("reason_chars", 64)))[0]
+                key_raw = str(ex.get("key") or ex.get("keyword") or "").strip()
+                if key_raw and key_raw.lower() not in txt.lower():
+                    key_raw = ""
+                if not key_raw:
+                    long_toks = [re.sub(r"[^a-zA-Z0-9-]", "", w) for w in txt.split() if len(re.sub(r"[^a-zA-Z0-9-]", "", w)) >= 5]
+                    key_raw = long_toks[0] if long_toks else ""
+                ex_obj: dict[str, Any] = {
+                    "id": eid,
+                    "mode": "sentence",
+                    "text": txt,
+                    "reason": reason,
+                    "tone": str(ex.get("tone") or "accent"),
+                }
+                if key_raw:
+                    ex_obj["key"] = key_raw
+                    valid_refs.add(f"{eid}-key")
+                valid_refs.update({eid, f"{eid}-text", f"{eid}-reason"})
+                instantiated_text_refs.extend([f"{eid}-text", f"{eid}-reason"])
+                examples.append(ex_obj)
+            else:
+                wrong = compact_text(str(ex.get("wrong") or ex.get("bad") or "Bentuk keliru"), 36)[0]
+                right = compact_text(str(ex.get("right") or ex.get("good") or "Bentuk baku"), 36)[0]
+                reason = compact_text(str(ex.get("reason") or ex.get("note") or "Sesuai kaidah baku."), int(limits.get("reason_chars", 64)))[0]
+                examples.append({"id": eid, "mode": "pair", "wrong": wrong, "right": right, "reason": reason})
+                valid_refs.update({eid, f"{eid}-wrong", f"{eid}-strike", f"{eid}-arrow", f"{eid}-right", f"{eid}-reason"})
+                instantiated_text_refs.extend([f"{eid}-wrong", f"{eid}-right", f"{eid}-reason"])
+        p["examples"] = examples
+        if p.get("callout"):
+            p["callout"] = compact_text(str(p["callout"]), 110)[0]
+            _reg_text(f"{actor_id}-callout")
+        else:
+            p.pop("callout", None)
 
-    meta = {"cards": cards, "chips": chips, "parts": parts, "actor_id": "hook", "words": words}
-    return stage, cues, meta
+    elif primitive == "sentence_surgery_board":
+        p["instruction"] = compact_text(str(p.get("instruction") or "Temukan & koreksi cacat kalimat"), 80)[0]
+        _reg_text(f"{actor_id}-instruction")
+        valid_refs.update({f"{actor_id}-sentence", "surgeryTokens"})
+        raw_toks = list(p.get("tokens") or [])[: int(limits.get("tokens_max", 28))]
+        tokens: list[dict[str, Any]] = []
+        summaries: list[dict[str, Any]] = []
+        d_num = 0
+        w_num = 0
+        for idx, tk in enumerate(raw_toks):
+            is_def = bool(tk.get("defect_id") or (tk.get("wrong") and (tk.get("right") or tk.get("good"))))
+            if is_def and d_num < 5:
+                d_num += 1
+                tid = f"{actor_id}-tok-{d_num}"
+                did = str(tk.get("defect_id") or f"def_{d_num}")
+                wrong = str(tk.get("wrong") or tk.get("text") or "").strip()
+                right = str(tk.get("good") or tk.get("right") or wrong).strip()
+                reason = compact_text(str(tk.get("reason") or "Perbaiki sesuai kaidah."), 48)[0]
+                bad_part = str(tk.get("bad_part") or "")
+                good_part = str(tk.get("good_part") or "")
+                tok_obj: dict[str, Any] = {
+                    "id": tid,
+                    "defect_id": did,
+                    "text": wrong,
+                    "wrong": wrong,
+                    "good": right,
+                    "reason": reason,
+                }
+                bd = tk.get("bad_diff") or _char_diff(wrong, bad_part, "old")
+                gd = tk.get("good_diff") or _char_diff(right, good_part, "new")
+                if bd:
+                    tok_obj["bad_diff"] = bd
+                    valid_refs.add(f"{tid}-old")
+                if gd:
+                    tok_obj["good_diff"] = gd
+                    valid_refs.add(f"{tid}-new")
+                tokens.append(tok_obj)
+                valid_refs.update({tid, f"{tid}-bad", f"{tid}-strike", f"{tid}-good", f"{tid}-reason"})
+                sid = f"{actor_id}-summary-{d_num}"
+                summaries.append({"id": sid, "fix": f"{wrong} → {right}", "reason": reason})
+                valid_refs.update({sid, f"{sid}-fix", f"{sid}-reason"})
+                instantiated_text_refs.extend([f"{sid}-fix", f"{sid}-reason"])
+            else:
+                w_num += 1
+                txt = str(tk.get("text") or "").strip()
+                if txt:
+                    wid = f"{actor_id}-w-{idx + 1}"
+                    tokens.append({"id": wid, "text": txt})
+                    valid_refs.add(wid)
+        if not summaries:
+            raw_sum = list(p.get("summaries") or [])[:5]
+            for idx, sm in enumerate(raw_sum):
+                sid = f"{actor_id}-summary-{idx + 1}"
+                fix_txt = compact_text(str(sm.get("fix") or f"{sm.get('wrong','')} → {sm.get('right','')}"), 36)[0]
+                r_txt = compact_text(str(sm.get("reason") or "Koreksi baku"), 52)[0]
+                summaries.append({"id": sid, "fix": fix_txt, "reason": r_txt})
+                valid_refs.update({sid, f"{sid}-fix", f"{sid}-reason"})
+                instantiated_text_refs.extend([f"{sid}-fix", f"{sid}-reason"])
+        else:
+            raw_sum = list(p.get("summaries") or [])
+            for idx, sm in enumerate(summaries):
+                if idx < len(raw_sum) and isinstance(raw_sum[idx], dict):
+                    if raw_sum[idx].get("fix"):
+                        sm["fix"] = compact_text(str(raw_sum[idx]["fix"]), 36)[0]
+                    if raw_sum[idx].get("reason"):
+                        sm["reason"] = compact_text(str(raw_sum[idx]["reason"]), 52)[0]
+        p["tokens"] = tokens
+        p["summaries"] = summaries[:5]
+        _reg_text(f"{actor_id}-sentence")
 
+    elif primitive == "contrast_duel_board":
+        p["kicker"] = compact_text(str(p.get("kicker") or "RADAR JEBAKAN"), 32)[0]
+        _reg_text(f"{actor_id}-kicker")
+        p["wrong_label"] = compact_text(str(p.get("wrong_label") or "JEBAKAN ❌"), 36)[0]
+        p["wrong_sentence"] = compact_text(str(p.get("wrong_sentence") or ""), 130)[0]
+        p["right_label"] = compact_text(str(p.get("right_label") or "BAKU ✅"), 36)[0]
+        p["right_sentence"] = compact_text(str(p.get("right_sentence") or ""), 130)[0]
+        p["bridge_note"] = compact_text(str(p.get("bridge_note") or "Bandingkan pembedanya"), 48)[0]
+        p["reason"] = compact_text(str(p.get("reason") or "Periksa akar kata dan kaidah resmi."), 110)[0]
 
-def _exact_or_ordered_match(words: list[dict[str, Any]], bid: str, desired: str | None, min_start: float = 0.0, lead: float = -0.11) -> dict[str, Any] | None:
-    cand = str(desired or "").strip()
-    if not cand or not words:
-        return None
-    hit = _find_word_span_v10(words, cand, occ=1)
-    if hit is not None and hit[0] >= min_start - 0.05:
-        return {"phrase": cand, "occ": 1, "block_id": bid, "lead": lead}
-    c_toks = [_norm_v10(t) for t in cand.split() if _norm_v10(t)]
-    wnorms = [_norm_v10(w.get("word", "")) for w in words]
-    min_w = min(2, len(c_toks))
-    for width in range(min(3, len(c_toks)), min_w - 1, -1):
-        for s in range(max(0, len(c_toks) - width + 1)):
-            for i in range(len(wnorms) - width + 1):
-                if float(words[i]["start"]) >= min_start - 0.05 and wnorms[i : i + width] == c_toks[s : s + width]:
-                    return _phrase_at(words, bid, i, width, lead=lead)
-    return None
-
-
-def _build_pillars_stage(
-    sub_blks: list[dict[str, Any]],
-    end_blk: dict[str, Any] | None,
-    words_map: dict[str, list[dict[str, Any]]],
-    vc: dict[str, Any],
-    prop_cfg: dict[str, Any],
-) -> tuple[dict[str, Any], list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
-    primary = next((b for b in sub_blks if len((b.get("stage_payload") or {}).get("items") or []) >= 2), sub_blks[0])
-    raw_items = list((primary.get("stage_payload") or {}).get("items") or [])
-    if len(raw_items) < 2:
-        raw_items = [{"id": f"p{i+1}", "label": str(pt), "rule": str(pt), "example": str(pt)} for i, pt in enumerate(vc.get("babak_1_points") or [])]
-
-    _, catalog_by_id = load_svg_catalog()
-    pillar_icons = list(prop_cfg.get("pillar_icons") or [])
-    pillars: list[dict[str, Any]] = []
-    p_sync: list[str] = []
-    for idx, it in enumerate(raw_items[:6]):
-        lbl = str(it.get("label") or f"Pilar {idx+1}").strip()
-        rule = str(it.get("rule") or "").strip()
-        ex = str(it.get("example") or "").strip()
-        sid = f"tax-slot-{idx+1}"
-        tone = "correct" if idx % 2 else "accent"
-        chips = [compact_text(c.strip(), 24)[0] for c in re.split(r"[|,;]", ex or rule) if c.strip()][:2]
-        p_obj: dict[str, Any] = {
-            "id": sid,
-            "slot_id": sid,
-            "title": compact_text(lbl, 26)[0],
-            "badge": compact_text(re.split(r"[|;]", rule)[0] or lbl, 22)[0],
-            "badge_tone": tone,
-            "focus_tone": tone,
-            "icon_kind": _infer_icon(lbl, rule, idx),
-            "diagram_parts": _parse_diagram(ex, rule, lbl),
-            "chips": chips,
-            "_toks": _toks(f"{lbl} {rule} {ex}"),
-        }
-        if idx == 0:
-            p_obj["svg_prop"] = prop_cfg["svg_prop"]
-        elif idx < len(pillar_icons) and str(pillar_icons[idx]) in catalog_by_id:
-            p_obj["icon_prop"] = str(pillar_icons[idx])
-        pillars.append(p_obj)
-        p_sync.append(str(it.get("sync_phrase") or ""))
-
-    end_pl = (end_blk or {}).get("stage_payload") or {}
-    foot_txt = compact_text(str((end_blk or {}).get("visual_hint", {}).get("caption") or primary.get("stage_payload", {}).get("headline") or vc.get("babak_1_title") or "Peta Konsep"), 56)[0]
-    stage = {
-        "id": "stage-02-pillars",
-        "block_id": str(primary["id"]),
-        "badge": "BABAK 1 • PETA POLA",
-        "title": compact_text(str((primary.get("stage_payload") or {}).get("headline") or vc.get("babak_1_title") or "Peta Konsep"), 52)[0],
-        "enter": {"block": str(sub_blks[0]["id"]), "edge": "start", "offset": -0.2},
-        "exit": {"block": str((end_blk or sub_blks[-1])["id"]), "edge": "end", "offset": 0.15},
-        "layout": {
-            "preset": "grid_2x2_tactile",
-            "grid_id": "tax-grid",
-            "slots": [{"id": p["id"]} for p in pillars],
-            "foot": {"id": "tax-foot", "text_id": "tax-foot-text", "text": foot_txt, "pill_id": "tax-foot-pill", "pill": compact_text(str(end_pl.get("table_bridge_hint") or "Tabel Rujukan ↓"), 26)[0], "tone": "correct"},
-        },
-        "actors": [{"type": "tactile_pillar_card", "slot": p["id"], "params": {k: v for k, v in p.items() if k != "_toks"}} for p in pillars],
-    }
-
-    # Strictly sequential opening across sub_blks: tax-slot-1 -> tax-slot-2 -> ... -> tax-slot-N
-    p0_words = words_map.get(str(sub_blks[0]["id"]), [])
-    parts = list(prop_cfg.get("parts") or [])
-    cues: list[dict[str, Any]] = [
-        _cue("c-pil-title", str(sub_blks[0]["id"]), 1, "writeText", _phrase_at(p0_words, str(sub_blks[0]["id"]), 0, 4), target="stage-02-pillars:title"),
-    ]
-    if parts:
-        cues.append(_cue("c-pil-svg-0", str(sub_blks[0]["id"]), 1, "drawSvgStroke", _phrase_at(p0_words, str(sub_blks[0]["id"]), 1, 3), target=f"tax-slot-1:{parts[0]}"))
-
-    next_unopened = 0
-    last_open_t = -1.0
-    for b_idx, blk in enumerate(sub_blks):
-        bid = str(blk["id"])
-        words = words_map.get(bid, [])
-        bpl = blk.get("stage_payload") or {}
-        blk_opened_any = False
-
-        # Try sequential match of unopened pillars in this block (never jump ahead via 1-word match)
-        while next_unopened < len(pillars):
-            p = pillars[next_unopened]
-            sync_ph = p_sync[next_unopened]
-            anc = _exact_or_ordered_match(words, bid, sync_ph, min_start=max(0.0, last_open_t))
-            if anc is None:
-                # Check if a later sub_blk has a better/exact match before forcing here
-                in_later = any(
-                    _exact_or_ordered_match(words_map.get(str(later_b["id"]), []), str(later_b["id"]), sync_ph) is not None
-                    for later_b in sub_blks[b_idx + 1 :]
-                )
-                if in_later:
-                    break
-                if b_idx == len(sub_blks) - 1:
-                    later_idx = next((i for i, w in enumerate(words) if float(w["start"]) >= last_open_t + 0.15), None)
-                    frac_idx = int((len(words) - 1) * min(0.85, (next_unopened + 0.5) / max(1, len(pillars)))) if words else 0
-                    chosen_idx = max(frac_idx, later_idx) if later_idx is not None else frac_idx
-                    anc = _phrase_at(words, bid, chosen_idx, 3)
-                else:
-                    break
-            res_anc = _resolve_anchor_v10(anc, {"blocks": [{"id": bid, "words": words}]}, bid)
-            if res_anc["ok"]:
-                last_open_t = max(last_open_t, float(res_anc["start"]))
-            cues.extend([
-                _cue(f"c-{bid}-slot-{next_unopened+1}", bid, 1, "focusSlot", anc, target=p["id"], tone=p["focus_tone"], dim_others=True),
-                _cue(f"c-{bid}-wt-{next_unopened+1}", bid, 1, "writeText", anc, target=f"{p['id']}-title"),
-                _cue(f"c-{bid}-wb-{next_unopened+1}", bid, 1, "writeText", anc, target=f"{p['id']}-badge"),
-                _cue(f"c-{bid}-arr-{next_unopened+1}", bid, 1, "drawSvgStroke", anc, target=f"{p['id']}-diagram-arrow"),
-            ])
-            if next_unopened == 0 and len(parts) > 1:
-                cues.append(_cue(f"c-{bid}-spot-p", bid, 1, "svgPartSpotlight", anc, target=f"tax-slot-1:{parts[1]}", tone=p["focus_tone"], end_anchor=_end_span_anchor(words, bid, anc, 1.5)))
-            next_unopened += 1
-            blk_opened_any = True
-
-        if not blk_opened_any:
-            sub_items = list(bpl.get("items") or bpl.get("morph_parts") or [{"sync_phrase": bpl.get("sync_anchor_phrase") or "", "label": blk.get("text", "")}])
-            for s_idx, si in enumerate(sub_items):
-                stoks = _toks(" ".join(str(si.get(k) or "") for k in ("label", "rule", "example", "pill", "result", "stem_tail")))
-                cand = max(pillars, key=lambda p: len(stoks & p["_toks"])) if stoks else pillars[min(len(pillars) - 1, b_idx + s_idx)]
-                best = cand if (stoks & cand["_toks"]) else pillars[min(len(pillars) - 1, b_idx + s_idx)]
-                anc = _find_anchor(words, bid, str(si.get("sync_phrase") or bpl.get("sync_anchor_phrase") or ""), (s_idx + 0.3) / max(1, len(sub_items)))
-                cues.append(_cue(f"c-{bid}-refoc-{s_idx+1}", bid, 1, "focusSlot", anc, target=best["id"], tone=best["focus_tone"], dim_others=True))
-                cues.append(_cue(f"c-{bid}-wchip-{s_idx+1}", bid, 1, "writeText", anc, target=f"{best['id']}-chip-1" if best.get("chips") else f"{best['id']}-badge"))
-
-    if end_blk:
-        ebid, ewords = str(end_blk["id"]), words_map.get(str(end_blk["id"]), [])
-        eanc = _find_anchor(ewords, ebid, end_pl.get("sync_anchor_phrase"), 0.55)
-        cues.extend([
-            _cue(f"c-{ebid}-all", ebid, 1, "focusSlot", _phrase_at(ewords, ebid, 0, 4), target=pillars[0]["id"], restore_all=True),
-            _cue(f"c-{ebid}-ftxt", ebid, 1, "writeText", _phrase_at(ewords, ebid, 1, 4), target="tax-foot-text"),
-            _cue(f"c-{ebid}-fpill", ebid, 1, "vocalHighlight", eanc, target="tax-foot-pill", tone="correct", end_anchor=_phrase_at(ewords, ebid, max(0, len(ewords) - 2), 2)),
+        wkeys = [str(k).strip() for k in (p.get("wrong_keys") or []) if str(k).strip() and str(k).strip().lower() in p["wrong_sentence"].lower()][:4]
+        rkeys = [str(k).strip() for k in (p.get("right_keys") or []) if str(k).strip() and str(k).strip().lower() in p["right_sentence"].lower()][:4]
+        p["wrong_keys"] = wkeys
+        p["right_keys"] = rkeys
+        valid_refs.update({
+            f"{actor_id}-wrong-panel", f"{actor_id}-wrong-label", f"{actor_id}-wrong-sent",
+            f"{actor_id}-bridge", f"{actor_id}-bridge-note",
+            f"{actor_id}-right-panel", f"{actor_id}-right-label", f"{actor_id}-right-sent",
+            f"{actor_id}-reason",
+        })
+        for m in range(1, len(wkeys) + 1):
+            valid_refs.add(f"{actor_id}-wrong-key-{m}")
+        for m in range(1, len(rkeys) + 1):
+            valid_refs.add(f"{actor_id}-right-key-{m}")
+        instantiated_text_refs.extend([
+            f"{actor_id}-wrong-label", f"{actor_id}-wrong-sent", f"{actor_id}-bridge-note",
+            f"{actor_id}-right-label", f"{actor_id}-right-sent", f"{actor_id}-reason",
         ])
 
-    meta = {"pillars": pillars, "parts": parts, "actor_id": "tax-slot-1"}
-    return stage, cues, pillars, meta
+    elif primitive == "strategy_steps_board":
+        raw_steps = list(p.get("steps") or [])[:4]
+        while len(raw_steps) < 2:
+            raw_steps.append({"title": f"Langkah {len(raw_steps)+1}", "desc": "Cek pola kata pada kalimat.", "sample": "Uji bentuk baku"})
+        steps: list[dict[str, Any]] = []
+        for idx, st in enumerate(raw_steps):
+            sid = f"{actor_id}-step-{idx + 1}"
+            num = compact_text(str(st.get("num") or f"0{idx + 1}"), 8)[0]
+            title = compact_text(str(st.get("title") or f"Langkah {idx + 1}"), 36)[0]
+            desc = compact_text(str(st.get("desc") or title), int(limits.get("desc_chars", 96)))[0]
+            sample = compact_text(str(st.get("sample") or desc), int(limits.get("sample_chars", 52)))[0]
+            steps.append({"id": sid, "num": num, "title": title, "desc": desc, "sample": sample, "tone": str(st.get("tone") or ("correct" if idx == len(raw_steps) - 1 else "accent"))})
+            valid_refs.update({sid, f"{sid}-num", f"{sid}-title", f"{sid}-desc", f"{sid}-sample"})
+            instantiated_text_refs.extend([f"{sid}-num", f"{sid}-title", f"{sid}-desc", f"{sid}-sample"])
+        p["steps"] = steps
+        p["layout_direction"] = str(p.get("layout_direction") or ("grid" if len(steps) == 4 else "vertical"))
+
+    elif primitive == "quiz_live_board":
+        p["title"] = compact_text(str(p.get("title") or "Titik Uji Kuis"), 56)[0]
+        p["kicker"] = compact_text(str(p.get("kicker") or "ANALISIS KILAT"), 28)[0]
+        _reg_text(f"{actor_id}-kicker")
+        qmeta = vc.get("babak_4_quiz") or {}
+        prem_b = next((b for b in script_data.get("blocks") or [] if b.get("role") == "quiz_premise"), {})
+        rev_b = next((b for b in script_data.get("blocks") or [] if b.get("role") == "quiz_reveal"), {})
+        options = dict(qmeta.get("options") or {str(it["key"]).upper(): str(it["sentence"]) for it in (prem_b.get("stage_payload") or {}).get("items") or [] if it.get("key") and it.get("sentence")})
+        variant = QUIZ_VARIANT_MAP.get(str(row.get("quiz_format") or script_data.get("quiz_format") or qmeta.get("format") or "VERBAL_2OPT").strip().upper(), "2opt")
+        correct = str(qmeta.get("correct") or p.get("correct") or "A").strip().upper()
+        question = str(qmeta.get("question") or p.get("question") or (prem_b.get("stage_payload") or {}).get("headline") or "Pilih jawaban paling tepat!")
+        p["variant"] = variant
+        p["correct"] = correct
+        p["hide_premise"] = True
+        p["phase_badge"] = "BABAK 4 • KUIS KILAT"
+        p["question"] = question
+        p["options"] = options
+        p["answer_sub"] = compact_text(str(p.get("answer_sub") or rev_b.get("text") or ""), 130)[0]
+
+        raw_rows = list(p.get("rows") or p.get("checkpoints") or [])[:4]
+        if len(raw_rows) < 2:
+            pts = list(dict.fromkeys(str(x) for it in (prem_b.get("stage_payload") or {}).get("items") or [] for x in (it.get("fixes") or it.get("defects") or []) if x))
+            raw_rows = [{"text": pt, "status": f"Titik {i+1}"} for i, pt in enumerate(pts[:3])]
+            while len(raw_rows) < 2:
+                raw_rows.append({"text": f"Opsi {chr(65 + len(raw_rows))}", "status": "Uji"})
+        rows_out: list[dict[str, Any]] = []
+        for idx, r in enumerate(raw_rows):
+            rid = f"{actor_id}-row-{idx + 1}"
+            txt = compact_text(str(r.get("text") or r.get("title") or f"Titik {idx + 1}"), 54)[0]
+            st = compact_text(str(r.get("status") or r.get("sub") or "Uji"), 24)[0]
+            rows_out.append({"id": rid, "text": txt, "status": st})
+            valid_refs.update({rid, f"{rid}-text", f"{rid}-status"})
+            instantiated_text_refs.extend([f"{rid}-text", f"{rid}-status"])
+        p["rows"] = rows_out
+
+    elif primitive == "anchor_recap_board":
+        p["brand_text"] = str(p.get("brand_text") or "skolace.my.id")
+        p["subtitle"] = compact_text(str(p.get("subtitle") or f"{row.get('subtes', '')} • {judul}".strip(" •")), 44)[0]
+        p["closing"] = compact_text(str(p.get("closing") or "Kuasai polanya, amankan skor UTBK!"), 80)[0]
+        p["replay_label"] = str(p.get("replay_label") or "↻ Ulangi Materi")
+        if not p.get("prop_variant"):
+            p["prop_variant"] = ANCHOR_VARIANTS[_det_score_hash(f"{script_data.get('episode_id','')}::anc") % len(ANCHOR_VARIANTS)]
+        raw_rules = list(p.get("rules") or [])[:4]
+        while len(raw_rules) < 2:
+            anc_txt = str((vc.get("babak_4_quiz") or {}).get("anchor_text") or judul)
+            raw_rules.append({"text": anc_txt})
+        rules_out: list[dict[str, Any]] = []
+        for idx, r in enumerate(raw_rules):
+            rid = f"{actor_id}-rule-{idx + 1}"
+            txt = compact_text(str(r.get("text") or r.get("title") or judul), 96)[0]
+            rules_out.append({"id": rid, "num": str(r.get("num") or idx + 1), "text": txt, "tone": str(r.get("tone") or ("correct" if idx % 2 == 0 else "accent"))})
+            valid_refs.update({rid, f"{rid}-num", f"{rid}-text"})
+            instantiated_text_refs.append(f"{rid}-text")
+        p["rules"] = rules_out
+        valid_refs.update({f"{actor_id}-closing", "anchorRules", "anchorRuleTexts", "end-replay-btn"})
+        _reg_text(f"{actor_id}-closing")
+
+    return p, valid_refs, instantiated_text_refs
 
 
-def _build_surgery_stage(
-    ch2_blks: list[dict[str, Any]],
-    words_map: dict[str, list[dict[str, Any]]],
-    vc: dict[str, Any],
-    prop_cfg: dict[str, Any],
-) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
-    setup = next((b for b in ch2_blks if b.get("role") == "setup"), ch2_blks[0])
-    steps = [b for b in ch2_blks if b.get("role") == "step"]
-    end_b = next((b for b in ch2_blks if b.get("role") == "chapter_end"), ch2_blks[-1])
-    spl, tokens, defects, char_pos, tok_idx = setup.get("stage_payload") or {}, [], {}, 0, 0
-    for it in list(spl.get("items") or []):
+def _build_generic_living_canvas_stages(
+    episode_id: str,
+    row: dict[str, str],
+    script_data: dict[str, Any],
+    timeline: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """Data-driven fallback building 10 dynamic Living Canvas stages across all 8 primitives."""
+    blocks = list(script_data.get("blocks") or [])
+    by_ch: dict[int, list[dict[str, Any]]] = {1: [], 2: [], 3: [], 4: []}
+    for b in blocks:
+        m = re.match(r"^b(\d+)_", str(b.get("id") or ""))
+        by_ch.setdefault(int(b.get("babak") or (m.group(1) if m else 1)), []).append(b)
+    vc = dict(script_data.get("visual_cues") or {})
+    judul = str(row.get("judul_episode") or script_data.get("judul_episode") or episode_id).strip()
+    stages: list[dict[str, Any]] = []
+
+    # 1. live_hook_board (b1_hook)
+    hook_b = next((b for b in by_ch[1] if b.get("role") == "hook"), by_ch[1][0])
+    h_pl = hook_b.get("stage_payload") or {}
+    hook_cards: list[dict[str, Any]] = []
+    if isinstance(h_pl.get("items"), list) and h_pl["items"]:
+        for i, it in enumerate(h_pl["items"][:5]):
+            hook_cards.append({
+                "tag": str(it.get("pill") or it.get("action_type") or f"Pola {i+1}"),
+                "wrong": str(it.get("wrong") or ""),
+                "right": str(it.get("right") or ""),
+                "note": str(it.get("pill") or "Perhatikan kaidah bakunya"),
+                "tone": "danger" if i % 2 == 0 else "accent",
+            })
+    elif isinstance(h_pl.get("morph_parts"), list) and h_pl["morph_parts"]:
+        for i, mp in enumerate(h_pl["morph_parts"][:5]):
+            stem = f"{mp.get('affix_mid','')}{mp.get('stem_head','')}{mp.get('trigger_vowel','')}{mp.get('stem_tail','')}".strip()
+            hook_cards.append({
+                "tag": str(mp.get("pill") or f"Pola {i+1}"),
+                "wrong": f"{mp.get('prefix','')} + {stem}".strip(" +"),
+                "right": str(mp.get("result") or ""),
+                "note": str(mp.get("pill") or "Pola pembentukan kata"),
+                "tone": "danger" if "melt" in str(mp.get("mode") or "") else "accent",
+            })
+    else:
+        for i, pt in enumerate(list(vc.get("babak_1_points") or [])[:4]):
+            hook_cards.append({"tag": f"Pola {i+1}", "wrong": "Pola Umum", "right": str(pt), "note": str(pt), "tone": "accent"})
+
+    stages.append({
+        "id": "stage-01-hook",
+        "primitive": "live_hook_board",
+        "block_ids": [str(hook_b["id"])],
+        "badge": "BABAK 1 • PEMBUKA",
+        "params": {
+            "id": "hook",
+            "title": str(h_pl.get("headline") or vc.get("babak_1_title") or judul),
+            "badge": str((hook_b.get("visual_hint") or {}).get("caption") or "PEMICU"),
+            "badge_tone": "danger",
+            "cards": hook_cards,
+            "takeaway": _split_sentences(str(hook_b.get("text") or ""))[-1] if hook_b.get("text") else judul,
+        },
+    })
+
+    # 2. pillar_overview_board (b1_sub1)
+    ch1_sub = [b for b in by_ch[1] if b.get("role") == "subconcept"] or by_ch[1][1:2]
+    ch1_end = next((b for b in by_ch[1] if b.get("role") == "chapter_end"), None)
+    p1_b = ch1_sub[0]
+    p1_pl = p1_b.get("stage_payload") or {}
+    raw_pil = list(p1_pl.get("items") or [])
+    if len(raw_pil) < 2:
+        raw_pil = [{"label": f"Pilar {i+1}", "rule": str(pt), "example": str(pt)} for i, pt in enumerate(vc.get("babak_1_points") or [])]
+    pillars_data = [
+        {
+            "badge": f"Pilar {i+1}",
+            "title": str(it.get("label") or f"Pilar {i+1}"),
+            "rule": str(it.get("rule") or it.get("label") or ""),
+            "example": str(it.get("example") or it.get("rule") or ""),
+            "tone": "correct" if i % 2 else "accent",
+        }
+        for i, it in enumerate(raw_pil[:6])
+    ]
+    stages.append({
+        "id": "stage-02-pillars",
+        "primitive": "pillar_overview_board",
+        "block_ids": [str(p1_b["id"])],
+        "badge": "BABAK 1 • PETA KONSEP",
+        "params": {
+            "id": "pillars",
+            "title": str(p1_pl.get("headline") or vc.get("babak_1_title") or "Peta Konsep"),
+            "subtitle": str((p1_b.get("visual_hint") or {}).get("caption") or ""),
+            "pillars": pillars_data,
+        },
+    })
+
+    # 3 & 4. concept_deep_dive stages for remaining Babak 1 blocks
+    rem_b1 = ch1_sub[1:] + ([ch1_end] if ch1_end else [])
+    if not rem_b1:
+        rem_b1 = [p1_b]
+    deep_groups: list[list[dict[str, Any]]] = []
+    if len(rem_b1) >= 2:
+        deep_groups.append([rem_b1[0]])
+        deep_groups.append(rem_b1[1:])
+    else:
+        deep_groups.append(rem_b1)
+
+    for g_idx, grp in enumerate(deep_groups):
+        g_bids = [str(b["id"]) for b in grp]
+        g_main = grp[0]
+        g_pl = g_main.get("stage_payload") or {}
+        ex_list: list[dict[str, Any]] = []
+        for b in grp:
+            bpl = b.get("stage_payload") or {}
+            if isinstance(bpl.get("morph_parts"), list) and bpl["morph_parts"]:
+                for mp in bpl["morph_parts"]:
+                    stem = f"{mp.get('affix_mid','')}{mp.get('stem_head','')}{mp.get('trigger_vowel','')}{mp.get('stem_tail','')}".strip()
+                    ex_list.append({
+                        "mode": "pair",
+                        "wrong": f"{mp.get('prefix','')} + {stem}".strip(" +"),
+                        "right": str(mp.get("result") or ""),
+                        "reason": str(mp.get("pill") or ""),
+                    })
+            elif isinstance(bpl.get("items"), list) and bpl["items"]:
+                for it in bpl["items"]:
+                    ex_txt = str(it.get("example") or it.get("rule") or "")
+                    if "→" in ex_txt:
+                        left, right = [s.strip() for s in ex_txt.split("→", 1)]
+                        ex_list.append({"mode": "pair", "wrong": left, "right": right, "reason": str(it.get("label") or it.get("rule") or "")})
+                    else:
+                        ex_list.append({"mode": "sentence", "text": f"{it.get('label','')}: {ex_txt or it.get('rule','')}".strip(": "), "reason": str(it.get("rule") or "")})
+            if len(ex_list) < 2:
+                for s in _split_sentences(str(b.get("text") or ""))[:2]:
+                    ex_list.append({"mode": "sentence", "text": s, "reason": str((b.get("visual_hint") or {}).get("caption") or "Kaidah inti")})
+
+        sents_g = _split_sentences(" ".join(str(b.get("text") or "") for b in grp))
+        stages.append({
+            "id": f"stage-0{3 + g_idx}-deep-{g_idx + 1}",
+            "primitive": "concept_deep_dive",
+            "block_ids": g_bids,
+            "badge": f"BABAK 1 • PENDALAMAN {g_idx + 1}",
+            "params": {
+                "id": f"deep{g_idx + 1}",
+                "kicker": str((g_main.get("visual_hint") or {}).get("caption") or f"PENDALAMAN {g_idx + 1}"),
+                "title": str(g_pl.get("headline") or (g_main.get("visual_hint") or {}).get("caption") or "Pendalaman Kaidah"),
+                "rule": sents_g[0] if sents_g else str(g_main.get("text") or ""),
+                "examples": ex_list[:5],
+                "callout": str((grp[-1].get("stage_payload") or {}).get("table_bridge_hint") or sents_g[-1] if sents_g else ""),
+            },
+        })
+
+    # 5. sentence_surgery_board (Babak 2)
+    b2_blks = by_ch[2]
+    b2_setup = next((b for b in b2_blks if b.get("role") == "setup"), b2_blks[0])
+    b2_steps = [b for b in b2_blks if b.get("role") == "step"]
+    b2_pl = b2_setup.get("stage_payload") or {}
+    surg_tokens: list[dict[str, Any]] = []
+    step_by_target: dict[str, dict[str, Any]] = {}
+    for sb in b2_steps:
+        la = (sb.get("stage_payload") or {}).get("letter_action") or {}
+        if la.get("target"):
+            step_by_target[str(la["target"])] = la
+    for it in list(b2_pl.get("items") or []):
         txt = str(it.get("text") or "").strip()
         if it.get("id") and it.get("wrong"):
-            did, w, r = str(it["id"]), str(it["wrong"]), str(it.get("right") or txt)
-            defects[did] = {"wrong": w, "right": r, "pos": char_pos}
-            tokens.append({
-                "defect_id": did, "text": w, "good": r,
-                "bad_diff": _char_diff(w, str(it.get("bad_part") or ""), "old"),
-                "good_diff": _char_diff(r, str(it.get("good_part") or ""), "new"),
+            did = str(it["id"])
+            la = step_by_target.get(did, {})
+            surg_tokens.append({
+                "defect_id": did,
+                "text": str(it["wrong"]),
+                "wrong": str(it["wrong"]),
+                "good": str(it.get("right") or txt),
+                "bad_part": str(it.get("bad_part") or ""),
+                "good_part": str(it.get("good_part") or ""),
+                "reason": str(la.get("pill") or it.get("pill") or "Koreksi baku"),
             })
         else:
             for w in txt.split():
-                tok_idx += 1
-                tokens.append({"id": f"b2-w-{tok_idx}", "text": w})
-        char_pos += len(txt) + 1
+                surg_tokens.append({"text": w})
 
-    panes = [{
-        "id": "insp-p0",
-        "tiles": [{"kind": "danger", "text": f"{max(1, len(defects))} Cacat"}],
-        "rule_pill": compact_text(str((setup.get("visual_hint") or {}).get("caption") or "Scan Kalimat"), 34)[0],
-        "tone": "danger",
-    }]
-    for idx, sb in enumerate(steps):
-        la = (sb.get("stage_payload") or {}).get("letter_action") or {}
-        dm = defects.get(str(la.get("target") or f"def_{idx+1}"), {})
-        panes.append({
-            "id": f"insp-p{idx+1}",
-            "tone": "correct",
-            "tiles": [{"kind": "strike", "text": dm.get("wrong") or str(la.get("from") or "?")}, {"kind": "arrow", "text": "→"}, {"kind": "correct", "text": dm.get("right") or str(la.get("to") or "?")}],
-            "rule_pill": compact_text(str(la.get("pill") or la.get("note") or (sb.get("visual_hint") or {}).get("caption") or "Koreksi"), 36)[0],
-        })
-    ela = (end_b.get("stage_payload") or {}).get("letter_action") or {}
-    clean_pane = {"id": "insp-clean", "tiles": [{"kind": "correct", "text": "✓ 100% BAKU"}], "rule_pill": compact_text(str(ela.get("note") or ela.get("pill") or "Semua cacat disunting!"), 42)[0], "tone": "correct"}
-    actor_params: dict[str, Any] = {
-        "id": "surg",
-        "svg_prop": prop_cfg["svg_prop"],
-        "rail_label": compact_text(str((setup.get("visual_hint") or {}).get("caption") or "RADAR BEDAH"), 22)[0],
-        "lens_visible": False,
-        "show_first_pane": True,
-        "tokens": tokens,
-        "inspector_panes": panes,
-        "clean_pane": clean_pane,
-    }
-    stage = {
-        "id": "stage-03-surgery",
-        "block_id": str(setup["id"]),
-        "title": compact_text(str(spl.get("headline") or vc.get("babak_2_title") or "Bedah Kalimat"), 52)[0],
+    stages.append({
+        "id": f"stage-{len(stages)+1:02d}-surgery",
+        "primitive": "sentence_surgery_board",
+        "block_ids": [str(b["id"]) for b in b2_blks],
         "badge": "BABAK 2 • BEDAH KALIMAT",
-        "enter": {"block": str(setup["id"]), "edge": "start", "offset": -0.2},
-        "exit": {"block": str(end_b["id"]), "edge": "end", "offset": 0.15},
-        "layout": {"preset": "workbench_rail"},
-        "actors": [{"type": "proofread_surgery_rail", "region": "wrap", "params": actor_params}],
-    }
+        "params": {
+            "id": "surg",
+            "title": str(b2_pl.get("headline") or vc.get("babak_2_title") or "Bedah Kalimat"),
+            "instruction": str((b2_setup.get("visual_hint") or {}).get("caption") or "Koreksi kata demi kata"),
+            "tokens": surg_tokens,
+        },
+    })
 
-    sbid, swords = str(setup["id"]), words_map.get(str(setup["id"]), [])
-    parts = list(prop_cfg.get("parts") or [])
-    setup_sent = str(spl.get("sentence") or vc.get("babak_2_wrong") or "").strip()
-    sent_anc = _find_anchor(swords, sbid, setup_sent or spl.get("sync_anchor_phrase"), 0.25)
-    cues: list[dict[str, Any]] = [
-        _cue("c-b2-title", sbid, 2, "writeText", _phrase_at(swords, sbid, 0, 4), target="stage-03-surgery:title"),
-        _cue("c-b2-rail", sbid, 2, "drawSvgStroke", _phrase_at(swords, sbid, 0, 4), target="rail-track"),
-    ]
-    if parts:
-        cues.append(_cue("c-b2-svg-0", sbid, 2, "drawSvgStroke", _phrase_at(swords, sbid, 1, 3), target=f"surg:{parts[0]}"))
-    if setup_sent:
-        cues.append(_cue(
-            "c-b2-seq", sbid, 2, "writeWordSequence", sent_anc,
-            target="surg-sentence", phrase=setup_sent,
-            mark_words=[dm["wrong"] for dm in defects.values()],
-            end_anchor=_end_span_for_phrase(swords, sbid, setup_sent) or _end_span_anchor(swords, sbid, sent_anc, 8.0) or _phrase_at(swords, sbid, max(0, len(swords) - 3), 3),
-        ))
-    for d_idx, (did, dm) in enumerate(defects.items()):
-        anc = _find_anchor(swords, sbid, dm["wrong"], (d_idx + 1) / (len(defects) + 1.5))
-        cues.append(_cue(f"c-b2-spot-{did}", sbid, 2, "vocalHighlight", anc, target=f"surg-{did}", tone="danger"))
+    # 6+. contrast_duel_board (1 stage per wrong/right pair in Babak 3)
+    b3_blks = by_ch[3]
+    wrongs = [b for b in b3_blks if b.get("role") == "wrong_example"]
+    rights = [b for b in b3_blks if b.get("role") == "right_example"]
+    b3_end = next((b for b in b3_blks if b.get("role") == "chapter_end"), None)
 
-    prev_pane, total_chars = "insp-p0", max(1, char_pos)
-    for idx, sb in enumerate(steps):
-        bid, words = str(sb["id"]), words_map.get(str(sb["id"]), [])
-        la = (sb.get("stage_payload") or {}).get("letter_action") or {}
-        did = str(la.get("target") or f"def_{idx+1}")
-        dm = defects.get(did, {})
-        curr_pane = f"insp-p{idx+1}"
-        fix_anc = _find_anchor(words, bid, str((sb.get("stage_payload") or {}).get("sync_anchor_phrase") or dm.get("right") or ""), 0.62)
-        cues.append(_cue(
-            f"c-{bid}-surg", bid, 2, "charSurgery", _phrase_at(words, bid, 0, 4),
-            defect_id=did, lens_x=min(860, max(60, int(90 + (dm.get("pos", 0) / total_chars) * 760))),
-            hide_pane=prev_pane, show_pane=curr_pane, strike_delay=0.28, end_anchor=fix_anc,
-        ))
-        cues.append(_cue(f"c-{bid}-wrule", bid, 2, "writeText", _phrase_at(words, bid, 2, 4), target=f"{curr_pane}-rule"))
-        if parts:
-            cues.append(_cue(f"c-{bid}-svg", bid, 2, "svgPartSpotlight", fix_anc, target=f"surg:{parts[idx % len(parts)]}", tone="correct", end_anchor=_phrase_at(words, bid, max(0, len(words) - 2), 2)))
-        cues.append(_cue(f"c-{bid}-hl", bid, 2, "vocalHighlight", fix_anc, target=f"surg-{did}", tone="correct", end_anchor=_phrase_at(words, bid, max(0, len(words) - 3), 3)))
-        prev_pane = curr_pane
-
-    ebid, ewords = str(end_b["id"]), words_map.get(str(end_b["id"]), [])
-    first_did = next(iter(defects), None)
-    clean_anc = _phrase_at(ewords, ebid, 0, 4)
-    cues.extend([
-        _cue(f"c-{ebid}-clean", ebid, 2, "charSurgery", clean_anc, clean=True, hide_pane=prev_pane, show_pane="insp-clean"),
-        _cue(f"c-{ebid}-wclean", ebid, 2, "writeText", clean_anc, target="insp-clean-rule"),
-        _cue(f"c-{ebid}-sent", ebid, 2, "vocalHighlight", _find_anchor(ewords, ebid, (end_b.get("stage_payload") or {}).get("sync_anchor_phrase"), 0.45), target=f"surg-{first_did}" if first_did else "b2-w-1", tone="correct", end_anchor=_phrase_at(ewords, ebid, max(0, len(ewords) - 3), 3)),
-    ])
-
-    meta = {"defects": defects, "parts": parts, "actor_id": "surg", "panes": panes, "total_chars": total_chars, "setup_sent": setup_sent}
-    return stage, cues, meta
-
-
-def _build_contrast_stage(
-    ch3_blks: list[dict[str, Any]],
-    words_map: dict[str, list[dict[str, Any]]],
-    vc: dict[str, Any],
-    prop_cfg: dict[str, Any],
-) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
-    wrongs = [b for b in ch3_blks if b.get("role") == "wrong_example"]
-    rights = [b for b in ch3_blks if b.get("role") == "right_example"]
-    end_b = next((b for b in ch3_blks if b.get("role") == "chapter_end"), None)
-    pairs_data, cues = [], []
-    headline = str((wrongs[0].get("stage_payload") or {}).get("headline") or vc.get("babak_3_title") or "Radar Jebakan")
-    parts = list(prop_cfg.get("parts") or [])
-
-    if wrongs:
-        w0bid, w0words = str(wrongs[0]["id"]), words_map.get(str(wrongs[0]["id"]), [])
-        cues.append(_cue("c-b3-title", w0bid, 3, "writeText", _phrase_at(w0words, w0bid, 0, 4), target="stage-04-contrast:title"))
-        if parts:
-            cues.append(_cue("c-b3-svg-0", w0bid, 3, "drawSvgStroke", _phrase_at(w0words, w0bid, 1, 3), target=f"trap-pane-1:{parts[0]}"))
-
-    def _contrast_cue(bid: str, words: list[dict[str, Any]], sent: str, sid: str, dps: list[dict[str, Any]], key: str, tone: str, frac: float, sp: str | None) -> dict[str, Any]:
-        anc = _find_anchor(words, bid, sent or sp, frac)
-        if sent and _find_word_span_v10(words, sent, 1) is not None:
-            end_anc = _end_span_for_phrase(words, bid, sent) or _end_span_anchor(words, bid, anc, 8.0)
-            return _cue(f"c-{bid}-seq", bid, 3, "writeWordSequence", anc, target=sid, phrase=sent, mark_words=[str(d.get(key) or "") for d in dps], end_anchor=end_anc)
-        return _cue(f"c-{bid}-wt", bid, 3, "writeText", anc, target=sid, end_anchor=_end_span_anchor(words, bid, anc, 1.5))
-
-    block_pane_map: dict[str, str] = {}
-    for i, wb in enumerate(wrongs):
-        rb = rights[i] if i < len(rights) else None
-        wpl, rpl = wb.get("stage_payload") or {}, (rb or {}).get("stage_payload") or {}
-        wsent = str(wpl.get("wrong_sentence") or vc.get("babak_3_wrong") or "")
-        rsent = str(wpl.get("right_sentence") or vc.get("babak_3_right") or "")
+    for idx, wb in enumerate(wrongs):
+        rb = rights[idx] if idx < len(rights) else None
+        wpl = wb.get("stage_payload") or {}
         dps = list(wpl.get("diff_pairs") or [])
-        pid, wslot, rslot, wsid, rsid = f"trap-pane-{i+1}", f"trap{i+1}-wrong", f"trap{i+1}-right", f"trap{i+1}-wsent", f"trap{i+1}-rsent"
-        p_dict: dict[str, Any] = {
-            "id": pid,
-            "art_kind": "ear-vs-eye" if i == 0 else "pair-badge",
-            "wrong_badge": compact_text(str((wb.get("visual_hint") or {}).get("caption") or "JEBAKAN ❌"), 28)[0],
-            "right_badge": compact_text(str(((rb or {}).get("visual_hint") or {}).get("caption") or "BAKU ✅"), 28)[0],
-            "wrong_sentence": wsent, "right_sentence": rsent,
-            "wrong_sent_id": wsid, "right_sent_id": rsid, "wrong_slot_id": wslot, "right_slot_id": rslot,
-            "wrong_pills": [compact_text(f"{d.get('wrong','')} ({d.get('reason','')})", 30)[0] for d in dps[:2]],
-            "right_pills": [compact_text(f"{d.get('right','')} ({d.get('reason','')})", 30)[0] for d in dps[:2]],
-            "art_bad_caption": compact_text(str(dps[0].get("wrong")) if dps else "SALAH", 20)[0],
-            "art_good_caption": compact_text(str(dps[0].get("right")) if dps else "BAKU", 20)[0],
-        }
-        if i == 0:
-            p_dict["svg_prop"] = prop_cfg["svg_prop"]
-        pairs_data.append(p_dict)
+        bids = [str(wb["id"])] + ([str(rb["id"])] if rb else [])
+        if idx == len(wrongs) - 1 and b3_end and len(wrongs) == 0:
+            bids.append(str(b3_end["id"]))
+        stages.append({
+            "id": f"stage-{len(stages)+1:02d}-duel-{idx+1}",
+            "primitive": "contrast_duel_board",
+            "block_ids": bids,
+            "badge": f"BABAK 3 • DUEL KONTRAS {idx + 1}",
+            "params": {
+                "id": f"duel{idx + 1}",
+                "kicker": str((wb.get("visual_hint") or {}).get("caption") or f"JEBAKAN {idx + 1}"),
+                "title": str(wpl.get("headline") or vc.get("babak_3_title") or "Radar Jebakan"),
+                "wrong_label": str((wb.get("visual_hint") or {}).get("caption") or "BENTUK KELIRU ❌"),
+                "wrong_sentence": str(wpl.get("wrong_sentence") or vc.get("babak_3_wrong") or ""),
+                "wrong_keys": [str(d.get("wrong") or "") for d in dps if d.get("wrong")],
+                "bridge_note": str(((rb or {}).get("visual_hint") or {}).get("caption") or "Perhatikan huruf & struktur pembeda"),
+                "right_label": str(((rb or {}).get("visual_hint") or {}).get("caption") or "BENTUK BAKU ✅"),
+                "right_sentence": str(wpl.get("right_sentence") or vc.get("babak_3_right") or ""),
+                "right_keys": [str(d.get("right") or "") for d in dps if d.get("right")],
+                "reason": " • ".join(f"{d.get('wrong','')} → {d.get('right','')} ({d.get('reason','')})" for d in dps[:2]) or "Cek pola baku.",
+            },
+        })
 
-        wbid, wwords = str(wb["id"]), words_map.get(str(wb["id"]), [])
-        block_pane_map[wbid] = pid
-        if i > 0:
-            cues.append(_cue(f"c-{wbid}-pane", wbid, 3, "charSurgery", _phrase_at(wwords, wbid, 0, 4), clean=True, hide_pane=f"trap-pane-{i}", show_pane=pid))
-        spot_tgt = f"trap-pane-1:{parts[min(1, len(parts) - 1)]}" if (i == 0 and parts) else f"{pid}-art-wrong"
-        cues.extend([
-            _cue(f"c-{wbid}-art", wbid, 3, "svgPartSpotlight", _phrase_at(wwords, wbid, 0, 4), target=spot_tgt, tone="danger", end_anchor=_phrase_at(wwords, wbid, min(len(wwords) - 1, 5), 2)),
-            _contrast_cue(wbid, wwords, wsent, wsid, dps, "wrong", "danger", 0.3, wpl.get("sync_anchor_phrase")),
-        ])
-        if rb:
-            rbid, rwords = str(rb["id"]), words_map.get(str(rb["id"]), [])
-            block_pane_map[rbid] = pid
-            rspot = f"trap-pane-1:{parts[min(2, len(parts) - 1)]}" if (i == 0 and parts) else f"{pid}-art-right"
-            cues.extend([
-                _cue(f"c-{rbid}-art", rbid, 3, "svgPartSpotlight", _phrase_at(rwords, rbid, 0, 4), target=rspot, tone="correct", end_anchor=_phrase_at(rwords, rbid, min(len(rwords) - 1, 5), 2)),
-                _contrast_cue(rbid, rwords, rsent, rsid, dps, "right", "correct", 0.45, rpl.get("sync_anchor_phrase")),
-            ])
+    # Strategy steps board (b3_end)
+    if b3_end:
+        e_pl = b3_end.get("stage_payload") or {}
+        raw_note = str(e_pl.get("rule_note") or b3_end.get("text") or "")
+        clauses = [c.strip() for c in re.split(r"[.,;—–]+|\bdan\b|\blalu\b", str(b3_end.get("text") or "")) if len(c.strip()) >= 8]
+        if len(clauses) < 2 and raw_note:
+            clauses = [c.strip() for c in re.split(r"[.,;—–&-]+", raw_note) if len(c.strip()) >= 6]
+        step_items: list[dict[str, Any]] = []
+        for si, cl in enumerate(clauses[:3]):
+            step_items.append({
+                "num": f"0{si + 1}",
+                "title": compact_text(cl, 32)[0],
+                "desc": cl,
+                "sample": str(vc.get("babak_2_steps", [""])[si] if si < len(vc.get("babak_2_steps") or []) else raw_note),
+                "tone": "correct" if si == len(clauses[:3]) - 1 else "accent",
+            })
+        while len(step_items) < 2:
+            step_items.append({
+                "num": f"0{len(step_items) + 1}",
+                "title": "Verifikasi Kaidah",
+                "desc": raw_note or "Pastikan pola kata sesuai EYD V.",
+                "sample": str((vc.get("babak_2_steps") or ["Cek bentuk dasar"])[0]),
+                "tone": "correct",
+            })
+        stages.append({
+            "id": f"stage-{len(stages)+1:02d}-steps",
+            "primitive": "strategy_steps_board",
+            "block_ids": [str(b3_end["id"])],
+            "badge": "BABAK 3 • STRATEGI CEPAT",
+            "params": {
+                "id": "steps",
+                "title": str((b3_end.get("visual_hint") or {}).get("caption") or "Strategi Cepat Anti-Jebakan"),
+                "subtitle": raw_note,
+                "steps": step_items,
+            },
+        })
 
-    note = str(((end_b or {}).get("stage_payload") or {}).get("rule_note") or (end_b or {}).get("text") or "Cek bentuk dasar & kaidah")
-    seg_parts = [p.strip() for p in re.split(r"[→,;.\u2014\u2013&]|\s+-\s+|\blalu\b|\bdan\b", note) if len(p.strip()) >= 4] or [note, "Cek pola & hindari jebakan bunyi"]
-    summary = [{"id": f"rule-sum-{k+1}", "tag": f"CEK {k+1}", "title": compact_text(pt, 26)[0], "sub": compact_text((end_b or {}).get("visual_hint", {}).get("caption") or "Aturan Cepat", 38)[0], "tone": "correct" if k == len(seg_parts[:3]) - 1 else "accent"} for k, pt in enumerate(seg_parts[:3])]
-    if end_b:
-        ebid, ewords = str(end_b["id"]), words_map.get(str(end_b["id"]), [])
-        block_pane_map[ebid] = "contrast-summary"
-        cues.append(_cue(f"c-{ebid}-sum", ebid, 3, "charSurgery", _phrase_at(ewords, ebid, 0, 4), clean=True, hide_pane=f"trap-pane-{max(1, len(pairs_data))}", show_pane="contrast-summary"))
-        for k, sm in enumerate(summary):
-            sanc = _phrase_at(ewords, ebid, int(len(ewords) * (k / max(1, len(summary)))), 3)
-            cues.append(_cue(f"c-{ebid}-r{k+1}", ebid, 3, "drawSvgStroke", sanc, target=f"{sm['id']}-icon-stroke"))
-            cues.append(_cue(f"c-{ebid}-wt{k+1}", ebid, 3, "writeText", sanc, target=f"{sm['id']}-title"))
+    # Quiz live board (b4_premise, b4_cue, b4_reveal)
+    b4_blks = by_ch[4]
+    prem_b = next((b for b in b4_blks if b.get("role") == "quiz_premise"), b4_blks[0])
+    cue_b = next((b for b in b4_blks if b.get("role") == "quiz_pause_cue"), prem_b)
+    rev_b = next((b for b in b4_blks if b.get("role") == "quiz_reveal"), cue_b)
+    anc_b = next((b for b in b4_blks if b.get("role") == "memory_anchor"), b4_blks[-1])
 
-    stage = {
-        "id": "stage-04-contrast",
-        "block_id": str(ch3_blks[0]["id"]),
-        "title": compact_text(headline, 52)[0],
-        "badge": "BABAK 3 • RADAR JEBAKAN",
-        "enter": {"block": str(ch3_blks[0]["id"]), "edge": "start", "offset": -0.2},
-        "exit": {"block": str(ch3_blks[-1]["id"]), "edge": "end", "offset": 0.15},
-        "layout": {"preset": "contrast_vertical", "mode": "summary"},
-        "actors": [{"type": "contrast_radar_duotone", "region": "stage", "params": {"id": "contrast-stage", "pairs": pairs_data, "rule_summary": summary, "summary_id": "contrast-summary"}}],
-    }
-    meta = {"pairs": pairs_data, "summary": summary, "parts": parts, "actor_id": "trap-pane-1", "block_pane_map": block_pane_map}
-    return stage, cues, meta
-
-
-def _build_quiz_and_anchor(
-    ch4_blks: list[dict[str, Any]],
-    words_map: dict[str, list[dict[str, Any]]],
-    vc: dict[str, Any],
-    row: dict[str, str],
-    script_data: dict[str, Any],
-    subtes: str,
-    judul: str,
-    quiz_prop_cfg: dict[str, Any],
-    anchor_prop_cfg: dict[str, Any],
-) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any], dict[str, Any]]:
-    prem_b = next((b for b in ch4_blks if b.get("role") == "quiz_premise"), ch4_blks[0])
-    cue_b = next((b for b in ch4_blks if b.get("role") == "quiz_pause_cue"), prem_b)
-    rev_b = next((b for b in ch4_blks if b.get("role") == "quiz_reveal"), cue_b)
-    anc_b = next((b for b in ch4_blks if b.get("role") == "memory_anchor"), ch4_blks[-1])
-
-    qmeta = vc.get("babak_4_quiz") or {}
-    variant = QUIZ_VARIANT_MAP.get(str(row.get("quiz_format") or script_data.get("quiz_format") or qmeta.get("format") or "VERBAL_2OPT").strip().upper(), "2opt")
-    options = dict(qmeta.get("options") or {str(it["key"]).upper(): str(it["sentence"]) for it in (prem_b.get("stage_payload") or {}).get("items") or [] if it.get("key") and it.get("sentence")})
-    correct = str(qmeta.get("correct") or "A").strip().upper()
-    question = str(qmeta.get("question") or (prem_b.get("stage_payload") or {}).get("headline") or "Pilih jawaban paling tepat!")
     pts = list(dict.fromkeys(str(x) for it in (prem_b.get("stage_payload") or {}).get("items") or [] for x in (it.get("fixes") or it.get("defects") or []) if x))
-    checkpoints = [{"id": f"qrow-{i}", "title": compact_text(p, 20)[0], "sub": f"Titik Uji {i+1}"} for i, p in enumerate(pts[:3])] or [
-        {"id": f"qrow-{i}", "title": f"Opsi {k}", "sub": compact_text(str(v), 22)[0]} for i, (k, v) in enumerate(list(options.items())[:3])
-    ]
-    quiz_cfg = {"variant": variant, "correct": correct, "hide_premise": True, "phase_badge": "BABAK 4 • KUIS KILAT", "question_text": question, "options": options, "answer_sub": compact_text(str(rev_b.get("text") or ""), 130)[0]}
+    q_rows = [{"text": pt, "status": "Uji Kaidah"} for pt in pts[:4]]
+    if len(q_rows) < 2:
+        qmeta = vc.get("babak_4_quiz") or {}
+        q_rows = [{"text": f"Opsi {k}: {str(v)[:40]}", "status": "Analisis"} for k, v in list((qmeta.get("options") or {}).items())[:3]]
 
-    quiz_params: dict[str, Any] = {
-        **quiz_cfg,
-        "id": "quiz-ctx",
-        "svg_prop": quiz_prop_cfg["svg_prop"],
-        "question": question,
-        "header_pill": f"{len(checkpoints)} TITIK UJI",
-        "checkpoints": checkpoints,
-    }
-    if quiz_prop_cfg.get("prop_variant"):
-        quiz_params["prop_variant"] = quiz_prop_cfg["prop_variant"]
-
-    st_quiz = {
-        "id": "stage-05-quiz",
-        "block_id": str(prem_b["id"]),
-        "hide_head": True,
-        "title": compact_text(str((prem_b.get("stage_payload") or {}).get("headline") or "Kuis Kilat"), 52)[0],
+    stages.append({
+        "id": f"stage-{len(stages)+1:02d}-quiz",
+        "primitive": "quiz_live_board",
+        "block_ids": list(dict.fromkeys([str(prem_b["id"]), str(cue_b["id"]), str(rev_b["id"])])),
         "badge": "BABAK 4 • KUIS KILAT",
-        "enter": {"block": str(prem_b["id"]), "edge": "start", "offset": -0.2},
-        "exit": {"block": str(rev_b["id"]), "edge": "end", "offset": 0.18},
-        "layout": {"preset": "quiz_v10_stage"},
-        "actors": [{"type": "quiz_context_panel", "region": "leftPanel", "params": quiz_params}],
-    }
+        "params": {
+            "id": "quiz-live",
+            "kicker": "BEDAH OPSI KUIS",
+            "title": str((prem_b.get("stage_payload") or {}).get("headline") or "Kuis Kilat UTBK"),
+            "rows": q_rows,
+        },
+    })
 
+    # Anchor recap board (b4_anchor)
+    qmeta = vc.get("babak_4_quiz") or {}
     raw_anc = str(qmeta.get("anchor_text") or anc_b.get("text") or judul)
-    r_parts = [p.strip() for p in re.split(r"[,;.]|\bsedangkan\b|\bdan\b", raw_anc) if len(p.strip()) >= 5] or [raw_anc, compact_text(judul, 56)[0]]
-    rules = [{"id": f"anchor-rule-{i+1}", "num": str(i+1), "text": compact_text(rp, 64)[0], "tone": "correct" if i % 2 == 0 else "accent"} for i, rp in enumerate(r_parts[:4])]
-    anc_params: dict[str, Any] = {
-        "id": "anchor",
-        "mode": "anchor_card",
-        "init_hidden": True,
-        "svg_prop": anchor_prop_cfg["svg_prop"],
-        "brand_text": "skolace.my.id",
-        "subtitle": compact_text(f"{subtes} • {judul}", 36)[0],
-        "rules": rules,
-        "replay_label": "↻ Ulangi Materi",
-    }
-    if anchor_prop_cfg.get("prop_variant"):
-        anc_params["prop_variant"] = anchor_prop_cfg["prop_variant"]
-
-    st_anc = {
-        "id": "stage-06-anchor",
-        "block_id": str(anc_b["id"]),
-        "hide_top_badge": True,
-        "title": compact_text(str((anc_b.get("stage_payload") or {}).get("headline") or "Jangkar Memori"), 52)[0],
+    r_parts = [p.strip() for p in re.split(r"[,;.]|\bsedangkan\b|\bdan\b", raw_anc) if len(p.strip()) >= 5] or [raw_anc, judul]
+    stages.append({
+        "id": f"stage-{len(stages)+1:02d}-anchor",
+        "primitive": "anchor_recap_board",
+        "block_ids": [str(anc_b["id"])],
         "badge": "RANGKUMAN AKHIR",
-        "enter": {"block": str(anc_b["id"]), "edge": "start", "offset": -0.15},
-        "exit": None,
-        "layout": {"preset": "quiz_v10_stage", "mode": "anchor"},
-        "actors": [{"type": "quiz_context_panel", "region": "wrap", "params": anc_params}],
-    }
+        "params": {
+            "id": "anchor",
+            "title": str((anc_b.get("stage_payload") or {}).get("headline") or "Jangkar Memori"),
+            "rules": [{"num": str(i + 1), "text": rp, "tone": "correct" if i % 2 == 0 else "accent"} for i, rp in enumerate(r_parts[:4])],
+            "closing": "Kuasai polanya, taklukkan soal UTBK!",
+        },
+    })
 
-    pbid, cbid, rbid, abid = str(prem_b["id"]), str(cue_b["id"]), str(rev_b["id"]), str(anc_b["id"])
-    pwords, cwords, rwords, awords = words_map.get(pbid, []), words_map.get(cbid, []), words_map.get(rbid, []), words_map.get(abid, [])
-    q_parts = list(quiz_prop_cfg.get("parts") or [])
-    a_parts = list(anchor_prop_cfg.get("parts") or [])
+    return stages
+
+
+def _compile_stage_cues(
+    st_spec: dict[str, Any],
+    params: dict[str, Any],
+    valid_refs: set[str],
+    instantiated_text_refs: list[str],
+    svg_parts: list[str],
+    blocks_by_id: dict[str, dict[str, Any]],
+    words_map: dict[str, list[dict[str, Any]]],
+    timeline: dict[str, Any],
+    script_data: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """Compile explicit beats + write-as-spoken completeness + 0-SVG-spam cues for 1 stage."""
+    primitive = str(st_spec["primitive"])
+    aid = str(params["id"])
+    block_ids = [str(b) for b in st_spec.get("block_ids") or [] if str(b) in blocks_by_id]
+    if not block_ids:
+        return []
+    first_bid = block_ids[0]
+    first_words = words_map.get(first_bid) or []
+    first_babak = int((blocks_by_id.get(first_bid) or {}).get("babak") or 1)
 
     cues: list[dict[str, Any]] = []
-    if q_parts:
-        cues.append(_cue("c-quiz-svg-0", pbid, 4, "drawSvgStroke", _phrase_at(pwords, pbid, 0, 4), target=f"quiz-ctx:{q_parts[0]}"))
-    for idx, ok in enumerate(options.keys()):
-        oanc = _find_anchor(pwords, pbid, f"Opsi {ok}", 0.35 + 0.3 * idx)
-        cues.append(_cue(f"c-quiz-opt-{ok.lower()}", pbid, 4, "revealQuizOption", oanc, option=ok, show_wait_bar=idx == len(options) - 1))
-        if idx < len(checkpoints):
-            cues.append(_cue(f"c-quiz-wt-{idx}", pbid, 4, "writeText", oanc, target=f"qrow-{idx}-title"))
-            if idx + 1 < len(q_parts):
-                cues.append(_cue(f"c-quiz-qspot-{idx}", pbid, 4, "svgPartSpotlight", oanc, target=f"quiz-ctx:{q_parts[idx+1]}", tone="accent", end_anchor=_end_span_anchor(pwords, pbid, oanc, 1.3)))
+    written_refs: set[str] = set()
+    used_surgery_defects: set[str] = set()
+    svg_draw_done = False
+    svg_spot_count = 0
+    cue_seq = 0
 
-    cues.extend([
-        _cue("c-quiz-cue", cbid, 4, "svgPartSpotlight", _phrase_at(cwords, cbid, 0, 5), target="qrow-0", end_anchor=_phrase_at(cwords, cbid, max(0, len(cwords) - 3), 3)),
-        _cue("c-quiz-reveal", rbid, 4, "revealQuizAnswer", {"quiz_pause": "answer_start"}, end_anchor={"block": rbid, "edge": "end", "offset": 0.15}),
-        _cue("c-quiz-rev-hl", rbid, 4, "vocalHighlight", _phrase_at(rwords, rbid, 0, 4), target="qrow-0-status", tone="correct", end_anchor=_phrase_at(rwords, rbid, max(0, len(rwords) - 2), 2)),
-    ])
-    if q_parts:
-        cues.append(_cue("c-quiz-rev-svg", rbid, 4, "svgPartSpotlight", _phrase_at(rwords, rbid, 2, 4), target=f"quiz-ctx:{q_parts[-1]}", tone="correct", end_anchor=_phrase_at(rwords, rbid, max(0, len(rwords) - 2), 2)))
+    def _next_cid(tag: str) -> str:
+        nonlocal cue_seq
+        cue_seq += 1
+        return f"c-{aid}-{tag}-{cue_seq}"
 
-    cues.append(_cue(
-        "c-anchor-show", abid, 4, "showAnchor", _phrase_at(awords, abid, 0, 4),
-        targets=[r["id"] for r in rules],
-        end_anchor=_phrase_at(awords, abid, max(0, len(awords) - 3), 3),
-    ))
-    if a_parts:
-        cues.append(_cue("c-anchor-svg", abid, 4, "svgPartSpotlight", _phrase_at(awords, abid, min(len(awords) - 1, 4), 4), target=f"anchor:{a_parts[1 % len(a_parts)]}", tone="correct", end_anchor=_phrase_at(awords, abid, max(0, len(awords) - 2), 2)))
-
-    meta = {"checkpoints": checkpoints, "rules": rules, "quiz_parts": q_parts, "anchor_parts": a_parts, "options": list(options.keys())}
-    return [st_quiz, st_anc], cues, quiz_cfg, meta
-
-
-def _collect_valid_refs(
-    hook_meta: dict[str, Any],
-    pil_meta: dict[str, Any],
-    surg_meta: dict[str, Any],
-    con_meta: dict[str, Any],
-    qa_meta: dict[str, Any],
-) -> tuple[set[str], dict[str, list[str]]]:
-    valid: set[str] = {
-        "stage-01-hook:title", "stage-02-pillars:title", "stage-03-surgery:title", "stage-04-contrast:title",
-        "hook-mission", "tax-foot-text", "tax-foot-pill", "rail-track", "surg-sentence", "insp-clean-rule",
-        "contrast-summary", "trap-pane-1", "trap-pane-2",
-    }
-    stage_parts: dict[str, list[str]] = {}
-    for c in hook_meta.get("cards") or []:
-        cid = c["slot_id"]
-        valid.update({cid, f"{cid}_tag", f"{cid}_rule", f"{cid}-rule"})
-    for ch in hook_meta.get("chips") or []:
-        valid.add(ch["id"])
-    stage_parts["stage-01-hook"] = [f"hook:{p}" for p in hook_meta.get("parts") or []]
-    valid.update(stage_parts["stage-01-hook"])
-
-    for p in pil_meta.get("pillars") or []:
-        pid = p["id"]
-        valid.update({pid, f"{pid}-title", f"{pid}-badge", f"{pid}-diagram-arrow", f"{pid}-chip-1", f"{pid}-chip-2"})
-    stage_parts["stage-02-pillars"] = [f"tax-slot-1:{p}" for p in pil_meta.get("parts") or []]
-    valid.update(stage_parts["stage-02-pillars"])
-
-    for did in surg_meta.get("defects") or {}:
-        valid.add(f"surg-{did}")
-    for pn in surg_meta.get("panes") or []:
-        valid.add(f"{pn['id']}-rule")
-    stage_parts["stage-03-surgery"] = [f"surg:{p}" for p in surg_meta.get("parts") or []]
-    valid.update(stage_parts["stage-03-surgery"])
-
-    for i, pr in enumerate(con_meta.get("pairs") or []):
-        valid.update({pr["id"], pr["wrong_sent_id"], pr["right_sent_id"], pr["wrong_slot_id"], pr["right_slot_id"]})
-        if not pr.get("svg_prop"):
-            valid.update({f"{pr['id']}-art-wrong", f"{pr['id']}-art-right"})
-    for sm in con_meta.get("summary") or []:
-        valid.update({sm["id"], f"{sm['id']}-title", f"{sm['id']}-icon-stroke"})
-    stage_parts["stage-04-contrast"] = [f"trap-pane-1:{p}" for p in con_meta.get("parts") or []]
-    valid.update(stage_parts["stage-04-contrast"])
-
-    for cp in qa_meta.get("checkpoints") or []:
-        cid = cp["id"]
-        valid.update({cid, f"{cid}-title", f"{cid}-status"})
-    for r in qa_meta.get("rules") or []:
-        valid.update({r["id"], f"{r['id']}-text"})
-    stage_parts["stage-05-quiz"] = [f"quiz-ctx:{p}" for p in qa_meta.get("quiz_parts") or []]
-    stage_parts["stage-06-anchor"] = [f"anchor:{p}" for p in qa_meta.get("anchor_parts") or []]
-    valid.update(stage_parts["stage-05-quiz"])
-    valid.update(stage_parts["stage-06-anchor"])
-    return valid, stage_parts
-
-
-def _normalize_target_alias(target: str, valid_refs: set[str]) -> str | None:
-    t = str(target or "").strip()
-    if not t:
+    def _resolve_target(raw_tgt: str) -> str | None:
+        t = str(raw_tgt or "").strip()
+        if not t:
+            return None
+        if t == f"{st_spec['id']}:title" and f"{aid}-title" in valid_refs:
+            return f"{aid}-title"
+        if t.startswith(f"{aid}:"):
+            part = t.split(":", 1)[1]
+            cand = f"{aid}-svg:{part}"
+            if part in svg_parts:
+                return cand
+        if t.startswith(f"{aid}-svg:"):
+            part = t.split(":", 1)[1]
+            if part in svg_parts:
+                return t
+            return f"{aid}-svg:{svg_parts[0]}" if svg_parts else None
+        if t in valid_refs:
+            return t
         return None
-    if t in valid_refs:
-        return t
-    if t.startswith("hook-art:"):
-        cand = "hook:" + t.split(":", 1)[1]
-        if cand in valid_refs:
-            return cand
-    if t.endswith("-title") and t.startswith("hook-card-"):
-        cand = t[:-6] + "_rule"
-        if cand in valid_refs:
-            return cand
-    if t.endswith("-subtitle") and t.startswith("tax-slot-"):
-        cand = t[:-9] + "-badge"
-        if cand in valid_refs:
-            return cand
-    if t.startswith("quiz-left:"):
-        cand = "quiz-ctx:" + t.split(":", 1)[1]
-        if cand in valid_refs:
-            return cand
-    return None
 
-
-def _integrate_blueprint_cues(
-    blueprint: dict[str, Any],
-    base_cues: list[dict[str, Any]],
-    blocks_by_id: dict[str, dict[str, Any]],
-    words_map: dict[str, list[dict[str, Any]]],
-    valid_refs: set[str],
-    surg_meta: dict[str, Any],
-    con_meta: dict[str, Any],
-    qa_meta: dict[str, Any],
-    timeline: dict[str, Any],
-) -> list[dict[str, Any]]:
-    """Compile AI Visual Director blueprint cues, anchored to timeline.json, merged with required structural ops."""
-    bp_cues = list(blueprint.get("cues") or [])
-    compiled: list[dict[str, Any]] = []
-    seen_ops_targets: set[tuple[str, str, str]] = set()
-    used_panes: list[str] = ["insp-p0"]
-
-    for idx, bc in enumerate(bp_cues):
+    # 1. Process explicit beats from AI Director (if any)
+    for bc in st_spec.get("beats") or []:
         if not isinstance(bc, dict) or bc.get("synthetic") is True:
             continue
-        bid = str(bc.get("block_id") or "").strip()
+        bid = str(bc.get("block_id") or first_bid).strip()
+        if bid not in blocks_by_id:
+            bid = first_bid
+        words = words_map.get(bid) or []
+        if not words:
+            continue
+        babak = int((blocks_by_id.get(bid) or {}).get("babak") or first_babak)
         op = str(bc.get("op") or "").strip()
-        if bid not in words_map or not words_map[bid]:
-            continue
-        blk = blocks_by_id.get(bid, {})
-        babak = int(blk.get("babak") or 1)
-        words = words_map[bid]
-        trig = str(bc.get("trigger_word") or "").strip()
+        trig = str(bc.get("trigger_phrase") or bc.get("trigger_word") or "").strip()
         anc = _match_phrase(words, bid, trig, lead=-0.11) or _phrase_at(words, bid, 0, 3, lead=-0.11)
+        end_anc = _end_span_anchor(words, bid, anc, 1.5)
 
-        if op == "setTrapPane":
-            pane_tgt = str(bc.get("target") or "trap-pane-2").strip()
-            prev_pane = "trap-pane-1" if pane_tgt == "trap-pane-2" else "trap-pane-2"
-            if pane_tgt in ("trap-pane-1", "trap-pane-2", "contrast-summary"):
-                compiled.append(_cue(f"bp-{idx}", bid, babak, "charSurgery", anc, clean=True, hide_pane=prev_pane, show_pane=pane_tgt))
-                seen_ops_targets.add((bid, "charSurgery", pane_tgt))
-            continue
-
-        norm_tgt = _normalize_target_alias(str(bc.get("target") or ""), valid_refs)
-        if not norm_tgt:
-            continue
-
-        # Remap trap-pane-1:* targets on non-first contrast blocks to the actually visible pane/artwork
-        if babak == 3 and norm_tgt.startswith("trap-pane-1:"):
-            active_pane = (con_meta.get("block_pane_map") or {}).get(bid)
-            if active_pane == "contrast-summary" and "rule-sum-1-icon-stroke" in valid_refs:
-                norm_tgt = "rule-sum-1-icon-stroke"
-            elif active_pane and active_pane != "trap-pane-1":
-                suffix = "art-right" if ("right" in bid or bc.get("tone") == "correct") else "art-wrong"
-                cand = f"{active_pane}-{suffix}"
-                if cand in valid_refs:
-                    norm_tgt = cand
-
-        # Never run destructive WK.writeText directly on container slots; map to safe text leaf + focusSlot
-        if op == "writeText":
-            leaf_map = None
-            if re.match(r"^hook-card-\d+$", norm_tgt):
-                leaf_map = f"{norm_tgt}_rule" if f"{norm_tgt}_rule" in valid_refs else f"{norm_tgt}_tag"
-                if (bid, "focusSlot", norm_tgt) not in seen_ops_targets:
-                    compiled.append(_cue(f"bp-{idx}-slot", bid, babak, "focusSlot", anc, target=norm_tgt, tone="accent", dim_others=False))
-                    seen_ops_targets.add((bid, "focusSlot", norm_tgt))
-            elif re.match(r"^tax-slot-\d+$", norm_tgt):
-                leaf_map = f"{norm_tgt}-title"
-            elif re.match(r"^qrow-\d+$", norm_tgt):
-                leaf_map = f"{norm_tgt}-title"
-            elif re.match(r"^anchor-rule-\d+$", norm_tgt):
-                leaf_map = f"{norm_tgt}-text"
-            if leaf_map and leaf_map in valid_refs:
-                norm_tgt = leaf_map
-
-        extra: dict[str, Any] = {}
-        if op == "writeWordSequence":
-            if norm_tgt == "surg-sentence":
-                sent = surg_meta.get("setup_sent") or ""
-                extra["phrase"] = sent
-                extra["mark_words"] = [dm["wrong"] for dm in (surg_meta.get("defects") or {}).values()]
-                extra["end_anchor"] = _end_span_for_phrase(words, bid, sent) or _end_span_anchor(words, bid, anc, 8.0) or _phrase_at(words, bid, max(0, len(words) - 3), 3)
-            else:
-                pr = next((p for p in (con_meta.get("pairs") or []) if norm_tgt in (p["wrong_sent_id"], p["right_sent_id"])), None)
-                if pr is None:
-                    continue
-                sent = pr["wrong_sentence"] if norm_tgt == pr["wrong_sent_id"] else pr["right_sentence"]
-                if not sent or _find_word_span_v10(words, sent, 1) is None:
-                    op = "writeText"
-                else:
-                    extra["phrase"] = sent
-                    extra["end_anchor"] = _end_span_for_phrase(words, bid, sent) or _end_span_anchor(words, bid, anc, 8.0)
-        elif op == "charSurgery":
-            did = norm_tgt[5:] if norm_tgt.startswith("surg-") else str(bc.get("defect_id") or "")
-            dm = (surg_meta.get("defects") or {}).get(did)
-            if dm is None:
+        if op == "drawSvgStroke":
+            if svg_draw_done:
                 continue
-            d_idx = list((surg_meta.get("defects") or {}).keys()).index(did)
-            curr_pane = f"insp-p{d_idx+1}"
-            prev_pane = used_panes[-1]
-            used_panes.append(curr_pane)
-            extra.update({
-                "defect_id": did,
-                "lens_x": min(860, max(60, int(90 + (dm.get("pos", 0) / max(1, surg_meta.get("total_chars", 1))) * 760))),
-                "hide_pane": prev_pane,
-                "show_pane": curr_pane,
-                "strike_delay": 0.28,
-                "end_anchor": _end_span_anchor(words, bid, anc, 1.5),
-            })
-        elif op == "showAnchor":
-            extra["targets"] = [r["id"] for r in (qa_meta.get("rules") or [])]
-            extra["end_anchor"] = _phrase_at(words, bid, max(0, len(words) - 3), 3)
-        elif op == "focusSlot":
-            extra["tone"] = bc.get("tone") or "accent"
-            extra["dim_others"] = norm_tgt.startswith("tax-slot-")
-        elif op in ("svgPartSpotlight", "vocalHighlight"):
-            extra["tone"] = bc.get("tone") or "accent"
-            extra["end_anchor"] = _end_span_anchor(words, bid, anc, 1.4)
+            svg_draw_done = True
+            cues.append(_cue(_next_cid("svg"), bid, babak, "drawSvgStroke", anc, target=f"{aid}-svg", duration=0.65))
+            continue
 
-        compiled.append(_cue(f"bp-{idx}", bid, babak, op, anc, target=norm_tgt, **extra))
-        seen_ops_targets.add((bid, op, norm_tgt))
+        if op == "svgPartSpotlight":
+            if svg_spot_count >= 1 or not svg_parts:
+                continue
+            tgt = _resolve_target(str(bc.get("target") or f"{aid}-svg:{svg_parts[0]}"))
+            if not tgt or ":" not in tgt:
+                tgt = f"{aid}-svg:{svg_parts[0]}"
+            svg_spot_count += 1
+            cues.append(_cue(_next_cid("spot"), bid, babak, "svgPartSpotlight", anc, target=tgt, tone=bc.get("tone") or "accent", end_anchor=end_anc))
+            continue
 
-    # Preserve essential structural cues (quiz, anchor, defects, sequential pillar slots, pane switches)
-    for bc in base_cues:
-        bid = str(bc.get("block_id") or "")
-        op = str(bc.get("op") or "")
-        tgt = str(bc.get("target") or bc.get("show_pane") or bc.get("option") or "")
-        must_keep = op in ("revealQuizOption", "revealQuizAnswer", "showAnchor", "charSurgery", "focusSlot")
-        if not must_keep and op in ("writeText", "writeWordSequence", "drawSvgStroke"):
-            must_keep = (bid, op, tgt) not in seen_ops_targets and sum(1 for c in compiled if c.get("op") in ("writeText", "writeWordSequence")) < 14
-        if must_keep and (bid, op, tgt) not in seen_ops_targets:
-            compiled.append(bc)
-            seen_ops_targets.add((bid, op, tgt))
+        if op == "showAnchor" and primitive == "anchor_recap_board":
+            rules = params.get("rules") or []
+            cues.append(_cue(
+                _next_cid("anchor"), bid, babak, "showAnchor", anc,
+                targets=[r["id"] for r in rules],
+                prop_target=f"{aid}-svg",
+                replay_target="end-replay-btn",
+                end_anchor=_phrase_at(words, bid, max(0, len(words) - 3), 3),
+            ))
+            for r in rules:
+                written_refs.add(f"{r['id']}-text")
+            continue
 
-    return _enforce_monotonic_and_cover_gaps(compiled, blocks_by_id, words_map, timeline, valid_refs, con_meta=con_meta)
+        if op == "charSurgery" and primitive == "sentence_surgery_board":
+            raw_t = str(bc.get("target") or "")
+            did = str(bc.get("defect_id") or "")
+            tok_match = None
+            for idx_t, tk in enumerate(t for t in (params.get("tokens") or []) if t.get("defect_id")):
+                if tk.get("id") == raw_t or tk.get("defect_id") == did or raw_t == f"surg-{tk.get('defect_id')}":
+                    tok_match = (idx_t + 1, tk)
+                    break
+            if tok_match and str(tok_match[1]["defect_id"]) not in used_surgery_defects:
+                d_idx, tk = tok_match
+                used_surgery_defects.add(str(tk["defect_id"]))
+                tid = tk["id"]
+                sid = f"{aid}-summary-{d_idx}"
+                cues.append(_cue(
+                    _next_cid("surg"), bid, babak, "charSurgery", anc,
+                    target=tid, defect_id=tk["defect_id"],
+                    reason_target=f"{tid}-reason" if f"{tid}-reason" in valid_refs else None,
+                    summary_target=sid if sid in valid_refs else None,
+                    strike_delay=0.25, end_anchor=end_anc,
+                ))
+                written_refs.add(f"{tid}-reason")
+            continue
+
+        if op == "wordTransform":
+            tgt = _resolve_target(str(bc.get("target") or ""))
+            if tgt and (re.search(r"-card-\d+$", tgt) or re.search(r"-ex-\d+$", tgt)):
+                if f"{tgt}-wrong" in valid_refs and f"{tgt}-right" in valid_refs:
+                    cues.append(_cue(_next_cid("wt"), bid, babak, "wordTransform", anc, target=tgt, end_anchor=end_anc))
+                    written_refs.update({f"{tgt}-wrong", f"{tgt}-right", f"{tgt}-note", f"{tgt}-reason"})
+                    continue
+            op = "writeText"
+
+        tgt = _resolve_target(str(bc.get("target") or ""))
+        if not tgt:
+            continue
+
+        if op == "writeWordSequence":
+            phrase_txt = ""
+            seq_items = None
+            if tgt == f"{aid}-sentence" and primitive == "sentence_surgery_board":
+                phrase_txt = " ".join(str(t.get("text") or "") for t in (params.get("tokens") or []) if t.get("text"))
+                marks = [str(t.get("wrong") or "") for t in (params.get("tokens") or []) if t.get("defect_id") and t.get("wrong")]
+                if phrase_txt and _find_word_span_v10(words, phrase_txt, 1) is not None:
+                    cues.append(_cue(
+                        _next_cid("seq"), bid, babak, "writeWordSequence", anc,
+                        target=tgt, phrase=phrase_txt, mark_words=marks,
+                        end_anchor=_end_span_for_phrase(words, bid, phrase_txt) or _phrase_at(words, bid, max(0, len(words) - 2), 2),
+                    ))
+                    written_refs.add(tgt)
+                else:
+                    cues.append(_cue(_next_cid("wr"), bid, babak, "writeWordSequence", anc, target=tgt, phrase=phrase_txt or None, mark_words=marks, end_anchor=end_anc))
+                    written_refs.add(tgt)
+                continue
+
+            if primitive == "contrast_duel_board" and tgt in (f"{aid}-wrong-sent", f"{aid}-right-sent"):
+                is_wrong = tgt.endswith("-wrong-sent")
+                phrase_txt = str(params.get("wrong_sentence" if is_wrong else "right_sentence") or "")
+                keys = list(params.get("wrong_keys" if is_wrong else "right_keys") or [])
+                if phrase_txt and _find_word_span_v10(words, phrase_txt, 1) is not None:
+                    seq_items = _build_word_seq_items(phrase_txt, keys, f"{aid}-{'wrong' if is_wrong else 'right'}-key", "danger" if is_wrong else "correct")
+                    cues.append(_cue(
+                        _next_cid("seq"), bid, babak, "writeWordSequence", anc,
+                        target=tgt, phrase=phrase_txt, items=seq_items,
+                        end_anchor=_end_span_for_phrase(words, bid, phrase_txt) or _phrase_at(words, bid, max(0, len(words) - 2), 2),
+                    ))
+                    written_refs.add(tgt)
+                    continue
+                op = "writeText"
+            else:
+                op = "writeText"
+
+        if op == "writeText":
+            cues.append(_cue(
+                _next_cid("wr"), bid, babak, "writeText", anc,
+                target=tgt, highlightOnWrite=bool(bc.get("highlightOnWrite", False)),
+                tone=bc.get("tone") or "accent", dimSiblings=True if bc.get("dimSiblings") else None,
+                end_anchor=end_anc,
+            ))
+            written_refs.add(tgt)
+        elif op in ("vocalHighlight", "focusItem", "focusSlot", "dimSiblings"):
+            eff_op = "focusItem" if op == "focusSlot" else op
+            cues.append(_cue(
+                _next_cid("hl"), bid, babak, eff_op, anc,
+                target=tgt, tone=bc.get("tone") or "accent",
+                dimSiblings=True if bc.get("dimSiblings", True) else False,
+                end_anchor=end_anc,
+            ))
+        elif op == "markRowStatus" and primitive == "quiz_live_board":
+            cues.append(_cue(
+                _next_cid("row"), bid, babak, "markRowStatus", anc,
+                target=tgt, status=str(bc.get("status") or "correct"),
+                badge_text=bc.get("badge_text"), dim_siblings=True, end_anchor=end_anc,
+            ))
+        elif op == "strikethrough":
+            cues.append(_cue(_next_cid("str"), bid, babak, "strikethrough", anc, target=tgt))
+
+    # 2. Ensure 1 drawSvgStroke on stage open
+    if not svg_draw_done:
+        cues.append(_cue(_next_cid("svg"), first_bid, first_babak, "drawSvgStroke", _phrase_at(first_words, first_bid, 0, 3), target=f"{aid}-svg", duration=0.65))
+
+    # 3. Ensure primitive-specific structural cues (surgery defects, quiz options/answer, anchor)
+    if primitive == "sentence_surgery_board":
+        sent_ref = f"{aid}-sentence"
+        if sent_ref not in written_refs:
+            s_phrase = " ".join(str(t.get("text") or "") for t in (params.get("tokens") or []) if t.get("text"))
+            marks = [str(t.get("wrong") or "") for t in (params.get("tokens") or []) if t.get("defect_id") and t.get("wrong")]
+            s_bid, s_anc = _best_anchor_for_text(s_phrase, block_ids[:1], words_map, 0.25)
+            s_words = words_map.get(s_bid) or []
+            cues.append(_cue(
+                _next_cid("seq"), s_bid, int((blocks_by_id.get(s_bid) or {}).get("babak") or 2),
+                "writeWordSequence", s_anc, target=sent_ref, phrase=s_phrase, mark_words=marks,
+                end_anchor=_end_span_for_phrase(s_words, s_bid, s_phrase) or _phrase_at(s_words, s_bid, max(0, len(s_words) - 2), 2),
+            ))
+            written_refs.add(sent_ref)
+        defect_tokens = [(idx + 1, tk) for idx, tk in enumerate(t for t in (params.get("tokens") or []) if t.get("defect_id"))]
+        step_bids = [b for b in block_ids if (blocks_by_id.get(b) or {}).get("role") == "step"] or block_ids
+        for d_idx, tk in defect_tokens:
+            did = str(tk["defect_id"])
+            if did in used_surgery_defects:
+                continue
+            used_surgery_defects.add(did)
+            s_bid = step_bids[min(d_idx - 1, len(step_bids) - 1)]
+            s_words = words_map.get(s_bid) or []
+            anc = _match_phrase(s_words, s_bid, str(tk.get("wrong") or "")) or _phrase_at(s_words, s_bid, 0, 3)
+            fix_anc = _match_phrase(s_words, s_bid, str(tk.get("good") or "")) or _end_span_anchor(s_words, s_bid, anc, 1.8)
+            tid = tk["id"]
+            sid = f"{aid}-summary-{d_idx}"
+            cues.append(_cue(
+                _next_cid("surg"), s_bid, int((blocks_by_id.get(s_bid) or {}).get("babak") or 2),
+                "charSurgery", anc, target=tid, defect_id=did,
+                reason_target=f"{tid}-reason" if f"{tid}-reason" in valid_refs else None,
+                summary_target=sid if sid in valid_refs else None,
+                strike_delay=0.25, end_anchor=fix_anc,
+            ))
+            written_refs.add(f"{tid}-reason")
+        end_bid = next((b for b in reversed(block_ids) if (blocks_by_id.get(b) or {}).get("role") == "chapter_end"), None)
+        if end_bid and words_map.get(end_bid):
+            ew = words_map[end_bid]
+            cues.append(_cue(_next_cid("clean"), end_bid, int((blocks_by_id.get(end_bid) or {}).get("babak") or 2), "charSurgery", _phrase_at(ew, end_bid, 0, 3), clean=True))
+
+    if primitive == "quiz_live_board":
+        prem_bid = next((b for b in block_ids if (blocks_by_id.get(b) or {}).get("role") == "quiz_premise"), first_bid)
+        cue_bid = next((b for b in block_ids if (blocks_by_id.get(b) or {}).get("role") == "quiz_pause_cue"), prem_bid)
+        rev_bid = next((b for b in block_ids if (blocks_by_id.get(b) or {}).get("role") == "quiz_reveal"), cue_bid)
+        p_words = words_map.get(prem_bid) or []
+        c_words = words_map.get(cue_bid) or []
+        r_words = words_map.get(rev_bid) or []
+        options = params.get("options") or {}
+        for o_idx, opt_k in enumerate(options.keys()):
+            o_anc = _match_phrase(p_words, prem_bid, f"Opsi {opt_k}") or _phrase_at(p_words, prem_bid, int(len(p_words) * min(0.85, 0.35 + 0.25 * o_idx)), 3)
+            cues.append(_cue(_next_cid("qopt"), prem_bid, 4, "revealQuizOption", o_anc, option=str(opt_k).upper(), show_wait_bar=(o_idx == len(options) - 1)))
+        if c_words and not any(c.get("block_id") == cue_bid and c.get("op") in V10_TEXT_CONTENT_OPS for c in cues):
+            cues.append(_cue(_next_cid("qcue"), cue_bid, 4, "focusItem", _phrase_at(c_words, cue_bid, 0, 4), target=f"{aid}-row-1", tone="accent", dimSiblings=False, end_anchor=_phrase_at(c_words, cue_bid, max(0, len(c_words) - 2), 2)))
+        cues.append(_cue(_next_cid("qrev"), rev_bid, 4, "revealQuizAnswer", {"quiz_pause": "answer_start"}, end_anchor={"block": rev_bid, "edge": "end", "offset": 0.15}))
+        for r_idx, row_item in enumerate(params.get("rows") or []):
+            rid = row_item["id"]
+            r_anc = _best_anchor_for_text(row_item["text"], [rev_bid], words_map, (r_idx + 0.2) / max(1, len(params["rows"])))[1]
+            cues.append(_cue(_next_cid("qm"), rev_bid, 4, "markRowStatus", r_anc, target=rid, status="correct", badge_text="✓ BAKU", dim_siblings=True, end_anchor=_end_span_anchor(r_words, rev_bid, r_anc, 1.5)))
+
+    if primitive == "anchor_recap_board":
+        rules = params.get("rules") or []
+        if not any(c.get("op") == "showAnchor" for c in cues):
+            cues.append(_cue(
+                _next_cid("anchor"), first_bid, 4, "showAnchor", _phrase_at(first_words, first_bid, 0, 4),
+                targets=[r["id"] for r in rules], prop_target=f"{aid}-svg", replay_target="end-replay-btn",
+                end_anchor=_phrase_at(first_words, first_bid, max(0, len(first_words) - 3), 3),
+            ))
+        for r in rules:
+            written_refs.add(f"{r['id']}-text")
+
+    # 4. Write-as-Spoken Completeness: ensure EVERY instantiated text element gets a write cue
+    text_lookup = _build_ref_text_lookup(params, aid)
+    total_refs = max(1, len(instantiated_text_refs))
+    for r_idx, ref_id in enumerate(instantiated_text_refs):
+        if ref_id in written_refs:
+            continue
+        written_refs.add(ref_id)
+        txt = text_lookup.get(ref_id, "")
+        frac = 0.02 if ref_id.endswith(("-title", "-kicker", "-badge")) else min(0.92, (r_idx + 0.5) / total_refs)
+        bid, anc = (first_bid, _phrase_at(first_words, first_bid, 0, 3)) if ref_id.endswith(("-title", "-kicker", "-badge")) else _best_anchor_for_text(txt, block_ids, words_map, frac)
+        words = words_map.get(bid) or []
+        babak = int((blocks_by_id.get(bid) or {}).get("babak") or first_babak)
+        end_anc = _end_span_anchor(words, bid, anc, 1.4)
+
+        if primitive == "contrast_duel_board" and ref_id in (f"{aid}-wrong-sent", f"{aid}-right-sent"):
+            is_wrong = ref_id.endswith("-wrong-sent")
+            keys = list(params.get("wrong_keys" if is_wrong else "right_keys") or [])
+            if txt and _find_word_span_v10(words, txt, 1) is not None:
+                seq_items = _build_word_seq_items(txt, keys, f"{aid}-{'wrong' if is_wrong else 'right'}-key", "danger" if is_wrong else "correct")
+                cues.append(_cue(
+                    _next_cid("seq"), bid, babak, "writeWordSequence", anc,
+                    target=ref_id, phrase=txt, items=seq_items,
+                    end_anchor=_end_span_for_phrase(words, bid, txt) or _phrase_at(words, bid, max(0, len(words) - 2), 2),
+                ))
+                continue
+
+        hl_on_write = ref_id.endswith(("-rule", "-desc", "-right", "-reason", "-note"))
+        tone = "danger" if ("wrong" in ref_id) else ("correct" if ("right" in ref_id or "closing" in ref_id) else "accent")
+        cues.append(_cue(
+            _next_cid("wr"), bid, babak, "writeText", anc,
+            target=ref_id, highlightOnWrite=hl_on_write, tone=tone,
+            dimSiblings=True if hl_on_write else None,
+            duration=min(1.6, max(0.35, len(txt.split()) * 0.16)) if txt else 0.5,
+            end_anchor=end_anc,
+        ))
+
+    # 5. Sentence-level vocalHighlight / focusItem for any spoken sentence in block_ids lacking a cue near its start
+    focus_targets = _collect_focusable_targets(params, primitive, aid)
+    for bid in block_ids:
+        words = words_map.get(bid) or []
+        blk = blocks_by_id.get(bid) or {}
+        babak = int(blk.get("babak") or first_babak)
+        sents = _split_sentences(str(blk.get("text") or ""))
+        for s_idx, sent in enumerate(sents):
+            s_anc = _match_phrase(words, bid, sent, lead=-0.11) or _phrase_at(words, bid, int((len(words) - 1) * (s_idx / max(1, len(sents)))), 3)
+            sp_s = _resolve_cue_span({"block_id": bid, "anchor": s_anc}, timeline)
+            if sp_s is None:
+                continue
+            already_near = any(
+                (sp_c := _resolve_cue_span(c, timeline)) is not None
+                and c.get("op") in V10_TEXT_CONTENT_OPS
+                and abs(sp_c[0] - sp_s[0]) <= 1.25
+                for c in cues
+            )
+            if not already_near and focus_targets:
+                best_tgt = _pick_best_focus_target(sent, focus_targets, text_lookup, s_idx)
+                tone = "danger" if "wrong" in best_tgt else ("correct" if "right" in best_tgt else "accent")
+                cues.append(_cue(
+                    _next_cid("hl"), bid, babak, "focusItem", s_anc,
+                    target=best_tgt, tone=tone, dimSiblings=True,
+                    end_anchor=_end_span_anchor(words, bid, s_anc, 1.7),
+                ))
+
+    return cues
 
 
-def _enforce_monotonic_and_cover_gaps(
+def _build_ref_text_lookup(params: dict[str, Any], aid: str) -> dict[str, str]:
+    out: dict[str, str] = {
+        f"{aid}-title": str(params.get("title") or ""),
+        f"{aid}-kicker": str(params.get("kicker") or params.get("badge") or ""),
+        f"{aid}-badge": str(params.get("badge") or params.get("kicker") or ""),
+        f"{aid}-subtitle": str(params.get("subtitle") or ""),
+        f"{aid}-rule": str(params.get("rule") or ""),
+        f"{aid}-takeaway": str(params.get("takeaway") or ""),
+        f"{aid}-callout": str(params.get("callout") or ""),
+        f"{aid}-instruction": str(params.get("instruction") or ""),
+        f"{aid}-wrong-label": str(params.get("wrong_label") or ""),
+        f"{aid}-wrong-sent": str(params.get("wrong_sentence") or ""),
+        f"{aid}-bridge-note": str(params.get("bridge_note") or ""),
+        f"{aid}-right-label": str(params.get("right_label") or ""),
+        f"{aid}-right-sent": str(params.get("right_sentence") or ""),
+        f"{aid}-reason": str(params.get("reason") or ""),
+        f"{aid}-closing": str(params.get("closing") or ""),
+    }
+    for c in params.get("cards") or []:
+        cid = c["id"]
+        out.update({cid: f"{c.get('wrong','')} {c.get('right','')} {c.get('note','')}", f"{cid}-tag": str(c.get("tag") or ""), f"{cid}-wrong": str(c.get("wrong") or ""), f"{cid}-right": str(c.get("right") or ""), f"{cid}-note": str(c.get("note") or "")})
+    for p in params.get("pillars") or []:
+        pid = p["id"]
+        out.update({pid: f"{p.get('title','')} {p.get('rule','')} {p.get('example','')}", f"{pid}-badge": str(p.get("badge") or ""), f"{pid}-title": str(p.get("title") or ""), f"{pid}-rule": str(p.get("rule") or ""), f"{pid}-example": str(p.get("example") or "")})
+    for ex in params.get("examples") or []:
+        eid = ex["id"]
+        out.update({eid: f"{ex.get('wrong','')} {ex.get('right','')} {ex.get('text','')} {ex.get('reason','')}", f"{eid}-wrong": str(ex.get("wrong") or ""), f"{eid}-right": str(ex.get("right") or ""), f"{eid}-text": str(ex.get("text") or ""), f"{eid}-reason": str(ex.get("reason") or "")})
+    for sm in params.get("summaries") or []:
+        sid = sm["id"]
+        out.update({sid: f"{sm.get('fix','')} {sm.get('reason','')}", f"{sid}-fix": str(sm.get("fix") or ""), f"{sid}-reason": str(sm.get("reason") or "")})
+    for st in params.get("steps") or []:
+        sid = st["id"]
+        out.update({sid: f"{st.get('title','')} {st.get('desc','')} {st.get('sample','')}", f"{sid}-num": str(st.get("num") or ""), f"{sid}-title": str(st.get("title") or ""), f"{sid}-desc": str(st.get("desc") or ""), f"{sid}-sample": str(st.get("sample") or "")})
+    for r in params.get("rows") or []:
+        rid = r["id"]
+        out.update({rid: f"{r.get('text','')} {r.get('status','')}", f"{rid}-text": str(r.get("text") or ""), f"{rid}-status": str(r.get("status") or "")})
+    for r in params.get("rules") or []:
+        rid = r["id"]
+        out.update({rid: str(r.get("text") or ""), f"{rid}-text": str(r.get("text") or "")})
+    return out
+
+
+def _collect_focusable_targets(params: dict[str, Any], primitive: str, aid: str) -> list[str]:
+    if primitive == "live_hook_board":
+        return [c["id"] for c in params.get("cards") or []]
+    if primitive == "pillar_overview_board":
+        return [p["id"] for p in params.get("pillars") or []]
+    if primitive == "concept_deep_dive":
+        return [ex["id"] for ex in params.get("examples") or []]
+    if primitive == "sentence_surgery_board":
+        return [s["id"] for s in params.get("summaries") or []] or [f"{aid}-sentence"]
+    if primitive == "contrast_duel_board":
+        return [f"{aid}-wrong-panel", f"{aid}-right-panel", f"{aid}-reason"]
+    if primitive == "strategy_steps_board":
+        return [s["id"] for s in params.get("steps") or []]
+    if primitive == "quiz_live_board":
+        return [r["id"] for r in params.get("rows") or []]
+    if primitive == "anchor_recap_board":
+        return [r["id"] for r in params.get("rules") or []]
+    return [aid]
+
+
+def _pick_best_focus_target(
+    text_window: str,
+    focus_targets: list[str],
+    text_lookup: dict[str, str],
+    fallback_idx: int,
+) -> str:
+    w_toks = _toks(text_window)
+    best_t = focus_targets[fallback_idx % len(focus_targets)]
+    best_sc = 0
+    for tgt in focus_targets:
+        sc = len(w_toks & _toks(text_lookup.get(tgt, "")))
+        if sc > best_sc:
+            best_sc = sc
+            best_t = tgt
+    return best_t
+
+
+def _fill_coverage_and_gaps(
     cues: list[dict[str, Any]],
+    stage_entries: list[dict[str, Any]],
     blocks_by_id: dict[str, dict[str, Any]],
     words_map: dict[str, list[dict[str, Any]]],
     timeline: dict[str, Any],
-    valid_refs: set[str],
-    con_meta: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
-    """Sort cues chronologically, enforce tax-slot-1..N ordering, and fill wide gaps with semantic active-stage cues (0 synthetic)."""
-    # 1. Enforce sequential tax-slot-1..N first-appearance times (earliest cue per slot)
-    earliest_slot: dict[int, tuple[float, dict[str, Any]]] = {}
-    for c in cues:
-        tgt = str(c.get("target") or "")
-        m = re.match(r"^tax-slot-(\d+)$", tgt)
-        if m and not c.get("restore_all"):
-            s_num = int(m.group(1))
-            sp = _resolve_cue_span(c, timeline)
-            if sp is not None and (s_num not in earliest_slot or sp[0] < earliest_slot[s_num][0]):
-                earliest_slot[s_num] = (sp[0], c)
-    last_t = -1.0
-    for slot_num in sorted(earliest_slot):
-        t0, cue = earliest_slot[slot_num]
-        if t0 < last_t:
-            bid = str(cue.get("block_id") or "")
-            words = words_map.get(bid, [])
-            later = next((i for i, w in enumerate(words) if float(w["start"]) >= last_t + 0.15), None)
-            if later is not None:
-                cue["anchor"] = _phrase_at(words, bid, later, 3)
-                t0 = float(words[later]["start"]) - 0.11
-        last_t = max(last_t, t0)
+    """Ensure 100% spoken-block coverage and max speech gap <= 1.85s using ONLY content cues."""
+    block_to_stage: dict[str, dict[str, Any]] = {}
+    for entry in stage_entries:
+        for bid in entry["block_ids"]:
+            block_to_stage[bid] = entry
 
-    # 2. Fill any >1.75s intra-babak speech gap using ONLY non-synthetic active stage SVG/HTML semantic cues
-    stage_active_targets = {
-        1: [r for r in sorted(valid_refs) if r.startswith("hook:") or r.startswith("tax-slot-1:")],
-        2: [r for r in sorted(valid_refs) if r.startswith("surg:")],
-        3: [r for r in sorted(valid_refs) if r.startswith("trap-pane-1:") or r.endswith("-art-wrong") or r.endswith("-art-right")],
-        4: [r for r in sorted(valid_refs) if r.startswith("quiz-ctx:") or r.startswith("anchor:")],
-    }
-    block_pane_map = (con_meta or {}).get("block_pane_map") or {}
-    tl_blocks = list(timeline.get("blocks") or [])
-    gap_idx = 0
-    unfillable_gaps: set[tuple[float, float]] = set()
-    for _ in range(60):
-        # Check speech gaps using validate_v10_scene's gap calculation without triggering structural errors
+    tl_blocks = [b for b in (timeline.get("blocks") or []) if isinstance(b, dict)]
+    speech_blocks = [b for b in tl_blocks if (b.get("words") or []) and str(b.get("role") or "") not in ("stinger", "transition")]
+
+    # 1. Guarantee 100% audio-block coverage with text content cues
+    cov_idx = 0
+    for blk in speech_blocks:
+        bid = str(blk.get("id") or "")
+        bs = float(blk.get("start") or 0.0)
+        be = float(blk.get("end") or bs)
+        has_content = any(
+            (sp := _resolve_cue_span(c, timeline)) is not None
+            and c.get("op") in V10_TEXT_CONTENT_OPS
+            and (c.get("block_id") == bid or (bs - 0.35 <= sp[0] <= be + 0.35))
+            for c in cues
+        )
+        if not has_content:
+            st_entry = block_to_stage.get(bid) or stage_entries[-1]
+            words = words_map.get(bid) or []
+            if not words:
+                continue
+            cov_idx += 1
+            tgt = _pick_best_focus_target(str(blk.get("text") or ""), st_entry["focus_targets"], st_entry["text_lookup"], cov_idx)
+            anc = _phrase_at(words, bid, 0, min(3, len(words)))
+            cues.append(_cue(
+                f"c-cov-{bid}-{cov_idx}", bid, int(blk.get("babak") or 1), "focusItem", anc,
+                target=tgt, tone="accent", dimSiblings=True,
+                end_anchor=_end_span_anchor(words, bid, anc, 1.5),
+            ))
+
+    # 2. Fill intra-babak speech gaps > 1.80s using content cues (0 SVG blinks!)
+    qp = timeline.get("quiz_pause") if isinstance(timeline.get("quiz_pause"), dict) else None
+    unfillable: set[tuple[float, float]] = set()
+    gap_seq = 0
+    for _ in range(80):
         resolved = []
         for idx, c in enumerate(cues):
             sp = _resolve_cue_span(c, timeline)
             if sp is not None:
                 bid = str(c.get("block_id") or "")
                 bmeta = blocks_by_id.get(bid, {})
-                resolved.append({"id": c.get("id"), "idx": idx, "block_id": bid, "babak": c.get("babak") or bmeta.get("babak"), "role": str(bmeta.get("role") or ""), "start": sp[0], "end": sp[1]})
+                resolved.append({
+                    "id": c.get("id"), "idx": idx, "block_id": bid,
+                    "babak": c.get("babak") or bmeta.get("babak"),
+                    "role": str(bmeta.get("role") or ""),
+                    "start": sp[0], "end": sp[1],
+                })
         if len(resolved) < 2:
             break
         resolved.sort(key=lambda item: (item["start"], item["end"], item["idx"]))
-        qp = timeline.get("quiz_pause") if isinstance(timeline.get("quiz_pause"), dict) else None
         active = resolved[0]
         active_end = active["end"]
         worst_gap, worst_pair = 0.0, None
@@ -1218,75 +1471,75 @@ def _enforce_monotonic_and_cover_gaps(
                 active, active_end = curr, curr["end"]
                 continue
             gap = curr["start"] - active_end
-            pair_key = (round(active_end, 3), round(curr["start"], 3))
-            if gap > worst_gap and pair_key not in unfillable_gaps:
-                worst_gap, worst_pair = gap, pair_key
+            pk = (round(active_end, 3), round(curr["start"], 3))
+            if gap > worst_gap and pk not in unfillable:
+                worst_gap, worst_pair = gap, pk
             if curr["end"] > active_end:
                 active, active_end = curr, curr["end"]
-        if worst_gap <= 1.75 or worst_pair is None:
-            break
 
-        gap_start, gap_end = worst_pair
-        t_mid = min(gap_start + 1.35, (gap_start + gap_end) * 0.5)
+        if worst_gap <= 1.80 or worst_pair is None:
+            break
+        gap_s, gap_e = worst_pair
+        t_mid = min(gap_s + 1.35, (gap_s + gap_e) * 0.5)
         blk = next((b for b in tl_blocks if float(b.get("start", 0)) - 0.2 <= t_mid <= float(b.get("end", 0)) + 0.2), None)
         if blk is None:
-            # Inter-block silence: pick block containing remaining uncovered speech in [gap_start, gap_end]
-            blk = next(
-                (
-                    b for b in tl_blocks
-                    if float(b.get("end", 0)) > gap_start + 0.25 and float(b.get("start", 0)) < gap_end - 0.25
-                ),
-                None,
-            )
+            blk = next((b for b in tl_blocks if float(b.get("end", 0)) > gap_s + 0.25 and float(b.get("start", 0)) < gap_e - 0.25), None)
             if blk is None:
-                unfillable_gaps.add(worst_pair)
+                unfillable.add(worst_pair)
                 continue
-            t_mid = max(float(blk.get("start", 0)) + 0.05, min(float(blk.get("end", 0)) - 0.1, gap_start + 1.35))
+            t_mid = max(float(blk.get("start", 0)) + 0.05, min(float(blk.get("end", 0)) - 0.1, gap_s + 1.35))
         bid = str(blk.get("id") or "")
-        words = words_map.get(bid, [])
+        words = words_map.get(bid) or []
         if not words:
-            unfillable_gaps.add(worst_pair)
+            unfillable.add(worst_pair)
             continue
         w_idx = min(range(len(words)), key=lambda i: abs(float(words[i]["start"]) - t_mid))
-        babak = int(blk.get("babak") or 1)
-        role = str(blk.get("role") or "")
-        if babak == 1:
-            pool = [r for r in valid_refs if r.startswith("hook:" if role == "hook" else "tax-slot-1:")]
-        elif babak == 3:
-            pane_id = block_pane_map.get(bid)
-            if pane_id == "contrast-summary":
-                pool = [r for r in valid_refs if re.match(r"^rule-sum-\d+-icon-stroke$", r)]
-            elif pane_id == "trap-pane-1":
-                pool = [r for r in valid_refs if r.startswith("trap-pane-1:")]
-            elif pane_id:
-                pool = [r for r in valid_refs if r.startswith(f"{pane_id}-art-")]
-            else:
-                pool = stage_active_targets.get(3, [])
-        elif babak == 4 and role == "memory_anchor":
-            pool = [r for r in valid_refs if r.startswith("anchor:")]
-        elif babak == 4:
-            pool = [r for r in valid_refs if r.startswith("quiz-ctx:")]
-        else:
-            pool = stage_active_targets.get(babak, [])
-        if not pool:
-            unfillable_gaps.add(worst_pair)
-            continue
-        tgt = sorted(pool)[gap_idx % len(pool)]
-        gap_idx += 1
         anc = _phrase_at(words, bid, w_idx, 3)
-        end_anc = _end_span_anchor(words, bid, anc, 1.3)
+        end_anc = _end_span_anchor(words, bid, anc, 1.4)
         sp_new = _resolve_cue_span({"block_id": bid, "anchor": anc, "end_anchor": end_anc}, timeline)
-        if sp_new is None or sp_new[1] <= gap_start + 0.05:
-            unfillable_gaps.add(worst_pair)
+        if sp_new is None or sp_new[1] <= gap_s + 0.05:
+            unfillable.add(worst_pair)
             continue
-        cues.append(_cue(f"c-beat-{bid}-{gap_idx}", bid, babak, "svgPartSpotlight", anc, target=tgt, tone="accent", end_anchor=end_anc))
+
+        st_entry = block_to_stage.get(bid) or stage_entries[-1]
+        win_txt = " ".join(str(w.get("word") or "") for w in words[max(0, w_idx - 2) : min(len(words), w_idx + 5)])
+        gap_seq += 1
+        tgt = _pick_best_focus_target(win_txt, st_entry["focus_targets"], st_entry["text_lookup"], gap_seq)
+        tone = "danger" if "wrong" in tgt else ("correct" if "right" in tgt else "accent")
+        cues.append(_cue(
+            f"c-beat-{bid}-{gap_seq}", bid, int(blk.get("babak") or 1), "vocalHighlight", anc,
+            target=tgt, tone=tone, dimSiblings=True, end_anchor=end_anc,
+        ))
 
     def _sort_key(c: dict[str, Any]) -> tuple[float, int]:
         sp = _resolve_cue_span(c, timeline)
-        return (sp[0] if sp is not None else 1e9, 0 if c.get("op") in ("focusSlot", "charSurgery", "revealQuizOption") else 1)
+        return (sp[0] if sp is not None else 1e9, 0 if c.get("op") in ("writeText", "writeWordSequence", "charSurgery", "revealQuizOption") else 1)
 
     cues.sort(key=_sort_key)
     return cues
+
+
+def _trim_excess_svg_cues(cues: list[dict[str, Any]], max_ratio: float = 0.20) -> list[dict[str, Any]]:
+    """Ensure SVG cues never exceed max_ratio of total cues (drop spotlight first, keep drawSvgStroke)."""
+    total = len(cues)
+    svg_count = sum(1 for c in cues if c.get("op") in V10_SVG_OPS)
+    if total == 0 or (svg_count / total) <= max_ratio:
+        return cues
+    keep: list[dict[str, Any]] = []
+    drop_budget = svg_count - int(total * max_ratio)
+    for c in cues:
+        if drop_budget > 0 and c.get("op") == "svgPartSpotlight":
+            drop_budget -= 1
+            continue
+        keep.append(c)
+    if sum(1 for c in keep if c.get("op") in V10_SVG_OPS) / max(1, len(keep)) > max_ratio:
+        out: list[dict[str, Any]] = []
+        for c in keep:
+            if c.get("op") == "drawSvgStroke" and (sum(1 for x in out if x.get("op") in V10_SVG_OPS) / max(1, len(keep))) >= max_ratio:
+                continue
+            out.append(c)
+        return out
+    return keep
 
 
 def compile_bahasa_v10_scene(
@@ -1297,60 +1550,154 @@ def compile_bahasa_v10_scene(
     spec_ep: dict[str, Any] | None = None,
     blueprint: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Compile output/scripts_json/<id>.json + timeline.json into V10 declarative scene.json."""
+    """Compile scripts_json + timeline.json (+ optional Living Canvas blueprint) into V10 scene.json."""
     tl_blocks = list(timeline.get("blocks") or [])
     blocks_by_id = {str(b["id"]): b for b in tl_blocks if b.get("id")}
     words_map = {str(b["id"]): [dict(w, _block_id=str(b["id"])) for w in (b.get("words") or [])] for b in tl_blocks if b.get("id")}
-    by_ch: dict[int, list[dict[str, Any]]] = {1: [], 2: [], 3: [], 4: []}
-    for b in script_data.get("blocks") or []:
-        m = re.match(r"^b(\d+)_", str(b.get("id") or ""))
-        by_ch.setdefault(int(b.get("babak") or (m.group(1) if m else 1)), []).append(b)
-
-    active_bp = blueprint if blueprint is not None else load_v10_blueprint(episode_id)
-    stage_props = select_stage_props(episode_id, script_data, blueprint=active_bp)
-
     subtes = str(row.get("subtes") or script_data.get("subtes") or "").strip()
     judul = str(row.get("judul_episode") or script_data.get("judul_episode") or episode_id).strip()
     vc = dict(script_data.get("visual_cues") or {})
-    ch1_sub = [b for b in by_ch[1] if b.get("role") == "subconcept"] or by_ch[1][1:2]
-    ch1_end = next((b for b in by_ch[1] if b.get("role") == "chapter_end"), None)
-    hook_blk = next((b for b in by_ch[1] if b.get("role") == "hook"), by_ch[1][0])
 
-    st_pil, cues_pil, pillars, pil_meta = _build_pillars_stage(ch1_sub, ch1_end, words_map, vc, stage_props["stage-02-pillars"])
-    st_hook, cues_hook, hook_meta = _build_hook_stage(hook_blk, str(ch1_sub[0]["id"]), pillars, words_map, vc, judul, stage_props["stage-01-hook"])
-    st_surg, cues_surg, surg_meta = _build_surgery_stage(by_ch[2], words_map, vc, stage_props["stage-03-surgery"])
-    st_con, cues_con, con_meta = _build_contrast_stage(by_ch[3], words_map, vc, stage_props["stage-04-contrast"])
-    sts_q, cues_q, quiz_cfg, qa_meta = _build_quiz_and_anchor(
-        by_ch[4], words_map, vc, row, script_data, subtes, judul,
-        stage_props["stage-05-quiz"], stage_props["stage-06-anchor"],
-    )
-
-    stg = lambda sid, lbl, t, pb, nb: {
-        "id": sid, "type": "stinger", "modul_label": lbl, "title": compact_text(str(t), 42)[0],
-        "enter": {"block": str(pb["id"]), "edge": "end", "offset": 0.15},
-        "exit": {"block": str(nb["id"]), "edge": "start", "offset": -0.35},
-    }
-    stages = [
-        st_hook,
-        st_pil,
-        stg("stinger-b2", "BABAK 02", vc.get("babak_2_title") or "Bedah Kalimat", ch1_end or ch1_sub[-1], by_ch[2][0]),
-        st_surg,
-        stg("stinger-b3", "BABAK 03", vc.get("babak_3_title") or "Radar Jebakan", by_ch[2][-1], by_ch[3][0]),
-        st_con,
-        stg("stinger-b4", "BABAK 04", "04 • Kuis Kilat UTBK", by_ch[3][-1], by_ch[4][0]),
-        *sts_q,
-    ]
-
-    base_cues = [*cues_hook, *cues_pil, *cues_surg, *cues_con, *cues_q]
-    valid_refs, _ = _collect_valid_refs(hook_meta, pil_meta, surg_meta, con_meta, qa_meta)
-    if active_bp and isinstance(active_bp.get("cues"), list) and active_bp["cues"]:
-        all_cues = _integrate_blueprint_cues(
-            active_bp, base_cues, blocks_by_id, words_map, valid_refs, surg_meta, con_meta, qa_meta, timeline,
-        )
+    active_bp = blueprint if (isinstance(blueprint, dict) and isinstance(blueprint.get("stages"), list) and len(blueprint["stages"]) >= 8) else load_v10_blueprint(episode_id)
+    if active_bp:
+        raw_stage_specs = list(active_bp["stages"])
         director_mode = str(active_bp.get("director_mode") or "ai_cdp")
     else:
-        all_cues = _enforce_monotonic_and_cover_gaps(base_cues, blocks_by_id, words_map, timeline, valid_refs)
-        director_mode = "v10_data_driven"
+        raw_stage_specs = _build_generic_living_canvas_stages(episode_id, row, script_data, timeline)
+        director_mode = "v10_living_canvas_fallback"
+
+    # Sort stage specs chronologically by earliest block start time
+    def _first_block_start(st: dict[str, Any]) -> float:
+        bids = [str(b) for b in st.get("block_ids") or [] if str(b) in blocks_by_id]
+        return float(blocks_by_id[bids[0]].get("start") or 0.0) if bids else 1e9
+
+    raw_stage_specs.sort(key=_first_block_start)
+
+    used_prop_ids: set[str] = set()
+    used_actor_ids: set[str] = set()
+    prev_style: str | None = None
+    contract = load_living_canvas_contract()
+    primitives = contract.get("primitives") or {}
+    _, catalog_by_id = load_svg_catalog()
+
+    compiled_entries: list[dict[str, Any]] = []
+    all_cues: list[dict[str, Any]] = []
+    quiz_cfg: dict[str, Any] = {}
+
+    for idx, st in enumerate(raw_stage_specs):
+        prim = str(st.get("primitive") or "concept_deep_dive").strip()
+        if prim not in primitives:
+            prim = "concept_deep_dive"
+        default_aid = str(primitives[prim].get("default_id") or f"lc-{idx+1}")
+        raw_params = dict(st.get("params") or {})
+        aid = _sanitize_actor_id(str(raw_params.get("id") or default_aid), default_aid, used_actor_ids)
+        bids = [str(b) for b in (st.get("block_ids") or []) if str(b) in blocks_by_id]
+        if not bids:
+            continue
+
+        stage_txt = " ".join(
+            [str(raw_params.get("title") or ""), str(raw_params.get("rule") or ""), *(str((blocks_by_id.get(b) or {}).get("text") or "") for b in bids)]
+        )
+        pref_prop = st.get("svg_prop_id") or st.get("svg_prop") or raw_params.get("svg_prop")
+        prop_meta = _pick_unique_svg_prop(episode_id, str(st.get("id") or f"stage-{idx+1}"), prim, pref_prop, stage_txt, used_prop_ids, prev_style)
+        prev_style = str(prop_meta.get("style") or "")
+        svg_parts = list(prop_meta.get("parts") or [])
+
+        norm_params, valid_refs, text_refs = _normalize_stage_params(
+            prim, raw_params, aid, str(prop_meta["id"]), script_data, row, bids, blocks_by_id
+        )
+        if prim == "quiz_live_board":
+            quiz_cfg = {k: norm_params[k] for k in ("variant", "correct", "hide_premise", "phase_badge", "question", "options", "answer_sub") if k in norm_params}
+            quiz_cfg["question_text"] = quiz_cfg.pop("question", "")
+
+        st_id = str(st.get("id") or f"stage-{idx+1:02d}-{prim.split('_')[0]}")
+        babak = int((blocks_by_id.get(bids[0]) or {}).get("babak") or 1)
+        st_cues = _compile_stage_cues(
+            {**st, "id": st_id, "primitive": prim},
+            norm_params,
+            valid_refs,
+            text_refs,
+            svg_parts,
+            blocks_by_id,
+            words_map,
+            timeline,
+            script_data,
+        )
+        all_cues.extend(st_cues)
+        compiled_entries.append({
+            "id": st_id,
+            "primitive": prim,
+            "babak": babak,
+            "block_ids": bids,
+            "badge": str(st.get("badge") or f"BABAK {babak}"),
+            "title": norm_params["title"],
+            "params": norm_params,
+            "focus_targets": _collect_focusable_targets(norm_params, prim, aid),
+            "text_lookup": _build_ref_text_lookup(norm_params, aid),
+        })
+
+    # Build stages[] with clean sequential enter/exit windows + chapter stingers on babak transitions
+    stages_out: list[dict[str, Any]] = []
+    babak_titles = {
+        2: str(vc.get("babak_2_title") or "Bedah Kalimat"),
+        3: str(vc.get("babak_3_title") or "Radar Jebakan"),
+        4: "04 • Kuis Kilat UTBK",
+    }
+    for i, entry in enumerate(compiled_entries):
+        bids = entry["block_ids"]
+        first_bid, last_bid = bids[0], bids[-1]
+        is_first = i == 0
+        is_last = i == len(compiled_entries) - 1
+        next_entry = compiled_entries[i + 1] if not is_last else None
+
+        enter_anc: Any = 0.0 if is_first else {"block": first_bid, "edge": "start", "offset": -0.22}
+        if is_last or entry["primitive"] == "anchor_recap_board":
+            exit_anc: Any = None
+        elif next_entry and next_entry["babak"] > entry["babak"]:
+            exit_anc = {"block": last_bid, "edge": "end", "offset": 0.15}
+        elif next_entry:
+            exit_anc = {"block": next_entry["block_ids"][0], "edge": "start", "offset": -0.25}
+        else:
+            exit_anc = {"block": last_bid, "edge": "end", "offset": 0.15}
+
+        stage_obj: dict[str, Any] = {
+            "id": entry["id"],
+            "block_id": first_bid,
+            "title": entry["title"],
+            "badge": entry["badge"],
+            "enter": enter_anc,
+            "exit": exit_anc,
+            "layout": {"preset": "living_canvas"},
+            "actors": [{"type": entry["primitive"], "params": entry["params"]}],
+        }
+        if entry["primitive"] == "anchor_recap_board":
+            stage_obj["hide_top_badge"] = True
+        stages_out.append(stage_obj)
+
+        if next_entry and next_entry["babak"] > entry["babak"]:
+            nb = next_entry["babak"]
+            stages_out.append({
+                "id": f"stinger-b{nb}",
+                "type": "stinger",
+                "modul_label": f"BABAK 0{nb}",
+                "title": compact_text(babak_titles.get(nb, next_entry["title"]), 42)[0],
+                "enter": {"block": last_bid, "edge": "end", "offset": 0.15},
+                "exit": {"block": next_entry["block_ids"][0], "edge": "start", "offset": -0.35},
+            })
+
+    all_cues = _fill_coverage_and_gaps(all_cues, compiled_entries, blocks_by_id, words_map, timeline)
+    all_cues = _trim_excess_svg_cues(all_cues, max_ratio=0.20)
+
+    # Final contract filter: guarantee 0 targets outside living_canvas_contract.json
+    _, contract_patterns = collect_living_canvas_target_patterns(stages_out, catalog_by_id)
+    cleaned_cues: list[dict[str, Any]] = []
+    for c in all_cues:
+        op = str(c.get("op") or "")
+        if op not in ("revealQuizOption", "revealQuizAnswer"):
+            tgt = c.get("target")
+            if isinstance(tgt, str) and not is_valid_living_canvas_target(tgt, contract_patterns):
+                continue
+        cleaned_cues.append(c)
 
     comp_code = str(row.get("companion_sheet") or script_data.get("companion_sheet") or "NONE").strip()
     comp_tbl = next(
@@ -1361,8 +1708,10 @@ def compile_bahasa_v10_scene(
         ),
         None,
     )
+
     scene: dict[str, Any] = {
         "schema_version": "10.0",
+        "preset": "living_canvas",
         "episode_id": episode_id,
         "subbab_id": row.get("subbab_id") or episode_id,
         "subtes": subtes,
@@ -1376,8 +1725,8 @@ def compile_bahasa_v10_scene(
         "badge_text": f"{subtes} • {compact_text(judul.split('(')[0].strip(), 24)[0]}",
         "quiz_pause": timeline.get("quiz_pause"),
         "quiz": quiz_cfg,
-        "stages": stages,
-        "cues": all_cues,
+        "stages": stages_out,
+        "cues": cleaned_cues,
     }
     if comp_tbl is not None:
         scene["companion_reference_table"] = comp_tbl

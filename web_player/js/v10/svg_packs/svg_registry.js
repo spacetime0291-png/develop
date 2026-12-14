@@ -199,7 +199,10 @@
       svgNode.querySelectorAll("[data-part]").forEach((partEl) => {
         const partName = partEl.getAttribute("data-part");
         if (!partName) return;
-        if (prefix) refsById[`${prefix}:${partName}`] = partEl;
+        if (prefix) {
+          refsById[`${prefix}:${partName}`] = partEl;
+          refsById[`${prefix}-svg:${partName}`] = partEl;
+        }
         const shortKey = `part-${partName}`;
         if (!refsById[shortKey]) refsById[shortKey] = partEl;
         if (!partEl.getAttribute("data-cue-id")) {

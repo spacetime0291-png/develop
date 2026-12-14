@@ -2571,7 +2571,7 @@ def build_scene_for_episode(
     spec_ep = _load_episode_spec(row)
     tipe_materi = str(row.get("tipe_materi") or script_data.get("tipe_materi") or "").strip().upper()
     if use_v10 or (tipe_materi in ("T07", "T08") and not legacy_v7):
-        blueprint = director_plan if (isinstance(director_plan, dict) and director_plan.get("stage_props")) else load_v10_blueprint(episode_id)
+        blueprint = director_plan if (isinstance(director_plan, dict) and (director_plan.get("stages") or director_plan.get("stage_props"))) else load_v10_blueprint(episode_id)
         raw_v10 = compile_bahasa_v10_scene(episode_id, row, script_data, timeline, spec_ep=spec_ep, blueprint=blueprint)
         raw_v10["preview_only"] = preview_only
         ok_v10, v10_errors, v10_metrics = validate_v10_scene(raw_v10, timeline)
