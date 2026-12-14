@@ -7,10 +7,29 @@
   "use strict";
 
   const SUPPORTED_OPS = [
-    "writeText", "writeWordSequence", "drawSvgStroke", "vocalHighlight",
-    "svgPartSpotlight", "charSurgery", "strikethrough", "focusSlot",
-    "dimSiblings", "revealQuizOption", "revealQuizAnswer", "showAnchor",
+    "writeText", "writeWordSequence", "drawSvgStroke", "vocalHighlight", "focusItem",
+    "svgPartSpotlight", "charSurgery", "wordTransform", "strikethrough", "focusSlot",
+    "dimSiblings", "markRowStatus", "revealQuizOption", "revealQuizAnswer", "showAnchor",
   ];
+
+  const OP_CATEGORY = {
+    writeText: "write",
+    writeWordSequence: "write",
+    vocalHighlight: "highlight",
+    focusItem: "highlight",
+    focusSlot: "highlight",
+    dimSiblings: "highlight",
+    markRowStatus: "highlight",
+    charSurgery: "surgery",
+    wordTransform: "surgery",
+    strikethrough: "surgery",
+    drawSvgStroke: "svg",
+    svgPartSpotlight: "svg",
+  };
+
+  function classifyCueOp(op) {
+    return OP_CATEGORY[op] || "other";
+  }
 
   function resolveOne(opCtx, ref) {
     if (!ref) return null;
@@ -109,12 +128,34 @@
   function markPaneRevealed(opCtx, paneEl, tAt) {
     if (!paneEl || !opCtx.masterTl) return;
     if (!opCtx.revealedPanes) opCtx.revealedPanes = new WeakMap();
+    if (!opCtx.revealedPaneTweens) opCtx.revealedPaneTweens = new WeakMap();
     const prev = opCtx.revealedPanes.get(paneEl);
     const revealAt = Math.max(0, Number(tAt ?? 0));
     if (prev === undefined || revealAt < prev) {
+      const oldTw = opCtx.revealedPaneTweens.get(paneEl);
+      if (oldTw && typeof oldTw.kill === "function") oldTw.kill();
       opCtx.revealedPanes.set(paneEl, revealAt);
-      opCtx.masterTl.to(paneEl, { autoAlpha: 1, x: 0, y: 0, duration: 0.26, ease: "power2.out" }, revealAt);
+      const tw = opCtx.masterTl.to(
+        paneEl,
+        { autoAlpha: 1, x: 0, y: 0, duration: 0.24, ease: "power2.out", immediateRender: false },
+        revealAt
+      );
+      opCtx.revealedPaneTweens.set(paneEl, tw);
     }
+  }
+
+  function needsReveal(node) {
+    if (!node || !node.classList) return isHiddenAtRest(node);
+    if (
+      node.classList.contains("sp-v10-reveal-row") ||
+      node.classList.contains("sp-v10-card") ||
+      node.classList.contains("sp-v10-step") ||
+      node.classList.contains("sp-v10-pane") ||
+      node.hasAttribute("data-init-hidden")
+    ) {
+      return isHiddenAtRest(node) || node.hasAttribute("data-init-hidden");
+    }
+    return isHiddenAtRest(node);
   }
 
   function ensureAncestorsVisible(opCtx, el, tAt) {
@@ -127,9 +168,9 @@
       if (cur.classList?.contains("sp-reserved-slot")) {
         if (!opCtx.revealedSlots.has(cur)) {
           opCtx.revealedSlots.add(cur);
-          opCtx.masterTl.to(cur, { autoAlpha: 1, y: 0, duration: 0.28, ease: "power2.out" }, revealAt);
+          opCtx.masterTl.to(cur, { autoAlpha: 1, y: 0, duration: 0.26, ease: "power2.out", immediateRender: false }, revealAt);
         }
-      } else if (isHiddenAtRest(cur)) {
+      } else if (needsReveal(cur)) {
         markPaneRevealed(opCtx, cur, revealAt);
       }
       cur = cur.parentElement;
@@ -150,15 +191,103 @@
     opCtx.tickRanges.push({ kind: "class", el, className, start, end, groupKey });
   }
 
+  function resolveFocusSiblings(opCtx, el, dimGroup) {
+    if (!el) return { sibs: [], groupKey: "focus-default" };
+    const stageEl = el.closest?.(".sp-v10-stage") || opCtx.ctx?.activeZone || document;
+    const stageId = stageEl?.id || stageEl?.getAttribute?.("data-stage-id") || "stage";
+    let groupNodes = [];
+    let groupId = "parent";
+
+    if (typeof dimGroup === "string" && dimGroup.trim()) {
+      const sel = dimGroup.trim();
+      groupNodes = Array.from(stageEl.querySelectorAll(sel));
+      if (groupNodes.length === 0 && opCtx.ctx?.activeZone) {
+        groupNodes = Array.from(opCtx.ctx.activeZone.querySelectorAll(sel));
+      }
+      groupId = `sel:${sel}`;
+    } else {
+      const groupContainer = el.closest?.("[data-focus-group]") || el.parentElement;
+      if (groupContainer) {
+        const direct = Array.from(groupContainer.children || []).filter((c) => c.classList?.contains("sp-v10-focusable"));
+        groupNodes = direct.length > 0 ? direct : Array.from(groupContainer.querySelectorAll(".sp-v10-focusable"));
+        groupId = groupContainer.getAttribute?.("data-focus-group") || groupContainer.id || "parent";
+      }
+    }
+    const sibs = groupNodes.filter((n) => n && n !== el && !n.contains(el) && !el.contains(n));
+    return { sibs, groupKey: `${stageId}::${groupId}` };
+  }
+
+  function isFocusableContainer(el) {
+    if (!el || !el.classList) return false;
+    return (
+      el.classList.contains("sp-v10-focusable") ||
+      el.classList.contains("sp-v10-card") ||
+      el.classList.contains("sp-v10-reveal-row") ||
+      el.classList.contains("sp-v10-step") ||
+      el.classList.contains("v10-card")
+    );
+  }
+
+  function toneToActiveClass(tone) {
+    if (tone === "correct" || tone === "right") return "is-active-correct";
+    if (tone === "danger" || tone === "wrong") return "is-active-danger";
+    return "is-active-accent";
+  }
+
+  function applyFocusAndDim(opCtx, el, tStart, endT, opts = {}) {
+    if (!el) return;
+    const { sibs, groupKey } = resolveFocusSiblings(opCtx, el, opts.dimGroup);
+    const activeCls = toneToActiveClass(opts.tone);
+    const dimSibs = opts.dimSiblings !== false && sibs.length > 0;
+    const finalEnd = endT !== null && endT !== undefined && endT > tStart ? endT : tStart + 1.1;
+    const keepEnd = opts.keep ? null : finalEnd;
+
+    if (keepEnd === null) {
+      opCtx.tickRanges.forEach((r) => {
+        if (r.kind === "focus" && r.groupKey === groupKey && r.end === null && tStart > r.start) r.end = tStart;
+      });
+    } else {
+      opCtx.tickRanges.forEach((r) => {
+        if (r.kind === "focus" && r.groupKey === groupKey && r.end !== null && r.end > tStart && r.start < tStart) {
+          r.end = tStart;
+        }
+      });
+    }
+
+    opCtx.tickRanges.push({
+      kind: "focus",
+      el,
+      sibs: dimSibs ? sibs : [],
+      activeClass: activeCls,
+      start: tStart,
+      end: keepEnd,
+      groupKey,
+    });
+  }
+
   function opWriteText(opCtx, cue, tStart, tEnd) {
+    const hlOnWrite = Boolean(cue.highlightOnWrite ?? cue.highlight_on_write);
     resolveTargetsWithDiag(opCtx, cue.targets || cue.target, cue, tStart).forEach((el) => {
       ensureAncestorsVisible(opCtx, el, tStart);
+      if (el.hasAttribute?.("data-pair-right") && el.previousElementSibling?.classList?.contains("sp-v10-pair-arrow") && isHiddenAtRest(el.previousElementSibling)) {
+        opCtx.masterTl.to(el.previousElementSibling, { autoAlpha: 1, scaleX: 1, duration: 0.2, ease: "power2.out", immediateRender: false }, Math.max(0, tStart - 0.08));
+      }
       const dur = cue.duration ?? (tEnd && tEnd > tStart ? Math.min(1.6, Math.max(0.32, tEnd - tStart)) : undefined);
       const built = opCtx.WK.writeText(opCtx.masterTl, el, tStart, {
         ...(cue.text !== undefined ? { text: cue.text } : {}),
         ...(dur !== undefined ? { duration: dur } : {}),
         ...(cue.highlight_words || cue.highlightWords ? { highlightWords: cue.highlight_words || cue.highlightWords } : {}),
       });
+      if (hlOnWrite) {
+        const calcDur = dur ?? Math.min(1.6, Math.max(0.32, Math.max(1, built.length) * 0.14));
+        const endT = tEnd && tEnd > tStart ? tEnd : tStart + calcDur + 0.18;
+        const focusEl = el.closest?.(".sp-v10-focusable") || el.closest?.(".sp-v10-card, .sp-v10-reveal-row, .sp-v10-step") || el;
+        applyFocusAndDim(opCtx, focusEl, tStart, endT, {
+          tone: cue.tone || "accent",
+          dimSiblings: cue.dimSiblings ?? cue.dim_siblings ?? true,
+          dimGroup: cue.dimGroup || cue.dim_group,
+        });
+      }
       recordWriteCue(opCtx, cue, el, tStart, { words: built.length });
     });
   }
@@ -177,7 +306,7 @@
       const wDur = Math.max(0.16, Math.min(0.45, Number(it.end ?? wStart + 0.25) - Number(it.start ?? wStart) + 0.12));
       if (node.classList?.contains("sp-v10-surg-slot")) {
         if (typeof gsap !== "undefined") gsap.set(node, { autoAlpha: 0 });
-        masterTl.to(node, { autoAlpha: 1, duration: 0.25, ease: "power2.out" }, wStart);
+        masterTl.to(node, { autoAlpha: 1, duration: 0.25, ease: "power2.out", immediateRender: false }, wStart);
         return;
       }
       const inner = node.querySelector?.(".sp-ink-glyphs");
@@ -212,7 +341,14 @@
     if (Array.isArray(cue.items) && cue.items.length > 0 && typeof cue.items[0].start === "number") {
       items = cue.items;
     } else {
-      const phrase = cue.phrase || (Array.isArray(cue.items) ? cue.items.map((i) => i.text || i.word).join(" ") : target.textContent || "");
+      const extractSurgeryPhrase = () => Array.from(target.children)
+        .map((ch) => {
+          if (ch.classList?.contains("sp-v10-surg-slot")) return ch.querySelector?.(".sp-v10-surg-bad")?.textContent || "";
+          return ch.querySelector?.(".sp-ink-glyphs")?.textContent || ch.textContent || "";
+        })
+        .filter(Boolean)
+        .join(" ");
+      const phrase = cue.phrase || (Array.isArray(cue.items) ? cue.items.map((i) => i.text || i.word).join(" ") : (target.querySelector?.(".sp-v10-surg-slot") ? extractSurgeryPhrase() : target.textContent || ""));
       const rawWords = Array.isArray(cue.items) && cue.items.length > 0
         ? cue.items
         : String(phrase).trim().split(/\s+/).filter(Boolean).map((w) => ({ text: w }));
@@ -243,6 +379,20 @@
       : tStart;
     ensureAncestorsVisible(opCtx, target, firstClipAt);
     const built = opCtx.WK.writeWordSequence(opCtx.masterTl, target, items, { leadSec });
+    built.forEach((b) => {
+      if (b?.item?.id && b.wrap) opCtx.refsById[b.item.id] = b.wrap;
+    });
+    if (cue.highlightOnWrite || cue.highlight_on_write) {
+      const lastEnd = items.length > 0
+        ? Math.max(...items.map((it) => Number(it.end ?? it.start ?? tStart)))
+        : tStart + 0.8;
+      const focusEl = target.closest?.(".sp-v10-focusable") || target.closest?.(".sp-v10-card, .sp-v10-reveal-row, .sp-v10-step") || target;
+      applyFocusAndDim(opCtx, focusEl, firstClipAt, Math.max(firstClipAt + 0.35, lastEnd + 0.18), {
+        tone: cue.tone || "accent",
+        dimSiblings: cue.dimSiblings ?? cue.dim_siblings ?? true,
+        dimGroup: cue.dimGroup || cue.dim_group,
+      });
+    }
     recordWriteCue(opCtx, cue, target, firstClipAt, { items: built.length });
   }
 
@@ -280,8 +430,10 @@
   }
 
   function opVocalHighlight(opCtx, cue, tStart, tEnd) {
-    const endT = tEnd !== null && tEnd > tStart ? tEnd : tStart + Number(cue.duration ?? 0.8);
+    const endT = tEnd !== null && tEnd > tStart ? tEnd : tStart + Number(cue.duration ?? 0.9);
     const fadeAfter = Boolean(cue.fade_after ?? cue.fadeAfter);
+    const dimOpt = cue.dimSiblings ?? cue.dim_siblings;
+    const dimGroup = cue.dimGroup || cue.dim_group || null;
     resolveTargetsWithDiag(opCtx, cue.targets || cue.target, cue, tStart).forEach((el) => {
       ensureAncestorsVisible(opCtx, el, tStart);
       const isSvg = typeof SVGElement !== "undefined" && el instanceof SVGElement;
@@ -297,11 +449,31 @@
         }
         return;
       }
-      opCtx.WK.vocalHighlight(opCtx.masterTl, el, tStart, endT, {
+
+      const containerMode = isFocusableContainer(el);
+      const shouldDim = dimOpt !== undefined ? Boolean(dimOpt) : containerMode;
+      const sweepEl = containerMode ? (el.querySelector?.(".sp-v10-focus-sweep") || el) : el;
+      opCtx.WK.vocalHighlight(opCtx.masterTl, sweepEl, tStart, endT, {
         tone: cue.tone,
         fadeAfter,
       });
+
+      if (containerMode || shouldDim) {
+        applyFocusAndDim(opCtx, el, tStart, endT, {
+          tone: cue.tone,
+          dimSiblings: shouldDim,
+          dimGroup,
+          keep: Boolean(cue.keep),
+        });
+      }
     });
+  }
+
+  function opFocusItem(opCtx, cue, tStart, tEnd) {
+    return opVocalHighlight(opCtx, {
+      ...cue,
+      dimSiblings: cue.dimSiblings ?? cue.dim_siblings ?? true,
+    }, tStart, tEnd);
   }
 
   function opSvgPartSpotlight(opCtx, cue, tStart, tEnd) {
@@ -406,6 +578,141 @@
         autoAlpha: 1, maxWidth: Number(cue.good_max_width ?? 280),
         paddingLeft: 10, paddingRight: 10, borderWidth: 1.5, duration: 0.35, ease: "power3.out",
       }, tFix);
+    }
+    const reasonEl = (cue.reason_target ? resolveOne(opCtx, cue.reason_target) : null)
+      || bundle.reason
+      || (bundle.slot.id ? resolveOne(opCtx, `${bundle.slot.id}-reason`) : null);
+    if (reasonEl) {
+      ensureAncestorsVisible(opCtx, reasonEl, tFix + 0.06);
+      masterTl.to(reasonEl, { autoAlpha: 1, y: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, tFix + 0.06);
+      if (cue.reason_text !== undefined || isHiddenAtRest(reasonEl)) {
+        const builtReason = opCtx.WK.writeText(masterTl, reasonEl, tFix + 0.08, {
+          ...(cue.reason_text !== undefined ? { text: cue.reason_text } : {}),
+          duration: 0.42,
+        });
+        recordWriteCue(opCtx, cue, reasonEl, tFix + 0.08, { words: builtReason.length, role: "surgery_reason" });
+      }
+    }
+    const summaryEl = cue.summary_target ? resolveOne(opCtx, cue.summary_target) : null;
+    if (summaryEl) {
+      ensureAncestorsVisible(opCtx, summaryEl, tFix + 0.1);
+      masterTl.to(summaryEl, { autoAlpha: 1, y: 0, duration: 0.26, ease: "power2.out", immediateRender: false }, tFix + 0.1);
+    }
+  }
+
+  function opWordTransform(opCtx, cue, tStart, tEnd) {
+    const { masterTl, WK } = opCtx;
+    const root = resolveOne(opCtx, cue.target);
+    if (!root && !cue.wrong_target && !cue.right_target) {
+      recordMissing(opCtx, cue, cue.target, tStart);
+      return;
+    }
+    if (root) ensureAncestorsVisible(opCtx, root, tStart);
+    const rid = root?.getAttribute?.("data-cue-id") || root?.id || "";
+    const wrongEl = resolveOne(opCtx, cue.wrong_target) || root?.querySelector?.("[data-role='wrong']") || (rid ? resolveOne(opCtx, `${rid}-wrong`) : null);
+    const strikeEl = resolveOne(opCtx, cue.strike_target)
+      || wrongEl?.querySelector?.(".sp-v10-surg-strike, .sp-v10-word-strike")
+      || (rid ? resolveOne(opCtx, `${rid}-strike`) : null);
+    const arrowEl = resolveOne(opCtx, cue.arrow_target) || root?.querySelector?.("[data-role='arrow']") || (rid ? resolveOne(opCtx, `${rid}-arrow`) : null);
+    const rightEl = resolveOne(opCtx, cue.right_target) || root?.querySelector?.("[data-role='right']") || (rid ? resolveOne(opCtx, `${rid}-right`) : null);
+    const reasonEl = resolveOne(opCtx, cue.reason_target) || root?.querySelector?.("[data-role='reason']") || (rid ? resolveOne(opCtx, `${rid}-reason`) : null);
+
+    if (wrongEl) {
+      ensureAncestorsVisible(opCtx, wrongEl, tStart);
+      masterTl.to(wrongEl, { autoAlpha: 1, y: 0, duration: 0.2, immediateRender: false }, tStart);
+      const wrongTxt = wrongEl.querySelector?.(".sp-v10-word-txt") || wrongEl;
+      if (cue.write_wrong !== false && (cue.wrong_text !== undefined || isHiddenAtRest(wrongEl))) {
+        const builtW = WK.writeText(masterTl, wrongTxt, tStart, {
+          ...(cue.wrong_text !== undefined ? { text: cue.wrong_text } : {}),
+          duration: Number(cue.wrong_duration ?? 0.28),
+        });
+        if (strikeEl && !wrongTxt.contains(strikeEl) && !wrongEl.contains(strikeEl)) wrongEl.appendChild(strikeEl);
+        recordWriteCue(opCtx, cue, wrongEl, tStart, { words: builtW.length, role: "transform_wrong" });
+      }
+    }
+
+    const tStrike = tStart + Number(cue.strike_delay ?? 0.24);
+    const tArrow = tStart + Number(cue.arrow_delay ?? 0.42);
+    const tRight = tStart + Number(cue.right_delay ?? 0.54);
+    const tReason = tStart + Number(cue.reason_delay ?? (tEnd && tEnd > tStart + 0.7 ? Math.max(0.7, tEnd - tStart - 0.35) : 0.78));
+
+    if (strikeEl) {
+      masterTl.to(strikeEl, { scaleX: 1, duration: 0.24, ease: "power2.out", immediateRender: false }, tStrike);
+    }
+    if (wrongEl) {
+      masterTl.to(wrongEl, { opacity: 0.55, duration: 0.2, immediateRender: false }, tRight);
+    }
+    if (arrowEl) {
+      ensureAncestorsVisible(opCtx, arrowEl, tArrow);
+      masterTl.to(arrowEl, { autoAlpha: 1, scaleX: 1, duration: 0.22, ease: "power2.out", immediateRender: false }, tArrow);
+    }
+    if (rightEl) {
+      ensureAncestorsVisible(opCtx, rightEl, tRight);
+      masterTl.to(rightEl, { autoAlpha: 1, y: 0, duration: 0.2, immediateRender: false }, tRight);
+      const rightTxt = rightEl.querySelector?.(".sp-v10-word-txt") || rightEl;
+      const builtR = WK.writeText(masterTl, rightTxt, tRight, {
+        ...(cue.right_text !== undefined ? { text: cue.right_text } : {}),
+        duration: Number(cue.right_duration ?? 0.36),
+      });
+      recordWriteCue(opCtx, cue, rightEl, tRight, { words: builtR.length, role: "transform_right" });
+    }
+    if (reasonEl) {
+      ensureAncestorsVisible(opCtx, reasonEl, tReason);
+      masterTl.to(reasonEl, { autoAlpha: 1, y: 0, duration: 0.22, ease: "power2.out", immediateRender: false }, tReason);
+      const builtNote = WK.writeText(masterTl, reasonEl, tReason + 0.02, {
+        ...(cue.reason_text !== undefined ? { text: cue.reason_text } : {}),
+        duration: Number(cue.reason_duration ?? 0.45),
+      });
+      recordWriteCue(opCtx, cue, reasonEl, tReason + 0.02, { words: builtNote.length, role: "transform_reason" });
+    }
+  }
+
+  function opMarkRowStatus(opCtx, cue, tStart, tEnd) {
+    const rowEl = resolveOne(opCtx, cue.target);
+    if (!rowEl) {
+      recordMissing(opCtx, cue, cue.target, tStart);
+      return;
+    }
+    ensureAncestorsVisible(opCtx, rowEl, tStart);
+    const rawStatus = String(cue.status || cue.state || "active").toLowerCase();
+    const status = rawStatus === "danger" ? "wrong" : rawStatus;
+    const rowId = rowEl.getAttribute?.("data-cue-id") || rowEl.id || `row-${tStart}`;
+    const rowCls = status === "correct" ? "is-row-correct" : status === "wrong" ? "is-row-wrong" : "is-row-active";
+    const activeCls = status === "correct" ? "is-active-correct" : status === "wrong" ? "is-active-danger" : "is-active-accent";
+    const keepEnd = cue.end_anchor || cue.duration ? tEnd : null;
+
+    addClassRange(opCtx, rowEl, rowCls, tStart, keepEnd, `${rowId}:status`);
+    addClassRange(opCtx, rowEl, activeCls, tStart, keepEnd, `${rowId}:active`);
+
+    const badgeEl = resolveOne(opCtx, cue.badge_target)
+      || rowEl.querySelector?.("[data-role='status'], .sp-v10-row-status, .sp-v10-quiz-status")
+      || (rowId ? resolveOne(opCtx, `${rowId}-status`) : null);
+    if (badgeEl) {
+      ensureAncestorsVisible(opCtx, badgeEl, tStart);
+      opCtx.masterTl.to(badgeEl, { autoAlpha: 1, scale: 1, duration: 0.24, ease: "back.out(1.5)", immediateRender: false }, tStart);
+      const bCls = status === "correct" ? "is-correct" : status === "wrong" ? "is-danger" : "is-accent";
+      addClassRange(opCtx, badgeEl, bCls, tStart, keepEnd, `${rowId}:badge-tone`);
+      const nextText = cue.badge_text ?? cue.status_text ?? cue.text;
+      if (nextText !== undefined) {
+        opCtx.tickRanges.push({
+          kind: "text",
+          el: badgeEl,
+          nextText: String(nextText),
+          origText: badgeEl.textContent,
+          start: tStart,
+          end: keepEnd,
+        });
+      }
+    }
+
+    if (cue.dim_siblings || cue.dimSiblings) {
+      const endFocus = tEnd && tEnd > tStart ? tEnd : tStart + Number(cue.duration ?? 1.2);
+      applyFocusAndDim(opCtx, rowEl, tStart, endFocus, {
+        tone: status === "wrong" ? "danger" : status === "correct" ? "correct" : "accent",
+        dimSiblings: true,
+        dimGroup: cue.dim_group || cue.dimGroup,
+        keep: Boolean(cue.keep),
+      });
     }
   }
 
@@ -585,8 +892,9 @@
 
   const DISPATCH = {
     writeText: opWriteText, writeWordSequence: opWriteWordSequence, drawSvgStroke: opDrawSvgStroke,
-    vocalHighlight: opVocalHighlight, svgPartSpotlight: opSvgPartSpotlight, charSurgery: opCharSurgery,
-    strikethrough: opStrikethrough, focusSlot: opFocusSlot, dimSiblings: opDimSiblings,
+    vocalHighlight: opVocalHighlight, focusItem: opFocusItem, svgPartSpotlight: opSvgPartSpotlight,
+    charSurgery: opCharSurgery, wordTransform: opWordTransform, strikethrough: opStrikethrough,
+    focusSlot: opFocusSlot, dimSiblings: opDimSiblings, markRowStatus: opMarkRowStatus,
     revealQuizOption: opRevealQuizOption, revealQuizAnswer: opRevealQuizAnswer, showAnchor: opShowAnchor,
   };
 
@@ -594,10 +902,14 @@
     if (!cue || !cue.op) return;
     const fn = DISPATCH[cue.op];
     if (typeof fn !== "function") return console.warn(`[V10Ops] Unknown cue op: '${cue.op}'`);
+    if (opCtx?.diagnostics?.cueBreakdown) {
+      const cat = classifyCueOp(cue.op);
+      opCtx.diagnostics.cueBreakdown[cat] = (opCtx.diagnostics.cueBreakdown[cat] || 0) + 1;
+    }
     const tStart = Number(cue.start ?? 0);
     const tEnd = cue.end !== undefined && cue.end !== null ? Number(cue.end) : null;
     fn(opCtx, cue, tStart, tEnd);
   }
 
-  window.SkolAceV10Ops = { SUPPORTED_OPS, executeCueOp, resolveOne, resolveTargets };
+  window.SkolAceV10Ops = { SUPPORTED_OPS, classifyCueOp, executeCueOp, resolveOne, resolveTargets };
 })();
