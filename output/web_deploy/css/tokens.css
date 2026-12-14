@@ -1,0 +1,132 @@
+/* SkolAce Official 4-Theme Design Tokens
+ * Switchable dynamically via <html data-theme="light|dark|velvet|prism">
+ * or <div class="skolace-player" data-theme="...">.
+ * ZERO hardcoded colors in SVG scenes — every fill/stroke consumes var(--v-*).
+ * 4-step brightness ladder: light (~98%) -> prism (~76%) -> velvet (~31%) -> dark (~9%).
+ */
+
+:root,
+[data-theme="light"],
+.skolace-player[data-theme="light"] {
+  --page-bg: #fdfbf7;
+  --v-bg: #fdfbf7;
+  --v-fs-backdrop: #e9e4da;
+  --v-surface: #ffffff;
+  --v-surface-alt: #f3efe6;
+  --v-border: #e2ddd5;
+  --v-ink: #0f172a;
+  --v-muted: #64748b;
+  --v-accent: #4f46e5;
+  --v-accent-glow: #6366f1;
+  --v-accent-soft: #e0e7ff;
+  --v-correct: #15803d;
+  --v-correct-bg: #dcfce7;
+  --v-danger: #dc2626;
+  --v-danger-bg: #fee2e2;
+  --v-mark-bg: #fef08a;
+  --v-mark-ink: #0f172a;
+  --v-neon-glow: none;
+  --v-card-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+
+  /* Derived UI & Subtitle tokens */
+  --ui-bar-bg: rgba(255, 255, 255, 0.94);
+  --ui-track-bg: rgba(15, 23, 42, 0.11);
+  --ui-btn-hover: rgba(79, 70, 229, 0.10);
+  --v-grid-dot: rgba(15, 23, 42, 0.07);
+  --v-sub-bg: rgba(15, 23, 42, 0.86);
+  --v-sub-ink: #fdfbf7;
+  --v-sub-active: #fde047;
+}
+
+[data-theme="dark"],
+.skolace-player[data-theme="dark"] {
+  --page-bg: linear-gradient(180deg, #070913 0%, #0d1326 100%);
+  --v-bg: radial-gradient(circle at 50% 35%, #121c38 0%, #0b1120 75%);
+  --v-fs-backdrop: #070913;
+  --v-surface: #121c35;
+  --v-surface-alt: #182544;
+  --v-border: rgba(148, 163, 184, 0.22);
+  --v-ink: #edf2fa;
+  --v-muted: #94a3b8;
+  --v-accent: #38bdf8;
+  --v-accent-glow: #00f2fe;
+  --v-accent-soft: rgba(0, 242, 254, 0.12);
+  --v-correct: #34d399;
+  --v-correct-bg: rgba(52, 211, 153, 0.14);
+  --v-danger: #fb7185;
+  --v-danger-bg: rgba(251, 113, 133, 0.14);
+  --v-mark-bg: rgba(251, 191, 36, 0.20);
+  --v-mark-ink: #fde047;
+  --v-neon-glow: drop-shadow(0 0 12px rgba(0, 242, 254, 0.55));
+  --v-card-shadow: 0 12px 32px rgba(0, 0, 0, 0.40);
+
+  --ui-bar-bg: rgba(18, 28, 53, 0.94);
+  --ui-track-bg: rgba(148, 163, 184, 0.22);
+  --ui-btn-hover: rgba(56, 189, 248, 0.14);
+  --v-grid-dot: rgba(148, 163, 184, 0.10);
+  --v-sub-bg: rgba(7, 9, 19, 0.88);
+  --v-sub-ink: #edf2fa;
+  --v-sub-active: #38bdf8;
+}
+
+[data-theme="velvet"],
+.skolace-player[data-theme="velvet"] {
+  --page-bg: linear-gradient(180deg, #4B2B49 0%, #583354 52%, #442642 100%);
+  --v-bg: radial-gradient(circle at 50% 35%, #6E4165 0%, #5A3352 78%);
+  --v-fs-backdrop: #3F233B;
+  --v-surface: #643B5A;
+  --v-surface-alt: #754769;
+  --v-border: rgba(252, 200, 186, 0.45);
+  --v-ink: #FFF7F8;
+  --v-muted: #EED4DC;
+  --v-accent: #FBD06A;
+  --v-accent-glow: #FFB299;
+  --v-accent-soft: rgba(251, 208, 106, 0.22);
+  --v-correct: #7BF5A8;
+  --v-correct-bg: rgba(123, 245, 168, 0.20);
+  --v-danger: #FF7E96;
+  --v-danger-bg: rgba(255, 126, 150, 0.24);
+  --v-mark-bg: rgba(251, 208, 106, 0.30);
+  --v-mark-ink: #FFF3C4;
+  --v-neon-glow: drop-shadow(0 0 12px rgba(255, 178, 153, 0.45));
+  --v-card-shadow: 0 12px 28px rgba(32, 14, 30, 0.34);
+
+  --ui-bar-bg: rgba(100, 59, 90, 0.94);
+  --ui-track-bg: rgba(252, 200, 186, 0.24);
+  --ui-btn-hover: rgba(251, 208, 106, 0.20);
+  --v-grid-dot: rgba(252, 200, 186, 0.11);
+  --v-sub-bg: rgba(45, 22, 43, 0.88);
+  --v-sub-ink: #FFF7F8;
+  --v-sub-active: #FBD06A;
+}
+
+[data-theme="prism"],
+.skolace-player[data-theme="prism"] {
+  --page-bg: linear-gradient(155deg, #9BB6CA 0%, #A1BEBC 50%, #A2B2CB 100%);
+  --v-bg: linear-gradient(155deg, #ADC6D7 0%, #B1D0CB 52%, #AEC0DA 100%);
+  --v-fs-backdrop: #96B2C7;
+  --v-surface: #C2D6E4;
+  --v-surface-alt: #9CB8CE;
+  --v-border: #7A9EBA;
+  --v-ink: #091321;
+  --v-muted: #243A4E;
+  --v-accent: #1E40AF;
+  --v-accent-glow: #0F766E;
+  --v-accent-soft: rgba(30, 64, 175, 0.14);
+  --v-correct: #065F46;
+  --v-correct-bg: #9AD9C2;
+  --v-danger: #991B1B;
+  --v-danger-bg: #E5B4BA;
+  --v-mark-bg: #E4C55A;
+  --v-mark-ink: #091321;
+  --v-neon-glow: none;
+  --v-card-shadow: 0 10px 24px rgba(9, 19, 33, 0.14);
+
+  --ui-bar-bg: rgba(194, 214, 228, 0.94);
+  --ui-track-bg: rgba(9, 19, 33, 0.14);
+  --ui-btn-hover: rgba(30, 64, 175, 0.12);
+  --v-grid-dot: rgba(9, 19, 33, 0.08);
+  --v-sub-bg: rgba(9, 19, 33, 0.88);
+  --v-sub-ink: #F1F6FA;
+  --v-sub-active: #FDE047;
+}

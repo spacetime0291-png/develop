@@ -1,0 +1,2688 @@
+{
+  "schema_version": "10.0",
+  "episode_id": "pbm-01-03",
+  "subbab_id": "pbm-01-03",
+  "subtes": "PBM",
+  "judul": "Penulisan Kata Serapan dan Kata Baku",
+  "voice": "Sulafat",
+  "teaching_mode": "POLA_B_RULE_MATRIX",
+  "companion_sheet": "TABLE_KATA_BAKU",
+  "duration_sec": 379.295,
+  "preview_only": false,
+  "badge_text": "PBM • Penulisan Kata…",
+  "quiz_pause": {
+    "start": 348.03,
+    "end": 352.53,
+    "answer_start": 352.53,
+    "duration_sec": 4.5
+  },
+  "quiz": {
+    "variant": "2opt",
+    "correct": "B",
+    "hide_premise": true,
+    "phase_badge": "BABAK 4 • KUIS KILAT",
+    "question_text": "Manakah kalimat yang seluruh kata bakunya tepat sesuai EYD V?",
+    "options": {
+      "A": "Dokter menulis diagnosa pasien lalu memberi nasehat agar membeli obat di apotik.",
+      "B": "Dokter menulis diagnosis pasien lalu memberi nasihat agar membeli obat di apotek."
+    },
+    "answer_sub": "Jawabannya adalah opsi B. Kata diagnosis mempertahankan akhiran sis bukan sa, nasihat memakai huruf i bukan e sesuai akar…"
+  },
+  "stages": [
+    {
+      "id": "stage-01-hook",
+      "block_id": "b1_hook",
+      "title": "4 Kata Akrab yang Sering Menjebak",
+      "badge": "BABAK 1 • PEMBUKA",
+      "enter": 0.0,
+      "exit": {
+        "block": "b1_sub1",
+        "edge": "start",
+        "offset": -0.35
+      },
+      "layout": {
+        "preset": "hero_hook",
+        "mode": "split",
+        "hero_id": "hook-hero",
+        "grid_id": "hook-cards-grid",
+        "slots": [
+          {
+            "id": "hook-card-1"
+          },
+          {
+            "id": "hook-card-2"
+          },
+          {
+            "id": "hook-card-3"
+          },
+          {
+            "id": "hook-card-4"
+          }
+        ],
+        "foot": {
+          "id": "hook-foot",
+          "text_id": "hook-mission",
+          "text": "4 Kata Akrab yang Sering Menjebak",
+          "chips": [
+            {
+              "id": "hook-chip-1",
+              "text": "Akhiran Asing",
+              "tone": "correct"
+            },
+            {
+              "id": "hook-chip-2",
+              "text": "Bunyi f/v/p",
+              "tone": ""
+            },
+            {
+              "id": "hook-chip-3",
+              "text": "Vokal Jebakan",
+              "tone": ""
+            }
+          ]
+        }
+      },
+      "actors": [
+        {
+          "type": "ear_vs_eye_duotone",
+          "region": "hero",
+          "params": {
+            "id": "hook",
+            "badge": "4 Kata Akrab Menjebak",
+            "badge_tone": "danger",
+            "vs_symbol": "≠",
+            "cards": [
+              {
+                "id": "hook-card-1",
+                "slot_id": "hook-card-1",
+                "tag": "Akhiran -sis",
+                "tone": "danger",
+                "bad": "analisa",
+                "good": "analisis",
+                "bad_diff": {
+                  "prefix": "analis",
+                  "diff": "a",
+                  "suffix": "",
+                  "kind": "old"
+                },
+                "good_diff": {
+                  "prefix": "anal",
+                  "diff": "is",
+                  "suffix": "is",
+                  "kind": "new"
+                },
+                "rule": "Akhiran -sis"
+              },
+              {
+                "id": "hook-card-2",
+                "slot_id": "hook-card-2",
+                "tag": "Pakai huruf v",
+                "tone": "accent",
+                "bad": "aktifitas",
+                "good": "aktivitas",
+                "bad_diff": {
+                  "prefix": "akti",
+                  "diff": "f",
+                  "suffix": "itas",
+                  "kind": "old"
+                },
+                "good_diff": {
+                  "prefix": "akti",
+                  "diff": "v",
+                  "suffix": "itas",
+                  "kind": "new"
+                },
+                "rule": "Pakai huruf v"
+              },
+              {
+                "id": "hook-card-3",
+                "slot_id": "hook-card-3",
+                "tag": "Pakai huruf i",
+                "tone": "danger",
+                "bad": "resiko",
+                "good": "risiko",
+                "bad_diff": {
+                  "prefix": "r",
+                  "diff": "e",
+                  "suffix": "siko",
+                  "kind": "old"
+                },
+                "good_diff": {
+                  "prefix": "r",
+                  "diff": "i",
+                  "suffix": "siko",
+                  "kind": "new"
+                },
+                "rule": "Pakai huruf i"
+              },
+              {
+                "id": "hook-card-4",
+                "slot_id": "hook-card-4",
+                "tag": "Pakai i + e",
+                "tone": "accent",
+                "bad": "karir",
+                "good": "karier",
+                "bad_diff": {
+                  "prefix": "kar",
+                  "diff": "i",
+                  "suffix": "r",
+                  "kind": "old"
+                },
+                "good_diff": {
+                  "prefix": "kar",
+                  "diff": "ie",
+                  "suffix": "r",
+                  "kind": "new"
+                },
+                "rule": "Pakai i + e"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "stage-02-pillars",
+      "block_id": "b1_sub1",
+      "badge": "BABAK 1 • PETA POLA",
+      "title": "Peta 4 Kelas Pola Kata Baku EYD V",
+      "enter": {
+        "block": "b1_sub1",
+        "edge": "start",
+        "offset": -0.2
+      },
+      "exit": {
+        "block": "b1_end",
+        "edge": "end",
+        "offset": 0.15
+      },
+      "layout": {
+        "preset": "grid_2x2_tactile",
+        "grid_id": "tax-grid",
+        "slots": [
+          {
+            "id": "tax-slot-1"
+          },
+          {
+            "id": "tax-slot-2"
+          },
+          {
+            "id": "tax-slot-3"
+          },
+          {
+            "id": "tax-slot-4"
+          }
+        ],
+        "foot": {
+          "id": "tax-foot",
+          "text_id": "tax-foot-text",
+          "text": "Jembatan Tabel Rujukan",
+          "pill_id": "tax-foot-pill",
+          "pill": "Lengkap di Tabel Bawah ↓",
+          "tone": "correct"
+        }
+      },
+      "actors": [
+        {
+          "type": "tactile_pillar_card",
+          "slot": "tax-slot-1",
+          "params": {
+            "id": "tax-slot-1",
+            "slot_id": "tax-slot-1",
+            "title": "1. Akhiran Asing",
+            "badge": "-sis, -ik, -is…",
+            "badge_tone": "accent",
+            "focus_tone": "accent",
+            "icon_kind": "suffix_tag",
+            "diagram_parts": {
+              "mode": "transform",
+              "left": "analisa",
+              "right": "analisis"
+            },
+            "chips": [
+              "analisa → analisis"
+            ]
+          }
+        },
+        {
+          "type": "tactile_pillar_card",
+          "slot": "tax-slot-2",
+          "params": {
+            "id": "tax-slot-2",
+            "slot_id": "tax-slot-2",
+            "title": "2. Bunyi f/v/p",
+            "badge": "-if + -itas → v",
+            "badge_tone": "correct",
+            "focus_tone": "correct",
+            "icon_kind": "fv_switch",
+            "diagram_parts": {
+              "mode": "transform",
+              "left": "Bunyi f/v/p",
+              "right": "aktivitas (vee)"
+            },
+            "chips": [
+              "aktivitas (vee)",
+              "napas (pe)"
+            ]
+          }
+        },
+        {
+          "type": "tactile_pillar_card",
+          "slot": "tax-slot-3",
+          "params": {
+            "id": "tax-slot-3",
+            "slot_id": "tax-slot-3",
+            "title": "3. Vokal Jebakan",
+            "badge": "i/e, a/e, dan deret…",
+            "badge_tone": "accent",
+            "focus_tone": "accent",
+            "icon_kind": "vowel_loupe",
+            "diagram_parts": {
+              "mode": "transform",
+              "left": "Vokal Jebakan",
+              "right": "risiko (i)…"
+            },
+            "chips": [
+              "risiko (i)",
+              "sekadar (a)"
+            ]
+          }
+        },
+        {
+          "type": "tactile_pillar_card",
+          "slot": "tax-slot-4",
+          "params": {
+            "id": "tax-slot-4",
+            "slot_id": "tax-slot-4",
+            "title": "4. Konsonan Serapan",
+            "badge": "z, s, gugus ks di…",
+            "badge_tone": "correct",
+            "focus_tone": "correct",
+            "icon_kind": "consonant_lock",
+            "diagram_parts": {
+              "mode": "transform",
+              "left": "Konsonan Serapan",
+              "right": "izin (zet)…"
+            },
+            "chips": [
+              "izin (zet)",
+              "asas (es)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "stinger-b2",
+      "type": "stinger",
+      "modul_label": "BABAK 02",
+      "title": "Bedah Kalimat Multi-Cacat (3 Cacat)",
+      "enter": {
+        "block": "b1_end",
+        "edge": "end",
+        "offset": 0.15
+      },
+      "exit": {
+        "block": "b2_setup",
+        "edge": "start",
+        "offset": -0.35
+      }
+    },
+    {
+      "id": "stage-03-surgery",
+      "block_id": "b2_setup",
+      "title": "Bedah Kalimat Multi-Cacat (3 Cacat)",
+      "badge": "BABAK 2 • BEDAH KALIMAT",
+      "enter": {
+        "block": "b2_setup",
+        "edge": "start",
+        "offset": -0.2
+      },
+      "exit": {
+        "block": "b2_end",
+        "edge": "end",
+        "offset": 0.15
+      },
+      "layout": {
+        "preset": "workbench_rail"
+      },
+      "actors": [
+        {
+          "type": "proofread_surgery_rail",
+          "region": "wrap",
+          "params": {
+            "rail_label": "Bedah Kalimat 3 Cacat",
+            "lens_visible": false,
+            "show_first_pane": true,
+            "tokens": [
+              {
+                "defect_id": "def_1",
+                "text": "Analisa",
+                "good": "Analisis",
+                "bad_diff": {
+                  "prefix": "Analis",
+                  "diff": "a",
+                  "suffix": "",
+                  "kind": "old"
+                },
+                "good_diff": {
+                  "prefix": "Anal",
+                  "diff": "is",
+                  "suffix": "is",
+                  "kind": "new"
+                }
+              },
+              {
+                "id": "b2-w-1",
+                "text": "pakar"
+              },
+              {
+                "id": "b2-w-2",
+                "text": "ekonomi"
+              },
+              {
+                "id": "b2-w-3",
+                "text": "menunjukkan"
+              },
+              {
+                "id": "b2-w-4",
+                "text": "bahwa"
+              },
+              {
+                "defect_id": "def_2",
+                "text": "aktifitas",
+                "good": "aktivitas",
+                "bad_diff": {
+                  "prefix": "akti",
+                  "diff": "f",
+                  "suffix": "itas",
+                  "kind": "old"
+                },
+                "good_diff": {
+                  "prefix": "akti",
+                  "diff": "v",
+                  "suffix": "itas",
+                  "kind": "new"
+                }
+              },
+              {
+                "id": "b2-w-5",
+                "text": "pasar"
+              },
+              {
+                "id": "b2-w-6",
+                "text": "digital"
+              },
+              {
+                "id": "b2-w-7",
+                "text": "memiliki"
+              },
+              {
+                "defect_id": "def_3",
+                "text": "resiko",
+                "good": "risiko",
+                "bad_diff": {
+                  "prefix": "r",
+                  "diff": "e",
+                  "suffix": "siko",
+                  "kind": "old"
+                },
+                "good_diff": {
+                  "prefix": "r",
+                  "diff": "i",
+                  "suffix": "siko",
+                  "kind": "new"
+                }
+              },
+              {
+                "id": "b2-w-8",
+                "text": "fluktuasi"
+              },
+              {
+                "id": "b2-w-9",
+                "text": "tinggi."
+              }
+            ],
+            "inspector_panes": [
+              {
+                "id": "insp-p0",
+                "tiles": [
+                  {
+                    "kind": "danger",
+                    "text": "3 Cacat"
+                  }
+                ],
+                "rule_pill": "Bedah Kalimat 3 Cacat",
+                "tone": "danger"
+              },
+              {
+                "id": "insp-p1",
+                "tone": "correct",
+                "tiles": [
+                  {
+                    "kind": "strike",
+                    "text": "Analisa"
+                  },
+                  {
+                    "kind": "arrow",
+                    "text": "→"
+                  },
+                  {
+                    "kind": "correct",
+                    "text": "Analisis"
+                  }
+                ],
+                "rule_pill": "Kelas 1: -sis bukan -sa"
+              },
+              {
+                "id": "insp-p2",
+                "tone": "correct",
+                "tiles": [
+                  {
+                    "kind": "strike",
+                    "text": "aktifitas"
+                  },
+                  {
+                    "kind": "arrow",
+                    "text": "→"
+                  },
+                  {
+                    "kind": "correct",
+                    "text": "aktivitas"
+                  }
+                ],
+                "rule_pill": "Kelas 2: huruf v bukan f"
+              },
+              {
+                "id": "insp-p3",
+                "tone": "correct",
+                "tiles": [
+                  {
+                    "kind": "strike",
+                    "text": "resiko"
+                  },
+                  {
+                    "kind": "arrow",
+                    "text": "→"
+                  },
+                  {
+                    "kind": "correct",
+                    "text": "risiko"
+                  }
+                ],
+                "rule_pill": "Kelas 3: huruf i bukan e"
+              }
+            ],
+            "clean_pane": {
+              "id": "insp-clean",
+              "tiles": [
+                {
+                  "kind": "correct",
+                  "text": "✓ 100% BAKU"
+                }
+              ],
+              "rule_pill": "Semua 3 cacat ejaan berhasil disunting!",
+              "tone": "correct"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "stinger-b3",
+      "type": "stinger",
+      "modul_label": "BABAK 03",
+      "title": "Radar Jebakan: Bandingkan Sejajar",
+      "enter": {
+        "block": "b2_end",
+        "edge": "end",
+        "offset": 0.15
+      },
+      "exit": {
+        "block": "b3_wrong1",
+        "edge": "start",
+        "offset": -0.35
+      }
+    },
+    {
+      "id": "stage-04-contrast",
+      "block_id": "b3_wrong1",
+      "title": "Radar Jebakan: Bandingkan Sejajar",
+      "badge": "BABAK 3 • RADAR JEBAKAN",
+      "enter": {
+        "block": "b3_wrong1",
+        "edge": "start",
+        "offset": -0.2
+      },
+      "exit": {
+        "block": "b3_end",
+        "edge": "end",
+        "offset": 0.15
+      },
+      "layout": {
+        "preset": "contrast_vertical",
+        "mode": "summary"
+      },
+      "actors": [
+        {
+          "type": "contrast_radar_duotone",
+          "region": "stage",
+          "params": {
+            "id": "contrast-stage",
+            "pairs": [
+              {
+                "id": "trap-pane-1",
+                "art_kind": "ear-vs-eye",
+                "wrong_badge": "Jebakan 1: sekedar & karir",
+                "right_badge": "Solusi 1: sekadar & karier",
+                "wrong_sentence": "Keputusan pindah divisi itu bukan sekedar ambisi pribadi melainkan strategi karir jangka panjang.",
+                "right_sentence": "Keputusan pindah divisi itu bukan sekadar ambisi pribadi melainkan strategi karier jangka panjang.",
+                "wrong_sent_id": "trap1-wsent",
+                "right_sent_id": "trap1-rsent",
+                "wrong_slot_id": "trap1-wrong",
+                "right_slot_id": "trap1-right",
+                "wrong_pills": [
+                  "sekedar (Dasar 'kadar' →…",
+                  "karir (Pakai deret i + e…"
+                ],
+                "right_pills": [
+                  "sekadar (Dasar 'kadar' →…",
+                  "karier (Pakai deret i + e…"
+                ],
+                "art_bad_caption": "sekedar",
+                "art_good_caption": "sekadar"
+              },
+              {
+                "id": "trap-pane-2",
+                "art_kind": "pair-badge",
+                "wrong_badge": "Jebakan 2: nafas & ijin",
+                "right_badge": "Solusi 2: napas & izin",
+                "wrong_sentence": "Penyelam senior itu menahan nafas lebih lama setelah mengantongi ijin resmi dari panitia.",
+                "right_sentence": "Penyelam senior itu menahan napas lebih lama setelah mengantongi izin resmi dari panitia.",
+                "wrong_sent_id": "trap2-wsent",
+                "right_sent_id": "trap2-rsent",
+                "wrong_slot_id": "trap2-wrong",
+                "right_slot_id": "trap2-right",
+                "wrong_pills": [
+                  "nafas (Serapan lama → pakai p…",
+                  "ijin (Serapan Arab → pakai…"
+                ],
+                "right_pills": [
+                  "napas (Serapan lama → pakai p…",
+                  "izin (Serapan Arab → pakai…"
+                ],
+                "art_bad_caption": "nafas",
+                "art_good_caption": "napas"
+              }
+            ],
+            "rule_summary": [
+              {
+                "id": "rule-sum-1",
+                "tag": "CEK 1",
+                "title": "Cek kelas pola",
+                "sub": "Aturan Cek Cepat",
+                "tone": "accent"
+              },
+              {
+                "id": "rule-sum-2",
+                "tag": "CEK 2",
+                "title": "huruf pembeda",
+                "sub": "Aturan Cek Cepat",
+                "tone": "accent"
+              },
+              {
+                "id": "rule-sum-3",
+                "tag": "CEK 3",
+                "title": "jangan andalkan telinga!",
+                "sub": "Aturan Cek Cepat",
+                "tone": "correct"
+              }
+            ],
+            "summary_id": "contrast-summary"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stinger-b4",
+      "type": "stinger",
+      "modul_label": "BABAK 04",
+      "title": "04 • Kuis Kilat UTBK",
+      "enter": {
+        "block": "b3_end",
+        "edge": "end",
+        "offset": 0.15
+      },
+      "exit": {
+        "block": "b4_premise",
+        "edge": "start",
+        "offset": -0.35
+      }
+    },
+    {
+      "id": "stage-05-quiz",
+      "block_id": "b4_premise",
+      "hide_head": true,
+      "title": "Kuis Kilat: Uji 3 Kata Baru",
+      "badge": "BABAK 4 • KUIS KILAT",
+      "enter": {
+        "block": "b4_premise",
+        "edge": "start",
+        "offset": -0.2
+      },
+      "exit": {
+        "block": "b4_reveal",
+        "edge": "end",
+        "offset": 0.18
+      },
+      "layout": {
+        "preset": "quiz_v10_stage"
+      },
+      "actors": [
+        {
+          "type": "quiz_context_panel",
+          "region": "leftPanel",
+          "params": {
+            "variant": "2opt",
+            "correct": "B",
+            "hide_premise": true,
+            "phase_badge": "BABAK 4 • KUIS KILAT",
+            "question_text": "Manakah kalimat yang seluruh kata bakunya tepat sesuai EYD V?",
+            "options": {
+              "A": "Dokter menulis diagnosa pasien lalu memberi nasehat agar membeli obat di apotik.",
+              "B": "Dokter menulis diagnosis pasien lalu memberi nasihat agar membeli obat di apotek."
+            },
+            "answer_sub": "Jawabannya adalah opsi B. Kata diagnosis mempertahankan akhiran sis bukan sa, nasihat memakai huruf i bukan e sesuai akar…",
+            "question": "Manakah kalimat yang seluruh kata bakunya tepat sesuai EYD V?",
+            "header_pill": "3 TITIK UJI",
+            "checkpoints": [
+              {
+                "id": "qrow-0",
+                "title": "diagnosa",
+                "sub": "Titik Uji 1"
+              },
+              {
+                "id": "qrow-1",
+                "title": "nasehat",
+                "sub": "Titik Uji 2"
+              },
+              {
+                "id": "qrow-2",
+                "title": "apotik",
+                "sub": "Titik Uji 3"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "stage-06-anchor",
+      "block_id": "b4_anchor",
+      "hide_top_badge": true,
+      "title": "Jangkar Memori EYD V",
+      "badge": "RANGKUMAN AKHIR",
+      "enter": {
+        "block": "b4_anchor",
+        "edge": "start",
+        "offset": -0.15
+      },
+      "exit": null,
+      "layout": {
+        "preset": "quiz_v10_stage",
+        "mode": "anchor"
+      },
+      "actors": [
+        {
+          "type": "quiz_context_panel",
+          "region": "wrap",
+          "params": {
+            "mode": "anchor_card",
+            "init_hidden": true,
+            "brand_text": "skolace.my.id",
+            "subtitle": "PBM • Penulisan Kata Serapan dan…",
+            "rules": [
+              {
+                "id": "anchor-rule-1",
+                "num": "1",
+                "text": "Pertahankan -sis",
+                "tone": "correct"
+              },
+              {
+                "id": "anchor-rule-2",
+                "num": "2",
+                "text": "ubah f ke v sebelum -itas",
+                "tone": "accent"
+              },
+              {
+                "id": "anchor-rule-3",
+                "num": "3",
+                "text": "kunci vokal asli kata sumbernya",
+                "tone": "correct"
+              }
+            ],
+            "replay_label": "↻ Ulangi Materi"
+          }
+        }
+      ]
+    }
+  ],
+  "cues": [
+    {
+      "id": "c-hook-ear",
+      "block_id": "b1_hook",
+      "babak": 1,
+      "op": "drawSvgStroke",
+      "anchor": {
+        "phrase": "Setiap hari kamu sering melihat",
+        "occ": 1,
+        "block_id": "b1_hook"
+      },
+      "target": "hook-ear-stroke"
+    },
+    {
+      "id": "c-hook-eye",
+      "block_id": "b1_hook",
+      "babak": 1,
+      "op": "drawSvgStroke",
+      "anchor": {
+        "phrase": "keempatnya SALAH telak",
+        "occ": 1,
+        "block_id": "b1_hook"
+      },
+      "target": "hook-eye-stroke"
+    },
+    {
+      "id": "c-hook-card-1",
+      "block_id": "b1_hook",
+      "babak": 1,
+      "op": "focusSlot",
+      "anchor": {
+        "phrase": "analisa",
+        "occ": 1,
+        "block_id": "b1_hook"
+      },
+      "target": "hook-card-1",
+      "tone": "danger",
+      "dim_others": false
+    },
+    {
+      "id": "c-hook-card-2",
+      "block_id": "b1_hook",
+      "babak": 1,
+      "op": "focusSlot",
+      "anchor": {
+        "phrase": "aktifitas",
+        "occ": 1,
+        "block_id": "b1_hook"
+      },
+      "target": "hook-card-2",
+      "tone": "accent",
+      "dim_others": false
+    },
+    {
+      "id": "c-hook-card-3",
+      "block_id": "b1_hook",
+      "babak": 1,
+      "op": "focusSlot",
+      "anchor": {
+        "phrase": "resiko",
+        "occ": 1,
+        "block_id": "b1_hook"
+      },
+      "target": "hook-card-3",
+      "tone": "danger",
+      "dim_others": false
+    },
+    {
+      "id": "c-hook-card-4",
+      "block_id": "b1_hook",
+      "babak": 1,
+      "op": "focusSlot",
+      "anchor": {
+        "phrase": "karir",
+        "occ": 1,
+        "block_id": "b1_hook"
+      },
+      "target": "hook-card-4",
+      "tone": "accent",
+      "dim_others": false
+    },
+    {
+      "id": "c-hook-foot",
+      "block_id": "b1_hook",
+      "babak": 1,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "kita bedah empat kelas pola penentunya!",
+        "occ": 1,
+        "block_id": "b1_hook"
+      },
+      "target": "hook-mission",
+      "tone": "accent"
+    },
+    {
+      "id": "c-b1_sub1-p1",
+      "block_id": "b1_sub1",
+      "babak": 1,
+      "op": "focusSlot",
+      "anchor": {
+        "phrase": "Kelas satu",
+        "occ": 1,
+        "block_id": "b1_sub1"
+      },
+      "target": "tax-slot-1",
+      "tone": "accent",
+      "dim_others": true
+    },
+    {
+      "id": "c-b1_sub1-arr1",
+      "block_id": "b1_sub1",
+      "babak": 1,
+      "op": "drawSvgStroke",
+      "anchor": {
+        "phrase": "Kelas satu",
+        "occ": 1,
+        "block_id": "b1_sub1"
+      },
+      "target": "tax-slot-1-diagram-arrow"
+    },
+    {
+      "id": "c-b1_sub1-p2",
+      "block_id": "b1_sub1",
+      "babak": 1,
+      "op": "focusSlot",
+      "anchor": {
+        "phrase": "Kelas dua",
+        "occ": 1,
+        "block_id": "b1_sub1"
+      },
+      "target": "tax-slot-2",
+      "tone": "correct",
+      "dim_others": true
+    },
+    {
+      "id": "c-b1_sub1-arr2",
+      "block_id": "b1_sub1",
+      "babak": 1,
+      "op": "drawSvgStroke",
+      "anchor": {
+        "phrase": "Kelas dua",
+        "occ": 1,
+        "block_id": "b1_sub1"
+      },
+      "target": "tax-slot-2-diagram-arrow"
+    },
+    {
+      "id": "c-b1_sub1-p3",
+      "block_id": "b1_sub1",
+      "babak": 1,
+      "op": "focusSlot",
+      "anchor": {
+        "phrase": "empat kelas",
+        "occ": 1,
+        "block_id": "b1_sub1"
+      },
+      "target": "tax-slot-3",
+      "tone": "accent",
+      "dim_others": true
+    },
+    {
+      "id": "c-b1_sub1-arr3",
+      "block_id": "b1_sub1",
+      "babak": 1,
+      "op": "drawSvgStroke",
+      "anchor": {
+        "phrase": "empat kelas",
+        "occ": 1,
+        "block_id": "b1_sub1"
+      },
+      "target": "tax-slot-3-diagram-arrow"
+    },
+    {
+      "id": "c-b1_sub1-p4",
+      "block_id": "b1_sub1",
+      "babak": 1,
+      "op": "focusSlot",
+      "anchor": {
+        "phrase": "empat kelas",
+        "occ": 1,
+        "block_id": "b1_sub1"
+      },
+      "target": "tax-slot-4",
+      "tone": "correct",
+      "dim_others": true
+    },
+    {
+      "id": "c-b1_sub1-arr4",
+      "block_id": "b1_sub1",
+      "babak": 1,
+      "op": "drawSvgStroke",
+      "anchor": {
+        "phrase": "empat kelas",
+        "occ": 1,
+        "block_id": "b1_sub1"
+      },
+      "target": "tax-slot-4-diagram-arrow"
+    },
+    {
+      "id": "c-b1_sub2-s1",
+      "block_id": "b1_sub2",
+      "babak": 1,
+      "op": "focusSlot",
+      "anchor": {
+        "phrase": "Kelas tiga",
+        "occ": 1,
+        "block_id": "b1_sub2"
+      },
+      "target": "tax-slot-3",
+      "tone": "accent",
+      "dim_others": true
+    },
+    {
+      "id": "c-b1_sub2-s2",
+      "block_id": "b1_sub2",
+      "babak": 1,
+      "op": "focusSlot",
+      "anchor": {
+        "phrase": "Kelas empat",
+        "occ": 1,
+        "block_id": "b1_sub2"
+      },
+      "target": "tax-slot-4",
+      "tone": "correct",
+      "dim_others": true
+    },
+    {
+      "id": "c-b1_sub3-s1",
+      "block_id": "b1_sub3",
+      "babak": 1,
+      "op": "focusSlot",
+      "anchor": {
+        "phrase": "Logika pembedanya",
+        "occ": 1,
+        "block_id": "b1_sub3"
+      },
+      "target": "tax-slot-3",
+      "tone": "accent",
+      "dim_others": true
+    },
+    {
+      "id": "c-b1_end-all",
+      "block_id": "b1_end",
+      "babak": 1,
+      "op": "focusSlot",
+      "anchor": {
+        "phrase": "Daftar lengkap empat kelas pola",
+        "occ": 1,
+        "block_id": "b1_end"
+      },
+      "target": "tax-slot-1",
+      "restore_all": true
+    },
+    {
+      "id": "c-b1_end-foot",
+      "block_id": "b1_end",
+      "babak": 1,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "tabel rujukan bawah layar",
+        "occ": 1,
+        "block_id": "b1_end"
+      },
+      "target": "tax-foot-pill",
+      "tone": "correct"
+    },
+    {
+      "id": "c-b2-rail",
+      "block_id": "b2_setup",
+      "babak": 2,
+      "op": "drawSvgStroke",
+      "anchor": {
+        "phrase": "Sekarang mari bedah satu kalimat",
+        "occ": 1,
+        "block_id": "b2_setup"
+      },
+      "target": "rail-track"
+    },
+    {
+      "id": "c-b2-spot-def_1",
+      "block_id": "b2_setup",
+      "babak": 2,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "Analisa",
+        "occ": 1,
+        "block_id": "b2_setup"
+      },
+      "target": "surg-def_1",
+      "tone": "danger"
+    },
+    {
+      "id": "c-b2-spot-def_2",
+      "block_id": "b2_setup",
+      "babak": 2,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "aktifitas",
+        "occ": 1,
+        "block_id": "b2_setup"
+      },
+      "target": "surg-def_2",
+      "tone": "danger"
+    },
+    {
+      "id": "c-b2-spot-def_3",
+      "block_id": "b2_setup",
+      "babak": 2,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "resiko",
+        "occ": 1,
+        "block_id": "b2_setup"
+      },
+      "target": "surg-def_3",
+      "tone": "danger"
+    },
+    {
+      "id": "c-b2_step1-surg",
+      "block_id": "b2_step1",
+      "babak": 2,
+      "op": "charSurgery",
+      "anchor": {
+        "phrase": "Cacat pertama terletak pada",
+        "occ": 1,
+        "block_id": "b2_step1"
+      },
+      "defect_id": "def_1",
+      "lens_x": 90,
+      "hide_pane": "insp-p0",
+      "show_pane": "insp-p1",
+      "strike_delay": 0.28,
+      "end_anchor": {
+        "phrase": "kita ganti menjadi analisis",
+        "occ": 1,
+        "block_id": "b2_step1"
+      }
+    },
+    {
+      "id": "c-b2_step1-hl",
+      "block_id": "b2_step1",
+      "babak": 2,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "kita ganti menjadi analisis",
+        "occ": 1,
+        "block_id": "b2_step1"
+      },
+      "target": "surg-def_1",
+      "tone": "correct",
+      "end_anchor": {
+        "phrase": "di bagian akhir.",
+        "occ": 1,
+        "block_id": "b2_step1"
+      }
+    },
+    {
+      "id": "c-b2_step2-surg",
+      "block_id": "b2_step2",
+      "babak": 2,
+      "op": "charSurgery",
+      "anchor": {
+        "phrase": "Cacat kedua adalah kata",
+        "occ": 1,
+        "block_id": "b2_step2"
+      },
+      "defect_id": "def_2",
+      "lens_x": 400,
+      "hide_pane": "insp-p1",
+      "show_pane": "insp-p2",
+      "strike_delay": 0.28,
+      "end_anchor": {
+        "phrase": "Ubah aktifitas menjadi aktivitas",
+        "occ": 1,
+        "block_id": "b2_step2"
+      }
+    },
+    {
+      "id": "c-b2_step2-hl",
+      "block_id": "b2_step2",
+      "babak": 2,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "Ubah aktifitas menjadi aktivitas",
+        "occ": 1,
+        "block_id": "b2_step2"
+      },
+      "target": "surg-def_2",
+      "tone": "correct",
+      "end_anchor": {
+        "phrase": "kaidah morfologinya tepat.",
+        "occ": 1,
+        "block_id": "b2_step2"
+      }
+    },
+    {
+      "id": "c-b2_step3-surg",
+      "block_id": "b2_step3",
+      "babak": 2,
+      "op": "charSurgery",
+      "anchor": {
+        "phrase": "Cacat ketiga muncul pada",
+        "occ": 1,
+        "block_id": "b2_step3"
+      },
+      "defect_id": "def_3",
+      "lens_x": 656,
+      "hide_pane": "insp-p2",
+      "show_pane": "insp-p3",
+      "strike_delay": 0.28,
+      "end_anchor": {
+        "phrase": "perbaiki kata resiko menjadi risiko",
+        "occ": 1,
+        "block_id": "b2_step3"
+      }
+    },
+    {
+      "id": "c-b2_step3-hl",
+      "block_id": "b2_step3",
+      "babak": 2,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "perbaiki kata resiko menjadi risiko",
+        "occ": 1,
+        "block_id": "b2_step3"
+      },
+      "target": "surg-def_3",
+      "tone": "correct",
+      "end_anchor": {
+        "phrase": "i bukan e.",
+        "occ": 1,
+        "block_id": "b2_step3"
+      }
+    },
+    {
+      "id": "c-b2_end-clean",
+      "block_id": "b2_end",
+      "babak": 2,
+      "op": "charSurgery",
+      "anchor": {
+        "phrase": "Setelah dibedah tuntas dari awal",
+        "occ": 1,
+        "block_id": "b2_end"
+      },
+      "clean": true,
+      "hide_pane": "insp-p3",
+      "show_pane": "insp-clean"
+    },
+    {
+      "id": "c-b2_end-sent",
+      "block_id": "b2_end",
+      "babak": 2,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "kalimat bakunya berbunyi",
+        "occ": 1,
+        "block_id": "b2_end"
+      },
+      "target": "surg-def_1",
+      "tone": "correct",
+      "end_anchor": {
+        "phrase": "risiko fluktuasi tinggi.",
+        "occ": 1,
+        "block_id": "b2_end"
+      }
+    },
+    {
+      "id": "c-b3_wrong1-art",
+      "block_id": "b3_wrong1",
+      "babak": 3,
+      "op": "svgPartSpotlight",
+      "anchor": {
+        "phrase": "Waspadai jebakan pertama pada kalimat",
+        "occ": 1,
+        "block_id": "b3_wrong1"
+      },
+      "target": "trap-pane-1-art-wrong",
+      "tone": "danger"
+    },
+    {
+      "id": "c-b3_wrong1-seq",
+      "block_id": "b3_wrong1",
+      "babak": 3,
+      "op": "writeWordSequence",
+      "anchor": {
+        "phrase": "Keputusan pindah divisi itu bukan sekedar ambisi pribadi melainkan strategi karir jangka panjang.",
+        "occ": 1,
+        "block_id": "b3_wrong1"
+      },
+      "target": "trap1-wsent",
+      "phrase": "Keputusan pindah divisi itu bukan sekedar ambisi pribadi melainkan strategi karir jangka panjang.",
+      "mark_words": [
+        "sekedar",
+        "karir"
+      ]
+    },
+    {
+      "id": "c-b3_right1-art",
+      "block_id": "b3_right1",
+      "babak": 3,
+      "op": "svgPartSpotlight",
+      "anchor": {
+        "phrase": "Kata dasarnya kadar sehingga WAJIB",
+        "occ": 1,
+        "block_id": "b3_right1"
+      },
+      "target": "trap-pane-1-art-right",
+      "tone": "correct"
+    },
+    {
+      "id": "c-b3_right1-seq",
+      "block_id": "b3_right1",
+      "babak": 3,
+      "op": "writeWordSequence",
+      "anchor": {
+        "phrase": "Keputusan pindah divisi itu bukan sekadar ambisi pribadi melainkan strategi karier jangka panjang.",
+        "occ": 1,
+        "block_id": "b3_right1"
+      },
+      "target": "trap1-rsent",
+      "phrase": "Keputusan pindah divisi itu bukan sekadar ambisi pribadi melainkan strategi karier jangka panjang.",
+      "mark_words": [
+        "sekadar",
+        "karier"
+      ]
+    },
+    {
+      "id": "c-b3_wrong2-pane",
+      "block_id": "b3_wrong2",
+      "babak": 3,
+      "op": "charSurgery",
+      "anchor": {
+        "phrase": "Jebakan kedua sering muncul",
+        "occ": 1,
+        "block_id": "b3_wrong2"
+      },
+      "clean": true,
+      "hide_pane": "trap-pane-1",
+      "show_pane": "trap-pane-2"
+    },
+    {
+      "id": "c-b3_wrong2-art",
+      "block_id": "b3_wrong2",
+      "babak": 3,
+      "op": "svgPartSpotlight",
+      "anchor": {
+        "phrase": "Jebakan kedua sering muncul di",
+        "occ": 1,
+        "block_id": "b3_wrong2"
+      },
+      "target": "trap-pane-2-art-wrong",
+      "tone": "danger"
+    },
+    {
+      "id": "c-b3_wrong2-seq",
+      "block_id": "b3_wrong2",
+      "babak": 3,
+      "op": "writeWordSequence",
+      "anchor": {
+        "phrase": "Penyelam senior itu menahan nafas lebih lama setelah mengantongi ijin resmi dari panitia.",
+        "occ": 1,
+        "block_id": "b3_wrong2"
+      },
+      "target": "trap2-wsent",
+      "phrase": "Penyelam senior itu menahan nafas lebih lama setelah mengantongi ijin resmi dari panitia.",
+      "mark_words": [
+        "nafas",
+        "ijin"
+      ]
+    },
+    {
+      "id": "c-b3_right2-art",
+      "block_id": "b3_right2",
+      "babak": 3,
+      "op": "svgPartSpotlight",
+      "anchor": {
+        "phrase": "Serapan lama TIDAK memakai ef",
+        "occ": 1,
+        "block_id": "b3_right2"
+      },
+      "target": "trap-pane-2-art-right",
+      "tone": "correct"
+    },
+    {
+      "id": "c-b3_right2-seq",
+      "block_id": "b3_right2",
+      "babak": 3,
+      "op": "writeWordSequence",
+      "anchor": {
+        "phrase": "Penyelam senior itu menahan napas lebih lama setelah mengantongi izin resmi dari panitia.",
+        "occ": 1,
+        "block_id": "b3_right2"
+      },
+      "target": "trap2-rsent",
+      "phrase": "Penyelam senior itu menahan napas lebih lama setelah mengantongi izin resmi dari panitia.",
+      "mark_words": [
+        "napas",
+        "izin"
+      ]
+    },
+    {
+      "id": "c-b3_end-sum",
+      "block_id": "b3_end",
+      "babak": 3,
+      "op": "charSurgery",
+      "anchor": {
+        "phrase": "Jadi setiap bertemu kata",
+        "occ": 1,
+        "block_id": "b3_end"
+      },
+      "clean": true,
+      "hide_pane": "trap-pane-2",
+      "show_pane": "contrast-summary"
+    },
+    {
+      "id": "c-b3_end-r1",
+      "block_id": "b3_end",
+      "babak": 3,
+      "op": "drawSvgStroke",
+      "anchor": {
+        "phrase": "Jadi setiap bertemu kata",
+        "occ": 1,
+        "block_id": "b3_end"
+      },
+      "target": "rule-sum-1-icon-stroke"
+    },
+    {
+      "id": "c-b3_end-r2",
+      "block_id": "b3_end",
+      "babak": 3,
+      "op": "drawSvgStroke",
+      "anchor": {
+        "phrase": "meragukan, langsung lacak huruf",
+        "occ": 1,
+        "block_id": "b3_end"
+      },
+      "target": "rule-sum-2-icon-stroke"
+    },
+    {
+      "id": "c-b3_end-r3",
+      "block_id": "b3_end",
+      "babak": 3,
+      "op": "drawSvgStroke",
+      "anchor": {
+        "phrase": "dan kelas polanya sebelum",
+        "occ": 1,
+        "block_id": "b3_end"
+      },
+      "target": "rule-sum-3-icon-stroke"
+    },
+    {
+      "id": "c-quiz-opt-a",
+      "block_id": "b4_premise",
+      "babak": 4,
+      "op": "revealQuizOption",
+      "anchor": {
+        "phrase": "Opsi A",
+        "occ": 1,
+        "block_id": "b4_premise"
+      },
+      "option": "A",
+      "show_wait_bar": false
+    },
+    {
+      "id": "c-quiz-opt-b",
+      "block_id": "b4_premise",
+      "babak": 4,
+      "op": "revealQuizOption",
+      "anchor": {
+        "phrase": "Opsi B",
+        "occ": 1,
+        "block_id": "b4_premise"
+      },
+      "option": "B",
+      "show_wait_bar": true
+    },
+    {
+      "id": "c-quiz-cue",
+      "block_id": "b4_cue",
+      "babak": 4,
+      "op": "svgPartSpotlight",
+      "anchor": {
+        "phrase": "Perhatikan tiap huruf pembedanya. Jeda",
+        "occ": 1,
+        "block_id": "b4_cue"
+      },
+      "target": "qrow-0",
+      "end_anchor": {
+        "phrase": "di layar sekarang.",
+        "occ": 1,
+        "block_id": "b4_cue"
+      }
+    },
+    {
+      "id": "c-quiz-reveal",
+      "block_id": "b4_reveal",
+      "babak": 4,
+      "op": "revealQuizAnswer",
+      "anchor": {
+        "quiz_pause": "answer_start"
+      },
+      "end_anchor": {
+        "block": "b4_reveal",
+        "edge": "end",
+        "offset": 0.15
+      }
+    },
+    {
+      "id": "c-quiz-rev-hl",
+      "block_id": "b4_reveal",
+      "babak": 4,
+      "op": "svgPartSpotlight",
+      "anchor": {
+        "phrase": "Jawabannya adalah opsi B. Kata",
+        "occ": 1,
+        "block_id": "b4_reveal"
+      },
+      "target": "qrow-1",
+      "tone": "correct"
+    },
+    {
+      "id": "c-anchor-show",
+      "block_id": "b4_anchor",
+      "babak": 4,
+      "op": "showAnchor",
+      "anchor": {
+        "phrase": "Ingat rumus kuncinya dengan",
+        "occ": 1,
+        "block_id": "b4_anchor"
+      },
+      "end_anchor": {
+        "phrase": "asli kata sumbernya.",
+        "occ": 1,
+        "block_id": "b4_anchor"
+      }
+    },
+    {
+      "id": "syn-b1_sub1-h-1",
+      "block_id": "b1_sub1",
+      "babak": 1,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "Kunci utamanya bukan menghafal kamus,",
+        "occ": 1,
+        "block_id": "b1_sub1"
+      },
+      "target": "tax-slot-3-title",
+      "tone": "accent",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b1_sub1-t-2",
+      "block_id": "b1_sub1",
+      "babak": 1,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "memakai huruf pe bukan ef.",
+        "occ": 1,
+        "block_id": "b1_sub1"
+      },
+      "target": "tax-slot-2-title",
+      "tone": "correct",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b1_sub2-t-3",
+      "block_id": "b1_sub2",
+      "babak": 1,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "dan es di ujung kata.",
+        "occ": 1,
+        "block_id": "b1_sub2"
+      },
+      "target": "tax-slot-4-title",
+      "tone": "correct",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b1_sub3-t-4",
+      "block_id": "b1_sub3",
+      "babak": 1,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "dan perubahan morfologi yang teratur.",
+        "occ": 1,
+        "block_id": "b1_sub3"
+      },
+      "target": "tax-slot-3-title",
+      "tone": "accent",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b1_end-t-5",
+      "block_id": "b1_end",
+      "babak": 1,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "untuk kamu saring kapan saja.",
+        "occ": 1,
+        "block_id": "b1_end"
+      },
+      "target": "tax-foot-pill",
+      "tone": "correct",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b2_setup-t-6",
+      "block_id": "b2_setup",
+      "babak": 2,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "di dalamnya melanggar EYD lima.",
+        "occ": 1,
+        "block_id": "b2_setup"
+      },
+      "target": "surg-def_3",
+      "tone": "danger",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b3_wrong1-t-7",
+      "block_id": "b3_wrong1",
+      "babak": 3,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "akrab, padahal BUKAN bentuk baku.",
+        "occ": 1,
+        "block_id": "b3_wrong1"
+      },
+      "target": "trap1-wsent-pill-1",
+      "tone": "danger",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b3_wrong2-t-8",
+      "block_id": "b3_wrong2",
+      "babak": 3,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "je tampak benar, padahal SALAH.",
+        "occ": 1,
+        "block_id": "b3_wrong2"
+      },
+      "target": "trap2-wsent-pill-1",
+      "tone": "danger",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b3_end-t-9",
+      "block_id": "b3_end",
+      "babak": 3,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "kelas polanya sebelum memilih jawaban.",
+        "occ": 1,
+        "block_id": "b3_end"
+      },
+      "target": "rule-sum-1-title",
+      "tone": "accent",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b4_premise-h-10",
+      "block_id": "b4_premise",
+      "babak": 4,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "Sekarang uji ketelitianmu pada tiga",
+        "occ": 1,
+        "block_id": "b4_premise"
+      },
+      "target": "qrow-0-status",
+      "tone": "accent",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b4_premise-t-11",
+      "block_id": "b4_premise",
+      "babak": 4,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "agar membeli obat di apotek.",
+        "occ": 1,
+        "block_id": "b4_premise"
+      },
+      "target": "qrow-0-status",
+      "tone": "accent",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b1_sub2-g-12",
+      "block_id": "b1_sub2",
+      "babak": 1,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "dengan e, a dengan e,",
+        "occ": 1,
+        "block_id": "b1_sub2"
+      },
+      "target": "tax-slot-3-title",
+      "tone": "accent",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b1_sub2-g-13",
+      "block_id": "b1_sub2",
+      "babak": 1,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "dan e. Kata baku risiko",
+        "occ": 1,
+        "block_id": "b1_sub2"
+      },
+      "target": "tax-slot-3-title",
+      "tone": "accent",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b1_sub1-g-14",
+      "block_id": "b1_sub1",
+      "babak": 1,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "vee, dan pe. Kata sifat",
+        "occ": 1,
+        "block_id": "b1_sub1"
+      },
+      "target": "tax-slot-2-title",
+      "tone": "correct",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b1_sub2-g-15",
+      "block_id": "b1_sub2",
+      "babak": 1,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "ganda, gugus, dan serapan Arab.",
+        "occ": 1,
+        "block_id": "b1_sub2"
+      },
+      "target": "tax-slot-4-title",
+      "tone": "correct",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b1_sub1-g-16",
+      "block_id": "b1_sub1",
+      "babak": 1,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "dan ik. Kata serapan dari",
+        "occ": 1,
+        "block_id": "b1_sub1"
+      },
+      "target": "tax-slot-1-title",
+      "tone": "accent",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b1_sub2-g-17",
+      "block_id": "b1_sub2",
+      "babak": 1,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "e, sekadar memakai huruf a",
+        "occ": 1,
+        "block_id": "b1_sub2"
+      },
+      "target": "tax-slot-3-title",
+      "tone": "accent",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b1_sub1-g-18",
+      "block_id": "b1_sub1",
+      "babak": 1,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "ditambah itas WAJIB memakai huruf",
+        "occ": 1,
+        "block_id": "b1_sub1"
+      },
+      "target": "tax-slot-2-title",
+      "tone": "correct",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b1_sub2-g-19",
+      "block_id": "b1_sub2",
+      "babak": 1,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "izin memakai huruf zet bukan",
+        "occ": 1,
+        "block_id": "b1_sub2"
+      },
+      "target": "tax-slot-4-title",
+      "tone": "correct",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b3_right1-g-20",
+      "block_id": "b3_right1",
+      "babak": 3,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "sekadar, lalu karier memakai huruf",
+        "occ": 1,
+        "block_id": "b3_right1"
+      },
+      "target": "trap1-rsent-pill-1",
+      "tone": "correct",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b1_sub3-g-21",
+      "block_id": "b1_sub3",
+      "babak": 1,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "Telinga kita sering tertipu pelafalan",
+        "occ": 1,
+        "block_id": "b1_sub3"
+      },
+      "target": "tax-slot-3-title",
+      "tone": "accent",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b1_sub1-g-22",
+      "block_id": "b1_sub1",
+      "babak": 1,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "mempertahankan akhiran sis, misalnya analisis",
+        "occ": 1,
+        "block_id": "b1_sub1"
+      },
+      "target": "tax-slot-1-title",
+      "tone": "accent",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b1_end-g-23",
+      "block_id": "b1_end",
+      "babak": 1,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "Asing, Bunyi ef vee pe,",
+        "occ": 1,
+        "block_id": "b1_end"
+      },
+      "target": "tax-foot-pill",
+      "tone": "correct",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b1_hook-g-24",
+      "block_id": "b1_hook",
+      "babak": 1,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "berita. Telingamu menganggap keempat kata",
+        "occ": 1,
+        "block_id": "b1_hook"
+      },
+      "target": "hook-card-4_rule",
+      "tone": "accent",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b1_sub2-g-25",
+      "block_id": "b1_sub2",
+      "babak": 1,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "sedangkan karier memakai huruf i",
+        "occ": 1,
+        "block_id": "b1_sub2"
+      },
+      "target": "tax-slot-3-title",
+      "tone": "accent",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b1_sub1-g-26",
+      "block_id": "b1_sub1",
+      "babak": 1,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "seperti aktivitas dan produktivitas. Namun",
+        "occ": 1,
+        "block_id": "b1_sub1"
+      },
+      "target": "tax-slot-2-title",
+      "tone": "correct",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b3_right2-g-27",
+      "block_id": "b3_right2",
+      "babak": 3,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "dan serapan Arab memakai huruf",
+        "occ": 1,
+        "block_id": "b3_right2"
+      },
+      "target": "trap2-rsent-pill-1",
+      "tone": "correct",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b1_sub2-g-28",
+      "block_id": "b1_sub2",
+      "babak": 1,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "asas memakai huruf es bukan",
+        "occ": 1,
+        "block_id": "b1_sub2"
+      },
+      "target": "tax-slot-4-title",
+      "tone": "correct",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b3_wrong2-g-29",
+      "block_id": "b3_wrong2",
+      "babak": 3,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "Arab dan Inggris membuat penulisan",
+        "occ": 1,
+        "block_id": "b3_wrong2"
+      },
+      "target": "trap2-wsent-pill-1",
+      "tone": "danger",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b3_wrong1-g-30",
+      "block_id": "b3_wrong1",
+      "babak": 3,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "sering terkecoh karena huruf e",
+        "occ": 1,
+        "block_id": "b3_wrong1"
+      },
+      "target": "trap1-wsent-pill-1",
+      "tone": "danger",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b2_setup-g-31",
+      "block_id": "b2_setup",
+      "babak": 2,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "Sekilas kalimat ini terdengar meyakinkan,",
+        "occ": 1,
+        "block_id": "b2_setup"
+      },
+      "target": "surg-def_3",
+      "tone": "danger",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b4_premise-g-32",
+      "block_id": "b4_premise",
+      "babak": 4,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "Manakah kalimat yang seluruh katanya",
+        "occ": 1,
+        "block_id": "b4_premise"
+      },
+      "target": "qrow-0-status",
+      "tone": "accent",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b4_premise-g-33",
+      "block_id": "b4_premise",
+      "babak": 4,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "pasien lalu memberi nasehat agar",
+        "occ": 1,
+        "block_id": "b4_premise"
+      },
+      "target": "qrow-0-status",
+      "tone": "accent",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b1_sub3-g-34",
+      "block_id": "b1_sub3",
+      "babak": 1,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "padahal penulisan baku mengacu pada",
+        "occ": 1,
+        "block_id": "b1_sub3"
+      },
+      "target": "tax-slot-3-title",
+      "tone": "accent",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b3_right1-g-35",
+      "block_id": "b3_right1",
+      "babak": 3,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "ka ri er. Kalimat benarnya,",
+        "occ": 1,
+        "block_id": "b3_right1"
+      },
+      "target": "trap1-rsent-pill-1",
+      "tone": "correct",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b1_end-g-36",
+      "block_id": "b1_end",
+      "babak": 1,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "dan Konsonan Serapan sudah tersedia",
+        "occ": 1,
+        "block_id": "b1_end"
+      },
+      "target": "tax-foot-pill",
+      "tone": "correct",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b1_hook-g-37",
+      "block_id": "b1_hook",
+      "babak": 1,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "Padahal, di lembar ujian tulis,",
+        "occ": 1,
+        "block_id": "b1_hook"
+      },
+      "target": "hook-card-4_rule",
+      "tone": "accent",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b3_right2-g-38",
+      "block_id": "b3_right2",
+      "babak": 3,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "izin. Kalimat bakunya berbunyi, penyelam",
+        "occ": 1,
+        "block_id": "b3_right2"
+      },
+      "target": "trap2-rsent-pill-1",
+      "tone": "correct",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b1_sub2-g-39",
+      "block_id": "b1_sub2",
+      "babak": 1,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "ri er, bukan karir. Kelas",
+        "occ": 1,
+        "block_id": "b1_sub2"
+      },
+      "target": "tax-slot-3-title",
+      "tone": "accent",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b1_sub1-g-40",
+      "block_id": "b1_sub1",
+      "babak": 1,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "bukan analisa. Kelas dua, bunyi",
+        "occ": 1,
+        "block_id": "b1_sub1"
+      },
+      "target": "tax-slot-1-title",
+      "tone": "accent",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b2_setup-g-41",
+      "block_id": "b2_setup",
+      "babak": 2,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "cacat sekaligus. Analisa pakar ekonomi",
+        "occ": 1,
+        "block_id": "b2_setup"
+      },
+      "target": "surg-def_1",
+      "tone": "accent",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b4_premise-g-42",
+      "block_id": "b4_premise",
+      "babak": 4,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "diagnosis pasien lalu memberi nasihat",
+        "occ": 1,
+        "block_id": "b4_premise"
+      },
+      "target": "qrow-0-status",
+      "tone": "accent",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b1_sub2-g-43",
+      "block_id": "b1_sub2",
+      "babak": 1,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "kompleks tetap mempertahankan gugus ka",
+        "occ": 1,
+        "block_id": "b1_sub2"
+      },
+      "target": "tax-slot-4-title",
+      "tone": "correct",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b1_hook-g-44",
+      "block_id": "b1_hook",
+      "babak": 1,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "EYD lima. Hari ini kita",
+        "occ": 1,
+        "block_id": "b1_hook"
+      },
+      "target": "hook-card-4_rule",
+      "tone": "accent",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b3_wrong2-g-45",
+      "block_id": "b3_wrong2",
+      "babak": 3,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "ef dan ijin memakai je",
+        "occ": 1,
+        "block_id": "b3_wrong2"
+      },
+      "target": "trap2-wsent-pill-1",
+      "tone": "danger",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b3_wrong1-g-46",
+      "block_id": "b3_wrong1",
+      "babak": 3,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "bunyi karir terasa akrab, padahal",
+        "occ": 1,
+        "block_id": "b3_wrong1"
+      },
+      "target": "trap1-wsent-pill-1",
+      "tone": "danger",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b4_premise-g-47",
+      "block_id": "b4_premise",
+      "babak": 4,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "lima? Opsi A, dokter menulis",
+        "occ": 1,
+        "block_id": "b4_premise"
+      },
+      "target": "qrow-0-status",
+      "tone": "accent",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b1_sub1-g-48",
+      "block_id": "b1_sub1",
+      "babak": 1,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "napas dan pikir memakai huruf",
+        "occ": 1,
+        "block_id": "b1_sub1"
+      },
+      "target": "tax-slot-2-title",
+      "tone": "correct",
+      "fade_after": true,
+      "synthetic": true
+    },
+    {
+      "id": "syn-b4_premise-g-49",
+      "block_id": "b4_premise",
+      "babak": 4,
+      "op": "vocalHighlight",
+      "anchor": {
+        "phrase": "apotik. Opsi B, dokter menulis",
+        "occ": 1,
+        "block_id": "b4_premise"
+      },
+      "target": "qrow-0-status",
+      "tone": "accent",
+      "fade_after": true,
+      "synthetic": true
+    }
+  ],
+  "companion_reference_table": {
+    "title": "Kamus Cepat Kata Baku UTBK (4 Kelas Pola EYD V)",
+    "columns": [
+      "Kelas Pola",
+      "Tidak Baku ❌",
+      "Baku ✅",
+      "Titik Pembeda",
+      "Contoh Frasa"
+    ],
+    "rows": [
+      [
+        "1. Akhiran Asing",
+        "analisa",
+        "analisis",
+        "Akhiran Yunani -sis tetap -sis, bukan -sa",
+        "analisis data kualitatif"
+      ],
+      [
+        "1. Akhiran Asing",
+        "hipotesa",
+        "hipotesis",
+        "Akhiran -sis dipertahankan utuh",
+        "uji hipotesis awal"
+      ],
+      [
+        "1. Akhiran Asing",
+        "diagnosa",
+        "diagnosis",
+        "Akhiran medis -sis baku memakai i-s",
+        "diagnosis dokter spesialis"
+      ],
+      [
+        "1. Akhiran Asing",
+        "sintesa",
+        "sintesis",
+        "Akhiran -sis bukan -sa",
+        "sintesis gagasan bacaan"
+      ],
+      [
+        "1. Akhiran Asing",
+        "prognosa",
+        "prognosis",
+        "Akhiran -sis sesuai istilah medis baku",
+        "prognosis pemulihan pasien"
+      ],
+      [
+        "1. Akhiran Asing",
+        "metamorfosa",
+        "metamorfosis",
+        "Akhiran -sis dipertahankan",
+        "metamorfosis sempurna serangga"
+      ],
+      [
+        "1. Akhiran Asing",
+        "praktek",
+        "praktik",
+        "Serapan Belanda praktijk → akhiran -ik",
+        "praktik laboratorium kimia"
+      ],
+      [
+        "1. Akhiran Asing",
+        "tehnik",
+        "teknik",
+        "Gugus ch/k diserap menjadi k, bukan h",
+        "teknik membaca cepat"
+      ],
+      [
+        "1. Akhiran Asing",
+        "tehnologi",
+        "teknologi",
+        "Gugus ch diserap menjadi k",
+        "teknologi kecerdasan buatan"
+      ],
+      [
+        "1. Akhiran Asing",
+        "metoda",
+        "metode",
+        "Serapan Belanda methode → akhir -e",
+        "metode penelitian kuantitatif"
+      ],
+      [
+        "1. Akhiran Asing",
+        "sistim",
+        "sistem",
+        "Serapan system → vokal e di akhir",
+        "sistem pertahanan tubuh"
+      ],
+      [
+        "1. Akhiran Asing",
+        "apotik",
+        "apotek",
+        "Serapan apotheek → memakai vokal e",
+        "membeli resep di apotek"
+      ],
+      [
+        "1. Akhiran Asing",
+        "atlit",
+        "atlet",
+        "Serapan atleet → memakai vokal e",
+        "pelatihan atlet nasional"
+      ],
+      [
+        "1. Akhiran Asing",
+        "konkrit",
+        "konkret",
+        "Serapan concreet → vokal e bukan i",
+        "contoh konkret di teks"
+      ],
+      [
+        "1. Akhiran Asing",
+        "komoditi",
+        "komoditas",
+        "Akhiran -ty Inggris → diserap -tas",
+        "komoditas ekspor unggulan"
+      ],
+      [
+        "2. Bunyi f/v/p",
+        "aktifitas",
+        "aktivitas",
+        "-if + -itas wajib berubah menjadi huruf v",
+        "aktivitas warga pagi hari"
+      ],
+      [
+        "2. Bunyi f/v/p",
+        "efektifitas",
+        "efektivitas",
+        "-if + -itas memakai huruf v bukan f",
+        "efektivitas program kerja"
+      ],
+      [
+        "2. Bunyi f/v/p",
+        "produktifitas",
+        "produktivitas",
+        "-if + -itas memakai huruf v bukan f",
+        "produktivitas sektor industri"
+      ],
+      [
+        "2. Bunyi f/v/p",
+        "kreatifitas",
+        "kreativitas",
+        "-if + -itas memakai huruf v bukan f",
+        "kreativitas pelajar daerah"
+      ],
+      [
+        "2. Bunyi f/v/p",
+        "sportifitas",
+        "sportivitas",
+        "-if + -itas memakai huruf v bukan f",
+        "menjunjung sportivitas tanding"
+      ],
+      [
+        "2. Bunyi f/v/p",
+        "objektifitas",
+        "objektivitas",
+        "-if + -itas memakai huruf v bukan f",
+        "objektivitas laporan berita"
+      ],
+      [
+        "2. Bunyi f/v/p",
+        "subjektifitas",
+        "subjektivitas",
+        "-if + -itas memakai huruf v bukan f",
+        "menghindari subjektivitas penulis"
+      ],
+      [
+        "2. Bunyi f/v/p",
+        "selektifitas",
+        "selektivitas",
+        "-if + -itas memakai huruf v bukan f",
+        "selektivitas masuk perguruan"
+      ],
+      [
+        "2. Bunyi f/v/p",
+        "nafas",
+        "napas",
+        "Serapan lama Arab-Melayu memakai huruf p",
+        "menarik napas panjang"
+      ],
+      [
+        "2. Bunyi f/v/p",
+        "faham",
+        "paham",
+        "Serapan lama beradaptasi ke konsonan p",
+        "paham isi paragraf"
+      ],
+      [
+        "2. Bunyi f/v/p",
+        "fikir",
+        "pikir",
+        "Kata dasar baku memakai p (berpikir)",
+        "pola pikir kritis"
+      ],
+      [
+        "2. Bunyi f/v/p",
+        "hapal",
+        "hafal",
+        "Serapan Arab mempertahankan huruf f",
+        "hafal kaidah dasar"
+      ],
+      [
+        "2. Bunyi f/v/p",
+        "maap",
+        "maaf",
+        "Serapan Arab mempertahankan f di akhir",
+        "memohon maaf resmi"
+      ],
+      [
+        "2. Bunyi f/v/p",
+        "aktip",
+        "aktif",
+        "Akhiran kata sifat serapan tetap -if",
+        "anggota aktif organisasi"
+      ],
+      [
+        "2. Bunyi f/v/p",
+        "tarip",
+        "tarif",
+        "Konsonan akhir tetap f bukan p",
+        "penyesuaian tarif tol"
+      ],
+      [
+        "2. Bunyi f/v/p",
+        "syaraf",
+        "saraf",
+        "Konsonan awal s bukan sy; akhir f",
+        "jaringan saraf pusat"
+      ],
+      [
+        "3. Vokal Jebakan",
+        "resiko",
+        "risiko",
+        "Serapan Belanda risico → vokal i bukan e",
+        "mitigasi risiko bencana"
+      ],
+      [
+        "3. Vokal Jebakan",
+        "karir",
+        "karier",
+        "Deret vokal i-e dipertahankan (ka-ri-er)",
+        "jenjang karier profesional"
+      ],
+      [
+        "3. Vokal Jebakan",
+        "sekedar",
+        "sekadar",
+        "Kata dasar kadar → vokal a bukan e",
+        "bukan sekadar wacana"
+      ],
+      [
+        "3. Vokal Jebakan",
+        "nasehat",
+        "nasihat",
+        "Serapan Arab nashihah → vokal i bukan e",
+        "menerima nasihat guru"
+      ],
+      [
+        "3. Vokal Jebakan",
+        "hakekat",
+        "hakikat",
+        "Serapan Arab haqiqah → vokal i bukan e",
+        "hakikat ilmu pengetahuan"
+      ],
+      [
+        "3. Vokal Jebakan",
+        "hirarki",
+        "hierarki",
+        "Deret vokal i-e dipertahankan (hierarchy)",
+        "hierarki kebutuhan manusia"
+      ],
+      [
+        "3. Vokal Jebakan",
+        "kaedah",
+        "kaidah",
+        "Serapan Arab qaidah → vokal i bukan e",
+        "sesuai kaidah ejaan"
+      ],
+      [
+        "3. Vokal Jebakan",
+        "antri",
+        "antre",
+        "Serapan Belanda aantreden → akhir e",
+        "mengantre di loket"
+      ],
+      [
+        "3. Vokal Jebakan",
+        "cidera",
+        "cedera",
+        "Suku pertama memakai vokal e bukan i",
+        "mengalami cedera ringan"
+      ],
+      [
+        "3. Vokal Jebakan",
+        "cendikia",
+        "cendekia",
+        "Suku kedua e bukan i (cendekiawan)",
+        "kaum cendekia bangsa"
+      ],
+      [
+        "3. Vokal Jebakan",
+        "pondasi",
+        "fondasi",
+        "Konsonan awal f dan vokal o",
+        "fondasi bangunan kokoh"
+      ],
+      [
+        "3. Vokal Jebakan",
+        "propinsi",
+        "provinsi",
+        "Memakai konsonan v dan vokal o",
+        "pemerintah provinsi setempat"
+      ],
+      [
+        "3. Vokal Jebakan",
+        "lembab",
+        "lembap",
+        "Huruf akhir p bukan b (kelembapan)",
+        "udara terasa lembap"
+      ],
+      [
+        "3. Vokal Jebakan",
+        "detil",
+        "detail",
+        "Deret vokal a-i dipertahankan",
+        "penjelasan sangat detail"
+      ],
+      [
+        "3. Vokal Jebakan",
+        "kwalitas",
+        "kualitas",
+        "Gugus qu diserap menjadi ku- bukan kw-",
+        "menjaga kualitas produk"
+      ],
+      [
+        "3. Vokal Jebakan",
+        "kwantitas",
+        "kuantitas",
+        "Gugus qu diserap menjadi ku- bukan kw-",
+        "kuantitas barang beredar"
+      ],
+      [
+        "4. Konsonan Serapan",
+        "ijin",
+        "izin",
+        "Serapan Arab idzn → huruf z bukan j",
+        "mengurus izin usaha"
+      ],
+      [
+        "4. Konsonan Serapan",
+        "azas",
+        "asas",
+        "Serapan Arab asas → huruf s bukan z",
+        "berdasarkan asas keadilan"
+      ],
+      [
+        "4. Konsonan Serapan",
+        "komplek",
+        "kompleks",
+        "Gugus konsonan -ks di akhir tetap utuh",
+        "masalah sangat kompleks"
+      ],
+      [
+        "4. Konsonan Serapan",
+        "kontek",
+        "konteks",
+        "Gugus konsonan -ks di akhir tetap utuh",
+        "sesuai konteks kalimat"
+      ],
+      [
+        "4. Konsonan Serapan",
+        "eksport",
+        "ekspor",
+        "Konsonan t di akhir gugus tanggal",
+        "volume ekspor komoditas"
+      ],
+      [
+        "4. Konsonan Serapan",
+        "import",
+        "impor",
+        "Konsonan t di akhir gugus tanggal",
+        "kebijakan impor pangan"
+      ],
+      [
+        "4. Konsonan Serapan",
+        "pasport",
+        "paspor",
+        "Konsonan t di akhir gugus tanggal",
+        "memeriksa paspor penumpang"
+      ],
+      [
+        "4. Konsonan Serapan",
+        "jendral",
+        "jenderal",
+        "Sisipan vokal e wajib ditulis (jen-de-ral)",
+        "pangkat jenderal bintang"
+      ],
+      [
+        "4. Konsonan Serapan",
+        "mentri",
+        "menteri",
+        "Sisipan vokal e wajib ditulis (men-te-ri)",
+        "keputusan menteri terkait"
+      ],
+      [
+        "4. Konsonan Serapan",
+        "indera",
+        "indra",
+        "Bentuk baku tanpa vokal sisipan e",
+        "kelima indra manusia"
+      ],
+      [
+        "4. Konsonan Serapan",
+        "jaman",
+        "zaman",
+        "Serapan Arab zaman → huruf z bukan j",
+        "perubahan zaman modern"
+      ],
+      [
+        "4. Konsonan Serapan",
+        "iklas",
+        "ikhlas",
+        "Gugus konsonan Arab kh tetap ditulis",
+        "bekerja dengan ikhlas"
+      ],
+      [
+        "4. Konsonan Serapan",
+        "obyek",
+        "objek",
+        "Serapan Belanda object → huruf j bukan y",
+        "objek kajian penelitian"
+      ],
+      [
+        "4. Konsonan Serapan",
+        "subyek",
+        "subjek",
+        "Serapan Belanda subject → huruf j bukan y",
+        "subjek kalimat efektif"
+      ],
+      [
+        "4. Konsonan Serapan",
+        "kawatir",
+        "khawatir",
+        "Gugus konsonan Arab kh tetap ditulis",
+        "tidak perlu khawatir"
+      ]
+    ]
+  }
+}

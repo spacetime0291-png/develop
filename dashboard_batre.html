@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BEP-DCON Monitor — ISA-101 Telemetry HMI</title>
+  <style>
+    :root {
+      /* ISA-101 Calm-by-Default Dark Palette */
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-2: #0e141f;
+      --surface-3: #182132;
+      --border: #1e293b;
+      --border-strong: #2d3b52;
+      --text: #e2e8f0;
+      --text-muted: #8494a7;
+      --text-dim: #5c6c80;
+
+      /* High-intensity status/anomaly accents only */
+      --cyan: #06b6d4;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --crimson: #ef4444;
+
+      --cyan-bg: rgba(6, 182, 212, 0.12);
+      --emerald-bg: rgba(16, 185, 129, 0.13);
+      --amber-bg: rgba(245, 158, 11, 0.13);
+      --crimson-bg: rgba(239, 68, 68, 0.14);
+
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --radius: 10px;
+      --radius-sm: 6px;
+    }
+
+    [data-theme="light"] {
+      --bg: #eef2f6;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-3: #f1f5f9;
+      --border: #d5dee9;
+      --border-strong: #b8c5d6;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+
+      --cyan: #0284c7;
+      --emerald: #059669;
+      --amber: #d97706;
+      --crimson: #dc2626;
+
+      --cyan-bg: rgba(2, 132, 199, 0.10);
+      --emerald-bg: rgba(5, 150, 105, 0.11);
+      --amber-bg: rgba(217, 119, 6, 0.11);
+      --crimson-bg: rgba(220, 38, 38, 0.11);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+      min-height: 100vh;
+    }
+
+    .tabular {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sticky Top Command Bar */
+    .cmd-bar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cmd-bar {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cmd-left {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .title-row h1 {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .meta-line {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cmd-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Status Pill */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-dim);
+    }
+
+    .status-pill.live {
+      border-color: rgba(16, 185, 129, 0.35);
+      background: var(--emerald-bg);
+      color: var(--emerald);
+    }
+    .status-pill.live .status-dot {
+      background: var(--emerald);
+      box-shadow: 0 0 6px var(--emerald);
+    }
+
+    .status-pill.stale {
+      border-color: rgba(245, 158, 11, 0.55);
+      border-style: dashed;
+      background: var(--amber-bg);
+      color: var(--amber);
+    }
+    .status-pill.stale .status-dot {
+      background: var(--amber);
+    }
+
+    .status-pill.err {
+      border-color: rgba(239, 68, 68, 0.45);
+      background: var(--crimson-bg);
+      color: var(--crimson);
+    }
+    .status-pill.err .status-dot {
+      background: var(--crimson);
+    }
+
+    /* Signal Meter Widget */
+    .signal-widget {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* Pill Switcher STA / AP */
+    .pill-switch {
+      display: inline-flex;
+      padding: 2px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      gap: 2px;
+    }
+
+    .pill-switch button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 4px 9px;
+      font-size: 0.74rem;
+      border-radius: 4px;
+    }
+
+    .pill-switch button.active {
+      background: var(--surface-3);
+      color: var(--cyan);
+      box-shadow: inset 0 0 0 1px rgba(6, 182, 212, 0.35);
+    }
+
+    /* Controls */
+    input, select, button {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.76rem;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 5px 9px;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--cyan);
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: border-color 0.15s, background-color 0.15s, opacity 0.15s;
+    }
+
+    button:hover { border-color: var(--border-strong); }
+    button.primary {
+      background: var(--cyan-bg);
+      color: var(--cyan);
+      border-color: rgba(6, 182, 212, 0.4);
+    }
+    button.primary:hover {
+      border-color: var(--cyan);
+    }
+    button.icon-btn {
+      padding: 5px 8px;
+      color: var(--text-muted);
+    }
+    button.icon-btn.active {
+      color: var(--cyan);
+      border-color: rgba(6, 182, 212, 0.45);
+    }
+
+    /* Compact Toggleable URL Drawer */
+    .url-drawer {
+      display: none;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 18px 10px 18px;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .url-drawer.open { display: flex; }
+    .url-drawer label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .url-drawer input[type="text"] {
+      flex: 1;
+      min-width: 220px;
+      max-width: 460px;
+    }
+
+    /* 2px Polling Countdown Bar */
+    .poll-progress-track {
+      width: 100%;
+      height: 2px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .poll-progress-fill {
+      width: 100%;
+      height: 100%;
+      background: var(--cyan);
+      transform-origin: left center;
+      transform: scaleX(1);
+    }
+    @keyframes pollCountdown {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+
+    /* Main 12-Column Asymmetric Bento Container */
+    .bento-shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 16px 18px 28px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Stale / Connection Banner */
+    .alert-bar {
+      display: none;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.79rem;
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      align-items: center;
+      gap: 8px;
+    }
+    .alert-bar.visible { display: flex; }
+    .alert-bar.stale {
+      background: var(--amber-bg);
+      border: 1.5px dashed var(--amber);
+      color: var(--text);
+    }
+    .alert-bar.err {
+      background: var(--crimson-bg);
+      border: 1px solid var(--crimson);
+      color: var(--text);
+    }
+    .alert-bar.info {
+      background: var(--cyan-bg);
+      border: 1px solid var(--cyan);
+      color: var(--text);
+    }
+
+    /* 12-Column Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .span-4 { grid-column: span 4; }
+    .span-6 { grid-column: span 6; }
+    .span-12 { grid-column: span 12; }
+
+    @media (max-width: 1120px) {
+      .span-4 { grid-column: span 6; }
+      .span-4.hero-flow { grid-column: span 12; order: 3; }
+      .span-6 { grid-column: span 12; }
+    }
+
+    @media (max-width: 720px) {
+      .span-4, .span-4.hero-flow, .span-6 { grid-column: span 12; order: initial; }
+      .cmd-bar { padding: 10px 12px; }
+      .bento-shell { padding: 12px; }
+    }
+
+    /* Card Component */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+      transition: border-color 0.2s;
+    }
+
+    /* Dashed amber border on cards when STALE */
+    body.state-stale .card {
+      border: 1.5px dashed rgba(245, 158, 11, 0.72);
+    }
+    body.state-stale .poll-progress-fill {
+      background: var(--amber);
+    }
+    body.state-err .poll-progress-fill {
+      background: var(--crimson);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .header-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      border: 1px solid transparent;
+    }
+    .b-calm { background: var(--surface-2); color: var(--text-muted); border-color: var(--border); }
+    .b-good { background: var(--emerald-bg); color: var(--emerald); border-color: rgba(16, 185, 129, 0.28); }
+    .b-cyan { background: var(--cyan-bg); color: var(--cyan); border-color: rgba(6, 182, 212, 0.28); }
+    .b-warn { background: var(--amber-bg); color: var(--amber); border-color: rgba(245, 158, 11, 0.32); }
+    .b-bad { background: var(--crimson-bg); color: var(--crimson); border-color: rgba(239, 68, 68, 0.35); }
+
+    /* Hero Card 1: Battery Pack Core */
+    .pack-top {
+      display: grid;
+      grid-template-columns: 164px 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+    @media (max-width: 440px) {
+      .pack-top { grid-template-columns: 1fr; justify-items: center; }
+    }
+
+    .gauge-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pack-metrics {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .mini-stat {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .mini-stat .lbl {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .mini-stat .val {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+    .mini-stat .sub-inline {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-left: 4px;
+    }
+
+    .spark-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      margin-top: auto;
+    }
+    .spark-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .spark-toggle {
+      display: inline-flex;
+      gap: 2px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px;
+    }
+    .spark-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 1px 6px;
+      font-size: 0.66rem;
+      border-radius: 3px;
+    }
+    .spark-toggle button.active {
+      background: var(--surface-3);
+      color: var(--cyan);
+    }
+
+    /* Hero Card 2: Schematic Live Power Flow */
+    .flow-svg-wrap {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+    }
+    @keyframes flowForward {
+      from { stroke-dashoffset: 24; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes flowReverse {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 24; }
+    }
+    .flow-anim-fwd {
+      animation: flowForward 1.05s linear infinite;
+    }
+    .flow-anim-rev {
+      animation: flowReverse 1.05s linear infinite;
+    }
+
+    .io-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 10px;
+      margin-top: auto;
+    }
+    .io-cell {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      gap: 6px;
+    }
+    .io-cell .k { color: var(--text-muted); }
+    .io-cell .v {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Hero Card 3: Thermal Bullet Bars */
+    .bullet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .bullet-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .bullet-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.76rem;
+    }
+    .bullet-name { color: var(--text-muted); font-weight: 600; }
+    .bullet-val {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+    .bullet-track {
+      position: relative;
+      height: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .bullet-zone-warn {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 68.75%; /* 55°C on 0-80°C */
+      width: 12.5%; /* 55-65°C */
+      background: rgba(245, 158, 11, 0.14);
+    }
+    .bullet-zone-crit {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 81.25%; /* 65°C on 0-80°C */
+      right: 0;
+      background: rgba(239, 68, 68, 0.16);
+    }
+    .bullet-fill {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 0;
+      border-radius: 2px;
+      background: var(--cyan);
+      transition: width 0.3s ease, background-color 0.3s ease;
+    }
+    .bullet-marker {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 75%; /* 60°C warning limit */
+      width: 2px;
+      background: var(--amber);
+      opacity: 0.85;
+    }
+    .thermal-scale {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.67rem;
+      color: var(--text-dim);
+      padding-top: 2px;
+      border-top: 1px dashed var(--border);
+    }
+    .thermal-foot {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Middle Tier: 4x4 Symmetric 16S Cell Matrix */
+    .cell-matrix {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 720px) {
+      .cell-matrix {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .cell-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 10px 7px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+    .cell-card.max {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.08), var(--surface-2));
+    }
+    .cell-card.min {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.08), var(--surface-2));
+    }
+
+    .cell-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.71rem;
+      color: var(--text-muted);
+    }
+    .cell-row-mid {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 4px;
+    }
+    .cell-volt {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .cell-dev {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* Deviation Micro-Bar (bi-directional from center) */
+    .dev-track {
+      position: relative;
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .dev-center {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--text-dim);
+      z-index: 2;
+    }
+    .dev-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-radius: 2px;
+    }
+
+    /* Bottom Tier Left: DCON Converter */
+    .dcon-io-compare {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 520px) {
+      .dcon-io-compare { grid-template-columns: 1fr; }
+    }
+    .dcon-stage {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .dcon-stage-title {
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .dcon-stage-main {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .dcon-stage-sub {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 14px;
+    }
+    @media (max-width: 520px) {
+      .kv-grid { grid-template-columns: 1fr; }
+    }
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.78rem;
+    }
+    .kv-k { color: var(--text-muted); }
+    .kv-v {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Bottom Tier Right: Alarms & Diagnostic Log */
+    .alarm-status-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.8rem;
+    }
+    .alarm-status-box.ok {
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+    .alarm-status-box.fault {
+      border-color: rgba(239, 68, 68, 0.5);
+      background: var(--crimson-bg);
+    }
+
+    .diag-tabs {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-group {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      gap: 2px;
+    }
+    .tab-group button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      border-radius: 4px;
+    }
+    .tab-group button.active {
+      background: var(--surface-3);
+      color: var(--text);
+    }
+
+    .log-scroll {
+      max-height: 210px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+    }
+
+    .event-list {
+      list-style: none;
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.74rem;
+    }
+    .event-item {
+      display: grid;
+      grid-template-columns: 68px 54px 1fr;
+      gap: 8px;
+      align-items: center;
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .event-item:last-child { border-bottom: none; }
+    .event-ts { color: var(--text-dim); }
+    .event-msg { color: var(--text); word-break: break-word; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.74rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 7px 9px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      color: var(--text-muted);
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+      background: var(--surface-2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Command Bar -->
+  <header class="cmd-bar-wrap">
+    <div class="cmd-bar">
+      <div class="cmd-left">
+        <div class="title-row">
+          <h1>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="2" y="6" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M20 10h2v4h-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M12 9l-2.5 3h3L10 15" stroke="#06b6d4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            BEP-DCON Monitor
+          </h1>
+          <span id="connPill" class="status-pill"><span class="status-dot"></span><span id="connText">IDLE</span></span>
+        </div>
+        <div class="meta-line" id="sysMeta">GW: - | FW: - | Uptime: - | Sync: -</div>
+      </div>
+
+      <div class="cmd-right">
+        <!-- SVG Signal Meter 4-Bar -->
+        <div class="signal-widget" id="signalWidget" title="Wi-Fi RSSI">
+          <svg id="rssiBarsSvg" width="22" height="15" viewBox="0 0 22 15" aria-hidden="true">
+            <rect x="1"  y="11" width="3.5" height="4"  rx="1" fill="var(--border-strong)"/>
+            <rect x="6"  y="8"  width="3.5" height="7"  rx="1" fill="var(--border-strong)"/>
+            <rect x="11" y="4"  width="3.5" height="11" rx="1" fill="var(--border-strong)"/>
+            <rect x="16" y="0"  width="3.5" height="15" rx="1" fill="var(--border-strong)"/>
+          </svg>
+          <span id="kpiRssi">-- dBm</span>
+        </div>
+
+        <!-- STA / AP Pill Switcher -->
+        <div class="pill-switch" role="group" aria-label="Gateway Mode">
+          <button id="btnSta" class="active" onclick="setEndpoint('http://192.168.8.67/api/data')" title="Router Wi-Fi STA (192.168.8.67)">STA (.8.67)</button>
+          <button id="btnAp" onclick="setEndpoint('http://192.168.4.1/api/data')" title="Recovery Hotspot AP (192.168.4.1)">AP (.4.1)</button>
+        </div>
+
+        <!-- Toggleable Custom URL Input Button -->
+        <button id="btnUrlToggle" class="icon-btn" onclick="toggleUrlDrawer()" title="Tampilkan / Edit URL Endpoint">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          URL
+        </button>
+
+        <select id="intervalSelect" onchange="restartPolling()" title="Interval Polling">
+          <option value="3000">3s</option>
+          <option value="5000" selected>5s</option>
+          <option value="10000">10s</option>
+          <option value="20000">20s</option>
+        </select>
+
+        <button class="primary" onclick="fetchData(true)" title="Tarik data sekarang">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M21 3v6h-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Refresh
+        </button>
+
+        <button class="icon-btn" id="btnTheme" onclick="toggleTheme()" title="Ganti Tema Dark / Light">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          Theme
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Custom Endpoint Bar -->
+    <div id="urlDrawer" class="url-drawer">
+      <label for="endpointInput">Endpoint:</label>
+      <input type="text" id="endpointInput" value="http://192.168.8.67/api/data" title="Endpoint JSON Gateway" onkeydown="if(event.key==='Enter') fetchData(true)" />
+      <button onclick="fetchData(true)">Apply</button>
+      <span class="meta-line" id="netSubMeta">SSID: -- | IP: --</span>
+    </div>
+
+    <!-- 2px Polling Countdown Bar -->
+    <div class="poll-progress-track">
+      <div class="poll-progress-fill" id="pollProgressFill"></div>
+    </div>
+  </header>
+
+  <main class="bento-shell">
+    <!-- Connection / Fallback Alert Banner -->
+    <div id="alertBar" class="alert-bar"></div>
+
+    <!-- 12-Column Asymmetric Bento Grid -->
+    <div class="bento-grid">
+
+      <!-- HERO TIER (4-4-4) -->
+      <!-- Card 1: Battery Pack Core -->
+      <section class="card span-4">
+        <div class="card-header">
+          <span class="card-title">Battery Pack Core</span>
+          <span class="badge b-calm" id="packModeBadge">--</span>
+        </div>
+
+        <div class="pack-top">
+          <!-- Inline SVG Arc Gauge -->
+          <div class="gauge-wrap">
+            <svg width="160" height="114" viewBox="0 0 180 128" aria-label="SOC Arc Gauge">
+              <!-- 240 deg arc: radius 66, center (90, 78), start 150deg, end 390deg -->
+              <path d="M 32.8 111 A 66 66 0 1 1 147.2 111" fill="none" stroke="var(--border)" stroke-width="11" stroke-linecap="round"/>
+              <path id="socArcPath" d="M 32.8 111 A 66 66 0 1 1 147.2 111" fill="none" stroke="var(--emerald)" stroke-width="11" stroke-linecap="round"
+                    stroke-dasharray="276.46" stroke-dashoffset="276.46" style="transition: stroke-dashoffset 0.4s ease, stroke 0.3s ease;"/>
+              <text x="90" y="74" text-anchor="middle" fill="var(--text)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="25" font-weight="700" id="socGaugeVal">--%</text>
+              <text x="90" y="92" text-anchor="middle" fill="var(--text-muted)" font-family="system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="1">SOC</text>
+              <text x="90" y="118" text-anchor="middle" fill="var(--text-muted)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" id="socGaugeSub">-- Ah | -- Cyc</text>
+            </svg>
+          </div>
+
+          <!-- Pack Voltage, Current, Power -->
+          <div class="pack-metrics">
+            <div class="mini-stat">
+              <span class="lbl">Pack Voltage</span>
+              <span class="val" id="kpiVolt">-- V</span>
+            </div>
+            <div class="mini-stat">
+              <span class="lbl">Current</span>
+              <span class="val" id="kpiCurr">-- A</span>
+            </div>
+            <div class="mini-stat">
+              <span class="lbl">Power</span>
+              <span class="val" id="kpiPow">-- W</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5-Minute In-Memory Inline SVG Sparkline -->
+        <div class="spark-box">
+          <div class="spark-head">
+            <span id="sparkTitle">5m Trend (V) — Min -- / Max --</span>
+            <div class="spark-toggle">
+              <button id="sparkBtnV" class="active" onclick="setSparkMode('v')">V</button>
+              <button id="sparkBtnW" onclick="setSparkMode('w')">W</button>
+            </div>
+          </div>
+          <svg id="sparkSvg" width="100%" height="52" viewBox="0 0 320 52" preserveAspectRatio="none" aria-label="5-minute trend">
+            <line x1="0" y1="26" x2="320" y2="26" stroke="var(--border)" stroke-dasharray="3 3" stroke-width="1"/>
+            <polygon id="sparkArea" points="" fill="var(--cyan-bg)"/>
+            <polyline id="sparkLine" points="" fill="none" stroke="var(--cyan)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+            <circle id="sparkDot" cx="-10" cy="-10" r="3" fill="var(--cyan)"/>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Card 2: Schematic Live Power Flow -->
+      <section class="card span-4 hero-flow">
+        <div class="card-header">
+          <span class="card-title">Schematic Live Power Flow</span>
+          <span class="badge b-calm" id="flowStateBadge">STATIONARY</span>
+        </div>
+
+        <div class="flow-svg-wrap">
+          <svg id="powerFlowSvg" width="100%" viewBox="0 0 420 144" aria-label="Power Flow Schematic">
+            <defs>
+              <marker id="arrowCyan" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                <path d="M0,0 L6,3 L0,6 Z" fill="var(--cyan)"/>
+              </marker>
+              <marker id="arrowEmerald" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                <path d="M0,0 L6,3 L0,6 Z" fill="var(--emerald)"/>
+              </marker>
+            </defs>
+
+            <!-- Busbar Base Lines -->
+            <line x1="122" y1="62" x2="152" y2="62" stroke="var(--border-strong)" stroke-width="3" stroke-linecap="round"/>
+            <line x1="268" y1="62" x2="298" y2="62" stroke="var(--border-strong)" stroke-width="3" stroke-linecap="round"/>
+
+            <!-- Animated Flow Paths -->
+            <line id="flowSeg1" x1="122" y1="62" x2="152" y2="62" stroke="var(--text-dim)" stroke-width="2.5" stroke-dasharray="5 5"/>
+            <line id="flowSeg2" x1="268" y1="62" x2="298" y2="62" stroke="var(--text-dim)" stroke-width="2.5" stroke-dasharray="5 5"/>
+
+            <!-- Flow Current Label -->
+            <rect x="112" y="114" width="196" height="22" rx="4" fill="var(--surface)" stroke="var(--border)"/>
+            <text id="flowBusLabel" x="210" y="129" text-anchor="middle" fill="var(--text-muted)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700">BUS: 0.00 A | 0.0 W</text>
+
+            <!-- Node 1: 16S PACK -->
+            <rect x="6" y="16" width="116" height="88" rx="7" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
+            <text x="64" y="34" text-anchor="middle" fill="var(--text-muted)" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.7">16S PACK</text>
+            <text id="nodePackV" x="64" y="57" text-anchor="middle" fill="var(--text)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700">-- V</text>
+            <text id="nodePackSoc" x="64" y="75" text-anchor="middle" fill="var(--cyan)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700">SOC --%</text>
+            <text id="nodePackState" x="64" y="93" text-anchor="middle" fill="var(--text-muted)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5">--</text>
+
+            <!-- Node 2: MOSFET CHG/DSG -->
+            <rect x="152" y="16" width="116" height="88" rx="7" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
+            <text x="210" y="34" text-anchor="middle" fill="var(--text-muted)" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.7">MOSFET CHG/DSG</text>
+            <rect id="mosChgBox" x="161" y="43" width="44" height="20" rx="3" fill="var(--surface-2)" stroke="var(--border)"/>
+            <text id="mosChgTxt" x="183" y="56.5" text-anchor="middle" fill="var(--text-muted)" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">CHG:--</text>
+            <rect id="mosDsgBox" x="215" y="43" width="44" height="20" rx="3" fill="var(--surface-2)" stroke="var(--border)"/>
+            <text id="mosDsgTxt" x="237" y="56.5" text-anchor="middle" fill="var(--text-muted)" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">DSG:--</text>
+            <text id="mosPreTxt" x="210" y="78" text-anchor="middle" fill="var(--text-muted)" font-family="ui-monospace, monospace" font-size="9.5">PRE: -- | BAL: --</text>
+            <text id="mosPollTxt" x="210" y="94" text-anchor="middle" fill="var(--text-dim)" font-family="ui-monospace, monospace" font-size="9">CRC:0 TO:0</text>
+
+            <!-- Node 3: DCON NODE_01 -->
+            <rect x="298" y="16" width="116" height="88" rx="7" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
+            <text x="356" y="34" text-anchor="middle" fill="var(--text-muted)" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.7">DCON NODE_01</text>
+            <text id="nodeDconV" x="356" y="57" text-anchor="middle" fill="var(--text)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700">-- V</text>
+            <text id="nodeDconState" x="356" y="75" text-anchor="middle" fill="var(--text-muted)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700">-- | --</text>
+            <text id="nodeDconP" x="356" y="93" text-anchor="middle" fill="var(--text-muted)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5">Out: -- W</text>
+          </svg>
+        </div>
+
+        <!-- BMS I/O & Poll Health Strip -->
+        <div class="io-strip" id="bmsIoStrip">
+          <div class="io-cell"><span class="k">Charger</span><span class="v" id="ioCharger">-</span></div>
+          <div class="io-cell"><span class="k">Load</span><span class="v" id="ioLoad">-</span></div>
+          <div class="io-cell"><span class="k">Wake Src</span><span class="v" id="ioWake">-</span></div>
+          <div class="io-cell"><span class="k">Poll OK/TO/CRC</span><span class="v" id="ioPoll">-</span></div>
+        </div>
+      </section>
+
+      <!-- Card 3: Thermal Bullet Bars -->
+      <section class="card span-4">
+        <div class="card-header">
+          <span class="card-title">Thermal Bullet Bars</span>
+          <span class="badge b-calm" id="thermalBadge">0–80 °C</span>
+        </div>
+
+        <div class="bullet-list">
+          <div class="bullet-item">
+            <div class="bullet-top">
+              <span class="bullet-name" id="lblTempBms">BMS Battery Cell</span>
+              <span class="bullet-val" id="valTempBms">-- °C</span>
+            </div>
+            <div class="bullet-track">
+              <div class="bullet-zone-warn"></div>
+              <div class="bullet-zone-crit"></div>
+              <div class="bullet-fill" id="barTempBms" style="width:0%"></div>
+              <div class="bullet-marker" title="Batas Peringatan 60°C"></div>
+            </div>
+          </div>
+
+          <div class="bullet-item">
+            <div class="bullet-top">
+              <span class="bullet-name">BMS MOSFET</span>
+              <span class="bullet-val" id="valTempMos">-- °C</span>
+            </div>
+            <div class="bullet-track">
+              <div class="bullet-zone-warn"></div>
+              <div class="bullet-zone-crit"></div>
+              <div class="bullet-fill" id="barTempMos" style="width:0%"></div>
+              <div class="bullet-marker" title="Batas Peringatan 60°C"></div>
+            </div>
+          </div>
+
+          <div class="bullet-item">
+            <div class="bullet-top">
+              <span class="bullet-name">DCON NTC 1</span>
+              <span class="bullet-val" id="valTempNtc1">-- °C</span>
+            </div>
+            <div class="bullet-track">
+              <div class="bullet-zone-warn"></div>
+              <div class="bullet-zone-crit"></div>
+              <div class="bullet-fill" id="barTempNtc1" style="width:0%"></div>
+              <div class="bullet-marker" title="Batas Peringatan 60°C"></div>
+            </div>
+          </div>
+
+          <div class="bullet-item">
+            <div class="bullet-top">
+              <span class="bullet-name">DCON NTC 2</span>
+              <span class="bullet-val" id="valTempNtc2">-- °C</span>
+            </div>
+            <div class="bullet-track">
+              <div class="bullet-zone-warn"></div>
+              <div class="bullet-zone-crit"></div>
+              <div class="bullet-fill" id="barTempNtc2" style="width:0%"></div>
+              <div class="bullet-marker" title="Batas Peringatan 60°C"></div>
+            </div>
+          </div>
+
+          <div class="thermal-scale">
+            <span>0°C</span>
+            <span>20°C</span>
+            <span>40°C</span>
+            <span style="color:var(--amber)">60°C Warn</span>
+            <span>80°C</span>
+          </div>
+        </div>
+
+        <div class="thermal-foot">
+          <span id="bmsRtcText">RTC: -</span>
+          <span id="netChipText">Net: -</span>
+        </div>
+      </section>
+
+      <!-- MIDDLE TIER (12 cols -> 4x4 Symmetric Matrix) -->
+      <section class="card span-12">
+        <div class="card-header">
+          <span class="card-title">16S Cell Voltage Matrix — Addr_01</span>
+          <div class="header-meta-right">
+            <span id="cellAvgMeta">Avg: -- V</span>
+            <span id="cellDeltaMeta">ΔV: -- mV</span>
+            <span class="badge b-calm" id="bmsStateBadge">--</span>
+          </div>
+        </div>
+        <div class="cell-matrix" id="cellGrid"></div>
+      </section>
+
+      <!-- BOTTOM TIER (6-6) -->
+      <!-- Bottom Left: DCON Converter -->
+      <section class="card span-6">
+        <div class="card-header">
+          <span class="card-title">DCON Converter — Node_01</span>
+          <div class="header-meta-right">
+            <span class="badge b-calm" id="dconEffBadge">Eff: --</span>
+            <span class="badge b-calm" id="dconStateBadge">--</span>
+          </div>
+        </div>
+
+        <div class="dcon-io-compare">
+          <div class="dcon-stage">
+            <span class="dcon-stage-title">Input Stage (Vin / Iin)</span>
+            <span class="dcon-stage-main" id="dconInMain">-- V / -- A</span>
+            <span class="dcon-stage-sub" id="dconInSub">Pin: -- W</span>
+          </div>
+          <div class="dcon-stage">
+            <span class="dcon-stage-title">Output Stage (Vout / Iout)</span>
+            <span class="dcon-stage-main" id="dconOutMain">-- V / -- A</span>
+            <span class="dcon-stage-sub" id="dconOutSub">Pout: -- W</span>
+          </div>
+        </div>
+
+        <div class="kv-grid" id="dconKv"></div>
+      </section>
+
+      <!-- Bottom Right: Active Alarms & Diagnostic Log -->
+      <section class="card span-6">
+        <div class="card-header">
+          <span class="card-title">Active Alarms &amp; Diagnostics</span>
+          <span class="badge b-good" id="faultBadge">NO ACTIVE FAULT</span>
+        </div>
+
+        <div id="alarmStatusBox" class="alarm-status-box ok">
+          <svg id="alarmIconSvg" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2l8 4v6c0 5-3.5 8.8-8 10-4.5-1.2-8-5-8-10V6l8-4z" stroke="var(--emerald)" stroke-width="1.8"/>
+            <path d="M9 12l2 2 4-4" stroke="var(--emerald)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div id="activeFaultsBox" style="flex:1; min-width:0;">Menunggu telemetri awal...</div>
+        </div>
+
+        <div class="diag-tabs">
+          <div class="tab-group" role="tablist">
+            <button id="tabDiagLog" class="active" onclick="setDiagTab('log')">Diagnostic Log (<span id="diagLogCount">0</span>)</button>
+            <button id="tabFaultHist" onclick="setDiagTab('history')">Fault History (<span id="faultHistCount">0</span>)</button>
+          </div>
+          <button onclick="clearEventLog()" title="Bersihkan log lokal sesi ini">Clear Log</button>
+        </div>
+
+        <div class="log-scroll" id="diagLogPanel">
+          <ul class="event-list" id="eventLogList"></ul>
+        </div>
+
+        <div class="log-scroll" id="faultHistPanel" style="display:none;">
+          <table>
+            <thead>
+              <tr>
+                <th>Seq</th>
+                <th>Code</th>
+                <th>Description</th>
+                <th>Vin / Vout</th>
+                <th>NTC1 / NTC2</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody id="faultHistoryBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+<script>
+  const FETCH_TIMEOUT_MS = 3500;
+  const FALLBACK_PATHS = ['/api/data', '/data', '/status'];
+  const SPARK_WINDOW_MS = 5 * 60 * 1000;
+  const MAX_EVENT_LOG = 50;
+  const ARC_LENGTH = 276.46;
+
+  let timer = null;
+  let inFlight = false;
+  let pendingManual = false;
+  let activeController = null;
+  let lastValidData = null;
+  let lastSyncTime = null;
+  let lastConnState = 'idle';
+  let lastAlarmKey = '';
+  let sparkMode = 'v';
+  let diagTab = 'log';
+
+  const sparkHistory = []; // { ts, v, w }
+  const eventLog = [];     // { ts, level, msg }
+
+  function escHtml(v) {
+    return String(v ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function isNum(v) {
+    return typeof v === 'number' && Number.isFinite(v);
+  }
+
+  function fmtNum(v, decimals = 1, fallback = '-') {
+    return isNum(v) ? v.toFixed(decimals) : fallback;
+  }
+
+  function toggleTheme() {
+    const html = document.documentElement;
+    html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  }
+
+  function toggleUrlDrawer() {
+    const drawer = document.getElementById('urlDrawer');
+    const btn = document.getElementById('btnUrlToggle');
+    const open = drawer.classList.toggle('open');
+    btn.classList.toggle('active', open);
+    if (open) document.getElementById('endpointInput').focus();
+  }
+
+  function normalizeEndpointUrl(raw) {
+    let s = (raw || '').trim();
+    if (!s) return 'http://192.168.8.67/api/data';
+    if (!/^https?:\/\//i.test(s)) s = 'http://' + s;
+    return s;
+  }
+
+  function syncPresetButtons(urlStr) {
+    const btnSta = document.getElementById('btnSta');
+    const btnAp = document.getElementById('btnAp');
+    btnSta.classList.remove('active');
+    btnAp.classList.remove('active');
+    try {
+      const host = new URL(normalizeEndpointUrl(urlStr)).hostname;
+      if (host === '192.168.8.67') btnSta.classList.add('active');
+      else if (host === '192.168.4.1') btnAp.classList.add('active');
+    } catch (_) {}
+  }
+
+  function setEndpoint(url) {
+    const input = document.getElementById('endpointInput');
+    input.value = url;
+    syncPresetButtons(url);
+    pushEvent('INFO', `Switch endpoint ke ${url}`);
+    fetchData(true);
+  }
+
+  function formatUptime(ms) {
+    if (!isNum(ms)) return '-';
+    const totalSec = Math.floor(ms / 1000);
+    const days = Math.floor(totalSec / 86400);
+    const h = Math.floor((totalSec % 86400) / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const sec = totalSec % 60;
+    return days > 0 ? `${days}h ${h}j ${m}m ${sec}d` : `${h}j ${m}m ${sec}d`;
+  }
+
+  function badge(boolVal, trueText = 'ON', falseText = 'OFF', activeClass = 'b-good') {
+    if (boolVal) {
+      return `<span class="badge ${activeClass}">${escHtml(trueText)}</span>`;
+    }
+    return `<span class="badge b-calm">${escHtml(falseText)}</span>`;
+  }
+
+  function isActiveFaultValue(v) {
+    if (v === true) return true;
+    if (typeof v === 'number') return v > 0;
+    if (typeof v === 'string') {
+      const s = v.trim().toLowerCase();
+      return s !== '' && s !== '0' && s !== 'false' && s !== 'none';
+    }
+    return false;
+  }
+
+  function pushEvent(level, msg) {
+    const ts = new Date().toLocaleTimeString('id-ID');
+    eventLog.unshift({ ts, level, msg });
+    if (eventLog.length > MAX_EVENT_LOG) eventLog.pop();
+    renderEventLog();
+  }
+
+  function clearEventLog() {
+    eventLog.length = 0;
+    renderEventLog();
+  }
+
+  function renderEventLog() {
+    document.getElementById('diagLogCount').textContent = String(eventLog.length);
+    const list = document.getElementById('eventLogList');
+    if (!eventLog.length) {
+      list.innerHTML = `<li class="event-item"><span class="event-ts">--:--:--</span><span class="badge b-calm">IDLE</span><span class="event-msg" style="color:var(--text-muted)">Belum ada peristiwa tercatat.</span></li>`;
+      return;
+    }
+    list.innerHTML = eventLog.map(ev => {
+      const cls = ev.level === 'ERR' ? 'b-bad' : ev.level === 'WARN' ? 'b-warn' : ev.level === 'OK' ? 'b-good' : 'b-cyan';
+      return `
+        <li class="event-item">
+          <span class="event-ts">${escHtml(ev.ts)}</span>
+          <span class="badge ${cls}">${escHtml(ev.level)}</span>
+          <span class="event-msg">${escHtml(ev.msg)}</span>
+        </li>`;
+    }).join('');
+  }
+
+  function setDiagTab(tab) {
+    diagTab = tab;
+    document.getElementById('tabDiagLog').classList.toggle('active', tab === 'log');
+    document.getElementById('tabFaultHist').classList.toggle('active', tab === 'history');
+    document.getElementById('diagLogPanel').style.display = tab === 'log' ? 'block' : 'none';
+    document.getElementById('faultHistPanel').style.display = tab === 'history' ? 'block' : 'none';
+  }
+
+  function resetPollProgress() {
+    const fill = document.getElementById('pollProgressFill');
+    const ms = parseInt(document.getElementById('intervalSelect').value, 10) || 5000;
+    fill.style.animation = 'none';
+    void fill.offsetWidth;
+    fill.style.animation = `pollCountdown ${ms}ms linear forwards`;
+  }
+
+  function setConnStatus(state, msg = '') {
+    const pill = document.getElementById('connPill');
+    const txt = document.getElementById('connText');
+    const alertBar = document.getElementById('alertBar');
+
+    pill.className = 'status-pill ' + state;
+    document.body.classList.remove('state-stale', 'state-err');
+    alertBar.className = 'alert-bar';
+
+    if (state === 'live') {
+      txt.textContent = 'LIVE';
+      if (lastConnState === 'stale' || lastConnState === 'err') {
+        pushEvent('OK', 'Koneksi gateway pulih kembali (LIVE).');
+      } else if (lastConnState === 'idle') {
+        pushEvent('OK', 'Telemetri awal diterima dari gateway.');
+      }
+      if (msg) {
+        alertBar.textContent = msg;
+        alertBar.classList.add('visible', 'info');
+      }
+    } else if (state === 'stale') {
+      txt.textContent = 'RECONNECTING (STALE)';
+      document.body.classList.add('state-stale');
+      alertBar.textContent = `RECONNECTING (STALE): ${msg}. Menampilkan cache data valid terakhir (${lastSyncTime}).`;
+      alertBar.classList.add('visible', 'stale');
+      pushEvent('WARN', `Timeout / putus sementara (${msg})`);
+    } else {
+      txt.textContent = 'OFFLINE';
+      document.body.classList.add('state-err');
+      alertBar.textContent = `OFFLINE: ${msg}. Pastikan terhubung ke Wi-Fi gateway (STA 192.168.8.67 / AP 192.168.4.1) & izin CORS aktif jika dibuka via file://.`;
+      alertBar.classList.add('visible', 'err');
+      pushEvent('ERR', `Gagal menarik data (${msg})`);
+    }
+
+    lastConnState = state;
+  }
+
+  function updateRssiWidget(rssi) {
+    const el = document.getElementById('kpiRssi');
+    const rects = document.getElementById('rssiBarsSvg').querySelectorAll('rect');
+    if (!isNum(rssi)) {
+      el.textContent = '-- dBm';
+      el.style.color = 'var(--text-muted)';
+      rects.forEach(r => r.setAttribute('fill', 'var(--border-strong)'));
+      return;
+    }
+
+    let bars = 1;
+    let color = 'var(--crimson)';
+    if (rssi >= -68) {
+      bars = 4; color = 'var(--emerald)';
+    } else if (rssi >= -78) {
+      bars = 3; color = 'var(--cyan)';
+    } else if (rssi >= -85) {
+      bars = 2; color = 'var(--amber)';
+    } else {
+      bars = 1; color = 'var(--crimson)';
+    }
+
+    el.textContent = `${rssi} dBm`;
+    el.style.color = rssi < -85 ? 'var(--crimson)' : rssi <= -79 ? 'var(--amber)' : 'var(--text)';
+    rects.forEach((r, idx) => {
+      r.setAttribute('fill', idx < bars ? color : 'var(--border-strong)');
+    });
+  }
+
+  function setSparkMode(mode) {
+    sparkMode = mode;
+    document.getElementById('sparkBtnV').classList.toggle('active', mode === 'v');
+    document.getElementById('sparkBtnW').classList.toggle('active', mode === 'w');
+    renderSparkline();
+  }
+
+  function pushSparkPoint(v, w) {
+    const now = Date.now();
+    if (isNum(v) || isNum(w)) {
+      sparkHistory.push({ ts: now, v: isNum(v) ? v : 0, w: isNum(w) ? w : 0 });
+    }
+    while (sparkHistory.length > 0 && now - sparkHistory[0].ts > SPARK_WINDOW_MS) {
+      sparkHistory.shift();
+    }
+    renderSparkline();
+  }
+
+  function renderSparkline() {
+    const titleEl = document.getElementById('sparkTitle');
+    const lineEl = document.getElementById('sparkLine');
+    const areaEl = document.getElementById('sparkArea');
+    const dotEl = document.getElementById('sparkDot');
+    const unit = sparkMode === 'v' ? 'V' : 'W';
+    const dec = sparkMode === 'v' ? 2 : 1;
+
+    if (!sparkHistory.length) {
+      titleEl.textContent = `5m Trend (${unit}) — Menunggu data`;
+      lineEl.setAttribute('points', '');
+      areaEl.setAttribute('points', '');
+      dotEl.setAttribute('cx', '-10');
+      return;
+    }
+
+    const vals = sparkHistory.map(p => p[sparkMode]);
+    const minVal = Math.min(...vals);
+    const maxVal = Math.max(...vals);
+    titleEl.textContent = `5m Trend (${unit}) — Min ${minVal.toFixed(dec)} / Max ${maxVal.toFixed(dec)} (${vals.length} pt)`;
+
+    const W = 320, H = 52, padY = 6;
+    const span = maxVal - minVal;
+    const coords = vals.map((val, idx) => {
+      const x = vals.length === 1 ? W / 2 : (idx / (vals.length - 1)) * (W - 8) + 4;
+      const norm = span < 1e-6 ? 0.5 : (val - minVal) / span;
+      const y = H - padY - norm * (H - padY * 2);
+      return [Number(x.toFixed(1)), Number(y.toFixed(1))];
+    });
+
+    if (coords.length === 1) {
+      const [cx, cy] = coords[0];
+      lineEl.setAttribute('points', `4,${cy} ${W - 4},${cy}`);
+      areaEl.setAttribute('points', `4,${cy} ${W - 4},${cy} ${W - 4},${H} 4,${H}`);
+      dotEl.setAttribute('cx', String(cx));
+      dotEl.setAttribute('cy', String(cy));
+      return;
+    }
+
+    const ptsStr = coords.map(([x, y]) => `${x},${y}`).join(' ');
+    const areaStr = `${ptsStr} ${coords[coords.length - 1][0]},${H} ${coords[0][0]},${H}`;
+    const last = coords[coords.length - 1];
+    lineEl.setAttribute('points', ptsStr);
+    areaEl.setAttribute('points', areaStr);
+    dotEl.setAttribute('cx', String(last[0]));
+    dotEl.setAttribute('cy', String(last[1]));
+  }
+
+  function renderThermalBullet(barId, valId, tempVal, suffix = '') {
+    const bar = document.getElementById(barId);
+    const valEl = document.getElementById(valId);
+    if (!isNum(tempVal)) {
+      valEl.textContent = '-- °C';
+      valEl.style.color = 'var(--text-muted)';
+      bar.style.width = '0%';
+      return;
+    }
+    const pct = Math.min(100, Math.max(0, (tempVal / 80) * 100));
+    const color = tempVal >= 65 ? 'var(--crimson)' : tempVal >= 55 ? 'var(--amber)' : 'var(--cyan)';
+    bar.style.width = `${pct.toFixed(1)}%`;
+    bar.style.backgroundColor = color;
+    valEl.textContent = `${tempVal.toFixed(1)} °C${suffix}`;
+    valEl.style.color = tempVal >= 55 ? color : 'var(--text)';
+  }
+
+  function updatePowerFlowDiagram(bms, dcon, vTot, curr, calcW) {
+    const flowBadge = document.getElementById('flowStateBadge');
+    const seg1 = document.getElementById('flowSeg1');
+    const seg2 = document.getElementById('flowSeg2');
+
+    // Determine operational flow state
+    const statusRaw = (bms.charge_discharge_status || 'stationary').toLowerCase();
+    let mode = 'stationary';
+    if (statusRaw === 'charging' || (isNum(curr) && curr > 0.15)) {
+      mode = 'charging';
+    } else if (statusRaw === 'discharging' || (isNum(curr) && curr < -0.15) || dcon.pwm_output_active) {
+      mode = 'discharging';
+    }
+
+    seg1.classList.remove('flow-anim-fwd', 'flow-anim-rev');
+    seg2.classList.remove('flow-anim-fwd', 'flow-anim-rev');
+    seg1.removeAttribute('marker-end');
+    seg1.removeAttribute('marker-start');
+    seg2.removeAttribute('marker-end');
+    seg2.removeAttribute('marker-start');
+
+    if (mode === 'charging') {
+      flowBadge.textContent = 'CHARGING';
+      flowBadge.className = 'badge b-good';
+      seg1.setAttribute('stroke', 'var(--emerald)');
+      seg2.setAttribute('stroke', 'var(--emerald)');
+      seg1.classList.add('flow-anim-rev');
+      seg2.classList.add('flow-anim-rev');
+    } else if (mode === 'discharging') {
+      flowBadge.textContent = 'DISCHARGING';
+      flowBadge.className = 'badge b-cyan';
+      seg1.setAttribute('stroke', 'var(--cyan)');
+      seg2.setAttribute('stroke', 'var(--cyan)');
+      seg1.setAttribute('marker-end', 'url(#arrowCyan)');
+      seg2.setAttribute('marker-end', 'url(#arrowCyan)');
+      seg1.classList.add('flow-anim-fwd');
+      seg2.classList.add('flow-anim-fwd');
+    } else {
+      flowBadge.textContent = 'STATIONARY';
+      flowBadge.className = 'badge b-calm';
+      seg1.setAttribute('stroke', 'var(--text-dim)');
+      seg2.setAttribute('stroke', 'var(--text-dim)');
+    }
+
+    // Node 1: 16S Pack
+    document.getElementById('nodePackV').textContent = vTot !== null ? `${vTot.toFixed(2)} V` : '-- V';
+    document.getElementById('nodePackSoc').textContent = isNum(bms.soc_percent) ? `SOC ${bms.soc_percent.toFixed(1)}%` : 'SOC --%';
+    document.getElementById('nodePackState').textContent = (bms.charge_discharge_status || '-').toUpperCase();
+
+    // Node 2: MOSFET
+    const chgOn = !!bms.charge_mos_status;
+    const dsgOn = !!bms.discharge_mos_status;
+    document.getElementById('mosChgTxt').textContent = chgOn ? 'CHG:ON' : 'CHG:OFF';
+    document.getElementById('mosChgTxt').setAttribute('fill', chgOn ? 'var(--emerald)' : 'var(--text-muted)');
+    document.getElementById('mosChgBox').setAttribute('stroke', chgOn ? 'var(--emerald)' : 'var(--border)');
+
+    document.getElementById('mosDsgTxt').textContent = dsgOn ? 'DSG:ON' : 'DSG:OFF';
+    document.getElementById('mosDsgTxt').setAttribute('fill', dsgOn ? 'var(--emerald)' : 'var(--text-muted)');
+    document.getElementById('mosDsgBox').setAttribute('stroke', dsgOn ? 'var(--emerald)' : 'var(--border)');
+
+    document.getElementById('mosPreTxt').textContent =
+      `PRE:${bms.precharge_mos_status ? 'ON' : 'OFF'} | BAL:${(bms.balancing_state || 'off').toUpperCase()}`;
+    document.getElementById('mosPollTxt').textContent =
+      `CRC:${bms.crc_error_count ?? 0} TO:${bms.timeout_count ?? 0}`;
+
+    // Node 3: DCON Node_01
+    document.getElementById('nodeDconV').textContent = isNum(dcon.vout_v) ? `${dcon.vout_v.toFixed(2)} V` : '-- V';
+    document.getElementById('nodeDconState').textContent = `${dcon.converter_state_text || '-'} | ${dcon.control_mode_text || '-'}`;
+    document.getElementById('nodeDconState').setAttribute('fill', dcon.pwm_output_active ? 'var(--emerald)' : 'var(--text-muted)');
+    document.getElementById('nodeDconP').textContent = `Out: ${fmtNum(dcon.pout_w, 1)} W`;
+
+    // Flow Busbar Readout
+    const cTxt = curr !== null ? `${curr.toFixed(2)} A` : '-- A';
+    const wTxt = calcW !== null ? `${calcW.toFixed(1)} W` : '-- W';
+    document.getElementById('flowBusLabel').textContent = `BUS: ${cTxt} | ${wTxt} (${mode.toUpperCase()})`;
+  }
+
+  function renderDashboard(d) {
+    const bms = d.bms || {};
+    const dcon = d.dcon || {};
+    const net = d.network || {};
+    const auto = d.auto_control || {};
+
+    // Sticky Header Meta & Signal
+    document.getElementById('sysMeta').textContent =
+      `GW: ${d.device_id || '-'} | FW: v${d.firmware_version || '-'} | Uptime: ${formatUptime(d.uptime_ms)} | Sync: ${lastSyncTime || '-'}`;
+    document.getElementById('netSubMeta').textContent = `SSID: ${net.ssid || '-'} | IP: ${net.ip || '-'} (${net.mode || '-'})`;
+    document.getElementById('signalWidget').title = `SSID: ${net.ssid || '-'} | IP: ${net.ip || '-'}`;
+    updateRssiWidget(net.rssi_dbm);
+
+    // Hero Card 1: Battery Pack Core
+    const soc = isNum(bms.soc_percent) ? bms.soc_percent : null;
+    const arcEl = document.getElementById('socArcPath');
+    if (soc !== null) {
+      const clamped = Math.min(100, Math.max(0, soc));
+      arcEl.style.strokeDashoffset = (ARC_LENGTH * (1 - clamped / 100)).toFixed(2);
+      arcEl.style.stroke = clamped <= 20 ? 'var(--crimson)' : clamped <= 35 ? 'var(--amber)' : 'var(--emerald)';
+      document.getElementById('socGaugeVal').textContent = `${soc.toFixed(1)}%`;
+    } else {
+      arcEl.style.strokeDashoffset = String(ARC_LENGTH);
+      document.getElementById('socGaugeVal').textContent = '--%';
+    }
+    document.getElementById('socGaugeSub').textContent =
+      `${fmtNum(bms.remaining_capacity_ah, 1)} Ah | ${bms.cycle_count ?? '-'} Cyc`;
+
+    const packModeBadge = document.getElementById('packModeBadge');
+    packModeBadge.textContent = (bms.charge_discharge_status || '-').toUpperCase();
+    packModeBadge.className = 'badge ' + (
+      bms.charge_discharge_status === 'charging' ? 'b-good' :
+      bms.charge_discharge_status === 'discharging' ? 'b-cyan' : 'b-calm'
+    );
+
+    const vTot = isNum(bms.total_voltage_v) ? bms.total_voltage_v : null;
+    const curr = isNum(bms.current_a) ? bms.current_a : null;
+    const calcW = vTot !== null && curr !== null ? vTot * curr : null;
+
+    document.getElementById('kpiVolt').textContent = vTot !== null ? `${vTot.toFixed(2)} V` : '-- V';
+    const currEl = document.getElementById('kpiCurr');
+    currEl.textContent = curr !== null ? `${curr.toFixed(2)} A` : '-- A';
+    currEl.style.color = curr === null ? '' : curr > 0.2 ? 'var(--emerald)' : curr < -0.2 ? 'var(--cyan)' : 'var(--text)';
+    document.getElementById('kpiPow').innerHTML =
+      `${calcW !== null ? calcW.toFixed(1) : '--'} W<span class="sub-inline">(BMS ${bms.power_w ?? 0}W)</span>`;
+
+    pushSparkPoint(vTot, calcW);
+
+    // Hero Card 2: Power Flow & I/O Strip
+    updatePowerFlowDiagram(bms, dcon, vTot, curr, calcW);
+    const wake = bms.wake_up_source || {};
+    const activeWakes = Object.keys(wake).filter(k => wake[k]).join(', ') || 'NONE';
+    document.getElementById('ioCharger').textContent = bms.charger_status || '-';
+    document.getElementById('ioLoad').textContent = bms.load_status || '-';
+    document.getElementById('ioWake').textContent = activeWakes.toUpperCase();
+    document.getElementById('ioPoll').textContent =
+      `${bms.ok_count ?? 0} / ${bms.timeout_count ?? 0} / ${bms.crc_error_count ?? 0}`;
+
+    // Hero Card 3: Thermal Bullet Bars
+    const maxT = bms.max_cell_temperature_c;
+    const minT = bms.min_cell_temperature_c;
+    const cellSuffix = isNum(maxT) && isNum(minT) && maxT !== minT ? ` (${minT}–${maxT})` : '';
+    renderThermalBullet('barTempBms', 'valTempBms', maxT, cellSuffix);
+    renderThermalBullet('barTempMos', 'valTempMos', bms.mos_temperature_c);
+    renderThermalBullet('barTempNtc1', 'valTempNtc1', dcon.ntc1_c);
+    renderThermalBullet('barTempNtc2', 'valTempNtc2', dcon.ntc2_c);
+
+    const highestT = Math.max(
+      isNum(maxT) ? maxT : 0,
+      isNum(bms.mos_temperature_c) ? bms.mos_temperature_c : 0,
+      isNum(dcon.ntc1_c) ? dcon.ntc1_c : 0,
+      isNum(dcon.ntc2_c) ? dcon.ntc2_c : 0
+    );
+    const tBadge = document.getElementById('thermalBadge');
+    if (highestT >= 65) {
+      tBadge.textContent = 'HIGH TEMP'; tBadge.className = 'badge b-bad';
+    } else if (highestT >= 55) {
+      tBadge.textContent = 'WARM'; tBadge.className = 'badge b-warn';
+    } else {
+      tBadge.textContent = 'NORMAL'; tBadge.className = 'badge b-good';
+    }
+    document.getElementById('bmsRtcText').textContent = `RTC: ${bms.rtc?.string || '-'}`;
+    document.getElementById('netChipText').textContent = `${net.ssid || '-'} • ${net.ip || '-'}`;
+
+    // Middle Tier: 4x4 16S Cell Voltage Matrix
+    const bmsBadge = document.getElementById('bmsStateBadge');
+    bmsBadge.textContent = `${bms.status || '-'} (${(bms.charge_discharge_status || '-').toUpperCase()})`;
+    bmsBadge.className = 'badge ' + (bms.valid ? 'b-good' : 'b-bad');
+
+    const cells = (bms.cell_voltages_v || []).filter(v => isNum(v));
+    const avgV = isNum(bms.average_cell_voltage_v)
+      ? bms.average_cell_voltage_v
+      : (cells.length ? cells.reduce((acc, x) => acc + x, 0) / cells.length : null);
+    const diffMv = isNum(bms.cell_voltage_difference_v)
+      ? Math.round(bms.cell_voltage_difference_v * 1000)
+      : (cells.length ? Math.round((Math.max(...cells) - Math.min(...cells)) * 1000) : null);
+
+    document.getElementById('cellAvgMeta').textContent = `Avg: ${avgV !== null ? avgV.toFixed(3) : '--'} V`;
+    document.getElementById('cellDeltaMeta').textContent = `ΔV: ${diffMv !== null ? diffMv : '--'} mV`;
+
+    let maxNo = bms.max_cell_voltage_cell_no;
+    let minNo = bms.min_cell_voltage_cell_no;
+    if ((!maxNo || !minNo) && cells.length > 0) {
+      let maxIdx = 0, minIdx = 0;
+      cells.forEach((v, i) => {
+        if (v > cells[maxIdx]) maxIdx = i;
+        if (v < cells[minIdx]) minIdx = i;
+      });
+      if (!maxNo) maxNo = maxIdx + 1;
+      if (!minNo) minNo = minIdx + 1;
+    }
+
+    const maxDevScaleMv = Math.max(15, ...cells.map(v => avgV !== null ? Math.abs((v - avgV) * 1000) : 0));
+
+    document.getElementById('cellGrid').innerHTML = cells.length
+      ? cells.map((v, idx) => {
+          const no = idx + 1;
+          const isMax = no === maxNo;
+          const isMin = no === minNo;
+          const cls = isMax ? 'max' : isMin ? 'min' : '';
+          const tagHtml = isMax
+            ? `<span class="badge b-good">MAX</span>`
+            : isMin
+              ? `<span class="badge b-warn">MIN</span>`
+              : `<span style="color:var(--text-dim); font-size:0.66rem;">OK</span>`;
+
+          const devMv = avgV !== null ? (v - avgV) * 1000 : 0;
+          const devSign = devMv > 0.5 ? '+' : '';
+          const halfPct = Math.min(50, (Math.abs(devMv) / maxDevScaleMv) * 50);
+          const barLeft = devMv >= 0 ? 50 : 50 - halfPct;
+          const barColor = isMax ? 'var(--emerald)' : isMin ? 'var(--amber)' : devMv >= 0 ? 'var(--cyan)' : 'var(--text-muted)';
+
+          return `
+            <div class="cell-card ${cls}">
+              <div class="cell-row-top">
+                <span>C${String(no).padStart(2, '0')}</span>
+                ${tagHtml}
+              </div>
+              <div class="cell-row-mid">
+                <span class="cell-volt">${v.toFixed(3)}V</span>
+                <span class="cell-dev">${devSign}${Math.round(devMv)}mV</span>
+              </div>
+              <div class="dev-track" title="Deviasi dari rata-rata pak">
+                <div class="dev-center"></div>
+                <div class="dev-fill" style="left:${barLeft.toFixed(1)}%; width:${halfPct.toFixed(1)}%; background:${barColor};"></div>
+              </div>
+            </div>`;
+        }).join('')
+      : `<div style="color:var(--text-muted); font-size:0.8rem;">Data sel 16S belum tersedia.</div>`;
+
+    // Bottom Left: DCON Converter
+    const dconBadge = document.getElementById('dconStateBadge');
+    dconBadge.textContent = `${dcon.converter_state_text || '-'} | ${dcon.control_mode_text || '-'}`;
+    dconBadge.className = 'badge ' + (dcon.pwm_output_active ? 'b-good' : 'b-calm');
+
+    const pinW = isNum(dcon.pin_w) ? dcon.pin_w : (isNum(dcon.vin_v) && isNum(dcon.iin_a) ? dcon.vin_v * dcon.iin_a : null);
+    const poutW = isNum(dcon.pout_w) ? dcon.pout_w : (isNum(dcon.vout_v) && isNum(dcon.iout_a) ? dcon.vout_v * dcon.iout_a : null);
+    const effBadge = document.getElementById('dconEffBadge');
+    if (dcon.pwm_output_active && pinW !== null && pinW > 1.0 && poutW !== null && poutW >= 0) {
+      const eff = Math.min(100, Math.max(0, (poutW / pinW) * 100));
+      effBadge.textContent = `Eff: ${eff.toFixed(1)}%`;
+      effBadge.className = 'badge b-cyan';
+    } else {
+      effBadge.textContent = 'Eff: IDLE';
+      effBadge.className = 'badge b-calm';
+    }
+
+    document.getElementById('dconInMain').textContent = `${fmtNum(dcon.vin_v, 2, '0.00')} V / ${fmtNum(dcon.iin_a, 3, '0.000')} A`;
+    document.getElementById('dconInSub').textContent = `Pin: ${fmtNum(pinW, 1, '0.0')} W`;
+    document.getElementById('dconOutMain').textContent = `${fmtNum(dcon.vout_v, 2, '0.00')} V / ${fmtNum(dcon.iout_a, 3, '0.000')} A`;
+    document.getElementById('dconOutSub').textContent = `Pout: ${fmtNum(poutW, 1, '0.0')} W`;
+
+    const autoText = auto.enabled
+      ? `ON (${auto.threshold_percent ?? '-'}%→${auto.recovery_percent ?? '-'}% | ${auto.battery_ready_text || '-'})`
+      : 'OFF';
+
+    document.getElementById('dconKv').innerHTML = `
+      <div class="kv-row"><span class="kv-k">DCON Code</span><span class="kv-v">${escHtml(dcon.dcon_code || '-')}</span></div>
+      <div class="kv-row"><span class="kv-k">Cmd / PWM</span><span class="kv-v">${badge(dcon.converter_enabled_cmd, 'ENABLED', 'DISABLED', 'b-good')} ${badge(dcon.pwm_output_active, 'PWM ON', 'PWM OFF', 'b-cyan')}</span></div>
+      <div class="kv-row"><span class="kv-k">Target / Limit</span><span class="kv-v">${fmtNum(dcon.vtarget_v, 1, '0')}V / ${dcon.plimit_w ?? 0}W</span></div>
+      <div class="kv-row"><span class="kv-k">Fan 1 / Fan 2</span><span class="kv-v">${dcon.fan1_rpm ?? 0} / ${dcon.fan2_rpm ?? 0} RPM</span></div>
+      <div class="kv-row"><span class="kv-k">Auto Control</span><span class="kv-v">${escHtml(autoText)}</span></div>
+      <div class="kv-row"><span class="kv-k">Last Cmd</span><span class="kv-v">${escHtml(dcon.last_command || '-')}</span></div>
+    `;
+
+    // Bottom Right: Active Alarms & Fault History
+    const bmsFaults = Object.entries(bms.fault_decoded || {})
+      .filter(([, v]) => isActiveFaultValue(v))
+      .map(([k, v]) => typeof v === 'boolean' ? `BMS: ${k}` : `BMS: ${k} (${v})`);
+    const dconFaults = Object.entries(dcon.fault_decoded || {})
+      .filter(([, v]) => isActiveFaultValue(v))
+      .map(([k, v]) => typeof v === 'boolean' ? `DCON: ${k}` : `DCON: ${k} (${v})`);
+    const allActive = [...bmsFaults, ...dconFaults];
+
+    const alarmKey = allActive.join('|') + (bms.critical_fault ? ':CRIT' : '') + (dcon.converter_fault_latched ? ':LATCH' : '');
+    if (lastAlarmKey && alarmKey !== lastAlarmKey) {
+      if (allActive.length > 0 || bms.critical_fault || dcon.converter_fault_latched) {
+        pushEvent('ERR', `Alarm aktif: ${allActive.join(', ') || 'CRITICAL/LATCHED FAULT'}`);
+      } else {
+        pushEvent('OK', 'Seluruh alarm proteksi kembali normal.');
+      }
+    }
+    lastAlarmKey = alarmKey;
+
+    const faultBadge = document.getElementById('faultBadge');
+    const alarmBox = document.getElementById('alarmStatusBox');
+    const alarmIcon = document.getElementById('alarmIconSvg');
+    const activeBox = document.getElementById('activeFaultsBox');
+
+    if (allActive.length > 0 || bms.critical_fault || dcon.converter_fault_latched) {
+      faultBadge.textContent = `${allActive.length || 1} ACTIVE FAULT`;
+      faultBadge.className = 'badge b-bad';
+      alarmBox.className = 'alarm-status-box fault';
+      alarmIcon.innerHTML = `
+        <path d="M12 3L2 20h20L12 3z" stroke="var(--crimson)" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M12 9v5M12 17h.01" stroke="var(--crimson)" stroke-width="2" stroke-linecap="round"/>`;
+      activeBox.innerHTML = allActive.length
+        ? allActive.map(f => `<span class="badge b-bad" style="margin:2px 6px 2px 0;">${escHtml(f)}</span>`).join('')
+        : `<span class="badge b-bad">CRITICAL / LATCHED FAULT AKTIF</span>`;
+    } else {
+      faultBadge.textContent = 'NO ACTIVE FAULT';
+      faultBadge.className = 'badge b-good';
+      alarmBox.className = 'alarm-status-box ok';
+      alarmIcon.innerHTML = `
+        <path d="M12 2l8 4v6c0 5-3.5 8.8-8 10-4.5-1.2-8-5-8-10V6l8-4z" stroke="var(--emerald)" stroke-width="1.8"/>
+        <path d="M9 12l2 2 4-4" stroke="var(--emerald)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+      activeBox.innerHTML = `<span style="color:var(--text-muted)">Semua proteksi BMS &amp; DCON normal (0x0000).</span>`;
+    }
+
+    const events = d.fault_history?.events || [];
+    document.getElementById('faultHistCount').textContent = String(events.length);
+    document.getElementById('faultHistoryBody').innerHTML = events.length
+      ? events.map(ev => {
+          const timeCol = ev.time_valid && ev.local_time
+            ? ev.local_time
+            : (isNum(ev.millis_ms) ? `${(ev.millis_ms / 1000).toFixed(1)}s` : (ev.local_time || '-'));
+          return `
+            <tr>
+              <td>#${escHtml(ev.sequence ?? '-')}</td>
+              <td>${escHtml(ev.fault_code ?? '-')}</td>
+              <td>${escHtml(ev.fault_text || '-')}</td>
+              <td>${fmtNum(ev.vin_v, 2)}V / ${fmtNum(ev.vout_v, 2)}V</td>
+              <td>${fmtNum(ev.ntc1_c, 1)} / ${fmtNum(ev.ntc2_c, 1)}°C</td>
+              <td>${escHtml(timeCol)}</td>
+            </tr>`;
+        }).join('')
+      : `<tr><td colspan="6" style="color:var(--text-muted)">Tidak ada riwayat fault.</td></tr>`;
+  }
+
+  /* ---- Gateway Fetch & 404 Auto-Fallback Probe (Preserved Contract) ---- */
+  async function fetchWithTimeout(url) {
+    const controller = new AbortController();
+    activeController = controller;
+    const timeoutId = setTimeout(() => {
+      controller._abortReason = 'timeout';
+      controller.abort();
+    }, FETCH_TIMEOUT_MS);
+    try {
+      return await fetch(url, { cache: 'no-store', signal: controller.signal });
+    } catch (err) {
+      if (err?.name === 'AbortError' && controller._abortReason) {
+        const wrapped = new Error(
+          controller._abortReason === 'timeout'
+            ? 'Timeout > 3.5s (Sinyal Lemah / Gateway Sibuk)'
+            : 'Superseded'
+        );
+        wrapped.name = 'AbortError';
+        wrapped.abortReason = controller._abortReason;
+        throw wrapped;
+      }
+      throw err;
+    } finally {
+      clearTimeout(timeoutId);
+      if (activeController === controller) activeController = null;
+    }
+  }
+
+  async function parseTelemetryJson(res) {
+    const text = await res.text();
+    try {
+      const json = JSON.parse(text);
+      if (!json || typeof json !== 'object' || Array.isArray(json)) return null;
+      return json;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  async function fetchTelemetryWithFallback(primaryUrl) {
+    const res = await fetchWithTimeout(primaryUrl);
+
+    if (res.status === 404) {
+      const parsed = new URL(primaryUrl);
+      const candidates = FALLBACK_PATHS
+        .map(p => `${parsed.origin}${p}`)
+        .filter(u => u !== `${parsed.origin}${parsed.pathname}`);
+
+      for (const candidate of candidates) {
+        try {
+          const probeRes = await fetchWithTimeout(candidate);
+          if (!probeRes.ok) continue;
+          const probeJson = await parseTelemetryJson(probeRes);
+          if (probeJson) {
+            return { data: probeJson, resolvedUrl: candidate, fallbackFrom: primaryUrl };
+          }
+        } catch (probeErr) {
+          if (probeErr?.abortReason === 'superseded' || pendingManual) {
+            throw probeErr;
+          }
+        }
+      }
+      throw new Error(`HTTP 404 pada ${primaryUrl} & fallback (${FALLBACK_PATHS.join(', ')}) gagal`);
+    }
+
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+
+    const json = await parseTelemetryJson(res);
+    if (!json) {
+      throw new Error('Respons bukan JSON telemetri yang valid');
+    }
+    return { data: json, resolvedUrl: primaryUrl, fallbackFrom: null };
+  }
+
+  async function fetchData(manual = false) {
+    if (inFlight) {
+      if (manual) {
+        pendingManual = true;
+        if (activeController) {
+          activeController._abortReason = 'superseded';
+          activeController.abort();
+        }
+      }
+      return;
+    }
+
+    inFlight = true;
+    pendingManual = false;
+
+    const input = document.getElementById('endpointInput');
+    const url = normalizeEndpointUrl(input.value);
+    input.value = url;
+    syncPresetButtons(url);
+
+    try {
+      const { data, resolvedUrl, fallbackFrom } = await fetchTelemetryWithFallback(url);
+      let infoMsg = '';
+      if (fallbackFrom && resolvedUrl !== url) {
+        input.value = resolvedUrl;
+        syncPresetButtons(resolvedUrl);
+        infoMsg = `Endpoint ${fallbackFrom} mengembalikan 404 — otomatis beralih ke ${resolvedUrl}.`;
+        pushEvent('INFO', infoMsg);
+      }
+
+      lastValidData = data;
+      lastSyncTime = new Date().toLocaleTimeString('id-ID');
+      renderDashboard(data);
+      setConnStatus('live', infoMsg);
+    } catch (err) {
+      if (err?.abortReason === 'superseded' || pendingManual) {
+        return;
+      }
+      const reason = err?.name === 'AbortError'
+        ? 'Timeout > 3.5s (Sinyal Lemah / Gateway Sibuk)'
+        : (err?.message || 'Unknown error');
+      if (lastValidData) {
+        setConnStatus('stale', reason);
+      } else {
+        setConnStatus('err', reason);
+      }
+    } finally {
+      inFlight = false;
+      activeController = null;
+      resetPollProgress();
+      if (pendingManual) {
+        pendingManual = false;
+        queueMicrotask(() => fetchData(false));
+      }
+    }
+  }
+
+  function restartPolling() {
+    if (timer) clearInterval(timer);
+    const ms = parseInt(document.getElementById('intervalSelect').value, 10);
+    fetchData(true);
+    timer = setInterval(() => fetchData(false), ms);
+  }
+
+  renderEventLog();
+  syncPresetButtons(document.getElementById('endpointInput').value);
+  restartPolling();
+</script>
+</body>
+</html>

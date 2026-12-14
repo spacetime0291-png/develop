@@ -1,0 +1,2910 @@
+{
+  "subtes": "PK",
+  "updated_at": "2026-12-12 11:08:20",
+  "episodes": {
+    "pk-01-05-p1": {
+      "episode_id": "pk-01-05-p1",
+      "subbab_id": "pk-01-05",
+      "bab_code": "pk-01",
+      "part_number": 1,
+      "total_parts": 3,
+      "judul_episode": "Persamaan Kuadrat (Bag. 1: Teorema Vieta & Susun Persamaan Baru)",
+      "tipe_materi": "T03",
+      "depth_tier": "STANDAR",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "TABLE_RUMUS_PK_GEO",
+      "diagnostic_tool_name": null,
+      "spec_status": "APPROVED",
+      "learning_goal": "Siswa mampu menghitung ekspresi simetris akar dan menyusun persamaan kuadrat baru hasil transformasi menggunakan Teorema Vieta serta substitusi invers tanpa mencari akar satu per satu.",
+      "babak_1_intuition": {
+        "first_principle_why": "Persamaan kuadrat ax² + bx + c = 0 (dengan a ≠ 0) yang berakar x₁ dan x₂ secara identik sama dengan a(x - x₁)(x - x₂) = 0. Ketika bentuk faktor dijabarkan menjadi ax² - a(x₁ + x₂)x + a(x₁x₂) = 0 lalu koefisien tiap pangkat x disejajarkan dengan bentuk baku, langsung terbukti x₁ + x₂ = -b/a dan x₁x₂ = c/a. Prinsip pencocokan koefisien inilah yang memungkinkan manipulasi akar tanpa pernah menyentuh rumus ABC.",
+        "analogy": "Seperti menimbang sekotak apel dan jeruk langsung bersama keranjangnya: jika yang ditanya hanya total berat atau rasio campuran, kamu tidak perlu membongkar dan menimbang buah satu per satu.",
+        "mental_model": "Koefisien b/a menyimpan jejak negatif jumlah akar, koefisien c/a menyimpan hasil kali akar; persamaan baru cukup dibangun dari x² - (Jumlah Baru)x + (Kali Baru) = 0 atau lewat substitusi invers variabel.",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Teorema Vieta jumlah dan hasil kali akar",
+        "Menyusun persamaan kuadrat baru dari akar transformasi"
+      ],
+      "concept_coverage_map": {
+        "Teorema Vieta jumlah dan hasil kali akar": "Babak 1, Babak 2 & Babak 4",
+        "Menyusun persamaan kuadrat baru dari akar transformasi": "Babak 2 & Babak 3"
+      },
+      "babak_2_worked_example": {
+        "case_type": "Menyusun persamaan kuadrat baru dari akar transformasi linear (2x₁ - 1 dan 2x₂ - 1) ketika akar asal irasional",
+        "exact_problem": "Persamaan kuadrat x² - 5x + 3 = 0 memiliki akar-akar x₁ dan x₂. Susunlah persamaan kuadrat baru yang akar-akarnya adalah (2x₁ - 1) dan (2x₂ - 1).",
+        "key_steps": [
+          "Langkah 1 (Ekstrak Vieta dari persamaan asal): Dari x² - 5x + 3 = 0 diperoleh a = 1, b = -5, c = 3, sehingga jumlah akar x₁ + x₂ = -(-5)/1 = 5 dan hasil kali akar x₁x₂ = 3/1 = 3.",
+          "Langkah 2 (Hitung jumlah dan hasil kali akar baru): Misalkan α = 2x₁ - 1 dan β = 2x₂ - 1. Jumlah baru: α + β = 2(x₁ + x₂) - 2 = 2(5) - 2 = 8. Hasil kali baru: αβ = (2x₁ - 1)(2x₂ - 1) = 4x₁x₂ - 2(x₁ + x₂) + 1 = 4(3) - 2(5) + 1 = 12 - 10 + 1 = 3.",
+          "Langkah 3 (Susun ulang & verifikasi substitusi invers): Masukkan ke x² - (α + β)x + αβ = 0 sehingga didapat x² - 8x + 3 = 0. Verifikasi dengan invers y = 2x - 1 → x = (y + 1)/2: ((y + 1)/2)² - 5((y + 1)/2) + 3 = 0 → (y + 1)² - 10(y + 1) + 12 = 0 → y² - 8y + 3 = 0 (cocok 100%)."
+        ],
+        "verified_final_answer": "x² - 8x + 3 = 0",
+        "clean_numbers_or_excerpt": "x² - 5x + 3 = 0 → x₁ + x₂ = 5, x₁x₂ = 3 → α + β = 8, αβ = 3 → x² - 8x + 3 = 0."
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "Pada 2x² + 6x - 5 = 0, langsung menulis x₁ + x₂ = -6 (lupa membagi a = 2), lalu saat menyusun persamaan baru dengan jumlah akar 4 dan hasil kali 3 menulis x² + 4x + 3 = 0.",
+        "why_tricky": "Otak terbiasa dengan soal buku sekolah yang koefisien a-nya selalu 1 sehingga refleks mengambil -b saja, lalu tertukar tanda saat melihat rumus jumlah akar (-b/a) dan bentuk susun ulang yang sama-sama memuat tanda minus.",
+        "right_case": "Pada 2x² + 6x - 5 = 0, bagi dulu dengan a = 2 sehingga x₁ + x₂ = -6/2 = -3; lalu untuk jumlah akar 4 dan hasil kali 3, selalu kunci tanda minus di suku tengah menjadi x² - 4x + 3 = 0.",
+        "quick_check_rule": "Cek 3 detik: selalu bagi dengan a terlebih dahulu, lalu pastikan suku tengah persamaan baru bertanda MINUS jumlah akar.",
+        "all_caps_keywords": [
+          "BAGI A",
+          "MINUS JUMLAH"
+        ]
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "PQ_4OPT",
+        "tested_concept": "Teorema Vieta dengan koefisien a ≠ 1 dan identitas jumlah kuadrat akar",
+        "exact_question": "Persamaan kuadrat 2x² - 8x + 3 = 0 memiliki akar-akar x₁ dan x₂. Manakah hubungan yang benar antara kuantitas P dan Q berikut berdasarkan informasi yang diberikan?\nKuantitas P: x₁² + x₂²\nKuantitas Q: 12",
+        "exact_options": [
+          "Kuantitas P lebih besar daripada Q (P > Q)",
+          "Kuantitas Q lebih besar daripada P (Q > P)",
+          "Kuantitas P sama dengan Q (P = Q)",
+          "Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas"
+        ],
+        "correct_key": "A",
+        "verified_solution_reason": "Dari 2x² - 8x + 3 = 0 diperoleh x₁ + x₂ = 8/2 = 4 dan x₁x₂ = 3/2. Nilai P = x₁² + x₂² = (x₁ + x₂)² - 2x₁x₂ = 4² - 2(3/2) = 16 - 3 = 13. Karena 13 > 12, maka P > Q (Opsi A).",
+        "distractor_flaws": {
+          "B": "Muncul jika siswa lupa membagi c = 3 dengan a = 2 sehingga menghitung 16 - 2(3) = 10, atau tertukar rumus dengan (x₁ - x₂)² = 16 - 4(3/2) = 10.",
+          "C": "Muncul jika salah berhitung saat mengurangkan 2(3/2) atau mengira 16 - 4 = 12.",
+          "D": "Salah karena akar tidak perlu dicari satu per satu; identitas simetris Vieta sudah cukup menentukan nilai eksak P."
+        },
+        "memory_anchor_exact": "Jumlah akar minus b per a, kali akar c per a, kuadrat tambah kuadrat selalu dikurangi dua kali akar."
+      },
+      "visual_components_plan": [
+        {
+          "babak": 1,
+          "component": "balance_scale",
+          "variant": null,
+          "note": "Memvisualisasikan kesetaraan koefisien ax² + bx + c dengan hasil jabaran a(x - x₁)(x - x₂) untuk membuktikan Teorema Vieta dari prinsip dasar."
+        },
+        {
+          "babak": 2,
+          "component": "katex_stepper",
+          "variant": null,
+          "note": "Menampilkan alur aljabar ekstraksi Vieta, perhitungan akar transformasi α dan β, serta verifikasi substitusi invers secara bertahap."
+        },
+        {
+          "babak": 3,
+          "component": "katex_stepper",
+          "variant": null,
+          "note": "Menjajarkan hitungan salah (lupa bagi a dan tanda plus di suku tengah) melawan hitungan benar agar letak kesalahan terlihat mencolok."
+        },
+        {
+          "babak": 4,
+          "component": "katex_stepper",
+          "variant": null,
+          "note": "Menguraikan langkah substitusi Vieta ke identitas x₁² + x₂² hingga perbandingan akhir P = 13 melawan Q = 12."
+        }
+      ],
+      "companion_reference_table": {
+        "title": "Tabel Rumus Inti Teorema Vieta & Transformasi Akar",
+        "columns": [
+          "Kebutuhan / Bentuk",
+          "Rumus Cepat",
+          "Catatan Kunci UTBK"
+        ],
+        "rows": [
+          [
+            "Jumlah akar (x₁ + x₂)",
+            "-b / a",
+            "Wajib bagi dengan a; perhatikan tanda negatif di depan b"
+          ],
+          [
+            "Hasil kali akar (x₁ · x₂)",
+            "c / a",
+            "Tanda mengikuti c dan a apa adanya"
+          ],
+          [
+            "Selisih akar |x₁ - x₂|",
+            "√D / |a|",
+            "Dengan D = b² - 4ac; hasil selalu non-negatif"
+          ],
+          [
+            "Jumlah kuadrat (x₁² + x₂²)",
+            "(x₁ + x₂)² - 2x₁x₂",
+            "Identitas paling sering keluar di soal PQ UTBK"
+          ],
+          [
+            "Jumlah pangkat tiga (x₁³ + x₂³)",
+            "(x₁ + x₂)³ - 3x₁x₂(x₁ + x₂)",
+            "Ubah dulu ke bentuk jumlah dan kali akar"
+          ],
+          [
+            "Jumlah kebalikan (1/x₁ + 1/x₂)",
+            "(x₁ + x₂) / (x₁x₂) = -b / c",
+            "Syarat c ≠ 0 (tidak ada akar bernilai nol)"
+          ],
+          [
+            "Akar berkebalikan (1/x₁ dan 1/x₂)",
+            "cx² + bx + a = 0",
+            "Cukup tukar posisi koefisien a dan c"
+          ],
+          [
+            "Akar berlawanan (-x₁ dan -x₂)",
+            "ax² - bx + c = 0",
+            "Cukup balik tanda koefisien tengah b"
+          ],
+          [
+            "Akar kelipatan (kx₁ dan kx₂)",
+            "ax² + kbx + k²c = 0",
+            "Kali b dengan k, kali c dengan k²"
+          ],
+          [
+            "Akar transformasi linear (mx + n)",
+            "Substitusi x = (y - n) / m",
+            "Paling aman untuk segala kombinasi geser dan skala"
+          ]
+        ]
+      }
+    },
+    "pk-01-05-p2": {
+      "episode_id": "pk-01-05-p2",
+      "subbab_id": "pk-01-05",
+      "bab_code": "pk-01",
+      "part_number": 2,
+      "total_parts": 3,
+      "judul_episode": "Persamaan Kuadrat (Bag. 2: Diskriminan, Definit & Letak Akar)",
+      "tipe_materi": "T03",
+      "depth_tier": "STANDAR",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "TABLE_RUMUS_PK_GEO",
+      "diagnostic_tool_name": null,
+      "spec_status": "APPROVED",
+      "learning_goal": "Siswa mampu menganalisis jenis akar dan sifat definit melalui diskriminan serta menentukan batas parameter letak akar dengan mengiriskan pertidaksamaan kuadrat dan syarat Vieta.",
+      "babak_1_intuition": {
+        "first_principle_why": "Pada rumus kuadrat x = (-b ± √(b² - 4ac)) / 2a, ekspresi di dalam tanda akar yaitu diskriminan D = b² - 4ac menentukan langsung eksistensi akar real karena akar kuadrat bilangan negatif tidak eksis di garis bilangan real. Saat D < 0, kurva tidak pernah menyentuh sumbu-x sehingga seluruh nilainya selalu bertanda sama (definit positif jika a > 0, definit negatif jika a < 0). Adapun posisi akar terhadap nol dikunci lewat gabungan tiga pintu: eksistensi (D), tanda hasil kali (c/a), dan tanda jumlah (-b/a).",
+        "analogy": "Diskriminan bekerja seperti sensor ketinggian pesawat terhadap landasan (sumbu-x): jika D < 0 pesawat melayang tanpa pernah menyentuh tanah, dan tanda koefisien a menentukan apakah pesawat terbang di atas awan (definit positif) atau kapal selam di bawah permukaan laut (definit negatif).",
+        "mental_model": "D menentukan jumlah titik potong sumbu-x (2, 1, atau 0), a menentukan arah buka parabola, dan irisan syarat D dengan Vieta mengunci batas parameter pada garis bilangan.",
+        "bridge_from_prev": "Di bagian pertama kita sudah membedah jumlah dan hasil kali akar lewat Teorema Vieta dengan asumsi akarnya ada; sekarang kita mundur selangkah untuk menguji apakah akar real itu benar-benar eksis, di mana letaknya terhadap nol, dan kapan ekspresi kuadrat selalu positif atau selalu negatif."
+      },
+      "core_concepts_must_cover": [
+        "Analisis diskriminan akar kembar/real/imajiner dan definit positif-negatif",
+        "Pertidaksamaan kuadrat & letak akar"
+      ],
+      "concept_coverage_map": {
+        "Analisis diskriminan akar kembar/real/imajiner dan definit positif-negatif": "Babak 1, Babak 3 & Babak 4",
+        "Pertidaksamaan kuadrat & letak akar": "Babak 2"
+      },
+      "babak_2_worked_example": {
+        "case_type": "Menentukan batas parameter p agar persamaan kuadrat memiliki dua akar real berbeda yang keduanya positif (integrasi diskriminan, pertidaksamaan kuadrat, dan letak akar)",
+        "exact_problem": "Tentukan batas nilai p agar persamaan kuadrat x² - (p + 2)x + (p + 5) = 0 memiliki dua akar real berbeda yang keduanya bernilai positif.",
+        "key_steps": [
+          "Langkah 1 (Kunci syarat eksistensi & pertidaksamaan kuadrat D > 0): Dengan a = 1, b = -(p + 2), c = p + 5, hitung D = (p + 2)² - 4(1)(p + 5) > 0 → p² + 4p + 4 - 4p - 20 > 0 → p² - 16 > 0 → (p - 4)(p + 4) > 0. Diperoleh batas pertama: p < -4 atau p > 4.",
+          "Langkah 2 (Kunci syarat letak akar keduanya positif via Vieta): Agar x₁ > 0 dan x₂ > 0, wajib x₁ + x₂ > 0 → p + 2 > 0 → p > -2, serta x₁x₂ > 0 → p + 5 > 0 → p > -5.",
+          "Langkah 3 (Irisan garis bilangan & verifikasi titik uji): Irisan dari (p < -4 atau p > 4), p > -2, dan p > -5 adalah p > 4. Uji p = 5: x² - 7x + 10 = 0 → (x - 2)(x - 5) = 0, kedua akar 2 dan 5 real, berbeda, dan positif (terverifikasi)."
+        ],
+        "verified_final_answer": "p > 4",
+        "clean_numbers_or_excerpt": "D > 0 → p² - 16 > 0 (p < -4 atau p > 4); x₁ + x₂ > 0 → p > -2; x₁x₂ > 0 → p > -5; irisan final: p > 4."
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "Untuk soal 'Tentukan batas a agar ax² + 2x + a > 0 berlaku untuk semua x real (definit positif)', siswa hanya menghitung D < 0 → 4 - 4a² < 0 → a² > 1, lalu langsung menjawab a < -1 atau a > 1.",
+        "why_tricky": "Siswa mengira syarat definit positif hanyalah D < 0, lupa bahwa D < 0 hanya menjamin kurva tidak memotong sumbu-x (bisa melayang di atas atau tenggelam di bawah), sehingga nilai negatif seperti a = -2 ikut lolos padahal menghasilkan -2x² + 2x - 2 yang selalu negatif.",
+        "right_case": "Wajib iriskan D < 0 (a < -1 atau a > 1) dengan syarat parabola terbuka ke atas (a > 0), sehingga batas yang benar untuk definit positif hanyalah a > 1.",
+        "quick_check_rule": "Cek 3 detik: setiap kali baca kata 'selalu positif/negatif' (definit), tulis dua syarat sekaligus di baris pertama: D < 0 DAN tanda koefisien a.",
+        "all_caps_keywords": [
+          "DEFINIT",
+          "CEK TANDA A"
+        ]
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "DS_5OPT",
+        "tested_concept": "Analisis kecukupan informasi untuk memastikan diskriminan D > 0 (dua akar real berbeda)",
+        "exact_question": "Dengan p dan q adalah bilangan real, apakah persamaan kuadrat x² + px + q = 0 memiliki dua akar real yang berbeda?\nPutuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut.\n(1) q < 0\n(2) p > 2 dan q ≤ 1",
+        "exact_options": [
+          "Pernyataan (1) SAJA cukup, (2) saja tidak cukup",
+          "Pernyataan (2) SAJA cukup, (1) saja tidak cukup",
+          "DUA pernyataan BERSAMA-SAMA cukup, satu saja tidak cukup",
+          "Pernyataan (1) SAJA cukup ATAU pernyataan (2) SAJA cukup",
+          "Pernyataan (1) dan (2) TIDAK CUKUP"
+        ],
+        "correct_key": "D",
+        "verified_solution_reason": "Syarat dua akar real berbeda adalah D = p² - 4q > 0. Dari (1): karena p real maka p² ≥ 0, dan q < 0 berarti -4q > 0, sehingga p² - 4q > 0 pasti benar (YA, cukup). Dari (2): p > 2 berarti p² > 4 dan q ≤ 1 berarti -4q ≥ -4, sehingga p² - 4q > 4 - 4 = 0 pasti benar (YA, cukup). Jadi masing-masing pernyataan saja cukup (Opsi D).",
+        "distractor_flaws": {
+          "A": "Salah karena mengira pernyataan (2) tidak cukup tanpa nilai eksak p dan q, padahal batas pertidaksamaannya sudah mengunci D > 0.",
+          "B": "Jebakan utama: siswa mengira pernyataan (1) tidak cukup karena nilai p tidak disebutkan, lupa bahwa kuadrat bilangan real p² selalu ≥ 0.",
+          "C": "Salah karena menggabungkan kedua pernyataan padahal masing-masing secara mandiri sudah menjamin D > 0.",
+          "E": "Salah karena pertanyaan ya/tidak dapat dijawab pasti 'YA' tanpa perlu mengetahui angka eksak p dan q."
+        },
+        "memory_anchor_exact": "Dua akar real berbeda butuh D lebih dari nol; kuadrat real tak pernah negatif, cukup q negatif atau batas p² mengalahkan 4q."
+      },
+      "visual_components_plan": [
+        {
+          "babak": 1,
+          "component": "cartesian_plot",
+          "variant": null,
+          "note": "Menunjukkan visual parabola terhadap sumbu-x untuk D > 0, D = 0, D < 0 (definit positif dan definit negatif) secara langsung."
+        },
+        {
+          "babak": 2,
+          "component": "scale_line",
+          "variant": null,
+          "note": "Memvisualisasikan tanda plus-minus pertidaksamaan kuadrat p² - 16 > 0 serta irisan tiga syarat pada satu garis bilangan hingga terkunci p > 4."
+        },
+        {
+          "babak": 3,
+          "component": "cartesian_plot",
+          "variant": null,
+          "note": "Membandingkan kurva ax² + 2x + a untuk a = 2 (melayang di atas sumbu-x) melawan a = -2 (tenggelam di bawah sumbu-x) meski keduanya sama-sama D < 0."
+        },
+        {
+          "babak": 4,
+          "component": "katex_stepper",
+          "variant": null,
+          "note": "Membedah pembuktian ketaksamaan D = p² - 4q > 0 secara terpisah untuk pernyataan (1) dan pernyataan (2)."
+        }
+      ],
+      "companion_reference_table": {
+        "title": "Tabel Syarat Diskriminan, Definit & Letak Akar Kuadrat",
+        "columns": [
+          "Kondisi / Kasus Soal",
+          "Syarat Matematis Wajib",
+          "Makna Geometris / Trik Cepat"
+        ],
+        "rows": [
+          [
+            "Dua akar real berbeda",
+            "D > 0",
+            "Memotong sumbu-x di 2 titik berbeda"
+          ],
+          [
+            "Dua akar real kembar",
+            "D = 0",
+            "Menyinggung sumbu-x di 1 titik"
+          ],
+          [
+            "Memiliki akar real (umum)",
+            "D ≥ 0",
+            "Gabungan berbeda dan kembar (hati-hati tanda sama dengan)"
+          ],
+          [
+            "Tidak punya akar real (imajiner)",
+            "D < 0",
+            "Tidak memotong maupun menyinggung sumbu-x"
+          ],
+          [
+            "Definit positif (selalu > 0)",
+            "a > 0 dan D < 0",
+            "Parabola terbuka ke atas, seluruh kurva di atas sumbu-x"
+          ],
+          [
+            "Definit negatif (selalu < 0)",
+            "a < 0 dan D < 0",
+            "Parabola terbuka ke bawah, seluruh kurva di bawah sumbu-x"
+          ],
+          [
+            "Kedua akar positif (x₁, x₂ > 0)",
+            "D ≥ 0, x₁ + x₂ > 0, x₁x₂ > 0",
+            "Gunakan D > 0 jika soal menyebut 'berbeda'"
+          ],
+          [
+            "Kedua akar negatif (x₁, x₂ < 0)",
+            "D ≥ 0, x₁ + x₂ < 0, x₁x₂ > 0",
+            "Hasil kali tetap positif, jumlah negatif"
+          ],
+          [
+            "Akar berlainan tanda (x₁ < 0 < x₂)",
+            "x₁x₂ < 0 (atau c/a < 0)",
+            "Otomatis menjamin D > 0 karena -4ac > 0; tidak perlu cek D lagi"
+          ],
+          [
+            "Akar saling berlawanan (x₁ = -x₂)",
+            "b = 0 dan c/a < 0",
+            "Jumlah akar nol, syarat c/a < 0 agar akarnya real"
+          ]
+        ]
+      }
+    },
+    "pk-01-02-p1": {
+      "episode_id": "pk-01-02-p1",
+      "subbab_id": "pk-01-02",
+      "bab_code": "pk-01",
+      "part_number": 1,
+      "total_parts": 2,
+      "judul_episode": "Eksponen & Bentuk Akar (Bag. 1: Pangkat Besar & Basis Sama)",
+      "tipe_materi": "T03",
+      "depth_tier": "RINGKAS",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "TABLE_RUMUS_PK_GEO",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Perbandingan pangkat besar",
+        "Manipulasi jumlah selisih eksponen basis sama"
+      ],
+      "concept_coverage_map": {
+        "Perbandingan pangkat besar": "",
+        "Manipulasi jumlah selisih eksponen basis sama": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "PQ_4OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Kuantitas P lebih besar daripada Q (P > Q)",
+          "B. Kuantitas Q lebih besar daripada P (Q > P)",
+          "C. Kuantitas P sama dengan Q (P = Q)",
+          "D. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas"
+        ],
+        "correct_key": "B",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": {
+        "title": "",
+        "columns": [],
+        "rows": []
+      }
+    },
+    "pk-02-01-p2": {
+      "episode_id": "pk-02-01-p2",
+      "subbab_id": "pk-02-01",
+      "bab_code": "pk-02",
+      "part_number": 2,
+      "total_parts": 2,
+      "judul_episode": "Relasi, Domain & Range (Bag. 2: Piecewise, Implisit & Genap-Ganjil)",
+      "tipe_materi": "T03",
+      "depth_tier": "RINGKAS",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "NONE",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Piecewise function dan fungsi implisit",
+        "Fungsi satu-satu genap ganjil"
+      ],
+      "concept_coverage_map": {
+        "Piecewise function dan fungsi implisit": "",
+        "Fungsi satu-satu genap ganjil": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "PQ_4OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Kuantitas P lebih besar daripada Q (P > Q)",
+          "B. Kuantitas Q lebih besar daripada P (Q > P)",
+          "C. Kuantitas P sama dengan Q (P = Q)",
+          "D. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas"
+        ],
+        "correct_key": "D",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": null
+    },
+    "pk-03-02-p1": {
+      "episode_id": "pk-03-02-p1",
+      "subbab_id": "pk-03-02",
+      "bab_code": "pk-03",
+      "part_number": 1,
+      "total_parts": 3,
+      "judul_episode": "Kaidah Pencacahan (Bag. 1: Aturan Perkalian & Filling Slots)",
+      "tipe_materi": "T03",
+      "depth_tier": "RINGKAS",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "TABLE_RUMUS_PK_GEO",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Aturan perkalian filling slots kode angka, bilangan ganjil/genap, dan syarat digit tanpa pengulangan",
+        "Penerapan soal UTBK pada Aturan perkalian filling slots kode angka, bilangan ganjil/genap, dan syarat digit tanpa pengulangan"
+      ],
+      "concept_coverage_map": {
+        "Aturan perkalian filling slots kode angka, bilangan ganjil/genap, dan syarat digit tanpa pengulangan": "",
+        "Penerapan soal UTBK pada Aturan perkalian filling slots kode angka, bilangan ganjil/genap, dan syarat digit tanpa pengulangan": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "PQ_4OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Kuantitas P lebih besar daripada Q (P > Q)",
+          "B. Kuantitas Q lebih besar daripada P (Q > P)",
+          "C. Kuantitas P sama dengan Q (P = Q)",
+          "D. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas"
+        ],
+        "correct_key": "B",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": {
+        "title": "",
+        "columns": [],
+        "rows": []
+      }
+    },
+    "pk-01-01-p1": {
+      "episode_id": "pk-01-01-p1",
+      "subbab_id": "pk-01-01",
+      "bab_code": "pk-01",
+      "part_number": 1,
+      "total_parts": 2,
+      "judul_episode": "Sifat Bilangan (Bag. 1: Paritas, Tanda, Modulo & Digit Satuan)",
+      "tipe_materi": "T03",
+      "depth_tier": "STANDAR",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "NONE",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Paritas ganjil-genap dan tanda positif-negatif",
+        "Keterbagian modulo dan digit satuan",
+        "Bilangan berurutan"
+      ],
+      "concept_coverage_map": {
+        "Paritas ganjil-genap dan tanda positif-negatif": "",
+        "Keterbagian modulo dan digit satuan": "",
+        "Bilangan berurutan": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "DS_5OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Pernyataan (1) SAJA cukup, (2) saja tidak cukup",
+          "B. Pernyataan (2) SAJA cukup, (1) saja tidak cukup",
+          "C. DUA pernyataan BERSAMA-SAMA cukup, satu saja tidak cukup",
+          "D. Pernyataan (1) SAJA cukup ATAU pernyataan (2) SAJA cukup",
+          "E. Pernyataan (1) dan (2) TIDAK CUKUP"
+        ],
+        "correct_key": "E",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": null
+    },
+    "pk-01-01-p2": {
+      "episode_id": "pk-01-01-p2",
+      "subbab_id": "pk-01-01",
+      "bab_code": "pk-01",
+      "part_number": 2,
+      "total_parts": 2,
+      "judul_episode": "Sifat Bilangan (Bag. 2: Prima, Banyak Faktor, KPK-FPB & Desimal)",
+      "tipe_materi": "T03",
+      "depth_tier": "STANDAR",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "NONE",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Bilangan prima dan banyak faktor",
+        "Hubungan KPK FPB hasil kali",
+        "Pecahan desimal berulang"
+      ],
+      "concept_coverage_map": {
+        "Bilangan prima dan banyak faktor": "",
+        "Hubungan KPK FPB hasil kali": "",
+        "Pecahan desimal berulang": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "DS_5OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Pernyataan (1) SAJA cukup, (2) saja tidak cukup",
+          "B. Pernyataan (2) SAJA cukup, (1) saja tidak cukup",
+          "C. DUA pernyataan BERSAMA-SAMA cukup, satu saja tidak cukup",
+          "D. Pernyataan (1) SAJA cukup ATAU pernyataan (2) SAJA cukup",
+          "E. Pernyataan (1) dan (2) TIDAK CUKUP"
+        ],
+        "correct_key": "D",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": null
+    },
+    "pk-03-03-p1": {
+      "episode_id": "pk-03-03-p1",
+      "subbab_id": "pk-03-03",
+      "bab_code": "pk-03",
+      "part_number": 1,
+      "total_parts": 3,
+      "judul_episode": "Peluang Klasik (Bag. 1: Kombinasi Tanpa Pengembalian & Frekuensi Harapan)",
+      "tipe_materi": "T03",
+      "depth_tier": "RINGKAS",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "TABLE_RUMUS_PK_GEO",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Peluang klasik kombinasi tanpa pengembalian",
+        "Frekuensi harapan dan ruang sampel majemuk"
+      ],
+      "concept_coverage_map": {
+        "Peluang klasik kombinasi tanpa pengembalian": "",
+        "Frekuensi harapan dan ruang sampel majemuk": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "PQ_4OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Kuantitas P lebih besar daripada Q (P > Q)",
+          "B. Kuantitas Q lebih besar daripada P (Q > P)",
+          "C. Kuantitas P sama dengan Q (P = Q)",
+          "D. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas"
+        ],
+        "correct_key": "B",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": {
+        "title": "",
+        "columns": [],
+        "rows": []
+      }
+    },
+    "pk-01-02-p2": {
+      "episode_id": "pk-01-02-p2",
+      "subbab_id": "pk-01-02",
+      "bab_code": "pk-01",
+      "part_number": 2,
+      "total_parts": 2,
+      "judul_episode": "Eksponen & Bentuk Akar (Bag. 2: Rasionalisasi, Persamaan Kuadrat & Akar Tak Hingga)",
+      "tipe_materi": "T03",
+      "depth_tier": "STANDAR",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "TABLE_RUMUS_PK_GEO",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Merasionalkan penyebut dan akar bersusun",
+        "Persamaan eksponen bentuk kuadrat",
+        "Akar bersarang tak hingga"
+      ],
+      "concept_coverage_map": {
+        "Merasionalkan penyebut dan akar bersusun": "",
+        "Persamaan eksponen bentuk kuadrat": "",
+        "Akar bersarang tak hingga": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "DS_5OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Pernyataan (1) SAJA cukup, (2) saja tidak cukup",
+          "B. Pernyataan (2) SAJA cukup, (1) saja tidak cukup",
+          "C. DUA pernyataan BERSAMA-SAMA cukup, satu saja tidak cukup",
+          "D. Pernyataan (1) SAJA cukup ATAU pernyataan (2) SAJA cukup",
+          "E. Pernyataan (1) dan (2) TIDAK CUKUP"
+        ],
+        "correct_key": "A",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": {
+        "title": "",
+        "columns": [],
+        "rows": []
+      }
+    },
+    "pk-01-03-p1": {
+      "episode_id": "pk-01-03-p1",
+      "subbab_id": "pk-01-03",
+      "bab_code": "pk-01",
+      "part_number": 1,
+      "total_parts": 2,
+      "judul_episode": "Operasi Aljabar & Pemfaktoran (Bag. 1: Identitas & Aljabar Simetris)",
+      "tipe_materi": "T03",
+      "depth_tier": "STANDAR",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "TABLE_RUMUS_PK_GEO",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Identitas kuadrat dan kubik",
+        "Aljabar simetris resiprokal"
+      ],
+      "concept_coverage_map": {
+        "Identitas kuadrat dan kubik": "",
+        "Aljabar simetris resiprokal": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "PQ_4OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Kuantitas P lebih besar daripada Q (P > Q)",
+          "B. Kuantitas Q lebih besar daripada P (Q > P)",
+          "C. Kuantitas P sama dengan Q (P = Q)",
+          "D. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas"
+        ],
+        "correct_key": "D",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": {
+        "title": "",
+        "columns": [],
+        "rows": []
+      }
+    },
+    "pk-01-03-p2": {
+      "episode_id": "pk-01-03-p2",
+      "subbab_id": "pk-01-03",
+      "bab_code": "pk-01",
+      "part_number": 2,
+      "total_parts": 2,
+      "judul_episode": "Operasi Aljabar & Pemfaktoran (Bag. 2: Pecahan Rasional & Melengkapkan Kuadrat)",
+      "tipe_materi": "T03",
+      "depth_tier": "STANDAR",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "TABLE_RUMUS_PK_GEO",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Pecahan aljabar rasional",
+        "Sistem non-linear tanpa cari variabel individu",
+        "Maksimum minimum melengkapkan kuadrat"
+      ],
+      "concept_coverage_map": {
+        "Pecahan aljabar rasional": "",
+        "Sistem non-linear tanpa cari variabel individu": "",
+        "Maksimum minimum melengkapkan kuadrat": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "DS_5OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Pernyataan (1) SAJA cukup, (2) saja tidak cukup",
+          "B. Pernyataan (2) SAJA cukup, (1) saja tidak cukup",
+          "C. DUA pernyataan BERSAMA-SAMA cukup, satu saja tidak cukup",
+          "D. Pernyataan (1) SAJA cukup ATAU pernyataan (2) SAJA cukup",
+          "E. Pernyataan (1) dan (2) TIDAK CUKUP"
+        ],
+        "correct_key": "A",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": {
+        "title": "",
+        "columns": [],
+        "rows": []
+      }
+    },
+    "pk-01-04-p1": {
+      "episode_id": "pk-01-04-p1",
+      "subbab_id": "pk-01-04",
+      "bab_code": "pk-01",
+      "part_number": 1,
+      "total_parts": 2,
+      "judul_episode": "Persamaan & Pertidaksamaan Linear (Bag. 1: SPL Parameter & Rasional)",
+      "tipe_materi": "T03",
+      "depth_tier": "STANDAR",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "NONE",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "SPL parameter syarat solusi",
+        "Pertidaksamaan linear rasional syarat penyebut tak nol"
+      ],
+      "concept_coverage_map": {
+        "SPL parameter syarat solusi": "",
+        "Pertidaksamaan linear rasional syarat penyebut tak nol": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "DS_5OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Pernyataan (1) SAJA cukup, (2) saja tidak cukup",
+          "B. Pernyataan (2) SAJA cukup, (1) saja tidak cukup",
+          "C. DUA pernyataan BERSAMA-SAMA cukup, satu saja tidak cukup",
+          "D. Pernyataan (1) SAJA cukup ATAU pernyataan (2) SAJA cukup",
+          "E. Pernyataan (1) dan (2) TIDAK CUKUP"
+        ],
+        "correct_key": "E",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": null
+    },
+    "pk-01-04-p2": {
+      "episode_id": "pk-01-04-p2",
+      "subbab_id": "pk-01-04",
+      "bab_code": "pk-01",
+      "part_number": 2,
+      "total_parts": 2,
+      "judul_episode": "Persamaan & Pertidaksamaan Nilai Mutlak (Bag. 2: Rentang & Jarak Mutlak)",
+      "tipe_materi": "T03",
+      "depth_tier": "STANDAR",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "NONE",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Manipulasi rentang pertidaksamaan gabungan",
+        "Persamaan nilai mutlak",
+        "Pertidaksamaan nilai mutlak jarak"
+      ],
+      "concept_coverage_map": {
+        "Manipulasi rentang pertidaksamaan gabungan": "",
+        "Persamaan nilai mutlak": "",
+        "Pertidaksamaan nilai mutlak jarak": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "DS_5OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Pernyataan (1) SAJA cukup, (2) saja tidak cukup",
+          "B. Pernyataan (2) SAJA cukup, (1) saja tidak cukup",
+          "C. DUA pernyataan BERSAMA-SAMA cukup, satu saja tidak cukup",
+          "D. Pernyataan (1) SAJA cukup ATAU pernyataan (2) SAJA cukup",
+          "E. Pernyataan (1) dan (2) TIDAK CUKUP"
+        ],
+        "correct_key": "D",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": null
+    },
+    "pk-01-05-p3": {
+      "episode_id": "pk-01-05-p3",
+      "subbab_id": "pk-01-05",
+      "bab_code": "pk-01",
+      "part_number": 3,
+      "total_parts": 3,
+      "judul_episode": "Fungsi Kuadrat (Bag. 3: Grafik Parabola, Titik Puncak & Garis Singgung)",
+      "tipe_materi": "T03",
+      "depth_tier": "STANDAR",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "TABLE_RUMUS_PK_GEO",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Karakteristik grafik parabola dan titik puncak",
+        "Kedudukan garis memotong atau menyinggung parabola"
+      ],
+      "concept_coverage_map": {
+        "Karakteristik grafik parabola dan titik puncak": "",
+        "Kedudukan garis memotong atau menyinggung parabola": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "PQ_4OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Kuantitas P lebih besar daripada Q (P > Q)",
+          "B. Kuantitas Q lebih besar daripada P (Q > P)",
+          "C. Kuantitas P sama dengan Q (P = Q)",
+          "D. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas"
+        ],
+        "correct_key": "D",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": {
+        "title": "",
+        "columns": [],
+        "rows": []
+      }
+    },
+    "pk-02-01-p1": {
+      "episode_id": "pk-02-01-p1",
+      "subbab_id": "pk-02-01",
+      "bab_code": "pk-02",
+      "part_number": 1,
+      "total_parts": 2,
+      "judul_episode": "Relasi, Domain & Range (Bag. 1: Domain Alami & Range Terbatas)",
+      "tipe_materi": "T03",
+      "depth_tier": "STANDAR",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "NONE",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Domain alami fungsi akar dan pecahan",
+        "Range kuadrat rasional domain terbatas"
+      ],
+      "concept_coverage_map": {
+        "Domain alami fungsi akar dan pecahan": "",
+        "Range kuadrat rasional domain terbatas": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "DS_5OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Pernyataan (1) SAJA cukup, (2) saja tidak cukup",
+          "B. Pernyataan (2) SAJA cukup, (1) saja tidak cukup",
+          "C. DUA pernyataan BERSAMA-SAMA cukup, satu saja tidak cukup",
+          "D. Pernyataan (1) SAJA cukup ATAU pernyataan (2) SAJA cukup",
+          "E. Pernyataan (1) dan (2) TIDAK CUKUP"
+        ],
+        "correct_key": "E",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": null
+    },
+    "pk-02-02-p1": {
+      "episode_id": "pk-02-02-p1",
+      "subbab_id": "pk-02-02",
+      "bab_code": "pk-02",
+      "part_number": 1,
+      "total_parts": 2,
+      "judul_episode": "Fungsi Komposisi & Invers (Bag. 1: Evaluasi & Pembentuk Komposisi)",
+      "tipe_materi": "T03",
+      "depth_tier": "STANDAR",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "TABLE_RUMUS_PK_GEO",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Evaluasi komposisi dan invers dari rumus tabel grafik",
+        "Menentukan fungsi pembentuk komposisi"
+      ],
+      "concept_coverage_map": {
+        "Evaluasi komposisi dan invers dari rumus tabel grafik": "",
+        "Menentukan fungsi pembentuk komposisi": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "DS_5OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Pernyataan (1) SAJA cukup, (2) saja tidak cukup",
+          "B. Pernyataan (2) SAJA cukup, (1) saja tidak cukup",
+          "C. DUA pernyataan BERSAMA-SAMA cukup, satu saja tidak cukup",
+          "D. Pernyataan (1) SAJA cukup ATAU pernyataan (2) SAJA cukup",
+          "E. Pernyataan (1) dan (2) TIDAK CUKUP"
+        ],
+        "correct_key": "B",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": {
+        "title": "",
+        "columns": [],
+        "rows": []
+      }
+    },
+    "pk-02-02-p2": {
+      "episode_id": "pk-02-02-p2",
+      "subbab_id": "pk-02-02",
+      "bab_code": "pk-02",
+      "part_number": 2,
+      "total_parts": 2,
+      "judul_episode": "Fungsi Komposisi & Invers (Bag. 2: Invers Rasional, Sifat & Pola Siklik)",
+      "tipe_materi": "T03",
+      "depth_tier": "STANDAR",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "TABLE_RUMUS_PK_GEO",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Invers fungsi rasional linear dan kuadrat",
+        "Sifat komposisi invers",
+        "Komposisi berulang pola siklik"
+      ],
+      "concept_coverage_map": {
+        "Invers fungsi rasional linear dan kuadrat": "",
+        "Sifat komposisi invers": "",
+        "Komposisi berulang pola siklik": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "PQ_4OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Kuantitas P lebih besar daripada Q (P > Q)",
+          "B. Kuantitas Q lebih besar daripada P (Q > P)",
+          "C. Kuantitas P sama dengan Q (P = Q)",
+          "D. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas"
+        ],
+        "correct_key": "C",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": {
+        "title": "",
+        "columns": [],
+        "rows": []
+      }
+    },
+    "pk-02-04-p1": {
+      "episode_id": "pk-02-04-p1",
+      "subbab_id": "pk-02-04",
+      "bab_code": "pk-02",
+      "part_number": 1,
+      "total_parts": 2,
+      "judul_episode": "Barisan & Deret (Bag. 1: Aritmetika Un-Sn, Sisipan & Transformasi)",
+      "tipe_materi": "T03",
+      "depth_tier": "STANDAR",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "TABLE_RUMUS_PK_GEO",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Hubungan Un dan Sn aritmetika",
+        "Suku tengah dan sisipan",
+        "Transformasi aritmetika ke geometri"
+      ],
+      "concept_coverage_map": {
+        "Hubungan Un dan Sn aritmetika": "",
+        "Suku tengah dan sisipan": "",
+        "Transformasi aritmetika ke geometri": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "DS_5OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Pernyataan (1) SAJA cukup, (2) saja tidak cukup",
+          "B. Pernyataan (2) SAJA cukup, (1) saja tidak cukup",
+          "C. DUA pernyataan BERSAMA-SAMA cukup, satu saja tidak cukup",
+          "D. Pernyataan (1) SAJA cukup ATAU pernyataan (2) SAJA cukup",
+          "E. Pernyataan (1) dan (2) TIDAK CUKUP"
+        ],
+        "correct_key": "D",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": {
+        "title": "",
+        "columns": [],
+        "rows": []
+      }
+    },
+    "pk-02-04-p2": {
+      "episode_id": "pk-02-04-p2",
+      "subbab_id": "pk-02-04",
+      "bab_code": "pk-02",
+      "part_number": 2,
+      "total_parts": 2,
+      "judul_episode": "Barisan & Deret (Bag. 2: Geometri Tak Hingga & Rekurensi Siklik)",
+      "tipe_materi": "T03",
+      "depth_tier": "STANDAR",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "TABLE_RUMUS_PK_GEO",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Rasio dan hasil kali suku geometri",
+        "Deret geometri tak hingga konvergen",
+        "Barisan rekurensi siklik"
+      ],
+      "concept_coverage_map": {
+        "Rasio dan hasil kali suku geometri": "",
+        "Deret geometri tak hingga konvergen": "",
+        "Barisan rekurensi siklik": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "PQ_4OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Kuantitas P lebih besar daripada Q (P > Q)",
+          "B. Kuantitas Q lebih besar daripada P (Q > P)",
+          "C. Kuantitas P sama dengan Q (P = Q)",
+          "D. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas"
+        ],
+        "correct_key": "B",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": {
+        "title": "",
+        "columns": [],
+        "rows": []
+      }
+    },
+    "pk-03-01-p1": {
+      "episode_id": "pk-03-01-p1",
+      "subbab_id": "pk-03-01",
+      "bab_code": "pk-03",
+      "part_number": 1,
+      "total_parts": 2,
+      "judul_episode": "Himpunan & Diagram Venn (Bag. 1: Inklusi-Eksklusi & Komplemen)",
+      "tipe_materi": "T03",
+      "depth_tier": "STANDAR",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "TABLE_RUMUS_PK_GEO",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Prinsip inklusi-eksklusi 2 dan 3 himpunan",
+        "Komplemen dan selisih himpunan"
+      ],
+      "concept_coverage_map": {
+        "Prinsip inklusi-eksklusi 2 dan 3 himpunan": "",
+        "Komplemen dan selisih himpunan": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "DS_5OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Pernyataan (1) SAJA cukup, (2) saja tidak cukup",
+          "B. Pernyataan (2) SAJA cukup, (1) saja tidak cukup",
+          "C. DUA pernyataan BERSAMA-SAMA cukup, satu saja tidak cukup",
+          "D. Pernyataan (1) SAJA cukup ATAU pernyataan (2) SAJA cukup",
+          "E. Pernyataan (1) dan (2) TIDAK CUKUP"
+        ],
+        "correct_key": "D",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": {
+        "title": "",
+        "columns": [],
+        "rows": []
+      }
+    },
+    "pk-03-01-p2": {
+      "episode_id": "pk-03-01-p2",
+      "subbab_id": "pk-03-01",
+      "bab_code": "pk-03",
+      "part_number": 2,
+      "total_parts": 2,
+      "judul_episode": "Himpunan & Diagram Venn (Bag. 2: Maks-Min Irisan, Daerah & Kardinalitas)",
+      "tipe_materi": "T03",
+      "depth_tier": "STANDAR",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "TABLE_RUMUS_PK_GEO",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Nilai maksimum minimum irisan",
+        "Notasi daerah diarsir diagram Venn 3 himpunan",
+        "Kardinalitas himpunan bagian 2 pangkat n"
+      ],
+      "concept_coverage_map": {
+        "Nilai maksimum minimum irisan": "",
+        "Notasi daerah diarsir diagram Venn 3 himpunan": "",
+        "Kardinalitas himpunan bagian 2 pangkat n": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "PQ_4OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Kuantitas P lebih besar daripada Q (P > Q)",
+          "B. Kuantitas Q lebih besar daripada P (Q > P)",
+          "C. Kuantitas P sama dengan Q (P = Q)",
+          "D. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas"
+        ],
+        "correct_key": "D",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": {
+        "title": "",
+        "columns": [],
+        "rows": []
+      }
+    },
+    "pk-03-02-p2": {
+      "episode_id": "pk-03-02-p2",
+      "subbab_id": "pk-03-02",
+      "bab_code": "pk-03",
+      "part_number": 2,
+      "total_parts": 3,
+      "judul_episode": "Permutasi (Bag. 2: Unsur Sama, Berdampingan vs Terpisah & Siklis)",
+      "tipe_materi": "T03",
+      "depth_tier": "STANDAR",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "TABLE_RUMUS_PK_GEO",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Permutasi syarat berdampingan vs terpisah",
+        "Permutasi unsur sama dan permutasi siklis"
+      ],
+      "concept_coverage_map": {
+        "Permutasi syarat berdampingan vs terpisah": "",
+        "Permutasi unsur sama dan permutasi siklis": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "PQ_4OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Kuantitas P lebih besar daripada Q (P > Q)",
+          "B. Kuantitas Q lebih besar daripada P (Q > P)",
+          "C. Kuantitas P sama dengan Q (P = Q)",
+          "D. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas"
+        ],
+        "correct_key": "A",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": {
+        "title": "",
+        "columns": [],
+        "rows": []
+      }
+    },
+    "pk-03-02-p3": {
+      "episode_id": "pk-03-02-p3",
+      "subbab_id": "pk-03-02",
+      "bab_code": "pk-03",
+      "part_number": 3,
+      "total_parts": 3,
+      "judul_episode": "Kombinasi (Bag. 3: Pemilihan Tim Syarat Kuota & Kombinatorika Geometri)",
+      "tipe_materi": "T03",
+      "depth_tier": "STANDAR",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "TABLE_RUMUS_PK_GEO",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Kombinasi pemilihan tim minimal/maksimal kuota",
+        "Kombinatorika geometri titik garis segitiga"
+      ],
+      "concept_coverage_map": {
+        "Kombinasi pemilihan tim minimal/maksimal kuota": "",
+        "Kombinatorika geometri titik garis segitiga": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "PQ_4OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Kuantitas P lebih besar daripada Q (P > Q)",
+          "B. Kuantitas Q lebih besar daripada P (Q > P)",
+          "C. Kuantitas P sama dengan Q (P = Q)",
+          "D. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas"
+        ],
+        "correct_key": "B",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": {
+        "title": "",
+        "columns": [],
+        "rows": []
+      }
+    },
+    "pk-03-03-p2": {
+      "episode_id": "pk-03-03-p2",
+      "subbab_id": "pk-03-03",
+      "bab_code": "pk-03",
+      "part_number": 2,
+      "total_parts": 3,
+      "judul_episode": "Peluang Kejadian Majemuk (Bag. 2: Saling Lepas, Saling Bebas & Komplemen)",
+      "tipe_materi": "T03",
+      "depth_tier": "STANDAR",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "TABLE_RUMUS_PK_GEO",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Kejadian saling lepas vs tidak saling lepas",
+        "Kejadian saling bebas dan komplemen minimal satu"
+      ],
+      "concept_coverage_map": {
+        "Kejadian saling lepas vs tidak saling lepas": "",
+        "Kejadian saling bebas dan komplemen minimal satu": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "PQ_4OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Kuantitas P lebih besar daripada Q (P > Q)",
+          "B. Kuantitas Q lebih besar daripada P (Q > P)",
+          "C. Kuantitas P sama dengan Q (P = Q)",
+          "D. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas"
+        ],
+        "correct_key": "D",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": {
+        "title": "",
+        "columns": [],
+        "rows": []
+      }
+    },
+    "pk-03-03-p3": {
+      "episode_id": "pk-03-03-p3",
+      "subbab_id": "pk-03-03",
+      "bab_code": "pk-03",
+      "part_number": 3,
+      "total_parts": 3,
+      "judul_episode": "Peluang Bersyarat (Bag. 3: Conditional Probability & Tabel Kontingensi)",
+      "tipe_materi": "T03",
+      "depth_tier": "MENDALAM",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "TABLE_RUMUS_PK_GEO",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Peluang bersyarat P(A",
+        "B) dan analisis tabel kontingensi dua arah"
+      ],
+      "concept_coverage_map": {
+        "Peluang bersyarat P(A": "",
+        "B) dan analisis tabel kontingensi dua arah": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "PQ_4OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Kuantitas P lebih besar daripada Q (P > Q)",
+          "B. Kuantitas Q lebih besar daripada P (Q > P)",
+          "C. Kuantitas P sama dengan Q (P = Q)",
+          "D. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas"
+        ],
+        "correct_key": "D",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": {
+        "title": "",
+        "columns": [],
+        "rows": []
+      }
+    },
+    "pk-05-01": {
+      "episode_id": "pk-05-01",
+      "subbab_id": "pk-05-01",
+      "bab_code": "pk-05",
+      "part_number": 1,
+      "total_parts": 1,
+      "judul_episode": "Sudut dan Garis Sejajar",
+      "tipe_materi": "T04",
+      "depth_tier": "STANDAR",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "TABLE_RUMUS_PK_GEO",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Sudut garis sejajar transversal zig-zag",
+        "Teorema sudut luar segitiga dan sama kaki",
+        "Sudut poligon beraturan dan sudut pusat keliling lingkaran",
+        "Aljabar sudut berpelurus berpenyiku"
+      ],
+      "concept_coverage_map": {
+        "Sudut garis sejajar transversal zig-zag": "",
+        "Teorema sudut luar segitiga dan sama kaki": "",
+        "Sudut poligon beraturan dan sudut pusat keliling lingkaran": "",
+        "Aljabar sudut berpelurus berpenyiku": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "DS_5OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Pernyataan (1) SAJA cukup, (2) saja tidak cukup",
+          "B. Pernyataan (2) SAJA cukup, (1) saja tidak cukup",
+          "C. DUA pernyataan BERSAMA-SAMA cukup, satu saja tidak cukup",
+          "D. Pernyataan (1) SAJA cukup ATAU pernyataan (2) SAJA cukup",
+          "E. Pernyataan (1) dan (2) TIDAK CUKUP"
+        ],
+        "correct_key": "E",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": {
+        "title": "",
+        "columns": [],
+        "rows": []
+      }
+    },
+    "pk-05-02-p1": {
+      "episode_id": "pk-05-02-p1",
+      "subbab_id": "pk-05-02",
+      "bab_code": "pk-05",
+      "part_number": 1,
+      "total_parts": 3,
+      "judul_episode": "Bangun Datar (Bag. 1: Luas Daerah Diarsir & Garis Singgung)",
+      "tipe_materi": "T04",
+      "depth_tier": "STANDAR",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "TABLE_RUMUS_PK_GEO",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Luas daerah diarsir gabungan lingkaran persegi segitiga",
+        "Segi empat dan garis singgung lingkaran"
+      ],
+      "concept_coverage_map": {
+        "Luas daerah diarsir gabungan lingkaran persegi segitiga": "",
+        "Segi empat dan garis singgung lingkaran": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "PQ_4OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Kuantitas P lebih besar daripada Q (P > Q)",
+          "B. Kuantitas Q lebih besar daripada P (Q > P)",
+          "C. Kuantitas P sama dengan Q (P = Q)",
+          "D. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas"
+        ],
+        "correct_key": "A",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": {
+        "title": "",
+        "columns": [],
+        "rows": []
+      }
+    },
+    "pk-05-02-p2": {
+      "episode_id": "pk-05-02-p2",
+      "subbab_id": "pk-05-02",
+      "bab_code": "pk-05",
+      "part_number": 2,
+      "total_parts": 3,
+      "judul_episode": "Bangun Datar (Bag. 2: Perbandingan Luas Segitiga, Pythagoras & Garis Tinggi)",
+      "tipe_materi": "T04",
+      "depth_tier": "STANDAR",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "TABLE_RUMUS_PK_GEO",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Perbandingan luas segitiga tinggi sama",
+        "Tripel Pythagoras dan rumus garis tinggi segitiga siku-siku"
+      ],
+      "concept_coverage_map": {
+        "Perbandingan luas segitiga tinggi sama": "",
+        "Tripel Pythagoras dan rumus garis tinggi segitiga siku-siku": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "DS_5OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Pernyataan (1) SAJA cukup, (2) saja tidak cukup",
+          "B. Pernyataan (2) SAJA cukup, (1) saja tidak cukup",
+          "C. DUA pernyataan BERSAMA-SAMA cukup, satu saja tidak cukup",
+          "D. Pernyataan (1) SAJA cukup ATAU pernyataan (2) SAJA cukup",
+          "E. Pernyataan (1) dan (2) TIDAK CUKUP"
+        ],
+        "correct_key": "E",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": {
+        "title": "",
+        "columns": [],
+        "rows": []
+      }
+    },
+    "pk-05-02-p3": {
+      "episode_id": "pk-05-02-p3",
+      "subbab_id": "pk-05-02",
+      "bab_code": "pk-05",
+      "part_number": 3,
+      "total_parts": 3,
+      "judul_episode": "Bangun Datar (Bag. 3: Kesebangunan, Kekongruenan & Skala Luas)",
+      "tipe_materi": "T04",
+      "depth_tier": "STANDAR",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "TABLE_RUMUS_PK_GEO",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Kesebangunan dan kekongruenan segitiga",
+        "Rasio skala panjang vs luas bangun sebangun"
+      ],
+      "concept_coverage_map": {
+        "Kesebangunan dan kekongruenan segitiga": "",
+        "Rasio skala panjang vs luas bangun sebangun": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "DS_5OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Pernyataan (1) SAJA cukup, (2) saja tidak cukup",
+          "B. Pernyataan (2) SAJA cukup, (1) saja tidak cukup",
+          "C. DUA pernyataan BERSAMA-SAMA cukup, satu saja tidak cukup",
+          "D. Pernyataan (1) SAJA cukup ATAU pernyataan (2) SAJA cukup",
+          "E. Pernyataan (1) dan (2) TIDAK CUKUP"
+        ],
+        "correct_key": "C",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": {
+        "title": "",
+        "columns": [],
+        "rows": []
+      }
+    },
+    "pk-05-03-p1": {
+      "episode_id": "pk-05-03-p1",
+      "subbab_id": "pk-05-03",
+      "bab_code": "pk-05",
+      "part_number": 1,
+      "total_parts": 3,
+      "judul_episode": "Bangun Ruang Sisi Datar (Bag. 1: Kubus, Balok, Prisma & Limas)",
+      "tipe_materi": "T04",
+      "depth_tier": "STANDAR",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "TABLE_RUMUS_PK_GEO",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Volume dan luas permukaan kubus, balok, prisma, dan limas dalam variasi soal UTBK",
+        "Penerapan soal UTBK pada Volume dan luas permukaan kubus, balok, prisma, dan limas dalam variasi soal UTBK"
+      ],
+      "concept_coverage_map": {
+        "Volume dan luas permukaan kubus, balok, prisma, dan limas dalam variasi soal UTBK": "",
+        "Penerapan soal UTBK pada Volume dan luas permukaan kubus, balok, prisma, dan limas dalam variasi soal UTBK": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "PQ_4OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Kuantitas P lebih besar daripada Q (P > Q)",
+          "B. Kuantitas Q lebih besar daripada P (Q > P)",
+          "C. Kuantitas P sama dengan Q (P = Q)",
+          "D. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas"
+        ],
+        "correct_key": "B",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": {
+        "title": "",
+        "columns": [],
+        "rows": []
+      }
+    },
+    "pk-05-03-p2": {
+      "episode_id": "pk-05-03-p2",
+      "subbab_id": "pk-05-03",
+      "bab_code": "pk-05",
+      "part_number": 2,
+      "total_parts": 3,
+      "judul_episode": "Bangun Ruang Sisi Lengkung (Bag. 2: Tabung, Kerucut, Bola & Kenaikan Cairan)",
+      "tipe_materi": "T04",
+      "depth_tier": "STANDAR",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "TABLE_RUMUS_PK_GEO",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Volume dan luas permukaan tabung, kerucut, bola serta masalah kenaikan permukaan cairan",
+        "Penerapan soal UTBK pada Volume dan luas permukaan tabung, kerucut, bola serta masalah kenaikan permukaan cairan"
+      ],
+      "concept_coverage_map": {
+        "Volume dan luas permukaan tabung, kerucut, bola serta masalah kenaikan permukaan cairan": "",
+        "Penerapan soal UTBK pada Volume dan luas permukaan tabung, kerucut, bola serta masalah kenaikan permukaan cairan": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "PQ_4OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Kuantitas P lebih besar daripada Q (P > Q)",
+          "B. Kuantitas Q lebih besar daripada P (Q > P)",
+          "C. Kuantitas P sama dengan Q (P = Q)",
+          "D. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas"
+        ],
+        "correct_key": "A",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": {
+        "title": "",
+        "columns": [],
+        "rows": []
+      }
+    },
+    "pk-05-04-p1": {
+      "episode_id": "pk-05-04-p1",
+      "subbab_id": "pk-05-04",
+      "bab_code": "pk-05",
+      "part_number": 1,
+      "total_parts": 2,
+      "judul_episode": "Koordinat & Garis Lurus (Bag. 1: Gradien, Jarak Titik & Luas Bangun)",
+      "tipe_materi": "T04",
+      "depth_tier": "STANDAR",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "TABLE_RUMUS_PK_GEO",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Gradien garis sejajar dan tegak lurus",
+        "Titik potong dan jarak dua titik",
+        "Luas bangun dibatasi garis lurus"
+      ],
+      "concept_coverage_map": {
+        "Gradien garis sejajar dan tegak lurus": "",
+        "Titik potong dan jarak dua titik": "",
+        "Luas bangun dibatasi garis lurus": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "DS_5OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Pernyataan (1) SAJA cukup, (2) saja tidak cukup",
+          "B. Pernyataan (2) SAJA cukup, (1) saja tidak cukup",
+          "C. DUA pernyataan BERSAMA-SAMA cukup, satu saja tidak cukup",
+          "D. Pernyataan (1) SAJA cukup ATAU pernyataan (2) SAJA cukup",
+          "E. Pernyataan (1) dan (2) TIDAK CUKUP"
+        ],
+        "correct_key": "C",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": {
+        "title": "",
+        "columns": [],
+        "rows": []
+      }
+    },
+    "pk-05-03-p3": {
+      "episode_id": "pk-05-03-p3",
+      "subbab_id": "pk-05-03",
+      "bab_code": "pk-05",
+      "part_number": 3,
+      "total_parts": 3,
+      "judul_episode": "Analisis Ruang 3D (Bag. 3: Bangun Sebangun/Bersarang, Diagonal & Jarak Titik-Garis)",
+      "tipe_materi": "T04",
+      "depth_tier": "MENDALAM",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "TABLE_RUMUS_PK_GEO",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Perbandingan volume bangun sebangun atau bersarang",
+        "Diagonal bidang dan ruang",
+        "Jarak titik ke titik dan garis"
+      ],
+      "concept_coverage_map": {
+        "Perbandingan volume bangun sebangun atau bersarang": "",
+        "Diagonal bidang dan ruang": "",
+        "Jarak titik ke titik dan garis": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "DS_5OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Pernyataan (1) SAJA cukup, (2) saja tidak cukup",
+          "B. Pernyataan (2) SAJA cukup, (1) saja tidak cukup",
+          "C. DUA pernyataan BERSAMA-SAMA cukup, satu saja tidak cukup",
+          "D. Pernyataan (1) SAJA cukup ATAU pernyataan (2) SAJA cukup",
+          "E. Pernyataan (1) dan (2) TIDAK CUKUP"
+        ],
+        "correct_key": "A",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": {
+        "title": "",
+        "columns": [],
+        "rows": []
+      }
+    },
+    "pk-05-04-p2": {
+      "episode_id": "pk-05-04-p2",
+      "subbab_id": "pk-05-04",
+      "bab_code": "pk-05",
+      "part_number": 2,
+      "total_parts": 2,
+      "judul_episode": "Koordinat & Garis Lurus (Bag. 2: Jarak Titik-Garis & Nilai Optimum)",
+      "tipe_materi": "T04",
+      "depth_tier": "STANDAR",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "TABLE_RUMUS_PK_GEO",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Jarak titik ke garis dan pencerminan dasar",
+        "Pertidaksamaan linear dua variabel nilai optimum"
+      ],
+      "concept_coverage_map": {
+        "Jarak titik ke garis dan pencerminan dasar": "",
+        "Pertidaksamaan linear dua variabel nilai optimum": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "PQ_4OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Kuantitas P lebih besar daripada Q (P > Q)",
+          "B. Kuantitas Q lebih besar daripada P (Q > P)",
+          "C. Kuantitas P sama dengan Q (P = Q)",
+          "D. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas"
+        ],
+        "correct_key": "C",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": {
+        "title": "",
+        "columns": [],
+        "rows": []
+      }
+    },
+    "pk-04-01": {
+      "episode_id": "pk-04-01",
+      "subbab_id": "pk-04-01",
+      "bab_code": "pk-04",
+      "part_number": 1,
+      "total_parts": 1,
+      "judul_episode": "Ukuran Pemusatan (Mean, Median, Modus)",
+      "tipe_materi": "T06",
+      "depth_tier": "STANDAR",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "TABLE_RUMUS_PM_DATA",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Variabel hilang dari mean median modus",
+        "Maksimum minimum data bulat positif",
+        "Ukuran pemusatan tabel frekuensi dan diagram batang",
+        "Ketahanan median terhadap pencilan",
+        "Hubungan rata-rata subset"
+      ],
+      "concept_coverage_map": {
+        "Variabel hilang dari mean median modus": "",
+        "Maksimum minimum data bulat positif": "",
+        "Ukuran pemusatan tabel frekuensi dan diagram batang": "",
+        "Ketahanan median terhadap pencilan": "",
+        "Hubungan rata-rata subset": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "DS_5OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Pernyataan (1) SAJA cukup, (2) saja tidak cukup",
+          "B. Pernyataan (2) SAJA cukup, (1) saja tidak cukup",
+          "C. DUA pernyataan BERSAMA-SAMA cukup, satu saja tidak cukup",
+          "D. Pernyataan (1) SAJA cukup ATAU pernyataan (2) SAJA cukup",
+          "E. Pernyataan (1) dan (2) TIDAK CUKUP"
+        ],
+        "correct_key": "D",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": {
+        "title": "",
+        "columns": [],
+        "rows": []
+      }
+    },
+    "pk-04-02": {
+      "episode_id": "pk-04-02",
+      "subbab_id": "pk-04-02",
+      "bab_code": "pk-04",
+      "part_number": 1,
+      "total_parts": 1,
+      "judul_episode": "Ukuran Penyebaran (Jangkauan, Kuartil, Simpangan)",
+      "tipe_materi": "T06",
+      "depth_tier": "STANDAR",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "TABLE_RUMUS_PM_DATA",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Kombinasi syarat jangkauan mean median",
+        "Kuartil Q1 Q2 Q3 dan jangkauan antarkuartil",
+        "Simpangan rata-rata ragam dan simpangan baku data kecil",
+        "Identifikasi simpangan baku terbesar tanpa hitung penuh"
+      ],
+      "concept_coverage_map": {
+        "Kombinasi syarat jangkauan mean median": "",
+        "Kuartil Q1 Q2 Q3 dan jangkauan antarkuartil": "",
+        "Simpangan rata-rata ragam dan simpangan baku data kecil": "",
+        "Identifikasi simpangan baku terbesar tanpa hitung penuh": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "DS_5OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Pernyataan (1) SAJA cukup, (2) saja tidak cukup",
+          "B. Pernyataan (2) SAJA cukup, (1) saja tidak cukup",
+          "C. DUA pernyataan BERSAMA-SAMA cukup, satu saja tidak cukup",
+          "D. Pernyataan (1) SAJA cukup ATAU pernyataan (2) SAJA cukup",
+          "E. Pernyataan (1) dan (2) TIDAK CUKUP"
+        ],
+        "correct_key": "C",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": {
+        "title": "",
+        "columns": [],
+        "rows": []
+      }
+    },
+    "pk-04-03": {
+      "episode_id": "pk-04-03",
+      "subbab_id": "pk-04-03",
+      "bab_code": "pk-04",
+      "part_number": 1,
+      "total_parts": 1,
+      "judul_episode": "Perubahan Data dan Gabungan Rata-Rata",
+      "tipe_materi": "T06",
+      "depth_tier": "STANDAR",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "TABLE_RUMUS_PM_DATA",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Rata-rata gabungan dan rasio anggota kelompok",
+        "Perubahan rata-rata tambah kurang ganti data",
+        "Efek transformasi linear ax tambah b terhadap pemusatan vs penyebaran",
+        "Koreksi kesalahan catat data"
+      ],
+      "concept_coverage_map": {
+        "Rata-rata gabungan dan rasio anggota kelompok": "",
+        "Perubahan rata-rata tambah kurang ganti data": "",
+        "Efek transformasi linear ax tambah b terhadap pemusatan vs penyebaran": "",
+        "Koreksi kesalahan catat data": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "DS_5OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Pernyataan (1) SAJA cukup, (2) saja tidak cukup",
+          "B. Pernyataan (2) SAJA cukup, (1) saja tidak cukup",
+          "C. DUA pernyataan BERSAMA-SAMA cukup, satu saja tidak cukup",
+          "D. Pernyataan (1) SAJA cukup ATAU pernyataan (2) SAJA cukup",
+          "E. Pernyataan (1) dan (2) TIDAK CUKUP"
+        ],
+        "correct_key": "C",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": {
+        "title": "",
+        "columns": [],
+        "rows": []
+      }
+    },
+    "pk-02-05": {
+      "episode_id": "pk-02-05",
+      "subbab_id": "pk-02-05",
+      "bab_code": "pk-02",
+      "part_number": 1,
+      "total_parts": 1,
+      "judul_episode": "Algoritma Diagram Alir (Flowchart) Bilangan",
+      "tipe_materi": "T02",
+      "depth_tier": "MENDALAM",
+      "teaching_mode": "POLA_C_LIVE_TRACE",
+      "companion_sheet": "NONE",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Penelusuran alur tunggal",
+        "Percabangan bersyarat if-else",
+        "Looping terbatas 3-5 iterasi",
+        "Penelusuran mundur backtracking cari input"
+      ],
+      "concept_coverage_map": {
+        "Penelusuran alur tunggal": "",
+        "Percabangan bersyarat if-else": "",
+        "Looping terbatas 3-5 iterasi": "",
+        "Penelusuran mundur backtracking cari input": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "VERBAL_2OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [],
+        "correct_key": "B",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": null
+    },
+    "pk-06-01-p2": {
+      "episode_id": "pk-06-01-p2",
+      "subbab_id": "pk-06-01",
+      "bab_code": "pk-06",
+      "part_number": 2,
+      "total_parts": 2,
+      "judul_episode": "Transformasi Geometri (Bag. 2: Rotasi & Dilatasi Skala Luas)",
+      "tipe_materi": "T04",
+      "depth_tier": "RINGKAS",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "TABLE_RUMUS_PK_GEO",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Rotasi 90 dan 180 derajat",
+        "Dilatasi skala terhadap koordinat dan luas"
+      ],
+      "concept_coverage_map": {
+        "Rotasi 90 dan 180 derajat": "",
+        "Dilatasi skala terhadap koordinat dan luas": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "PQ_4OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Kuantitas P lebih besar daripada Q (P > Q)",
+          "B. Kuantitas Q lebih besar daripada P (Q > P)",
+          "C. Kuantitas P sama dengan Q (P = Q)",
+          "D. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas"
+        ],
+        "correct_key": "C",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": {
+        "title": "",
+        "columns": [],
+        "rows": []
+      }
+    },
+    "pk-02-03": {
+      "episode_id": "pk-02-03",
+      "subbab_id": "pk-02-03",
+      "bab_code": "pk-02",
+      "part_number": 1,
+      "total_parts": 1,
+      "judul_episode": "Operasi Fungsi Baru (Simbol Khusus)",
+      "tipe_materi": "T03",
+      "depth_tier": "STANDAR",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "NONE",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Operasi biner simbol tunggal bersarang",
+        "Operasi simbol bersyarat",
+        "Mencari variabel dari persamaan simbol",
+        "Uji sifat komutatif asosiatif identitas"
+      ],
+      "concept_coverage_map": {
+        "Operasi biner simbol tunggal bersarang": "",
+        "Operasi simbol bersyarat": "",
+        "Mencari variabel dari persamaan simbol": "",
+        "Uji sifat komutatif asosiatif identitas": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "PQ_4OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Kuantitas P lebih besar daripada Q (P > Q)",
+          "B. Kuantitas Q lebih besar daripada P (Q > P)",
+          "C. Kuantitas P sama dengan Q (P = Q)",
+          "D. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas"
+        ],
+        "correct_key": "B",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": null
+    },
+    "pk-06-01-p1": {
+      "episode_id": "pk-06-01-p1",
+      "subbab_id": "pk-06-01",
+      "bab_code": "pk-06",
+      "part_number": 1,
+      "total_parts": 2,
+      "judul_episode": "Transformasi Geometri (Bag. 1: Translasi & Refleksi Kartesius)",
+      "tipe_materi": "T04",
+      "depth_tier": "STANDAR",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "TABLE_RUMUS_PK_GEO",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Translasi titik garis parabola",
+        "Refleksi sumbu x sumbu y titik asal garis y sama dengan x"
+      ],
+      "concept_coverage_map": {
+        "Translasi titik garis parabola": "",
+        "Refleksi sumbu x sumbu y titik asal garis y sama dengan x": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "PQ_4OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Kuantitas P lebih besar daripada Q (P > Q)",
+          "B. Kuantitas Q lebih besar daripada P (Q > P)",
+          "C. Kuantitas P sama dengan Q (P = Q)",
+          "D. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas"
+        ],
+        "correct_key": "B",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": {
+        "title": "",
+        "columns": [],
+        "rows": []
+      }
+    },
+    "pk-06-02": {
+      "episode_id": "pk-06-02",
+      "subbab_id": "pk-06-02",
+      "bab_code": "pk-06",
+      "part_number": 1,
+      "total_parts": 1,
+      "judul_episode": "Trigonometri Segitiga Siku-Siku dalam Pengukuran Geometri",
+      "tipe_materi": "T04",
+      "depth_tier": "STANDAR",
+      "teaching_mode": "POLA_A_DEEP_DIVE",
+      "companion_sheet": "TABLE_RUMUS_PK_GEO",
+      "diagnostic_tool_name": null,
+      "spec_status": "DRAFT",
+      "learning_goal": "",
+      "babak_1_intuition": {
+        "first_principle_why": "",
+        "analogy": "",
+        "mental_model": "",
+        "bridge_from_prev": ""
+      },
+      "core_concepts_must_cover": [
+        "Perbandingan sinus kosinus tangen dari dua sisi",
+        "Nilai sudut istimewa 0 hingga 90 derajat hitung sisi/luas",
+        "Segitiga siku-siku bersusun panjang ruas tak langsung"
+      ],
+      "concept_coverage_map": {
+        "Perbandingan sinus kosinus tangen dari dua sisi": "",
+        "Nilai sudut istimewa 0 hingga 90 derajat hitung sisi/luas": "",
+        "Segitiga siku-siku bersusun panjang ruas tak langsung": ""
+      },
+      "babak_2_worked_example": {
+        "case_type": "",
+        "exact_problem": "",
+        "key_steps": [],
+        "verified_final_answer": "",
+        "clean_numbers_or_excerpt": ""
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "",
+        "why_tricky": "",
+        "right_case": "",
+        "quick_check_rule": "",
+        "all_caps_keywords": []
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "DS_5OPT",
+        "tested_concept": "",
+        "exact_question": "",
+        "exact_options": [
+          "A. Pernyataan (1) SAJA cukup, (2) saja tidak cukup",
+          "B. Pernyataan (2) SAJA cukup, (1) saja tidak cukup",
+          "C. DUA pernyataan BERSAMA-SAMA cukup, satu saja tidak cukup",
+          "D. Pernyataan (1) SAJA cukup ATAU pernyataan (2) SAJA cukup",
+          "E. Pernyataan (1) dan (2) TIDAK CUKUP"
+        ],
+        "correct_key": "D",
+        "verified_solution_reason": "",
+        "distractor_flaws": {},
+        "memory_anchor_exact": ""
+      },
+      "visual_components_plan": [],
+      "companion_reference_table": {
+        "title": "",
+        "columns": [],
+        "rows": []
+      }
+    }
+  }
+}

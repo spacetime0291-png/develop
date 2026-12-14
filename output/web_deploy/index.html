@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkolAce Motion Lesson Player</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M12 9l11 7-11 7V9z' fill='%23fff'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Merriweather:wght@600;700&family=Nunito:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    crossorigin="anonymous"
+  />
+  <link rel="stylesheet" href="css/tokens.css?v=10.0" />
+  <link rel="stylesheet" href="css/player.css?v=10.0" />
+</head>
+<body class="skolace-demo-body">
+  <div class="skolace-demo-shell">
+    <!-- Header & 4-Theme Switcher -->
+    <header class="skolace-header">
+      <div class="brand-group">
+        <div class="brand-logo">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>SkolAce Player</span>
+        </div>
+        <div class="lesson-meta">
+          <div>
+            <span id="lesson-code" class="lesson-code">SKOLACE • PLAYER</span>
+            <span id="preview-mode-pill" class="preview-mode-pill" hidden>PREVIEW TANPA AUDIO</span>
+          </div>
+          <span id="lesson-title" class="lesson-title">Memuat pelajaran...</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <select id="lesson-selector" class="lesson-selector" aria-label="Pilih materi uji"></select>
+        <div class="theme-switcher" role="group" aria-label="Pilih tema SkolAce">
+        <button type="button" class="theme-btn active" data-set-theme="light">
+          <span class="theme-swatch swatch-light"></span>Cerah
+        </button>
+        <button type="button" class="theme-btn" data-set-theme="prism">
+          <span class="theme-swatch swatch-prism"></span>Prism
+        </button>
+        <button type="button" class="theme-btn" data-set-theme="velvet">
+          <span class="theme-swatch swatch-velvet"></span>Velvet
+        </button>
+        <button type="button" class="theme-btn" data-set-theme="dark">
+          <span class="theme-swatch swatch-dark"></span>Cosmic
+        </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Isolated Scoped Player Component (V4 Unified Virtual Stage) -->
+    <main id="player-shell" class="skolace-player" data-theme="light">
+      <div class="sp-stage-viewport" id="stage-viewport">
+        <!-- LAPISAN A: Virtual Stage mutlak 1280×720 yang di-scale utuh via GPU -->
+        <div class="sp-virtual-stage" id="virtual-stage">
+          <div class="stage-dot-grid" aria-hidden="true"></div>
+          <div class="stage-atmosphere" aria-hidden="true">
+            <div class="atmos-orb atmos-orb-1"></div>
+            <div class="atmos-orb atmos-orb-2"></div>
+            <div class="atmos-stars"></div>
+          </div>
+
+          <!-- Ambient Voice Pulse (Top-right Safe Zone y: 0..64) -->
+          <div class="voice-pulse-pill" id="voice-pulse" aria-hidden="true">
+            <div class="voice-pulse-bars">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="voice-pulse-label">NARATOR</span>
+          </div>
+
+          <!-- Virtual 1280x720 SVG Canvas -->
+          <svg
+            id="lesson-svg"
+            viewBox="0 0 1280 720"
+            preserveAspectRatio="xMidYMid meet"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-label="Animasi Pembelajaran SkolAce"
+          ></svg>
+
+          <!-- Hybrid HTML Flexbox Active Content Zone (1280x720 coords: x=40..1240, y=72..585) -->
+          <div id="active-zone" class="sp-active-zone" aria-live="polite"></div>
+
+          <!-- HTML/CSS Flexbox Quiz Overlay (Fixed 1280x720 coords: left: 480px; top: 82px; width: 752px; height: 484px;) -->
+          <div id="quiz-overlay" class="quiz-overlay" aria-live="polite">
+            <div id="quiz-premise-row" class="quiz-premise-row">
+              <div class="quiz-phase-badge">KUIS KILAT</div>
+              <div class="quiz-premise-copy">
+                <div class="quiz-premise-fact"></div>
+                <div class="quiz-premise-conc"></div>
+              </div>
+            </div>
+
+            <div id="quiz-question-box" class="quiz-question-box">
+              <span id="quiz-keyword-mark" class="quiz-keyword-mark"></span>
+            </div>
+
+            <div class="quiz-options-grid">
+              <button type="button" id="quiz-opt-a" class="quiz-option-card">
+                <div class="quiz-opt-head">
+                  <span class="quiz-opt-pill">OPSI A</span>
+                  <span id="quiz-opt-a-status" class="quiz-opt-status"></span>
+                </div>
+                <div class="quiz-opt-text"></div>
+              </button>
+
+              <button type="button" id="quiz-opt-b" class="quiz-option-card">
+                <div class="quiz-opt-head">
+                  <span class="quiz-opt-pill">OPSI B</span>
+                  <span id="quiz-opt-b-status" class="quiz-opt-status"></span>
+                </div>
+                <div class="quiz-opt-text"></div>
+              </button>
+
+              <button type="button" id="quiz-opt-c" class="quiz-option-card" hidden>
+                <div class="quiz-opt-head">
+                  <span class="quiz-opt-pill">OPSI C</span>
+                  <span id="quiz-opt-c-status" class="quiz-opt-status"></span>
+                </div>
+                <div class="quiz-opt-text"></div>
+              </button>
+
+              <button type="button" id="quiz-opt-d" class="quiz-option-card" hidden>
+                <div class="quiz-opt-head">
+                  <span class="quiz-opt-pill">OPSI D</span>
+                  <span id="quiz-opt-d-status" class="quiz-opt-status"></span>
+                </div>
+                <div class="quiz-opt-text"></div>
+              </button>
+
+              <button type="button" id="quiz-opt-e" class="quiz-option-card" hidden>
+                <div class="quiz-opt-head">
+                  <span class="quiz-opt-pill">OPSI E</span>
+                  <span id="quiz-opt-e-status" class="quiz-opt-status"></span>
+                </div>
+                <div class="quiz-opt-text"></div>
+              </button>
+            </div>
+
+            <div class="quiz-footer-slot">
+              <div id="quiz-wait-bar" class="quiz-wait-bar">
+                <div id="quiz-ring-wrap" class="quiz-ring-wrap">
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <circle cx="32" cy="32" r="26" fill="var(--v-surface)" stroke="var(--v-border)" stroke-width="5"></circle>
+                    <circle id="quiz-ring-progress" cx="32" cy="32" r="26" fill="none" stroke="var(--v-accent)" stroke-width="5" stroke-linecap="round" transform="rotate(-90 32 32)"></circle>
+                  </svg>
+                  <span id="quiz-ring-num" class="quiz-ring-num">3</span>
+                </div>
+                <span id="quiz-wait-hint" class="quiz-wait-hint">Pilih jawabanmu untuk melanjutkan</span>
+                <button type="button" id="quiz-skip-btn" class="quiz-skip-btn">Lewati →</button>
+              </div>
+
+              <div id="quiz-answer-banner" class="quiz-answer-banner">
+                <div id="quiz-ans-title" class="quiz-ans-title"></div>
+                <div id="quiz-ans-sub" class="quiz-ans-sub"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAPISAN B: UI Overlay Native (TIDAK ikut scale 1280×720) -->
+        <div id="subtitle-layer" class="sp-subtitle-layer" aria-live="polite" aria-hidden="true">
+          <div id="subtitle-pill" class="sp-subtitle-pill"></div>
+        </div>
+
+        <!-- Tap Play/Pause Brief Feedback Indicator -->
+        <div id="tap-feedback" class="sp-tap-feedback" aria-hidden="true">
+          <span id="tap-feedback-icon">❚❚</span>
+        </div>
+
+        <div id="play-hero-overlay" class="sp-play-overlay" role="button" tabindex="0" aria-label="Putar pelajaran">
+          <div class="sp-play-hero-btn">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5.14v14l11-7-11-7z" />
+            </svg>
+          </div>
+          <span class="sp-play-hero-hint">Putar Pelajaran Interaktif • 60 FPS</span>
+        </div>
+
+        <div id="settings-backdrop" class="sp-settings-backdrop" aria-hidden="true" inert></div>
+
+        <div
+          id="settings-panel"
+          class="sp-settings-panel"
+          role="dialog"
+          aria-label="Pengaturan Pemutar"
+          aria-hidden="true"
+          inert
+          data-active-view="main"
+        >
+          <div class="sp-settings-header">
+            <button type="button" id="btn-settings-back" class="sp-settings-back" aria-label="Kembali ke menu utama" hidden>
+              ‹ Kembali
+            </button>
+            <span id="settings-title" class="sp-settings-title">Pengaturan</span>
+            <button type="button" id="btn-settings-close" class="sp-settings-close" aria-label="Tutup pengaturan">✕</button>
+          </div>
+
+          <div class="sp-settings-body">
+            <!-- VIEW: MAIN MENU -->
+            <div class="sp-settings-view is-active" data-view="main">
+              <button type="button" class="sp-menu-row" id="set-nav-speed">
+                <span class="sp-menu-left">
+                  <span class="sp-menu-icon" aria-hidden="true">⏱</span>
+                  <span class="sp-menu-label">Kecepatan Putar</span>
+                </span>
+                <span class="sp-menu-value">
+                  <span id="set-val-speed">1.00×</span>
+                  <span class="sp-menu-chevron" aria-hidden="true">›</span>
+                </span>
+              </button>
+
+              <button type="button" class="sp-menu-row" id="set-nav-subtitle">
+                <span class="sp-menu-left">
+                  <span class="sp-menu-icon" aria-hidden="true">CC</span>
+                  <span class="sp-menu-label">Subtitle (CC)</span>
+                </span>
+                <span class="sp-menu-value">
+                  <span id="set-val-subtitle">Aktif</span>
+                  <span class="sp-menu-chevron" aria-hidden="true">›</span>
+                </span>
+              </button>
+
+              <button type="button" class="sp-menu-row" id="set-nav-theme">
+                <span class="sp-menu-left">
+                  <span class="sp-menu-icon" aria-hidden="true">🎨</span>
+                  <span class="sp-menu-label">Tema Panggung</span>
+                </span>
+                <span class="sp-menu-value">
+                  <span id="set-swatch-theme" class="sp-inline-swatch swatch-light" aria-hidden="true"></span>
+                  <span id="set-val-theme">Cerah</span>
+                  <span class="sp-menu-chevron" aria-hidden="true">›</span>
+                </span>
+              </button>
+
+              <button type="button" class="sp-menu-row sp-menu-toggle-row" id="set-toggle-quiz" role="switch" aria-checked="true">
+                <span class="sp-menu-left">
+                  <span class="sp-menu-icon" aria-hidden="true">⚡</span>
+                  <span class="sp-menu-label">Kuis Interaktif</span>
+                </span>
+                <span class="sp-switch is-on" id="set-quiz-switch" aria-hidden="true">
+                  <span class="sp-switch-thumb"></span>
+                </span>
+              </button>
+            </div>
+
+            <!-- VIEW: SPEED SUB-MENU -->
+            <div class="sp-settings-view" data-view="speed" hidden>
+              <div class="sp-speed-stepper">
+                <button type="button" class="sp-speed-step-btn" id="btn-speed-down" aria-label="Kurangi kecepatan 0.05x">−0.05</button>
+                <button type="button" class="sp-speed-reset-btn" id="btn-speed-reset" title="Klik untuk reset ke 1.00×">1.00×</button>
+                <button type="button" class="sp-speed-step-btn" id="btn-speed-up" aria-label="Tambah kecepatan 0.05x">+0.05</button>
+              </div>
+              <input type="range" id="speed-slider" class="sp-speed-slider" min="0.50" max="2.00" step="0.05" value="1.00" aria-label="Slider kecepatan putar" />
+              <div class="sp-speed-presets">
+                <button type="button" class="sp-speed-preset" data-speed="0.75">0.75×</button>
+                <button type="button" class="sp-speed-preset active" data-speed="1">1.00×</button>
+                <button type="button" class="sp-speed-preset" data-speed="1.25">1.25×</button>
+                <button type="button" class="sp-speed-preset" data-speed="1.5">1.50×</button>
+              </div>
+            </div>
+
+            <!-- VIEW: THEME SUB-MENU -->
+            <div class="sp-settings-view" data-view="theme" hidden>
+              <div class="sp-theme-grid">
+                <button type="button" class="sp-theme-card active" data-theme-opt="light">
+                  <span class="sp-theme-dots" aria-hidden="true">
+                    <i style="background:#fdfbf7"></i>
+                    <i style="background:#ffffff"></i>
+                    <i style="background:#4f46e5"></i>
+                  </span>
+                  <span class="sp-theme-info">
+                    <span class="sp-theme-name">Cerah</span>
+                    <span class="sp-theme-desc">Kertas hangat (~98%)</span>
+                  </span>
+                  <span class="sp-theme-check" aria-hidden="true">✓</span>
+                </button>
+
+                <button type="button" class="sp-theme-card" data-theme-opt="prism">
+                  <span class="sp-theme-dots" aria-hidden="true">
+                    <i style="background:#ADC6D7"></i>
+                    <i style="background:#C2D6E4"></i>
+                    <i style="background:#1E40AF"></i>
+                  </span>
+                  <span class="sp-theme-info">
+                    <span class="sp-theme-name">Prism</span>
+                    <span class="sp-theme-desc">Sejuk teduh (~76%)</span>
+                  </span>
+                  <span class="sp-theme-check" aria-hidden="true">✓</span>
+                </button>
+
+                <button type="button" class="sp-theme-card" data-theme-opt="velvet">
+                  <span class="sp-theme-dots" aria-hidden="true">
+                    <i style="background:#5A3352"></i>
+                    <i style="background:#643B5A"></i>
+                    <i style="background:#FBD06A"></i>
+                  </span>
+                  <span class="sp-theme-info">
+                    <span class="sp-theme-name">Velvet</span>
+                    <span class="sp-theme-desc">Plum senja (~31%)</span>
+                  </span>
+                  <span class="sp-theme-check" aria-hidden="true">✓</span>
+                </button>
+
+                <button type="button" class="sp-theme-card" data-theme-opt="dark">
+                  <span class="sp-theme-dots" aria-hidden="true">
+                    <i style="background:#0b1120"></i>
+                    <i style="background:#121c35"></i>
+                    <i style="background:#38bdf8"></i>
+                  </span>
+                  <span class="sp-theme-info">
+                    <span class="sp-theme-name">Cosmic</span>
+                    <span class="sp-theme-desc">Malam fokus (~9%)</span>
+                  </span>
+                  <span class="sp-theme-check" aria-hidden="true">✓</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- VIEW: SUBTITLE CUSTOMIZATION SUB-MENU -->
+            <div class="sp-settings-view" data-view="subtitle" hidden>
+              <button type="button" class="sp-menu-row sp-menu-toggle-row" id="sub-opt-enabled" role="switch" aria-checked="true">
+                <span class="sp-menu-label">Tampilkan Subtitle</span>
+                <span class="sp-switch is-on" id="sub-enabled-switch" aria-hidden="true">
+                  <span class="sp-switch-thumb"></span>
+                </span>
+              </button>
+
+              <button type="button" class="sp-menu-row sp-menu-toggle-row" id="sub-opt-highlight" role="switch" aria-checked="true">
+                <span class="sp-menu-label">Sorot Kata Aktif</span>
+                <span class="sp-switch is-on" id="sub-highlight-switch" aria-hidden="true">
+                  <span class="sp-switch-thumb"></span>
+                </span>
+              </button>
+
+              <div class="sp-sub-group">
+                <div class="sp-sub-group-label">Ukuran Font</div>
+                <div class="sp-pill-grid cols-4">
+                  <button type="button" class="sp-opt-pill" data-sub-size="0.8">Kecil 80%</button>
+                  <button type="button" class="sp-opt-pill active" data-sub-size="1">Sedang 100%</button>
+                  <button type="button" class="sp-opt-pill" data-sub-size="1.25">Besar 125%</button>
+                  <button type="button" class="sp-opt-pill" data-sub-size="1.5">Ekstra 150%</button>
+                </div>
+              </div>
+
+              <div class="sp-sub-group">
+                <div class="sp-sub-group-label">Bentuk Font</div>
+                <div class="sp-pill-grid cols-4">
+                  <button type="button" class="sp-opt-pill active" data-sub-font="sans">Sans</button>
+                  <button type="button" class="sp-opt-pill" data-sub-font="rounded">Rounded</button>
+                  <button type="button" class="sp-opt-pill" data-sub-font="serif">Serif</button>
+                  <button type="button" class="sp-opt-pill" data-sub-font="mono">Mono</button>
+                </div>
+              </div>
+
+              <div class="sp-sub-group">
+                <div class="sp-sub-group-label">Gaya Background</div>
+                <div class="sp-pill-grid cols-2">
+                  <button type="button" class="sp-opt-pill active" data-sub-bg="dark">Kotak Gelap</button>
+                  <button type="button" class="sp-opt-pill" data-sub-bg="theme">Ikuti Tema</button>
+                  <button type="button" class="sp-opt-pill" data-sub-bg="none">Tanpa Kotak / Outline</button>
+                  <button type="button" class="sp-opt-pill" data-sub-bg="high-contrast">Kontras Tinggi</button>
+                </div>
+              </div>
+
+              <div class="sp-sub-group">
+                <div class="sp-sub-group-label">Opasitas Background</div>
+                <div class="sp-pill-grid cols-4">
+                  <button type="button" class="sp-opt-pill" data-sub-opacity="0">0%</button>
+                  <button type="button" class="sp-opt-pill" data-sub-opacity="0.4">40%</button>
+                  <button type="button" class="sp-opt-pill active" data-sub-opacity="0.75">75%</button>
+                  <button type="button" class="sp-opt-pill" data-sub-opacity="1">100%</button>
+                </div>
+              </div>
+
+              <div class="sp-sub-group">
+                <div class="sp-sub-group-label">Warna Teks</div>
+                <div class="sp-pill-grid cols-4">
+                  <button type="button" class="sp-color-pill active" data-sub-color="auto">
+                    <span class="sp-color-dot dot-auto" aria-hidden="true"></span>Otomatis
+                  </button>
+                  <button type="button" class="sp-color-pill" data-sub-color="white">
+                    <span class="sp-color-dot" style="background:#ffffff" aria-hidden="true"></span>Putih
+                  </button>
+                  <button type="button" class="sp-color-pill" data-sub-color="yellow">
+                    <span class="sp-color-dot" style="background:#fde047" aria-hidden="true"></span>Kuning
+                  </button>
+                  <button type="button" class="sp-color-pill" data-sub-color="cyan">
+                    <span class="sp-color-dot" style="background:#22d3ee" aria-hidden="true"></span>Sian
+                  </button>
+                </div>
+              </div>
+
+              <button type="button" class="sp-sub-reset-btn" id="btn-sub-reset">Reset Default</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact 2-Tier Controls Bar -->
+      <div class="sp-controls-bar" id="controls-bar">
+        <div class="sp-controls-top">
+          <div class="sp-timeline-meta">
+            <div class="chapter-pills" id="chapter-pills">
+              <button type="button" class="chapter-pill active" data-chapter="A">Konsep</button>
+              <button type="button" class="chapter-pill" data-chapter="B">Jebakan</button>
+              <button type="button" class="chapter-pill" data-chapter="C">Kuis</button>
+            </div>
+            <span class="time-readout" id="time-readout">00:00 / 02:48</span>
+          </div>
+
+          <div class="timeline-row" id="timeline-row" role="slider" aria-label="Garis waktu pelajaran" tabindex="0">
+            <div class="timeline-track" id="timeline-track">
+              <div class="timeline-fill" id="timeline-fill"></div>
+              <div class="timeline-thumb" id="timeline-thumb"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sp-controls-bottom">
+          <div class="controls-left">
+            <button type="button" class="ctrl-btn primary" id="btn-play" aria-label="Putar atau Jeda" title="Putar / Jeda (Space / K)">
+              <span id="icon-play">▶</span>
+            </button>
+            <button type="button" class="ctrl-btn" id="btn-rewind" aria-label="Mundur 5 detik" title="Mundur 5 detik (←)">-5s</button>
+            <button type="button" class="ctrl-btn" id="btn-forward" aria-label="Maju 5 detik" title="Maju 5 detik (→)">+5s</button>
+            <div class="sp-volume-wrap">
+              <button type="button" class="ctrl-btn" id="btn-mute" aria-label="Suara" title="Bisukan / Suarakan">🔊</button>
+              <input type="range" id="volume-slider" class="sp-volume-slider" min="0" max="1" step="0.05" value="1" aria-label="Volume audio" />
+            </div>
+          </div>
+
+          <div class="controls-right">
+            <button type="button" class="ctrl-btn sp-toggle-btn is-on" id="btn-cc-toggle" aria-pressed="true" title="Subtitle CC ON/OFF (C)">
+              <span class="sp-cc-badge">CC</span>
+              <span class="sp-toggle-dot" aria-hidden="true"></span>
+            </button>
+
+            <button
+              type="button"
+              class="ctrl-btn sp-settings-trigger"
+              id="btn-settings"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              aria-label="Pengaturan Pemutar"
+              title="Pengaturan (Kecepatan, Subtitle, Tema, Kuis)"
+            >
+              <span class="sp-gear-glyph" aria-hidden="true">⚙</span>
+              <span class="sp-settings-badge" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="ctrl-btn" id="btn-fullscreen" aria-label="Layar Penuh" title="Layar Penuh (F)">⛶</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Layer 2: Modern Companion Cheat Sheet Table (Generasi 2.5 Dual-Layer Web Learning) -->
+    <section id="companion-sheet-section" class="companion-card" aria-label="Tabel Referensi Pendamping" hidden>
+      <div class="companion-header">
+        <div class="companion-title-group">
+          <div class="companion-eyebrow">RINGKASAN REFERENSI CEPAT • CHEAT SHEET</div>
+          <h2 id="companion-title">Tabel Pendamping Materi</h2>
+          <p id="companion-subtitle" class="companion-subtitle">Pindai kaidah, contoh kalimat, dan jebakan UTBK dalam satu tabel terkelompok.</p>
+        </div>
+        <div id="companion-search-wrap" class="companion-search-wrap" hidden>
+          <div class="companion-search-box">
+            <svg class="companion-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="companion-search-input" class="companion-search-input" type="search" placeholder="Cari imbuhan, kata, atau aturan..." aria-label="Filter tabel pendamping" />
+          </div>
+          <span id="companion-count-badge" class="companion-count-badge">0 baris</span>
+        </div>
+      </div>
+      <div class="companion-controls-row">
+        <div id="companion-filter-bar" class="companion-filter-bar" hidden></div>
+      </div>
+      <div class="companion-table-wrap">
+        <table class="companion-table">
+          <thead id="companion-thead"></thead>
+          <tbody id="companion-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Interactive Sentence Jump Strip -->
+    <section class="transcript-card" aria-label="Navigasi Kalimat">
+      <div class="transcript-header">
+        <h2>Navigasi Kalimat (Sinkron Timeline)</h2>
+        <span class="transcript-hint">Klik kalimat mana pun untuk langsung melompat ke adegan</span>
+      </div>
+      <div class="sentence-list" id="sentence-list"></div>
+    </section>
+  </div>
+
+  <audio id="lesson-audio" preload="none"></audio>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script src="js/motion_kit.js?v=10.0"></script>
+  <script src="js/writing_kit.js?v=10.0"></script>
+  <script src="js/svg_props.js?v=10.0"></script>
+  <script src="js/templates/index.js?v=10.0"></script>
+  <script src="js/scene_engine.js?v=10.0"></script>
+  <script src="js/custom_lessons/ppu-02-01-p1.js?v=10.0"></script>
+  <script src="js/engine.js?v=10.0"></script>
+</body>
+</html>

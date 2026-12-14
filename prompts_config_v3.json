@@ -1,0 +1,478 @@
+{
+  "version": "2.5-v3",
+  "tts_locked_settings": {
+    "url": "https://aistudio.google.com/generate-speech",
+    "model_production": "gemini-3.8-flash-tts",
+    "model_phonetic_test_only": "gemini-3.8-flash-lite-tts",
+    "temperature": 0.85,
+    "daily_rpd_limit": 10,
+    "safe_daily_target_batches": 8,
+    "reset_time_wib": "15:00",
+    "style_instructions": {
+      "ID_STD": "Clear, lively, and engaging Indonesian UTBK tutor voice; crisp conversational medium pace, punchy energy on hooks and capitalized warnings, clean natural pauses between paragraphs.",
+      "LBE_BILINGUAL": "Clear, lively, and engaging Indonesian UTBK tutor voice with natural fluent English pronunciation for quoted terms; crisp conversational medium pace, punchy energy on hooks and capitalized warnings, clean natural pauses between paragraphs."
+    }
+  },
+  "voice_assignment": {
+    "Varo": ["PU", "PK", "PM"],
+    "Sulafat": ["PPU", "PBM", "LBI", "LBE"]
+  },
+  "max_batch_word_max": 1380,
+  "depth_tiers": {
+    "RINGKAS": {
+      "word_min": 420,
+      "word_max": 540,
+      "description": "Sub-bab tunggal atau sempit yang tajam dan padat tanpa basa-basi."
+    },
+    "STANDAR": {
+      "word_min": 520,
+      "word_max": 660,
+      "description": "Kedalaman standar untuk mayoritas episode."
+    },
+    "MENDALAM": {
+      "word_min": 620,
+      "word_max": 750,
+      "description": "Episode analitis, tracing algoritma, atau wacana multi-aspek yang padat."
+    }
+  },
+  "pacing_profiles": {
+    "A": {
+      "label": "Profil A (Verbal, Logika, Kebahasaan & Literasi)",
+      "chapter_word_guidance_pct": {
+        "1": [18, 22],
+        "2": [32, 38],
+        "3": [24, 28],
+        "4": [18, 22]
+      },
+      "guidance_note": "Persentase per babak bersifat panduan lunak (soft guidance); kedalaman Babak 2 & Babak 3 bebas diperluas selama total kata masuk [word_min, word_max]."
+    },
+    "B": {
+      "label": "Profil B (Kuantitatif, Matematika, Geometri & Data)",
+      "chapter_word_guidance_pct": {
+        "1": [16, 22],
+        "2": [34, 42],
+        "3": [22, 28],
+        "4": [16, 20]
+      },
+      "guidance_note": "Persentase per babak bersifat panduan lunak (soft guidance); Babak 2 wajib minimal 2 blok step dan boleh 1 contoh mendalam atau 2 contoh kontras selama total kata masuk [word_min, word_max]."
+    }
+  },
+  "block_roles": [
+    "hook",
+    "subconcept",
+    "setup",
+    "step",
+    "wrong_example",
+    "right_example",
+    "chapter_end",
+    "quiz_premise",
+    "quiz_option",
+    "quiz_pause_cue",
+    "quiz_reveal",
+    "memory_anchor"
+  ],
+  "quiz_formats": ["VERBAL_2OPT", "PQ_4OPT", "DS_5OPT"],
+  "standard_quiz_options": {
+    "PQ_4OPT": {
+      "label": "Perbandingan Kuantitas P vs Q (4 Opsi Baku UTBK)",
+      "screen_options": {
+        "A": "Kuantitas P lebih besar daripada Q (P > Q)",
+        "B": "Kuantitas Q lebih besar daripada P (Q > P)",
+        "C": "Kuantitas P sama dengan Q (P = Q)",
+        "D": "Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas"
+      },
+      "tts_options": {
+        "A": "pe lebih besar dari ki",
+        "B": "ki lebih besar dari pe",
+        "C": "pe sama dengan ki",
+        "D": "informasi tidak cukup"
+      }
+    },
+    "DS_5OPT": {
+      "label": "Kecukupan Data / Data Sufficiency (5 Opsi Baku UTBK Asli)",
+      "screen_options": {
+        "A": "Pernyataan (1) SAJA cukup, (2) saja tidak cukup",
+        "B": "Pernyataan (2) SAJA cukup, (1) saja tidak cukup",
+        "C": "DUA pernyataan BERSAMA-SAMA cukup, satu saja tidak cukup",
+        "D": "Pernyataan (1) SAJA cukup ATAU pernyataan (2) SAJA cukup",
+        "E": "Pernyataan (1) dan (2) TIDAK CUKUP"
+      },
+      "tts_options": {
+        "A": "pernyataan satu saja cukup",
+        "B": "pernyataan dua saja cukup",
+        "C": "keduanya bersama-sama cukup",
+        "D": "pernyataan satu saja cukup atau pernyataan dua saja cukup",
+        "E": "keduanya tidak cukup"
+      },
+      "tts_spoken_sequence": "Opsi A: pernyataan satu saja cukup. Opsi B: pernyataan dua saja cukup. Opsi C: keduanya bersama-sama cukup. Opsi D: pernyataan satu saja cukup atau pernyataan dua saja cukup. Opsi E: keduanya tidak cukup."
+    }
+  },
+  "companion_table_limits": {
+    "default": {
+      "min_rows": 6,
+      "max_rows": 20
+    },
+    "TABLE_KATA_BAKU": {
+      "min_rows": 60,
+      "max_rows": 100,
+      "required_columns": ["Tidak Baku", "Baku", "Pola / Alasan"],
+      "grouping_patterns": [
+        "vokal i/e",
+        "f/v/p",
+        "serapan Arab",
+        "serapan Inggris/Belanda",
+        "gugus konsonan",
+        "ejaan gabungan"
+      ]
+    }
+  },
+  "teaching_modes": {
+    "POLA_A_DEEP_DIVE": {
+      "label": "Pola A — First Principle Deep Dive",
+      "target_types": ["T01", "T03", "T04", "T06", "T07_NON_CATALOG", "T08_NON_CATALOG"],
+      "pedagogical_focus": "Kupas 1 prinsip dasar (first principle) sampai akar + bedah 1 contoh inti secara tenang dan tuntas hingga verifikasi akhir.",
+      "audio_rule": "Dilarang melompat ke banyak kasus dangkal; fokus 1 contoh inti (atau 2 contoh kontras singkat jika esensial) dengan angka ramah otak.",
+      "require_diagnostic_tool": false
+    },
+    "POLA_B_RULE_MATRIX": {
+      "label": "Pola B — Sistem Uji Cepat & Multi-Defect Surgery (Dual-Layer Katalog)",
+      "target_subbabs": ["ppu-02-01*", "pbm-01-01*", "pbm-01-02*", "pbm-01-03", "pbm-02-*", "pbm-03-*", "pbm-04-01*", "ppu-01-02*", "ppu-01-04", "ppu-02-02*", "pu-02-02*"],
+      "pedagogical_focus": "Video WAJIB mengajarkan sistem pola, tes uji cepat 3 detik (tes kelas kata, parafrasa, substitusi), serta bedah kalimat multi-cacat (Multi-Defect Surgery).",
+      "audio_rule": "DILARANG KERAS membacakan daftar panjang hafalan mentah (mis. daftar puluhan kata baku atau seluruh rincian afiks) di audio TTS! Daftar referensi lengkap ditaruh di companion_reference_table pada halaman web di bawah video.",
+      "require_diagnostic_tool": false
+    },
+    "POLA_C_LIVE_TRACE": {
+      "label": "Pola C — Live State Trace & Pemodelan Formulate-Employ-Interpret",
+      "target_types": ["T02", "T05"],
+      "pedagogical_focus": "T02 wajib melacak perubahan state/slot/variabel langkah demi langkah secara eksplisit; T05 wajib memakai alur Formulate (terjemahkan cerita ke model) -> Employ (hitung bersih) -> Interpret (uji kewajaran konteks nyata).",
+      "audio_rule": "Setiap langkah wajib menyebut state antara atau transformasi variabel secara lisan tanpa angka digit.",
+      "require_diagnostic_tool": false
+    },
+    "POLA_D_DIAGNOSTIC_TOOL": {
+      "label": "Pola D — Wacana Berbasis Alat Bedah Khas (Diagnostic Tool)",
+      "target_types": ["T09", "T10"],
+      "pedagogical_focus": "Setiap episode LBI/PPU/PBM/LBE wajib mengunci satu `diagnostic_tool_name` yang unik dan relevan (mis. Detektor Pronomina, Teleskop Ide Pokok, Radar Tone & Hedging, Filter Extreme Wording) agar pendekatan bedah wacana tidak monoton.",
+      "audio_rule": "Gunakan cuplikan singkat 1-2 kalimat yang tajam; dilarang membacakan paragraf panjang secara datar.",
+      "require_diagnostic_tool": true
+    }
+  },
+  "companion_sheet_catalog": {
+    "NONE": "Tanpa tabel pendamping (video berdiri penuh)",
+    "TABLE_IMBUHAN": "Tabel Peta Afiksasi, Peluluhan K-P-T-S, & Makna Imbuhan (wajib untuk ppu-02-01*)",
+    "TABLE_KATA_BAKU": "Tabel Kata Baku vs Tidak Baku & Penyerapan EYD V (wajib untuk pbm-01-03)",
+    "TABLE_EYD_EJAAN": "Tabel Kaidah Huruf Kapital, Miring, Preposisi, Partikel, & Bilangan EYD V",
+    "TABLE_TANDA_BACA": "Tabel Kaidah Koma, Titik Koma, Titik Dua, Hubung, Pisah, & Petik",
+    "TABLE_KONJUNGSI_PREPOSISI": "Tabel Matriks Konjungsi Intrakalimat, Antarkalimat, Korelatif, & Preposisi Baku",
+    "TABLE_POLA_KALIMAT_MAKNA": "Tabel Uji Pola S-P-O-K-Pel, Relasi Makna, & Koreksi Cacat Kalimat",
+    "TABLE_LOGIKA_SKALA": "Tabel Ekuivalensi, De Morgan, Kuantor, Kausalitas, & Skala Kepastian PU",
+    "TABLE_RUMUS_PK_GEO": "Tabel Rumus Inti, Identitas Aljabar, Transformasi, & Teorema Geometri PK",
+    "TABLE_RUMUS_PM_DATA": "Tabel Model Aritmetika Sosial, Laju, Optimasi, & Statistika Data PM/PK",
+    "TABLE_LBI_RELASI": "Tabel Alat Bedah Kohesi, Kredibilitas Bukti, & Hubungan Paragraf/Teks LBI/PPU/PBM",
+    "TABLE_LBE_TONE_VOCAB": "Tabel Tone/Attitude Markers, Pragmatic Modals, & Academic Collocations LBE"
+  },
+  "all_caps_emphasis_words": ["PASTI", "SEMUA", "BUKAN", "TIDAK", "HANYA", "WAJIB", "DILARANG", "SALAH", "BENAR"],
+  "pacing_matrix": {
+    "A": {
+      "atempo": 0.90,
+      "bgm_base_db": -26.0,
+      "bgm_swell_db": -23.0,
+      "bgm_fade_sec": 0.6,
+      "quiz_pause_sec": 4.5,
+      "pauses": {
+        "default": 0.95,
+        "sentence": 0.95,
+        "hook_to_subconcept": 1.85,
+        "subconcept_to_subconcept": 1.85,
+        "subconcept_to_setup": 1.85,
+        "subconcept_to_chapter_end": 1.45,
+        "setup_to_step": 1.45,
+        "step_to_step": 1.45,
+        "step_to_chapter_end": 1.45,
+        "wrong_to_right": 1.50,
+        "right_to_wrong": 1.45,
+        "chapter_end": 2.90,
+        "quiz_premise_to_option": 1.15,
+        "quiz_option_to_option": 1.15,
+        "quiz_option": 1.15,
+        "quiz_premise_to_cue": 1.15,
+        "quiz_reveal_to_anchor": 1.35,
+        "memory_anchor": 1.35
+      },
+      "transition_rules": [
+        {"from_role": "hook", "to_role": "subconcept", "pause_key": "hook_to_subconcept"},
+        {"from_role": "subconcept", "to_role": "subconcept", "pause_key": "subconcept_to_subconcept"},
+        {"from_role": "subconcept", "to_role": "setup", "pause_key": "subconcept_to_setup"},
+        {"from_role": "subconcept", "to_role": "chapter_end", "pause_key": "subconcept_to_chapter_end"},
+        {"from_role": "setup", "to_role": "step", "pause_key": "setup_to_step"},
+        {"from_role": "step", "to_role": "step", "pause_key": "step_to_step"},
+        {"from_role": "step", "to_role": "chapter_end", "pause_key": "step_to_chapter_end"},
+        {"from_role": "wrong_example", "to_role": "right_example", "pause_key": "wrong_to_right"},
+        {"from_role": "right_example", "to_role": "wrong_example", "pause_key": "right_to_wrong"},
+        {"from_role": "chapter_end", "to_role": "*", "pause_key": "chapter_end"},
+        {"from_role": "quiz_premise", "to_role": "quiz_option", "pause_key": "quiz_premise_to_option"},
+        {"from_role": "quiz_premise", "to_role": "quiz_pause_cue", "pause_key": "quiz_premise_to_cue"},
+        {"from_role": "quiz_option", "to_role": "quiz_option", "pause_key": "quiz_option_to_option"},
+        {"from_role": "quiz_pause_cue", "to_role": "quiz_reveal", "inject": "quiz_pause"},
+        {"from_role": "*", "to_role": "memory_anchor", "pause_key": "memory_anchor"}
+      ]
+    },
+    "B": {
+      "atempo": 0.90,
+      "bgm_base_db": -26.0,
+      "bgm_swell_db": -23.0,
+      "bgm_fade_sec": 0.6,
+      "quiz_pause_sec": 5.0,
+      "pauses": {
+        "default": 1.05,
+        "sentence": 1.05,
+        "hook_to_subconcept": 2.00,
+        "subconcept_to_subconcept": 2.00,
+        "subconcept_to_setup": 2.00,
+        "subconcept_to_chapter_end": 1.60,
+        "setup_to_step": 1.65,
+        "step_to_step": 1.75,
+        "step_to_chapter_end": 1.60,
+        "wrong_to_right": 1.65,
+        "right_to_wrong": 1.55,
+        "chapter_end": 3.20,
+        "quiz_premise_to_option": 1.25,
+        "quiz_option_to_option": 1.25,
+        "quiz_option": 1.25,
+        "quiz_premise_to_cue": 1.25,
+        "quiz_reveal_to_anchor": 1.50,
+        "memory_anchor": 1.50
+      },
+      "transition_rules": [
+        {"from_role": "hook", "to_role": "subconcept", "pause_key": "hook_to_subconcept"},
+        {"from_role": "subconcept", "to_role": "subconcept", "pause_key": "subconcept_to_subconcept"},
+        {"from_role": "subconcept", "to_role": "setup", "pause_key": "subconcept_to_setup"},
+        {"from_role": "subconcept", "to_role": "chapter_end", "pause_key": "subconcept_to_chapter_end"},
+        {"from_role": "setup", "to_role": "step", "pause_key": "setup_to_step"},
+        {"from_role": "step", "to_role": "step", "pause_key": "step_to_step"},
+        {"from_role": "step", "to_role": "chapter_end", "pause_key": "step_to_chapter_end"},
+        {"from_role": "wrong_example", "to_role": "right_example", "pause_key": "wrong_to_right"},
+        {"from_role": "right_example", "to_role": "wrong_example", "pause_key": "right_to_wrong"},
+        {"from_role": "chapter_end", "to_role": "*", "pause_key": "chapter_end"},
+        {"from_role": "quiz_premise", "to_role": "quiz_option", "pause_key": "quiz_premise_to_option"},
+        {"from_role": "quiz_premise", "to_role": "quiz_pause_cue", "pause_key": "quiz_premise_to_cue"},
+        {"from_role": "quiz_option", "to_role": "quiz_option", "pause_key": "quiz_option_to_option"},
+        {"from_role": "quiz_pause_cue", "to_role": "quiz_reveal", "inject": "quiz_pause"},
+        {"from_role": "*", "to_role": "memory_anchor", "pause_key": "memory_anchor"}
+      ]
+    }
+  },
+  "visual_catalog": {
+    "content_components": [
+      "story_flow",
+      "bridge_diagram",
+      "venn_logic",
+      "scale_line",
+      "balance_scale",
+      "flowchart_tracer",
+      "slot_simulator",
+      "katex_stepper",
+      "cartesian_plot",
+      "geometry_canvas",
+      "split_story_math",
+      "data_chart",
+      "syntax_blocks",
+      "sentence_compare",
+      "text_highlight"
+    ],
+    "structural_components": [
+      "chapter_stinger",
+      "quiz_split",
+      "end_card"
+    ],
+    "variants": {
+      "data_chart": ["bar", "line", "table"],
+      "sentence_compare": ["contrast", "proofread_lens"],
+      "text_highlight": ["excerpt", "paired", "forum_thread", "tone_meter"],
+      "quiz_split": ["2opt", "pq_4opt", "ds_5opt"]
+    },
+    "geometry_presets": [
+      "right_triangle",
+      "circle_tangent",
+      "cube_3d",
+      "prism_3d",
+      "pyramid_3d",
+      "similar_triangles"
+    ],
+    "katex_max_visible_rows": 3,
+    "render_stack": "100% Vanilla HTML Flex + Inline SVG Lucide (NOL lucide-react)"
+  },
+  "type_blueprints": {
+    "T01": {
+      "label": "Logika Formal & Argumen",
+      "pacing_profile": "A",
+      "default_voice": "Varo",
+      "style_key": "ID_STD",
+      "default_quiz_format": "VERBAL_2OPT",
+      "preferred_visuals": ["story_flow", "bridge_diagram", "venn_logic", "scale_line"],
+      "babak_1": "Buka dengan kasus nyata sehari-hari agar intuisi logika terasa hidup, lalu petakan kerangka syarat sah atau rantai premis secara spasial (lingkaran populasi, jembatan asumsi, atau garis kepastian).",
+      "babak_2": "Bedah satu sampai dua contoh argumen singkat langkah demi langkah: pisahkan premis fakta dari kesimpulan, lalu tunjukkan bagaimana jembatan logika menghubungkan atau mematahkan argumen.",
+      "babak_3": "Tampilkan pasangan kontras wrong_example vs right_example (misalnya jebakan membalik implikasi, kuantor mutlak PASTI/SEMUA, atau korelasi dianggap kausalitas) dengan 1-2 kata penekanan HURUF KAPITAL.",
+      "babak_4": "Sajikan kuis penalaran verbal 2 opsi (VERBAL_2OPT) yang bisa dievaluasi di kepala selama jeda berpikir, ungkap jawaban beserta alasannya, lalu tutup dengan 1 kalimat jangkar memori tanpa nama brand."
+    },
+    "T02": {
+      "label": "Algoritmik & Puzzle",
+      "pacing_profile": "B",
+      "default_voice": "Varo",
+      "style_key": "ID_STD",
+      "default_quiz_format": "VERBAL_2OPT",
+      "preferred_visuals": ["slot_simulator", "flowchart_tracer", "syntax_blocks"],
+      "babak_1": "Bangun intuisi mekanisme puzzle atau algoritma (urutan kursi, penelusuran diagram alir, atau kode bahasa buatan) dengan menyorot aturan kunci dan titik jangkar paling ketat.",
+      "babak_2": "Bedah 1 contoh inti secara tenang dan tuntas sampai akar (minimal 2 blok step) dengan data/angka ramah otak, atau 2 contoh kontras bila topiknya memang membandingkan dua kasus.",
+      "babak_3": "Pasangkan wrong_example vs right_example untuk kesalahan khas seperti lupa memperbarui nilai variabel loop, melanggar syarat tidak berdampingan, atau membalik urutan penjelas kode, disertai kata KAPITAL.",
+      "babak_4": "Berikan kuis jejak cepat 1 langkah penentu (VERBAL_2OPT), beri jeda berpikir, jelaskan langkah penentu jawabannya, dan tutup dengan 1 kalimat jangkar memori bebas nama brand."
+    },
+    "T03": {
+      "label": "Aljabar, Bilangan & Kombinatorika",
+      "pacing_profile": "B",
+      "default_voice": "Varo",
+      "style_key": "ID_STD",
+      "default_quiz_format": "PQ_4OPT",
+      "preferred_visuals": ["katex_stepper", "cartesian_plot", "slot_simulator", "balance_scale", "venn_logic"],
+      "babak_1": "Mulai dengan intuisi pola atau alasan strategis di balik konsep aljabar/bilangan/kombinatorika tanpa membaca rumus panjang, jelaskan kapan teknik tersebut dipilih.",
+      "babak_2": "Bedah 1 Worked Example inti secara tenang dan tuntas sampai akar (minimal 2 blok step) dengan angka ramah otak, atau 2 contoh kontras singkat bila topiknya membandingkan dua kasus. Eja semua variabel dan simbol secara lisan.",
+      "babak_3": "Bandingkan wrong_example vs right_example (misal lupa syarat penyebut TIDAK boleh nol, kuadrat nilai negatif, atau salah membedakan permutasi dan kombinasi) dengan 1-2 kata penekanan HURUF KAPITAL.",
+      "babak_4": "Gunakan format kuis PQ_4OPT atau DS_5OPT (estimasi cepat, perbandingan P vs Q, atau kecukupan pernyataan satu dan dua tanpa hitungan panjang), beri jeda, ungkap jawaban, lalu tutup 1 kalimat jangkar memori."
+    },
+    "T04": {
+      "label": "Geometri & Pengukuran",
+      "pacing_profile": "B",
+      "default_voice": "Varo",
+      "style_key": "ID_STD",
+      "default_quiz_format": "PQ_4OPT",
+      "preferred_visuals": ["geometry_canvas", "cartesian_plot", "katex_stepper"],
+      "babak_1": "Bangun intuisi visual bangun datar, bangun ruang, atau koordinat dengan mengarahkan pendengar melihat unsur kunci pada preset diagram di layar (sudut siku-siku, garis singgung, tinggi sejajar).",
+      "babak_2": "Bedah 1 Worked Example inti secara tenang dan tuntas sampai akar (minimal 2 blok step) dengan angka ramah otak seperti tripel Pythagoras bersih, atau 2 contoh kontras bila memang membandingkan dua sifat bangun.",
+      "babak_3": "Sorot kontras wrong_example vs right_example (seperti memakai skala panjang langsung untuk perbandingan luas/volume, atau tertukar gradien tegak lurus) memakai kata penekanan HURUF KAPITAL.",
+      "babak_4": "Sajikan kuis estimasi atau perbandingan P dan Q / Kecukupan Data (PQ_4OPT atau DS_5OPT) berbasis sifat geometri, ungkap jawaban, lalu tutup 1 kalimat jangkar memori bebas brand."
+    },
+    "T05": {
+      "label": "Pemodelan Matematika Nyata",
+      "pacing_profile": "B",
+      "default_voice": "Varo",
+      "style_key": "ID_STD",
+      "default_quiz_format": "DS_5OPT",
+      "preferred_visuals": ["split_story_math", "balance_scale", "katex_stepper", "cartesian_plot"],
+      "babak_1": "Terjemahkan situasi dunia nyata (diskon bertingkat, bunga, kecepatan berpapasan, optimasi anggaran) menjadi model hubungan sebab-akibat matematis yang sederhana sebelum menyentuh hitungan.",
+      "babak_2": "Bedah 1 Worked Example inti secara tenang dan tuntas sampai akar (minimal 2 blok step) dengan angka bulat ramah otak, atau 2 contoh kontras singkat bila topiknya membandingkan dua skenario model.",
+      "babak_3": "Kontraskan wrong_example vs right_example (misal menjumlahkan persentase diskon bertingkat secara langsung, salah konversi satuan menit ke jam, atau lupa syarat bilangan bulat) dengan kata KAPITAL.",
+      "babak_4": "Berikan kuis DS_5OPT atau PQ_4OPT berfokus pada logika pemodelan atau kecukupan informasi, ungkap jawaban tuntas, dan tutup dengan 1 kalimat jangkar memori bebas brand."
+    },
+    "T06": {
+      "label": "Data, Grafik & Statistika",
+      "pacing_profile": "B",
+      "default_voice": "Varo",
+      "style_key": "ID_STD",
+      "default_quiz_format": "PQ_4OPT",
+      "preferred_visuals": ["data_chart", "scale_line", "katex_stepper"],
+      "babak_1": "Perkenalkan cara membaca sinyal utama pada tabel, grafik, atau sebaran data (pusat vs sebaran, sumbu, bobot kelompok) tanpa tenggelam dalam angka mentah.",
+      "babak_2": "Bedah 1 Worked Example inti secara tenang dan tuntas sampai akar (minimal 2 blok step) dengan angka kecil ramah otak, atau 2 contoh kontras bila topiknya membandingkan dua representasi data.",
+      "babak_3": "Bandingkan wrong_example vs right_example (misal terkecoh tinggi batang pada dua sumbu berbeda, rata-rata gabungan tanpa bobot jumlah, atau mengira median berubah oleh pencilan) memakai kata KAPITAL.",
+      "babak_4": "Tutup dengan kuis PQ_4OPT/VERBAL_2OPT berbasis interpretasi cepat grafik atau perbandingan dua besaran statistik, beri jeda, jelaskan jawaban, dan akhiri 1 kalimat jangkar memori."
+    },
+    "T07": {
+      "label": "Pola Kata & Sintaksis",
+      "pacing_profile": "A",
+      "default_voice": "Sulafat",
+      "style_key": "ID_STD",
+      "default_quiz_format": "VERBAL_2OPT",
+      "preferred_visuals": ["syntax_blocks", "sentence_compare", "text_highlight"],
+      "babak_1": "Jelaskan fungsi makna, imbuhan, frasa, atau struktur S-P-O-K-Pel menggunakan analogi peran kata yang mudah dibayangkan telinga.",
+      "babak_2": "Bedah satu sampai dua contoh kalimat ringkas dengan menguji perpindahan fungsi, peluluhan fonem, atau pemenggalan batas frasa secara jelas.",
+      "babak_3": "Pasangkan wrong_example vs right_example yang kontras (misalnya tertukar objek dan pelengkap, kalimat tanpa subjek karena preposisi, atau makna imbuhan keliru) dengan 1-2 kata KAPITAL.",
+      "babak_4": "Sajikan kuis VERBAL_2OPT dengan dua opsi kalimat pendek yang kontras di telinga dan layar, ungkap alasan gramatikalnya, lalu tutup dengan 1 kalimat jangkar memori bebas brand."
+    },
+    "T08": {
+      "label": "EYD V & Penyuntingan",
+      "pacing_profile": "A",
+      "default_voice": "Sulafat",
+      "style_key": "ID_STD",
+      "default_quiz_format": "VERBAL_2OPT",
+      "preferred_visuals": ["sentence_compare", "text_highlight", "syntax_blocks"],
+      "babak_1": "Buka dengan kasus salah tulis yang sering muncul di kehidupan sehari-hari dan arahkan perhatian penonton ke detail visual di layar (kapital, tanda baca, spasi preposisi, atau serapan EYD V).",
+      "babak_2": "Bedah satu sampai dua contoh penyuntingan secara runtut; sebutkan huruf atau posisi tanda baca pembedanya secara eksplisit karena ejaan visual tidak terdengar oleh telinga saja.",
+      "babak_3": "Tampilkan pasangan kontras wrong_example vs right_example (seperti koma sebelum kata bahwa, konjungsi ganda meskipun-tetapi, atau salah gabung kata depan) disertai 1-2 kata KAPITAL.",
+      "babak_4": "Berikan kuis penyuntingan 2 opsi singkat (VERBAL_2OPT) yang membandingkan penulisan di layar, ungkap alasan kaidah EYD V-nya, lalu akhiri 1 kalimat jangkar memori."
+    },
+    "T09": {
+      "label": "Bedah Wacana & LBI",
+      "pacing_profile": "A",
+      "default_voice": "Sulafat",
+      "style_key": "ID_STD",
+      "default_quiz_format": "VERBAL_2OPT",
+      "preferred_visuals": ["text_highlight", "story_flow", "sentence_compare"],
+      "babak_1": "Ajarkan kerangka memindai struktur paragraf, ide pokok, kohesi, kredibilitas bukti, atau penokohan sastra tanpa membacakan paragraf panjang secara monoton.",
+      "babak_2": "Bedah satu sampai dua cuplikan singkat (1-2 kalimat) untuk menunjukkan cara melacak kata rujukan, memisahkan fakta empiris dari opini, atau membuktikan konflik tokoh.",
+      "babak_3": "Kontraskan wrong_example vs right_example (misalnya jebakan opsi terlalu luas/sempit, kecocokan kata permukaan, atau klaim moral klise di luar bukti kutipan) memakai kata KAPITAL.",
+      "babak_4": "Sajikan kuis mikro-wacana 2 opsi (VERBAL_2OPT) berbasis 1-2 kalimat kutipan singkat, ungkap bukti pendukung di teks, lalu tutup dengan 1 kalimat jangkar memori."
+    },
+    "T10": {
+      "label": "Literasi Bahasa Inggris",
+      "pacing_profile": "A",
+      "default_voice": "Sulafat",
+      "style_key": "LBE_BILINGUAL",
+      "default_quiz_format": "VERBAL_2OPT",
+      "preferred_visuals": ["text_highlight", "sentence_compare", "story_flow"],
+      "babak_1": "Gunakan Bahasa Indonesia sebagai bahasa pengantar utama, sementara istilah kunci dan kutipan soal tetap ditulis dalam Bahasa Inggris asli (tidak dieja fonetik). Jelaskan strategi membaca topik, purpose, atau nada penulis.",
+      "babak_2": "Bedah satu sampai dua kutipan pendek Bahasa Inggris (maksimal 1-2 kalimat per kutipan, akhiri setiap blok dengan kalimat Bahasa Indonesia yang natural) untuk menunjukkan cara memetakan klausa inti atau sikap commenter.",
+      "babak_3": "Kontraskan wrong_example vs right_example untuk distractor khas LBE (extreme wording, word-matching trap, false scope) dengan 1-2 kata penekanan HURUF KAPITAL serta tanda baca kutipan Inggris yang benar.",
+      "babak_4": "Sajikan kuis VERBAL_2OPT berisi 1-2 kalimat kutipan Bahasa Inggris singkat dan pertanyaan Bahasa Indonesia, ungkap jawaban serta alasannya, lalu tutup dengan 1 kalimat jangkar memori berbahasa Indonesia."
+    }
+  },
+  "linter_rules": {
+    "forbidden_regex": [
+      {
+        "name": "raw_digits",
+        "pattern": "\\d",
+        "message": "Dilarang angka digit (0-9) di teks TTS; wajib dieja dengan kata."
+      },
+      {
+        "name": "raw_math_or_md_symbols",
+        "pattern": "[%=+/*^#\\[\\]&—_~`<>]",
+        "message": "Dilarang simbol mentah, tag HTML/jeda, atau format markdown di teks TTS."
+      },
+      {
+        "name": "markdown_emphasis",
+        "pattern": "\\*\\*|\\*[^*\\s]",
+        "message": "Dilarang format penekanan markdown (*teks* / **teks**) di teks TTS."
+      },
+      {
+        "name": "brand_in_body_script",
+        "pattern": "(?i)\\b(skolace|skoles|skol-eis|skol\\s+ace|skolace\\.my\\.id)\\b",
+        "message": "Dilarang menyebut nama brand di naskah Generasi 2.5!"
+      },
+      {
+        "name": "dangling_transition",
+        "pattern": "(?i)(sub-?bab\\s+(pertama|kedua|ketiga|berikutnya|sebelumnya)|materi\\s+(sebelumnya|tadi)|kembali\\s+ke\\s+kasus\\s+awal|dari\\s+konsep\\s+(itu|tadi))",
+        "message": "Terdeteksi rujukan menggantung (dangling reference)."
+      },
+      {
+        "name": "raw_math_abbrev",
+        "pattern": "(?:\\b(?:sin|cos|tan|kWh|SPLDV|SPLTV|PB1|S-P-O-K)\\b|\\b[fg]\\(x\\)(?!\\w))",
+        "message": "Notasi/singkatan mentah wajib dieja fonetik lisan."
+      },
+      {
+        "name": "ai_cliche_phrases",
+        "pattern": "(?i)(pernahkah\\s+kamu\\s+bertanya-?tanya|di\\s+era\\s+modern|mari\\s+kita\\s+selami|\\bpeserta\\s+didik\\b|terjebak\\s+makna\\s+permukaan|bukan\\s+rahasia\\s+lagi|tak\\s+dapat\\s+dipungkiri|membuka\\s+tabir)",
+        "message": "Terdeteksi frasa klise AI/robot; gunakan bahasa tutor UTBK yang natural dan langsung ke inti."
+      }
+    ],
+    "ai_cliche_phrases": [
+      "Pernahkah kamu bertanya-tanya",
+      "Di era modern",
+      "Mari kita selami",
+      "peserta didik",
+      "terjebak makna permukaan",
+      "bukan rahasia lagi",
+      "tak dapat dipungkiri",
+      "membuka tabir"
+    ],
+    "quiz_trigger_phrase": "di layar sekarang.",
+    "quiz_answer_prefix": "Jawabannya adalah",
+    "max_words_per_sentence_warning": 24
+  }
+}
