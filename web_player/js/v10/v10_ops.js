@@ -208,13 +208,36 @@
     recordWriteCue(opCtx, cue, target, firstClipAt, { items: built.length });
   }
 
+  function drawTargetStrokes(opCtx, el, startAt, dur, ease, customLen, childStag) {
+    const tag = (el.tagName || "").toLowerCase();
+    if (tag === "g" || tag === "svg") {
+      let drawables = Array.from(el.querySelectorAll(".sp-v10-draw"));
+      if (drawables.length === 0) {
+        drawables = Array.from(el.querySelectorAll("path, line, circle, rect, polyline, polygon")).filter((n) => {
+          const s = n.getAttribute("stroke");
+          return Boolean(s && s !== "none");
+        });
+      }
+      if (drawables.length > 0) {
+        const step = Number(childStag ?? Math.min(0.08, dur / Math.max(2, drawables.length * 2)));
+        const childDur = Math.max(0.2, dur - step * Math.max(0, drawables.length - 1));
+        drawables.forEach((child, cIdx) => {
+          opCtx.WK.drawSvgStroke(opCtx.masterTl, child, startAt + cIdx * step, childDur, ease, customLen);
+        });
+        return;
+      }
+    }
+    opCtx.WK.drawSvgStroke(opCtx.masterTl, el, startAt, dur, ease, customLen);
+  }
+
   function opDrawSvgStroke(opCtx, cue, tStart, tEnd) {
     const targets = resolveTargetsWithDiag(opCtx, cue.targets || cue.target, cue, tStart);
     const dur = Number(cue.duration ?? (tEnd && tEnd > tStart ? Math.max(0.25, Math.min(1.2, tEnd - tStart)) : 0.5));
     const stag = Number(cue.stagger ?? 0);
+    const ease = cue.ease || "power2.out";
     targets.forEach((el, idx) => {
       ensureAncestorsVisible(opCtx, el, tStart);
-      opCtx.WK.drawSvgStroke(opCtx.masterTl, el, tStart + idx * stag, dur, cue.ease || "power2.out", cue.custom_len || null);
+      drawTargetStrokes(opCtx, el, tStart + idx * stag, dur, ease, cue.custom_len || null, cue.child_stagger);
     });
   }
 
@@ -260,6 +283,13 @@
       tone: cue.tone, dimOpacity: cue.dim_opacity ?? 0.35,
       scale: cue.scale ?? (isSvg ? 1.05 : 1), keep: cue.keep, glow: cue.glow,
     });
+    if (isSvg && cue.glow !== false) {
+      const spotCol = cue.tone === "correct" ? "var(--v-correct)" : cue.tone === "danger" ? "var(--v-danger)" : "var(--v-accent)";
+      opCtx.masterTl.to(target, { filter: `drop-shadow(0 0 8px ${spotCol})`, duration: 0.24, ease: "power2.out" }, tStart);
+      if (tEnd !== null && tEnd > tStart + 0.3 && !cue.keep) {
+        opCtx.masterTl.to(target, { filter: "none", duration: 0.25, ease: "power2.inOut" }, tEnd);
+      }
+    }
     if (cue.text_target && cue.on_spot_text !== undefined) {
       const txtEl = resolveOne(opCtx, cue.text_target);
       if (!txtEl) recordMissing(opCtx, cue, cue.text_target, tStart);
@@ -488,8 +518,12 @@
 
     const ring = resolveOne(opCtx, cue.ring_target || "crest-ring");
     const tick = resolveOne(opCtx, cue.tick_target || "crest-tick");
-    if (ring) WK.drawSvgStroke(masterTl, ring, tStart + 0.05, 0.55);
-    if (tick) WK.drawSvgStroke(masterTl, tick, tStart + 0.35, 0.42);
+    if (ring) drawTargetStrokes(opCtx, ring, tStart + 0.05, 0.55, "power2.out", null);
+    if (tick) drawTargetStrokes(opCtx, tick, tStart + 0.35, 0.42, "power2.out", null);
+    if (!ring && !tick) {
+      const propSvg = resolveOne(opCtx, cue.prop_target || "anchor-svg") || resolveOne(opCtx, "anchor-wrap-svg");
+      if (propSvg) drawTargetStrokes(opCtx, propSvg, tStart + 0.05, 0.75, "power2.out", null, 0.06);
+    }
 
     const btn = resolveOne(opCtx, cue.replay_target || "end-replay-btn");
     const tReplayIn = Number(cue.replay_at ?? Math.min(opCtx.totalDuration - 1.5, tStart + Math.max(0.6, rows.length * stag + 0.3)));

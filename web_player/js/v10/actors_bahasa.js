@@ -36,6 +36,20 @@
     return el;
   }
 
+  function tryMountSvgProp(containerEl, spec, refs, actorId, extra = {}) {
+    const Reg = window.SkolAceV10SvgRegistry;
+    const propId = spec && (spec.svg_prop || spec.prop_id);
+    if (!Reg || !propId || (typeof Reg.hasProp === "function" && !Reg.hasProp(propId))) return null;
+    const propParams = {
+      ...(spec.prop_params && typeof spec.prop_params === "object" ? spec.prop_params : {}),
+      ...(spec.prop_variant ? { variant: spec.prop_variant, prop_variant: spec.prop_variant } : {}),
+      ...(spec.vs_symbol ? { vs_symbol: spec.vs_symbol } : {}),
+      ...(spec.badge_tone || spec.tone ? { tone: spec.badge_tone || spec.tone } : {}),
+      ...extra,
+    };
+    return Reg.mountPropInto(containerEl, propId, propParams, refs, actorId);
+  }
+
   function toneSuffix(tone) {
     if (tone === "correct" || tone === "right") return "is-correct";
     if (tone === "danger" || tone === "wrong") return "is-danger";
@@ -122,15 +136,23 @@
       ]));
     }
 
-    const svg = svgEl("svg", { viewBox: "0 0 640 230", "aria-hidden": "true" });
-    const midG = regRef(refs, "trap-vs", svgEl("g", { "data-part": "trap-vs" }));
-    midG.append(
-      regRef(refs, `${prefix}-bridge`, svgEl("line", { "data-part": "trap-bridge", x1: 260, y1: 115, x2: 380, y2: 115, stroke: "var(--v-border)", "stroke-width": 3, "stroke-linecap": "round", "stroke-dasharray": "8 6" })),
-      svgEl("rect", { x: 289, y: 94, width: 62, height: 42, rx: 21, fill: "var(--v-mark-bg)", stroke: "var(--v-danger)", "stroke-width": 2.5 }),
-      svgEl("text", { x: 320, y: 123, "text-anchor": "middle", "font-size": 22, "font-weight": 800, fill: "var(--v-mark-ink)" }, params.vs_symbol || "≠")
-    );
-    svg.append(buildEarTrapGroup(svgEl, 26, 20, params.ear_label || "", refs, prefix), midG, buildEyeLensGroup(svgEl, 390, 20, params.eye_label || "", params.loupe_label || "", refs, prefix));
-    chamber.appendChild(htmlEl("div", { class: "sp-v10-chamber-svg" }, svg));
+    const svgWrap = htmlEl("div", { class: "sp-v10-chamber-svg" });
+    const mounted = tryMountSvgProp(svgWrap, params, refs, prefix);
+    let svg;
+    if (mounted) {
+      svg = mounted.svg;
+    } else {
+      svg = svgEl("svg", { viewBox: "0 0 640 230", "aria-hidden": "true" });
+      const midG = regRef(refs, "trap-vs", svgEl("g", { "data-part": "trap-vs" }));
+      midG.append(
+        regRef(refs, `${prefix}-bridge`, svgEl("line", { "data-part": "trap-bridge", x1: 260, y1: 115, x2: 380, y2: 115, stroke: "var(--v-border)", "stroke-width": 3, "stroke-linecap": "round", "stroke-dasharray": "8 6" })),
+        svgEl("rect", { x: 289, y: 94, width: 62, height: 42, rx: 21, fill: "var(--v-mark-bg)", stroke: "var(--v-danger)", "stroke-width": 2.5 }),
+        svgEl("text", { x: 320, y: 123, "text-anchor": "middle", "font-size": 22, "font-weight": 800, fill: "var(--v-mark-ink)" }, params.vs_symbol || "≠")
+      );
+      svg.append(buildEarTrapGroup(svgEl, 26, 20, params.ear_label || "", refs, prefix), midG, buildEyeLensGroup(svgEl, 390, 20, params.eye_label || "", params.loupe_label || "", refs, prefix));
+      svgWrap.appendChild(svg);
+    }
+    chamber.appendChild(svgWrap);
     body.appendChild(chamber);
 
     const cards = Array.isArray(params.cards) ? params.cards.slice(0, 6) : [];
@@ -214,7 +236,18 @@
     }
     gSet(lensGrp, { x: params.lens_start_x ?? 60, autoAlpha: params.lens_visible ? 1 : 0 });
     railSvg.appendChild(lensGrp);
-    wrap.appendChild(htmlEl("div", { class: "sp-v10-surg-rail" }, railSvg));
+    const railBox = htmlEl("div", { class: "sp-v10-surg-rail" }, railSvg);
+    const surgPropId = params.svg_prop || params.prop_id;
+    const hasSurgProp = Boolean(surgPropId && window.SkolAceV10SvgRegistry?.hasProp?.(surgPropId));
+    if (hasSurgProp) {
+      const railRow = htmlEl("div", { class: "sp-v10-surg-rail-row" }, railBox);
+      const propBox = htmlEl("div", { class: "sp-v10-surg-prop" });
+      tryMountSvgProp(propBox, params, refs, params.id || "surg");
+      railRow.appendChild(propBox);
+      wrap.appendChild(railRow);
+    } else {
+      wrap.appendChild(railBox);
+    }
 
     const sentBox = regRef(refs, params.sentence_id || "surg-sentence", htmlEl("div", { class: "v10-card sp-v10-surg-sentence" }));
     const tokens = Array.isArray(params.tokens) ? params.tokens : [];
@@ -344,7 +377,12 @@
         { id: p.right_slot_id || `trap${i + 1}-right`, className: "v10-card sp-v10-trap-card is-right" },
       ], { className: "sp-v10-trap-rows" });
       if (params.slots_initially_hidden !== true) gSet(rows.slots, { autoAlpha: 1, y: 0 });
-      pane.insertBefore(htmlEl("div", { class: "v10-card sp-v10-trap-art" }, buildContrastArtSvg(svgEl, p, refs, paneId)), pane.firstChild);
+      const artCard = htmlEl("div", { class: "v10-card sp-v10-trap-art" });
+      const propSpec = (p.svg_prop || p.prop_id) ? p : (i === 0 && (params.svg_prop || params.prop_id) ? params : null);
+      if (!tryMountSvgProp(artCard, propSpec, refs, paneId)) {
+        artCard.appendChild(buildContrastArtSvg(svgEl, p, refs, paneId));
+      }
+      pane.insertBefore(artCard, pane.firstChild);
       rows.slots.forEach((sl, si) => { const sid = sl.id || `${paneId}-row-${si}`; sl.setAttribute("data-slot-id", sid); regRef(refs, sid, sl); });
       const fillCard = (slotEl, badgeTxt, sentTxt, sentId, pills, isRight) => {
         const cls = isRight ? "is-correct" : "is-danger";

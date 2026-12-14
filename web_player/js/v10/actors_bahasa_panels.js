@@ -36,6 +36,19 @@
     return el;
   }
 
+  function tryMountSvgProp(containerEl, spec, refs, actorId, extra = {}) {
+    const Reg = window.SkolAceV10SvgRegistry;
+    const propId = spec && (spec.svg_prop || spec.prop_id);
+    if (!Reg || !propId || (typeof Reg.hasProp === "function" && !Reg.hasProp(propId))) return null;
+    const propParams = {
+      ...(spec.prop_params && typeof spec.prop_params === "object" ? spec.prop_params : {}),
+      ...(spec.prop_variant ? { variant: spec.prop_variant, prop_variant: spec.prop_variant } : {}),
+      ...(spec.badge_tone || spec.tone ? { tone: spec.badge_tone || spec.tone } : {}),
+      ...extra,
+    };
+    return Reg.mountPropInto(containerEl, propId, propParams, refs, actorId);
+  }
+
   function toneSuffix(tone) {
     if (tone === "correct" || tone === "right") return "is-correct";
     if (tone === "danger" || tone === "wrong") return "is-danger";
@@ -130,8 +143,16 @@
     if (card.focus_tone) slotEl.dataset.focusTone = card.focus_tone;
     regRef(refs, cid, slotEl);
 
+    let iconNode;
+    const iconPropId = card.icon_prop || card.svg_prop || card.prop_id;
+    if (iconPropId && window.SkolAceV10SvgRegistry?.hasProp?.(iconPropId)) {
+      iconNode = htmlEl("div", { class: "sp-v10-pillar-icon-prop" });
+      tryMountSvgProp(iconNode, { ...card, svg_prop: iconPropId }, refs, cid, { compact: true });
+    } else {
+      iconNode = buildPillarMiniIcon(svgEl, card.icon_kind, card.focus_tone || "accent");
+    }
     const headLeft = htmlEl("div", { style: "display:flex;align-items:center;gap:10px;min-width:0;" }, [
-      buildPillarMiniIcon(svgEl, card.icon_kind, card.focus_tone || "accent"),
+      iconNode,
       regRef(refs, `${cid}-title`, htmlEl("span", { class: "sp-v10-tax-name" }, card.title || "")),
     ]);
     const head = htmlEl("div", { class: "sp-v10-tax-slot-head" }, [
@@ -216,22 +237,37 @@
     const wrap = regRef(refs, params.id || "anchor-wrap", reuseWrap ? mountEl : htmlEl("div", { class: "sp-v10-anchor-wrap" }));
     const reuseArt = Boolean(ctxObj.regions && ctxObj.regions.art);
     const art = regRef(refs, "anchor-art", reuseArt ? ctxObj.regions.art : htmlEl("div", { class: "v10-card sp-v10-anchor-art" }));
-    const svg = svgEl("svg", { viewBox: "0 0 320 360", "aria-hidden": "true" });
-    const crest = regRef(refs, "anchor-crest", svgEl("g", { "data-part": "anchor-crest" }));
-    const halo = regRef(refs, "crest-halo", svgEl("circle", { "data-part": "crest-halo", cx: 160, cy: 126, r: 94, fill: "var(--v-correct-bg)", "fill-opacity": "0.45" }));
-    const ribbon = regRef(refs, "crest-ribbon", svgEl("path", { "data-part": "crest-ribbon", d: "M124 198 L138 228 L160 214 L182 228 L196 198", fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", "stroke-width": 2.5, "stroke-linejoin": "round" }));
-    const ring = regRef(refs, "crest-ring", svgEl("circle", { "data-part": "crest-ring", cx: 160, cy: 126, r: 78, fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", "stroke-width": 4.5 }));
-    const tick = regRef(refs, "crest-tick", svgEl("path", { "data-part": "crest-tick", d: "M124 128 L150 154 L198 100", fill: "none", stroke: "var(--v-correct)", "stroke-width": 8, "stroke-linecap": "round", "stroke-linejoin": "round" }));
-    const s1 = regRef(refs, "crest-spark-1", svgEl("path", { "data-part": "crest-spark-1", d: "M58 56 L62 46 L66 56 L76 60 L66 64 L62 74 L58 64 L48 60 Z", fill: "var(--v-accent)" }));
-    const s2 = regRef(refs, "crest-spark-2", svgEl("path", { "data-part": "crest-spark-2", d: "M260 66 L263 58 L266 66 L274 69 L266 72 L263 80 L260 72 L252 69 Z", fill: "var(--v-correct)" }));
-    const s3 = regRef(refs, "crest-spark-3", svgEl("path", { "data-part": "crest-spark-3", d: "M248 182 L251 174 L254 182 L262 185 L254 188 L251 196 L248 188 L240 185 Z", fill: "var(--v-accent)" }));
-    crest.append(halo, ribbon, ring, tick, s1, s2, s3);
-    svg.append(
-      crest,
-      svgEl("text", { x: 160, y: 274, "text-anchor": "middle", "font-size": 25, "font-weight": 800, fill: "var(--v-accent)" }, params.brand_text || "skolace.my.id"),
-      svgEl("text", { x: 160, y: 306, "text-anchor": "middle", "font-size": 17, "font-weight": 700, fill: "var(--v-muted)" }, params.subtitle || params.anchor_sub || "")
-    );
-    art.appendChild(svg);
+    const anchorActorId = params.id || "anchor";
+    if (params.svg_prop || params.prop_id) {
+      const inner = htmlEl("div", { class: "sp-v10-anchor-art-inner" });
+      const propBox = htmlEl("div", { class: "sp-v10-anchor-prop" });
+      if (tryMountSvgProp(propBox, params, refs, anchorActorId)) {
+        const cap = htmlEl("div", { class: "sp-v10-anchor-caption" }, [
+          htmlEl("div", { style: "font-size:22px;font-weight:800;color:var(--v-accent);line-height:1.15;" }, params.brand_text || "skolace.my.id"),
+          params.subtitle || params.anchor_sub ? htmlEl("div", { style: "font-size:15px;font-weight:700;color:var(--v-muted);margin-top:2px;" }, params.subtitle || params.anchor_sub) : null,
+        ]);
+        inner.append(propBox, cap);
+        art.appendChild(inner);
+      }
+    }
+    if (!art.firstChild) {
+      const svg = svgEl("svg", { viewBox: "0 0 320 360", "aria-hidden": "true" });
+      const crest = regRef(refs, "anchor-crest", svgEl("g", { "data-part": "anchor-crest" }));
+      const halo = regRef(refs, "crest-halo", svgEl("circle", { "data-part": "crest-halo", cx: 160, cy: 126, r: 94, fill: "var(--v-correct-bg)", "fill-opacity": "0.45" }));
+      const ribbon = regRef(refs, "crest-ribbon", svgEl("path", { "data-part": "crest-ribbon", d: "M124 198 L138 228 L160 214 L182 228 L196 198", fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", "stroke-width": 2.5, "stroke-linejoin": "round" }));
+      const ring = regRef(refs, "crest-ring", svgEl("circle", { "data-part": "crest-ring", cx: 160, cy: 126, r: 78, fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", "stroke-width": 4.5 }));
+      const tick = regRef(refs, "crest-tick", svgEl("path", { "data-part": "crest-tick", d: "M124 128 L150 154 L198 100", fill: "none", stroke: "var(--v-correct)", "stroke-width": 8, "stroke-linecap": "round", "stroke-linejoin": "round" }));
+      const s1 = regRef(refs, "crest-spark-1", svgEl("path", { "data-part": "crest-spark-1", d: "M58 56 L62 46 L66 56 L76 60 L66 64 L62 74 L58 64 L48 60 Z", fill: "var(--v-accent)" }));
+      const s2 = regRef(refs, "crest-spark-2", svgEl("path", { "data-part": "crest-spark-2", d: "M260 66 L263 58 L266 66 L274 69 L266 72 L263 80 L260 72 L252 69 Z", fill: "var(--v-correct)" }));
+      const s3 = regRef(refs, "crest-spark-3", svgEl("path", { "data-part": "crest-spark-3", d: "M248 182 L251 174 L254 182 L262 185 L254 188 L251 196 L248 188 L240 185 Z", fill: "var(--v-accent)" }));
+      crest.append(halo, ribbon, ring, tick, s1, s2, s3);
+      svg.append(
+        crest,
+        svgEl("text", { x: 160, y: 274, "text-anchor": "middle", "font-size": 25, "font-weight": 800, fill: "var(--v-accent)" }, params.brand_text || "skolace.my.id"),
+        svgEl("text", { x: 160, y: 306, "text-anchor": "middle", "font-size": 17, "font-weight": 700, fill: "var(--v-muted)" }, params.subtitle || params.anchor_sub || "")
+      );
+      art.appendChild(svg);
+    }
 
     const rules = (Array.isArray(params.rules) ? params.rules : params.cards || []).slice(0, 6);
     const compact = rules.length >= 4;
@@ -306,6 +342,13 @@
     if (hPill) {
       const pillEl = regRef(refs, "quiz-header-pill", htmlEl("span", { class: "sp-v10-pill", "data-part": "quiz-header-pill" }, hPill));
       leftPanel.appendChild(htmlEl("div", { class: "sp-v10-quiz-head" }, pillEl));
+    }
+    const quizPropId = params.svg_prop || params.prop_id;
+    if (quizPropId && window.SkolAceV10SvgRegistry?.hasProp?.(quizPropId)) {
+      const quizPropBox = htmlEl("div", { class: "sp-v10-quiz-prop" });
+      if (tryMountSvgProp(quizPropBox, params, refs, params.id || "quiz-left")) {
+        leftPanel.appendChild(quizPropBox);
+      }
     }
 
     const cps = (Array.isArray(params.checkpoints) ? params.checkpoints : []).slice(0, 4);

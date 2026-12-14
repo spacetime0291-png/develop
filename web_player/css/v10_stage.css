@@ -316,3 +316,30 @@
 }
 .skolace-player .sp-v10-stinger-dots { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 2px; }
 .skolace-player .sp-v10-stinger-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--v-accent); }
+
+/* V10 SVG Prop Pack Containers (100% var(--v-*), 0px layout shift) */
+.skolace-player .sp-v10-svg-prop { width: 100%; height: 100%; display: block; overflow: visible; }
+.skolace-player .sp-v10-pillar-icon-prop {
+  width: 44px; height: 32px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.skolace-player .sp-v10-surg-rail-row {
+  display: flex; align-items: center; gap: 12px; height: 70px; flex-shrink: 0; min-width: 0;
+}
+.skolace-player .sp-v10-surg-rail-row .sp-v10-surg-rail { flex: 1 1 0; min-width: 0; }
+.skolace-player .sp-v10-surg-prop {
+  width: 138px; height: 70px; flex-shrink: 0; border-radius: 14px;
+  background: var(--v-surface); border: 1.5px solid var(--v-border);
+  padding: 4px 6px; display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.skolace-player .sp-v10-quiz-prop {
+  flex: 0 0 auto; height: 116px; width: 100%; padding: 6px 10px; border-radius: 14px;
+  background: var(--v-surface-alt); border: 1.5px solid var(--v-border);
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.skolace-player .sp-v10-anchor-art-inner {
+  width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; min-height: 0;
+}
+.skolace-player .sp-v10-anchor-prop {
+  flex: 1 1 0; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center;
+}
+.skolace-player .sp-v10-anchor-caption { text-align: center; flex-shrink: 0; }
