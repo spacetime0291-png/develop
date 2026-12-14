@@ -197,6 +197,7 @@
 
   async function initPlayer() {
     const params = new URLSearchParams(window.location.search);
+    const rendererOverride = (params.get("renderer") || "").trim().toLowerCase();
 
     const playerShell = document.getElementById("player-shell");
     const stageViewport = document.getElementById("stage-viewport");
@@ -697,6 +698,7 @@
       ? sceneData.scenes.find((s) => s.template === "quiz_split")
       : null;
     const correctOption = String(
+      (sceneData && sceneData.quiz && sceneData.quiz.correct) ||
       (quizScene && quizScene.data && quizScene.data.correct) ||
       (timeline.visual_cues && (timeline.visual_cues.modul_c_correct || (timeline.visual_cues.babak_4_quiz && timeline.visual_cues.babak_4_quiz.correct))) ||
       "B"
@@ -1102,15 +1104,27 @@
     // Build GSAP Master Timeline
     const masterTl = gsap.timeline({ paused: true });
     const customModule = window.SkolAceCustomLessons && window.SkolAceCustomLessons[subbabId];
-    const useCustomLesson = Boolean(customModule && typeof customModule.build === "function");
+    const useCustomLesson = Boolean(
+      rendererOverride !== "v10json" &&
+        customModule &&
+        typeof customModule.build === "function"
+    );
+    const useV10Engine = Boolean(
+      !useCustomLesson &&
+        sceneData &&
+        String(sceneData.schema_version || "") === "10.0" &&
+        window.SkolAceV10Engine &&
+        typeof window.SkolAceV10Engine.build === "function"
+    );
     const useDataDriven = Boolean(
       !useCustomLesson &&
+        !useV10Engine &&
         sceneData &&
         window.SkolAceSceneEngine &&
         typeof window.SkolAceSceneEngine.build === "function"
     );
     const sceneModule = window.SkolAceScenes[subbabId];
-    if (!useCustomLesson && !useDataDriven && (!sceneModule || typeof sceneModule.build !== "function")) {
+    if (!useCustomLesson && !useV10Engine && !useDataDriven && (!sceneModule || typeof sceneModule.build !== "function")) {
       throw new Error(`Scene builder untuk '${subbabId}' belum terdaftar.`);
     }
 
@@ -1189,6 +1203,8 @@
 
     const sceneHooks = useCustomLesson
       ? customModule.build(masterTl, timeline, ctx, sceneData) || {}
+      : useV10Engine
+      ? window.SkolAceV10Engine.build(masterTl, sceneData, timeline, ctx) || {}
       : useDataDriven
       ? window.SkolAceSceneEngine.build(masterTl, sceneData, timeline, ctx) || {}
       : sceneModule.build(masterTl, timeline, ctx) || {};
@@ -1929,11 +1945,20 @@
     updateStageScale();
 
     // Expose debug & integration handle
+    const rendererMode = useCustomLesson
+      ? "custom_v10"
+      : useV10Engine
+      ? "v10_json"
+      : useDataDriven
+      ? "data_v7"
+      : "legacy";
     const playerApi = {
       timeline,
       sceneData,
       syncClock,
       useCustomLesson,
+      useV10Engine,
+      rendererMode,
       previewOnly,
       masterTl,
       seekTo,
