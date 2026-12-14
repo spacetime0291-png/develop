@@ -38,9 +38,9 @@
       "badge": "BABAK 1 • PEMBUKA",
       "enter": 0.0,
       "exit": {
-        "block": "b1_sub1",
-        "edge": "start",
-        "offset": -0.25
+        "block": "b1_hook",
+        "edge": "end",
+        "offset": 1.32
       },
       "layout": {
         "preset": "living_canvas"
@@ -103,12 +103,12 @@
       "enter": {
         "block": "b1_sub1",
         "edge": "start",
-        "offset": -0.22
+        "offset": -0.15
       },
       "exit": {
-        "block": "b1_sub2",
-        "edge": "start",
-        "offset": -0.25
+        "block": "b1_sub1",
+        "edge": "end",
+        "offset": 1.32
       },
       "layout": {
         "preset": "living_canvas"
@@ -174,12 +174,12 @@
       "enter": {
         "block": "b1_sub2",
         "edge": "start",
-        "offset": -0.22
+        "offset": -0.15
       },
       "exit": {
-        "block": "b1_sub3",
-        "edge": "start",
-        "offset": -0.25
+        "block": "b1_sub2",
+        "edge": "end",
+        "offset": 1.32
       },
       "layout": {
         "preset": "living_canvas"
@@ -245,12 +245,12 @@
       "enter": {
         "block": "b1_sub3",
         "edge": "start",
-        "offset": -0.22
+        "offset": -0.15
       },
       "exit": {
-        "block": "b1_end",
-        "edge": "start",
-        "offset": -0.25
+        "block": "b1_sub3",
+        "edge": "end",
+        "offset": 0.92
       },
       "layout": {
         "preset": "living_canvas"
@@ -297,12 +297,12 @@
       "enter": {
         "block": "b1_end",
         "edge": "start",
-        "offset": -0.22
+        "offset": -0.15
       },
       "exit": {
         "block": "b1_end",
         "edge": "end",
-        "offset": 0.15
+        "offset": 0.1
       },
       "layout": {
         "preset": "living_canvas"
@@ -363,12 +363,12 @@
       "enter": {
         "block": "b1_end",
         "edge": "end",
-        "offset": 0.15
+        "offset": 0.5
       },
       "exit": {
         "block": "b2_setup",
         "edge": "start",
-        "offset": -0.35
+        "offset": -0.55
       }
     },
     {
@@ -379,12 +379,12 @@
       "enter": {
         "block": "b2_setup",
         "edge": "start",
-        "offset": -0.22
+        "offset": -0.15
       },
       "exit": {
         "block": "b2_end",
         "edge": "end",
-        "offset": 0.15
+        "offset": 0.1
       },
       "layout": {
         "preset": "living_canvas"
@@ -495,12 +495,12 @@
       "enter": {
         "block": "b2_end",
         "edge": "end",
-        "offset": 0.15
+        "offset": 0.5
       },
       "exit": {
         "block": "b3_wrong1",
         "edge": "start",
-        "offset": -0.35
+        "offset": -0.55
       }
     },
     {
@@ -511,12 +511,12 @@
       "enter": {
         "block": "b3_wrong1",
         "edge": "start",
-        "offset": -0.22
+        "offset": -0.15
       },
       "exit": {
-        "block": "b3_wrong2",
-        "edge": "start",
-        "offset": -0.25
+        "block": "b3_right1",
+        "edge": "end",
+        "offset": 0.92
       },
       "layout": {
         "preset": "living_canvas"
@@ -556,12 +556,12 @@
       "enter": {
         "block": "b3_wrong2",
         "edge": "start",
-        "offset": -0.22
+        "offset": -0.15
       },
       "exit": {
-        "block": "b3_end",
-        "edge": "start",
-        "offset": -0.25
+        "block": "b3_right2",
+        "edge": "end",
+        "offset": 0.42
       },
       "layout": {
         "preset": "living_canvas"
@@ -601,12 +601,12 @@
       "enter": {
         "block": "b3_end",
         "edge": "start",
-        "offset": -0.22
+        "offset": -0.15
       },
       "exit": {
         "block": "b3_end",
         "edge": "end",
-        "offset": 0.15
+        "offset": 0.1
       },
       "layout": {
         "preset": "living_canvas"
@@ -659,12 +659,12 @@
       "enter": {
         "block": "b3_end",
         "edge": "end",
-        "offset": 0.15
+        "offset": 0.5
       },
       "exit": {
         "block": "b4_premise",
         "edge": "start",
-        "offset": -0.35
+        "offset": -0.55
       }
     },
     {
@@ -675,12 +675,12 @@
       "enter": {
         "block": "b4_premise",
         "edge": "start",
-        "offset": -0.22
+        "offset": -0.15
       },
       "exit": {
-        "block": "b4_anchor",
-        "edge": "start",
-        "offset": -0.25
+        "block": "b4_reveal",
+        "edge": "end",
+        "offset": 0.82
       },
       "layout": {
         "preset": "living_canvas"
@@ -705,17 +705,17 @@
               {
                 "id": "quiz-live-row-1",
                 "text": "diagnosis: akhiran -sis (bukan diagnosa)",
-                "status": "correct"
+                "status": "✓"
               },
               {
                 "id": "quiz-live-row-2",
                 "text": "nasihat: vokal i sesuai akar (bukan nasehat)",
-                "status": "correct"
+                "status": "✓"
               },
               {
                 "id": "quiz-live-row-3",
                 "text": "apotek: vokal e dari apotheek (bukan apotik)",
-                "status": "correct"
+                "status": "✓"
               }
             ],
             "svg_prop": "qz_clinic_pharmacy",
@@ -733,7 +733,7 @@
       "enter": {
         "block": "b4_anchor",
         "edge": "start",
-        "offset": -0.22
+        "offset": -0.15
       },
       "exit": null,
       "layout": {
@@ -798,7 +798,8 @@
         "occ": 1,
         "block_id": "b1_hook",
         "lead": 0.0
-      }
+      },
+      "duration": 0.72
     },
     {
       "id": "c-hook-svg-2",
@@ -907,7 +908,8 @@
         "occ": 1,
         "block_id": "b1_hook",
         "lead": 0.0
-      }
+      },
+      "duration": 0.72
     },
     {
       "id": "c-hook-wr-13",
@@ -918,7 +920,8 @@
         "phrase": "Telingamu menganggap keempat",
         "occ": 1,
         "block_id": "b1_hook",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 0.75
       },
       "target": "hook-card-2-tag",
       "highlightOnWrite": false,
@@ -974,7 +977,8 @@
       },
       "target": "hook-badge",
       "highlightOnWrite": false,
-      "tone": "accent"
+      "tone": "accent",
+      "duration": 0.72
     },
     {
       "id": "c-hook-hl-10",
@@ -1026,7 +1030,8 @@
         "occ": 1,
         "block_id": "b1_hook",
         "lead": 0.0
-      }
+      },
+      "duration": 0.72
     },
     {
       "id": "c-deep1-wr-1",
@@ -1037,7 +1042,8 @@
         "phrase": "Kunci utamanya bukan",
         "occ": 1,
         "block_id": "b1_sub1",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 0.01
       },
       "target": "deep1-title",
       "highlightOnWrite": false,
@@ -1047,7 +1053,8 @@
         "occ": 1,
         "block_id": "b1_sub1",
         "lead": 0.0
-      }
+      },
+      "duration": 0.72
     },
     {
       "id": "c-deep1-wr-11",
@@ -1058,12 +1065,13 @@
         "phrase": "Kunci utamanya bukan",
         "occ": 1,
         "block_id": "b1_sub1",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 0.76
       },
       "target": "deep1-kicker",
       "highlightOnWrite": false,
       "tone": "accent",
-      "duration": 0.96,
+      "duration": 0.92,
       "end_anchor": {
         "phrase": "menghafal kamus,",
         "occ": 1,
@@ -1098,7 +1106,8 @@
       },
       "target": "deep1-callout",
       "highlightOnWrite": false,
-      "tone": "accent"
+      "tone": "accent",
+      "duration": 0.72
     },
     {
       "id": "c-deep1-wr-4",
@@ -1119,7 +1128,8 @@
         "occ": 1,
         "block_id": "b1_sub1",
         "lead": 0.0
-      }
+      },
+      "duration": 0.72
     },
     {
       "id": "c-beat-b1_sub1-25",
@@ -1193,7 +1203,7 @@
       "dimSiblings": true
     },
     {
-      "id": "c-beat-b1_sub1-14",
+      "id": "c-beat-b1_sub1-13",
       "block_id": "b1_sub1",
       "babak": 1,
       "op": "vocalHighlight",
@@ -1210,7 +1220,9 @@
         "phrase": "Kata sifat",
         "occ": 1,
         "block_id": "b1_sub1",
-        "lead": 0.0
+        "lead": 0.0,
+        "offset": -0.572,
+        "edge": "end"
       }
     },
     {
@@ -1297,7 +1309,8 @@
         "phrase": "Kelas tiga, vokal",
         "occ": 1,
         "block_id": "b1_sub2",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 0.01
       },
       "target": "deep2-title",
       "highlightOnWrite": false,
@@ -1307,7 +1320,8 @@
         "occ": 1,
         "block_id": "b1_sub2",
         "lead": 0.0
-      }
+      },
+      "duration": 0.72
     },
     {
       "id": "c-deep2-wr-12",
@@ -1318,12 +1332,13 @@
         "phrase": "Kelas tiga, vokal",
         "occ": 1,
         "block_id": "b1_sub2",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 0.76
       },
       "target": "deep2-kicker",
       "highlightOnWrite": false,
       "tone": "accent",
-      "duration": 0.96,
+      "duration": 0.92,
       "end_anchor": {
         "phrase": "jebakan i",
         "occ": 1,
@@ -1385,7 +1400,8 @@
         "occ": 1,
         "block_id": "b1_sub2",
         "lead": 0.0
-      }
+      },
+      "duration": 0.72
     },
     {
       "id": "c-deep2-wt-4",
@@ -1433,7 +1449,7 @@
       "target": "deep2-ex-3"
     },
     {
-      "id": "c-beat-b1_sub2-5",
+      "id": "c-beat-b1_sub2-4",
       "block_id": "b1_sub2",
       "babak": 1,
       "op": "vocalHighlight",
@@ -1573,7 +1589,8 @@
         "occ": 1,
         "block_id": "b1_sub2",
         "lead": 0.0
-      }
+      },
+      "duration": 0.72
     },
     {
       "id": "c-beat-b1_sub2-23",
@@ -1599,11 +1616,13 @@
         "phrase": "Logika pembedanya jelas",
         "occ": 1,
         "block_id": "b1_sub3",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 0.01
       },
       "target": "deep3-title",
       "highlightOnWrite": false,
-      "tone": "accent"
+      "tone": "accent",
+      "duration": 0.72
     },
     {
       "id": "c-deep3-wr-7",
@@ -1614,7 +1633,8 @@
         "phrase": "Logika pembedanya jelas.",
         "occ": 1,
         "block_id": "b1_sub3",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 0.76
       },
       "target": "deep3-kicker",
       "highlightOnWrite": false,
@@ -1630,7 +1650,8 @@
         "phrase": "Logika pembedanya",
         "occ": 1,
         "block_id": "b1_sub3",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 0.01
       },
       "target": "deep3-svg",
       "duration": 0.65
@@ -1654,7 +1675,8 @@
         "occ": 1,
         "block_id": "b1_sub3",
         "lead": 0.0
-      }
+      },
+      "duration": 0.72
     },
     {
       "id": "c-deep3-wr-8",
@@ -1665,35 +1687,13 @@
         "phrase": "Telinga kita sering",
         "occ": 1,
         "block_id": "b1_sub3",
-        "lead": -0.11
-      },
-      "target": "deep3-ex-1-text",
-      "highlightOnWrite": false,
-      "tone": "accent",
-      "duration": 1.12,
-      "end_anchor": {
-        "phrase": "tertipu pelafalan",
-        "occ": 1,
-        "block_id": "b1_sub3",
-        "lead": 0.0
-      }
-    },
-    {
-      "id": "c-deep3-wr-9",
-      "block_id": "b1_sub3",
-      "babak": 1,
-      "op": "writeText",
-      "anchor": {
-        "phrase": "Telinga kita sering",
-        "occ": 1,
-        "block_id": "b1_sub3",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 0.75
       },
       "target": "deep3-ex-1-reason",
-      "highlightOnWrite": true,
+      "highlightOnWrite": false,
       "tone": "accent",
-      "dimSiblings": true,
-      "duration": 1.44,
+      "duration": 0.92,
       "end_anchor": {
         "phrase": "tertipu pelafalan",
         "occ": 1,
@@ -1710,27 +1710,28 @@
         "phrase": "tertipu pelafalan santai",
         "occ": 1,
         "block_id": "b1_sub3",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 0.655
       },
-      "target": "deep3-ex-1",
+      "target": "deep3-ex-1-text",
       "highlightOnWrite": false,
-      "tone": "accent"
+      "tone": "accent",
+      "duration": 0.72
     },
     {
-      "id": "c-deep3-wr-10",
+      "id": "c-beat-b1_sub3-10",
       "block_id": "b1_sub3",
       "babak": 1,
-      "op": "writeText",
+      "op": "vocalHighlight",
       "anchor": {
-        "phrase": "penulisan baku mengacu",
+        "phrase": "padahal penulisan baku",
         "occ": 1,
         "block_id": "b1_sub3",
         "lead": -0.11
       },
-      "target": "deep3-ex-2-text",
-      "highlightOnWrite": false,
+      "target": "deep3-ex-2",
       "tone": "accent",
-      "duration": 1.6
+      "dimSiblings": true
     },
     {
       "id": "c-deep3-wr-5",
@@ -1743,7 +1744,7 @@
         "block_id": "b1_sub3",
         "lead": -0.11
       },
-      "target": "deep3-ex-2",
+      "target": "deep3-ex-2-text",
       "highlightOnWrite": false,
       "tone": "accent",
       "end_anchor": {
@@ -1751,10 +1752,11 @@
         "occ": 1,
         "block_id": "b1_sub3",
         "lead": 0.0
-      }
+      },
+      "duration": 0.72
     },
     {
-      "id": "c-deep3-wr-11",
+      "id": "c-deep3-wr-9",
       "block_id": "b1_sub3",
       "babak": 1,
       "op": "writeText",
@@ -1765,10 +1767,9 @@
         "lead": -0.11
       },
       "target": "deep3-ex-2-reason",
-      "highlightOnWrite": true,
+      "highlightOnWrite": false,
       "tone": "accent",
-      "dimSiblings": true,
-      "duration": 1.12
+      "duration": 0.92
     },
     {
       "id": "c-deep3-wr-6",
@@ -1783,7 +1784,8 @@
       },
       "target": "deep3-callout",
       "highlightOnWrite": false,
-      "tone": "accent"
+      "tone": "accent",
+      "duration": 0.72
     },
     {
       "id": "c-pillars-wr-1",
@@ -1794,11 +1796,13 @@
         "phrase": "Daftar lengkap empat",
         "occ": 1,
         "block_id": "b1_end",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 0.01
       },
       "target": "pillars-title",
       "highlightOnWrite": false,
-      "tone": "accent"
+      "tone": "accent",
+      "duration": 0.709
     },
     {
       "id": "c-pillars-wr-9",
@@ -1809,7 +1813,8 @@
         "phrase": "Daftar lengkap empat",
         "occ": 1,
         "block_id": "b1_end",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 0.749
       },
       "target": "pillars-slot-1-badge",
       "highlightOnWrite": false,
@@ -1825,7 +1830,8 @@
         "phrase": "Daftar lengkap empat",
         "occ": 1,
         "block_id": "b1_end",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 1.129
       },
       "target": "pillars-slot-1-title",
       "highlightOnWrite": false,
@@ -1841,7 +1847,8 @@
         "phrase": "Daftar lengkap empat",
         "occ": 1,
         "block_id": "b1_end",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 1.509
       },
       "target": "pillars-slot-2-badge",
       "highlightOnWrite": false,
@@ -1857,12 +1864,13 @@
         "phrase": "Daftar lengkap empat",
         "occ": 1,
         "block_id": "b1_end",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 1.889
       },
       "target": "pillars-slot-2-title",
       "highlightOnWrite": false,
       "tone": "accent",
-      "duration": 0.96
+      "duration": 0.783
     },
     {
       "id": "c-pillars-wr-17",
@@ -1873,7 +1881,8 @@
         "phrase": "Daftar lengkap empat",
         "occ": 1,
         "block_id": "b1_end",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 2.702
       },
       "target": "pillars-slot-3-badge",
       "highlightOnWrite": false,
@@ -1889,7 +1898,8 @@
         "phrase": "Daftar lengkap empat",
         "occ": 1,
         "block_id": "b1_end",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 3.082
       },
       "target": "pillars-slot-3-title",
       "highlightOnWrite": false,
@@ -1905,7 +1915,8 @@
         "phrase": "Daftar lengkap empat",
         "occ": 1,
         "block_id": "b1_end",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 3.462
       },
       "target": "pillars-slot-4-badge",
       "highlightOnWrite": false,
@@ -1921,7 +1932,8 @@
         "phrase": "Daftar lengkap empat",
         "occ": 1,
         "block_id": "b1_end",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 3.842
       },
       "target": "pillars-slot-4-title",
       "highlightOnWrite": false,
@@ -1943,10 +1955,10 @@
       "duration": 0.65
     },
     {
-      "id": "c-pillars-wr-3",
+      "id": "c-pillars-hl-3",
       "block_id": "b1_end",
       "babak": 1,
-      "op": "writeText",
+      "op": "focusItem",
       "anchor": {
         "phrase": "yaitu Akhiran Asing",
         "occ": 1,
@@ -1954,8 +1966,8 @@
         "lead": -0.11
       },
       "target": "pillars-slot-1",
-      "highlightOnWrite": false,
-      "tone": "accent"
+      "tone": "accent",
+      "dimSiblings": true
     },
     {
       "id": "c-pillars-wr-11",
@@ -1966,28 +1978,13 @@
         "phrase": "Akhiran Asing, Bunyi",
         "occ": 1,
         "block_id": "b1_end",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 1.378
       },
       "target": "pillars-slot-1-rule",
-      "highlightOnWrite": true,
-      "tone": "accent",
-      "dimSiblings": true,
-      "duration": 0.8
-    },
-    {
-      "id": "c-pillars-wr-4",
-      "block_id": "b1_end",
-      "babak": 1,
-      "op": "writeText",
-      "anchor": {
-        "phrase": "Bunyi ef vee",
-        "occ": 1,
-        "block_id": "b1_end",
-        "lead": -0.11
-      },
-      "target": "pillars-slot-2",
       "highlightOnWrite": false,
-      "tone": "accent"
+      "tone": "accent",
+      "duration": 0.8
     },
     {
       "id": "c-pillars-wr-12",
@@ -1998,7 +1995,8 @@
         "phrase": "Bunyi ef vee",
         "occ": 1,
         "block_id": "b1_end",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 0.742
       },
       "target": "pillars-slot-1-example",
       "highlightOnWrite": false,
@@ -2006,19 +2004,19 @@
       "duration": 0.35
     },
     {
-      "id": "c-pillars-wr-5",
+      "id": "c-pillars-hl-4",
       "block_id": "b1_end",
       "babak": 1,
-      "op": "writeText",
+      "op": "focusItem",
       "anchor": {
-        "phrase": "Vokal Jebakan, dan",
+        "phrase": "Bunyi ef vee",
         "occ": 1,
         "block_id": "b1_end",
         "lead": -0.11
       },
-      "target": "pillars-slot-3",
-      "highlightOnWrite": false,
-      "tone": "accent"
+      "target": "pillars-slot-2",
+      "tone": "accent",
+      "dimSiblings": true
     },
     {
       "id": "c-pillars-wr-19",
@@ -2032,31 +2030,24 @@
         "lead": -0.11
       },
       "target": "pillars-slot-3-rule",
-      "highlightOnWrite": true,
+      "highlightOnWrite": false,
       "tone": "accent",
-      "dimSiblings": true,
-      "duration": 1.12
+      "duration": 0.892
     },
     {
-      "id": "c-pillars-wr-6",
+      "id": "c-pillars-hl-5",
       "block_id": "b1_end",
       "babak": 1,
-      "op": "writeText",
+      "op": "focusItem",
       "anchor": {
-        "phrase": "dan Konsonan Serapan",
+        "phrase": "Vokal Jebakan, dan",
         "occ": 1,
         "block_id": "b1_end",
         "lead": -0.11
       },
-      "target": "pillars-slot-4",
-      "highlightOnWrite": false,
+      "target": "pillars-slot-3",
       "tone": "accent",
-      "end_anchor": {
-        "phrase": "sudah tersedia",
-        "occ": 1,
-        "block_id": "b1_end",
-        "lead": 0.0
-      }
+      "dimSiblings": true
     },
     {
       "id": "c-pillars-wr-16",
@@ -2089,13 +2080,34 @@
         "phrase": "dan Konsonan Serapan",
         "occ": 1,
         "block_id": "b1_end",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 0.51
       },
       "target": "pillars-slot-4-rule",
-      "highlightOnWrite": true,
+      "highlightOnWrite": false,
+      "tone": "accent",
+      "duration": 0.878,
+      "end_anchor": {
+        "phrase": "sudah tersedia",
+        "occ": 1,
+        "block_id": "b1_end",
+        "lead": 0.0
+      }
+    },
+    {
+      "id": "c-pillars-hl-6",
+      "block_id": "b1_end",
+      "babak": 1,
+      "op": "focusItem",
+      "anchor": {
+        "phrase": "dan Konsonan Serapan",
+        "occ": 1,
+        "block_id": "b1_end",
+        "lead": -0.11
+      },
+      "target": "pillars-slot-4",
       "tone": "accent",
       "dimSiblings": true,
-      "duration": 1.12,
       "end_anchor": {
         "phrase": "sudah tersedia",
         "occ": 1,
@@ -2112,13 +2124,13 @@
         "phrase": "Serapan sudah tersedia",
         "occ": 1,
         "block_id": "b1_end",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 0.84
       },
       "target": "pillars-slot-2-rule",
-      "highlightOnWrite": true,
+      "highlightOnWrite": false,
       "tone": "accent",
-      "dimSiblings": true,
-      "duration": 1.6
+      "duration": 0.88
     },
     {
       "id": "c-pillars-wr-8",
@@ -2129,12 +2141,13 @@
         "phrase": "tersedia rapi di",
         "occ": 1,
         "block_id": "b1_end",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 0.905
       },
       "target": "pillars-subtitle",
       "highlightOnWrite": false,
       "tone": "accent",
-      "duration": 1.12
+      "duration": 0.882
     },
     {
       "id": "c-pillars-wr-20",
@@ -2145,7 +2158,8 @@
         "phrase": "di tabel rujukan",
         "occ": 1,
         "block_id": "b1_end",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 0.595
       },
       "target": "pillars-slot-3-example",
       "highlightOnWrite": false,
@@ -2167,7 +2181,8 @@
         "phrase": "tabel rujukan bawah",
         "occ": 1,
         "block_id": "b1_end",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 0.794
       },
       "target": "pillars-takeaway",
       "highlightOnWrite": false,
@@ -2177,7 +2192,8 @@
         "occ": 1,
         "block_id": "b1_end",
         "lead": 0.0
-      }
+      },
+      "duration": 0.72
     },
     {
       "id": "c-pillars-wr-24",
@@ -2198,7 +2214,9 @@
         "phrase": "kapan saja.",
         "occ": 1,
         "block_id": "b1_end",
-        "lead": 0.0
+        "lead": 0.0,
+        "offset": -0.05,
+        "edge": "end"
       }
     },
     {
@@ -2210,7 +2228,8 @@
         "phrase": "Sekarang mari bedah",
         "occ": 1,
         "block_id": "b2_setup",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 0.01
       },
       "target": "surg-title",
       "highlightOnWrite": false,
@@ -2220,7 +2239,8 @@
         "occ": 1,
         "block_id": "b2_setup",
         "lead": 0.0
-      }
+      },
+      "duration": 0.72
     },
     {
       "id": "c-surg-svg-2",
@@ -2289,7 +2309,8 @@
       },
       "target": "surg-instruction",
       "highlightOnWrite": false,
-      "tone": "accent"
+      "tone": "accent",
+      "duration": 0.72
     },
     {
       "id": "c-surg-hl-5",
@@ -2358,46 +2379,12 @@
       "dimSiblings": true
     },
     {
-      "id": "c-surg-wr-18",
-      "block_id": "b2_step1",
-      "babak": 2,
-      "op": "writeText",
-      "anchor": {
-        "phrase": "akhiran sis bukan",
-        "occ": 1,
-        "block_id": "b2_step1",
-        "lead": -0.11
-      },
-      "target": "surg-summary-1-reason",
-      "highlightOnWrite": true,
-      "tone": "accent",
-      "dimSiblings": true,
-      "duration": 0.64
-    },
-    {
-      "id": "c-surg-wr-22",
-      "block_id": "b2_step1",
-      "babak": 2,
-      "op": "writeText",
-      "anchor": {
-        "phrase": "bukan sa. Jadi",
-        "occ": 1,
-        "block_id": "b2_step1",
-        "lead": -0.11
-      },
-      "target": "surg-summary-3-reason",
-      "highlightOnWrite": true,
-      "tone": "accent",
-      "dimSiblings": true,
-      "duration": 0.8
-    },
-    {
       "id": "c-surg-wr-17",
       "block_id": "b2_step1",
       "babak": 2,
       "op": "writeText",
       "anchor": {
-        "phrase": "analisa kita ganti",
+        "phrase": "sa. Jadi analisa",
         "occ": 1,
         "block_id": "b2_step1",
         "lead": -0.11
@@ -2406,6 +2393,38 @@
       "highlightOnWrite": false,
       "tone": "accent",
       "duration": 0.48
+    },
+    {
+      "id": "c-surg-wr-18",
+      "block_id": "b2_step1",
+      "babak": 2,
+      "op": "writeText",
+      "anchor": {
+        "phrase": "sa. Jadi analisa",
+        "occ": 1,
+        "block_id": "b2_step1",
+        "lead": -0.11,
+        "offset": 0.51
+      },
+      "target": "surg-summary-1-reason",
+      "highlightOnWrite": false,
+      "tone": "accent",
+      "duration": 0.64
+    },
+    {
+      "id": "c-surg-hl-25",
+      "block_id": "b2_step1",
+      "babak": 2,
+      "op": "focusItem",
+      "anchor": {
+        "phrase": "Jadi analisa kita ganti menjadi analisis dengan huruf i dan es di bagian akhir.",
+        "occ": 1,
+        "block_id": "b2_step1",
+        "lead": -0.11
+      },
+      "target": "surg-summary-1",
+      "tone": "accent",
+      "dimSiblings": true
     },
     {
       "id": "c-surg-surg-7",
@@ -2423,36 +2442,6 @@
       "reason_target": "surg-tok-1-reason",
       "summary_target": "surg-summary-1",
       "strike_delay": 0.25
-    },
-    {
-      "id": "c-beat-b2_step1-3",
-      "block_id": "b2_step1",
-      "babak": 2,
-      "op": "vocalHighlight",
-      "anchor": {
-        "phrase": "dengan huruf i",
-        "occ": 1,
-        "block_id": "b2_step1",
-        "lead": -0.11
-      },
-      "target": "surg-summary-1",
-      "tone": "accent",
-      "dimSiblings": true
-    },
-    {
-      "id": "c-beat-b2_step1-13",
-      "block_id": "b2_step1",
-      "babak": 2,
-      "op": "vocalHighlight",
-      "anchor": {
-        "phrase": "bagian akhir.",
-        "occ": 1,
-        "block_id": "b2_step1",
-        "lead": -0.11
-      },
-      "target": "surg-summary-2",
-      "tone": "accent",
-      "dimSiblings": true
     },
     {
       "id": "c-surg-hl-8",
@@ -2476,27 +2465,19 @@
       }
     },
     {
-      "id": "c-surg-wr-20",
+      "id": "c-surg-hl-26",
       "block_id": "b2_step2",
       "babak": 2,
-      "op": "writeText",
+      "op": "focusItem",
       "anchor": {
-        "phrase": "Kata dasar aktif",
+        "phrase": "Kata dasar aktif mendapat akhiran itas sehingga bunyi ef wajib berubah.",
         "occ": 1,
         "block_id": "b2_step2",
         "lead": -0.11
       },
-      "target": "surg-summary-2-reason",
-      "highlightOnWrite": true,
+      "target": "surg-summary-2",
       "tone": "accent",
-      "dimSiblings": true,
-      "duration": 0.96,
-      "end_anchor": {
-        "phrase": "mendapat akhiran",
-        "occ": 1,
-        "block_id": "b2_step2",
-        "lead": 0.0
-      }
+      "dimSiblings": true
     },
     {
       "id": "c-surg-hl-9",
@@ -2536,7 +2517,7 @@
       "babak": 2,
       "op": "writeText",
       "anchor": {
-        "phrase": "aktifitas menjadi aktivitas",
+        "phrase": "Ubah aktifitas menjadi",
         "occ": 1,
         "block_id": "b2_step2",
         "lead": -0.11
@@ -2547,22 +2528,45 @@
       "duration": 0.48
     },
     {
-      "id": "c-beat-b2_step2-4",
+      "id": "c-surg-wr-20",
+      "block_id": "b2_step2",
+      "babak": 2,
+      "op": "writeText",
+      "anchor": {
+        "phrase": "Ubah aktifitas menjadi",
+        "occ": 1,
+        "block_id": "b2_step2",
+        "lead": -0.11,
+        "offset": 0.51
+      },
+      "target": "surg-summary-2-reason",
+      "highlightOnWrite": false,
+      "tone": "accent",
+      "duration": 0.92
+    },
+    {
+      "id": "c-beat-b2_step2-1",
       "block_id": "b2_step2",
       "babak": 2,
       "op": "vocalHighlight",
       "anchor": {
-        "phrase": "ef agar kaidah",
+        "phrase": "huruf vee bukan",
         "occ": 1,
         "block_id": "b2_step2",
         "lead": -0.11
       },
       "target": "surg-summary-1",
       "tone": "accent",
-      "dimSiblings": true
+      "dimSiblings": true,
+      "end_anchor": {
+        "phrase": "ef agar",
+        "occ": 1,
+        "block_id": "b2_step2",
+        "lead": 0.0
+      }
     },
     {
-      "id": "c-beat-b2_step2-20",
+      "id": "c-beat-b2_step2-15",
       "block_id": "b2_step2",
       "babak": 2,
       "op": "vocalHighlight",
@@ -2572,7 +2576,7 @@
         "block_id": "b2_step2",
         "lead": -0.11
       },
-      "target": "surg-summary-3",
+      "target": "surg-summary-1",
       "tone": "accent",
       "dimSiblings": true
     },
@@ -2613,7 +2617,7 @@
       "dimSiblings": true
     },
     {
-      "id": "c-surg-hl-25",
+      "id": "c-surg-hl-27",
       "block_id": "b2_step3",
       "babak": 2,
       "op": "focusItem",
@@ -2643,6 +2647,51 @@
       "dimSiblings": true
     },
     {
+      "id": "c-surg-wr-21",
+      "block_id": "b2_step3",
+      "babak": 2,
+      "op": "writeText",
+      "anchor": {
+        "phrase": "di lidah kita.",
+        "occ": 1,
+        "block_id": "b2_step3",
+        "lead": -0.11
+      },
+      "target": "surg-summary-3-fix",
+      "highlightOnWrite": false,
+      "tone": "accent",
+      "duration": 0.48,
+      "end_anchor": {
+        "phrase": "Maka perbaiki",
+        "occ": 1,
+        "block_id": "b2_step3",
+        "lead": 0.0
+      }
+    },
+    {
+      "id": "c-surg-wr-22",
+      "block_id": "b2_step3",
+      "babak": 2,
+      "op": "writeText",
+      "anchor": {
+        "phrase": "di lidah kita.",
+        "occ": 1,
+        "block_id": "b2_step3",
+        "lead": -0.11,
+        "offset": 0.51
+      },
+      "target": "surg-summary-3-reason",
+      "highlightOnWrite": false,
+      "tone": "accent",
+      "duration": 0.8,
+      "end_anchor": {
+        "phrase": "Maka perbaiki",
+        "occ": 1,
+        "block_id": "b2_step3",
+        "lead": 0.0
+      }
+    },
+    {
       "id": "c-surg-surg-13",
       "block_id": "b2_step3",
       "babak": 2,
@@ -2660,23 +2709,22 @@
       "strike_delay": 0.25
     },
     {
-      "id": "c-surg-wr-21",
+      "id": "c-beat-b2_step3-5",
       "block_id": "b2_step3",
       "babak": 2,
-      "op": "writeText",
+      "op": "vocalHighlight",
       "anchor": {
-        "phrase": "resiko menjadi risiko",
+        "phrase": "memakai huruf i",
         "occ": 1,
         "block_id": "b2_step3",
         "lead": -0.11
       },
-      "target": "surg-summary-3-fix",
-      "highlightOnWrite": false,
+      "target": "surg-summary-3",
       "tone": "accent",
-      "duration": 0.48
+      "dimSiblings": true
     },
     {
-      "id": "c-beat-b2_step3-10",
+      "id": "c-beat-b2_step3-22",
       "block_id": "b2_step3",
       "babak": 2,
       "op": "vocalHighlight",
@@ -2771,7 +2819,8 @@
         "phrase": "Waspadai jebakan pertama",
         "occ": 1,
         "block_id": "b3_wrong1",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 0.01
       },
       "target": "duel1-title",
       "highlightOnWrite": false,
@@ -2781,7 +2830,8 @@
         "occ": 1,
         "block_id": "b3_wrong1",
         "lead": 0.0
-      }
+      },
+      "duration": 0.72
     },
     {
       "id": "c-duel1-wr-13",
@@ -2792,7 +2842,8 @@
         "phrase": "Waspadai jebakan pertama",
         "occ": 1,
         "block_id": "b3_wrong1",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 0.76
       },
       "target": "duel1-kicker",
       "highlightOnWrite": false,
@@ -2838,7 +2889,8 @@
         "occ": 1,
         "block_id": "b3_wrong1",
         "lead": 0.0
-      }
+      },
+      "duration": 0.72
     },
     {
       "id": "c-duel1-seq-4",
@@ -2940,7 +2992,9 @@
         "phrase": "sekedar dan",
         "occ": 1,
         "block_id": "b3_wrong1",
-        "lead": 0.0
+        "lead": 0.0,
+        "offset": -0.595,
+        "edge": "end"
       }
     },
     {
@@ -2971,10 +3025,11 @@
       },
       "target": "duel1-bridge-note",
       "highlightOnWrite": false,
-      "tone": "accent"
+      "tone": "accent",
+      "duration": 0.72
     },
     {
-      "id": "c-beat-b3_right1-1",
+      "id": "c-beat-b3_right1-2",
       "block_id": "b3_right1",
       "babak": 3,
       "op": "vocalHighlight",
@@ -3013,10 +3068,11 @@
         "occ": 1,
         "block_id": "b3_right1",
         "lead": 0.0
-      }
+      },
+      "duration": 0.72
     },
     {
-      "id": "c-beat-b3_right1-21",
+      "id": "c-beat-b3_right1-20",
       "block_id": "b3_right1",
       "babak": 3,
       "op": "vocalHighlight",
@@ -3026,8 +3082,8 @@
         "block_id": "b3_right1",
         "lead": -0.11
       },
-      "target": "duel1-wrong-panel",
-      "tone": "danger",
+      "target": "duel1-reason",
+      "tone": "accent",
       "dimSiblings": true
     },
     {
@@ -3043,7 +3099,8 @@
       },
       "target": "duel1-right-label",
       "highlightOnWrite": false,
-      "tone": "accent"
+      "tone": "accent",
+      "duration": 0.72
     },
     {
       "id": "c-duel1-seq-10",
@@ -3151,7 +3208,8 @@
         "phrase": "Jebakan kedua sering",
         "occ": 1,
         "block_id": "b3_wrong2",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 0.01
       },
       "target": "duel2-title",
       "highlightOnWrite": false,
@@ -3161,7 +3219,8 @@
         "occ": 1,
         "block_id": "b3_wrong2",
         "lead": 0.0
-      }
+      },
+      "duration": 0.72
     },
     {
       "id": "c-duel2-wr-13",
@@ -3172,7 +3231,8 @@
         "phrase": "Jebakan kedua sering",
         "occ": 1,
         "block_id": "b3_wrong2",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 0.76
       },
       "target": "duel2-kicker",
       "highlightOnWrite": false,
@@ -3218,7 +3278,8 @@
         "occ": 1,
         "block_id": "b3_wrong2",
         "lead": 0.0
-      }
+      },
+      "duration": 0.72
     },
     {
       "id": "c-duel2-seq-4",
@@ -3351,7 +3412,8 @@
         "occ": 1,
         "block_id": "b3_right2",
         "lead": 0.0
-      }
+      },
+      "duration": 0.72
     },
     {
       "id": "c-beat-b3_right2-16",
@@ -3387,7 +3449,8 @@
         "occ": 1,
         "block_id": "b3_right2",
         "lead": 0.0
-      }
+      },
+      "duration": 0.72
     },
     {
       "id": "c-duel2-wr-9",
@@ -3402,7 +3465,8 @@
       },
       "target": "duel2-right-label",
       "highlightOnWrite": false,
-      "tone": "accent"
+      "tone": "accent",
+      "duration": 0.72
     },
     {
       "id": "c-duel2-seq-10",
@@ -3510,7 +3574,8 @@
         "phrase": "Jadi setiap bertemu",
         "occ": 1,
         "block_id": "b3_end",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 0.01
       },
       "target": "steps-title",
       "highlightOnWrite": false,
@@ -3520,7 +3585,25 @@
         "occ": 1,
         "block_id": "b3_end",
         "lead": 0.0
-      }
+      },
+      "duration": 0.467
+    },
+    {
+      "id": "c-steps-wr-7",
+      "block_id": "b3_end",
+      "babak": 3,
+      "op": "writeText",
+      "anchor": {
+        "phrase": "Jadi setiap bertemu",
+        "occ": 1,
+        "block_id": "b3_end",
+        "lead": -0.11,
+        "offset": 0.507
+      },
+      "target": "steps-step-1-num",
+      "highlightOnWrite": false,
+      "tone": "accent",
+      "duration": 0.35
     },
     {
       "id": "c-steps-wr-8",
@@ -3531,12 +3614,30 @@
         "phrase": "Jadi setiap bertemu",
         "occ": 1,
         "block_id": "b3_end",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 0.887
       },
       "target": "steps-step-1-title",
       "highlightOnWrite": false,
       "tone": "accent",
-      "duration": 0.48
+      "duration": 0.478
+    },
+    {
+      "id": "c-steps-wr-11",
+      "block_id": "b3_end",
+      "babak": 3,
+      "op": "writeText",
+      "anchor": {
+        "phrase": "Jadi setiap bertemu",
+        "occ": 1,
+        "block_id": "b3_end",
+        "lead": -0.11,
+        "offset": 1.395
+      },
+      "target": "steps-step-2-num",
+      "highlightOnWrite": false,
+      "tone": "accent",
+      "duration": 0.35
     },
     {
       "id": "c-steps-wr-12",
@@ -3547,12 +3648,30 @@
         "phrase": "Jadi setiap bertemu",
         "occ": 1,
         "block_id": "b3_end",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 1.775
       },
       "target": "steps-step-2-title",
       "highlightOnWrite": false,
       "tone": "accent",
       "duration": 0.48
+    },
+    {
+      "id": "c-steps-wr-15",
+      "block_id": "b3_end",
+      "babak": 3,
+      "op": "writeText",
+      "anchor": {
+        "phrase": "Jadi setiap bertemu",
+        "occ": 1,
+        "block_id": "b3_end",
+        "lead": -0.11,
+        "offset": 2.285
+      },
+      "target": "steps-step-3-num",
+      "highlightOnWrite": false,
+      "tone": "accent",
+      "duration": 0.35
     },
     {
       "id": "c-steps-wr-16",
@@ -3563,49 +3682,13 @@
         "phrase": "Jadi setiap bertemu",
         "occ": 1,
         "block_id": "b3_end",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 2.665
       },
       "target": "steps-step-3-title",
       "highlightOnWrite": false,
       "tone": "accent",
       "duration": 0.48
-    },
-    {
-      "id": "c-steps-wr-3",
-      "block_id": "b3_end",
-      "babak": 3,
-      "op": "writeText",
-      "anchor": {
-        "phrase": "bertemu kata serapan",
-        "occ": 1,
-        "block_id": "b3_end",
-        "lead": -0.11
-      },
-      "target": "steps-step-1",
-      "highlightOnWrite": false,
-      "tone": "accent",
-      "end_anchor": {
-        "phrase": "meragukan, langsung",
-        "occ": 1,
-        "block_id": "b3_end",
-        "lead": 0.0
-      }
-    },
-    {
-      "id": "c-steps-wr-7",
-      "block_id": "b3_end",
-      "babak": 3,
-      "op": "writeText",
-      "anchor": {
-        "phrase": "bertemu kata serapan",
-        "occ": 1,
-        "block_id": "b3_end",
-        "lead": -0.11
-      },
-      "target": "steps-step-1-num",
-      "highlightOnWrite": false,
-      "tone": "accent",
-      "duration": 0.35
     },
     {
       "id": "c-steps-wr-9",
@@ -3616,13 +3699,36 @@
         "phrase": "bertemu kata serapan",
         "occ": 1,
         "block_id": "b3_end",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 2.286
       },
       "target": "steps-step-1-desc",
-      "highlightOnWrite": true,
+      "highlightOnWrite": false,
+      "tone": "accent",
+      "duration": 0.521
+    },
+    {
+      "id": "c-steps-hl-3",
+      "block_id": "b3_end",
+      "babak": 3,
+      "op": "focusItem",
+      "anchor": {
+        "phrase": "bertemu kata serapan",
+        "occ": 1,
+        "block_id": "b3_end",
+        "lead": -0.11
+      },
+      "target": "steps-step-1",
       "tone": "accent",
       "dimSiblings": true,
-      "duration": 1.44
+      "end_anchor": {
+        "phrase": "meragukan, langsung",
+        "occ": 1,
+        "block_id": "b3_end",
+        "lead": 0.0,
+        "offset": -0.373,
+        "edge": "end"
+      }
     },
     {
       "id": "c-steps-svg-2",
@@ -3647,7 +3753,8 @@
         "phrase": "meragukan, langsung lacak",
         "occ": 1,
         "block_id": "b3_end",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 1.793
       },
       "target": "steps-step-1-sample",
       "highlightOnWrite": false,
@@ -3655,10 +3762,10 @@
       "duration": 0.48
     },
     {
-      "id": "c-steps-wr-4",
+      "id": "c-steps-hl-4",
       "block_id": "b3_end",
       "babak": 3,
-      "op": "writeText",
+      "op": "focusItem",
       "anchor": {
         "phrase": "langsung lacak huruf",
         "occ": 1,
@@ -3666,56 +3773,15 @@
         "lead": -0.11
       },
       "target": "steps-step-2",
-      "highlightOnWrite": false,
       "tone": "accent",
+      "dimSiblings": true,
       "end_anchor": {
         "phrase": "pembeda dan",
         "occ": 1,
         "block_id": "b3_end",
-        "lead": 0.0
-      }
-    },
-    {
-      "id": "c-steps-wr-11",
-      "block_id": "b3_end",
-      "babak": 3,
-      "op": "writeText",
-      "anchor": {
-        "phrase": "langsung lacak huruf",
-        "occ": 1,
-        "block_id": "b3_end",
-        "lead": -0.11
-      },
-      "target": "steps-step-2-num",
-      "highlightOnWrite": false,
-      "tone": "accent",
-      "duration": 0.35,
-      "end_anchor": {
-        "phrase": "pembeda dan",
-        "occ": 1,
-        "block_id": "b3_end",
-        "lead": 0.0
-      }
-    },
-    {
-      "id": "c-steps-wr-5",
-      "block_id": "b3_end",
-      "babak": 3,
-      "op": "writeText",
-      "anchor": {
-        "phrase": "dan kelas polanya",
-        "occ": 1,
-        "block_id": "b3_end",
-        "lead": -0.11
-      },
-      "target": "steps-step-3",
-      "highlightOnWrite": false,
-      "tone": "accent",
-      "end_anchor": {
-        "phrase": "sebelum memilih",
-        "occ": 1,
-        "block_id": "b3_end",
-        "lead": 0.0
+        "lead": 0.0,
+        "offset": -0.372,
+        "edge": "end"
       }
     },
     {
@@ -3730,10 +3796,9 @@
         "lead": -0.11
       },
       "target": "steps-step-2-desc",
-      "highlightOnWrite": true,
+      "highlightOnWrite": false,
       "tone": "accent",
-      "dimSiblings": true,
-      "duration": 1.44,
+      "duration": 0.465,
       "end_anchor": {
         "phrase": "sebelum memilih",
         "occ": 1,
@@ -3750,12 +3815,13 @@
         "phrase": "dan kelas polanya",
         "occ": 1,
         "block_id": "b3_end",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 0.495
       },
       "target": "steps-step-2-sample",
       "highlightOnWrite": false,
       "tone": "accent",
-      "duration": 0.48,
+      "duration": 0.468,
       "end_anchor": {
         "phrase": "sebelum memilih",
         "occ": 1,
@@ -3764,20 +3830,25 @@
       }
     },
     {
-      "id": "c-steps-wr-15",
+      "id": "c-steps-hl-5",
       "block_id": "b3_end",
       "babak": 3,
-      "op": "writeText",
+      "op": "focusItem",
       "anchor": {
-        "phrase": "kelas polanya sebelum",
+        "phrase": "dan kelas polanya",
         "occ": 1,
         "block_id": "b3_end",
         "lead": -0.11
       },
-      "target": "steps-step-3-num",
-      "highlightOnWrite": false,
+      "target": "steps-step-3",
       "tone": "accent",
-      "duration": 0.35
+      "dimSiblings": true,
+      "end_anchor": {
+        "phrase": "sebelum memilih",
+        "occ": 1,
+        "block_id": "b3_end",
+        "lead": 0.0
+      }
     },
     {
       "id": "c-steps-wr-17",
@@ -3788,13 +3859,13 @@
         "phrase": "kelas polanya sebelum",
         "occ": 1,
         "block_id": "b3_end",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 0.771
       },
       "target": "steps-step-3-desc",
-      "highlightOnWrite": true,
+      "highlightOnWrite": false,
       "tone": "accent",
-      "dimSiblings": true,
-      "duration": 1.6
+      "duration": 0.471
     },
     {
       "id": "c-steps-wr-6",
@@ -3805,11 +3876,13 @@
         "phrase": "sebelum memilih jawaban",
         "occ": 1,
         "block_id": "b3_end",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 0.472
       },
       "target": "steps-subtitle",
       "highlightOnWrite": false,
-      "tone": "accent"
+      "tone": "accent",
+      "duration": 0.476
     },
     {
       "id": "c-steps-wr-18",
@@ -3820,12 +3893,13 @@
         "phrase": "sebelum memilih jawaban.",
         "occ": 1,
         "block_id": "b3_end",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 0.978
       },
       "target": "steps-step-3-sample",
       "highlightOnWrite": false,
       "tone": "accent",
-      "duration": 0.8
+      "duration": 0.486
     },
     {
       "id": "c-quiz-live-wr-1",
@@ -3836,11 +3910,13 @@
         "phrase": "Sekarang uji ketelitianmu",
         "occ": 1,
         "block_id": "b4_premise",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 0.01
       },
       "target": "quiz-live-kicker",
       "highlightOnWrite": false,
-      "tone": "accent"
+      "tone": "accent",
+      "duration": 0.72
     },
     {
       "id": "c-quiz-live-svg-2",
@@ -3875,10 +3951,11 @@
         "occ": 1,
         "block_id": "b4_premise",
         "lead": 0.0
-      }
+      },
+      "duration": 0.72
     },
     {
-      "id": "c-beat-b4_premise-15",
+      "id": "c-beat-b4_premise-14",
       "block_id": "b4_premise",
       "babak": 4,
       "op": "vocalHighlight",
@@ -3922,7 +3999,7 @@
       "dimSiblings": true
     },
     {
-      "id": "c-beat-b4_premise-2",
+      "id": "c-beat-b4_premise-3",
       "block_id": "b4_premise",
       "babak": 4,
       "op": "vocalHighlight",
@@ -4002,7 +4079,7 @@
       "dimSiblings": true
     },
     {
-      "id": "c-beat-b4_premise-22",
+      "id": "c-beat-b4_premise-21",
       "block_id": "b4_premise",
       "babak": 4,
       "op": "vocalHighlight",
@@ -4032,44 +4109,6 @@
       "dimSiblings": true,
       "end_anchor": {
         "phrase": "pembedanya. Jeda",
-        "occ": 1,
-        "block_id": "b4_cue",
-        "lead": 0.0
-      }
-    },
-    {
-      "id": "c-quiz-live-wr-23",
-      "block_id": "b4_cue",
-      "babak": 4,
-      "op": "writeText",
-      "anchor": {
-        "phrase": "Jeda sejenak, lalu",
-        "occ": 1,
-        "block_id": "b4_cue",
-        "lead": -0.11
-      },
-      "target": "quiz-live-row-1-status",
-      "highlightOnWrite": false,
-      "tone": "accent",
-      "duration": 0.35
-    },
-    {
-      "id": "c-quiz-live-wr-25",
-      "block_id": "b4_cue",
-      "babak": 4,
-      "op": "writeText",
-      "anchor": {
-        "phrase": "tentukan pilihanmu di",
-        "occ": 1,
-        "block_id": "b4_cue",
-        "lead": -0.11
-      },
-      "target": "quiz-live-row-2-status",
-      "highlightOnWrite": false,
-      "tone": "accent",
-      "duration": 0.35,
-      "end_anchor": {
-        "phrase": "layar sekarang.",
         "occ": 1,
         "block_id": "b4_cue",
         "lead": 0.0
@@ -4136,41 +4175,10 @@
         "block_id": "b4_reveal",
         "lead": -0.11
       },
-      "target": "quiz-live-row-1",
-      "highlightOnWrite": false,
-      "tone": "accent"
-    },
-    {
-      "id": "c-quiz-live-wr-22",
-      "block_id": "b4_reveal",
-      "babak": 4,
-      "op": "writeText",
-      "anchor": {
-        "phrase": "diagnosis mempertahankan akhiran",
-        "occ": 1,
-        "block_id": "b4_reveal",
-        "lead": -0.11
-      },
       "target": "quiz-live-row-1-text",
       "highlightOnWrite": false,
       "tone": "accent",
-      "duration": 0.8
-    },
-    {
-      "id": "c-quiz-live-qm-19",
-      "block_id": "b4_reveal",
-      "babak": 4,
-      "op": "markRowStatus",
-      "anchor": {
-        "phrase": "diagnosis mempertahankan akhiran",
-        "occ": 1,
-        "block_id": "b4_reveal",
-        "lead": -0.11
-      },
-      "target": "quiz-live-row-1",
-      "status": "correct",
-      "badge_text": "✓ BAKU",
-      "dim_siblings": true
+      "duration": 0.72
     },
     {
       "id": "c-quiz-live-row-10",
@@ -4185,6 +4193,7 @@
       },
       "target": "quiz-live-row-1",
       "status": "correct",
+      "badge_text": "✓",
       "dim_siblings": true,
       "end_anchor": {
         "phrase": "sa, nasihat",
@@ -4204,53 +4213,10 @@
         "block_id": "b4_reveal",
         "lead": -0.11
       },
-      "target": "quiz-live-row-2",
-      "highlightOnWrite": false,
-      "tone": "accent"
-    },
-    {
-      "id": "c-quiz-live-wr-24",
-      "block_id": "b4_reveal",
-      "babak": 4,
-      "op": "writeText",
-      "anchor": {
-        "phrase": "bukan e sesuai",
-        "occ": 1,
-        "block_id": "b4_reveal",
-        "lead": -0.11
-      },
       "target": "quiz-live-row-2-text",
       "highlightOnWrite": false,
       "tone": "accent",
-      "duration": 1.12,
-      "end_anchor": {
-        "phrase": "akar katanya,",
-        "occ": 1,
-        "block_id": "b4_reveal",
-        "lead": 0.0
-      }
-    },
-    {
-      "id": "c-quiz-live-qm-20",
-      "block_id": "b4_reveal",
-      "babak": 4,
-      "op": "markRowStatus",
-      "anchor": {
-        "phrase": "bukan e sesuai",
-        "occ": 1,
-        "block_id": "b4_reveal",
-        "lead": -0.11
-      },
-      "target": "quiz-live-row-2",
-      "status": "correct",
-      "badge_text": "✓ BAKU",
-      "dim_siblings": true,
-      "end_anchor": {
-        "phrase": "akar katanya,",
-        "occ": 1,
-        "block_id": "b4_reveal",
-        "lead": 0.0
-      }
+      "duration": 0.72
     },
     {
       "id": "c-quiz-live-row-12",
@@ -4265,6 +4231,7 @@
       },
       "target": "quiz-live-row-2",
       "status": "correct",
+      "badge_text": "✓",
       "dim_siblings": true
     },
     {
@@ -4278,7 +4245,7 @@
         "block_id": "b4_reveal",
         "lead": -0.11
       },
-      "target": "quiz-live-row-3",
+      "target": "quiz-live-row-3-text",
       "highlightOnWrite": false,
       "tone": "accent",
       "end_anchor": {
@@ -4286,55 +4253,8 @@
         "occ": 2,
         "block_id": "b4_reveal",
         "lead": 0.0
-      }
-    },
-    {
-      "id": "c-quiz-live-wr-26",
-      "block_id": "b4_reveal",
-      "babak": 4,
-      "op": "writeText",
-      "anchor": {
-        "phrase": "apotek wajib memakai",
-        "occ": 1,
-        "block_id": "b4_reveal",
-        "lead": -0.11
       },
-      "target": "quiz-live-row-3-text",
-      "highlightOnWrite": false,
-      "tone": "accent",
-      "duration": 1.12
-    },
-    {
-      "id": "c-quiz-live-qm-21",
-      "block_id": "b4_reveal",
-      "babak": 4,
-      "op": "markRowStatus",
-      "anchor": {
-        "phrase": "apotek wajib memakai",
-        "occ": 1,
-        "block_id": "b4_reveal",
-        "lead": -0.11
-      },
-      "target": "quiz-live-row-3",
-      "status": "correct",
-      "badge_text": "✓ BAKU",
-      "dim_siblings": true
-    },
-    {
-      "id": "c-quiz-live-wr-27",
-      "block_id": "b4_reveal",
-      "babak": 4,
-      "op": "writeText",
-      "anchor": {
-        "phrase": "serapan resmi bahasa",
-        "occ": 1,
-        "block_id": "b4_reveal",
-        "lead": -0.11
-      },
-      "target": "quiz-live-row-3-status",
-      "highlightOnWrite": false,
-      "tone": "accent",
-      "duration": 0.35
+      "duration": 0.72
     },
     {
       "id": "c-quiz-live-hl-15",
@@ -4349,7 +4269,8 @@
       },
       "target": "quiz-live-row-3",
       "tone": "accent",
-      "dimSiblings": true
+      "dimSiblings": true,
+      "duration": 0.871
     },
     {
       "id": "c-quiz-live-row-14",
@@ -4364,6 +4285,7 @@
       },
       "target": "quiz-live-row-3",
       "status": "correct",
+      "badge_text": "✓",
       "dim_siblings": true
     },
     {
@@ -4375,7 +4297,8 @@
         "phrase": "Ingat rumus kuncinya",
         "occ": 1,
         "block_id": "b4_anchor",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 0.01
       },
       "target": "anchor-title",
       "highlightOnWrite": false,
@@ -4385,7 +4308,8 @@
         "occ": 1,
         "block_id": "b4_anchor",
         "lead": 0.0
-      }
+      },
+      "duration": 0.72
     },
     {
       "id": "c-anchor-anchor-8",
@@ -4396,7 +4320,8 @@
         "phrase": "Ingat rumus kuncinya dengan",
         "occ": 1,
         "block_id": "b4_anchor",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": 0.01
       },
       "targets": [
         "anchor-rule-1",
@@ -4409,7 +4334,9 @@
         "phrase": "asli kata sumbernya.",
         "occ": 1,
         "block_id": "b4_anchor",
-        "lead": -0.11
+        "lead": -0.11,
+        "offset": -0.061,
+        "edge": "end"
       }
     },
     {
@@ -4427,10 +4354,10 @@
       "duration": 0.65
     },
     {
-      "id": "c-anchor-wr-3",
+      "id": "c-anchor-hl-3",
       "block_id": "b4_anchor",
       "babak": 4,
-      "op": "writeText",
+      "op": "focusItem",
       "anchor": {
         "phrase": "pertahankan sis, ubah",
         "occ": 1,
@@ -4438,14 +4365,14 @@
         "lead": -0.11
       },
       "target": "anchor-rule-1",
-      "highlightOnWrite": false,
-      "tone": "accent"
+      "tone": "accent",
+      "dimSiblings": true
     },
     {
-      "id": "c-anchor-wr-4",
+      "id": "c-anchor-hl-4",
       "block_id": "b4_anchor",
       "babak": 4,
-      "op": "writeText",
+      "op": "focusItem",
       "anchor": {
         "phrase": "ubah ef ke",
         "occ": 1,
@@ -4453,8 +4380,8 @@
         "lead": -0.11
       },
       "target": "anchor-rule-2",
-      "highlightOnWrite": false,
       "tone": "accent",
+      "dimSiblings": true,
       "end_anchor": {
         "phrase": "sebelum itas,",
         "occ": 1,
@@ -4463,10 +4390,10 @@
       }
     },
     {
-      "id": "c-anchor-wr-5",
+      "id": "c-anchor-hl-5",
       "block_id": "b4_anchor",
       "babak": 4,
-      "op": "writeText",
+      "op": "focusItem",
       "anchor": {
         "phrase": "dan kunci vokal",
         "occ": 1,
@@ -4474,8 +4401,8 @@
         "lead": -0.11
       },
       "target": "anchor-rule-3",
-      "highlightOnWrite": false,
       "tone": "accent",
+      "dimSiblings": true,
       "end_anchor": {
         "phrase": "asli kata",
         "occ": 1,
@@ -4496,7 +4423,8 @@
       },
       "target": "anchor-closing",
       "highlightOnWrite": false,
-      "tone": "accent"
+      "tone": "accent",
+      "duration": 0.72
     },
     {
       "id": "c-anchor-spot-7",

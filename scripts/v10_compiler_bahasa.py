@@ -25,6 +25,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.scene_linter import (
+    V10_HIGHLIGHT_OPS,
     V10_SVG_OPS,
     V10_TEXT_CONTENT_OPS,
     V10_WRITE_OPS,
@@ -70,6 +71,18 @@ PRIMITIVE_ROLE_MAP = {
 }
 
 _CATALOG_CACHE: tuple[list[dict[str, Any]], dict[str, dict[str, Any]]] | None = None
+
+
+_CONTAINER_TARGET_RE = re.compile(r"-(?:slot|step|row|card|ex|rule)-\d+$")
+
+
+def _normalize_quiz_status_icon(raw_status: Any) -> str:
+    s = str(raw_status or "").strip().lower()
+    if s in ("correct", "right", "true") or s.startswith("✓"):
+        return "✓"
+    if s in ("wrong", "danger", "false", "×") or s.startswith("✕"):
+        return "✕"
+    return "•"
 
 
 def load_svg_catalog() -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
@@ -648,10 +661,10 @@ def _normalize_stage_params(
         for idx, r in enumerate(raw_rows):
             rid = f"{actor_id}-row-{idx + 1}"
             txt = compact_text(str(r.get("text") or r.get("title") or f"Titik {idx + 1}"), 54)[0]
-            st = compact_text(str(r.get("status") or r.get("sub") or "Uji"), 24)[0]
+            st = _normalize_quiz_status_icon(r.get("status") or r.get("sub") or "•")
             rows_out.append({"id": rid, "text": txt, "status": st})
             valid_refs.update({rid, f"{rid}-text", f"{rid}-status"})
-            instantiated_text_refs.extend([f"{rid}-text", f"{rid}-status"])
+            instantiated_text_refs.append(f"{rid}-text")
         p["rows"] = rows_out
 
     elif primitive == "anchor_recap_board":
@@ -1004,10 +1017,59 @@ def _compile_stage_cues(
 
     cues: list[dict[str, Any]] = []
     written_refs: set[str] = set()
+    marked_quiz_rows: set[str] = set()
     used_surgery_defects: set[str] = set()
     svg_draw_done = False
     svg_spot_count = 0
     cue_seq = 0
+
+    def _emit_write_or_focus(
+        bid: str,
+        babak: int,
+        anc: Any,
+        tgt: str,
+        *,
+        end_anc: Any = None,
+        hl_on_write: bool = False,
+        tone: str = "accent",
+        dim_siblings: bool | None = None,
+        duration: float | None = None,
+    ) -> None:
+        if _CONTAINER_TARGET_RE.search(tgt):
+            if (re.search(r"-card-\d+$", tgt) or re.search(r"-ex-\d+$", tgt)) and f"{tgt}-wrong" in valid_refs and f"{tgt}-right" in valid_refs:
+                if f"{tgt}-wrong" not in written_refs and f"{tgt}-right" not in written_refs:
+                    cues.append(_cue(_next_cid("wt"), bid, babak, "wordTransform", anc, target=tgt, end_anchor=end_anc))
+                    written_refs.update({f"{tgt}-wrong", f"{tgt}-right", f"{tgt}-note", f"{tgt}-reason"})
+                    return
+            if (re.search(r"-ex-\d+$", tgt) or re.search(r"-row-\d+$", tgt)) and f"{tgt}-text" in valid_refs:
+                leaf_tgt = f"{tgt}-text"
+                if leaf_tgt not in written_refs:
+                    written_refs.add(leaf_tgt)
+                    cues.append(_cue(
+                        _next_cid("wr"), bid, babak, "writeText", anc,
+                        target=leaf_tgt, highlightOnWrite=hl_on_write, tone=tone,
+                        dimSiblings=True if dim_siblings else None, duration=duration, end_anchor=end_anc,
+                    ))
+                    return
+            cues.append(_cue(
+                _next_cid("hl"), bid, babak, "focusItem", anc,
+                target=tgt, tone=tone, dimSiblings=True, end_anchor=end_anc,
+            ))
+            return
+
+        if tgt in written_refs:
+            cues.append(_cue(
+                _next_cid("hl"), bid, babak, "focusItem", anc,
+                target=tgt, tone=tone, dimSiblings=True if dim_siblings else False, end_anchor=end_anc,
+            ))
+            return
+
+        written_refs.add(tgt)
+        cues.append(_cue(
+            _next_cid("wr"), bid, babak, "writeText", anc,
+            target=tgt, highlightOnWrite=hl_on_write, tone=tone,
+            dimSiblings=True if dim_siblings else None, duration=duration, end_anchor=end_anc,
+        ))
 
     def _next_cid(tag: str) -> str:
         nonlocal cue_seq
@@ -1120,6 +1182,9 @@ def _compile_stage_cues(
             phrase_txt = ""
             seq_items = None
             if tgt == f"{aid}-sentence" and primitive == "sentence_surgery_board":
+                if tgt in written_refs:
+                    cues.append(_cue(_next_cid("hl"), bid, babak, "focusItem", anc, target=tgt, tone="accent", dimSiblings=False, end_anchor=end_anc))
+                    continue
                 phrase_txt = " ".join(str(t.get("text") or "") for t in (params.get("tokens") or []) if t.get("text"))
                 marks = [str(t.get("wrong") or "") for t in (params.get("tokens") or []) if t.get("defect_id") and t.get("wrong")]
                 if phrase_txt and _find_word_span_v10(words, phrase_txt, 1) is not None:
@@ -1135,6 +1200,9 @@ def _compile_stage_cues(
                 continue
 
             if primitive == "contrast_duel_board" and tgt in (f"{aid}-wrong-sent", f"{aid}-right-sent"):
+                if tgt in written_refs:
+                    cues.append(_cue(_next_cid("hl"), bid, babak, "focusItem", anc, target=tgt, tone="danger" if tgt.endswith("-wrong-sent") else "correct", dimSiblings=False, end_anchor=end_anc))
+                    continue
                 is_wrong = tgt.endswith("-wrong-sent")
                 phrase_txt = str(params.get("wrong_sentence" if is_wrong else "right_sentence") or "")
                 keys = list(params.get("wrong_keys" if is_wrong else "right_keys") or [])
@@ -1152,13 +1220,13 @@ def _compile_stage_cues(
                 op = "writeText"
 
         if op == "writeText":
-            cues.append(_cue(
-                _next_cid("wr"), bid, babak, "writeText", anc,
-                target=tgt, highlightOnWrite=bool(bc.get("highlightOnWrite", False)),
-                tone=bc.get("tone") or "accent", dimSiblings=True if bc.get("dimSiblings") else None,
-                end_anchor=end_anc,
-            ))
-            written_refs.add(tgt)
+            _emit_write_or_focus(
+                bid, babak, anc, tgt,
+                end_anc=end_anc,
+                hl_on_write=bool(bc.get("highlightOnWrite", False)),
+                tone=bc.get("tone") or "accent",
+                dim_siblings=True if bc.get("dimSiblings") else None,
+            )
         elif op in ("vocalHighlight", "focusItem", "focusSlot", "dimSiblings"):
             eff_op = "focusItem" if op == "focusSlot" else op
             cues.append(_cue(
@@ -1168,11 +1236,15 @@ def _compile_stage_cues(
                 end_anchor=end_anc,
             ))
         elif op == "markRowStatus" and primitive == "quiz_live_board":
-            cues.append(_cue(
-                _next_cid("row"), bid, babak, "markRowStatus", anc,
-                target=tgt, status=str(bc.get("status") or "correct"),
-                badge_text=bc.get("badge_text"), dim_siblings=True, end_anchor=end_anc,
-            ))
+            st_val = str(bc.get("status") or "correct").lower()
+            if tgt not in marked_quiz_rows:
+                marked_quiz_rows.add(tgt)
+                cues.append(_cue(
+                    _next_cid("row"), bid, babak, "markRowStatus", anc,
+                    target=tgt, status=st_val,
+                    badge_text=_normalize_quiz_status_icon(bc.get("badge_text") or st_val),
+                    dim_siblings=True, end_anchor=end_anc,
+                ))
         elif op == "strikethrough":
             cues.append(_cue(_next_cid("str"), bid, babak, "strikethrough", anc, target=tgt))
 
@@ -1236,8 +1308,11 @@ def _compile_stage_cues(
         cues.append(_cue(_next_cid("qrev"), rev_bid, 4, "revealQuizAnswer", {"quiz_pause": "answer_start"}, end_anchor={"block": rev_bid, "edge": "end", "offset": 0.15}))
         for r_idx, row_item in enumerate(params.get("rows") or []):
             rid = row_item["id"]
+            if rid in marked_quiz_rows:
+                continue
+            marked_quiz_rows.add(rid)
             r_anc = _best_anchor_for_text(row_item["text"], [rev_bid], words_map, (r_idx + 0.2) / max(1, len(params["rows"])))[1]
-            cues.append(_cue(_next_cid("qm"), rev_bid, 4, "markRowStatus", r_anc, target=rid, status="correct", badge_text="✓ BAKU", dim_siblings=True, end_anchor=_end_span_anchor(r_words, rev_bid, r_anc, 1.5)))
+            cues.append(_cue(_next_cid("qm"), rev_bid, 4, "markRowStatus", r_anc, target=rid, status="correct", badge_text="✓", dim_siblings=True, end_anchor=_end_span_anchor(r_words, rev_bid, r_anc, 1.5)))
 
     if primitive == "anchor_recap_board":
         rules = params.get("rules") or []
@@ -1256,10 +1331,19 @@ def _compile_stage_cues(
     for r_idx, ref_id in enumerate(instantiated_text_refs):
         if ref_id in written_refs:
             continue
-        written_refs.add(ref_id)
         txt = text_lookup.get(ref_id, "")
-        frac = 0.02 if ref_id.endswith(("-title", "-kicker", "-badge")) else min(0.92, (r_idx + 0.5) / total_refs)
-        bid, anc = (first_bid, _phrase_at(first_words, first_bid, 0, 3)) if ref_id.endswith(("-title", "-kicker", "-badge")) else _best_anchor_for_text(txt, block_ids, words_map, frac)
+        frac = 0.02 if ref_id.endswith(("-title", "-kicker", "-badge", "-num")) else min(0.92, (r_idx + 0.5) / total_refs)
+        m_sum = re.search(r"-summary-(\d+)-(?:fix|reason)$", ref_id) if primitive == "sentence_surgery_board" else None
+        if m_sum:
+            step_bids_s = [b for b in block_ids if (blocks_by_id.get(b) or {}).get("role") == "step"] or block_ids
+            s_idx_num = int(m_sum.group(1))
+            bid = step_bids_s[min(s_idx_num - 1, len(step_bids_s) - 1)]
+            sw_list = words_map.get(bid) or []
+            anc = _phrase_at(sw_list, bid, max(0, int(len(sw_list) * 0.62)), 3)
+        elif ref_id.endswith(("-title", "-kicker", "-badge", "-num")):
+            bid, anc = (first_bid, _phrase_at(first_words, first_bid, 0, 3))
+        else:
+            bid, anc = _best_anchor_for_text(txt, block_ids, words_map, frac)
         words = words_map.get(bid) or []
         babak = int((blocks_by_id.get(bid) or {}).get("babak") or first_babak)
         end_anc = _end_span_anchor(words, bid, anc, 1.4)
@@ -1276,15 +1360,16 @@ def _compile_stage_cues(
                 ))
                 continue
 
-        hl_on_write = ref_id.endswith(("-rule", "-desc", "-right", "-reason", "-note"))
+        hl_on_write = False
         tone = "danger" if ("wrong" in ref_id) else ("correct" if ("right" in ref_id or "closing" in ref_id) else "accent")
-        cues.append(_cue(
-            _next_cid("wr"), bid, babak, "writeText", anc,
-            target=ref_id, highlightOnWrite=hl_on_write, tone=tone,
-            dimSiblings=True if hl_on_write else None,
+        _emit_write_or_focus(
+            bid, babak, anc, ref_id,
+            end_anc=end_anc,
+            hl_on_write=hl_on_write,
+            tone=tone,
+            dim_siblings=None,
             duration=min(1.6, max(0.35, len(txt.split()) * 0.16)) if txt else 0.5,
-            end_anchor=end_anc,
-        ))
+        )
 
     # 5. Sentence-level vocalHighlight / focusItem for any spoken sentence in block_ids lacking a cue near its start
     focus_targets = _collect_focusable_targets(params, primitive, aid)
@@ -1650,15 +1735,33 @@ def compile_bahasa_v10_scene(
         is_last = i == len(compiled_entries) - 1
         next_entry = compiled_entries[i + 1] if not is_last else None
 
-        enter_anc: Any = 0.0 if is_first else {"block": first_bid, "edge": "start", "offset": -0.22}
+        enter_anc: Any = 0.0 if is_first else {"block": first_bid, "edge": "start", "offset": -0.15}
+        last_end = float((blocks_by_id.get(last_bid) or {}).get("end") or 0.0)
+        inject_stinger = False
+
         if is_last or entry["primitive"] == "anchor_recap_board":
             exit_anc: Any = None
         elif next_entry and next_entry["babak"] > entry["babak"]:
-            exit_anc = {"block": last_bid, "edge": "end", "offset": 0.15}
+            next_first = next_entry["block_ids"][0]
+            next_start = float((blocks_by_id.get(next_first) or {}).get("start") or last_end + 1.5)
+            if next_start - last_end >= 1.2:
+                inject_stinger = True
+                exit_anc = {"block": last_bid, "edge": "end", "offset": 0.10}
+            else:
+                next_enter_t = next_start - 0.15
+                target_exit = min(last_end + 0.05, next_enter_t - 0.16)
+                exit_anc = {"block": last_bid, "edge": "end", "offset": round(target_exit - last_end, 3)}
         elif next_entry:
-            exit_anc = {"block": next_entry["block_ids"][0], "edge": "start", "offset": -0.25}
+            next_first = next_entry["block_ids"][0]
+            next_start = float((blocks_by_id.get(next_first) or {}).get("start") or last_end + 0.6)
+            next_enter_t = next_start - 0.15
+            cur_enter_t = 0.0 if is_first else float((blocks_by_id.get(first_bid) or {}).get("start") or 0.0) - 0.15
+            target_exit = max(cur_enter_t + 0.40, next_enter_t - 0.38)
+            if target_exit > next_enter_t - 0.16:
+                target_exit = next_enter_t - 0.16
+            exit_anc = {"block": last_bid, "edge": "end", "offset": round(target_exit - last_end, 3)}
         else:
-            exit_anc = {"block": last_bid, "edge": "end", "offset": 0.15}
+            exit_anc = {"block": last_bid, "edge": "end", "offset": 0.10}
 
         stage_obj: dict[str, Any] = {
             "id": entry["id"],
@@ -1674,30 +1777,174 @@ def compile_bahasa_v10_scene(
             stage_obj["hide_top_badge"] = True
         stages_out.append(stage_obj)
 
-        if next_entry and next_entry["babak"] > entry["babak"]:
+        if inject_stinger and next_entry is not None:
             nb = next_entry["babak"]
+            next_first = next_entry["block_ids"][0]
             stages_out.append({
                 "id": f"stinger-b{nb}",
                 "type": "stinger",
                 "modul_label": f"BABAK 0{nb}",
                 "title": compact_text(babak_titles.get(nb, next_entry["title"]), 42)[0],
-                "enter": {"block": last_bid, "edge": "end", "offset": 0.15},
-                "exit": {"block": next_entry["block_ids"][0], "edge": "start", "offset": -0.35},
+                "enter": {"block": last_bid, "edge": "end", "offset": 0.50},
+                "exit": {"block": next_first, "edge": "start", "offset": -0.55},
             })
 
     all_cues = _fill_coverage_and_gaps(all_cues, compiled_entries, blocks_by_id, words_map, timeline)
     all_cues = _trim_excess_svg_cues(all_cues, max_ratio=0.20)
 
-    # Final contract filter: guarantee 0 targets outside living_canvas_contract.json
+    # Final contract filter + strict write deduplication & stage window clamping
     _, contract_patterns = collect_living_canvas_target_patterns(stages_out, catalog_by_id)
+    dur_total = float(timeline.get("duration_sec") or 0.0)
+    block_to_stage_win: dict[str, tuple[str, float, float]] = {}
+    stage_by_id = {st["id"]: st for st in stages_out if isinstance(st, dict) and st.get("id")}
+    for entry in compiled_entries:
+        st_obj = stage_by_id.get(entry["id"])
+        if not st_obj:
+            continue
+        r_ent = _resolve_anchor_v10(st_obj.get("enter"), timeline, st_obj.get("block_id"))
+        st_enter = float(r_ent["start"]) if r_ent["ok"] else 0.0
+        if st_obj.get("exit") is not None:
+            r_ex = _resolve_anchor_v10(st_obj.get("exit"), timeline, st_obj.get("block_id"))
+            st_exit = float(r_ex["end"]) if r_ex["ok"] else dur_total
+        else:
+            st_exit = dur_total
+        for bid in entry["block_ids"]:
+            block_to_stage_win[bid] = (entry["id"], st_enter, st_exit)
+
+    def _shift_anchor(anc: Any, delta: float, is_end: bool = False) -> Any:
+        if isinstance(anc, (int, float)) and not isinstance(anc, bool):
+            return round(max(0.0, float(anc) + delta), 3)
+        if isinstance(anc, dict):
+            out = dict(anc)
+            cur_off = float(out.get("at_offset") if out.get("at_offset") is not None else (out.get("offset") or 0.0))
+            out["offset"] = round(cur_off + delta, 3)
+            out.pop("at_offset", None)
+            if is_end and "phrase" in out:
+                out["edge"] = "end"
+            return out
+        return anc
+
     cleaned_cues: list[dict[str, Any]] = []
+    seen_writes: set[str] = set()
     for c in all_cues:
         op = str(c.get("op") or "")
         if op not in ("revealQuizOption", "revealQuizAnswer"):
             tgt = c.get("target")
             if isinstance(tgt, str) and not is_valid_living_canvas_target(tgt, contract_patterns):
                 continue
+        if op in V10_WRITE_OPS:
+            tgt = str(c.get("target") or "")
+            if not tgt or _CONTAINER_TARGET_RE.search(tgt) or tgt in seen_writes:
+                if tgt and not _CONTAINER_TARGET_RE.search(tgt):
+                    c = {**c, "op": "vocalHighlight", "fade_after": True}
+                else:
+                    c = {**c, "op": "focusItem", "dimSiblings": True}
+                c.pop("highlightOnWrite", None)
+            else:
+                seen_writes.add(tgt)
+
+        bid = str(c.get("block_id") or "")
+        win = block_to_stage_win.get(bid)
+        if win is not None and not (isinstance(c.get("anchor"), dict) and "quiz_pause" in c["anchor"]):
+            _, st_enter, st_exit = win
+            win_min = st_enter + 0.05
+            win_max = max(win_min + 0.20, st_exit - 0.15)
+            a_res = _resolve_anchor_v10(c.get("anchor"), timeline, bid or None)
+            if a_res["ok"]:
+                t0 = float(a_res["start"])
+                if t0 < win_min:
+                    c["anchor"] = _shift_anchor(c["anchor"], win_min - t0, is_end=False)
+                    t0 = win_min
+                elif t0 > win_max - 0.12:
+                    c["anchor"] = _shift_anchor(c["anchor"], (win_max - 0.12) - t0, is_end=False)
+                    t0 = win_max - 0.12
+                if c.get("duration") is not None:
+                    c["duration"] = round(min(float(c["duration"]), max(0.20, win_max - t0)), 3)
+                if c.get("end_anchor") is not None:
+                    e_res = _resolve_anchor_v10(c["end_anchor"], timeline, bid or None)
+                    if e_res["ok"]:
+                        t1 = float(e_res["end"])
+                        if t1 > win_max:
+                            c["end_anchor"] = _shift_anchor(c["end_anchor"], win_max - t1, is_end=True)
+                        elif t1 < t0:
+                            c["end_anchor"] = _shift_anchor(c["end_anchor"], t0 - t1, is_end=True)
         cleaned_cues.append(c)
+
+    # Prevent colliding sibling highlights/focus windows within the same stage
+    hl_by_stage: dict[str, list[tuple[float, float, dict[str, Any], float]]] = {}
+    for c in cleaned_cues:
+        if c.get("op") in V10_HIGHLIGHT_OPS or c.get("highlightOnWrite"):
+            bid = str(c.get("block_id") or "")
+            win = block_to_stage_win.get(bid)
+            if not win:
+                continue
+            st_id, _, st_exit = win
+            sp = _resolve_cue_span(c, timeline)
+            if sp is not None:
+                c_end = float(sp[1])
+                if c.get("duration") is not None:
+                    c_end = max(c_end, float(sp[0]) + float(c["duration"]))
+                elif c.get("end_anchor") is None:
+                    c_end = float(sp[0]) + 0.9
+                hl_by_stage.setdefault(st_id, []).append((float(sp[0]), c_end, c, st_exit - 0.15))
+
+    for st_id, items in hl_by_stage.items():
+        items.sort(key=lambda x: (x[0], x[1]))
+        for idx_h in range(len(items) - 1):
+            s0, e0, cue0, win_max = items[idx_h]
+            s1 = items[idx_h + 1][0]
+            max_e = max(s0 + 0.20, min(win_max, s1 - 0.04))
+            if e0 > max_e:
+                bid0 = str(cue0.get("block_id") or "")
+                if cue0.get("end_anchor") is not None:
+                    er = _resolve_anchor_v10(cue0["end_anchor"], timeline, bid0 or None)
+                    if er["ok"] and float(er["end"]) > max_e:
+                        cue0["end_anchor"] = _shift_anchor(cue0["end_anchor"], max_e - float(er["end"]), is_end=True)
+                if cue0.get("duration") is not None:
+                    cue0["duration"] = round(min(float(cue0["duration"]), max(0.20, max_e - s0)), 3)
+                elif cue0.get("end_anchor") is None:
+                    cue0["duration"] = round(min(0.9, max(0.20, max_e - s0)), 3)
+
+    # Serialize writeText cues within each stage so <= 1 writing cursor is active at once
+    wr_by_stage: dict[str, list[tuple[float, int, dict[str, Any], float, float]]] = {}
+    for idx_c, c in enumerate(cleaned_cues):
+        if c.get("op") != "writeText":
+            continue
+        bid = str(c.get("block_id") or "")
+        win = block_to_stage_win.get(bid)
+        if not win:
+            continue
+        st_id, st_enter, st_exit = win
+        a_res = _resolve_anchor_v10(c.get("anchor"), timeline, bid or None)
+        if a_res["ok"]:
+            wr_by_stage.setdefault(st_id, []).append((float(a_res["start"]), idx_c, c, st_enter + 0.05, st_exit - 0.15))
+
+    for st_id, wr_list in wr_by_stage.items():
+        if len(wr_list) < 2:
+            continue
+        wr_list.sort(key=lambda x: (x[0], x[1]))
+        cursor = wr_list[0][3]
+        win_end = wr_list[0][4]
+        for idx_w, (orig_s, _, cue, win_s, _) in enumerate(wr_list):
+            remaining = len(wr_list) - idx_w
+            latest_s = max(win_s, win_end - remaining * 0.28)
+            new_s = min(latest_s, max(orig_s, cursor))
+            if abs(new_s - orig_s) > 0.01:
+                cue["anchor"] = _shift_anchor(cue["anchor"], new_s - orig_s, is_end=False)
+            raw_dur = float(cue.get("duration") or 0.72)
+            max_slot = max(0.24, (win_end - new_s) / remaining - 0.04)
+            new_dur = min(raw_dur, 0.92, max_slot)
+            cue["duration"] = round(max(0.24, new_dur), 3)
+            if cue.get("end_anchor") is not None:
+                er = _resolve_anchor_v10(cue["end_anchor"], timeline, str(cue.get("block_id") or "") or None)
+                if er["ok"]:
+                    cur_e = float(er["end"])
+                    if cur_e < new_s + cue["duration"]:
+                        target_e = min(win_end, new_s + cue["duration"])
+                        cue["end_anchor"] = _shift_anchor(cue["end_anchor"], target_e - cur_e, is_end=True)
+                    elif cur_e > win_end:
+                        cue["end_anchor"] = _shift_anchor(cue["end_anchor"], win_end - cur_e, is_end=True)
+            cursor = new_s + cue["duration"] + 0.03
 
     comp_code = str(row.get("companion_sheet") or script_data.get("companion_sheet") or "NONE").strip()
     comp_tbl = next(

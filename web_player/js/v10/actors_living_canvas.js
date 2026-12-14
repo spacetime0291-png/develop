@@ -96,37 +96,49 @@
     return Reg.mountPropInto(containerEl, propId, propParams, refs, actorId);
   }
 
+  function normalizeQuizRowStatus(rawStatus) {
+    const s = String(rawStatus || "").trim().toLowerCase();
+    if (s === "correct" || s === "right" || s === "true" || s.startsWith("✓")) {
+      return { icon: "✓", toneClass: "is-correct" };
+    }
+    if (s === "wrong" || s === "danger" || s === "false" || s.startsWith("✕") || s === "×") {
+      return { icon: "✕", toneClass: "is-danger" };
+    }
+    return { icon: "•", toneClass: "is-neutral" };
+  }
+
   function buildHeaderBlock(htmlEl, id, params, refs, ctxObj, opts = {}) {
     const initH = params.init_hidden !== false;
     const header = htmlEl("div", { class: `sp-v10-lc-header ${opts.compact ? "is-compact" : ""}`.trim() });
-    const left = htmlEl("div", { class: "sp-v10-lc-header-copy" });
+    const left = htmlEl("div", { class: "sp-v10-head-copy sp-v10-lc-header-copy" });
     const topMeta = htmlEl("div", { class: "sp-v10-lc-meta-row" });
 
     const kickerText = params.kicker || params.badge || ctxObj?.stage?.badge || "";
     if (kickerText || opts.showBadge) {
       const kId = opts.badgeKey ? `${id}-${opts.badgeKey}` : `${id}-kicker`;
       const pill = markWriteReady(
-        regRef(refs, kId, htmlEl("span", { class: `sp-v10-pill ${toneCls(params.badge_tone || params.tone)}`.trim() }, kickerText)),
+        regRef(refs, kId, htmlEl("span", { class: `sp-v10-pill sp-v10-text-leaf ${toneCls(params.badge_tone || params.tone)}`.trim() }, kickerText)),
         initH
       );
       if (opts.alsoRegisterKicker && kId !== `${id}-kicker`) refs[`${id}-kicker`] = pill;
       if (opts.alsoRegisterBadge && kId !== `${id}-badge`) refs[`${id}-badge`] = pill;
       topMeta.appendChild(pill);
     }
-    if (params.instruction) {
-      const inst = markWriteReady(regRef(refs, `${id}-instruction`, htmlEl("span", { class: "sp-v10-lc-instruction" }, params.instruction)), initH);
-      topMeta.appendChild(inst);
-    }
     if (topMeta.childNodes.length > 0) left.appendChild(topMeta);
 
     const titleText = params.title ?? ctxObj?.stage?.title ?? "";
-    const titleEl = markWriteReady(regRef(refs, `${id}-title`, htmlEl("h2", { class: "sp-v10-lc-title" }, titleText)), initH);
+    const titleEl = markWriteReady(regRef(refs, `${id}-title`, htmlEl("h2", { class: "sp-v10-lc-title sp-v10-text-leaf" }, titleText)), initH);
     if (ctxObj?.stageId && !refs[`${ctxObj.stageId}:title`]) refs[`${ctxObj.stageId}:title`] = titleEl;
     if (ctxObj?.stage?.title_id && !refs[ctxObj.stage.title_id]) refs[ctxObj.stage.title_id] = titleEl;
     left.appendChild(titleEl);
 
+    if (params.instruction) {
+      const inst = markWriteReady(regRef(refs, `${id}-instruction`, htmlEl("div", { class: "sp-v10-lc-instruction sp-v10-text-leaf" }, params.instruction)), initH);
+      left.appendChild(inst);
+    }
+
     if (params.subtitle) {
-      const subEl = markWriteReady(regRef(refs, `${id}-subtitle`, htmlEl("div", { class: "sp-v10-lc-subtitle" }, params.subtitle)), initH);
+      const subEl = markWriteReady(regRef(refs, `${id}-subtitle`, htmlEl("div", { class: "sp-v10-lc-subtitle sp-v10-text-leaf" }, params.subtitle)), initH);
       left.appendChild(subEl);
     }
     header.appendChild(left);
@@ -145,7 +157,7 @@
     const noteTxt = item.note ?? item.reason ?? "";
     const wrongEl = markWriteReady(
       regRef(refs, `${rowId}-wrong`, htmlEl("span", { class: "v10-tile is-danger sp-v10-lc-pair-wrong", "data-role": "wrong" }, [
-        htmlEl("span", { class: "sp-v10-word-txt" }, wrongTxt),
+        htmlEl("span", { class: "sp-v10-word-txt sp-v10-text-leaf" }, wrongTxt),
         regRef(refs, `${rowId}-strike`, htmlEl("span", { class: "sp-v10-word-strike" })),
       ])),
       initH
@@ -158,7 +170,7 @@
 
     const rightEl = markWriteReady(
       regRef(refs, `${rowId}-right`, htmlEl("span", { class: "v10-tile is-correct sp-v10-lc-pair-right", "data-role": "right" }, [
-        htmlEl("span", { class: "sp-v10-word-txt" }, rightTxt),
+        htmlEl("span", { class: "sp-v10-word-txt sp-v10-text-leaf" }, rightTxt),
       ])),
       initH
     );
@@ -166,7 +178,7 @@
 
     const noteKey = roleMode === "ex" ? `${rowId}-reason` : `${rowId}-note`;
     const noteEl = markWriteReady(
-      regRef(refs, noteKey, htmlEl("div", { class: "sp-v10-lc-pair-note", "data-role": "reason" }, noteTxt)),
+      regRef(refs, noteKey, htmlEl("div", { class: "sp-v10-lc-pair-note sp-v10-text-leaf", "data-role": "reason" }, noteTxt)),
       initH
     );
     return { wrongEl, arrowEl, rightEl, noteEl };
@@ -230,7 +242,7 @@
       const cid = card.id || `${id}-card-${idx + 1}`;
       const row = markRevealNode(regRef(refs, cid, htmlEl("div", { class: "v10-card sp-v10-lc-card sp-v10-reveal-row sp-v10-focusable" })), initHidden);
       if (card.tag) {
-        row.appendChild(markWriteReady(regRef(refs, `${cid}-tag`, htmlEl("span", { class: `sp-v10-pill ${toneCls(card.tone)}`.trim() }, card.tag)), initHidden));
+        row.appendChild(markWriteReady(regRef(refs, `${cid}-tag`, htmlEl("span", { class: `sp-v10-pill sp-v10-text-leaf ${toneCls(card.tone)}`.trim() }, card.tag)), initHidden));
       }
       const pair = buildPairMarkup(htmlEl, cid, card, refs, initHidden, "card");
       const pairGroup = htmlEl("div", { class: "sp-v10-lc-pair-group" }, [pair.wrongEl, pair.arrowEl, pair.rightEl]);
@@ -244,7 +256,7 @@
     root.appendChild(bodyRow);
 
     if (params.takeaway) {
-      root.appendChild(markWriteReady(regRef(refs, `${id}-takeaway`, htmlEl("div", { class: "v10-card sp-v10-lc-takeaway" }, params.takeaway)), initHidden));
+      root.appendChild(markWriteReady(regRef(refs, `${id}-takeaway`, htmlEl("div", { class: "v10-card sp-v10-lc-takeaway sp-v10-text-leaf" }, params.takeaway)), initHidden));
     }
     if (mountEl) mountEl.appendChild(root);
     return { root };
@@ -268,11 +280,11 @@
       const card = markRevealNode(regRef(refs, sid, htmlEl("div", { class: "v10-card sp-v10-lc-pillar sp-v10-reveal-row sp-v10-focusable" })), initHidden);
       const top = htmlEl("div", { class: "sp-v10-lc-pillar-head" });
       if (p.badge) {
-        top.appendChild(markWriteReady(regRef(refs, `${sid}-badge`, htmlEl("span", { class: `sp-v10-pill ${toneCls(p.tone)}`.trim() }, p.badge)), initHidden));
+        top.appendChild(markWriteReady(regRef(refs, `${sid}-badge`, htmlEl("span", { class: `sp-v10-pill sp-v10-text-leaf ${toneCls(p.tone)}`.trim() }, p.badge)), initHidden));
       }
-      top.appendChild(markWriteReady(regRef(refs, `${sid}-title`, htmlEl("div", { class: "sp-v10-lc-pillar-title" }, p.title || "")), initHidden));
-      const ruleEl = markWriteReady(regRef(refs, `${sid}-rule`, htmlEl("div", { class: "sp-v10-lc-pillar-rule" }, p.rule || "")), initHidden);
-      const exEl = markWriteReady(regRef(refs, `${sid}-example`, htmlEl("div", { class: "sp-v10-lc-pillar-ex" }, p.example || "")), initHidden);
+      top.appendChild(markWriteReady(regRef(refs, `${sid}-title`, htmlEl("div", { class: "sp-v10-lc-pillar-title sp-v10-text-leaf" }, p.title || "")), initHidden));
+      const ruleEl = markWriteReady(regRef(refs, `${sid}-rule`, htmlEl("div", { class: "sp-v10-lc-pillar-rule sp-v10-text-leaf" }, p.rule || "")), initHidden);
+      const exEl = markWriteReady(regRef(refs, `${sid}-example`, htmlEl("div", { class: "sp-v10-lc-pillar-ex sp-v10-text-leaf" }, p.example || "")), initHidden);
       card.append(top, ruleEl, exEl);
       grid.appendChild(card);
     });
@@ -280,7 +292,7 @@
 
     if (params.takeaway || params.foot) {
       const txt = typeof params.foot === "object" ? params.foot.text || params.foot.left || "" : (params.takeaway || params.foot || "");
-      root.appendChild(markWriteReady(regRef(refs, `${id}-takeaway`, htmlEl("div", { class: "v10-card sp-v10-lc-takeaway" }, txt)), initHidden));
+      root.appendChild(markWriteReady(regRef(refs, `${id}-takeaway`, htmlEl("div", { class: "v10-card sp-v10-lc-takeaway sp-v10-text-leaf" }, txt)), initHidden));
     }
     if (mountEl) mountEl.appendChild(root);
     return { root };
@@ -294,7 +306,7 @@
     root.appendChild(buildHeaderBlock(htmlEl, id, params, refs, c, { showBadge: true, compact: true, svgInHeader: true, svgRole: "pillars" }));
 
     const ruleBox = markRevealNode(
-      regRef(refs, `${id}-rule`, htmlEl("div", { class: "v10-card sp-v10-lc-rule-box" }, params.rule || "")),
+      regRef(refs, `${id}-rule`, htmlEl("div", { class: "v10-card sp-v10-lc-rule-box sp-v10-text-leaf" }, params.rule || "")),
       initHidden,
       6
     );
@@ -308,10 +320,10 @@
       const mode = ex.mode || ((ex.text || ex.sentence) && !ex.wrong && !ex.right ? "sentence" : "pair");
       const row = markRevealNode(regRef(refs, eid, htmlEl("div", { class: `v10-card sp-v10-lc-ex-row is-mode-${mode} sp-v10-reveal-row sp-v10-focusable` })), initHidden);
       if (mode === "sentence") {
-        const sentEl = markWriteReady(regRef(refs, `${eid}-text`, htmlEl("div", { class: "sp-v10-lc-ex-sent" })), initHidden);
+        const sentEl = markWriteReady(regRef(refs, `${eid}-text`, htmlEl("div", { class: "sp-v10-lc-ex-sent sp-v10-text-leaf" })), initHidden);
         appendSentenceWithKeys(htmlEl, sentEl, ex.text || ex.sentence || "", ex.key || ex.keyword || ex.keys, `${eid}-key`, refs, ex.tone || "accent");
         if (refs[`${eid}-key-1`] && !refs[`${eid}-key`]) refs[`${eid}-key`] = refs[`${eid}-key-1`];
-        const reasonEl = markWriteReady(regRef(refs, `${eid}-reason`, htmlEl("div", { class: "sp-v10-lc-pair-note" }, ex.reason || ex.note || "")), initHidden);
+        const reasonEl = markWriteReady(regRef(refs, `${eid}-reason`, htmlEl("div", { class: "sp-v10-lc-pair-note sp-v10-text-leaf" }, ex.reason || ex.note || "")), initHidden);
         row.append(sentEl, reasonEl);
       } else {
         const pair = buildPairMarkup(htmlEl, eid, ex, refs, initHidden, "ex");
@@ -323,7 +335,7 @@
     root.appendChild(exList);
 
     if (params.callout) {
-      root.appendChild(markWriteReady(regRef(refs, `${id}-callout`, htmlEl("div", { class: "v10-card sp-v10-lc-callout" }, params.callout)), initHidden));
+      root.appendChild(markWriteReady(regRef(refs, `${id}-callout`, htmlEl("div", { class: "v10-card sp-v10-lc-callout sp-v10-text-leaf" }, params.callout)), initHidden));
     }
     if (mountEl) mountEl.appendChild(root);
     return { root };
@@ -392,8 +404,9 @@
       const sid = sm.id || `${id}-summary-${idx + 1}`;
       const card = markRevealNode(regRef(refs, sid, htmlEl("div", { class: "v10-card sp-v10-lc-summary-item sp-v10-reveal-row sp-v10-focusable" })), true);
       const fixTxt = sm.fix || (sm.wrong && sm.right ? `${sm.wrong} → ${sm.right}` : sm.right || "");
-      const fixEl = markWriteReady(regRef(refs, `${sid}-fix`, htmlEl("div", { class: "sp-v10-lc-summary-fix" }, fixTxt)), true);
-      const rEl = markWriteReady(regRef(refs, `${sid}-reason`, htmlEl("div", { class: "sp-v10-lc-summary-reason" }, sm.reason || "")), true);
+      const fixEl = markWriteReady(regRef(refs, `${sid}-fix`, htmlEl("div", { class: "sp-v10-lc-summary-title sp-v10-lc-summary-fix sp-v10-text-leaf" }, fixTxt)), true);
+      refs[`${sid}-title`] = fixEl;
+      const rEl = markWriteReady(regRef(refs, `${sid}-reason`, htmlEl("div", { class: "sp-v10-lc-summary-reason sp-v10-text-leaf" }, sm.reason || "")), true);
       card.append(fixEl, rEl);
       sumRow.appendChild(card);
     });
@@ -412,21 +425,21 @@
     const stack = htmlEl("div", { class: "sp-v10-lc-duel-stack", "data-focus-group": `${id}-panels` });
 
     const wrongPanel = markRevealNode(regRef(refs, `${id}-wrong-panel`, htmlEl("div", { class: "v10-card sp-v10-lc-duel-card is-wrong sp-v10-reveal-row sp-v10-focusable" })), initHidden);
-    const wrongLbl = markWriteReady(regRef(refs, `${id}-wrong-label`, htmlEl("span", { class: "sp-v10-pill is-danger" }, params.wrong_label || "")), initHidden);
-    const wrongSent = markWriteReady(regRef(refs, `${id}-wrong-sent`, htmlEl("div", { class: "sp-v10-lc-duel-sent" })), initHidden);
+    const wrongLbl = markWriteReady(regRef(refs, `${id}-wrong-label`, htmlEl("span", { class: "sp-v10-pill is-danger sp-v10-text-leaf" }, params.wrong_label || "")), initHidden);
+    const wrongSent = markWriteReady(regRef(refs, `${id}-wrong-sent`, htmlEl("div", { class: "sp-v10-lc-duel-sent sp-v10-text-leaf" })), initHidden);
     appendSentenceWithKeys(htmlEl, wrongSent, params.wrong_sentence || "", params.wrong_keys, `${id}-wrong-key`, refs, "danger");
     wrongPanel.append(wrongLbl, wrongSent);
 
     const bridge = htmlEl("div", { class: "sp-v10-lc-duel-bridge" });
     const bridgeArr = regRef(refs, `${id}-bridge`, htmlEl("span", { class: "sp-v10-duel-arrow" }, "↓"));
-    const bridgeNote = markWriteReady(regRef(refs, `${id}-bridge-note`, htmlEl("span", { class: "sp-v10-pill is-accent" }, params.bridge_note || "")), initHidden);
+    const bridgeNote = markWriteReady(regRef(refs, `${id}-bridge-note`, htmlEl("span", { class: "sp-v10-pill is-accent sp-v10-text-leaf" }, params.bridge_note || "")), initHidden);
     bridge.append(bridgeArr, bridgeNote);
 
     const rightPanel = markRevealNode(regRef(refs, `${id}-right-panel`, htmlEl("div", { class: "v10-card sp-v10-lc-duel-card is-right sp-v10-reveal-row sp-v10-focusable" })), initHidden);
-    const rightLbl = markWriteReady(regRef(refs, `${id}-right-label`, htmlEl("span", { class: "sp-v10-pill is-correct" }, params.right_label || "")), initHidden);
-    const rightSent = markWriteReady(regRef(refs, `${id}-right-sent`, htmlEl("div", { class: "sp-v10-lc-duel-sent" })), initHidden);
+    const rightLbl = markWriteReady(regRef(refs, `${id}-right-label`, htmlEl("span", { class: "sp-v10-pill is-correct sp-v10-text-leaf" }, params.right_label || "")), initHidden);
+    const rightSent = markWriteReady(regRef(refs, `${id}-right-sent`, htmlEl("div", { class: "sp-v10-lc-duel-sent sp-v10-text-leaf" })), initHidden);
     appendSentenceWithKeys(htmlEl, rightSent, params.right_sentence || "", params.right_keys, `${id}-right-key`, refs, "correct");
-    const reasonEl = markWriteReady(regRef(refs, `${id}-reason`, htmlEl("div", { class: "sp-v10-lc-duel-reason" }, params.reason || "")), initHidden);
+    const reasonEl = markWriteReady(regRef(refs, `${id}-reason`, htmlEl("div", { class: "sp-v10-lc-duel-reason sp-v10-text-leaf" }, params.reason || "")), initHidden);
     rightPanel.append(rightLbl, rightSent, reasonEl);
 
     stack.append(wrongPanel, bridge, rightPanel);
@@ -454,12 +467,14 @@
     steps.forEach((st, idx) => {
       const sid = st.id || `${id}-step-${idx + 1}`;
       const card = markRevealNode(regRef(refs, sid, htmlEl("div", { class: "v10-card sp-v10-step sp-v10-reveal-row sp-v10-focusable" })), initHidden);
-      const numEl = markWriteReady(regRef(refs, `${sid}-num`, htmlEl("span", { class: `sp-v10-pill ${toneCls(st.tone)}`.trim() }, st.num || `0${idx + 1}`)), initHidden);
-      const titleEl = markWriteReady(regRef(refs, `${sid}-title`, htmlEl("div", { class: "sp-v10-step-title" }, st.title || "")), initHidden);
-      const head = htmlEl("div", { class: "sp-v10-step-head" }, [numEl, titleEl]);
-      const descEl = markWriteReady(regRef(refs, `${sid}-desc`, htmlEl("div", { class: "sp-v10-step-desc" }, st.desc || "")), initHidden);
-      const sampleEl = markWriteReady(regRef(refs, `${sid}-sample`, htmlEl("div", { class: "sp-v10-step-sample" }, st.sample || "")), initHidden);
-      card.append(head, descEl, sampleEl);
+      const numTxt = st.num !== undefined ? String(st.num).replace(/^0+(\d)/, "$1") : String(idx + 1);
+      const numEl = markWriteReady(regRef(refs, `${sid}-num`, htmlEl("span", { class: `sp-v10-pill sp-v10-step-badge sp-v10-text-leaf ${toneCls(st.tone)}`.trim() }, numTxt)), initHidden);
+      const copyCol = htmlEl("div", { class: "sp-v10-step-copy" });
+      const titleEl = markWriteReady(regRef(refs, `${sid}-title`, htmlEl("div", { class: "sp-v10-step-title sp-v10-text-leaf" }, st.title || "")), initHidden);
+      const descEl = markWriteReady(regRef(refs, `${sid}-desc`, htmlEl("div", { class: "sp-v10-step-desc sp-v10-text-leaf" }, st.desc || "")), initHidden);
+      const sampleEl = markWriteReady(regRef(refs, `${sid}-sample`, htmlEl("div", { class: "sp-v10-step-sample sp-v10-text-leaf" }, st.sample || "")), initHidden);
+      copyCol.append(titleEl, descEl, sampleEl);
+      card.append(numEl, copyCol);
       stepsCol.appendChild(card);
     });
 
@@ -478,9 +493,9 @@
     const topBox = htmlEl("div", { class: "sp-v10-lc-quiz-top" });
     const headCopy = htmlEl("div", { class: "sp-v10-lc-quiz-head-copy" });
     if (params.kicker) {
-      headCopy.appendChild(markWriteReady(regRef(refs, `${id}-kicker`, htmlEl("span", { class: "sp-v10-pill" }, params.kicker)), initHidden));
+      headCopy.appendChild(markWriteReady(regRef(refs, `${id}-kicker`, htmlEl("span", { class: "sp-v10-pill sp-v10-text-leaf" }, params.kicker)), initHidden));
     }
-    headCopy.appendChild(markWriteReady(regRef(refs, `${id}-title`, htmlEl("div", { class: "sp-v10-lc-quiz-title" }, params.title || "")), initHidden));
+    headCopy.appendChild(markWriteReady(regRef(refs, `${id}-title`, htmlEl("div", { class: "sp-v10-lc-quiz-title sp-v10-text-leaf" }, params.title || "")), initHidden));
     const propBox = htmlEl("div", { class: "sp-v10-lc-quiz-svg-box" });
     pickAndMountSvg(propBox, params, refs, id, "quiz", c);
     topBox.append(headCopy, propBox);
@@ -491,8 +506,9 @@
     rowsData.forEach((r, idx) => {
       const rid = r.id || `${id}-row-${idx + 1}`;
       const rowEl = markRevealNode(regRef(refs, rid, htmlEl("div", { class: "sp-v10-quiz-row sp-v10-reveal-row sp-v10-focusable" })), initHidden);
-      const textEl = markWriteReady(regRef(refs, `${rid}-text`, htmlEl("div", { class: "sp-v10-quiz-title" }, r.text || r.title || "")), initHidden);
-      const statusEl = markWriteReady(regRef(refs, `${rid}-status`, htmlEl("span", { class: "sp-v10-pill is-neutral sp-v10-row-status", "data-role": "status" }, r.status || r.sub || "")), initHidden);
+      const textEl = markWriteReady(regRef(refs, `${rid}-text`, htmlEl("div", { class: "sp-v10-quiz-title sp-v10-text-leaf" }, r.text || r.title || "")), initHidden);
+      const stMeta = normalizeQuizRowStatus(r.status || r.sub);
+      const statusEl = markRevealNode(regRef(refs, `${rid}-status`, htmlEl("span", { class: `sp-v10-pill ${stMeta.toneClass} sp-v10-row-status`, "data-role": "status" }, stMeta.icon)), initHidden, 0);
       rowEl.append(textEl, statusEl);
       rowsWrap.appendChild(rowEl);
     });
@@ -534,8 +550,8 @@
       const isObj = r && typeof r === "object";
       const rid = (isObj && r.id) || `${id}-rule-${idx + 1}`;
       const row = markRevealNode(regRef(refs, rid, htmlEl("div", { class: "v10-card sp-v10-anchor-rule sp-v10-reveal-row sp-v10-focusable", "data-slot-id": rid })), initHidden);
-      const numEl = regRef(refs, `${rid}-num`, htmlEl("span", { class: `sp-v10-pill ${toneCls(isObj ? r.tone || "correct" : "correct")}`.trim() }, isObj && r.num !== undefined ? String(r.num) : String(idx + 1)));
-      const txtEl = markWriteReady(regRef(refs, `${rid}-text`, htmlEl("span", { class: "sp-v10-anchor-text", "data-anchor-text": "1" }, isObj ? r.text || r.title || "" : String(r))), initHidden);
+      const numEl = regRef(refs, `${rid}-num`, htmlEl("span", { class: `sp-v10-pill sp-v10-anchor-num ${toneCls(isObj ? r.tone || "correct" : "correct")}`.trim() }, isObj && r.num !== undefined ? String(r.num) : String(idx + 1)));
+      const txtEl = markWriteReady(regRef(refs, `${rid}-text`, htmlEl("span", { class: "sp-v10-anchor-text sp-v10-text-leaf", "data-anchor-text": "1" }, isObj ? r.text || r.title || "" : String(r))), initHidden);
       row._textEl = txtEl;
       row.append(numEl, txtEl);
       rulesCol.appendChild(row);
@@ -547,7 +563,7 @@
 
     const footRow = htmlEl("div", { class: "sp-v10-lc-anchor-foot" });
     if (params.closing !== false) {
-      footRow.appendChild(markWriteReady(regRef(refs, `${id}-closing`, htmlEl("div", { class: "sp-v10-lc-closing" }, params.closing || "")), initHidden));
+      footRow.appendChild(markWriteReady(regRef(refs, `${id}-closing`, htmlEl("div", { class: "sp-v10-lc-closing sp-v10-text-leaf" }, params.closing || "")), initHidden));
     }
     const replayBtn = markRevealNode(regRef(refs, "end-replay-btn", htmlEl("button", { type: "button", id: "end-replay-btn", class: "sp-v10-replay-btn" }, params.replay_label || "↻ Ulangi Materi")), initHidden);
     replayBtn.addEventListener("click", () => {

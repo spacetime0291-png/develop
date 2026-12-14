@@ -237,21 +237,40 @@
 
     const stages = Array.isArray(sceneData?.stages) ? sceneData.stages : [];
     const stageEnters = stages.map((st) => Layout.resolveAnchor(clock, st.enter, st.block_id || null, clockMeta));
+    const stageTimelineMeta = [];
+    const stageMetaByEl = new WeakMap();
+    const MIN_STAGE_GAP = 0.08;
+    const STAGE_EXIT_DUR = 0.30;
+    const STINGER_EXIT_DUR = 0.26;
     stages.forEach((stage, sIdx) => {
       const sId = stage.id || `v10-stage-${sIdx + 1}`;
       if (stage.block_id) stageBlockMap[sId] = stage.block_id;
       const enterAt = stageEnters[sIdx];
       let exitAt = stage.exit !== undefined && stage.exit !== null ? Layout.resolveAnchor(clock, stage.exit, stage.block_id || null, clockMeta) : null;
-      if (exitAt === null && stage.keep_open !== true && sIdx < stages.length - 1) {
-        const nextEnter = stageEnters[sIdx + 1];
-        if (nextEnter > enterAt + 0.25) exitAt = Math.max(enterAt + 0.4, nextEnter - 0.14);
+      const hasNext = sIdx < stages.length - 1;
+      const nextEnter = hasNext ? stageEnters[sIdx + 1] : null;
+      const isStinger = stage.type === "stinger";
+      const exitDur = isStinger ? STINGER_EXIT_DUR : STAGE_EXIT_DUR;
+
+      if (hasNext && nextEnter !== null) {
+        const latestExitStart = Math.max(enterAt + 0.25, Number((nextEnter - MIN_STAGE_GAP - exitDur).toFixed(3)));
+        if (exitAt === null && stage.keep_open !== true) {
+          exitAt = latestExitStart;
+        } else if (exitAt !== null && exitAt > latestExitStart) {
+          exitAt = latestExitStart;
+        }
       }
 
-      if (stage.type === "stinger") {
+      if (isStinger) {
         const endAt = exitAt ?? enterAt + 1.5;
         masterTl.to(topBadge, { autoAlpha: 0, duration: 0.2 }, Math.max(0, enterAt - 0.1));
         masterTl.to(topBadge, { autoAlpha: 1, duration: 0.25 }, Math.max(enterAt + 0.1, endAt - 0.05));
-        Layout.makeStinger(activeZone, masterTl, WK, stage.stinger || stage, enterAt, endAt);
+        const stingerRes = Layout.makeStinger(activeZone, masterTl, WK, stage.stinger || stage, enterAt, endAt);
+        if (stingerRes?.wrap) {
+          const meta = { el: stingerRes.wrap, enterAt, exitAt: endAt, isStinger: true };
+          stageTimelineMeta.push(meta);
+          stageMetaByEl.set(stingerRes.wrap, meta);
+        }
         return;
       }
 
@@ -264,6 +283,9 @@
       const prevRefKeys = new Set(Object.keys(refsById));
       const stageEl = Layout.makeStage(activeZone, masterTl, { ...stage, id: sId }, enterAt, exitAt);
       stageEls.push(stageEl);
+      const meta = { el: stageEl, enterAt, exitAt, isStinger: false };
+      stageTimelineMeta.push(meta);
+      stageMetaByEl.set(stageEl, meta);
       refsById[sId] = stageEl;
 
       const stageActors = Array.isArray(stage.actors) ? stage.actors : [];
@@ -358,12 +380,30 @@
       Ops.executeCueOp(opCtx, { ...cue, start: tStart, end: tEnd });
     });
 
+    // Mutually exclusive stage transition guard: ensure every prior stage is autoAlpha:0 before next enters
+    stageTimelineMeta.forEach((curMeta, k) => {
+      const guardAt = Math.max(0, Number((curMeta.enterAt - 0.02).toFixed(3)));
+      for (let j = 0; j < k; j++) {
+        const prevMeta = stageTimelineMeta[j];
+        if (prevMeta?.el && curMeta.enterAt > prevMeta.enterAt + 0.05) {
+          masterTl.set(prevMeta.el, { autoAlpha: 0 }, guardAt);
+        }
+      }
+    });
+
     const quizCtrl = wireQuizContract(masterTl, ctx, quizSlots, quizState, qp);
     const replayBtn = refsById["end-replay-btn"] || document.getElementById("end-replay-btn");
     const classTracked = new Map();
     const textTracked = new Map();
     const focusTracked = new Set();
     tickRanges.forEach((r) => {
+      if (r.el && typeof r.el.closest === "function") {
+        const stEl = r.el.closest(".sp-v10-stage");
+        const stMeta = stEl ? stageMetaByEl.get(stEl) : null;
+        if (stMeta && stMeta.exitAt !== null && stMeta.exitAt !== undefined) {
+          if (r.end === null || r.end > stMeta.exitAt) r.end = stMeta.exitAt;
+        }
+      }
       if (r.kind === "class") {
         if (!classTracked.has(r.el)) classTracked.set(r.el, new Set());
         classTracked.get(r.el).add(r.className);

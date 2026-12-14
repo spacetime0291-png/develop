@@ -127,6 +127,7 @@
 
   function markPaneRevealed(opCtx, paneEl, tAt) {
     if (!paneEl || !opCtx.masterTl) return;
+    if (paneEl.classList?.contains("sp-v10-stage")) return;
     if (!opCtx.revealedPanes) opCtx.revealedPanes = new WeakMap();
     if (!opCtx.revealedPaneTweens) opCtx.revealedPaneTweens = new WeakMap();
     const prev = opCtx.revealedPanes.get(paneEl);
@@ -224,8 +225,122 @@
       el.classList.contains("sp-v10-card") ||
       el.classList.contains("sp-v10-reveal-row") ||
       el.classList.contains("sp-v10-step") ||
-      el.classList.contains("v10-card")
+      el.classList.contains("v10-card") ||
+      el.classList.contains("sp-v10-lc-rule-box") ||
+      el.classList.contains("sp-v10-lc-takeaway") ||
+      el.classList.contains("sp-v10-lc-callout") ||
+      el.classList.contains("sp-v10-lc-sentence-box") ||
+      el.classList.contains("sp-v10-lc-summary-item") ||
+      el.classList.contains("sp-v10-lc-duel-card") ||
+      el.classList.contains("sp-v10-anchor-rule") ||
+      el.classList.contains("sp-v10-quiz-row") ||
+      el.classList.contains("sp-v10-surg-slot")
     );
+  }
+
+  function hasNonInkChildren(el) {
+    if (!el || !el.children) return false;
+    for (let i = 0; i < el.children.length; i++) {
+      const ch = el.children[i];
+      const cls = ch.classList;
+      if (!cls) return true;
+      if (
+        !cls.contains("sp-ink-word") &&
+        !cls.contains("sp-ink-glyphs") &&
+        !cls.contains("sp-ink-nib") &&
+        !cls.contains("sp-v10-write-flow")
+      ) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function resolveLeafTextTarget(el) {
+    if (!el || typeof Element === "undefined" || !(el instanceof Element)) return el;
+    if (
+      el.classList.contains("sp-v10-text-leaf") ||
+      el.hasAttribute("data-anchor-text") ||
+      el.classList.contains("sp-v10-word-txt")
+    ) {
+      return el;
+    }
+    if (!hasNonInkChildren(el)) return el;
+    const leafSelectors = [
+      ".sp-v10-word-txt",
+      "[data-anchor-text]",
+      ".sp-v10-text-leaf",
+      ".sp-v10-lc-ex-sent",
+      ".sp-v10-lc-pillar-title",
+      ".sp-v10-lc-pillar-rule",
+      ".sp-v10-step-title",
+      ".sp-v10-step-desc",
+      ".sp-v10-quiz-title",
+      ".sp-v10-anchor-text",
+      "[class$='-text']",
+      "[class$='-desc']",
+      "[class$='-rule']",
+      "[class$='-title']",
+    ];
+    for (let i = 0; i < leafSelectors.length; i++) {
+      const hit = el.querySelector(leafSelectors[i]);
+      if (hit) return hit;
+    }
+    return el;
+  }
+
+  function ensureWriteFlowTarget(el) {
+    if (!el || typeof Element === "undefined" || !(el instanceof Element)) return el;
+    let disp = "";
+    try {
+      disp = window.getComputedStyle(el).display || "";
+    } catch { /* ignore detached */ }
+    if (disp.includes("flex") || disp.includes("grid")) {
+      let flow = el.querySelector(":scope > .sp-v10-write-flow");
+      if (!flow) {
+        flow = document.createElement("span");
+        flow.className = "sp-v10-write-flow";
+        while (el.firstChild) flow.appendChild(el.firstChild);
+        el.appendChild(flow);
+      }
+      return flow;
+    }
+    return el;
+  }
+
+  function clampTextWriteNibs(masterTl, built, startAt, totalDur) {
+    if (!masterTl || !Array.isArray(built) || built.length < 2) return;
+    const step = totalDur / built.length;
+    for (let i = 0; i < built.length - 1; i++) {
+      if (built[i]?.nib) {
+        masterTl.set(built[i].nib, { autoAlpha: 0 }, startAt + (i + 1) * step);
+      }
+    }
+  }
+
+  function clampSeqWriteNibs(masterTl, built, leadSec) {
+    if (!masterTl || !Array.isArray(built) || built.length < 2) return;
+    for (let i = 0; i < built.length - 1; i++) {
+      const currNib = built[i]?.nib;
+      const nextIt = built[i + 1]?.item;
+      if (!currNib || !nextIt) continue;
+      const nextStart = Math.max(0, Number(nextIt.start ?? 0) + Number(leadSec ?? -0.18));
+      const currStart = Math.max(0, Number(built[i]?.item?.start ?? 0) + Number(leadSec ?? -0.18));
+      if (nextStart > currStart) {
+        masterTl.set(currNib, { autoAlpha: 0 }, nextStart);
+      }
+    }
+  }
+
+  function normalizeRowBadgeIcon(rawVal, status) {
+    const raw = rawVal !== undefined && rawVal !== null ? String(rawVal).trim() : "";
+    const low = raw.toLowerCase();
+    if (!raw || low === "correct" || low === "right" || low === "wrong" || low === "danger" || low === "active") {
+      if (status === "correct" || low === "correct" || low === "right") return "✓";
+      if (status === "wrong" || low === "wrong" || low === "danger") return "✕";
+      return "•";
+    }
+    return raw;
   }
 
   function toneToActiveClass(tone) {
@@ -267,20 +382,31 @@
 
   function opWriteText(opCtx, cue, tStart, tEnd) {
     const hlOnWrite = Boolean(cue.highlightOnWrite ?? cue.highlight_on_write);
-    resolveTargetsWithDiag(opCtx, cue.targets || cue.target, cue, tStart).forEach((el) => {
+    resolveTargetsWithDiag(opCtx, cue.targets || cue.target, cue, tStart).forEach((rawEl) => {
+      const el = resolveLeafTextTarget(rawEl);
       ensureAncestorsVisible(opCtx, el, tStart);
-      if (el.hasAttribute?.("data-pair-right") && el.previousElementSibling?.classList?.contains("sp-v10-pair-arrow") && isHiddenAtRest(el.previousElementSibling)) {
-        opCtx.masterTl.to(el.previousElementSibling, { autoAlpha: 1, scaleX: 1, duration: 0.2, ease: "power2.out", immediateRender: false }, Math.max(0, tStart - 0.08));
+      if (el.dataset?.v10Written === "1") {
+        opVocalHighlight(opCtx, { ...cue, target: rawEl, fade_after: true }, tStart, tEnd);
+        return;
+      }
+      if (el.dataset) el.dataset.v10Written = "1";
+      const flowEl = ensureWriteFlowTarget(el);
+      if (flowEl.dataset) flowEl.dataset.v10Written = "1";
+
+      const tileParent = el.closest?.("[data-pair-right]") || el;
+      if (tileParent.hasAttribute?.("data-pair-right") && tileParent.previousElementSibling?.classList?.contains("sp-v10-pair-arrow") && isHiddenAtRest(tileParent.previousElementSibling)) {
+        opCtx.masterTl.to(tileParent.previousElementSibling, { autoAlpha: 1, scaleX: 1, duration: 0.2, ease: "power2.out", immediateRender: false }, Math.max(0, tStart - 0.08));
       }
       const dur = cue.duration ?? (tEnd && tEnd > tStart ? Math.min(1.6, Math.max(0.32, tEnd - tStart)) : undefined);
-      const built = opCtx.WK.writeText(opCtx.masterTl, el, tStart, {
+      const built = opCtx.WK.writeText(opCtx.masterTl, flowEl, tStart, {
         ...(cue.text !== undefined ? { text: cue.text } : {}),
         ...(dur !== undefined ? { duration: dur } : {}),
         ...(cue.highlight_words || cue.highlightWords ? { highlightWords: cue.highlight_words || cue.highlightWords } : {}),
       });
+      const usedDur = Math.max(0.24, Number(dur ?? Math.min(1.6, Math.max(0.32, Math.max(1, built.length) * 0.14))));
+      clampTextWriteNibs(opCtx.masterTl, built, tStart, usedDur);
       if (hlOnWrite) {
-        const calcDur = dur ?? Math.min(1.6, Math.max(0.32, Math.max(1, built.length) * 0.14));
-        const endT = tEnd && tEnd > tStart ? tEnd : tStart + calcDur + 0.18;
+        const endT = tEnd && tEnd > tStart ? tEnd : tStart + usedDur + 0.18;
         const focusEl = el.closest?.(".sp-v10-focusable") || el.closest?.(".sp-v10-card, .sp-v10-reveal-row, .sp-v10-step") || el;
         applyFocusAndDim(opCtx, focusEl, tStart, endT, {
           tone: cue.tone || "accent",
@@ -326,10 +452,16 @@
     recordWriteCue(opCtx, cue, target, firstClipAt, { items: children.length, mode: "surgery_tokens" });
   }
 
-  function opWriteWordSequence(opCtx, cue, tStart) {
-    const target = resolveOne(opCtx, cue.target);
-    if (!target) {
+  function opWriteWordSequence(opCtx, cue, tStart, tEnd) {
+    const rawTarget = resolveOne(opCtx, cue.target);
+    if (!rawTarget) {
       recordMissing(opCtx, cue, cue.target, tStart);
+      return;
+    }
+    const isSurgeryTarget = rawTarget.id === "surg-sentence" || Boolean(rawTarget.querySelector?.(".sp-v10-surg-slot"));
+    const target = isSurgeryTarget ? rawTarget : resolveLeafTextTarget(rawTarget);
+    if (target.dataset?.v10Written === "1") {
+      opVocalHighlight(opCtx, { ...cue, target: rawTarget, fade_after: true }, tStart, tEnd);
       return;
     }
     const bid = cue.block_id || cue.blockId || null;
@@ -369,16 +501,21 @@
         };
       });
     }
-    if (target.id === "surg-sentence" || target.querySelector?.(".sp-v10-surg-slot")) {
+    if (isSurgeryTarget) {
+      if (target.dataset) target.dataset.v10Written = "1";
       animateExistingSurgerySequence(opCtx, cue, target, items, tStart);
       return;
     }
+    if (target.dataset) target.dataset.v10Written = "1";
+    const flowEl = ensureWriteFlowTarget(target);
+    if (flowEl.dataset) flowEl.dataset.v10Written = "1";
     const leadSec = Number(cue.lead ?? -0.18);
     const firstClipAt = items.length > 0
       ? Math.min(tStart, ...items.map((it) => Math.max(0, Number(it.start ?? tStart) + leadSec)))
       : tStart;
     ensureAncestorsVisible(opCtx, target, firstClipAt);
-    const built = opCtx.WK.writeWordSequence(opCtx.masterTl, target, items, { leadSec });
+    const built = opCtx.WK.writeWordSequence(opCtx.masterTl, flowEl, items, { leadSec });
+    clampSeqWriteNibs(opCtx.masterTl, built, leadSec);
     built.forEach((b) => {
       if (b?.item?.id && b.wrap) opCtx.refsById[b.item.id] = b.wrap;
     });
@@ -431,9 +568,9 @@
 
   function opVocalHighlight(opCtx, cue, tStart, tEnd) {
     const endT = tEnd !== null && tEnd > tStart ? tEnd : tStart + Number(cue.duration ?? 0.9);
-    const fadeAfter = Boolean(cue.fade_after ?? cue.fadeAfter);
     const dimOpt = cue.dimSiblings ?? cue.dim_siblings;
     const dimGroup = cue.dimGroup || cue.dim_group || null;
+    const keep = Boolean(cue.keep);
     resolveTargetsWithDiag(opCtx, cue.targets || cue.target, cue, tStart).forEach((el) => {
       ensureAncestorsVisible(opCtx, el, tStart);
       const isSvg = typeof SVGElement !== "undefined" && el instanceof SVGElement;
@@ -444,26 +581,51 @@
         const hlVars = { scale: 1.06, filter: `drop-shadow(0 0 8px ${hlTone})`, duration: 0.24, ease: "power2.out" };
         if ((el.tagName || "").toLowerCase() !== "text" && el.getAttribute("stroke")) hlVars.stroke = hlTone;
         opCtx.masterTl.to(el, hlVars, tStart);
-        if (fadeAfter || (tEnd !== null && tEnd > tStart + 0.1)) {
+        if (!keep && endT > tStart + 0.1) {
           opCtx.masterTl.to(el, { scale: 1, filter: "none", duration: 0.24, ease: "power2.inOut" }, endT);
         }
         return;
       }
 
       const containerMode = isFocusableContainer(el);
-      const shouldDim = dimOpt !== undefined ? Boolean(dimOpt) : containerMode;
-      const sweepEl = containerMode ? (el.querySelector?.(".sp-v10-focus-sweep") || el) : el;
-      opCtx.WK.vocalHighlight(opCtx.masterTl, sweepEl, tStart, endT, {
-        tone: cue.tone,
-        fadeAfter,
-      });
-
-      if (containerMode || shouldDim) {
+      if (containerMode) {
+        const shouldDim = dimOpt !== undefined ? Boolean(dimOpt) : true;
         applyFocusAndDim(opCtx, el, tStart, endT, {
           tone: cue.tone,
           dimSiblings: shouldDim,
           dimGroup,
-          keep: Boolean(cue.keep),
+          keep,
+        });
+        return;
+      }
+
+      // Inline short text/span highlight: soft underline stabilo, always fades cleanly to opacity 0 after dur
+      el.classList.add("sp-vocal-mark", "sp-v10-inline-mark");
+      if (cue.tone === "correct") el.classList.add("is-tone-correct");
+      else if (cue.tone === "danger") el.classList.add("is-tone-danger");
+      const dur = Math.max(0.18, Math.min(0.42, (endT - tStart) * 0.75));
+      if (typeof gsap !== "undefined") gsap.set(el, { "--mark-progress": 0, "--v10-mark-alpha": 0 });
+      opCtx.masterTl.fromTo(
+        el,
+        { "--mark-progress": 0, "--v10-mark-alpha": 0 },
+        { "--mark-progress": 1, "--v10-mark-alpha": 0.55, duration: dur, ease: "power2.out" },
+        tStart
+      );
+      if (!keep && endT > tStart + 0.12) {
+        opCtx.masterTl.to(
+          el,
+          { "--v10-mark-alpha": 0, "--mark-progress": 0, duration: 0.24, ease: "power2.inOut" },
+          endT
+        );
+      }
+
+      if (dimOpt) {
+        const focusContainer = el.closest?.(".sp-v10-focusable") || el.closest?.(".sp-v10-card, .sp-v10-reveal-row, .sp-v10-step") || el;
+        applyFocusAndDim(opCtx, focusContainer, tStart, endT, {
+          tone: cue.tone,
+          dimSiblings: true,
+          dimGroup,
+          keep,
         });
       }
     });
@@ -586,11 +748,16 @@
       ensureAncestorsVisible(opCtx, reasonEl, tFix + 0.06);
       masterTl.to(reasonEl, { autoAlpha: 1, y: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, tFix + 0.06);
       if (cue.reason_text !== undefined || isHiddenAtRest(reasonEl)) {
-        const builtReason = opCtx.WK.writeText(masterTl, reasonEl, tFix + 0.08, {
-          ...(cue.reason_text !== undefined ? { text: cue.reason_text } : {}),
-          duration: 0.42,
-        });
-        recordWriteCue(opCtx, cue, reasonEl, tFix + 0.08, { words: builtReason.length, role: "surgery_reason" });
+        if (reasonEl.dataset?.v10Written !== "1") {
+          if (reasonEl.dataset) reasonEl.dataset.v10Written = "1";
+          const flowR = ensureWriteFlowTarget(reasonEl);
+          const builtReason = opCtx.WK.writeText(masterTl, flowR, tFix + 0.08, {
+            ...(cue.reason_text !== undefined ? { text: cue.reason_text } : {}),
+            duration: 0.42,
+          });
+          clampTextWriteNibs(masterTl, builtReason, tFix + 0.08, 0.42);
+          recordWriteCue(opCtx, cue, reasonEl, tFix + 0.08, { words: builtReason.length, role: "surgery_reason" });
+        }
       }
     }
     const summaryEl = cue.summary_target ? resolveOne(opCtx, cue.summary_target) : null;
@@ -621,11 +788,14 @@
       ensureAncestorsVisible(opCtx, wrongEl, tStart);
       masterTl.to(wrongEl, { autoAlpha: 1, y: 0, duration: 0.2, immediateRender: false }, tStart);
       const wrongTxt = wrongEl.querySelector?.(".sp-v10-word-txt") || wrongEl;
-      if (cue.write_wrong !== false && (cue.wrong_text !== undefined || isHiddenAtRest(wrongEl))) {
-        const builtW = WK.writeText(masterTl, wrongTxt, tStart, {
+      if (cue.write_wrong !== false && (cue.wrong_text !== undefined || isHiddenAtRest(wrongEl)) && wrongTxt.dataset?.v10Written !== "1") {
+        if (wrongTxt.dataset) wrongTxt.dataset.v10Written = "1";
+        const durW = Number(cue.wrong_duration ?? 0.28);
+        const builtW = WK.writeText(masterTl, ensureWriteFlowTarget(wrongTxt), tStart, {
           ...(cue.wrong_text !== undefined ? { text: cue.wrong_text } : {}),
-          duration: Number(cue.wrong_duration ?? 0.28),
+          duration: durW,
         });
+        clampTextWriteNibs(masterTl, builtW, tStart, Math.max(0.24, durW));
         if (strikeEl && !wrongTxt.contains(strikeEl) && !wrongEl.contains(strikeEl)) wrongEl.appendChild(strikeEl);
         recordWriteCue(opCtx, cue, wrongEl, tStart, { words: builtW.length, role: "transform_wrong" });
       }
@@ -650,20 +820,30 @@
       ensureAncestorsVisible(opCtx, rightEl, tRight);
       masterTl.to(rightEl, { autoAlpha: 1, y: 0, duration: 0.2, immediateRender: false }, tRight);
       const rightTxt = rightEl.querySelector?.(".sp-v10-word-txt") || rightEl;
-      const builtR = WK.writeText(masterTl, rightTxt, tRight, {
-        ...(cue.right_text !== undefined ? { text: cue.right_text } : {}),
-        duration: Number(cue.right_duration ?? 0.36),
-      });
-      recordWriteCue(opCtx, cue, rightEl, tRight, { words: builtR.length, role: "transform_right" });
+      if (rightTxt.dataset?.v10Written !== "1") {
+        if (rightTxt.dataset) rightTxt.dataset.v10Written = "1";
+        const durR = Number(cue.right_duration ?? 0.36);
+        const builtR = WK.writeText(masterTl, ensureWriteFlowTarget(rightTxt), tRight, {
+          ...(cue.right_text !== undefined ? { text: cue.right_text } : {}),
+          duration: durR,
+        });
+        clampTextWriteNibs(masterTl, builtR, tRight, Math.max(0.24, durR));
+        recordWriteCue(opCtx, cue, rightEl, tRight, { words: builtR.length, role: "transform_right" });
+      }
     }
     if (reasonEl) {
       ensureAncestorsVisible(opCtx, reasonEl, tReason);
       masterTl.to(reasonEl, { autoAlpha: 1, y: 0, duration: 0.22, ease: "power2.out", immediateRender: false }, tReason);
-      const builtNote = WK.writeText(masterTl, reasonEl, tReason + 0.02, {
-        ...(cue.reason_text !== undefined ? { text: cue.reason_text } : {}),
-        duration: Number(cue.reason_duration ?? 0.45),
-      });
-      recordWriteCue(opCtx, cue, reasonEl, tReason + 0.02, { words: builtNote.length, role: "transform_reason" });
+      if (reasonEl.dataset?.v10Written !== "1") {
+        if (reasonEl.dataset) reasonEl.dataset.v10Written = "1";
+        const durN = Number(cue.reason_duration ?? 0.45);
+        const builtNote = WK.writeText(masterTl, ensureWriteFlowTarget(reasonEl), tReason + 0.02, {
+          ...(cue.reason_text !== undefined ? { text: cue.reason_text } : {}),
+          duration: durN,
+        });
+        clampTextWriteNibs(masterTl, builtNote, tReason + 0.02, Math.max(0.24, durN));
+        recordWriteCue(opCtx, cue, reasonEl, tReason + 0.02, { words: builtNote.length, role: "transform_reason" });
+      }
     }
   }
 
@@ -692,17 +872,15 @@
       opCtx.masterTl.to(badgeEl, { autoAlpha: 1, scale: 1, duration: 0.24, ease: "back.out(1.5)", immediateRender: false }, tStart);
       const bCls = status === "correct" ? "is-correct" : status === "wrong" ? "is-danger" : "is-accent";
       addClassRange(opCtx, badgeEl, bCls, tStart, keepEnd, `${rowId}:badge-tone`);
-      const nextText = cue.badge_text ?? cue.status_text ?? cue.text;
-      if (nextText !== undefined) {
-        opCtx.tickRanges.push({
-          kind: "text",
-          el: badgeEl,
-          nextText: String(nextText),
-          origText: badgeEl.textContent,
-          start: tStart,
-          end: keepEnd,
-        });
-      }
+      const nextText = normalizeRowBadgeIcon(cue.badge_text ?? cue.status_text ?? cue.text, status);
+      opCtx.tickRanges.push({
+        kind: "text",
+        el: badgeEl,
+        nextText,
+        origText: normalizeRowBadgeIcon(badgeEl.textContent, "active"),
+        start: tStart,
+        end: keepEnd,
+      });
     }
 
     if (cue.dim_siblings || cue.dimSiblings) {
@@ -854,9 +1032,16 @@
       } else {
         masterTl.to(row, { autoAlpha: 1, y: 0, duration: 0.3, ease: "power2.out" }, rt);
       }
-      const txtSpan = row._textEl || row.querySelector("[data-anchor-text]") || refsById[`${row.id}-text`] || row.children[1];
-      if (txtSpan && cue.write_rules !== false) {
-        const built = WK.writeText(masterTl, txtSpan, rt + 0.05, { duration: Number(cue.write_duration ?? 0.8) });
+      const txtSpan = row.querySelector?.("[data-anchor-text]") || row._textEl || refsById[`${row.id}-text`];
+      if (txtSpan && cue.write_rules !== false && txtSpan.dataset?.v10Written !== "1") {
+        ensureAncestorsVisible(opCtx, txtSpan, rt + 0.05);
+        masterTl.set(txtSpan, { autoAlpha: 1 }, rt + 0.04);
+        if (txtSpan.dataset) txtSpan.dataset.v10Written = "1";
+        const flowEl = ensureWriteFlowTarget(txtSpan);
+        if (flowEl.dataset) flowEl.dataset.v10Written = "1";
+        const writeDur = Number(cue.write_duration ?? 0.8);
+        const built = WK.writeText(masterTl, flowEl, rt + 0.05, { duration: writeDur });
+        clampTextWriteNibs(masterTl, built, rt + 0.05, Math.max(0.24, writeDur));
         recordWriteCue(opCtx, cue, txtSpan, rt + 0.05, { words: built.length, ruleIndex: idx + 1 });
       }
     });

@@ -111,6 +111,7 @@ MIN_V10_STAGES = 8
 MIN_V10_WRITE_CUES = 12
 MIN_V10_WRITE_CUES_LONG = 45
 _HEX_COLOR_RE = re.compile(r"#[0-9a-fA-F]{3,8}\b")
+_V10_CONTAINER_TARGET_RE = re.compile(r"-(?:slot|step|row|card|ex|rule)-\d+$")
 _V10_CATALOG_PATH = Path(__file__).resolve().parent.parent / "web_player" / "js" / "v10" / "svg_packs" / "catalog.json"
 _V10_CONTRACT_PATH = Path(__file__).resolve().parent.parent / "web_player" / "js" / "v10" / "living_canvas_contract.json"
 _V10_CATALOG_CACHE: dict[str, dict[str, Any]] | None = None
@@ -562,6 +563,35 @@ def validate_v10_scene(
                 f"Target cue di luar pola living_canvas_contract.json ({len(invalid_targets)}): {invalid_targets[:5]}"
             )
 
+    container_writes: list[str] = []
+    write_target_counts: dict[str, int] = {}
+    for idx, c in enumerate(cues_raw):
+        if not isinstance(c, dict):
+            continue
+        if str(c.get("op") or "") not in V10_WRITE_OPS:
+            continue
+        tgts: list[str] = []
+        if isinstance(c.get("target"), str) and c["target"].strip():
+            tgts.append(c["target"].strip())
+        if isinstance(c.get("targets"), list):
+            for t in c["targets"]:
+                if isinstance(t, str) and t.strip():
+                    tgts.append(t.strip())
+        for tgt in tgts:
+            if _V10_CONTAINER_TARGET_RE.search(tgt):
+                container_writes.append(f"cue[{idx}:{c.get('id')}]={tgt}")
+            write_target_counts[tgt] = write_target_counts.get(tgt, 0) + 1
+    dup_writes = {k: v for k, v in write_target_counts.items() if v > 1}
+    if container_writes:
+        errors.append(
+            f"writeText/writeWordSequence dilarang menarget ID kontainer ({len(container_writes)}): {container_writes[:5]}"
+        )
+    if dup_writes:
+        sample_dup = [f"{k}({v}x)" for k, v in list(dup_writes.items())[:5]]
+        errors.append(
+            f"Duplikasi cue write* pada target ID yang sama dilarang ({len(dup_writes)}): {sample_dup}"
+        )
+
     metrics: dict[str, Any] = {
         "total_queries": 0,
         "exact_hits": 0,
@@ -583,6 +613,9 @@ def validate_v10_scene(
         "synthetic_cue_ratio": synthetic_cue_ratio,
         "unique_svg_props": len(seen_props),
         "svg_props": used_props,
+        "container_writes": len(container_writes),
+        "duplicate_writes": len(dup_writes),
+        "stage_overlaps": 0,
     }
 
     blocks = tl.get("blocks")
@@ -611,15 +644,34 @@ def validate_v10_scene(
             errors.append(f"[{label}] {res['error']}")
         return res
 
+    resolved_stages: list[tuple[str, float, float | None]] = []
     for idx, stage in enumerate(data.get("stages") or []):
         if not isinstance(stage, dict):
             continue
-        sid = stage.get("id") or f"stage-{idx}"
+        sid = str(stage.get("id") or f"stage-{idx}")
         s_bid = stage.get("block_id") or stage.get("blockId")
+        ent_t: float | None = None
+        ex_t: float | None = None
         if stage.get("enter") is not None:
-            _track_anchor(stage["enter"], s_bid, f"stage[{idx}:{sid}].enter")
+            r_ent = _track_anchor(stage["enter"], s_bid, f"stage[{idx}:{sid}].enter")
+            if r_ent["ok"]:
+                ent_t = float(r_ent["start"])
         if stage.get("exit") is not None:
-            _track_anchor(stage["exit"], s_bid, f"stage[{idx}:{sid}].exit")
+            r_ex = _track_anchor(stage["exit"], s_bid, f"stage[{idx}:{sid}].exit")
+            if r_ex["ok"]:
+                ex_t = float(r_ex["end"])
+        if ent_t is not None:
+            resolved_stages.append((sid, ent_t, ex_t))
+
+    stage_overlaps: list[str] = []
+    for idx_s in range(len(resolved_stages) - 1):
+        sid_a, _, ex_a = resolved_stages[idx_s]
+        sid_b, ent_b, _ = resolved_stages[idx_s + 1]
+        if ex_a is not None and ex_a > ent_b + 1e-6:
+            stage_overlaps.append(f"{sid_a}.exit={ex_a:.3f} > {sid_b}.enter={ent_b:.3f}")
+    metrics["stage_overlaps"] = len(stage_overlaps)
+    if stage_overlaps:
+        errors.append(f"Stage overlap terdeteksi ({len(stage_overlaps)}): {stage_overlaps[:5]}")
 
     resolved_cues: list[dict[str, Any]] = []
     for idx, cue in enumerate(cues_raw):
