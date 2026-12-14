@@ -168,8 +168,8 @@
 
     const items = list.slice(0, 6);
     const wrap = htmlEl("div", { class: "sp-v10-tax-wrap" });
-    const cols = items.length <= 3 ? `repeat(${Math.max(1, items.length)}, minmax(0, 1fr))` : items.length === 4 ? "repeat(2, 584px)" : "repeat(3, minmax(0, 1fr))";
-    const rows = items.length <= 3 ? "minmax(0, 1fr)" : items.length === 4 ? "repeat(2, 190px)" : "repeat(2, minmax(0, 1fr))";
+    const cols = items.length <= 3 ? `repeat(${Math.max(1, items.length)}, minmax(0, 1fr))` : items.length === 4 ? "repeat(2, minmax(0, 1fr))" : "repeat(3, minmax(0, 1fr))";
+    const rows = items.length <= 3 ? "minmax(0, 1fr)" : "repeat(2, minmax(0, 1fr))";
     const useExternal = Array.isArray(slots) && slots.length >= items.length;
     let grid = null;
 
@@ -188,10 +188,10 @@
     });
 
     if (params.foot && (params.foot.left || params.foot.right)) {
-      const foot = regRef(refs, params.foot.id || "tax-foot", htmlEl("div", { class: "sp-v10-tax-foot" }, [
-        htmlEl("span", {}, params.foot.left || ""),
-        params.foot.right ? htmlEl("span", { class: "sp-v10-pill" }, params.foot.right) : null,
-      ]));
+      const footId = params.foot.id || "tax-foot";
+      const footLeft = regRef(refs, params.foot.text_id || `${footId}-text`, htmlEl("span", {}, params.foot.left || ""));
+      const footPill = params.foot.right ? regRef(refs, params.foot.pill_id || `${footId}-pill`, htmlEl("span", { class: "sp-v10-pill" }, params.foot.right)) : null;
+      const foot = regRef(refs, footId, htmlEl("div", { class: "sp-v10-tax-foot" }, [footLeft, footPill]));
       wrap.appendChild(foot);
     }
 
@@ -214,7 +214,8 @@
   function renderAnchorMode(ctxObj, params, refs, mountEl, svgEl, htmlEl) {
     const reuseWrap = Boolean(mountEl && mountEl.classList?.contains("sp-v10-anchor-wrap"));
     const wrap = regRef(refs, params.id || "anchor-wrap", reuseWrap ? mountEl : htmlEl("div", { class: "sp-v10-anchor-wrap" }));
-    const art = regRef(refs, "anchor-art", htmlEl("div", { class: "v10-card sp-v10-anchor-art" }));
+    const reuseArt = Boolean(ctxObj.regions && ctxObj.regions.art);
+    const art = regRef(refs, "anchor-art", reuseArt ? ctxObj.regions.art : htmlEl("div", { class: "v10-card sp-v10-anchor-art" }));
     const svg = svgEl("svg", { viewBox: "0 0 320 360", "aria-hidden": "true" });
     const crest = regRef(refs, "anchor-crest", svgEl("g", { "data-part": "anchor-crest" }));
     const halo = regRef(refs, "crest-halo", svgEl("circle", { "data-part": "crest-halo", cx: 160, cy: 126, r: 94, fill: "var(--v-correct-bg)", "fill-opacity": "0.45" }));
@@ -234,39 +235,62 @@
 
     const rules = (Array.isArray(params.rules) ? params.rules : params.cards || []).slice(0, 6);
     const compact = rules.length >= 4;
-    const col = htmlEl("div", { class: "sp-v10-anchor-rules", style: compact ? "gap:8px;" : "" });
+    const reuseRulesCol = Boolean(ctxObj.regions && ctxObj.regions.rules);
+    const col = reuseRulesCol ? ctxObj.regions.rules : htmlEl("div", { class: "sp-v10-anchor-rules", style: compact ? "gap:8px;" : "" });
+    const extSlots = Array.isArray(ctxObj.slots) && ctxObj.slots.length >= rules.length ? ctxObj.slots : null;
+    const anchorRules = [];
+    const anchorRuleTexts = [];
     rules.forEach((r, idx) => {
       const isObj = r && typeof r === "object";
       const rid = (isObj && r.id) || `anchor-rule-${idx + 1}`;
       const num = isObj && r.num !== undefined ? String(r.num) : String(idx + 1);
       const txt = isObj ? r.text || r.title || "" : String(r);
       const toneCls = isObj && r.tone === "accent" ? "" : "is-correct";
-      const rTxt = regRef(refs, `${rid}-text`, htmlEl("span", {}, txt));
-      const row = regRef(refs, rid, htmlEl("div", {
-        class: "v10-card sp-v10-anchor-rule",
-        "data-slot-id": rid,
-        style: compact ? "padding:10px 16px;font-size:18px;gap:12px;" : "",
-      }, [htmlEl("span", { class: `sp-v10-pill ${toneCls}`.trim(), style: "font-size:17px;" }, num), rTxt]));
+      const rTxt = regRef(refs, `${rid}-text`, htmlEl("span", { class: "sp-v10-anchor-text", "data-anchor-text": "1" }, txt));
+      const numEl = regRef(refs, `${rid}-num`, htmlEl("span", { class: `sp-v10-pill ${toneCls}`.trim(), style: "font-size:17px;" }, num));
+      let row;
+      if (extSlots) {
+        row = extSlots[idx];
+        row.classList.add("v10-card", "sp-v10-anchor-rule");
+        row.setAttribute("data-slot-id", rid);
+        if (compact) row.style.cssText += ";padding:10px 16px;font-size:18px;gap:12px;";
+        row.append(numEl, rTxt);
+        regRef(refs, rid, row);
+      } else {
+        row = regRef(refs, rid, htmlEl("div", {
+          id: rid,
+          class: "v10-card sp-v10-anchor-rule",
+          "data-slot-id": rid,
+          style: compact ? "padding:10px 16px;font-size:18px;gap:12px;" : "",
+        }, [numEl, rTxt]));
+        col.appendChild(row);
+      }
+      row._textEl = rTxt;
+      if (ctxObj.slotMap) ctxObj.slotMap[rid] = row;
       if (params.init_hidden) gSet(row, { autoAlpha: 0, y: 10 });
-      col.appendChild(row);
+      anchorRules.push(row);
+      anchorRuleTexts.push(rTxt);
     });
+    refs.anchorRules = anchorRules;
+    refs.anchorRuleTexts = anchorRuleTexts;
 
     const replayBtn = regRef(refs, "end-replay-btn", htmlEl("button", { type: "button", id: "end-replay-btn", class: "sp-v10-replay-btn" }, params.replay_label || "↻ Ulangi Materi"));
     replayBtn.addEventListener("click", () => {
-      const fn = ctxObj.replay || (ctxObj.playerCtx && ctxObj.playerCtx.replay);
+      const fn = ctxObj.replay || (ctxObj.ctx && ctxObj.ctx.replay) || (ctxObj.playerCtx && ctxObj.playerCtx.replay);
       if (typeof fn === "function") fn();
     });
     if (params.init_hidden) gSet(replayBtn, { autoAlpha: 0, y: 10 });
     col.appendChild(replayBtn);
 
-    wrap.append(art, col);
+    if (!reuseArt) wrap.appendChild(art);
+    if (!reuseRulesCol) wrap.appendChild(col);
     if (mountEl && !reuseWrap) mountEl.appendChild(wrap);
-    return { root: wrap, art, replayBtn };
+    return { root: wrap, art, replayBtn, anchorRules, anchorRuleTexts };
   }
 
   /**
    * 5. quiz_context_panel(ctx, params)
-   * Checklist SVG + native #quiz-overlay wiring OR anchor_card mode.
+   * Checklist HTML Flexbox + native #quiz-overlay wiring OR anchor_card mode.
    */
   function quiz_context_panel(ctx, paramsArg) {
     const { svgEl, htmlEl } = getWK();
@@ -278,42 +302,41 @@
 
     const reuseLeft = Boolean(mountEl && mountEl.classList?.contains("sp-v10-quiz-left"));
     const leftPanel = regRef(refs, params.id || "quiz-left", reuseLeft ? mountEl : htmlEl("div", { class: "v10-card sp-v10-quiz-left" }));
-    const qSvg = svgEl("svg", { viewBox: "0 0 384 464", "aria-hidden": "true" });
     const hPill = String(params.header_pill || "");
     if (hPill) {
-      const pw = Math.max(170, Math.min(340, hPill.length * 10 + 36));
-      const hG = regRef(refs, "quiz-header-pill", svgEl("g", { "data-part": "quiz-header-pill" }));
-      hG.append(
-        svgEl("rect", { x: 16, y: 14, width: pw, height: 36, rx: 18, fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", "stroke-width": 1.5 }),
-        svgEl("text", { x: 16 + pw / 2, y: 38, "text-anchor": "middle", "font-size": 16, "font-weight": 800, fill: "var(--v-accent)" }, hPill)
-      );
-      qSvg.appendChild(hG);
+      const pillEl = regRef(refs, "quiz-header-pill", htmlEl("span", { class: "sp-v10-pill", "data-part": "quiz-header-pill" }, hPill));
+      leftPanel.appendChild(htmlEl("div", { class: "sp-v10-quiz-head" }, pillEl));
     }
 
     const cps = (Array.isArray(params.checkpoints) ? params.checkpoints : []).slice(0, 4);
-    const nRows = Math.max(1, cps.length);
-    const rowH = nRows <= 2 ? 150 : nRows === 3 ? 112 : 84;
-    const rowGap = nRows <= 2 ? 24 : nRows === 3 ? 20 : 14;
+    const rowsWrap = htmlEl("div", { class: "sp-v10-quiz-rows", "data-row-count": String(cps.length) });
     const icons = ["loupe", "lock", "target", "loupe"];
     cps.forEach((cp, idx) => {
-      const y = 66 + idx * (rowH + rowGap);
-      const g = regRef(refs, cp.id || `qrow-${idx}`, svgEl("g", { "data-part": `qrow-${idx}` }));
-      const t2 = regRef(refs, `qrow-${idx}-status`, svgEl("text", { x: 110, y: y + rowH * 0.68, "font-size": nRows >= 4 ? 15 : 16.5, "font-weight": 700, fill: "var(--v-muted)" }, cp.sub || ""));
-      g.append(
-        svgEl("rect", { x: 16, y: y + 4, width: 352, height: rowH, rx: 18, fill: "var(--v-border)", opacity: "0.35" }),
-        svgEl("rect", { x: 16, y, width: 352, height: rowH, rx: 18, fill: "var(--v-surface-alt)", stroke: "var(--v-border)", "stroke-width": 2.2 }),
-        svgEl("circle", { cx: 64, cy: y + rowH / 2, r: nRows >= 4 ? 24 : 30, fill: "var(--v-surface)", stroke: "var(--v-accent)", "stroke-width": 2.8 }),
-        buildCheckIcon(svgEl, cp.icon_kind || icons[idx % icons.length], 64, y + rowH / 2),
-        svgEl("text", { x: 110, y: y + rowH * 0.41, "font-size": nRows >= 4 ? 17.5 : 19.5, "font-weight": 800, fill: "var(--v-ink)" }, cp.title || ""),
-        t2
+      const rowId = cp.id || `qrow-${idx}`;
+      const iconSvg = svgEl("svg", { viewBox: "0 0 48 48", width: "44", height: "44", "aria-hidden": "true" });
+      iconSvg.append(
+        svgEl("circle", { cx: 24, cy: 24, r: 21, fill: "var(--v-surface)", stroke: "var(--v-accent)", "stroke-width": 2.4 }),
+        buildCheckIcon(svgEl, cp.icon_kind || icons[idx % icons.length], 24, 24)
       );
-      g._statusEl = t2;
-      g._revealSub = cp.revealed_sub || cp.answer_text || "";
-      if (cp.id) refs[`${cp.id}-status`] = t2;
-      if (params.init_hidden) gSet(g, { autoAlpha: 0, y: 12 });
-      qSvg.appendChild(g);
+      const iconBox = htmlEl("div", { class: "sp-v10-quiz-icon" }, iconSvg);
+      const titleEl = regRef(refs, `${rowId}-title`, htmlEl("div", { class: "sp-v10-quiz-title" }, cp.title || ""));
+      const statusEl = regRef(refs, `qrow-${idx}-status`, htmlEl("span", { class: "sp-v10-quiz-status" }, cp.sub || ""));
+      if (`qrow-${idx}-title` !== `${rowId}-title`) refs[`qrow-${idx}-title`] = titleEl;
+      if (cp.id && `${cp.id}-status` !== `qrow-${idx}-status`) refs[`${cp.id}-status`] = statusEl;
+      const copyCol = htmlEl("div", { class: "sp-v10-quiz-copy" }, [titleEl, statusEl]);
+      const rowEl = regRef(refs, rowId, htmlEl("div", {
+        id: rowId,
+        class: "sp-v10-quiz-row",
+        "data-part": `qrow-${idx}`,
+      }, [iconBox, copyCol]));
+      if (rowId !== `qrow-${idx}`) refs[`qrow-${idx}`] = rowEl;
+      rowEl._statusEl = statusEl;
+      rowEl._titleEl = titleEl;
+      rowEl._revealSub = cp.revealed_sub || cp.answer_text || "";
+      if (params.init_hidden) gSet(rowEl, { autoAlpha: 0, y: 12 });
+      rowsWrap.appendChild(rowEl);
     });
-    leftPanel.appendChild(qSvg);
+    leftPanel.appendChild(rowsWrap);
     if (mountEl && !reuseLeft) mountEl.appendChild(leftPanel);
 
     // Wire native #quiz-overlay
@@ -363,8 +386,8 @@
           tEl.querySelectorAll("[id]").forEach((ch) => regRef(refs, ch.id, ch));
         }
         optEl.onclick = () => {
-          const st = c.state || (c.playerCtx && c.playerCtx.state) || {};
-          const selFn = c.selectQuizOption || (c.playerCtx && c.playerCtx.selectQuizOption);
+          const st = c.state || (c.ctx && c.ctx.state) || (c.playerCtx && c.playerCtx.state) || {};
+          const selFn = c.selectQuizOption || (c.ctx && c.ctx.selectQuizOption) || (c.playerCtx && c.playerCtx.selectQuizOption);
           if (st.interactiveQuizEnabled && !st.quizAnswered && typeof selFn === "function") {
             if (k !== correctKey) { optEl.classList.remove("is-shaking"); void optEl.offsetWidth; optEl.classList.add("is-shaking"); }
             selFn(k);
@@ -373,7 +396,7 @@
       });
 
       const skipBtn = regRef(refs, "quiz-skip-btn", document.getElementById("quiz-skip-btn"));
-      if (skipBtn) skipBtn.onclick = () => { const fn = c.skipQuiz || (c.playerCtx && c.playerCtx.skipQuiz); if (typeof fn === "function") fn(); };
+      if (skipBtn) skipBtn.onclick = () => { const fn = c.skipQuiz || (c.ctx && c.ctx.skipQuiz) || (c.playerCtx && c.playerCtx.skipQuiz); if (typeof fn === "function") fn(); };
       const ringProg = regRef(refs, "quiz-ring-progress", document.getElementById("quiz-ring-progress"));
       if (ringProg) gSet(ringProg, { strokeDasharray: 2 * Math.PI * 26, strokeDashoffset: 0 });
       ["quiz-wait-bar", "quiz-ring-num", "quiz-wait-hint", "quiz-answer-banner", "quiz-ans-title", "quiz-ans-sub"].forEach((id) => regRef(refs, id, document.getElementById(id)));
@@ -381,7 +404,7 @@
       refs.__quizMeta = { variant, activeKeys, correct: correctKey, answer_sub: params.answer_sub || "", checkpoints: cps };
     }
 
-    return { root: leftPanel, svg: qSvg, checkpoints: cps };
+    return { root: leftPanel, checkpoints: cps };
   }
 
   window.SkolAceV10Actors.tactile_pillar_card = tactile_pillar_card;

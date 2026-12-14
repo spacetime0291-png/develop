@@ -220,6 +220,13 @@
     const stageBlockMap = {};
     const tickRanges = [];
     const revealedSlots = new WeakSet();
+    const revealedPanes = new WeakMap();
+    const diagnostics = {
+      missingTargets: [],
+      svgTextHighlights: [],
+      writeCuesExecuted: [],
+      registeredRefs: {},
+    };
     const quizSlots = {
       ...(sceneData?.quiz || {}),
       correct: sceneData?.quiz?.correct || timeline?.visual_cues?.modul_c_correct || timeline?.visual_cues?.babak_4_quiz?.correct || "A",
@@ -245,6 +252,7 @@
         masterTl.to(topBadge, { autoAlpha: 0, duration: 0.25 }, Math.max(0, enterAt - 0.25));
       }
 
+      const prevRefKeys = new Set(Object.keys(refsById));
       const stageEl = Layout.makeStage(activeZone, masterTl, { ...stage, id: sId }, enterAt, exitAt);
       refsById[sId] = stageEl;
 
@@ -297,7 +305,7 @@
           WK, Layout, masterTl, clock, timeline, sceneData, ctx, stage, stageEl, stageBody,
           layout: layoutRes, container, slots: layoutRes.slots, slotMap, grid: layoutRes.grid,
           regions: layoutRes.regions, refsById, quizSlots, revealedSlots, enterAt, exitAt,
-          quizPause: qp, totalDuration,
+          quizPause: qp, totalDuration, replay: ctx.replay,
           registerRef(id, node) { if (id && node) refsById[id] = node; },
         };
         const handle = fn(actorCtx, actor.params || {});
@@ -312,9 +320,14 @@
           gsap.set(container, { autoAlpha: 1, y: 0 });
         }
       });
+      diagnostics.registeredRefs[sId] = Object.keys(refsById).filter((k) => !prevRefKeys.has(k));
     });
 
-    const opCtx = { masterTl, WK, Layout, clock, ctx, refsById, slotMap, gridMap, revealedSlots, tickRanges, quizState, quizPause: qp, totalDuration };
+    const opCtx = {
+      masterTl, WK, Layout, clock, ctx, refsById, slotMap, gridMap,
+      revealedSlots, revealedPanes, tickRanges, quizState, quizPause: qp,
+      totalDuration, diagnostics,
+    };
     const cues = Array.isArray(sceneData?.cues) ? sceneData.cues : [];
     cues.forEach((cue) => {
       const defBlk = cue.block_id || cue.blockId || (cue.stage ? stageBlockMap[cue.stage] : null) || null;
@@ -363,6 +376,11 @@
       actorHandles.forEach((h) => { if (typeof h.onTick === "function") h.onTick(t); });
     }
 
+    window.__v10Diagnostics = diagnostics;
+    if (diagnostics.missingTargets.length > 0) {
+      console.warn(`[V10-DIAG] ${diagnostics.missingTargets.length} cue target gagal ditemukan:`, diagnostics.missingTargets);
+    }
+
     window.__skolaceV10Runtime = {
       schemaVersion: "10.0",
       stageCount: stages.length,
@@ -370,6 +388,7 @@
       reservedSlots: reservedSlotsMeta.map(({ stageId, slotId }) => ({ stageId, slotId })),
       refsById,
       slotMap,
+      diagnostics,
     };
 
     return {

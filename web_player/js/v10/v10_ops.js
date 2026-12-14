@@ -37,6 +37,40 @@
     return null;
   }
 
+  function recordMissing(opCtx, cue, targetSpec, tStart) {
+    const entry = {
+      cueId: cue?.id || null,
+      op: cue?.op || null,
+      target: targetSpec ?? null,
+      time: Number(tStart ?? 0),
+    };
+    if (opCtx?.diagnostics?.missingTargets) opCtx.diagnostics.missingTargets.push(entry);
+    console.warn("[V10-DIAG] Missing cue target:", entry);
+  }
+
+  function recordWriteCue(opCtx, cue, el, tStart, extra = {}) {
+    if (!opCtx?.diagnostics?.writeCuesExecuted) return;
+    opCtx.diagnostics.writeCuesExecuted.push({
+      cueId: cue?.id || null,
+      op: cue?.op || null,
+      target: el?.getAttribute?.("data-cue-id") || el?.id || cue?.target || null,
+      time: Number(tStart ?? 0),
+      ...extra,
+    });
+  }
+
+  function recordSvgTextHighlight(opCtx, cue, el, tStart) {
+    const entry = {
+      cueId: cue?.id || null,
+      op: cue?.op || null,
+      target: el?.getAttribute?.("data-cue-id") || el?.id || cue?.target || null,
+      tagName: el?.tagName || "text",
+      time: Number(tStart ?? 0),
+    };
+    if (opCtx?.diagnostics?.svgTextHighlights) opCtx.diagnostics.svgTextHighlights.push(entry);
+    console.warn("[V10-DIAG] vocalHighlight targeted SVG <text> (rerouted to SVG highlight):", entry);
+  }
+
   function resolveTargets(opCtx, spec) {
     if (!spec) return [];
     const out = [];
@@ -47,13 +81,63 @@
     return out;
   }
 
-  function ensureSlotRevealed(opCtx, el, tAt) {
-    if (!el || typeof el.closest !== "function") return;
-    const slot = el.closest(".sp-reserved-slot");
-    if (slot && !opCtx.revealedSlots.has(slot)) {
-      opCtx.revealedSlots.add(slot);
-      opCtx.masterTl.to(slot, { autoAlpha: 1, y: 0, duration: 0.28, ease: "power2.out" }, Math.max(0, tAt - 0.03));
+  function resolveTargetsWithDiag(opCtx, spec, cue, tStart) {
+    if (!spec) {
+      recordMissing(opCtx, cue, spec, tStart);
+      return [];
     }
+    const out = [];
+    (Array.isArray(spec) ? spec : [spec]).forEach((item) => {
+      const node = resolveOne(opCtx, item);
+      if (!node) recordMissing(opCtx, cue, item, tStart);
+      else if (!out.includes(node)) out.push(node);
+    });
+    return out;
+  }
+
+  function isHiddenAtRest(node) {
+    if (!node || typeof Element === "undefined" || !(node instanceof Element)) return false;
+    if (node.style && (node.style.visibility === "hidden" || node.style.opacity === "0")) return true;
+    if (typeof gsap !== "undefined") {
+      try {
+        if (Number(gsap.getProperty(node, "opacity")) === 0) return true;
+      } catch { /* ignore detached */ }
+    }
+    return false;
+  }
+
+  function markPaneRevealed(opCtx, paneEl, tAt) {
+    if (!paneEl || !opCtx.masterTl) return;
+    if (!opCtx.revealedPanes) opCtx.revealedPanes = new WeakMap();
+    const prev = opCtx.revealedPanes.get(paneEl);
+    const revealAt = Math.max(0, Number(tAt ?? 0));
+    if (prev === undefined || revealAt < prev) {
+      opCtx.revealedPanes.set(paneEl, revealAt);
+      opCtx.masterTl.to(paneEl, { autoAlpha: 1, x: 0, y: 0, duration: 0.26, ease: "power2.out" }, revealAt);
+    }
+  }
+
+  function ensureAncestorsVisible(opCtx, el, tAt) {
+    if (!el || typeof el.closest !== "function") return;
+    const stopRoot = opCtx.ctx?.activeZone || null;
+    const revealAt = Math.max(0, Number(tAt ?? 0) - 0.04);
+    let cur = el;
+    while (cur && cur !== stopRoot && cur !== document.body && cur !== document.documentElement) {
+      if (cur.classList?.contains("sp-v10-stage")) break;
+      if (cur.classList?.contains("sp-reserved-slot")) {
+        if (!opCtx.revealedSlots.has(cur)) {
+          opCtx.revealedSlots.add(cur);
+          opCtx.masterTl.to(cur, { autoAlpha: 1, y: 0, duration: 0.28, ease: "power2.out" }, revealAt);
+        }
+      } else if (isHiddenAtRest(cur)) {
+        markPaneRevealed(opCtx, cur, revealAt);
+      }
+      cur = cur.parentElement;
+    }
+  }
+
+  function ensureSlotRevealed(opCtx, el, tAt) {
+    ensureAncestorsVisible(opCtx, el, tAt);
   }
 
   function addClassRange(opCtx, el, className, start, end = null, groupKey = null) {
@@ -67,21 +151,24 @@
   }
 
   function opWriteText(opCtx, cue, tStart, tEnd) {
-    resolveTargets(opCtx, cue.targets || cue.target).forEach((el) => {
-      ensureSlotRevealed(opCtx, el, tStart);
+    resolveTargetsWithDiag(opCtx, cue.targets || cue.target, cue, tStart).forEach((el) => {
+      ensureAncestorsVisible(opCtx, el, tStart);
       const dur = cue.duration ?? (tEnd && tEnd > tStart ? Math.min(1.6, Math.max(0.32, tEnd - tStart)) : undefined);
-      opCtx.WK.writeText(opCtx.masterTl, el, tStart, {
+      const built = opCtx.WK.writeText(opCtx.masterTl, el, tStart, {
         ...(cue.text !== undefined ? { text: cue.text } : {}),
         ...(dur !== undefined ? { duration: dur } : {}),
         ...(cue.highlight_words || cue.highlightWords ? { highlightWords: cue.highlight_words || cue.highlightWords } : {}),
       });
+      recordWriteCue(opCtx, cue, el, tStart, { words: built.length });
     });
   }
 
   function opWriteWordSequence(opCtx, cue, tStart) {
     const target = resolveOne(opCtx, cue.target);
-    if (!target) return;
-    ensureSlotRevealed(opCtx, target, tStart);
+    if (!target) {
+      recordMissing(opCtx, cue, cue.target, tStart);
+      return;
+    }
     const bid = cue.block_id || cue.blockId || null;
     const opts = bid ? { blockId: bid } : {};
     const marks = new Set((cue.mark_words || cue.vocal_words || []).map((w) => String(w).toLowerCase()));
@@ -112,34 +199,57 @@
         };
       });
     }
-    opCtx.WK.writeWordSequence(opCtx.masterTl, target, items, { leadSec: Number(cue.lead ?? -0.18) });
+    const leadSec = Number(cue.lead ?? -0.18);
+    const firstClipAt = items.length > 0
+      ? Math.min(tStart, ...items.map((it) => Math.max(0, Number(it.start ?? tStart) + leadSec)))
+      : tStart;
+    ensureAncestorsVisible(opCtx, target, firstClipAt);
+    const built = opCtx.WK.writeWordSequence(opCtx.masterTl, target, items, { leadSec });
+    recordWriteCue(opCtx, cue, target, firstClipAt, { items: built.length });
   }
 
   function opDrawSvgStroke(opCtx, cue, tStart, tEnd) {
-    const targets = resolveTargets(opCtx, cue.targets || cue.target);
+    const targets = resolveTargetsWithDiag(opCtx, cue.targets || cue.target, cue, tStart);
     const dur = Number(cue.duration ?? (tEnd && tEnd > tStart ? Math.max(0.25, Math.min(1.2, tEnd - tStart)) : 0.5));
     const stag = Number(cue.stagger ?? 0);
     targets.forEach((el, idx) => {
-      ensureSlotRevealed(opCtx, el, tStart);
+      ensureAncestorsVisible(opCtx, el, tStart);
       opCtx.WK.drawSvgStroke(opCtx.masterTl, el, tStart + idx * stag, dur, cue.ease || "power2.out", cue.custom_len || null);
     });
   }
 
   function opVocalHighlight(opCtx, cue, tStart, tEnd) {
     const endT = tEnd !== null && tEnd > tStart ? tEnd : tStart + Number(cue.duration ?? 0.8);
-    resolveTargets(opCtx, cue.targets || cue.target).forEach((el) => {
-      ensureSlotRevealed(opCtx, el, tStart);
+    const fadeAfter = Boolean(cue.fade_after ?? cue.fadeAfter);
+    resolveTargetsWithDiag(opCtx, cue.targets || cue.target, cue, tStart).forEach((el) => {
+      ensureAncestorsVisible(opCtx, el, tStart);
+      const isSvg = typeof SVGElement !== "undefined" && el instanceof SVGElement;
+      if (isSvg) {
+        if ((el.tagName || "").toLowerCase() === "text") recordSvgTextHighlight(opCtx, cue, el, tStart);
+        if (typeof gsap !== "undefined") gsap.set(el, { transformBox: "fill-box", transformOrigin: "center center" });
+        const hlTone = cue.tone === "correct" ? "var(--v-correct)" : cue.tone === "danger" ? "var(--v-danger)" : "var(--v-accent)";
+        const hlVars = { scale: 1.06, filter: `drop-shadow(0 0 8px ${hlTone})`, duration: 0.24, ease: "power2.out" };
+        if ((el.tagName || "").toLowerCase() !== "text" && el.getAttribute("stroke")) hlVars.stroke = hlTone;
+        opCtx.masterTl.to(el, hlVars, tStart);
+        if (fadeAfter || (tEnd !== null && tEnd > tStart + 0.1)) {
+          opCtx.masterTl.to(el, { scale: 1, filter: "none", duration: 0.24, ease: "power2.inOut" }, endT);
+        }
+        return;
+      }
       opCtx.WK.vocalHighlight(opCtx.masterTl, el, tStart, endT, {
         tone: cue.tone,
-        fadeAfter: Boolean(cue.fade_after ?? cue.fadeAfter),
+        fadeAfter,
       });
     });
   }
 
   function opSvgPartSpotlight(opCtx, cue, tStart, tEnd) {
     const target = resolveOne(opCtx, cue.target);
-    if (!target) return;
-    ensureSlotRevealed(opCtx, target, tStart);
+    if (!target) {
+      recordMissing(opCtx, cue, cue.target, tStart);
+      return;
+    }
+    ensureAncestorsVisible(opCtx, target, tStart);
     let sibs = resolveTargets(opCtx, cue.siblings);
     if (sibs.length === 0 && target.parentElement) {
       const rootSvg = target.closest("svg") || target.parentElement;
@@ -152,7 +262,8 @@
     });
     if (cue.text_target && cue.on_spot_text !== undefined) {
       const txtEl = resolveOne(opCtx, cue.text_target);
-      if (txtEl) {
+      if (!txtEl) recordMissing(opCtx, cue, cue.text_target, tStart);
+      else {
         opCtx.tickRanges.push({
           kind: "text", el: txtEl, nextText: String(cue.on_spot_text),
           origText: txtEl.textContent, start: Number(cue.text_at ?? tStart), end: null,
@@ -164,6 +275,7 @@
   function resolveDefectBundle(opCtx, cue) {
     const ref = resolveOne(opCtx, cue.target || (cue.defect_id ? `surg-${cue.defect_id}` : null));
     if (ref && ref.slot) return ref;
+    if (ref && ref._defectParts) return ref._defectParts;
     if (ref && typeof Element !== "undefined" && ref instanceof Element) {
       return {
         slot: ref, bad: ref.querySelector(".sp-v10-surg-bad"),
@@ -178,21 +290,32 @@
     const lens = resolveOne(opCtx, cue.lens_target || "surgical-lens");
     if (cue.hide_pane) {
       const hp = resolveOne(opCtx, cue.hide_pane);
-      if (hp) masterTl.to(hp, { autoAlpha: 0, duration: 0.22 }, tStart);
+      if (!hp) recordMissing(opCtx, cue, cue.hide_pane, tStart);
+      else masterTl.to(hp, { autoAlpha: 0, duration: 0.22 }, tStart);
     }
     if (cue.show_pane) {
       const sp = resolveOne(opCtx, cue.show_pane);
-      if (sp) masterTl.to(sp, { autoAlpha: 1, x: 0, duration: 0.32 }, tStart + (cue.pane_delay ?? 0.35));
+      if (!sp) recordMissing(opCtx, cue, cue.show_pane, tStart);
+      else markPaneRevealed(opCtx, sp, tStart + Number(cue.pane_delay ?? 0.35));
     }
-    const allToks = Array.isArray(refsById.surgeryTokens) ? refsById.surgeryTokens : [];
+    const rawToks = refsById.surgeryTokens;
+    const allToks = Array.isArray(rawToks)
+      ? rawToks
+      : rawToks && typeof rawToks === "object"
+      ? Object.values(rawToks)
+      : [];
     if (cue.clean === true) {
       if (allToks.length > 0) masterTl.to(allToks, { opacity: 1, duration: 0.32 }, tStart);
+      else if (!cue.hide_pane && !cue.show_pane) recordMissing(opCtx, cue, "surgeryTokens", tStart);
       if (lens) masterTl.to(lens, { autoAlpha: 0, duration: 0.25 }, tStart);
       return;
     }
     const bundle = resolveDefectBundle(opCtx, cue);
-    if (!bundle || !bundle.slot) return;
-    ensureSlotRevealed(opCtx, bundle.slot, tStart);
+    if (!bundle || !bundle.slot) {
+      recordMissing(opCtx, cue, cue.target || (cue.defect_id ? `surg-${cue.defect_id}` : null), tStart);
+      return;
+    }
+    ensureAncestorsVisible(opCtx, bundle.slot, tStart);
     if (lens) masterTl.to(lens, { autoAlpha: 1, x: Number(cue.lens_x ?? 0), duration: Number(cue.lens_duration ?? 0.55), ease: "power2.inOut" }, tStart);
 
     const partner = bundle.partner || (cue.partner ? resolveOne(opCtx, cue.partner) : null);
@@ -219,10 +342,10 @@
   }
 
   function opStrikethrough(opCtx, cue, tStart) {
-    resolveTargets(opCtx, cue.targets || cue.target).forEach((raw) => {
+    resolveTargetsWithDiag(opCtx, cue.targets || cue.target, cue, tStart).forEach((raw) => {
       const el = raw && raw.strike ? raw.strike : raw && raw.slot ? raw.slot : raw;
       if (!el) return;
-      ensureSlotRevealed(opCtx, el, tStart);
+      ensureAncestorsVisible(opCtx, el, tStart);
       const strike = el.classList?.contains("sp-v10-surg-strike") ? el : el.querySelector?.(".sp-v10-surg-strike") || el;
       opCtx.masterTl.to(strike, { scaleX: 1, duration: Number(cue.duration ?? 0.28), ease: "power2.out" }, tStart);
     });
@@ -230,8 +353,11 @@
 
   function opFocusSlot(opCtx, cue, tStart, tEnd) {
     const slot = resolveOne(opCtx, cue.target);
-    if (!slot) return;
-    ensureSlotRevealed(opCtx, slot, tStart);
+    if (!slot) {
+      recordMissing(opCtx, cue, cue.target, tStart);
+      return;
+    }
+    ensureAncestorsVisible(opCtx, slot, tStart);
     const gridEl = slot.closest(".sp-reserved-grid");
     const gridSibs = gridEl ? Array.from(gridEl.children).filter((c) => c !== slot) : [];
     if (cue.restore_all) {
@@ -247,7 +373,7 @@
   }
 
   function opDimSiblings(opCtx, cue, tStart, tEnd) {
-    const keeps = resolveTargets(opCtx, cue.targets || cue.target);
+    const keeps = resolveTargetsWithDiag(opCtx, cue.targets || cue.target, cue, tStart);
     const keepSet = new Set(keeps);
     let sibs = resolveTargets(opCtx, cue.siblings);
     if (sibs.length === 0 && keeps[0] && keeps[0].parentElement) {
@@ -294,7 +420,8 @@
     ensureQuizEntered(opCtx, Math.max(0, tStart - 0.5));
     const key = String(cue.option || cue.target || "A").replace(/^quiz-opt-/i, "").trim().toUpperCase();
     const optEl = document.getElementById(`quiz-opt-${key.toLowerCase()}`);
-    if (optEl) {
+    if (!optEl) recordMissing(opCtx, cue, `quiz-opt-${key.toLowerCase()}`, tStart);
+    else {
       optEl.hidden = false;
       opCtx.masterTl.to(optEl, { opacity: 1, x: 0, duration: 0.36, ease: "power3.out" }, tStart);
       qs.optTimes[key] = Math.min(qs.optTimes[key] ?? tStart, tStart);
@@ -302,7 +429,8 @@
     }
     if (cue.row_target) {
       const rowEl = resolveOne(opCtx, cue.row_target);
-      if (rowEl) opCtx.masterTl.to(rowEl, { autoAlpha: 1, y: 0, duration: 0.32 }, tStart + Number(cue.row_delay ?? 0.14));
+      if (!rowEl) recordMissing(opCtx, cue, cue.row_target, tStart);
+      else opCtx.masterTl.to(rowEl, { autoAlpha: 1, y: 0, duration: 0.32 }, tStart + Number(cue.row_delay ?? 0.14));
     }
     if (cue.wait_at !== undefined) ensureQuizWaitBar(opCtx, Number(cue.wait_at));
     else if (cue.show_wait_bar) ensureQuizWaitBar(opCtx, tStart);
@@ -336,14 +464,26 @@
 
   function opShowAnchor(opCtx, cue, tStart, tEnd) {
     const { masterTl, WK, refsById } = opCtx;
-    const rows = resolveTargets(opCtx, cue.targets || cue.target || refsById.anchorRules || []);
+    const rawTarget = cue.targets || cue.target || refsById.anchorRules || [];
+    let rows = resolveTargets(opCtx, rawTarget);
+    if (rows.length === 0 && opCtx.ctx?.activeZone) {
+      rows = Array.from(opCtx.ctx.activeZone.querySelectorAll('[data-slot-id^="anchor-rule-"]'));
+    }
+    if (rows.length === 0) recordMissing(opCtx, cue, cue.targets || cue.target || "anchorRules", tStart);
     const stag = Number(cue.stagger ?? 0.35);
     rows.forEach((row, idx) => {
       const rt = tStart + idx * stag;
-      ensureSlotRevealed(opCtx, row, rt);
-      masterTl.to(row, { autoAlpha: 1, y: 0, duration: 0.3 }, rt);
-      const txtSpan = row.querySelector("[data-anchor-text]") || row.children[1];
-      if (txtSpan && cue.write_rules !== false) WK.writeText(masterTl, txtSpan, rt + 0.04, { duration: 0.8 });
+      ensureAncestorsVisible(opCtx, row, rt);
+      if (isHiddenAtRest(row)) {
+        masterTl.fromTo(row, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, rt);
+      } else {
+        masterTl.to(row, { autoAlpha: 1, y: 0, duration: 0.3, ease: "power2.out" }, rt);
+      }
+      const txtSpan = row._textEl || row.querySelector("[data-anchor-text]") || refsById[`${row.id}-text`] || row.children[1];
+      if (txtSpan && cue.write_rules !== false) {
+        const built = WK.writeText(masterTl, txtSpan, rt + 0.05, { duration: Number(cue.write_duration ?? 0.8) });
+        recordWriteCue(opCtx, cue, txtSpan, rt + 0.05, { words: built.length, ruleIndex: idx + 1 });
+      }
     });
 
     const ring = resolveOne(opCtx, cue.ring_target || "crest-ring");
@@ -354,7 +494,11 @@
     const btn = resolveOne(opCtx, cue.replay_target || "end-replay-btn");
     const tReplayIn = Number(cue.replay_at ?? Math.min(opCtx.totalDuration - 1.5, tStart + Math.max(0.6, rows.length * stag + 0.3)));
     if (btn) {
-      masterTl.to(btn, { autoAlpha: 1, y: 0, duration: 0.3 }, tReplayIn);
+      if (isHiddenAtRest(btn)) {
+        masterTl.fromTo(btn, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, tReplayIn);
+      } else {
+        masterTl.to(btn, { autoAlpha: 1, y: 0, duration: 0.3 }, tReplayIn);
+      }
       opCtx.quizState.anchorStart = Math.min(opCtx.quizState.anchorStart ?? tStart, tStart);
     }
 
