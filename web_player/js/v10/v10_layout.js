@@ -183,7 +183,8 @@
 
   function createLayoutPreset(WK, stageBody, layoutSpec = {}) {
     const { htmlEl, reserveGrid } = WK;
-    const preset = String(layoutSpec.preset || "grid_2x2_tactile");
+    const hasExplicitSlots = Array.isArray(layoutSpec.slots) && layoutSpec.slots.length > 0;
+    const preset = String(layoutSpec.preset || (hasExplicitSlots ? "grid_2x2_tactile" : "living_canvas"));
     const slotMap = {};
     const refsById = {};
     const regions = {};
@@ -192,9 +193,13 @@
 
     stageBody.classList.add(`sp-v10-preset-${preset}`);
 
+    if (preset === "living_canvas") {
+      return { preset, grid, slots, slotMap, refsById, regions };
+    }
+
     if (preset === "hero_hook") {
       const isSplit = layoutSpec.mode === "split";
-      const defs = normalizeSlotDefs(layoutSpec, isSplit ? 2 : 3, "v10-card");
+      const defs = normalizeSlotDefs(layoutSpec, isSplit ? 2 : 3, "v10-card sp-v10-chamber");
       const n = defs.length;
       if (isSplit) {
         stageBody.classList.add("is-split");
@@ -204,7 +209,8 @@
         regions.hero = hero;
         if (layoutSpec.hero_id) refsById[layoutSpec.hero_id] = hero;
         const cols = n <= 2 ? "1fr" : "repeat(2, minmax(0, 1fr))";
-        grid = reserveGrid(split, defs, { id: layoutSpec.grid_id, className: "sp-v10-hook-grid", columns: cols, fromY: 0 });
+        const rows = n <= 2 ? `repeat(${Math.max(1, n)}, minmax(0, 1fr))` : n <= 4 ? "repeat(2, minmax(0, 1fr))" : "repeat(3, minmax(0, 1fr))";
+        grid = reserveGrid(split, defs, { id: layoutSpec.grid_id, className: "sp-v10-hook-grid", columns: cols, rows, gap: "10px 12px", fromY: 0 });
         stageBody.appendChild(split);
       } else {
         if (layoutSpec.hero_region) {
@@ -213,8 +219,8 @@
           regions.hero = hero;
         }
         const cols = n === 1 ? "1fr" : (n === 2 || n === 4) ? "repeat(2, minmax(0, 1fr))" : "repeat(3, minmax(0, 1fr))";
-        const rows = n >= 4 ? "repeat(2, minmax(0, 1fr))" : "1fr";
-        grid = reserveGrid(stageBody, defs, { id: layoutSpec.grid_id, className: "sp-v10-hook-grid", columns: cols, rows, fromY: 0 });
+        const rows = n >= 4 ? "repeat(2, minmax(0, 1fr))" : "minmax(0, 1fr)";
+        grid = reserveGrid(stageBody, defs, { id: layoutSpec.grid_id, className: "sp-v10-hook-grid", columns: cols, rows, gap: "12px", fromY: 0 });
       }
       registerSlots(grid, defs, slotMap, refsById);
       slots = grid.slots;
@@ -227,10 +233,8 @@
       const wrap = htmlEl("div", { class: "sp-v10-tax-wrap" });
       const defs = normalizeSlotDefs(layoutSpec, 4, "v10-card sp-v10-tax-slot");
       const n = defs.length;
-      const columns = n === 2 || n === 4 ? "repeat(2, 584px)" : "repeat(3, minmax(0, 1fr))";
-      const rows = n <= 3 ? "360px" : "repeat(2, 186px)";
-      const gap = n === 2 || n === 4 ? "12px 24px" : "12px 18px";
-      grid = reserveGrid(wrap, defs, { id: layoutSpec.grid_id, className: "sp-v10-tax-grid", columns, rows, gap, fromY: 0 });
+      const columns = n === 1 ? "minmax(0, 1fr)" : (n === 2 || n === 4) ? "repeat(2, minmax(0, 1fr))" : "repeat(3, minmax(0, 1fr))";
+      grid = reserveGrid(wrap, defs, { id: layoutSpec.grid_id, className: "sp-v10-tax-grid", columns, gap: "12px", fromY: 0 });
       grid.gridEl.setAttribute("data-slot-count", String(n));
       registerSlots(grid, defs, slotMap, refsById);
       slots = grid.slots;
@@ -321,11 +325,60 @@
     return { preset, grid, slots, slotMap, refsById, regions };
   }
 
+  const FIT_TARGETS_SEL = [
+    ".sp-v10-stage-body",
+    ".sp-v10-lc-shell",
+    ".sp-v10-lc-main",
+    ".sp-v10-lc-list",
+    ".sp-v10-lc-grid",
+    ".sp-v10-lc-card",
+    ".sp-v10-lc-pillar",
+    ".sp-v10-lc-ex-row",
+    ".sp-v10-lc-duel-card",
+    ".sp-v10-step",
+    ".sp-v10-quiz-left",
+    ".sp-v10-lc-sentence-box",
+    ".sp-v10-anchor-rules",
+    ".sp-v10-anchor-rule",
+  ].join(", ");
+
+  function hasStageOverflow(stageEl) {
+    if (!stageEl || stageEl.clientHeight <= 0) return false;
+    if (stageEl.scrollHeight > stageEl.clientHeight + 3) return true;
+    const nodes = stageEl.querySelectorAll(FIT_TARGETS_SEL);
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
+      if (n.clientHeight > 0 && n.scrollHeight > n.clientHeight + 3) return true;
+    }
+    return false;
+  }
+
+  function fitV10StageText(stageEl) {
+    if (!stageEl || typeof Element === "undefined" || !(stageEl instanceof Element)) return 1;
+    const steps = [
+      { scale: 1, pad: 1 },
+      { scale: 0.94, pad: 0.9 },
+      { scale: 0.88, pad: 0.8 },
+      { scale: 0.82, pad: 0.72 },
+    ];
+    let applied = 1;
+    for (let i = 0; i < steps.length; i++) {
+      const st = steps[i];
+      stageEl.style.setProperty("--v10-fit-scale", String(st.scale));
+      stageEl.style.setProperty("--v10-fit-pad", String(st.pad));
+      stageEl.setAttribute("data-fit-scale", String(st.scale));
+      applied = st.scale;
+      if (!hasStageOverflow(stageEl)) break;
+    }
+    return applied;
+  }
+
   window.SkolAceV10Layout = {
     resolveAnchor,
     resolveSpan,
     makeStage,
     makeStinger,
     createLayoutPreset,
+    fitV10StageText,
   };
 })();

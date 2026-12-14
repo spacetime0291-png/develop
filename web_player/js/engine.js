@@ -246,12 +246,13 @@
         ? String(manifestItems[0].episode_id || manifestItems[0].subbab_id || "").trim()
         : "";
     let subbabId = params.get("lesson") || firstManifestId;
+    let matchedManifestItem = null;
     if (subbabId && manifestItems.length > 0) {
-      const matchedItem = manifestItems.find(
+      matchedManifestItem = manifestItems.find(
         (it) => it.episode_id === subbabId || it.subbab_id === subbabId
-      );
-      if (matchedItem && matchedItem.episode_id) {
-        subbabId = String(matchedItem.episode_id).trim();
+      ) || null;
+      if (matchedManifestItem && matchedManifestItem.episode_id) {
+        subbabId = String(matchedManifestItem.episode_id).trim();
       }
     }
     if (!subbabId) {
@@ -299,6 +300,35 @@
       sceneData = await sceneResp.json();
     }
 
+    // Dynamic Custom Lesson Loader (reads manifest.json "custom_script" when not yet registered)
+    const customScriptPath =
+      matchedManifestItem && typeof matchedManifestItem.custom_script === "string"
+        ? matchedManifestItem.custom_script.trim()
+        : "";
+    if (
+      rendererOverride !== "v10json" &&
+      customScriptPath &&
+      !(window.SkolAceCustomLessons && window.SkolAceCustomLessons[subbabId])
+    ) {
+      const sep = customScriptPath.includes("?") ? "&" : "?";
+      const verTag = encodeURIComponent(
+        String(
+          matchedManifestItem.custom_script_version ||
+            matchedManifestItem.schema_version ||
+            "9.0"
+        )
+      );
+      const scriptSrc = `${customScriptPath}${sep}v=${verTag}&t=${Date.now()}`;
+      await new Promise((resolve, reject) => {
+        const scriptEl = document.createElement("script");
+        scriptEl.src = scriptSrc;
+        scriptEl.async = false;
+        scriptEl.onload = () => resolve();
+        scriptEl.onerror = () => reject(new Error(`Gagal memuat custom_script '${customScriptPath}'.`));
+        document.head.appendChild(scriptEl);
+      });
+    }
+
     const previewOnly = Boolean(
       (sceneData && sceneData.preview_only) || timeline.preview_only
     );
@@ -333,7 +363,10 @@
     const compSearchInput = document.getElementById("companion-search-input");
     const compCountBadge = document.getElementById("companion-count-badge");
     const compFilterBar = document.getElementById("companion-filter-bar");
-    const compTableData = sceneData && sceneData.companion_reference_table;
+    const loadedCustomModule = window.SkolAceCustomLessons && window.SkolAceCustomLessons[subbabId];
+    const compTableData =
+      (sceneData && sceneData.companion_reference_table) ||
+      (loadedCustomModule && loadedCustomModule.companion_reference_table);
     if (
       compSection &&
       compThead &&

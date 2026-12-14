@@ -220,6 +220,15 @@
     const stageBlockMap = {};
     const tickRanges = [];
     const revealedSlots = new WeakSet();
+    const revealedPanes = new WeakMap();
+    const stageEls = [];
+    const diagnostics = {
+      missingTargets: [],
+      svgTextHighlights: [],
+      writeCuesExecuted: [],
+      registeredRefs: {},
+      cueBreakdown: { write: 0, highlight: 0, surgery: 0, svg: 0, other: 0 },
+    };
     const quizSlots = {
       ...(sceneData?.quiz || {}),
       correct: sceneData?.quiz?.correct || timeline?.visual_cues?.modul_c_correct || timeline?.visual_cues?.babak_4_quiz?.correct || "A",
@@ -227,31 +236,66 @@
     const quizState = { entered: false, waitScheduled: false, overlayIn: null, firstOptIn: null, waitIn: null, answerStart: null, quizEnd: null, anchorStart: null, optTimes: {} };
 
     const stages = Array.isArray(sceneData?.stages) ? sceneData.stages : [];
+    const stageEnters = stages.map((st) => Layout.resolveAnchor(clock, st.enter, st.block_id || null, clockMeta));
+    const stageTimelineMeta = [];
+    const stageMetaByEl = new WeakMap();
+    const MIN_STAGE_GAP = 0.08;
+    const STAGE_EXIT_DUR = 0.30;
+    const STINGER_EXIT_DUR = 0.26;
     stages.forEach((stage, sIdx) => {
       const sId = stage.id || `v10-stage-${sIdx + 1}`;
       if (stage.block_id) stageBlockMap[sId] = stage.block_id;
-      const enterAt = Layout.resolveAnchor(clock, stage.enter, stage.block_id || null, clockMeta);
-      const exitAt = stage.exit !== undefined && stage.exit !== null ? Layout.resolveAnchor(clock, stage.exit, stage.block_id || null, clockMeta) : null;
+      const enterAt = stageEnters[sIdx];
+      let exitAt = stage.exit !== undefined && stage.exit !== null ? Layout.resolveAnchor(clock, stage.exit, stage.block_id || null, clockMeta) : null;
+      const hasNext = sIdx < stages.length - 1;
+      const nextEnter = hasNext ? stageEnters[sIdx + 1] : null;
+      const isStinger = stage.type === "stinger";
+      const exitDur = isStinger ? STINGER_EXIT_DUR : STAGE_EXIT_DUR;
 
-      if (stage.type === "stinger") {
+      if (hasNext && nextEnter !== null) {
+        const latestExitStart = Math.max(enterAt + 0.25, Number((nextEnter - MIN_STAGE_GAP - exitDur).toFixed(3)));
+        if (exitAt === null && stage.keep_open !== true) {
+          exitAt = latestExitStart;
+        } else if (exitAt !== null && exitAt > latestExitStart) {
+          exitAt = latestExitStart;
+        }
+      }
+
+      if (isStinger) {
         const endAt = exitAt ?? enterAt + 1.5;
         masterTl.to(topBadge, { autoAlpha: 0, duration: 0.2 }, Math.max(0, enterAt - 0.1));
         masterTl.to(topBadge, { autoAlpha: 1, duration: 0.25 }, Math.max(enterAt + 0.1, endAt - 0.05));
-        Layout.makeStinger(activeZone, masterTl, WK, stage.stinger || stage, enterAt, endAt);
+        const stingerRes = Layout.makeStinger(activeZone, masterTl, WK, stage.stinger || stage, enterAt, endAt);
+        if (stingerRes?.wrap) {
+          const meta = { el: stingerRes.wrap, enterAt, exitAt: endAt, isStinger: true };
+          stageTimelineMeta.push(meta);
+          stageMetaByEl.set(stingerRes.wrap, meta);
+        }
         return;
       }
 
       if (stage.hide_top_badge || stage.layout?.mode === "anchor") {
         masterTl.to(topBadge, { autoAlpha: 0, duration: 0.25 }, Math.max(0, enterAt - 0.25));
+      } else if (stage.hide_top_badge === false) {
+        masterTl.to(topBadge, { autoAlpha: 1, duration: 0.25 }, enterAt);
       }
 
+      const prevRefKeys = new Set(Object.keys(refsById));
       const stageEl = Layout.makeStage(activeZone, masterTl, { ...stage, id: sId }, enterAt, exitAt);
+      stageEls.push(stageEl);
+      const meta = { el: stageEl, enterAt, exitAt, isStinger: false };
+      stageTimelineMeta.push(meta);
+      stageMetaByEl.set(stageEl, meta);
       refsById[sId] = stageEl;
+
+      const stageActors = Array.isArray(stage.actors) ? stage.actors : [];
+      const isLivingOnly = stageActors.length > 0 && stageActors.every((a) => Boolean(Actors[a?.type]?.isLivingCanvas));
+      const skipOuterHead = stage.hide_head === true || (stage.hide_head !== false && isLivingOnly);
 
       let titleEl = null;
       let badgeEl = null;
       const pillSpec = stage.pill || (stage.badge ? { text: stage.badge, tone: stage.badge_tone || "accent" } : null);
-      if (stage.hide_head !== true && (stage.title || pillSpec)) {
+      if (!skipOuterHead && (stage.title || pillSpec)) {
         const head = WK.htmlEl("div", { class: "sp-v10-head" });
         titleEl = WK.htmlEl("h2", { class: "sp-v10-title", ...(stage.title_id ? { id: stage.title_id } : {}) }, stage.title || "");
         const pTone = pillSpec?.tone && pillSpec.tone !== "accent" ? ` is-${pillSpec.tone}` : "";
@@ -266,7 +310,8 @@
 
       const stageBody = WK.htmlEl("div", { class: "sp-v10-stage-body" });
       stageEl.appendChild(stageBody);
-      const layoutRes = Layout.createLayoutPreset(WK, stageBody, stage.layout || {});
+      const effectiveLayout = isLivingOnly && !stage.layout?.preset ? { ...(stage.layout || {}), preset: "living_canvas" } : (stage.layout || {});
+      const layoutRes = Layout.createLayoutPreset(WK, stageBody, effectiveLayout);
       Object.assign(refsById, layoutRes.refsById);
       Object.assign(slotMap, layoutRes.slotMap);
       gridMap[sId] = layoutRes.grid;
@@ -284,7 +329,7 @@
         });
       }
 
-      (stage.actors || []).forEach((actor) => {
+      stageActors.forEach((actor, aIdx) => {
         const fn = actor && actor.type ? Actors[actor.type] : null;
         if (typeof fn !== "function") {
           console.warn(`[V10Engine] Actor '${actor?.type}' tidak terdaftar.`);
@@ -293,11 +338,13 @@
         const container = (actor.slot && (slotMap[actor.slot] || refsById[actor.slot]))
           || (actor.region && layoutRes.regions[actor.region])
           || stageBody;
+        const resolvedActorId = actor.params?.id || actor.id || (stageActors.length === 1 ? sId : `${sId}-a${aIdx + 1}`);
         const actorCtx = {
-          WK, Layout, masterTl, clock, timeline, sceneData, ctx, stage, stageEl, stageBody,
+          WK, Layout, masterTl, clock, timeline, sceneData, ctx, stage, stageId: sId, stageEl, stageBody,
+          actor, actorId: resolvedActorId,
           layout: layoutRes, container, slots: layoutRes.slots, slotMap, grid: layoutRes.grid,
           regions: layoutRes.regions, refsById, quizSlots, revealedSlots, enterAt, exitAt,
-          quizPause: qp, totalDuration,
+          quizPause: qp, totalDuration, replay: ctx.replay,
           registerRef(id, node) { if (id && node) refsById[id] = node; },
         };
         const handle = fn(actorCtx, actor.params || {});
@@ -312,9 +359,15 @@
           gsap.set(container, { autoAlpha: 1, y: 0 });
         }
       });
+      if (typeof Layout.fitV10StageText === "function") Layout.fitV10StageText(stageEl);
+      diagnostics.registeredRefs[sId] = Object.keys(refsById).filter((k) => !prevRefKeys.has(k));
     });
 
-    const opCtx = { masterTl, WK, Layout, clock, ctx, refsById, slotMap, gridMap, revealedSlots, tickRanges, quizState, quizPause: qp, totalDuration };
+    const opCtx = {
+      masterTl, WK, Layout, clock, ctx, refsById, slotMap, gridMap,
+      revealedSlots, revealedPanes, tickRanges, quizState, quizPause: qp,
+      totalDuration, diagnostics,
+    };
     const cues = Array.isArray(sceneData?.cues) ? sceneData.cues : [];
     cues.forEach((cue) => {
       const defBlk = cue.block_id || cue.blockId || (cue.stage ? stageBlockMap[cue.stage] : null) || null;
@@ -327,14 +380,36 @@
       Ops.executeCueOp(opCtx, { ...cue, start: tStart, end: tEnd });
     });
 
+    // Mutually exclusive stage transition guard: ensure every prior stage is autoAlpha:0 before next enters
+    stageTimelineMeta.forEach((curMeta, k) => {
+      const guardAt = Math.max(0, Number((curMeta.enterAt - 0.02).toFixed(3)));
+      for (let j = 0; j < k; j++) {
+        const prevMeta = stageTimelineMeta[j];
+        if (prevMeta?.el && curMeta.enterAt > prevMeta.enterAt + 0.05) {
+          masterTl.set(prevMeta.el, { autoAlpha: 0 }, guardAt);
+        }
+      }
+    });
+
     const quizCtrl = wireQuizContract(masterTl, ctx, quizSlots, quizState, qp);
     const replayBtn = refsById["end-replay-btn"] || document.getElementById("end-replay-btn");
     const classTracked = new Map();
     const textTracked = new Map();
+    const focusTracked = new Set();
     tickRanges.forEach((r) => {
+      if (r.el && typeof r.el.closest === "function") {
+        const stEl = r.el.closest(".sp-v10-stage");
+        const stMeta = stEl ? stageMetaByEl.get(stEl) : null;
+        if (stMeta && stMeta.exitAt !== null && stMeta.exitAt !== undefined) {
+          if (r.end === null || r.end > stMeta.exitAt) r.end = stMeta.exitAt;
+        }
+      }
       if (r.kind === "class") {
         if (!classTracked.has(r.el)) classTracked.set(r.el, new Set());
         classTracked.get(r.el).add(r.className);
+      } else if (r.kind === "focus") {
+        if (r.el) focusTracked.add(r.el);
+        (r.sibs || []).forEach((s) => focusTracked.add(s));
       } else if ((r.kind === "text" || r.kind === "badge") && !textTracked.has(r.el)) {
         textTracked.set(r.el, { origText: r.origText, origClass: r.origClass || null });
       }
@@ -342,6 +417,9 @@
 
     function onTick(t) {
       classTracked.forEach((clsSet, el) => clsSet.forEach((c) => el.classList.remove(c)));
+      focusTracked.forEach((el) => {
+        el.classList.remove("is-v10-focused", "is-v10-dimmed", "is-active-accent", "is-active-correct", "is-active-danger");
+      });
       textTracked.forEach((orig, el) => {
         el.textContent = orig.origText;
         if (orig.origClass !== null) el.className = orig.origClass;
@@ -349,7 +427,16 @@
       tickRanges.forEach((r) => {
         if (t >= r.start - 0.02 && (r.end === null || t < r.end - 0.02)) {
           if (r.kind === "class") r.el.classList.add(r.className);
-          else if (r.kind === "text") r.el.textContent = r.nextText;
+          else if (r.kind === "focus") {
+            r.el.classList.remove("is-v10-dimmed");
+            r.el.classList.add("is-v10-focused", r.activeClass || "is-active-accent");
+            (r.sibs || []).forEach((s) => {
+              if (s !== r.el && s.style.visibility !== "hidden") {
+                s.classList.remove("is-v10-focused");
+                s.classList.add("is-v10-dimmed");
+              }
+            });
+          } else if (r.kind === "text") r.el.textContent = r.nextText;
           else if (r.kind === "badge") {
             r.el.textContent = r.nextText;
             r.el.className = r.nextClass;
@@ -363,6 +450,22 @@
       actorHandles.forEach((h) => { if (typeof h.onTick === "function") h.onTick(t); });
     }
 
+    function autoFitAll() {
+      if (typeof Layout.fitV10StageText === "function") {
+        stageEls.forEach((st) => Layout.fitV10StageText(st));
+      }
+    }
+    if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === "function") {
+      document.fonts.ready.then(() => {
+        if (activeZone && stageEls[0] && activeZone.contains(stageEls[0])) autoFitAll();
+      }).catch(() => {});
+    }
+
+    window.__v10Diagnostics = diagnostics;
+    if (diagnostics.missingTargets.length > 0) {
+      console.warn(`[V10-DIAG] ${diagnostics.missingTargets.length} cue target gagal ditemukan:`, diagnostics.missingTargets);
+    }
+
     window.__skolaceV10Runtime = {
       schemaVersion: "10.0",
       stageCount: stages.length,
@@ -370,13 +473,14 @@
       reservedSlots: reservedSlotsMeta.map(({ stageId, slotId }) => ({ stageId, slotId })),
       refsById,
       slotMap,
+      diagnostics,
     };
 
     return {
       onTick,
       onQuizSelect() { onTick(ctx.state.currentTime); },
       onReset() { quizCtrl.resetQuizUI(); onTick(ctx.state.currentTime); },
-      autoFit() {},
+      autoFit: autoFitAll,
     };
   }
 
