@@ -132,7 +132,7 @@
     if (params.badge) {
       chamber.appendChild(htmlEl("div", { class: `sp-v10-chamber-ribbon ${toneSuffix(params.badge_tone || "accent")}` }, [
         regRef(refs, `${prefix}-badge`, htmlEl("span", {}, params.badge)),
-        params.badge_sub ? regRef(refs, `${prefix}-badge-sub`, htmlEl("span", { style: "font-size:15px;" }, params.badge_sub)) : null,
+        params.badge_sub ? regRef(refs, `${prefix}-badge-sub`, htmlEl("span", { style: "font-size:16px;" }, params.badge_sub)) : null,
       ]));
     }
 
@@ -174,11 +174,11 @@
         if (c.tag || c.meta) {
           slotEl.appendChild(htmlEl("div", { class: `sp-v10-chamber-ribbon ${toneSuffix(c.tone || "accent")}` }, [
             regRef(refs, `${cid}_tag`, htmlEl("span", {}, c.tag || "")),
-            c.meta ? regRef(refs, `${cid}_meta`, htmlEl("span", { style: "font-size:15px;" }, c.meta)) : null,
+            c.meta ? regRef(refs, `${cid}_meta`, htmlEl("span", { style: "font-size:16px;" }, c.meta)) : null,
           ]));
         }
         const inner = htmlEl("div", { class: "sp-v10-chamber-inner" });
-        const pairRow = htmlEl("div", { style: "display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;" });
+        const pairRow = htmlEl("div", { style: "display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:nowrap;" });
         if (c.bad || c.bad_diff) {
           const badTile = regRef(refs, `${cid}_bad`, htmlEl("span", { class: "v10-tile is-danger" }));
           appendCharDiff(htmlEl, badTile, c.bad_diff, c.bad);

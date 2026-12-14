@@ -69,8 +69,8 @@ QUIZ_VARIANT_MAP = {"VERBAL_2OPT": "2opt", "PQ_4OPT": "pq_4opt", "DS_5OPT": "ds_
 ANCHOR_VARIANTS = ("trophy", "shield", "compass_seal")
 GENERIC_TAG_SYNONYMS: dict[str, tuple[str, ...]] = {
     "kesehatan": ("dokter", "pasien", "klinik", "rumah sakit", "obat", "resep", "medis", "penyakit", "terapi"),
-    "medis": ("dokter", "pasien", "klinik", "obat", "diagnosis", "prognosis", "apotek", "kesehatan"),
-    "sains": ("laboratorium", "kimia", "fisika", "biologi", "eksperimen", "zat", "reaksi", "hipotesis"),
+    "medis": ("dokter", "pasien", "klinik", "terapi", "farmasi", "perawatan", "kesehatan"),
+    "sains": ("laboratorium", "kimia", "fisika", "biologi", "eksperimen", "zat", "reaksi", "ilmiah"),
     "eksperimen": ("laboratorium", "uji", "tabung", "percobaan", "sampel"),
     "riset": ("penelitian", "ilmiah", "jurnal", "akademik", "observasi", "variabel", "data"),
     "sekolah": ("siswa", "murid", "guru", "kelas", "pelajaran", "ujian", "sekolah"),
@@ -303,6 +303,17 @@ def _end_span_anchor(words: list[dict[str, Any]], bid: str, start_anc: dict[str,
     idx = min(range(len(words)), key=lambda i: abs(float(words[i]["end"]) - t_goal))
     if float(words[idx]["end"]) <= hit[1]:
         return None
+    return _phrase_at(words, bid, idx, 2, lead=0.0)
+
+
+def _end_span_for_phrase(words: list[dict[str, Any]], bid: str, phrase: str) -> dict[str, Any] | None:
+    toks = [t for t in re.split(r"\s+", str(phrase or "").strip()) if _norm_v10(t)]
+    if not toks or not words:
+        return None
+    hit = _find_word_span_v10(words, " ".join(toks), 1)
+    if hit is None:
+        return None
+    idx = min(range(len(words)), key=lambda i: abs(float(words[i]["end"]) - hit[1]))
     return _phrase_at(words, bid, idx, 2, lead=0.0)
 
 
@@ -680,7 +691,7 @@ def _build_surgery_stage(
             "c-b2-seq", sbid, 2, "writeWordSequence", sent_anc,
             target="surg-sentence", phrase=setup_sent,
             mark_words=[dm["wrong"] for dm in defects.values()],
-            end_anchor=_end_span_anchor(swords, sbid, sent_anc, 4.0) or _phrase_at(swords, sbid, max(0, len(swords) - 3), 3),
+            end_anchor=_end_span_for_phrase(swords, sbid, setup_sent) or _end_span_anchor(swords, sbid, sent_anc, 8.0) or _phrase_at(swords, sbid, max(0, len(swords) - 3), 3),
         ))
     for d_idx, (did, dm) in enumerate(defects.items()):
         anc = _find_anchor(swords, sbid, dm["wrong"], (d_idx + 1) / (len(defects) + 1.5))
@@ -740,9 +751,11 @@ def _build_contrast_stage(
     def _contrast_cue(bid: str, words: list[dict[str, Any]], sent: str, sid: str, dps: list[dict[str, Any]], key: str, tone: str, frac: float, sp: str | None) -> dict[str, Any]:
         anc = _find_anchor(words, bid, sent or sp, frac)
         if sent and _find_word_span_v10(words, sent, 1) is not None:
-            return _cue(f"c-{bid}-seq", bid, 3, "writeWordSequence", anc, target=sid, phrase=sent, mark_words=[str(d.get(key) or "") for d in dps], end_anchor=_end_span_anchor(words, bid, anc, 3.8))
+            end_anc = _end_span_for_phrase(words, bid, sent) or _end_span_anchor(words, bid, anc, 8.0)
+            return _cue(f"c-{bid}-seq", bid, 3, "writeWordSequence", anc, target=sid, phrase=sent, mark_words=[str(d.get(key) or "") for d in dps], end_anchor=end_anc)
         return _cue(f"c-{bid}-wt", bid, 3, "writeText", anc, target=sid, end_anchor=_end_span_anchor(words, bid, anc, 1.5))
 
+    block_pane_map: dict[str, str] = {}
     for i, wb in enumerate(wrongs):
         rb = rights[i] if i < len(rights) else None
         wpl, rpl = wb.get("stage_payload") or {}, (rb or {}).get("stage_payload") or {}
@@ -767,6 +780,7 @@ def _build_contrast_stage(
         pairs_data.append(p_dict)
 
         wbid, wwords = str(wb["id"]), words_map.get(str(wb["id"]), [])
+        block_pane_map[wbid] = pid
         if i > 0:
             cues.append(_cue(f"c-{wbid}-pane", wbid, 3, "charSurgery", _phrase_at(wwords, wbid, 0, 4), clean=True, hide_pane=f"trap-pane-{i}", show_pane=pid))
         spot_tgt = f"trap-pane-1:{parts[min(1, len(parts) - 1)]}" if (i == 0 and parts) else f"{pid}-art-wrong"
@@ -776,6 +790,7 @@ def _build_contrast_stage(
         ])
         if rb:
             rbid, rwords = str(rb["id"]), words_map.get(str(rb["id"]), [])
+            block_pane_map[rbid] = pid
             rspot = f"trap-pane-1:{parts[min(2, len(parts) - 1)]}" if (i == 0 and parts) else f"{pid}-art-right"
             cues.extend([
                 _cue(f"c-{rbid}-art", rbid, 3, "svgPartSpotlight", _phrase_at(rwords, rbid, 0, 4), target=rspot, tone="correct", end_anchor=_phrase_at(rwords, rbid, min(len(rwords) - 1, 5), 2)),
@@ -787,6 +802,7 @@ def _build_contrast_stage(
     summary = [{"id": f"rule-sum-{k+1}", "tag": f"CEK {k+1}", "title": compact_text(pt, 26)[0], "sub": compact_text((end_b or {}).get("visual_hint", {}).get("caption") or "Aturan Cepat", 38)[0], "tone": "correct" if k == len(seg_parts[:3]) - 1 else "accent"} for k, pt in enumerate(seg_parts[:3])]
     if end_b:
         ebid, ewords = str(end_b["id"]), words_map.get(str(end_b["id"]), [])
+        block_pane_map[ebid] = "contrast-summary"
         cues.append(_cue(f"c-{ebid}-sum", ebid, 3, "charSurgery", _phrase_at(ewords, ebid, 0, 4), clean=True, hide_pane=f"trap-pane-{max(1, len(pairs_data))}", show_pane="contrast-summary"))
         for k, sm in enumerate(summary):
             sanc = _phrase_at(ewords, ebid, int(len(ewords) * (k / max(1, len(summary)))), 3)
@@ -803,7 +819,7 @@ def _build_contrast_stage(
         "layout": {"preset": "contrast_vertical", "mode": "summary"},
         "actors": [{"type": "contrast_radar_duotone", "region": "stage", "params": {"id": "contrast-stage", "pairs": pairs_data, "rule_summary": summary, "summary_id": "contrast-summary"}}],
     }
-    meta = {"pairs": pairs_data, "summary": summary, "parts": parts, "actor_id": "trap-pane-1"}
+    meta = {"pairs": pairs_data, "summary": summary, "parts": parts, "actor_id": "trap-pane-1", "block_pane_map": block_pane_map}
     return stage, cues, meta
 
 
@@ -956,7 +972,9 @@ def _collect_valid_refs(
     valid.update(stage_parts["stage-03-surgery"])
 
     for i, pr in enumerate(con_meta.get("pairs") or []):
-        valid.update({pr["id"], pr["wrong_sent_id"], pr["right_sent_id"], pr["wrong_slot_id"], pr["right_slot_id"], f"{pr['id']}-art-wrong", f"{pr['id']}-art-right"})
+        valid.update({pr["id"], pr["wrong_sent_id"], pr["right_sent_id"], pr["wrong_slot_id"], pr["right_slot_id"]})
+        if not pr.get("svg_prop"):
+            valid.update({f"{pr['id']}-art-wrong", f"{pr['id']}-art-right"})
     for sm in con_meta.get("summary") or []:
         valid.update({sm["id"], f"{sm['id']}-title", f"{sm['id']}-icon-stroke"})
     stage_parts["stage-04-contrast"] = [f"trap-pane-1:{p}" for p in con_meta.get("parts") or []]
@@ -1041,6 +1059,17 @@ def _integrate_blueprint_cues(
         if not norm_tgt:
             continue
 
+        # Remap trap-pane-1:* targets on non-first contrast blocks to the actually visible pane/artwork
+        if babak == 3 and norm_tgt.startswith("trap-pane-1:"):
+            active_pane = (con_meta.get("block_pane_map") or {}).get(bid)
+            if active_pane == "contrast-summary" and "rule-sum-1-icon-stroke" in valid_refs:
+                norm_tgt = "rule-sum-1-icon-stroke"
+            elif active_pane and active_pane != "trap-pane-1":
+                suffix = "art-right" if ("right" in bid or bc.get("tone") == "correct") else "art-wrong"
+                cand = f"{active_pane}-{suffix}"
+                if cand in valid_refs:
+                    norm_tgt = cand
+
         # Never run destructive WK.writeText directly on container slots; map to safe text leaf + focusSlot
         if op == "writeText":
             leaf_map = None
@@ -1061,9 +1090,10 @@ def _integrate_blueprint_cues(
         extra: dict[str, Any] = {}
         if op == "writeWordSequence":
             if norm_tgt == "surg-sentence":
-                extra["phrase"] = surg_meta.get("setup_sent") or ""
+                sent = surg_meta.get("setup_sent") or ""
+                extra["phrase"] = sent
                 extra["mark_words"] = [dm["wrong"] for dm in (surg_meta.get("defects") or {}).values()]
-                extra["end_anchor"] = _end_span_anchor(words, bid, anc, 4.0) or _phrase_at(words, bid, max(0, len(words) - 3), 3)
+                extra["end_anchor"] = _end_span_for_phrase(words, bid, sent) or _end_span_anchor(words, bid, anc, 8.0) or _phrase_at(words, bid, max(0, len(words) - 3), 3)
             else:
                 pr = next((p for p in (con_meta.get("pairs") or []) if norm_tgt in (p["wrong_sent_id"], p["right_sent_id"])), None)
                 if pr is None:
@@ -1073,7 +1103,7 @@ def _integrate_blueprint_cues(
                     op = "writeText"
                 else:
                     extra["phrase"] = sent
-                    extra["end_anchor"] = _end_span_anchor(words, bid, anc, 3.8)
+                    extra["end_anchor"] = _end_span_for_phrase(words, bid, sent) or _end_span_anchor(words, bid, anc, 8.0)
         elif op == "charSurgery":
             did = norm_tgt[5:] if norm_tgt.startswith("surg-") else str(bc.get("defect_id") or "")
             dm = (surg_meta.get("defects") or {}).get(did)
@@ -1116,7 +1146,7 @@ def _integrate_blueprint_cues(
             compiled.append(bc)
             seen_ops_targets.add((bid, op, tgt))
 
-    return _enforce_monotonic_and_cover_gaps(compiled, blocks_by_id, words_map, timeline, valid_refs)
+    return _enforce_monotonic_and_cover_gaps(compiled, blocks_by_id, words_map, timeline, valid_refs, con_meta=con_meta)
 
 
 def _enforce_monotonic_and_cover_gaps(
@@ -1125,6 +1155,7 @@ def _enforce_monotonic_and_cover_gaps(
     words_map: dict[str, list[dict[str, Any]]],
     timeline: dict[str, Any],
     valid_refs: set[str],
+    con_meta: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     """Sort cues chronologically, enforce tax-slot-1..N ordering, and fill wide gaps with semantic active-stage cues (0 synthetic)."""
     # 1. Enforce sequential tax-slot-1..N first-appearance times (earliest cue per slot)
@@ -1149,20 +1180,17 @@ def _enforce_monotonic_and_cover_gaps(
                 t0 = float(words[later]["start"]) - 0.11
         last_t = max(last_t, t0)
 
-    # 2. Fill any >1.9s intra-babak speech gap using ONLY non-synthetic active stage SVG/HTML semantic cues
+    # 2. Fill any >1.75s intra-babak speech gap using ONLY non-synthetic active stage SVG/HTML semantic cues
     stage_active_targets = {
         1: [r for r in sorted(valid_refs) if r.startswith("hook:") or r.startswith("tax-slot-1:")],
         2: [r for r in sorted(valid_refs) if r.startswith("surg:")],
-        3: [r for r in sorted(valid_refs) if r.startswith("trap-pane-1:") or r.endswith("-art-wrong")],
+        3: [r for r in sorted(valid_refs) if r.startswith("trap-pane-1:") or r.endswith("-art-wrong") or r.endswith("-art-right")],
         4: [r for r in sorted(valid_refs) if r.startswith("quiz-ctx:") or r.startswith("anchor:")],
     }
+    block_pane_map = (con_meta or {}).get("block_pane_map") or {}
     tl_blocks = list(timeline.get("blocks") or [])
-    dummy_scene = {
-        "schema_version": "10.0", "episode_id": "x", "subtes": "X", "judul": "X",
-        "preview_only": False, "duration_sec": float(timeline.get("duration_sec") or 10),
-        "stages": [{"id": "s", "enter": 0, "layout": {"preset": "hero_hook"}}],
-    }
     gap_idx = 0
+    unfillable_gaps: set[tuple[float, float]] = set()
     for _ in range(60):
         # Check speech gaps using validate_v10_scene's gap calculation without triggering structural errors
         resolved = []
@@ -1190,15 +1218,16 @@ def _enforce_monotonic_and_cover_gaps(
                 active, active_end = curr, curr["end"]
                 continue
             gap = curr["start"] - active_end
-            if gap > worst_gap:
-                worst_gap, worst_pair = gap, (active_end, curr["start"])
+            pair_key = (round(active_end, 3), round(curr["start"], 3))
+            if gap > worst_gap and pair_key not in unfillable_gaps:
+                worst_gap, worst_pair = gap, pair_key
             if curr["end"] > active_end:
                 active, active_end = curr, curr["end"]
-        if worst_gap <= 1.95 or worst_pair is None:
+        if worst_gap <= 1.75 or worst_pair is None:
             break
 
         gap_start, gap_end = worst_pair
-        t_mid = min(gap_start + 1.45, (gap_start + gap_end) * 0.5)
+        t_mid = min(gap_start + 1.35, (gap_start + gap_end) * 0.5)
         blk = next((b for b in tl_blocks if float(b.get("start", 0)) - 0.2 <= t_mid <= float(b.get("end", 0)) + 0.2), None)
         if blk is None:
             # Inter-block silence: pick block containing remaining uncovered speech in [gap_start, gap_end]
@@ -1210,17 +1239,29 @@ def _enforce_monotonic_and_cover_gaps(
                 None,
             )
             if blk is None:
-                break
-            t_mid = max(float(blk.get("start", 0)) + 0.05, min(float(blk.get("end", 0)) - 0.1, gap_start + 1.45))
+                unfillable_gaps.add(worst_pair)
+                continue
+            t_mid = max(float(blk.get("start", 0)) + 0.05, min(float(blk.get("end", 0)) - 0.1, gap_start + 1.35))
         bid = str(blk.get("id") or "")
         words = words_map.get(bid, [])
         if not words:
-            break
+            unfillable_gaps.add(worst_pair)
+            continue
         w_idx = min(range(len(words)), key=lambda i: abs(float(words[i]["start"]) - t_mid))
         babak = int(blk.get("babak") or 1)
         role = str(blk.get("role") or "")
         if babak == 1:
             pool = [r for r in valid_refs if r.startswith("hook:" if role == "hook" else "tax-slot-1:")]
+        elif babak == 3:
+            pane_id = block_pane_map.get(bid)
+            if pane_id == "contrast-summary":
+                pool = [r for r in valid_refs if re.match(r"^rule-sum-\d+-icon-stroke$", r)]
+            elif pane_id == "trap-pane-1":
+                pool = [r for r in valid_refs if r.startswith("trap-pane-1:")]
+            elif pane_id:
+                pool = [r for r in valid_refs if r.startswith(f"{pane_id}-art-")]
+            else:
+                pool = stage_active_targets.get(3, [])
         elif babak == 4 and role == "memory_anchor":
             pool = [r for r in valid_refs if r.startswith("anchor:")]
         elif babak == 4:
@@ -1228,15 +1269,16 @@ def _enforce_monotonic_and_cover_gaps(
         else:
             pool = stage_active_targets.get(babak, [])
         if not pool:
-            break
+            unfillable_gaps.add(worst_pair)
+            continue
         tgt = sorted(pool)[gap_idx % len(pool)]
         gap_idx += 1
         anc = _phrase_at(words, bid, w_idx, 3)
         end_anc = _end_span_anchor(words, bid, anc, 1.3)
-        # Prevent infinite loop if gap_start is already past this block's last word
         sp_new = _resolve_cue_span({"block_id": bid, "anchor": anc, "end_anchor": end_anc}, timeline)
         if sp_new is None or sp_new[1] <= gap_start + 0.05:
-            break
+            unfillable_gaps.add(worst_pair)
+            continue
         cues.append(_cue(f"c-beat-{bid}-{gap_idx}", bid, babak, "svgPartSpotlight", anc, target=tgt, tone="accent", end_anchor=end_anc))
 
     def _sort_key(c: dict[str, Any]) -> tuple[float, int]:

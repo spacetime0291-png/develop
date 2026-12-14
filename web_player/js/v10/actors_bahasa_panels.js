@@ -244,7 +244,7 @@
       if (tryMountSvgProp(propBox, params, refs, anchorActorId)) {
         const cap = htmlEl("div", { class: "sp-v10-anchor-caption" }, [
           htmlEl("div", { style: "font-size:22px;font-weight:800;color:var(--v-accent);line-height:1.15;" }, params.brand_text || "skolace.my.id"),
-          params.subtitle || params.anchor_sub ? htmlEl("div", { style: "font-size:15px;font-weight:700;color:var(--v-muted);margin-top:2px;" }, params.subtitle || params.anchor_sub) : null,
+          params.subtitle || params.anchor_sub ? htmlEl("div", { style: "font-size:16px;font-weight:700;color:var(--v-muted);margin-top:2px;" }, params.subtitle || params.anchor_sub) : null,
         ]);
         inner.append(propBox, cap);
         art.appendChild(inner);

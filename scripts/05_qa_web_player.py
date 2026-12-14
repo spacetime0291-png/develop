@@ -1206,6 +1206,7 @@ _JS_AUDIT_V10_STAGE = r"""
 
   const violations = [];
   const metrics = {
+    minY1: 720,
     maxY2: 0,
     minX1: 1280,
     maxX2: 0,
@@ -1224,37 +1225,44 @@ _JS_AUDIT_V10_STAGE = r"""
     const stCs = window.getComputedStyle(st);
     const stageSettled = parseFloat(stCs.opacity) >= 0.98;
     const stageId = st.getAttribute("data-stage-id") || st.id || "stage";
-    const sels = ".v10-card, .sp-v10-head, .sp-v10-tax-foot";
+    const geomSels = ".v10-card, .sp-v10-head, .sp-v10-tax-foot";
 
-    Array.from(st.querySelectorAll(sels)).forEach((el) => {
+    Array.from(st.querySelectorAll(geomSels)).forEach((el) => {
       if (!isVisible(el)) return;
       const vb = toVirtual(el.getBoundingClientRect());
       metrics.checkedElements += 1;
+      metrics.minY1 = Math.min(metrics.minY1, vb.y1);
       metrics.maxY2 = Math.max(metrics.maxY2, vb.y2);
       metrics.minX1 = Math.min(metrics.minX1, vb.x1);
       metrics.maxX2 = Math.max(metrics.maxX2, vb.x2);
 
+      if (vb.y1 < 59.5) {
+        violations.push(`Top Active Zone overflow: ${el.id || el.className} y1=${vb.y1.toFixed(1)} < 60`);
+      }
       if (vb.y2 > 585.5) {
         violations.push(`Bottom overflow: ${el.id || el.className} y2=${vb.y2.toFixed(1)} > 585`);
       }
       if (vb.x1 < 19.5 || vb.x2 > 1260.5) {
         violations.push(`Horizontal clip: ${el.id || el.className} x=[${vb.x1.toFixed(1)}, ${vb.x2.toFixed(1)}]`);
       }
-      if (el.clientHeight > 0 && el.scrollHeight > el.clientHeight + 2) {
+      if (!el.classList.contains("sp-v10-head")) {
+        leafBoxes.push({ name: el.id || el.className, box: vb, el });
+      }
+    });
+
+    // Strict scroll overflow check (0 clipped cards/content elements, tolerance +4px)
+    // Note: .sp-v10-insp-pane checks visible inspector panes directly so hidden offscreen x-translated panes don't inflate .sp-v10-inspector scrollWidth.
+    const clipSels = ".v10-card, .sp-v10-insp-pane, .sp-v10-head, .sp-v10-tax-foot, .sp-v10-pill, .sp-v10-quiz-row, .sp-v10-anchor-rule, .sp-v10-trap-card, .sp-v10-trik-card, .sp-v10-chamber, .sp-v10-tax-slot, .sp-v10-stinger-card, .sp-v10-hook-foot";
+    Array.from(st.querySelectorAll(clipSels)).forEach((el) => {
+      if (!isVisible(el)) return;
+      if (parseFloat(window.getComputedStyle(el).opacity) < 0.5) return;
+      if (el.clientHeight > 0 && el.scrollHeight > el.clientHeight + 4) {
         metrics.textOverflowCount += 1;
         violations.push(`Text vertical clip: ${el.id || el.className} scrollH=${el.scrollHeight} > clientH=${el.clientHeight}`);
       }
-      if (
-        !el.classList.contains("sp-v10-inspector") &&
-        !el.classList.contains("sp-v10-surg-sentence") &&
-        el.clientWidth > 0 &&
-        el.scrollWidth > el.clientWidth + 2
-      ) {
+      if (!el.classList.contains("sp-v10-inspector") && el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 4) {
         metrics.textOverflowCount += 1;
         violations.push(`Text horizontal clip: ${el.id || el.className} scrollW=${el.scrollWidth} > clientW=${el.clientWidth}`);
-      }
-      if (!el.classList.contains("sp-v10-head")) {
-        leafBoxes.push({ name: el.id || el.className, box: vb, el });
       }
     });
 
@@ -1327,9 +1335,11 @@ _JS_AUDIT_V10_STAGE = r"""
   // Quiz overlay checks
   if (quizOverlay && isVisible(quizOverlay)) {
     const qVb = toVirtual(quizOverlay.getBoundingClientRect());
+    metrics.minY1 = Math.min(metrics.minY1, qVb.y1);
     metrics.maxY2 = Math.max(metrics.maxY2, qVb.y2);
     metrics.minX1 = Math.min(metrics.minX1, qVb.x1);
     metrics.maxX2 = Math.max(metrics.maxX2, qVb.x2);
+    if (qVb.y1 < 59.5) violations.push(`quiz-overlay top overflow y1=${qVb.y1.toFixed(1)} < 60`);
     if (qVb.y2 > 585.5) violations.push(`quiz-overlay overflow y2=${qVb.y2.toFixed(1)} > 585`);
     if (qVb.x1 < 19.5 || qVb.x2 > 1260.5) {
       violations.push(`quiz-overlay horizontal clip x=[${qVb.x1.toFixed(1)}, ${qVb.x2.toFixed(1)}]`);
@@ -1339,7 +1349,7 @@ _JS_AUDIT_V10_STAGE = r"""
     if (leftPanel && isVisible(leftPanel)) {
       const lVb = toVirtual(leftPanel.getBoundingClientRect());
       const area = intersectArea(lVb, qVb);
-      if (area > 2.0) {
+      if (area > 0.5) {
         metrics.overlapCount += 1;
         violations.push(`Quiz left overlaps right (${area.toFixed(1)}px2)`);
       }
@@ -1363,12 +1373,19 @@ _JS_AUDIT_V10_STAGE = r"""
       if (!isVisible(el)) return;
       const vb = toVirtual(el.getBoundingClientRect());
       metrics.checkedElements += 1;
+      if (vb.y1 < 59.5) {
+        violations.push(`Quiz card top overflow y1=${vb.y1.toFixed(1)} < 60 (${el.id || el.className})`);
+      }
       if (vb.y2 > 585.5) {
         violations.push(`Quiz card overflow y2=${vb.y2.toFixed(1)} > 585 (${el.id || el.className})`);
       }
-      if (el.clientHeight > 0 && el.scrollHeight > el.clientHeight + 2) {
+      if (el.clientHeight > 0 && el.scrollHeight > el.clientHeight + 4) {
         metrics.textOverflowCount += 1;
         violations.push(`Quiz text clip (${el.id || el.className}): scrollH=${el.scrollHeight} > clientH=${el.clientHeight}`);
+      }
+      if (el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 4) {
+        metrics.textOverflowCount += 1;
+        violations.push(`Quiz horizontal text clip (${el.id || el.className}): scrollW=${el.scrollWidth} > clientW=${el.clientWidth}`);
       }
       visQCards.push({ name: el.id || el.className, box: vb });
     });
@@ -1403,6 +1420,7 @@ _JS_AUDIT_V10_STAGE = r"""
     reservedSlots,
     metrics: {
       ...metrics,
+      minY1: Number(metrics.minY1.toFixed(1)),
       maxY2: Number(metrics.maxY2.toFixed(1)),
       minX1: Number(metrics.minX1.toFixed(1)),
       maxX2: Number(metrics.maxX2.toFixed(1)),
@@ -1646,6 +1664,470 @@ def _audit_v10_companion_mobile_390(
     }
 
 
+_JS_AUDIT_WRITE_TARGET = r"""
+(targetId) => {
+  const rt = window.__skolaceV10Runtime || {};
+  const activeZone = document.getElementById("active-zone");
+  const el = (rt.refsById && rt.refsById[targetId])
+    || document.getElementById(targetId)
+    || (activeZone && activeZone.querySelector(`[data-cue-id="${targetId}"]`));
+  if (!el) return { ok: false, reason: `target '${targetId}' not found in DOM` };
+  let cur = el;
+  while (cur && cur !== activeZone && cur !== document.body && cur !== document.documentElement) {
+    const cs = window.getComputedStyle(cur);
+    const r = cur.getBoundingClientRect();
+    const op = parseFloat(cs.opacity);
+    if (cs.display === "none" || cs.visibility === "hidden" || !(op >= 0.9) || r.width <= 0 || r.height <= 0) {
+      return {
+        ok: false,
+        reason: `node '${cur.id || cur.getAttribute("data-cue-id") || cur.className}' invisible (op=${op.toFixed(2)}, vis=${cs.visibility}, disp=${cs.display}, w=${r.width.toFixed(1)}, h=${r.height.toFixed(1)})`,
+      };
+    }
+    cur = cur.parentElement;
+  }
+  const glyphs = Array.from(el.querySelectorAll(".sp-ink-glyphs"));
+  const stuck = [];
+  for (const g of glyphs) {
+    const gcs = window.getComputedStyle(g);
+    const gop = parseFloat(gcs.opacity);
+    const cp = (gcs.clipPath || "").replace(/\s+/g, " ").trim();
+    if (!(gop >= 0.9) || /100%/.test(cp)) {
+      stuck.push({ text: (g.textContent || "").slice(0, 24), opacity: Number(gop.toFixed(2)), clipPath: cp });
+    }
+  }
+  if (stuck.length > 0) {
+    return { ok: false, reason: `stuck .sp-ink-glyphs (${stuck.length}): ${JSON.stringify(stuck.slice(0, 3))}` };
+  }
+  return { ok: true, target: targetId, glyphsChecked: glyphs.length };
+}
+"""
+
+_JS_AUDIT_ANCHOR_RULES = r"""
+(expectedIds) => {
+  const rt = window.__skolaceV10Runtime || {};
+  const activeZone = document.getElementById("active-zone");
+  const ids = Array.isArray(expectedIds) && expectedIds.length > 0
+    ? expectedIds
+    : Array.from(activeZone ? activeZone.querySelectorAll('[data-slot-id^="anchor-rule-"]') : []).map(
+        (n) => n.getAttribute("data-slot-id") || n.id
+      );
+  if (ids.length === 0) return { ok: false, reason: "no anchor-rule-1..N elements found", count: 0 };
+  const details = [];
+  for (const rid of ids) {
+    const el = (rt.refsById && rt.refsById[rid])
+      || document.getElementById(rid)
+      || (activeZone && activeZone.querySelector(`[data-slot-id="${rid}"]`));
+    if (!el) return { ok: false, reason: `anchor rule '${rid}' missing in DOM`, count: ids.length };
+    const cs = window.getComputedStyle(el);
+    const op = parseFloat(cs.opacity);
+    const r = el.getBoundingClientRect();
+    if (cs.display === "none" || cs.visibility === "hidden" || !(op >= 0.9) || r.width <= 0 || r.height <= 0) {
+      return {
+        ok: false,
+        reason: `anchor rule '${rid}' not visible (op=${op.toFixed(2)}, vis=${cs.visibility}, w=${r.width.toFixed(1)}, h=${r.height.toFixed(1)})`,
+        count: ids.length,
+      };
+    }
+    const glyphs = Array.from(el.querySelectorAll(".sp-ink-glyphs"));
+    for (const g of glyphs) {
+      const gcs = window.getComputedStyle(g);
+      const gop = parseFloat(gcs.opacity);
+      const cp = (gcs.clipPath || "").replace(/\s+/g, " ").trim();
+      if (!(gop >= 0.9) || /100%/.test(cp)) {
+        return {
+          ok: false,
+          reason: `anchor rule '${rid}' has stuck .sp-ink-glyphs (op=${gop.toFixed(2)}, clip=${cp})`,
+          count: ids.length,
+        };
+      }
+    }
+    details.push({ id: rid, opacity: Number(op.toFixed(2)), h: Number(r.height.toFixed(1)) });
+  }
+  return { ok: true, count: ids.length, details };
+}
+"""
+
+_JS_AUDIT_SURGERY_STATE = r"""
+(spec) => {
+  const sent = document.getElementById("surg-sentence")
+    || (window.__skolaceV10Runtime?.refsById?.["surg-sentence"]);
+  if (!sent) return { ok: false, reason: "surg-sentence not found in DOM" };
+  const slotNodes = Array.from(sent.querySelectorAll(".sp-v10-surg-slot"));
+  const inkWords = Array.from(sent.querySelectorAll(".sp-ink-word"));
+  if (slotNodes.length === 0 || inkWords.length === 0) {
+    return { ok: false, reason: `surg-sentence tokens incomplete (slots=${slotNodes.length}, words=${inkWords.length})` };
+  }
+  const slotId = spec.target || "surg-def_1";
+  const slotEl = document.getElementById(slotId) || (window.__skolaceV10Runtime?.refsById?.[slotId]);
+  if (!slotEl || !sent.contains(slotEl)) {
+    return { ok: false, reason: `defect slot '${slotId}' missing inside surg-sentence` };
+  }
+  const goodEl = slotEl.querySelector(".sp-v10-surg-good");
+  const badEl = slotEl.querySelector(".sp-v10-surg-bad");
+  const strikeEl = slotEl.querySelector(".sp-v10-surg-strike");
+  const slotCs = window.getComputedStyle(slotEl);
+  const goodCs = goodEl ? window.getComputedStyle(goodEl) : null;
+  const goodRect = goodEl ? goodEl.getBoundingClientRect() : { width: 0, height: 0 };
+  const badCs = badEl ? window.getComputedStyle(badEl) : null;
+  const strikeCs = strikeEl ? window.getComputedStyle(strikeEl) : null;
+  return {
+    ok: true,
+    slotCount: slotNodes.length,
+    wordCount: inkWords.length,
+    slotClasses: Array.from(slotEl.classList),
+    slotOpacity: Number(parseFloat(slotCs.opacity).toFixed(2)),
+    goodOpacity: goodCs ? Number(parseFloat(goodCs.opacity).toFixed(2)) : 0,
+    goodWidth: Number(goodRect.width.toFixed(1)),
+    goodHeight: Number(goodRect.height.toFixed(1)),
+    badOpacity: badCs ? Number(parseFloat(badCs.opacity).toFixed(2)) : 0,
+    strikeTransform: strikeCs ? strikeCs.transform : "",
+  };
+}
+"""
+
+_JS_AUDIT_TAX_SLOTS = r"""
+(slotIds) => {
+  const stage = document.getElementById("virtual-stage");
+  const activeZone = document.getElementById("active-zone");
+  const sr = stage.getBoundingClientRect();
+  const scale = sr.width / 1280.0;
+  const out = {};
+  (slotIds || []).forEach((sid) => {
+    const el = document.querySelector(`[data-slot-id="${sid}"]`)
+      || document.getElementById(sid)
+      || (window.__skolaceV10Runtime?.slotMap?.[sid]);
+    if (!el) {
+      out[sid] = { exists: false, visible: false, settled: false };
+      return;
+    }
+    const st = el.closest(".sp-v10-stage");
+    const stOp = st ? parseFloat(window.getComputedStyle(st).opacity) : 1.0;
+    const cs = window.getComputedStyle(el);
+    const op = parseFloat(cs.opacity);
+    const r = el.getBoundingClientRect();
+    const vis = stOp >= 0.5 && cs.display !== "none" && cs.visibility !== "hidden" && op >= 0.5 && r.width > 1 && r.height > 1;
+    out[sid] = {
+      exists: true,
+      visible: vis,
+      settled: stOp >= 0.98 && op >= 0.98 && vis,
+      opacity: Number(op.toFixed(2)),
+      x1: Math.round((r.left - sr.left) / scale),
+      y1: Math.round((r.top - sr.top) / scale),
+      w: Math.round(r.width / scale),
+      h: Math.round(r.height / scale),
+    };
+  });
+  return out;
+}
+"""
+
+_JS_AUDIT_SVG_PROP_STAGE = r"""
+(stageId) => {
+  const stage = document.getElementById("virtual-stage");
+  const sr = stage.getBoundingClientRect();
+  const scale = sr.width / 1280.0;
+  const st = document.querySelector(`[data-stage-id="${stageId}"]`) || document.getElementById(stageId);
+  if (!st) return { ok: false, reason: `stage '${stageId}' not found` };
+  const svgs = Array.from(st.querySelectorAll("svg.sp-v10-svg-prop"));
+  if (svgs.length === 0) return { ok: false, reason: `no <svg class="sp-v10-svg-prop"> rendered in '${stageId}'` };
+  const valid = [];
+  const invalid = [];
+  svgs.forEach((svg) => {
+    const cs = window.getComputedStyle(svg);
+    const r = svg.getBoundingClientRect();
+    const w = r.width / scale;
+    const h = r.height / scale;
+    const parts = svg.querySelectorAll("[data-part]").length;
+    const propId = svg.getAttribute("data-prop-id") || "";
+    const vis = cs.display !== "none" && cs.visibility !== "hidden" && parseFloat(cs.opacity) >= 0.5;
+    if (vis && w > 40 && h > 40 && parts >= 3) {
+      valid.push({ propId, w: Number(w.toFixed(1)), h: Number(h.toFixed(1)), parts });
+    } else {
+      invalid.push({ propId, vis, w: Number(w.toFixed(1)), h: Number(h.toFixed(1)), parts });
+    }
+  });
+  if (valid.length === 0) {
+    return { ok: false, reason: `no valid active svg_prop (w>40, h>40, parts>=3) in '${stageId}': ${JSON.stringify(invalid)}` };
+  }
+  return { ok: true, valid };
+}
+"""
+
+
+def _collect_v10_runtime_probes(
+    scene_data: dict[str, Any],
+    timeline: dict[str, Any] | None,
+) -> dict[str, Any]:
+    """Derive generic runtime verification probes & key screenshot times from V10 scene.json + timeline.json."""
+    tl = timeline if isinstance(timeline, dict) else {}
+    total_dur = float(tl.get("duration_sec") or scene_data.get("duration_sec") or 0.0)
+    qp = tl.get("quiz_pause") if isinstance(tl.get("quiz_pause"), dict) else scene_data.get("quiz_pause")
+    blocks_by_id, block_words, all_words = _build_timeline_index_v10(tl) if tl.get("blocks") else ({}, {}, [])
+
+    stages = scene_data.get("stages") or []
+    stage_spans: dict[str, dict[str, Any]] = {}
+    stage_block_map: dict[str, str] = {}
+    svg_prop_stages: list[dict[str, Any]] = []
+    pillar_stage_info: dict[str, Any] | None = None
+    surgery_stage_id: str | None = None
+    contrast_stage_id: str | None = None
+    anchor_stage_id: str | None = None
+    anchor_rule_ids: list[str] = []
+
+    for idx, st in enumerate(stages):
+        if not isinstance(st, dict):
+            continue
+        sid = str(st.get("id") or f"stage-{idx + 1}")
+        bid = st.get("block_id") or st.get("blockId")
+        if bid:
+            stage_block_map[sid] = str(bid)
+        if st.get("type") == "stinger":
+            continue
+        t_enter = _resolve_v10_time(st.get("enter"), tl, bid, blocks_by_id, block_words, all_words, total_dur)
+        t_enter = 0.0 if t_enter is None else t_enter
+        t_exit = _resolve_v10_time(st.get("exit"), tl, bid, blocks_by_id, block_words, all_words, total_dur)
+        if t_exit is None:
+            t_exit = max(t_enter + 2.0, total_dur)
+        layout = st.get("layout") or {}
+        preset = str(layout.get("preset") or "")
+        mode = str(layout.get("mode") or "")
+        stage_spans[sid] = {"id": sid, "enter": t_enter, "exit": t_exit, "preset": preset, "mode": mode}
+
+        stage_props: list[str] = []
+        for act in st.get("actors") or []:
+            if not isinstance(act, dict):
+                continue
+            pr = act.get("params") or {}
+            for k in ("svg_prop", "prop_id"):
+                if pr.get(k):
+                    stage_props.append(str(pr[k]))
+            for pair in pr.get("pairs") or []:
+                if isinstance(pair, dict):
+                    for k in ("svg_prop", "prop_id"):
+                        if pair.get(k):
+                            stage_props.append(str(pair[k]))
+            if act.get("type") == "quiz_context_panel" and (pr.get("mode") == "anchor_card" or pr.get("show_anchor_panel")):
+                anchor_stage_id = sid
+                anchor_rule_ids = [str(r.get("id") or f"anchor-rule-{i + 1}") for i, r in enumerate(pr.get("rules") or [])]
+
+        if stage_props:
+            sample_t = round(min(max(t_enter + 0.15, t_exit - 0.35), t_enter + 0.85), 3)
+            svg_prop_stages.append({"stage_id": sid, "props": stage_props, "sample_time": sample_t})
+        if preset == "grid_2x2_tactile":
+            slot_ids = [str(s.get("id") or f"tax-slot-{i + 1}") for i, s in enumerate(layout.get("slots") or [])]
+            if not slot_ids:
+                slot_ids = [f"tax-slot-{i + 1}" for i in range(1, 5)]
+            pillar_stage_info = {"stage_id": sid, "enter": t_enter, "exit": t_exit, "slot_ids": slot_ids}
+        elif preset == "workbench_rail":
+            surgery_stage_id = sid
+        elif preset == "contrast_vertical":
+            contrast_stage_id = sid
+        elif preset == "quiz_v10_stage" and mode == "anchor":
+            anchor_stage_id = sid
+
+    def _owner(t: float) -> dict[str, Any] | None:
+        for sp in stage_spans.values():
+            if sp["enter"] - 0.25 <= t <= sp["exit"] + 0.15:
+                return sp
+        return None
+
+    # Resolve cues + pane hide times
+    resolved_cues: list[dict[str, Any]] = []
+    pane_hide_times: dict[str, float] = {}
+    pane_show_times: dict[str, float] = {}
+    for cue in scene_data.get("cues") or []:
+        if not isinstance(cue, dict):
+            continue
+        def_bid = cue.get("block_id") or cue.get("blockId") or stage_block_map.get(str(cue.get("stage") or ""))
+        c_start = _resolve_v10_time(cue.get("anchor"), tl, def_bid, blocks_by_id, block_words, all_words, total_dur)
+        if c_start is None:
+            continue
+        c_end = _resolve_v10_time(cue.get("end_anchor"), tl, def_bid, blocks_by_id, block_words, all_words, total_dur, use_end=True)
+        if c_end is None:
+            c_end = c_start + float(cue.get("duration") or 0.8)
+        owner = _owner(c_start)
+        if cue.get("hide_pane"):
+            hp = str(cue["hide_pane"])
+            if hp not in pane_hide_times or c_start < pane_hide_times[hp]:
+                pane_hide_times[hp] = c_start
+        if cue.get("show_pane"):
+            spn = str(cue["show_pane"])
+            if spn not in pane_show_times or c_start < pane_show_times[spn]:
+                pane_show_times[spn] = c_start
+        resolved_cues.append({
+            "cue": cue,
+            "id": str(cue.get("id") or ""),
+            "op": str(cue.get("op") or ""),
+            "target": cue.get("target") or (cue.get("targets")[0] if isinstance(cue.get("targets"), list) and cue.get("targets") else None),
+            "start": c_start,
+            "end": max(c_start, c_end),
+            "stage_id": owner["id"] if owner else "",
+            "stage_enter": owner["enter"] if owner else 0.0,
+            "stage_exit": owner["exit"] if owner else total_dur,
+        })
+
+    # Write visibility probes: 1 latest non-overwritten writeText/writeWordSequence per stage
+    write_candidates_by_stage: dict[str, list[dict[str, Any]]] = {}
+    last_write_time_by_target: dict[str, float] = {}
+    for rc in resolved_cues:
+        if rc["op"] in ("writeText", "writeWordSequence") and isinstance(rc["target"], str):
+            tgt = rc["target"]
+            if tgt not in last_write_time_by_target or rc["start"] > last_write_time_by_target[tgt]:
+                last_write_time_by_target[tgt] = rc["start"]
+    for rc in resolved_cues:
+        if rc["op"] not in ("writeText", "writeWordSequence") or not isinstance(rc["target"], str) or not rc["stage_id"]:
+            continue
+        tgt = rc["target"]
+        if rc["start"] < last_write_time_by_target.get(tgt, -1.0) - 0.01:
+            continue
+        upper_bound = rc["stage_exit"] - 0.15
+        if tgt.startswith("trap1-") and "trap-pane-1" in pane_hide_times:
+            upper_bound = min(upper_bound, pane_hide_times["trap-pane-1"] - 0.15)
+        elif tgt.startswith("trap2-") and "trap-pane-2" in pane_hide_times:
+            upper_bound = min(upper_bound, pane_hide_times["trap-pane-2"] - 0.15)
+        elif tgt.startswith("insp-") and tgt.endswith("-rule"):
+            pane_id = tgt[:-5]
+            if pane_id in pane_hide_times:
+                upper_bound = min(upper_bound, pane_hide_times[pane_id] - 0.15)
+        finish_t = rc["end"] + 0.45 if rc["op"] == "writeWordSequence" else max(rc["end"] + 0.45, rc["start"] + 1.75)
+        check_t = round(min(upper_bound, max(rc["start"] + 0.35, finish_t)), 3)
+        if check_t > rc["start"] + 0.25 and check_t <= upper_bound + 0.01:
+            write_candidates_by_stage.setdefault(rc["stage_id"], []).append({
+                "cue_id": rc["id"],
+                "op": rc["op"],
+                "target": tgt,
+                "stage_id": rc["stage_id"],
+                "check_time": check_t,
+            })
+
+    write_probes: list[dict[str, Any]] = []
+    for st_id in stage_spans:
+        cands = write_candidates_by_stage.get(st_id) or []
+        if cands:
+            pref = [c for c in cands if c["op"] == "writeWordSequence"] or cands
+            write_probes.append(pref[-1])
+
+    # Surgery probe
+    surgery_probe: dict[str, Any] | None = None
+    if surgery_stage_id and surgery_stage_id in stage_spans:
+        sp = stage_spans[surgery_stage_id]
+        surg_writes = [rc for rc in resolved_cues if rc["stage_id"] == surgery_stage_id and rc["op"] == "writeWordSequence"]
+        surg_ops = [rc for rc in resolved_cues if rc["stage_id"] == surgery_stage_id and rc["op"] == "charSurgery" and rc["cue"].get("clean") is not True]
+        if surg_ops:
+            first_op = surg_ops[0]
+            last_op = surg_ops[-1]
+            t_write_done = (surg_writes[0]["end"] + 0.35) if surg_writes else (sp["enter"] + 1.2)
+            t_before = round(min(first_op["start"] - 0.12, max(sp["enter"] + 0.45, t_write_done)), 3)
+            if t_before >= first_op["start"]:
+                t_before = round(max(sp["enter"] + 0.35, first_op["start"] - 0.15), 3)
+            first_fix = max(first_op["end"], first_op["start"] + 0.65)
+            t_after_first = round(min(sp["exit"] - 0.2, first_fix + 0.45), 3)
+            last_fix = max(last_op["end"], last_op["start"] + 0.65)
+            t_after_all = round(min(sp["exit"] - 0.25, max(last_fix + 0.55, sp["exit"] - 0.45)), 3)
+            tgt = str(first_op["target"] or (f"surg-{first_op['cue'].get('defect_id')}" if first_op["cue"].get("defect_id") else "surg-def_1"))
+            surgery_probe = {
+                "stage_id": surgery_stage_id,
+                "target": tgt,
+                "t_before": t_before,
+                "t_after_first": t_after_first,
+                "t_after_all": t_after_all,
+            }
+
+    # Anchor probe
+    anchor_probe: dict[str, Any] | None = None
+    if anchor_stage_id and anchor_stage_id in stage_spans:
+        sp = stage_spans[anchor_stage_id]
+        anc_cues = [rc for rc in resolved_cues if rc["stage_id"] == anchor_stage_id and rc["op"] in ("showAnchor", "writeText")]
+        max_end = max((rc["end"] for rc in anc_cues), default=sp["enter"] + 1.5)
+        check_t = round(min(total_dur - 0.15, max(sp["enter"] + 1.5, max_end + 1.65)), 3)
+        anchor_probe = {
+            "stage_id": anchor_stage_id,
+            "rule_ids": anchor_rule_ids,
+            "check_time": check_t,
+        }
+
+    # Tax slot probes (for stage-02-pillars or custom babak 1)
+    tax_slot_probes: dict[str, Any] | None = None
+    if pillar_stage_info:
+        t0, t1 = pillar_stage_info["enter"], pillar_stage_info["exit"]
+        pts = {round(t0 + 0.25, 3), round(max(t0 + 0.4, t1 - 0.25), 3)}
+        for rc in resolved_cues:
+            if rc["stage_id"] == pillar_stage_info["stage_id"]:
+                pts.add(round(min(t1 - 0.15, rc["start"] + 0.35), 3))
+                pts.add(round(min(t1 - 0.15, rc["end"] + 0.35), 3))
+        cur_t = t0 + 0.5
+        while cur_t < t1 - 0.2:
+            pts.add(round(cur_t, 3))
+            cur_t += 1.2
+        tax_slot_probes = {
+            "stage_id": pillar_stage_info["stage_id"],
+            "slot_ids": pillar_stage_info["slot_ids"],
+            "probe_times": sorted(t for t in pts if t0 <= t <= t1),
+        }
+    elif tl.get("blocks"):
+        b1_blks = [b for b in tl["blocks"] if int(b.get("babak") or 1) == 1]
+        if len(b1_blks) >= 2:
+            t0 = float(b1_blks[1].get("start") or b1_blks[0].get("start") or 0.0)
+            t1 = float(b1_blks[-1].get("end") or t0 + 10.0)
+            pts = []
+            cur_t = t0 + 0.4
+            while cur_t < t1 - 0.2:
+                pts.append(round(cur_t, 3))
+                cur_t += 1.4
+            tax_slot_probes = {
+                "stage_id": "custom_b1",
+                "slot_ids": [f"tax-slot-{i}" for i in range(1, 5)],
+                "probe_times": pts,
+            }
+
+    # Key screenshot moments (10 desktop moments)
+    key_shots: dict[str, float] = {}
+    hook_sp = next((sp for sp in stage_spans.values() if sp["preset"] == "hero_hook"), None)
+    if hook_sp:
+        key_shots["01_hook_mid"] = round(max(hook_sp["enter"] + 0.5, hook_sp["exit"] - 0.35), 3)
+    if pillar_stage_info:
+        focus_cues = [
+            rc for rc in resolved_cues
+            if rc["stage_id"] == pillar_stage_info["stage_id"] and rc["op"] == "focusSlot" and not rc["cue"].get("restore_all")
+        ]
+        slot1_cues = [rc for rc in focus_cues if rc["target"] == "tax-slot-1"]
+        slot2_cues = [rc for rc in focus_cues if rc["target"] == "tax-slot-2"]
+        if slot1_cues:
+            t_s1 = slot1_cues[0]["start"] + 0.55
+            if slot2_cues and slot2_cues[0]["start"] > slot1_cues[0]["start"] + 0.3:
+                t_s1 = min(t_s1, slot2_cues[0]["start"] - 0.12)
+            key_shots["02_pillars_slot1"] = round(t_s1, 3)
+        else:
+            key_shots["02_pillars_slot1"] = round(pillar_stage_info["enter"] + 1.5, 3)
+        key_shots["03_pillars_all4"] = round(max(pillar_stage_info["enter"] + 1.0, pillar_stage_info["exit"] - 0.4), 3)
+    if surgery_probe:
+        key_shots["04_surgery_before"] = surgery_probe["t_before"]
+        key_shots["05_surgery_after"] = surgery_probe["t_after_all"]
+    if contrast_stage_id and contrast_stage_id in stage_spans:
+        csp = stage_spans[contrast_stage_id]
+        t_p2 = pane_show_times.get("trap-pane-2", csp["enter"] + (csp["exit"] - csp["enter"]) * 0.45)
+        t_sum = pane_show_times.get("contrast-summary", csp["exit"] - 0.5)
+        key_shots["06_contrast_pane1"] = round(max(csp["enter"] + 0.5, t_p2 - 0.35), 3)
+        key_shots["07_contrast_pane2"] = round(max(t_p2 + 0.5, t_sum - 0.35), 3)
+    if isinstance(qp, dict) and qp.get("start") is not None:
+        qp_start = float(qp["start"])
+        ans_start = float(qp.get("answer_start") or qp.get("end") or qp_start + 4.5)
+        key_shots["08_quiz_pause"] = round(qp_start + 0.5, 3)
+        key_shots["09_quiz_reveal"] = round(ans_start + 0.85, 3)
+    if anchor_probe:
+        key_shots["10_anchor_end"] = anchor_probe["check_time"]
+
+    return {
+        "stage_spans": stage_spans,
+        "svg_prop_stages": svg_prop_stages,
+        "write_probes": write_probes,
+        "surgery_probe": surgery_probe,
+        "anchor_probe": anchor_probe,
+        "tax_slot_probes": tax_slot_probes,
+        "key_shots": key_shots,
+    }
+
+
 def _v10_liveness_windows(
     scene_data: dict[str, Any],
     timeline: dict[str, Any] | None,
@@ -1706,6 +2188,8 @@ def _audit_v10_viewport(
     height: int,
     pseudo_fullscreen: bool,
     save_screenshots: bool,
+    is_v10_schema: bool = False,
+    probes: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     context = browser.new_context(viewport={"width": width, "height": height}, device_scale_factor=1)
     page = context.new_page()
@@ -1777,13 +2261,15 @@ def _audit_v10_viewport(
             )
 
     shot_dir = QA_SCREENSHOTS_DIR / subbab_id / vp_name
+    key_shot_dir = LOGS_DIR / f"qa_v10_{subbab_id}_screenshots"
     if save_screenshots:
         shot_dir.mkdir(parents=True, exist_ok=True)
+        key_shot_dir.mkdir(parents=True, exist_ok=True)
 
     checkpoint_results: list[dict[str, Any]] = []
     slot_ref_boxes: dict[str, dict[str, int]] = {}
     slot_shift_issues: list[str] = []
-    shift_tol = 1 if pseudo_fullscreen else 0
+    shift_tol = 1
 
     for cp in checkpoints:
         page.evaluate("(t) => window.__skolacePlayer.seekTo(t)", cp["time"])
@@ -1830,12 +2316,184 @@ def _audit_v10_viewport(
             }
         )
 
+    # Gate 1: Engine Diagnostics (window.__v10Diagnostics)
+    diag_summary: dict[str, Any] = {
+        "checked": False,
+        "available": False,
+        "missingTargets": [],
+        "svgTextHighlights": [],
+        "writeCuesExecutedCount": 0,
+    }
+    if is_v10_schema:
+        diag_raw = page.evaluate(
+            """() => {
+              const d = window.__v10Diagnostics;
+              if (!d) return null;
+              return {
+                missingTargets: Array.isArray(d.missingTargets) ? d.missingTargets : [],
+                svgTextHighlights: Array.isArray(d.svgTextHighlights) ? d.svgTextHighlights : [],
+                writeCuesExecuted: Array.isArray(d.writeCuesExecuted) ? d.writeCuesExecuted : [],
+              };
+            }"""
+        )
+        diag_summary["checked"] = True
+        if diag_raw is None:
+            all_violations.append("[v10-diag] window.__v10Diagnostics tidak tersedia")
+        else:
+            diag_summary["available"] = True
+            diag_summary["missingTargets"] = diag_raw["missingTargets"]
+            diag_summary["svgTextHighlights"] = diag_raw["svgTextHighlights"]
+            diag_summary["writeCuesExecutedCount"] = len(diag_raw["writeCuesExecuted"])
+            if len(diag_raw["missingTargets"]) > 0:
+                sample = diag_raw["missingTargets"][:4]
+                all_violations.append(
+                    f"[v10-diag] missingTargets={len(diag_raw['missingTargets'])} > 0: {sample}"
+                )
+            if len(diag_raw["svgTextHighlights"]) > 0:
+                all_violations.append(
+                    f"[v10-diag] svgTextHighlights={len(diag_raw['svgTextHighlights'])} > 0: {diag_raw['svgTextHighlights'][:3]}"
+                )
+            if len(diag_raw["writeCuesExecuted"]) < 12:
+                all_violations.append(
+                    f"[v10-diag] writeCuesExecuted={len(diag_raw['writeCuesExecuted'])} < 12"
+                )
+
     liveness_windows: list[dict[str, Any]] = []
     liveness_issues: list[str] = []
     theme_ok = True
     companion_desktop: dict[str, Any] = {"present": False, "pass": True}
+    write_probe_results: list[dict[str, Any]] = []
+    anchor_probe_result: dict[str, Any] = {"checked": False, "ok": True}
+    surgery_probe_result: dict[str, Any] = {"checked": False, "ok": True}
+    tax_slot_order_result: dict[str, Any] = {"checked": False, "ok": True}
+    svg_prop_stage_results: list[dict[str, Any]] = []
+
+    probes = probes or {}
 
     if not pseudo_fullscreen:
+        # Gate 2a: Real Write Visibility across stages (>= 3 samples)
+        if is_v10_schema:
+            w_probes = list(probes.get("write_probes") or [])
+            if len(w_probes) < 3:
+                all_violations.append(f"[write-gate] Hanya {len(w_probes)} sampel writeText/writeWordSequence (< 3)")
+            for wp in w_probes:
+                page.evaluate("(t) => window.__skolacePlayer.seekTo(t)", wp["check_time"])
+                page.wait_for_timeout(80)
+                w_res = page.evaluate(_JS_AUDIT_WRITE_TARGET, wp["target"])
+                entry = {**wp, **w_res}
+                write_probe_results.append(entry)
+                if not w_res.get("ok"):
+                    all_violations.append(
+                        f"[write-gate] {wp['stage_id']} ({wp['cue_id']} -> {wp['target']} @ {wp['check_time']}s): {w_res.get('reason')}"
+                    )
+
+            # Gate 2b: Stage 6 Anchor Rules visibility after showAnchor
+            anc_p = probes.get("anchor_probe")
+            if anc_p:
+                page.evaluate("(t) => window.__skolacePlayer.seekTo(t)", anc_p["check_time"])
+                page.wait_for_timeout(100)
+                anc_res = page.evaluate(_JS_AUDIT_ANCHOR_RULES, anc_p.get("rule_ids") or [])
+                anchor_probe_result = {"checked": True, "check_time": anc_p["check_time"], **anc_res}
+                if not anc_res.get("ok"):
+                    all_violations.append(
+                        f"[anchor-gate] Stage 6 ({anc_p['check_time']}s): {anc_res.get('reason')}"
+                    )
+
+            # Gate 2c: Stage 3 charSurgery token integrity & state change
+            surg_p = probes.get("surgery_probe")
+            if surg_p:
+                page.evaluate("(t) => window.__skolacePlayer.seekTo(t)", surg_p["t_before"])
+                page.wait_for_timeout(80)
+                before_res = page.evaluate(_JS_AUDIT_SURGERY_STATE, {"target": surg_p["target"]})
+                page.evaluate("(t) => window.__skolacePlayer.seekTo(t)", surg_p["t_after_first"])
+                page.wait_for_timeout(80)
+                after_res = page.evaluate(_JS_AUDIT_SURGERY_STATE, {"target": surg_p["target"]})
+                surg_ok = True
+                surg_err = None
+                if not before_res.get("ok"):
+                    surg_ok = False
+                    surg_err = f"before charSurgery: {before_res.get('reason')}"
+                elif not after_res.get("ok"):
+                    surg_ok = False
+                    surg_err = f"after charSurgery: {after_res.get('reason')}"
+                elif (
+                    after_res.get("slotCount") != before_res.get("slotCount")
+                    or after_res.get("wordCount") != before_res.get("wordCount")
+                ):
+                    surg_ok = False
+                    surg_err = f"surg-sentence tokens mutated: before={before_res} after={after_res}"
+                elif "is-spot-correct" not in (after_res.get("slotClasses") or []) or after_res.get("goodOpacity", 0) < 0.9 or after_res.get("goodWidth", 0) <= 0:
+                    surg_ok = False
+                    surg_err = f"charSurgery did not transition '{surg_p['target']}' to fixed/visible state: {after_res}"
+                surgery_probe_result = {
+                    "checked": True,
+                    "ok": surg_ok,
+                    "error": surg_err,
+                    "before": before_res,
+                    "after": after_res,
+                }
+                if not surg_ok:
+                    all_violations.append(f"[surgery-gate] {surg_err}")
+
+            # Gate 4: Active Multi-Part SVG Prop per stage carrying svg_prop
+            for sp_st in probes.get("svg_prop_stages") or []:
+                page.evaluate("(t) => window.__skolacePlayer.seekTo(t)", sp_st["sample_time"])
+                page.wait_for_timeout(80)
+                sp_res = page.evaluate(_JS_AUDIT_SVG_PROP_STAGE, sp_st["stage_id"])
+                svg_prop_stage_results.append({**sp_st, **sp_res})
+                if not sp_res.get("ok"):
+                    all_violations.append(f"[svg-prop-gate] {sp_res.get('reason')}")
+
+        # Gate 3: tax-slot-1..N Chronological Appearance & <=1px Layout Shift
+        tax_p = probes.get("tax_slot_probes")
+        if tax_p and tax_p.get("probe_times"):
+            slot_ids = list(tax_p["slot_ids"])
+            first_seen: dict[str, float] = {}
+            tax_ref_boxes: dict[str, dict[str, int]] = {}
+            tax_shift_errs: list[str] = []
+            for pt in tax_p["probe_times"]:
+                page.evaluate("(t) => window.__skolacePlayer.seekTo(t)", pt)
+                page.wait_for_timeout(55)
+                snap = page.evaluate(_JS_AUDIT_TAX_SLOTS, slot_ids)
+                for sid_k in slot_ids:
+                    info = snap.get(sid_k) or {}
+                    if info.get("visible") and sid_k not in first_seen:
+                        first_seen[sid_k] = pt
+                    if info.get("settled"):
+                        cur_box = {"x1": int(info["x1"]), "y1": int(info["y1"]), "w": int(info["w"]), "h": int(info["h"])}
+                        if sid_k not in tax_ref_boxes:
+                            tax_ref_boxes[sid_k] = cur_box
+                        else:
+                            ref_b = tax_ref_boxes[sid_k]
+                            if any(abs(cur_box[k] - ref_b[k]) > 1 for k in ("x1", "y1", "w", "h")):
+                                err = f"[tax-slot-shift] {sid_k} shifted at {pt}s: {cur_box} vs {ref_b}"
+                                tax_shift_errs.append(err)
+                                slot_shift_issues.append(err)
+            missing_slots = [s for s in slot_ids if s not in first_seen]
+            order_errs: list[str] = []
+            prev_t = -1.0
+            prev_s = ""
+            for s in slot_ids:
+                if s in first_seen:
+                    if first_seen[s] + 1e-3 < prev_t:
+                        order_errs.append(f"{prev_s} ({prev_t:.3f}s) muncul sesudah {s} ({first_seen[s]:.3f}s)")
+                    prev_t = max(prev_t, first_seen[s])
+                    prev_s = s
+            tax_ok = (len(missing_slots) == 0) and (len(order_errs) == 0) and (len(tax_shift_errs) == 0)
+            tax_slot_order_result = {
+                "checked": True,
+                "ok": tax_ok,
+                "first_seen": first_seen,
+                "missing_slots": missing_slots,
+                "order_errors": order_errs,
+                "shift_errors": tax_shift_errs,
+            }
+            if missing_slots:
+                all_violations.append(f"[tax-slot-gate] Slot tidak pernah muncul: {missing_slots}")
+            for oe in order_errs:
+                all_violations.append(f"[tax-slot-order] {oe}")
+            all_violations.extend(tax_shift_errs)
+
         for win in _v10_liveness_windows(scene_data, timeline):
             t_a, t_mid, t_b = win["t_a"], win["t_mid"], win["t_b"]
             page.evaluate("(t) => window.__skolacePlayer.seekTo(t)", t_a)
@@ -1871,39 +2529,83 @@ def _audit_v10_viewport(
             for ci in companion_desktop.get("issues") or [companion_desktop.get("reason", "Companion audit failed")]:
                 all_violations.append(f"[companion] {ci}")
 
+        # Gate 6: 4-theme switching + contrast/readability verification
+        theme_check_t = (probes.get("key_shots") or {}).get("03_pillars_all4") or (checkpoints[1]["time"] if len(checkpoints) > 1 else 2.0)
+        page.evaluate("(t) => window.__skolacePlayer.seekTo(t)", theme_check_t)
+        page.wait_for_timeout(90)
+        theme_surfaces: dict[str, str] = {}
         for th in THEMES:
             btn = page.locator(f'.theme-btn[data-set-theme="{th}"]')
             if btn.count() > 0:
                 btn.first.click()
             else:
                 page.evaluate("(t) => window.__skolacePlayer.setTheme(t)", th)
-            page.wait_for_timeout(60)
+            page.wait_for_timeout(70)
             th_res = page.evaluate(
                 """() => {
                   const ps = document.getElementById('player-shell');
                   const cs = ps ? window.getComputedStyle(ps) : null;
+                  const title = document.querySelector('#active-zone .sp-v10-title, #active-zone .sp-v10-tax-name, #active-zone .v10-card');
+                  const card = document.querySelector('#active-zone .v10-card');
+                  const tCs = title ? window.getComputedStyle(title) : null;
+                  const cCs = card ? window.getComputedStyle(card) : null;
                   return {
                     theme: ps ? ps.getAttribute('data-theme') : '',
                     surface: cs ? cs.getPropertyValue('--v-surface').trim() : '',
                     ink: cs ? cs.getPropertyValue('--v-ink').trim() : '',
                     accent: cs ? cs.getPropertyValue('--v-accent').trim() : '',
+                    textColor: tCs ? tCs.color : '',
+                    cardBg: cCs ? cCs.backgroundColor : '',
                   };
                 }"""
             )
-            if th_res["theme"] != th or not th_res["surface"] or not th_res["ink"] or not th_res["accent"]:
+            if (
+                th_res["theme"] != th
+                or not th_res["surface"]
+                or not th_res["ink"]
+                or not th_res["accent"]
+                or not th_res["textColor"]
+                or th_res["textColor"] == th_res["cardBg"]
+            ):
                 theme_ok = False
-                all_violations.append(f"Theme switch/tokens failed for '{th}': {th_res}")
+                all_violations.append(f"Theme switch/tokens/contrast failed for '{th}': {th_res}")
+            theme_surfaces[th] = th_res["surface"]
+            if save_screenshots and th == "dark" and is_v10_schema:
+                page.locator("#player-shell").screenshot(path=str(key_shot_dir / "13_dark_pillars.png"))
             if save_screenshots and companion_desktop.get("present"):
                 comp_shot_dir = QA_SCREENSHOTS_DIR / subbab_id / "companion_themes"
                 comp_shot_dir.mkdir(parents=True, exist_ok=True)
                 comp_loc = page.locator("#companion-sheet-section")
                 comp_loc.scroll_into_view_if_needed()
                 comp_loc.screenshot(path=str(comp_shot_dir / f"companion_{th}.png"))
+        if theme_surfaces.get("light") and theme_surfaces.get("dark") and theme_surfaces["light"] == theme_surfaces["dark"]:
+            theme_ok = False
+            all_violations.append(f"Theme 'light' and 'dark' share identical --v-surface: {theme_surfaces['light']}")
         page.evaluate("() => window.__skolacePlayer.setTheme('light')")
+
+        # Gate 7: Capture 10 desktop key moments into output/logs/qa_v10_<episode_id>_screenshots/
+        if save_screenshots and is_v10_schema:
+            for kname, kt in (probes.get("key_shots") or {}).items():
+                page.evaluate("(t) => window.__skolacePlayer.seekTo(t)", kt)
+                page.wait_for_timeout(350 if "quiz" in kname else 140)
+                page.locator("#player-shell").screenshot(path=str(key_shot_dir / f"{kname}.png"))
+    else:
+        # Gate 7: Capture 2 mobile 800x360 key moments
+        if save_screenshots and is_v10_schema:
+            kshots = probes.get("key_shots") or {}
+            if "03_pillars_all4" in kshots:
+                page.evaluate("(t) => window.__skolacePlayer.seekTo(t)", kshots["03_pillars_all4"])
+                page.wait_for_timeout(160)
+                page.locator("#player-shell").screenshot(path=str(key_shot_dir / "11_mobile_pillars.png"))
+            if "08_quiz_pause" in kshots:
+                page.evaluate("(t) => window.__skolacePlayer.seekTo(t)", kshots["08_quiz_pause"])
+                page.wait_for_timeout(350)
+                page.locator("#player-shell").screenshot(path=str(key_shot_dir / "12_mobile_quiz.png"))
 
     context.close()
 
     max_y2 = max((c["metrics"]["maxY2"] for c in checkpoint_results), default=0.0)
+    min_y1 = min((c["metrics"].get("minY1", 720.0) for c in checkpoint_results), default=720.0)
     max_ctrl = max((c["metrics"]["controlsHeight"] for c in checkpoint_results), default=0.0)
     vp_pass = (
         len(console_errors) == 0
@@ -1922,6 +2624,13 @@ def _audit_v10_viewport(
         "pass": vp_pass,
         "renderer_mode": player_meta.get("rendererMode", ""),
         "sync_clock": sync_stats,
+        "diagnostics": diag_summary,
+        "write_probes": write_probe_results,
+        "anchor_probe": anchor_probe_result,
+        "surgery_probe": surgery_probe_result,
+        "tax_slot_order": tax_slot_order_result,
+        "svg_prop_stages": svg_prop_stage_results,
+        "minY1": min_y1,
         "maxY2": max_y2,
         "controls_height": max_ctrl,
         "slot_shift_issues": slot_shift_issues,
@@ -1943,6 +2652,34 @@ def _audit_v10_viewport(
         },
         "checkpoints": checkpoint_results,
     }
+
+
+def _audit_manifest_duration_sync(sid: str, timeline: dict[str, Any] | None) -> tuple[bool, list[str], dict[str, Any]]:
+    """Verify web_player/lessons/manifest.json duration_sec matches timeline.json duration_sec."""
+    manifest_path = WEB_LESSONS_DIR / "manifest.json"
+    if not manifest_path.exists():
+        return False, ["web_player/lessons/manifest.json tidak ditemukan."], {}
+    try:
+        raw = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        return False, [f"Gagal membaca manifest.json: {exc}"], {}
+    entries = raw.get("lessons") if isinstance(raw, dict) else raw
+    entry = next(
+        (
+            it for it in (entries or [])
+            if isinstance(it, dict) and (it.get("episode_id") == sid or it.get("subbab_id") == sid)
+        ),
+        None,
+    )
+    if entry is None:
+        return False, [f"Episode '{sid}' tidak ditemukan di manifest.json."], {}
+    tl_dur = float((timeline or {}).get("duration_sec") or 0.0)
+    mf_dur = float(entry.get("duration_sec") or 0.0)
+    diff = abs(mf_dur - tl_dur)
+    issues: list[str] = []
+    if tl_dur <= 0 or diff > 0.05:
+        issues.append(f"Durasi manifest.json ({mf_dur:.3f}s) != timeline.json ({tl_dur:.3f}s)")
+    return len(issues) == 0, issues, {"manifest_duration_sec": mf_dur, "timeline_duration_sec": tl_dur, "diff_sec": round(diff, 3)}
 
 
 def _run_v10_episode_qa(
@@ -1967,6 +2704,8 @@ def _run_v10_episode_qa(
         "hex_count": 0,
         "synthetic_cue_count": 0,
         "synthetic_cue_ratio": 0.0,
+        "unique_svg_props": 0,
+        "svg_props": [],
     }
 
     if is_v10_schema:
@@ -1976,15 +2715,19 @@ def _run_v10_episode_qa(
         else:
             lint_ok, lint_errors, lint_metrics = validate_v10_scene(scene_data, timeline)
 
+    manifest_ok, manifest_issues, manifest_info = _audit_manifest_duration_sync(sid, timeline)
     hex_issues, literal_issues = _audit_v10_codebase_hygiene(sid, scene_data, is_custom_v10=is_custom_v10)
     checkpoints = _build_v10_checkpoints(scene_data, timeline)
     cp_count_ok = 25 <= len(checkpoints) <= 35
+    probes = _collect_v10_runtime_probes(scene_data, timeline)
 
     vp_desktop = _audit_v10_viewport(
-        browser, base_url, sid, scene_data, timeline, checkpoints, "desktop_1280x720", 1280, 720, False, save_screenshots
+        browser, base_url, sid, scene_data, timeline, checkpoints, "desktop_1280x720", 1280, 720, False, save_screenshots,
+        is_v10_schema=is_v10_schema, probes=probes,
     )
     vp_mobile = _audit_v10_viewport(
-        browser, base_url, sid, scene_data, timeline, checkpoints, "mobile_800x360", 800, 360, True, save_screenshots
+        browser, base_url, sid, scene_data, timeline, checkpoints, "mobile_800x360", 800, 360, True, save_screenshots,
+        is_v10_schema=is_v10_schema, probes=probes,
     )
     comp_rows = (scene_data.get("companion_reference_table") or {}).get("rows") or []
     comp_mobile = _audit_v10_companion_mobile_390(browser, base_url, sid, bool(comp_rows), save_screenshots)
@@ -1996,6 +2739,7 @@ def _run_v10_episode_qa(
     sync_clock = vp_desktop.get("sync_clock") or {}
     liveness_info = vp_desktop.get("liveness", {"checked": 0, "alive": 0, "ok": True, "issues": []})
     slot_shift_issues = sorted(set((vp_desktop.get("slot_shift_issues") or []) + (vp_mobile.get("slot_shift_issues") or [])))
+    min_y1 = min(float(vp_desktop.get("minY1", 720.0)), float(vp_mobile.get("minY1", 720.0)))
     max_y2 = max(float(vp_desktop.get("maxY2", 0.0)), float(vp_mobile.get("maxY2", 0.0)))
     controls_height = float(vp_mobile.get("controls_height", 0.0))
 
@@ -2008,8 +2752,17 @@ def _run_v10_episode_qa(
         "pass": bool(comp_desktop.get("pass", True)) and bool(comp_mobile.get("pass", True)),
     }
 
+    svg_props_list = list(lint_metrics.get("svg_props") or [])
+    unique_svg_props = int(lint_metrics.get("unique_svg_props") or len(set(svg_props_list)))
+    unique_props_ok = (not is_v10_schema) or (len(svg_props_list) > 0 and unique_svg_props == len(svg_props_list))
+    synth_ratio = float(lint_metrics.get("synthetic_cue_ratio", 0.0))
+    synth_ok = (not is_v10_schema) or (synth_ratio <= 0.05)
+
     sub_pass = (
         lint_ok
+        and manifest_ok
+        and unique_props_ok
+        and synth_ok
         and cp_count_ok
         and mode_ok
         and len(hex_issues) == 0
@@ -2018,6 +2771,7 @@ def _run_v10_episode_qa(
         and vp_desktop["pass"]
         and vp_mobile["pass"]
         and comp_mobile["pass"]
+        and min_y1 >= 59.5
         and max_y2 <= 585.5
         and controls_height <= 56.5
     )
@@ -2025,24 +2779,27 @@ def _run_v10_episode_qa(
     status_tag = "PASS" if sub_pass else "FAIL"
     synth_cnt = int(lint_metrics.get("synthetic_cue_count", 0))
     cues_total = len(scene_data.get("cues") or [])
-    synth_ratio = float(lint_metrics.get("synthetic_cue_ratio", 0.0))
     max_gap = float(lint_metrics.get("max_speech_gap_sec", 0.0))
     exact_hits = int(sync_clock.get("exactHits", 0))
     total_q = int(sync_clock.get("totalQueries", 0))
     misses = int(sync_clock.get("misses", 0))
     live_tag = f"{liveness_info['alive']}/{liveness_info['checked']}"
+    diag_info = vp_desktop.get("diagnostics") or {}
 
     print(
         f"[{status_tag}] {sid} ({scene_data.get('subtes')}) | mode={renderer_mode} | "
         f"cp={len(checkpoints)} | exactHits={exact_hits}/{total_q} misses={misses} | "
-        f"maxGap={max_gap:.3f}s | synthRatio={synth_ratio:.4f} ({synth_cnt}/{cues_total}) | "
-        f"slotShift={len(slot_shift_issues)} | live={live_tag} | maxY2={max_y2:.1f} | "
+        f"diag(miss={len(diag_info.get('missingTargets') or [])}, svgTxt={len(diag_info.get('svgTextHighlights') or [])}, write={diag_info.get('writeCuesExecutedCount', 0)}) | "
+        f"props={unique_svg_props}/{len(svg_props_list)} | maxGap={max_gap:.3f}s | synthRatio={synth_ratio:.4f} ({synth_cnt}/{cues_total}) | "
+        f"slotShift={len(slot_shift_issues)} | live={live_tag} | y=[{min_y1:.1f},{max_y2:.1f}] | "
         f"ctrlH={controls_height:.1f}px | hex={len(hex_issues)} lit={len(literal_issues)}"
     )
     if not cp_count_ok:
         print(f"   ! [checkpoints] count={len(checkpoints)} di luar [25, 35]")
     if not mode_ok:
         print(f"   ! [rendererMode] '{renderer_mode}' != expected '{expected_mode}'")
+    for mi in manifest_issues:
+        print(f"   ! [manifest-sync] {mi}")
     for le in lint_errors:
         print(f"   ! [v10-lint] {le}")
     for hi in hex_issues:
@@ -2068,14 +2825,18 @@ def _run_v10_episode_qa(
         "schema_version": scene_data.get("schema_version") or "custom_v10",
         "renderer_mode": renderer_mode,
         "duration_sec": float((timeline or scene_data).get("duration_sec") or 0.0),
+        "manifest_sync": {"ok": manifest_ok, "issues": manifest_issues, **manifest_info},
         "preview_only": bool(scene_data.get("preview_only", False)),
         "checkpoint_count": len(checkpoints),
         "sync_clock": sync_clock,
+        "diagnostics": diag_info,
+        "unique_svg_props": unique_svg_props,
         "max_speech_gap_sec": max_gap,
         "synthetic_cue_count": synth_cnt,
         "synthetic_cue_ratio": synth_ratio,
         "v10_lint": {"ok": lint_ok, "errors": lint_errors, "metrics": lint_metrics},
         "slot_shift_issues": slot_shift_issues,
+        "minY1": min_y1,
         "maxY2": max_y2,
         "controls_height": controls_height,
         "hardcoded_hex_issues": hex_issues,

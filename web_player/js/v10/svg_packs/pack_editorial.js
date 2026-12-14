@@ -75,7 +75,7 @@
       parts: ["rail", "loupe_frame", "lens_glow", "target_glyph", "status_dot"],
       render(params = {}) {
         const glyph = escapeXml(params.glyph || "f / v");
-        const word = escapeXml(params.word || "aktivitas");
+        const word = escapeXml(params.word || "EYD V");
         return wrapSvg(this, `
           <g data-part="rail">
             <rect x="30" y="96" width="360" height="58" rx="16" fill="var(--v-surface-alt)" stroke="var(--v-border)" stroke-width="2.4" />
@@ -93,7 +93,7 @@
           <g data-part="target_glyph">
             <rect x="166" y="88" width="88" height="38" rx="10" fill="var(--v-mark-bg)" fill-opacity="0.85" stroke="var(--v-accent)" stroke-width="2" />
             <text x="210" y="114" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18" font-weight="800" fill="var(--v-mark-ink)">${glyph}</text>
-            <text x="210" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="var(--v-muted)">${word}</text>
+            <text x="210" y="149" text-anchor="middle" font-size="16" font-weight="700" fill="var(--v-muted)">${word}</text>
           </g>
           <g data-part="loupe_frame">
             <circle class="sp-v10-draw" cx="210" cy="108" r="54" fill="none" stroke="var(--v-accent)" stroke-width="3.2" stroke-linecap="round" />

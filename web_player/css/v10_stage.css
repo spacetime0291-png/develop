@@ -134,7 +134,7 @@
 .skolace-player .sp-v10-hook-grid .sp-reserved-slot.sp-v10-chamber { padding: 0; min-height: 0; height: 100%; }
 .skolace-player .sp-v10-preset-hero_hook.is-split .sp-v10-chamber-ribbon { padding: 7px 14px; font-size: 16px; flex-shrink: 0; }
 .skolace-player .sp-v10-preset-hero_hook.is-split .sp-v10-chamber-inner { flex: 1 1 0; min-height: 0; padding: 8px 12px 10px; gap: 6px; justify-content: space-evenly; }
-.skolace-player .sp-v10-preset-hero_hook.is-split .v10-tile { font-size: 18px; padding: 5px 11px; }
+.skolace-player .sp-v10-preset-hero_hook.is-split .v10-tile { font-size: 16.5px; padding: 4px 9px; }
 .skolace-player .sp-v10-preset-hero_hook.is-split .sp-v10-chamber-rule { padding: 6px 10px; font-size: 16px; }
 .skolace-player .sp-v10-hook-foot {
   display: flex; align-items: center; justify-content: space-between; gap: 14px;
@@ -213,14 +213,14 @@
   border: 1.5px solid var(--v-correct); border-bottom: 3px solid var(--v-correct); color: var(--v-correct); font-weight: 800;
   overflow: hidden; white-space: nowrap; vertical-align: baseline;
 }
-.skolace-player .sp-v10-char-diff { display: inline-flex; align-items: baseline; gap: 4px; font-size: 18px; font-weight: 800; }
+.skolace-player .sp-v10-char-diff { display: inline-flex; align-items: baseline; gap: 1px; font-size: 18px; font-weight: 800; }
 .skolace-player .sp-v10-surg-slot .sp-v10-char-diff { font-size: inherit; }
 .skolace-player .sp-v10-char-old {
-  display: inline-block; padding: 1px 6px; border-radius: 6px;
+  display: inline-block; padding: 0 3px; margin: 0 1px; border-radius: 6px;
   background: var(--v-danger-bg); color: var(--v-danger); text-decoration: line-through;
 }
 .skolace-player .sp-v10-char-new {
-  display: inline-block; padding: 1px 6px; border-radius: 6px;
+  display: inline-block; padding: 0 3px; margin: 0 1px; border-radius: 6px;
   background: var(--v-correct-bg); color: var(--v-correct); border-bottom: 2px solid var(--v-correct);
 }
 .skolace-player .sp-v10-inspector { position: relative; height: 114px; flex-shrink: 0; border-left: 6px solid var(--v-accent); overflow: hidden; }
@@ -320,7 +320,7 @@
 /* V10 SVG Prop Pack Containers (100% var(--v-*), 0px layout shift) */
 .skolace-player .sp-v10-svg-prop { width: 100%; height: 100%; display: block; overflow: visible; }
 .skolace-player .sp-v10-pillar-icon-prop {
-  width: 44px; height: 32px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; overflow: hidden;
+  width: 68px; height: 44px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; overflow: hidden;
 }
 .skolace-player .sp-v10-surg-rail-row {
   display: flex; align-items: center; gap: 12px; height: 70px; flex-shrink: 0; min-width: 0;
