@@ -3,518 +3,48 @@
 
   window.SkolAceCustomLessons = window.SkolAceCustomLessons || {};
 
-  function injectCustomCss() {
-    if (document.getElementById("sp-custom-pbm-01-03-css")) return;
-    const style = document.createElement("style");
-    style.id = "sp-custom-pbm-01-03-css";
-    style.textContent = `
-      .pbm0103-stage {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        height: 100%;
-        max-height: 513px;
-        overflow: hidden;
-        box-sizing: border-box;
-      }
-      .pbm0103-hook-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 12px;
-        flex: 1 1 0;
-        min-height: 0;
-        overflow: hidden;
-      }
-      .pbm0103-hook-card {
-        display: flex;
-        flex-direction: column;
-        padding: 10px 12px;
-        gap: 8px;
-        min-height: 0;
-        overflow: hidden;
-        border: 1.5px solid var(--v-border);
-        background: var(--v-surface);
-        box-shadow: var(--v-card-shadow);
-      }
-      .pbm0103-hook-ribbon {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 5px 10px;
-        border-radius: 10px;
-        font-size: 14.5px;
-        font-weight: 800;
-        background: var(--v-surface-alt);
-        color: var(--v-muted);
-        border: 1px solid var(--v-border);
-      }
-      .pbm0103-hook-ribbon.is-danger {
-        background: var(--v-danger-bg);
-        color: var(--v-danger);
-        border-color: color-mix(in srgb, var(--v-danger) 40%, transparent);
-      }
-      .pbm0103-hook-ribbon.is-correct {
-        background: var(--v-correct-bg);
-        color: var(--v-correct);
-        border-color: color-mix(in srgb, var(--v-correct) 40%, transparent);
-      }
-      .pbm0103-hook-svg {
-        width: 100%;
-        height: 128px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-      }
-      .pbm0103-hook-svg svg {
-        width: 100%;
-        height: 100%;
-        display: block;
-      }
-      .pbm0103-word-pair {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 4px;
-        text-align: center;
-      }
-      .pbm0103-word-wrong {
-        font-size: 21px;
-        font-weight: 800;
-        color: var(--v-danger);
-        letter-spacing: 0.2px;
-      }
-      .pbm0103-word-right {
-        font-size: 21px;
-        font-weight: 800;
-        color: var(--v-correct);
-        padding: 3px 12px;
-        border-radius: 999px;
-        background: var(--v-correct-bg);
-        border: 1.5px solid color-mix(in srgb, var(--v-correct) 45%, transparent);
-      }
-      .pbm0103-hook-note {
-        margin-top: auto;
-        font-size: 16px;
-        font-weight: 700;
-        line-height: 1.28;
-        text-align: center;
-        color: var(--v-ink);
-        padding: 6px 8px;
-        border-radius: 10px;
-        background: var(--v-surface-alt);
-      }
-      .pbm0103-verdict-bar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 14px;
-        padding: 10px 18px;
-        border-radius: 14px;
-        background: var(--v-surface);
-        border: 1.5px solid var(--v-border);
-        min-height: 52px;
-        flex-shrink: 0;
-      }
-      .pbm0103-verdict-text {
-        font-size: 18px;
-        font-weight: 800;
-        color: var(--v-ink);
-      }
-      .pbm0103-matrix-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        grid-template-rows: repeat(2, 1fr);
-        gap: 12px;
-        flex: 1 1 0;
-        min-height: 0;
-        overflow: hidden;
-      }
-      .pbm0103-class-card {
-        display: grid;
-        grid-template-columns: 146px 1fr;
-        gap: 12px;
-        padding: 12px 14px;
-        align-items: center;
-        min-height: 0;
-        overflow: hidden;
-        border: 1.5px solid var(--v-border);
-        background: var(--v-surface);
-      }
-      .pbm0103-class-art {
-        width: 146px;
-        height: 146px;
-        border-radius: 14px;
-        background: var(--v-surface-alt);
-        border: 1px solid var(--v-border);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-      }
-      .pbm0103-class-art svg {
-        width: 100%;
-        height: 100%;
-        display: block;
-      }
-      .pbm0103-class-body {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        min-width: 0;
-        min-height: 0;
-      }
-      .pbm0103-class-head {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        flex-wrap: nowrap;
-      }
-      .pbm0103-class-title {
-        font-size: 19px;
-        font-weight: 800;
-        color: var(--v-ink);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .pbm0103-class-rule {
-        font-size: 16px;
-        font-weight: 600;
-        line-height: 1.32;
-        color: var(--v-muted);
-      }
-      .pbm0103-chip-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        margin-top: 2px;
-      }
-      .pbm0103-chip {
-        display: inline-flex;
-        align-items: center;
-        padding: 4px 10px;
-        border-radius: 999px;
-        font-size: 15px;
-        font-weight: 800;
-        background: var(--v-surface-alt);
-        color: var(--v-ink);
-        border: 1.2px solid var(--v-border);
-      }
-      .pbm0103-chip.is-correct {
-        background: var(--v-correct-bg);
-        color: var(--v-correct);
-        border-color: color-mix(in srgb, var(--v-correct) 45%, transparent);
-      }
-      .pbm0103-chip.is-danger {
-        background: var(--v-danger-bg);
-        color: var(--v-danger);
-        border-color: color-mix(in srgb, var(--v-danger) 45%, transparent);
-      }
-      .pbm0103-chip.is-accent {
-        background: var(--v-accent-soft);
-        color: var(--v-accent);
-        border-color: color-mix(in srgb, var(--v-accent) 45%, transparent);
-      }
-      .pbm0103-logic-bar {
-        position: relative;
-        height: 54px;
-        flex-shrink: 0;
-        border-radius: 14px;
-        background: var(--v-surface);
-        border: 1.5px solid var(--v-border);
-        overflow: hidden;
-      }
-      .pbm0103-logic-pane {
-        position: absolute;
-        inset: 0;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 0 18px;
-        gap: 12px;
-      }
-      .pbm0103-surg-top {
-        padding: 16px 20px;
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        flex-shrink: 0;
-        border: 1.5px solid var(--v-border);
-        background: var(--v-surface);
-      }
-      .pbm0103-surg-sentence {
-        font-size: 23px;
-        font-weight: 800;
-        line-height: 1.55;
-        color: var(--v-ink);
-      }
-      .pbm0103-surg-slot {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 2px 10px;
-        border-radius: 10px;
-        background: var(--v-surface-alt);
-        border: 1.5px solid var(--v-border);
-        vertical-align: baseline;
-      }
-      .pbm0103-surg-slot.is-spot-danger {
-        background: var(--v-danger-bg);
-        border-color: var(--v-danger);
-        color: var(--v-danger);
-      }
-      .pbm0103-surg-slot.is-spot-correct {
-        background: var(--v-correct-bg);
-        border-color: var(--v-correct);
-        color: var(--v-correct);
-      }
-      .pbm0103-surg-bad {
-        position: relative;
-        display: inline-block;
-        color: var(--v-danger);
-      }
-      .pbm0103-surg-strike {
-        position: absolute;
-        left: -2px;
-        right: -2px;
-        top: 52%;
-        height: 3px;
-        background: var(--v-danger);
-        border-radius: 2px;
-        transform-origin: left center;
-      }
-      .pbm0103-surg-good {
-        color: var(--v-correct);
-        font-weight: 900;
-      }
-      .pbm0103-surg-bottom {
-        display: grid;
-        grid-template-columns: 336px 1fr;
-        gap: 14px;
-        flex: 1 1 0;
-        min-height: 0;
-        overflow: hidden;
-      }
-      .pbm0103-scanner-card {
-        padding: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 0;
-        overflow: hidden;
-        border: 1.5px solid var(--v-border);
-        background: var(--v-surface);
-      }
-      .pbm0103-scanner-card svg {
-        width: 100%;
-        height: 100%;
-        display: block;
-      }
-      .pbm0103-steps-col {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        min-height: 0;
-        overflow: hidden;
-      }
-      .pbm0103-step-row {
-        flex: 1 1 0;
-        min-height: 0;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 14px;
-        padding: 10px 16px;
-        border-radius: 14px;
-        background: var(--v-surface);
-        border: 1.5px solid var(--v-border);
-      }
-      .pbm0103-step-left {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-        min-width: 0;
-      }
-      .pbm0103-step-head {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        font-size: 17px;
-        font-weight: 800;
-        color: var(--v-ink);
-      }
-      .pbm0103-step-desc {
-        font-size: 16px;
-        font-weight: 600;
-        color: var(--v-muted);
-      }
-      .pbm0103-contrast-shell {
-        position: relative;
-        flex: 1 1 0;
-        min-height: 0;
-        overflow: hidden;
-      }
-      .pbm0103-contrast-pane {
-        position: absolute;
-        inset: 0 0 4px 0;
-        display: grid;
-        grid-template-columns: 320px 1fr;
-        gap: 14px;
-        min-height: 0;
-        overflow: hidden;
-      }
-      .pbm0103-radar-card {
-        padding: 8px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border: 1.5px solid var(--v-border);
-        background: var(--v-surface);
-        min-height: 0;
-        overflow: hidden;
-      }
-      .pbm0103-radar-card svg {
-        width: 100%;
-        height: 100%;
-        display: block;
-      }
-      .pbm0103-pair-col {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        min-height: 0;
-        overflow: hidden;
-      }
-      .pbm0103-sent-card {
-        flex: 1 1 0;
-        min-height: 0;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        gap: 8px;
-        padding: 14px 18px;
-        border-radius: 16px;
-        background: var(--v-surface);
-        border: 1.8px solid var(--v-border);
-      }
-      .pbm0103-sent-card.is-wrong {
-        border-color: color-mix(in srgb, var(--v-danger) 55%, var(--v-border));
-        background: color-mix(in srgb, var(--v-danger-bg) 42%, var(--v-surface));
-      }
-      .pbm0103-sent-card.is-right {
-        border-color: color-mix(in srgb, var(--v-correct) 55%, var(--v-border));
-        background: color-mix(in srgb, var(--v-correct-bg) 42%, var(--v-surface));
-      }
-      .pbm0103-sent-text {
-        font-size: 20px;
-        font-weight: 800;
-        line-height: 1.45;
-        color: var(--v-ink);
-      }
-      .pbm0103-sent-meta {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        flex-wrap: wrap;
-      }
-      .pbm0103-sent-note {
-        font-size: 16px;
-        font-weight: 700;
-        color: var(--v-muted);
-      }
-      .pbm0103-trik-pane {
-        position: absolute;
-        inset: 0;
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-        align-items: stretch;
-        padding: 6px 0;
-        overflow: hidden;
-      }
-      .pbm0103-trik-card {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        gap: 14px;
-        padding: 20px 18px;
-        border-radius: 18px;
-        background: var(--v-surface);
-        border: 1.8px solid var(--v-border);
-      }
-      .pbm0103-trik-svg {
-        width: 112px;
-        height: 112px;
-      }
-      .pbm0103-trik-title {
-        font-size: 22px;
-        font-weight: 800;
-        color: var(--v-ink);
-      }
-      .pbm0103-trik-desc {
-        font-size: 17px;
-        font-weight: 600;
-        line-height: 1.4;
-        color: var(--v-muted);
-      }
-      .pbm0103-inline-bad {
-        color: var(--v-danger);
-        background: var(--v-danger-bg);
-        padding: 1px 7px;
-        border-radius: 7px;
-        font-weight: 900;
-      }
-      .pbm0103-inline-good {
-        color: var(--v-correct);
-        background: var(--v-correct-bg);
-        padding: 1px 7px;
-        border-radius: 7px;
-        font-weight: 900;
-      }
-    `;
-    document.head.appendChild(style);
-  }
-
   function build(masterTl, timeline, ctx, sceneData) {
     const WK = window.SkolAceWritingKit;
-    const MK = window.SkolAceMotionKit;
-    if (!WK || !MK) {
-      throw new Error("SkolAceWritingKit atau SkolAceMotionKit belum dimuat.");
-    }
-
-    injectCustomCss();
-
-    const {
-      svgEl,
-      htmlEl,
-      writeText,
-      writeWordSequence,
-      drawSvgStroke,
-      vocalHighlight,
-      svgPartSpotlight,
-      reserveGrid,
-    } = WK;
+    const LK = window.SkolAceLayoutKit;
+    const virtualStage = document.getElementById("virtual-stage") || ctx.activeZone;
     const { svg, activeZone, syncClock: clock } = ctx;
+
+    if (!WK || !LK) {
+      throw new Error("SkolAceWritingKit atau SkolAceLayoutKit belum termuat.");
+    }
     if (!clock) {
       throw new Error("syncClock tidak tersedia pada ctx.");
     }
 
-    svg.innerHTML = "";
-    if (activeZone) activeZone.innerHTML = "";
+    if (svg) svg.innerHTML = "";
+    if (virtualStage) {
+      virtualStage.querySelectorAll(".ly-stage").forEach((n) => n.remove());
+    }
 
-    const at = (phrase, occ = 1, lead = -0.16, blockId = null) =>
+    const svgEl = WK.svgEl;
+    const at = (phrase, occ = 1, lead = -0.15, blockId = null) =>
       clock.atWord(phrase, occ, lead, blockId ? { blockId } : {});
-    const span = (phrase, occ = 1, blockId = null) =>
-      clock.wordSpan(phrase, occ, blockId ? { blockId } : {});
-    const sentenceSpans = (phrase, occ = 1, blockId = null) =>
-      typeof clock.phraseWordSpans === "function"
-        ? clock.phraseWordSpans(phrase, occ, blockId ? { blockId } : {})
-        : phrase.split(/\s+/).map((w) => span(w, 1, blockId));
     const blk = (blockId) => clock.blockSpan(blockId);
+
+    const b1Hook = blk("b1_hook");
+    const b1Sub1 = blk("b1_sub1");
+    const b1Sub2 = blk("b1_sub2");
+    const b1Sub3 = blk("b1_sub3");
+    const b1End = blk("b1_end");
+    const b2Setup = blk("b2_setup");
+    const b2Step1 = blk("b2_step1");
+    const b2Step2 = blk("b2_step2");
+    const b2Step3 = blk("b2_step3");
+    const b2End = blk("b2_end");
+    const b3W1 = blk("b3_wrong1");
+    const b3R1 = blk("b3_right1");
+    const b3W2 = blk("b3_wrong2");
+    const b3R2 = blk("b3_right2");
+    const b3End = blk("b3_end");
+    const b4Prem = blk("b4_premise");
+    const b4Cue = blk("b4_cue");
+    const b4Rev = blk("b4_reveal");
+    const b4Anc = blk("b4_anchor");
 
     const qp = timeline.quiz_pause || {
       start: 348.03,
@@ -522,1292 +52,1078 @@
       answer_start: 352.53,
       duration_sec: 4.5,
     };
-    const totalEnd = ctx.totalDuration || timeline.duration_sec + 2.0;
 
-    function makeStage(id, enterAt, exitAt) {
-      const layer = htmlEl("div", { id, class: "sp-v10-stage pbm0103-stage" });
-      gsap.set(layer, { autoAlpha: 0, x: 24 });
-      activeZone.appendChild(layer);
+    const T_SOFT = "color-mix(in srgb, var(--v-accent) 18%, transparent)";
+    const T_DANGER_SOFT = "color-mix(in srgb, var(--v-danger) 18%, transparent)";
+    const T_OK_SOFT = "color-mix(in srgb, var(--v-correct) 18%, transparent)";
+    const T_SURF_ALT = "var(--v-surface-alt)";
+    const T_SURF = "var(--v-surface)";
+    const T_ACC = "var(--v-accent)";
+    const T_INK = "var(--v-ink)";
+    const T_MUTED = "var(--v-muted)";
+    const T_DANGER = "var(--v-danger)";
+    const T_OK = "var(--v-correct)";
+    const T_BORDER = "var(--v-border)";
 
-      if (enterAt <= 0.05) {
-        gsap.set(layer, { x: 0 });
-        masterTl.set(layer, { autoAlpha: 1, x: 0 }, 0);
+    // =========================================================================
+    // INLINE DUOTONE SVG BUILDERS (11 UNIQUE SVGS, 100% CSS TOKENS)
+    // =========================================================================
+
+    function makeHookEarLensSvg() {
+      const root = svgEl("svg", {
+        viewBox: "0 0 480 180",
+        preserveAspectRatio: "xMidYMid meet",
+        class: "ly-ambient-float",
+        style: "width:100%;height:100%;display:block;",
+      });
+
+      const gEar = svgEl("g", { "data-part": "ear" });
+      gEar.appendChild(svgEl("rect", {
+        x: 18, y: 18, width: 176, height: 144, rx: 22,
+        fill: T_DANGER_SOFT, stroke: T_DANGER, "stroke-width": 2.4,
+      }));
+      gEar.appendChild(svgEl("circle", {
+        cx: 82, cy: 82, r: 34, fill: T_SURF, stroke: T_DANGER, "stroke-width": 2.4,
+      }));
+      gEar.appendChild(svgEl("path", {
+        d: "M 74 66 C 90 56, 102 72, 92 86 C 86 94, 88 104, 78 104 C 70 104, 68 96, 70 90",
+        fill: "none", stroke: T_INK, "stroke-width": 3.4, "stroke-linecap": "round",
+      }));
+      gEar.appendChild(svgEl("text", {
+        x: 106, y: 144, "text-anchor": "middle",
+        fill: T_DANGER, "font-size": 18, "font-weight": 800,
+      }, "TELINGA"));
+      root.appendChild(gEar);
+
+      const gWave = svgEl("g", { "data-part": "wave" });
+      gWave.appendChild(svgEl("path", {
+        d: "M 132 64 C 144 76, 144 94, 132 106",
+        fill: "none", stroke: T_DANGER, "stroke-width": 3, "stroke-linecap": "round",
+      }));
+      gWave.appendChild(svgEl("path", {
+        d: "M 148 54 C 164 72, 164 98, 148 116",
+        fill: "none", stroke: T_DANGER, "stroke-width": 2.6, "stroke-linecap": "round",
+      }));
+      gWave.appendChild(svgEl("path", {
+        d: "M 206 90 L 274 90",
+        fill: "none", stroke: T_ACC, "stroke-width": 3, "stroke-dasharray": "7 6", class: "ly-dash-flow",
+      }));
+      root.appendChild(gWave);
+
+      const gLens = svgEl("g", { "data-part": "lens" });
+      gLens.appendChild(svgEl("rect", {
+        x: 286, y: 18, width: 176, height: 144, rx: 22,
+        fill: T_OK_SOFT, stroke: T_OK, "stroke-width": 2.4,
+      }));
+      gLens.appendChild(svgEl("circle", {
+        cx: 368, cy: 78, r: 34, fill: T_SURF, stroke: T_ACC, "stroke-width": 3,
+      }));
+      gLens.appendChild(svgEl("path", {
+        d: "M 392 102 L 414 124",
+        fill: "none", stroke: T_ACC, "stroke-width": 4.5, "stroke-linecap": "round",
+      }));
+      gLens.appendChild(svgEl("path", {
+        d: "M 353 78 L 364 89 L 385 66",
+        fill: "none", stroke: T_OK, "stroke-width": 3.8, "stroke-linecap": "round", "stroke-linejoin": "round",
+      }));
+      root.appendChild(gLens);
+
+      const gBadge = svgEl("g", { "data-part": "badge" });
+      gBadge.appendChild(svgEl("text", {
+        x: 374, y: 144, "text-anchor": "middle",
+        fill: T_OK, "font-size": 18, "font-weight": 800,
+      }, "LENSA EYD V"));
+      gBadge.appendChild(svgEl("circle", {
+        cx: 240, cy: 90, r: 18, fill: T_SURF, stroke: T_ACC, "stroke-width": 2.2,
+      }));
+      gBadge.appendChild(svgEl("text", {
+        x: 240, y: 96, "text-anchor": "middle",
+        fill: T_ACC, "font-size": 18, "font-weight": 800,
+      }, "≠"));
+      root.appendChild(gBadge);
+
+      return { root };
+    }
+
+    function makeEarTrapSvg() {
+      const root = svgEl("svg", {
+        viewBox: "0 0 120 120",
+        preserveAspectRatio: "xMidYMid meet",
+        style: "width:100%;height:100%;display:block;",
+      });
+      const gEar = svgEl("g", { "data-part": "ear" });
+      gEar.appendChild(svgEl("circle", {
+        cx: 48, cy: 42, r: 28, fill: T_DANGER_SOFT, stroke: T_DANGER, "stroke-width": 2,
+      }));
+      gEar.appendChild(svgEl("path", {
+        d: "M 42 30 C 54 22, 62 34, 54 45 C 50 51, 52 58, 44 58 C 38 58, 36 52, 38 47",
+        fill: "none", stroke: T_INK, "stroke-width": 2.6, "stroke-linecap": "round",
+      }));
+      root.appendChild(gEar);
+
+      const gWave = svgEl("g", { "data-part": "wave" });
+      const w1 = svgEl("path", {
+        d: "M 80 28 C 88 36, 88 48, 80 56",
+        fill: "none", stroke: T_DANGER, "stroke-width": 2.2, "stroke-linecap": "round",
+      });
+      const w2 = svgEl("path", {
+        d: "M 90 22 C 101 34, 101 50, 90 62",
+        fill: "none", stroke: T_DANGER, "stroke-width": 2, "stroke-linecap": "round",
+      });
+      gWave.appendChild(w1);
+      gWave.appendChild(w2);
+      root.appendChild(gWave);
+
+      const gCross = svgEl("g", { "data-part": "cross" });
+      gCross.appendChild(svgEl("circle", { cx: 26, cy: 20, r: 10, fill: T_SURF, stroke: T_DANGER, "stroke-width": 1.8 }));
+      gCross.appendChild(svgEl("path", {
+        d: "M 22 16 L 30 24 M 30 16 L 22 24",
+        fill: "none", stroke: T_DANGER, "stroke-width": 2, "stroke-linecap": "round",
+      }));
+      root.appendChild(gCross);
+
+      return { root, w1, w2 };
+    }
+
+    function makeRulePrismSvg() {
+      const root = svgEl("svg", {
+        viewBox: "0 0 120 120",
+        preserveAspectRatio: "xMidYMid meet",
+        style: "width:100%;height:100%;display:block;",
+      });
+      const gBook = svgEl("g", { "data-part": "book" });
+      gBook.appendChild(svgEl("rect", {
+        x: 20, y: 14, width: 56, height: 56, rx: 10,
+        fill: T_OK_SOFT, stroke: T_OK, "stroke-width": 2,
+      }));
+      gBook.appendChild(svgEl("path", {
+        d: "M 32 30 L 64 30 M 32 42 L 60 42 M 32 54 L 52 54",
+        fill: "none", stroke: T_INK, "stroke-width": 2.2, "stroke-linecap": "round",
+      }));
+      root.appendChild(gBook);
+
+      const gLens = svgEl("g", { "data-part": "lens" });
+      gLens.appendChild(svgEl("circle", {
+        cx: 76, cy: 48, r: 16, fill: T_SURF, stroke: T_ACC, "stroke-width": 2.4,
+      }));
+      gLens.appendChild(svgEl("path", {
+        d: "M 88 60 L 100 72", fill: "none", stroke: T_ACC, "stroke-width": 3, "stroke-linecap": "round",
+      }));
+      root.appendChild(gLens);
+
+      const gCheck = svgEl("g", { "data-part": "check" });
+      const chk = svgEl("path", {
+        d: "M 70 48 L 74.5 52.5 L 83 43",
+        fill: "none", stroke: T_OK, "stroke-width": 2.6, "stroke-linecap": "round", "stroke-linejoin": "round",
+      });
+      gCheck.appendChild(chk);
+      root.appendChild(gCheck);
+
+      return { root, chk };
+    }
+
+    function makeDuelDividerSvg() {
+      const root = svgEl("svg", {
+        viewBox: "0 0 56 56",
+        preserveAspectRatio: "xMidYMid meet",
+        style: "width:100%;height:100%;display:block;",
+      });
+      const gRing = svgEl("g", { "data-part": "ring" });
+      gRing.appendChild(svgEl("circle", {
+        cx: 28, cy: 28, r: 24, fill: T_SOFT, stroke: T_ACC, "stroke-width": 2,
+      }));
+      root.appendChild(gRing);
+
+      const gArrow = svgEl("g", { "data-part": "arrow" });
+      gArrow.appendChild(svgEl("path", {
+        d: "M 16 28 L 40 28 M 34 22 L 40 28 L 34 34",
+        fill: "none", stroke: T_INK, "stroke-width": 2.4, "stroke-linecap": "round", "stroke-linejoin": "round",
+      }));
+      root.appendChild(gArrow);
+
+      const gSpark = svgEl("g", { "data-part": "spark" });
+      gSpark.appendChild(svgEl("circle", { cx: 28, cy: 13, r: 3, fill: T_ACC }));
+      root.appendChild(gSpark);
+
+      return { root };
+    }
+
+    function makeLoupePointerSvg() {
+      const root = svgEl("svg", {
+        viewBox: "0 0 52 52",
+        preserveAspectRatio: "xMidYMid meet",
+        style: "width:40px;height:40px;position:absolute;top:0;left:0;pointer-events:none;opacity:0;",
+      });
+      const gRing = svgEl("g", { "data-part": "ring" });
+      gRing.appendChild(svgEl("circle", {
+        cx: 24, cy: 22, r: 14, fill: T_SOFT, stroke: T_ACC, "stroke-width": 2.4,
+      }));
+      gRing.appendChild(svgEl("circle", {
+        cx: 24, cy: 22, r: 7, fill: T_SURF, stroke: T_ACC, "stroke-width": 1.4,
+      }));
+      root.appendChild(gRing);
+
+      const gHandle = svgEl("g", { "data-part": "handle" });
+      gHandle.appendChild(svgEl("path", {
+        d: "M 34 32 L 45 43", fill: "none", stroke: T_INK, "stroke-width": 3.4, "stroke-linecap": "round",
+      }));
+      root.appendChild(gHandle);
+
+      const gNib = svgEl("g", { "data-part": "nib" });
+      gNib.appendChild(svgEl("path", {
+        d: "M 24 38 L 20 48 L 28 48 Z", fill: T_ACC,
+      }));
+      root.appendChild(gNib);
+
+      return { root };
+    }
+
+    function makeWrongShieldSvg() {
+      const root = svgEl("svg", {
+        viewBox: "0 0 56 56",
+        preserveAspectRatio: "xMidYMid meet",
+        style: "width:44px;height:44px;display:block;",
+      });
+      const gShield = svgEl("g", { "data-part": "shield" });
+      gShield.appendChild(svgEl("path", {
+        d: "M 28 6 L 48 14 V 30 C 48 41 39 48 28 52 C 17 48 8 41 8 30 V 14 Z",
+        fill: T_DANGER_SOFT, stroke: T_DANGER, "stroke-width": 2.2,
+      }));
+      root.appendChild(gShield);
+
+      const gX = svgEl("g", { "data-part": "xmark" });
+      const xPath = svgEl("path", {
+        d: "M 20 20 L 36 36 M 36 20 L 20 36",
+        fill: "none", stroke: T_DANGER, "stroke-width": 3, "stroke-linecap": "round",
+      });
+      gX.appendChild(xPath);
+      root.appendChild(gX);
+
+      const gPulse = svgEl("g", { "data-part": "pulse" });
+      gPulse.appendChild(svgEl("circle", { cx: 28, cy: 13, r: 2.5, fill: T_DANGER }));
+      root.appendChild(gPulse);
+
+      return { root, xPath };
+    }
+
+    function makeRightSealSvg() {
+      const root = svgEl("svg", {
+        viewBox: "0 0 56 56",
+        preserveAspectRatio: "xMidYMid meet",
+        style: "width:44px;height:44px;display:block;",
+      });
+      const gSeal = svgEl("g", { "data-part": "seal" });
+      gSeal.appendChild(svgEl("circle", {
+        cx: 28, cy: 28, r: 22, fill: T_OK_SOFT, stroke: T_OK, "stroke-width": 2.2,
+      }));
+      root.appendChild(gSeal);
+
+      const gCheck = svgEl("g", { "data-part": "check" });
+      const chk = svgEl("path", {
+        d: "M 18 28 L 25 35 L 39 20",
+        fill: "none", stroke: T_OK, "stroke-width": 3.2, "stroke-linecap": "round", "stroke-linejoin": "round",
+      });
+      gCheck.appendChild(chk);
+      root.appendChild(gCheck);
+
+      const gRing = svgEl("g", { "data-part": "ring" });
+      gRing.appendChild(svgEl("circle", {
+        cx: 28, cy: 28, r: 16, fill: "none", stroke: T_OK, "stroke-width": 1.2, "stroke-dasharray": "4 4",
+      }));
+      root.appendChild(gRing);
+
+      return { root, chk };
+    }
+
+    function makePipeStationSvg(kind) {
+      const root = svgEl("svg", {
+        viewBox: "0 0 72 56",
+        preserveAspectRatio: "xMidYMid meet",
+        style: "width:64px;height:48px;display:block;margin:0 auto;",
+      });
+      const gFrame = svgEl("g", { "data-part": "frame" });
+      gFrame.appendChild(svgEl("rect", {
+        x: 6, y: 6, width: 60, height: 44, rx: 10,
+        fill: T_SOFT, stroke: T_ACC, "stroke-width": 1.8,
+      }));
+      root.appendChild(gFrame);
+
+      const gCore = svgEl("g", { "data-part": "core" });
+      const gAccent = svgEl("g", { "data-part": "accent" });
+
+      if (kind === "scan") {
+        gCore.appendChild(svgEl("circle", { cx: 32, cy: 28, r: 11, fill: T_SURF, stroke: T_INK, "stroke-width": 2 }));
+        gAccent.appendChild(svgEl("path", {
+          d: "M 40 36 L 50 44", fill: "none", stroke: T_ACC, "stroke-width": 3, "stroke-linecap": "round",
+        }));
+      } else if (kind === "letter") {
+        gCore.appendChild(svgEl("text", {
+          x: 26, y: 34, "text-anchor": "middle", fill: T_DANGER, "font-size": 16, "font-weight": 800,
+        }, "f"));
+        gAccent.appendChild(svgEl("path", {
+          d: "M 34 28 L 43 28", fill: "none", stroke: T_ACC, "stroke-width": 2.2, "stroke-linecap": "round",
+        }));
+        gAccent.appendChild(svgEl("text", {
+          x: 50, y: 34, "text-anchor": "middle", fill: T_OK, "font-size": 16, "font-weight": 800,
+        }, "v"));
       } else {
-        masterTl.to(layer, { autoAlpha: 1, x: 0, duration: 0.36, ease: "power3.out" }, enterAt);
+        gCore.appendChild(svgEl("rect", { x: 18, y: 15, width: 15, height: 11, rx: 3, fill: T_SURF, stroke: T_OK, "stroke-width": 1.6 }));
+        gCore.appendChild(svgEl("rect", { x: 39, y: 15, width: 15, height: 11, rx: 3, fill: T_SURF, stroke: T_ACC, "stroke-width": 1.6 }));
+        gAccent.appendChild(svgEl("rect", { x: 18, y: 31, width: 15, height: 11, rx: 3, fill: T_SURF, stroke: T_ACC, "stroke-width": 1.6 }));
+        gAccent.appendChild(svgEl("rect", { x: 39, y: 31, width: 15, height: 11, rx: 3, fill: T_OK_SOFT, stroke: T_OK, "stroke-width": 1.8 }));
       }
-      if (exitAt !== null && exitAt !== undefined) {
-        masterTl.to(layer, { autoAlpha: 0, x: -24, duration: 0.3, ease: "power2.in" }, exitAt);
-      }
-      return layer;
+      root.appendChild(gCore);
+      root.appendChild(gAccent);
+      return { root };
     }
 
-    function makeStinger(id, modulLabel, titleText, startAt, endAt) {
-      const wrap = htmlEl("div", { id, class: "sp-v10-stinger" });
-      const card = htmlEl("div", { class: "v10-card sp-v10-stinger-card" });
-      const badge = htmlEl("div", { class: "sp-v10-pill" }, modulLabel);
-      const lineSvg = svgEl("svg", {
-        viewBox: "0 0 380 14",
-        width: "380",
-        height: "14",
-        "aria-hidden": "true",
+    function makeQuizMedSvg() {
+      const root = svgEl("svg", {
+        viewBox: "0 0 220 120",
+        preserveAspectRatio: "xMidYMid meet",
+        class: "ly-ambient-float",
+        style: "width:100%;height:100%;display:block;margin:0 auto;",
       });
-      const line = svgEl("line", {
-        x1: 20,
-        y1: 7,
-        x2: 360,
-        y2: 7,
-        stroke: "var(--v-accent)",
-        "stroke-width": 4.5,
-        "stroke-linecap": "round",
-      });
-      lineSvg.appendChild(line);
-      const h2 = htmlEl(
-        "div",
-        { class: "sp-v10-title", style: "text-align:center;font-size:30px;" },
-        titleText
-      );
-      const track = htmlEl("div", { class: "sp-v10-stinger-track" });
-      const fill = htmlEl("div", { class: "sp-v10-stinger-fill" });
-      track.appendChild(fill);
-      const dotsWrap = htmlEl("div", { class: "sp-v10-stinger-dots" });
-      const dots = [0, 1, 2].map(() => htmlEl("span", { class: "sp-v10-stinger-dot" }));
-      dots.forEach((d) => dotsWrap.appendChild(d));
-      card.append(badge, lineSvg, h2, track, dotsWrap);
-      wrap.appendChild(card);
-      activeZone.appendChild(wrap);
 
-      const holdDur = Math.max(0.6, endAt - (startAt + 0.24));
-      gsap.set(wrap, { autoAlpha: 0, scale: 0.94 });
-      gsap.set(fill, { scaleX: 0 });
-      gsap.set(dots, { opacity: 0.35, scale: 0.85 });
-      masterTl.to(wrap, { autoAlpha: 1, scale: 1, duration: 0.26, ease: "power3.out" }, startAt);
-      drawSvgStroke(masterTl, line, startAt + 0.08, 0.48);
-      writeText(masterTl, h2, startAt + 0.12, { duration: 0.65 });
-      masterTl.to(fill, { scaleX: 1, duration: holdDur, ease: "none" }, startAt + 0.2);
-      const dotReps = Math.max(1, Math.floor(holdDur / 0.55) - 1);
-      masterTl.to(
-        dots,
-        {
-          opacity: 1,
-          scale: 1.25,
-          duration: 0.3,
-          stagger: 0.1,
-          repeat: dotReps,
-          yoyo: true,
-          ease: "sine.inOut",
-        },
-        startAt + 0.22
-      );
-      masterTl.to(wrap, { autoAlpha: 0, scale: 1.03, duration: 0.24, ease: "power2.in" }, endAt);
+      const gBoard = svgEl("g", { "data-part": "board" });
+      gBoard.appendChild(svgEl("rect", {
+        x: 18, y: 14, width: 102, height: 92, rx: 12,
+        fill: T_SURF, stroke: T_ACC, "stroke-width": 2,
+      }));
+      gBoard.appendChild(svgEl("rect", {
+        x: 46, y: 8, width: 46, height: 14, rx: 6,
+        fill: T_SOFT, stroke: T_ACC, "stroke-width": 1.6,
+      }));
+      root.appendChild(gBoard);
+
+      const gRx = svgEl("g", { "data-part": "rx" });
+      gRx.appendChild(svgEl("text", {
+        x: 36, y: 48, fill: T_ACC, "font-size": 16, "font-weight": 800,
+      }, "Rx"));
+      gRx.appendChild(svgEl("path", {
+        d: "M 34 62 L 102 62 M 34 76 L 92 76 M 34 90 L 78 90",
+        fill: "none", stroke: T_MUTED, "stroke-width": 2.2, "stroke-linecap": "round",
+      }));
+      root.appendChild(gRx);
+
+      const gBottle = svgEl("g", { "data-part": "bottle" });
+      gBottle.appendChild(svgEl("rect", {
+        x: 142, y: 36, width: 54, height: 68, rx: 12,
+        fill: T_OK_SOFT, stroke: T_OK, "stroke-width": 2,
+      }));
+      gBottle.appendChild(svgEl("rect", {
+        x: 152, y: 24, width: 34, height: 12, rx: 4,
+        fill: T_SURF_ALT, stroke: T_OK, "stroke-width": 1.8,
+      }));
+      gBottle.appendChild(svgEl("path", {
+        d: "M 169 56 V 82 M 156 69 H 182",
+        fill: "none", stroke: T_OK, "stroke-width": 3.2, "stroke-linecap": "round",
+      }));
+      root.appendChild(gBottle);
+
+      const gCheck = svgEl("g", { "data-part": "check" });
+      gCheck.appendChild(svgEl("circle", {
+        cx: 118, cy: 96, r: 14, fill: T_SURF, stroke: T_OK, "stroke-width": 2,
+      }));
+      gCheck.appendChild(svgEl("path", {
+        d: "M 112 96 L 116 100 L 125 91",
+        fill: "none", stroke: T_OK, "stroke-width": 2.4, "stroke-linecap": "round", "stroke-linejoin": "round",
+      }));
+      root.appendChild(gCheck);
+
+      return { root };
     }
 
-    function setCardTone(el, tone, atTime) {
-      masterTl.call(
-        () => {
-          el.classList.remove("is-active-accent", "is-active-correct", "is-active-danger");
-          if (tone) el.classList.add(`is-active-${tone}`);
-        },
-        null,
-        atTime
-      );
+    function makeAnchorCompassSvg() {
+      const root = svgEl("svg", {
+        viewBox: "0 0 220 110",
+        preserveAspectRatio: "xMidYMid meet",
+        class: "ly-ambient-float",
+        style: "width:100%;height:100%;display:block;margin:0 auto;",
+      });
+
+      const gShield = svgEl("g", { "data-part": "shield" });
+      gShield.appendChild(svgEl("rect", {
+        x: 24, y: 12, width: 172, height: 86, rx: 18,
+        fill: T_SOFT, stroke: T_ACC, "stroke-width": 2,
+      }));
+      root.appendChild(gShield);
+
+      const gKey = svgEl("g", { "data-part": "key" });
+      gKey.appendChild(svgEl("circle", {
+        cx: 74, cy: 55, r: 20, fill: T_SURF, stroke: T_ACC, "stroke-width": 2.4,
+      }));
+      gKey.appendChild(svgEl("circle", {
+        cx: 74, cy: 55, r: 7, fill: T_OK_SOFT, stroke: T_OK, "stroke-width": 1.6,
+      }));
+      const shaft = svgEl("path", {
+        d: "M 94 55 H 164 M 144 55 V 67 M 158 55 V 71",
+        fill: "none", stroke: T_INK, "stroke-width": 3, "stroke-linecap": "round",
+      });
+      gKey.appendChild(shaft);
+      root.appendChild(gKey);
+
+      const gSpark = svgEl("g", { "data-part": "spark" });
+      gSpark.appendChild(svgEl("text", {
+        x: 132, y: 38, "text-anchor": "middle", fill: T_OK, "font-size": 16, "font-weight": 800,
+      }, "EYD V ✓"));
+      root.appendChild(gSpark);
+
+      return { root, shaft };
     }
 
     // =========================================================================
-    // PERSISTENT TOP-LEFT STAGE BADGE (SVG #1, safe zone x=44..332, y=14..56)
+    // STAGE 1: FOCAL CENTER — b1_hook (0.00 .. b1Sub1.start - 0.45)
     // =========================================================================
-    const topBadge = svgEl("g", { id: "pbm0103-top-badge" });
-    topBadge.appendChild(
-      svgEl("rect", {
-        x: 44,
-        y: 14,
-        width: 288,
-        height: 42,
-        rx: 21,
-        fill: "var(--v-surface)",
-        stroke: "var(--v-border)",
-        "stroke-width": 1.6,
-      })
-    );
-    topBadge.appendChild(svgEl("circle", { cx: 66, cy: 35, r: 5.5, fill: "var(--v-accent)" }));
-    topBadge.appendChild(
-      svgEl(
-        "text",
-        {
-          x: 82,
-          y: 41,
-          "font-size": 17,
-          "font-weight": 800,
-          fill: "var(--v-ink)",
-        },
-        "PBM • Kata Serapan & Baku"
-      )
-    );
-    gsap.set(topBadge, { autoAlpha: 0 });
-    svg.appendChild(topBadge);
-    masterTl.to(topBadge, { autoAlpha: 1, duration: 0.3 }, 0.04);
-
-    // =========================================================================
-    // STAGE 01: HOOK — 4 KATA AKRAB YANG MENJEBAK (b1_hook: 0.81..23.67s)
-    // =========================================================================
-    (function buildStage01Hook() {
-      const bSub1 = blk("b1_sub1");
-      const stg = makeStage("pbm0103-stage-01-hook", 0, bSub1.start - 0.35);
-
-      const head = htmlEl("div", { class: "sp-v10-head" });
-      const titleEl = htmlEl("h2", { class: "sp-v10-title" }, "4 Kata Akrab yang Sering Menjebak");
-      const badgeEl = htmlEl("span", { class: "sp-v10-pill" }, "BABAK 1 • RADAR EYD V");
-      head.append(titleEl, badgeEl);
-      stg.appendChild(head);
-
-      writeText(masterTl, titleEl, at("Setiap hari", 1, -0.1, "b1_hook"), { duration: 1.1 });
-
-      const grid = reserveGrid(
-        stg,
-        [
-          { id: "pbm0103-hk-1", className: "v10-card pbm0103-hook-card" },
-          { id: "pbm0103-hk-2", className: "v10-card pbm0103-hook-card" },
-          { id: "pbm0103-hk-3", className: "v10-card pbm0103-hook-card" },
-          { id: "pbm0103-hk-4", className: "v10-card pbm0103-hook-card" },
-        ],
-        { id: "pbm0103-hook-grid", className: "pbm0103-hook-grid" }
-      );
-
-      // Helper to build 4 distinct morph chamber SVGs (SVG #2, #3, #4, #5)
-      const hookSpecs = [
-        {
-          num: "01",
-          tag: "Akhiran -sis",
-          wrong: "analisa",
-          right: "analisis",
-          note: "Akhiran -sis tetap utuh",
-          syncWord: "analisa",
-          buildArt: () => {
-            const s = svgEl("svg", { viewBox: "0 0 256 126", "aria-hidden": "true" });
-            s.append(
-              svgEl("rect", { x: 14, y: 18, width: 122, height: 42, rx: 10, fill: "var(--v-surface-alt)", stroke: "var(--v-border)", "stroke-width": 2 }),
-              svgEl("text", { x: 75, y: 46, "text-anchor": "middle", "font-size": 21, "font-weight": 800, fill: "var(--v-ink)" }, "analis")
-            );
-            const badBox = svgEl("g", {});
-            badBox.append(
-              svgEl("rect", { x: 146, y: 18, width: 46, height: 42, rx: 10, fill: "var(--v-danger-bg)", stroke: "var(--v-danger)", "stroke-width": 2.2 }),
-              svgEl("text", { x: 169, y: 46, "text-anchor": "middle", "font-size": 22, "font-weight": 900, fill: "var(--v-danger)" }, "a")
-            );
-            const slash = svgEl("line", { x1: 152, y1: 52, x2: 186, y2: 26, stroke: "var(--v-danger)", "stroke-width": 3.5, "stroke-linecap": "round" });
-            const arrow = svgEl("path", { d: "M128 66 V92 M118 82 L128 94 L138 82", fill: "none", stroke: "var(--v-correct)", "stroke-width": 3.5, "stroke-linecap": "round", "stroke-linejoin": "round" });
-            const goodBox = svgEl("g", {});
-            goodBox.append(
-              svgEl("rect", { x: 198, y: 18, width: 46, height: 42, rx: 10, fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", "stroke-width": 2.4 }),
-              svgEl("text", { x: 221, y: 46, "text-anchor": "middle", "font-size": 22, "font-weight": 900, fill: "var(--v-correct)" }, "is")
-            );
-            const pillBg = svgEl("rect", { x: 46, y: 98, width: 164, height: 24, rx: 12, fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", "stroke-width": 1.4 });
-            const pillTx = svgEl("text", { x: 128, y: 115, "text-anchor": "middle", "font-size": 14.5, "font-weight": 800, fill: "var(--v-accent)" }, "-sa → -sis");
-            s.append(badBox, slash, goodBox, arrow, pillBg, pillTx);
-            gsap.set([goodBox], { autoAlpha: 0, x: 14 });
-            return { s, badBox, slash, arrow, goodBox };
-          },
-        },
-        {
-          num: "02",
-          tag: "Bunyi f → v",
-          wrong: "aktifitas",
-          right: "aktivitas",
-          note: "-if + -itas wajib pakai v",
-          syncWord: "aktifitas",
-          buildArt: () => {
-            const s = svgEl("svg", { viewBox: "0 0 256 126", "aria-hidden": "true" });
-            s.append(
-              svgEl("rect", { x: 10, y: 18, width: 72, height: 42, rx: 10, fill: "var(--v-surface-alt)", stroke: "var(--v-border)", "stroke-width": 2 }),
-              svgEl("text", { x: 46, y: 46, "text-anchor": "middle", "font-size": 20, "font-weight": 800, fill: "var(--v-ink)" }, "akti"),
-              svgEl("rect", { x: 174, y: 18, width: 72, height: 42, rx: 10, fill: "var(--v-surface-alt)", stroke: "var(--v-border)", "stroke-width": 2 }),
-              svgEl("text", { x: 210, y: 46, "text-anchor": "middle", "font-size": 20, "font-weight": 800, fill: "var(--v-ink)" }, "itas")
-            );
-            const badBox = svgEl("g", {});
-            badBox.append(
-              svgEl("rect", { x: 92, y: 18, width: 72, height: 42, rx: 10, fill: "var(--v-danger-bg)", stroke: "var(--v-danger)", "stroke-width": 2.2 }),
-              svgEl("text", { x: 128, y: 46, "text-anchor": "middle", "font-size": 23, "font-weight": 900, fill: "var(--v-danger)" }, "f")
-            );
-            const slash = svgEl("line", { x1: 112, y1: 50, x2: 144, y2: 26, stroke: "var(--v-danger)", "stroke-width": 3.5, "stroke-linecap": "round" });
-            const arrow = svgEl("path", { d: "M100 76 C116 94, 140 94, 156 76", fill: "none", stroke: "var(--v-correct)", "stroke-width": 3.5, "stroke-linecap": "round" });
-            const goodBox = svgEl("g", {});
-            goodBox.append(
-              svgEl("rect", { x: 92, y: 18, width: 72, height: 42, rx: 10, fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", "stroke-width": 2.5 }),
-              svgEl("text", { x: 128, y: 46, "text-anchor": "middle", "font-size": 23, "font-weight": 900, fill: "var(--v-correct)" }, "v")
-            );
-            const pillBg = svgEl("rect", { x: 46, y: 98, width: 164, height: 24, rx: 12, fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", "stroke-width": 1.4 });
-            const pillTx = svgEl("text", { x: 128, y: 115, "text-anchor": "middle", "font-size": 14.5, "font-weight": 800, fill: "var(--v-accent)" }, "f → v (-itas)");
-            s.append(badBox, slash, goodBox, arrow, pillBg, pillTx);
-            gsap.set([goodBox], { autoAlpha: 0, scale: 0.75, transformOrigin: "128px 39px" });
-            return { s, badBox, slash, arrow, goodBox };
-          },
-        },
-        {
-          num: "03",
-          tag: "Vokal e → i",
-          wrong: "resiko",
-          right: "risiko",
-          note: "Vokal asli i bukan e",
-          syncWord: "resiko",
-          buildArt: () => {
-            const s = svgEl("svg", { viewBox: "0 0 256 126", "aria-hidden": "true" });
-            s.append(
-              svgEl("rect", { x: 14, y: 18, width: 44, height: 42, rx: 10, fill: "var(--v-surface-alt)", stroke: "var(--v-border)", "stroke-width": 2 }),
-              svgEl("text", { x: 36, y: 46, "text-anchor": "middle", "font-size": 21, "font-weight": 800, fill: "var(--v-ink)" }, "r"),
-              svgEl("rect", { x: 138, y: 18, width: 104, height: 42, rx: 10, fill: "var(--v-surface-alt)", stroke: "var(--v-border)", "stroke-width": 2 }),
-              svgEl("text", { x: 190, y: 46, "text-anchor": "middle", "font-size": 21, "font-weight": 800, fill: "var(--v-ink)" }, "siko")
-            );
-            const badBox = svgEl("g", {});
-            badBox.append(
-              svgEl("rect", { x: 68, y: 18, width: 60, height: 42, rx: 10, fill: "var(--v-danger-bg)", stroke: "var(--v-danger)", "stroke-width": 2.2 }),
-              svgEl("text", { x: 98, y: 46, "text-anchor": "middle", "font-size": 23, "font-weight": 900, fill: "var(--v-danger)" }, "e")
-            );
-            const slash = svgEl("line", { x1: 82, y1: 50, x2: 114, y2: 26, stroke: "var(--v-danger)", "stroke-width": 3.5, "stroke-linecap": "round" });
-            const arrow = svgEl("path", { d: "M98 66 V90 M89 81 L98 92 L107 81", fill: "none", stroke: "var(--v-correct)", "stroke-width": 3.5, "stroke-linecap": "round", "stroke-linejoin": "round" });
-            const goodBox = svgEl("g", {});
-            goodBox.append(
-              svgEl("rect", { x: 68, y: 18, width: 60, height: 42, rx: 10, fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", "stroke-width": 2.5 }),
-              svgEl("text", { x: 98, y: 46, "text-anchor": "middle", "font-size": 23, "font-weight": 900, fill: "var(--v-correct)" }, "i")
-            );
-            const pillBg = svgEl("rect", { x: 46, y: 98, width: 164, height: 24, rx: 12, fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", "stroke-width": 1.4 });
-            const pillTx = svgEl("text", { x: 128, y: 115, "text-anchor": "middle", "font-size": 14.5, "font-weight": 800, fill: "var(--v-accent)" }, "vokal e → i");
-            s.append(badBox, slash, goodBox, arrow, pillBg, pillTx);
-            gsap.set([goodBox], { autoAlpha: 0, y: -12 });
-            return { s, badBox, slash, arrow, goodBox };
-          },
-        },
-        {
-          num: "04",
-          tag: "Deret i + e",
-          wrong: "karir",
-          right: "karier",
-          note: "Sisipkan vokal e (ka-ri-er)",
-          syncWord: "karir",
-          buildArt: () => {
-            const s = svgEl("svg", { viewBox: "0 0 256 126", "aria-hidden": "true" });
-            s.append(
-              svgEl("rect", { x: 14, y: 18, width: 108, height: 42, rx: 10, fill: "var(--v-surface-alt)", stroke: "var(--v-border)", "stroke-width": 2 }),
-              svgEl("text", { x: 68, y: 46, "text-anchor": "middle", "font-size": 21, "font-weight": 800, fill: "var(--v-ink)" }, "kari"),
-              svgEl("rect", { x: 190, y: 18, width: 52, height: 42, rx: 10, fill: "var(--v-surface-alt)", stroke: "var(--v-border)", "stroke-width": 2 }),
-              svgEl("text", { x: 216, y: 46, "text-anchor": "middle", "font-size": 21, "font-weight": 800, fill: "var(--v-ink)" }, "r")
-            );
-            const badBox = svgEl("g", {});
-            badBox.append(
-              svgEl("rect", { x: 132, y: 18, width: 48, height: 42, rx: 10, fill: "var(--v-danger-bg)", stroke: "var(--v-danger)", "stroke-width": 2, "stroke-dasharray": "5 3" }),
-              svgEl("text", { x: 156, y: 46, "text-anchor": "middle", "font-size": 20, "font-weight": 900, fill: "var(--v-danger)" }, "∅")
-            );
-            const slash = svgEl("path", { d: "M156 68 V88", fill: "none", stroke: "var(--v-danger)", "stroke-width": 3, "stroke-linecap": "round" });
-            const arrow = svgEl("path", { d: "M156 90 V66 M147 75 L156 64 L165 75", fill: "none", stroke: "var(--v-correct)", "stroke-width": 3.5, "stroke-linecap": "round", "stroke-linejoin": "round" });
-            const goodBox = svgEl("g", {});
-            goodBox.append(
-              svgEl("rect", { x: 132, y: 18, width: 48, height: 42, rx: 10, fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", "stroke-width": 2.5 }),
-              svgEl("text", { x: 156, y: 46, "text-anchor": "middle", "font-size": 23, "font-weight": 900, fill: "var(--v-correct)" }, "e")
-            );
-            const pillBg = svgEl("rect", { x: 46, y: 98, width: 164, height: 24, rx: 12, fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", "stroke-width": 1.4 });
-            const pillTx = svgEl("text", { x: 128, y: 115, "text-anchor": "middle", "font-size": 14.5, "font-weight": 800, fill: "var(--v-accent)" }, "sisip +e → ie");
-            s.append(badBox, slash, goodBox, arrow, pillBg, pillTx);
-            gsap.set([goodBox], { autoAlpha: 0, y: 16 });
-            return { s, badBox, slash, arrow, goodBox };
-          },
-        },
-      ];
-
-      const hookCards = hookSpecs.map((spec, idx) => {
-        const slot = grid.slots[idx];
-        const ribbon = htmlEl("div", { class: "pbm0103-hook-ribbon" }, [
-          htmlEl("span", {}, `${spec.num}`),
-          htmlEl("span", {}, spec.tag),
-        ]);
-        const art = spec.buildArt();
-        const svgWrap = htmlEl("div", { class: "pbm0103-hook-svg" }, art.s);
-        const wWrong = htmlEl("div", { class: "pbm0103-word-wrong" }, spec.wrong);
-        const wRight = htmlEl("div", { class: "pbm0103-word-right" }, spec.right);
-        const pairWrap = htmlEl("div", { class: "pbm0103-word-pair" }, [wWrong, wRight]);
-        const noteEl = htmlEl("div", { class: "pbm0103-hook-note" }, spec.note);
-        gsap.set([wRight, noteEl], { autoAlpha: 0, y: 8 });
-        slot.append(ribbon, svgWrap, pairWrap, noteEl);
-        return { slot, ribbon, art, wWrong, wRight, noteEl, spec };
-      });
-
-      const verdictBar = htmlEl("div", { class: "pbm0103-verdict-bar" });
-      const verdictText = htmlEl(
-        "div",
-        { class: "pbm0103-verdict-text" },
-        "Terasa akrab di telinga, tapi SALAH telak menurut kaidah EYD V!"
-      );
-      const verdictPill = htmlEl("span", { class: "sp-v10-pill is-danger" }, "0/4 BAKU");
-      verdictBar.append(verdictText, verdictPill);
-      gsap.set(verdictBar, { autoAlpha: 0, y: 12 });
-      stg.appendChild(verdictBar);
-
-      // Reveal each of the 4 cards right as narrator names them
-      hookCards.forEach((hc, idx) => {
-        const wSp = span(hc.spec.syncWord, 1, "b1_hook");
-        grid.revealSlot(masterTl, idx, wSp.start - 0.14, 0.36);
-        writeText(masterTl, hc.wWrong, wSp.start - 0.08, { duration: 0.45 });
-        vocalHighlight(masterTl, hc.wWrong, wSp.start, wSp.end, { tone: "danger", fadeAfter: true });
-      });
-
-      // Media sosial & telinga wajar pulse
-      const tMedia = at("di media sosial", 1, -0.1, "b1_hook");
-      masterTl.to(
-        hookCards.map((h) => h.slot),
-        { y: -4, duration: 0.3, stagger: 0.1, yoyo: true, repeat: 1, ease: "sine.inOut" },
-        tMedia
-      );
-
-      const tTelinga = at("Telingamu menganggap", 1, -0.1, "b1_hook");
-      masterTl.to(verdictBar, { autoAlpha: 1, y: 0, duration: 0.35, ease: "power3.out" }, tTelinga);
-      writeText(masterTl, verdictText, tTelinga + 0.05, { duration: 1.4 });
-
-      // "Padahal, di lembar ujian tulis, keempatnya SALAH telak"
-      const spSalah = span("keempatnya SALAH telak", 1, "b1_hook");
-      hookCards.forEach((hc, idx) => {
-        const tSlash = spSalah.start - 0.12 + idx * 0.16;
-        drawSvgStroke(masterTl, hc.art.slash, tSlash, 0.32);
-        masterTl.call(() => hc.ribbon.classList.add("is-danger"), null, tSlash);
-        setCardTone(hc.slot, "danger", tSlash);
-      });
-      vocalHighlight(masterTl, verdictPill, spSalah.start, spSalah.end, { tone: "danger", fadeAfter: false });
-
-      // Transform all 4 to baku on "kaidah ejaan EYD lima" -> "empat kelas pola penentunya"
-      const tEyd = at("kaidah ejaan EYD lima", 1, -0.12, "b1_hook");
-      hookCards.forEach((hc, idx) => {
-        const tFix = tEyd + idx * 0.32;
-        drawSvgStroke(masterTl, hc.art.arrow, tFix, 0.38);
-        masterTl.to(hc.art.goodBox, { autoAlpha: 1, x: 0, y: 0, scale: 1, duration: 0.34, ease: "back.out(1.6)" }, tFix + 0.08);
-        masterTl.to(hc.wRight, { autoAlpha: 1, y: 0, duration: 0.3, ease: "power2.out" }, tFix + 0.12);
-        writeText(masterTl, hc.wRight, tFix + 0.14, { duration: 0.42 });
-        masterTl.call(
-          () => {
-            hc.ribbon.classList.remove("is-danger");
-            hc.ribbon.classList.add("is-correct");
-          },
-          null,
-          tFix + 0.14
-        );
-        setCardTone(hc.slot, "correct", tFix + 0.14);
-      });
-
-      const tBedah = at("Hari ini kita bedah", 1, -0.1, "b1_hook");
-      hookCards.forEach((hc, idx) => {
-        masterTl.to(hc.noteEl, { autoAlpha: 1, y: 0, duration: 0.28 }, tBedah + idx * 0.14);
-      });
-      const spEmpat = span("empat kelas pola penentunya", 1, "b1_hook");
-      masterTl.call(
-        () => {
-          verdictPill.classList.remove("is-danger");
-          verdictPill.classList.add("is-correct");
-          verdictPill.textContent = "4 KELAS POLA EYD V";
-        },
-        null,
-        spEmpat.start - 0.1
-      );
-      vocalHighlight(masterTl, verdictPill, spEmpat.start, spEmpat.end, { tone: "correct", fadeAfter: false });
-    })();
-
-    // =========================================================================
-    // STAGE 02: 4 KELAS POLA KATA BAKU EYD V (b1_sub1 .. b1_end: 25.52..134.30s)
-    // =========================================================================
-    (function buildStage02RuleMatrix() {
-      const bSub1 = blk("b1_sub1");
-      const bEnd = blk("b1_end");
-      const stg = makeStage("pbm0103-stage-02-matrix", bSub1.start - 0.2, bEnd.end + 0.15);
-
-      const head = htmlEl("div", { class: "sp-v10-head" });
-      const titleEl = htmlEl("h2", { class: "sp-v10-title" }, "Peta 4 Kelas Pola Kata Baku EYD V");
-      const badgeEl = htmlEl("span", { class: "sp-v10-pill" }, "BABAK 1 • KERANGKA ATURAN");
-      head.append(titleEl, badgeEl);
-      stg.appendChild(head);
-
-      writeText(masterTl, titleEl, at("Kunci utamanya", 1, -0.1, "b1_sub1"), { duration: 1.05 });
-
-      const grid = reserveGrid(
-        stg,
-        [
-          { id: "pbm0103-cls-1", className: "v10-card pbm0103-class-card" },
-          { id: "pbm0103-cls-2", className: "v10-card pbm0103-class-card" },
-          { id: "pbm0103-cls-3", className: "v10-card pbm0103-class-card" },
-          { id: "pbm0103-cls-4", className: "v10-card pbm0103-class-card" },
-        ],
-        { id: "pbm0103-matrix-grid", className: "pbm0103-matrix-grid" }
-      );
-
-      // SVG #6a: Kelas 1 — Akhiran Asing (-sis, -ik)
-      const art1 = svgEl("svg", { viewBox: "0 0 146 146", "aria-hidden": "true" });
-      const a1Frame = svgEl("rect", { x: 14, y: 18, width: 118, height: 42, rx: 11, fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", "stroke-width": 2.2 });
-      const a1Txt = svgEl("text", { x: 73, y: 45, "text-anchor": "middle", "font-size": 19, "font-weight": 900, fill: "var(--v-accent)" }, "-sis • -ik");
-      const a1Arrow = svgEl("path", { d: "M73 66 V90 M64 81 L73 92 L82 81", fill: "none", stroke: "var(--v-correct)", "stroke-width": 3.2, "stroke-linecap": "round", "stroke-linejoin": "round" });
-      const a1Good = svgEl("rect", { x: 10, y: 98, width: 126, height: 32, rx: 10, fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", "stroke-width": 2 });
-      const a1GoodTxt = svgEl("text", { x: 73, y: 119, "text-anchor": "middle", "font-size": 13.5, "font-weight": 800, fill: "var(--v-correct)" }, "UTUH BUKAN -sa");
-      art1.append(a1Frame, a1Txt, a1Arrow, a1Good, a1GoodTxt);
-
-      // SVG #6b: Kelas 2 — Bunyi f / v / p
-      const art2 = svgEl("svg", { viewBox: "0 0 146 146", "aria-hidden": "true" });
-      const a2Top = svgEl("rect", { x: 8, y: 16, width: 130, height: 44, rx: 11, fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", "stroke-width": 2 });
-      const a2TopTxt = svgEl("text", { x: 73, y: 43, "text-anchor": "middle", "font-size": 15, "font-weight": 900, fill: "var(--v-correct)" }, "-if + -itas → v");
-      const a2Mid = svgEl("line", { x1: 24, y1: 73, x2: 122, y2: 73, stroke: "var(--v-border)", "stroke-width": 2, "stroke-dasharray": "5 4" });
-      const a2Bot = svgEl("rect", { x: 8, y: 86, width: 130, height: 44, rx: 11, fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", "stroke-width": 2 });
-      const a2BotTxt = svgEl("text", { x: 73, y: 113, "text-anchor": "middle", "font-size": 13.5, "font-weight": 900, fill: "var(--v-accent)" }, "Serapan lama → p");
-      art2.append(a2Top, a2TopTxt, a2Mid, a2Bot, a2BotTxt);
-
-      // SVG #6c: Kelas 3 — Vokal Jebakan
-      const art3 = svgEl("svg", { viewBox: "0 0 146 146", "aria-hidden": "true" });
-      const a3Node1 = svgEl("g", {});
-      a3Node1.append(
-        svgEl("rect", { x: 14, y: 14, width: 118, height: 34, rx: 9, fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", "stroke-width": 1.8 }),
-        svgEl("text", { x: 73, y: 36, "text-anchor": "middle", "font-size": 16, "font-weight": 800, fill: "var(--v-correct)" }, "i ≠ e  (risiko)")
-      );
-      const a3Node2 = svgEl("g", {});
-      a3Node2.append(
-        svgEl("rect", { x: 14, y: 56, width: 118, height: 34, rx: 9, fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", "stroke-width": 1.8 }),
-        svgEl("text", { x: 73, y: 78, "text-anchor": "middle", "font-size": 16, "font-weight": 800, fill: "var(--v-accent)" }, "a ≠ e (sekadar)")
-      );
-      const a3Node3 = svgEl("g", {});
-      a3Node3.append(
-        svgEl("rect", { x: 14, y: 98, width: 118, height: 34, rx: 9, fill: "var(--v-mark-bg)", stroke: "var(--v-accent)", "stroke-width": 1.8 }),
-        svgEl("text", { x: 73, y: 120, "text-anchor": "middle", "font-size": 16, "font-weight": 800, fill: "var(--v-ink)" }, "deret ie (karier)")
-      );
-      art3.append(a3Node1, a3Node2, a3Node3);
-
-      // SVG #6d: Kelas 4 — Konsonan Serapan
-      const art4 = svgEl("svg", { viewBox: "0 0 146 146", "aria-hidden": "true" });
-      const a4Ring = svgEl("circle", { cx: 73, cy: 73, r: 62, fill: "none", stroke: "var(--v-accent)", "stroke-width": 2, "stroke-dasharray": "6 4", opacity: "0.45" });
-      const a4N1 = svgEl("g", {});
-      a4N1.append(
-        svgEl("rect", { x: 24, y: 20, width: 98, height: 30, rx: 9, fill: "var(--v-correct-bg)", stroke: "var(--v-correct)", "stroke-width": 1.8 }),
-        svgEl("text", { x: 73, y: 40, "text-anchor": "middle", "font-size": 15, "font-weight": 800, fill: "var(--v-correct)" }, "z: izin")
-      );
-      const a4N2 = svgEl("g", {});
-      a4N2.append(
-        svgEl("rect", { x: 24, y: 58, width: 98, height: 30, rx: 9, fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", "stroke-width": 1.8 }),
-        svgEl("text", { x: 73, y: 78, "text-anchor": "middle", "font-size": 15, "font-weight": 800, fill: "var(--v-accent)" }, "s: asas")
-      );
-      const a4N3 = svgEl("g", {});
-      a4N3.append(
-        svgEl("rect", { x: 18, y: 96, width: 110, height: 30, rx: 9, fill: "var(--v-surface)", stroke: "var(--v-ink)", "stroke-width": 1.8 }),
-        svgEl("text", { x: 73, y: 116, "text-anchor": "middle", "font-size": 14, "font-weight": 800, fill: "var(--v-ink)" }, "ks: kompleks")
-      );
-      art4.append(a4Ring, a4N1, a4N2, a4N3);
-
-      function populateClassCard(slot, numLabel, title, ruleText, artSvg, chipDefs) {
-        const artWrap = htmlEl("div", { class: "pbm0103-class-art" }, artSvg);
-        const body = htmlEl("div", { class: "pbm0103-class-body" });
-        const cHead = htmlEl("div", { class: "pbm0103-class-head" }, [
-          htmlEl("span", { class: "sp-v10-pill" }, numLabel),
-          htmlEl("div", { class: "pbm0103-class-title" }, title),
-        ]);
-        const cRule = htmlEl("div", { class: "pbm0103-class-rule" }, ruleText);
-        const chipRow = htmlEl("div", { class: "pbm0103-chip-row" });
-        const chips = chipDefs.map((cd) => {
-          const ch = htmlEl("span", { class: `pbm0103-chip ${cd.cls || ""}` }, cd.text);
-          gsap.set(ch, { autoAlpha: 0, scale: 0.9 });
-          chipRow.appendChild(ch);
-          return ch;
-        });
-        body.append(cHead, cRule, chipRow);
-        slot.append(artWrap, body);
-        return { slot, cHead, cRule, chips };
-      }
-
-      const c1 = populateClassCard(
-        grid.slots[0],
-        "KELAS 1",
-        "Akhiran Asing",
-        "Serapan Yunani & Inggris mempertahankan akhiran -sis utuh, bukan -sa.",
-        art1,
-        [
-          { text: "analisis ✓", cls: "is-correct" },
-          { text: "hipotesis ✓", cls: "is-correct" },
-          { text: "bukan analisa ✕", cls: "is-danger" },
-        ]
-      );
-      const c2 = populateClassCard(
-        grid.slots[1],
-        "KELAS 2",
-        "Bunyi f / v / p",
-        "Akhiran -if + -itas wajib pakai v; serapan lama memakai huruf p.",
-        art2,
-        [
-          { text: "aktivitas ✓", cls: "is-correct" },
-          { text: "produktivitas ✓", cls: "is-correct" },
-          { text: "napas & pikir ✓", cls: "is-accent" },
-        ]
-      );
-      const c3 = populateClassCard(
-        grid.slots[2],
-        "KELAS 3",
-        "Vokal Jebakan",
-        "Kunci vokal asli: i bukan e, a bukan e, dan deret vokal i + e.",
-        art3,
-        [
-          { text: "risiko (i)", cls: "is-correct" },
-          { text: "sekadar (a)", cls: "is-correct" },
-          { text: "karier (ie)", cls: "is-accent" },
-        ]
-      );
-      const c4 = populateClassCard(
-        grid.slots[3],
-        "KELAS 4",
-        "Konsonan Serapan",
-        "Jaga konsonan serapan Arab (z, s) dan gugus konsonan akhir (ks).",
-        art4,
-        [
-          { text: "izin (z)", cls: "is-correct" },
-          { text: "asas (s)", cls: "is-correct" },
-          { text: "kompleks (ks)", cls: "is-accent" },
-        ]
-      );
-
-      // Bottom bar: switches from Logika Pembeda (b1_sub3) to Tabel Rujukan Bridge (b1_end)
-      const logicBar = htmlEl("div", { class: "pbm0103-logic-bar" });
-      const logicPane1 = htmlEl("div", { class: "pbm0103-logic-pane" });
-      const logicText1 = htmlEl(
-        "div",
-        { style: "font-size:17px;font-weight:800;color:var(--v-ink);" },
-        "Prinsip Inti: Jangan percaya telinga santai — acuan baku adalah bentuk asal bahasa sumber & morfologi teratur."
-      );
-      const logicBadge1 = htmlEl("span", { class: "sp-v10-pill is-accent" }, "LOGIKA EYD V");
-      logicPane1.append(logicBadge1, logicText1);
-
-      const logicPane2 = htmlEl("div", { class: "pbm0103-logic-pane" });
-      const bridgeArrowSvg = svgEl("svg", { viewBox: "0 0 36 36", width: "32", height: "32", "aria-hidden": "true" });
-      const bridgePath = svgEl("path", {
-        d: "M18 6 V28 M10 20 L18 29 L26 20",
-        fill: "none",
-        stroke: "var(--v-accent)",
-        "stroke-width": 3.5,
-        "stroke-linecap": "round",
-        "stroke-linejoin": "round",
-      });
-      bridgeArrowSvg.appendChild(bridgePath);
-      const bridgeText = htmlEl(
-        "div",
-        { style: "font-size:17.5px;font-weight:800;color:var(--v-ink);" },
-        "Daftar 62 pasangan kata baku siap disaring di Tabel Rujukan Bawah Layar!"
-      );
-      const bridgePill = htmlEl("span", { class: "sp-v10-pill is-correct" }, "TABEL BAWAH ↓");
-      logicPane2.append(bridgeArrowSvg, bridgeText, bridgePill);
-
-      gsap.set([logicBar, logicPane1, logicPane2], { autoAlpha: 0 });
-      logicBar.append(logicPane1, logicPane2);
-      stg.appendChild(logicBar);
-
-      // --- Choreography b1_sub1: Kelas 1 & Kelas 2 ---
-      const tK1 = at("Kelas satu", 1, -0.14, "b1_sub1");
-      grid.revealSlot(masterTl, 0, tK1, 0.38);
-      setCardTone(c1.slot, "accent", tK1);
-      writeText(masterTl, c1.cRule, at("bahasa Yunani dan Inggris", 1, -0.1, "b1_sub1"), { duration: 1.4 });
-      drawSvgStroke(masterTl, a1Arrow, at("mempertahankan akhiran sis", 1, -0.1, "b1_sub1"), 0.5);
-
-      const spAnal = span("analisis", 1, "b1_sub1");
-      masterTl.to(c1.chips[0], { autoAlpha: 1, scale: 1, duration: 0.3 }, spAnal.start - 0.12);
-      vocalHighlight(masterTl, c1.chips[0], spAnal.start, spAnal.end, { tone: "correct", fadeAfter: true });
-
-      const spHipo = span("hipotesis", 1, "b1_sub1");
-      masterTl.to(c1.chips[1], { autoAlpha: 1, scale: 1, duration: 0.3 }, spHipo.start - 0.12);
-      vocalHighlight(masterTl, c1.chips[1], spHipo.start, spHipo.end, { tone: "correct", fadeAfter: true });
-
-      const spBukAn = span("bukan analisa", 1, "b1_sub1");
-      masterTl.to(c1.chips[2], { autoAlpha: 1, scale: 1, duration: 0.3 }, spBukAn.start - 0.12);
-      vocalHighlight(masterTl, c1.chips[2], spBukAn.start, spBukAn.end, { tone: "danger", fadeAfter: true });
-
-      // Kelas 2
-      const tK2 = at("Kelas dua", 1, -0.14, "b1_sub1");
-      setCardTone(c1.slot, null, tK2);
-      grid.revealSlot(masterTl, 1, tK2, 0.38);
-      setCardTone(c2.slot, "accent", tK2);
-      writeText(masterTl, c2.cRule, at("berakhiran if", 1, -0.1, "b1_sub1"), { duration: 1.5 });
-      svgPartSpotlight(masterTl, a2Top, [a2Bot], at("WAJIB memakai huruf vee", 1, -0.1, "b1_sub1"), at("serapan lama", 1, -0.1, "b1_sub1"), { tone: "correct" });
-
-      const spAkt = span("aktivitas", 1, "b1_sub1");
-      masterTl.to(c2.chips[0], { autoAlpha: 1, scale: 1, duration: 0.3 }, spAkt.start - 0.12);
-      vocalHighlight(masterTl, c2.chips[0], spAkt.start, spAkt.end, { tone: "correct", fadeAfter: true });
-
-      const spProd = span("produktivitas", 1, "b1_sub1");
-      masterTl.to(c2.chips[1], { autoAlpha: 1, scale: 1, duration: 0.3 }, spProd.start - 0.12);
-      vocalHighlight(masterTl, c2.chips[1], spProd.start, spProd.end, { tone: "correct", fadeAfter: true });
-
-      const tLama = at("serapan lama", 1, -0.1, "b1_sub1");
-      svgPartSpotlight(masterTl, a2Bot, [a2Top], tLama, at("huruf pe bukan ef", 1, 0.5, "b1_sub1"), { tone: "accent" });
-      const spNapas = span("napas", 1, "b1_sub1");
-      masterTl.to(c2.chips[2], { autoAlpha: 1, scale: 1, duration: 0.3 }, spNapas.start - 0.12);
-      vocalHighlight(masterTl, c2.chips[2], spNapas.start, span("huruf pe bukan ef", 1, "b1_sub1").end, { tone: "correct", fadeAfter: true });
-
-      // --- Choreography b1_sub2: Kelas 3 & Kelas 4 ---
-      const tK3 = at("Kelas tiga", 1, -0.14, "b1_sub2");
-      setCardTone(c2.slot, null, tK3);
-      grid.revealSlot(masterTl, 2, tK3, 0.38);
-      setCardTone(c3.slot, "accent", tK3);
-      writeText(masterTl, c3.cRule, at("i dengan e", 1, -0.1, "b1_sub2"), { duration: 1.6 });
-
-      const spRis = span("risiko", 1, "b1_sub2");
-      masterTl.to(c3.chips[0], { autoAlpha: 1, scale: 1, duration: 0.3 }, spRis.start - 0.12);
-      svgPartSpotlight(masterTl, a3Node1, [a3Node2, a3Node3], spRis.start - 0.1, span("sekadar", 1, "b1_sub2").start - 0.15, { tone: "correct" });
-      vocalHighlight(masterTl, c3.chips[0], spRis.start, spRis.end + 1.1, { tone: "correct", fadeAfter: true });
-
-      const spSek = span("sekadar", 1, "b1_sub2");
-      masterTl.to(c3.chips[1], { autoAlpha: 1, scale: 1, duration: 0.3 }, spSek.start - 0.12);
-      svgPartSpotlight(masterTl, a3Node2, [a3Node1, a3Node3], spSek.start - 0.1, span("karier", 1, "b1_sub2").start - 0.15, { tone: "accent" });
-      vocalHighlight(masterTl, c3.chips[1], spSek.start, spSek.end + 1.1, { tone: "correct", fadeAfter: true });
-
-      const spKar = span("karier", 1, "b1_sub2");
-      const spKaRiEr = span("ka ri er", 1, "b1_sub2");
-      masterTl.to(c3.chips[2], { autoAlpha: 1, scale: 1, duration: 0.3 }, spKar.start - 0.12);
-      svgPartSpotlight(masterTl, a3Node3, [a3Node1, a3Node2], spKar.start - 0.1, spKaRiEr.end + 0.6, { tone: "accent" });
-      vocalHighlight(masterTl, c3.chips[2], spKar.start, spKaRiEr.end, { tone: "correct", fadeAfter: true });
-
-      // Kelas 4
-      const tK4 = at("Kelas empat", 1, -0.14, "b1_sub2");
-      setCardTone(c3.slot, null, tK4);
-      grid.revealSlot(masterTl, 3, tK4, 0.38);
-      setCardTone(c4.slot, "accent", tK4);
-      drawSvgStroke(masterTl, a4Ring, at("serapan ganda", 1, -0.1, "b1_sub2"), 0.7);
-      writeText(masterTl, c4.cRule, at("serapan Arab", 1, -0.1, "b1_sub2"), { duration: 1.4 });
-
-      const spIzin = span("izin", 1, "b1_sub2");
-      masterTl.to(c4.chips[0], { autoAlpha: 1, scale: 1, duration: 0.3 }, spIzin.start - 0.12);
-      svgPartSpotlight(masterTl, a4N1, [a4N2, a4N3], spIzin.start - 0.1, span("asas", 1, "b1_sub2").start - 0.15, { tone: "correct" });
-      vocalHighlight(masterTl, c4.chips[0], spIzin.start, span("huruf zet bukan je", 1, "b1_sub2").end, { tone: "correct", fadeAfter: true });
-
-      const spAsas = span("asas", 1, "b1_sub2");
-      masterTl.to(c4.chips[1], { autoAlpha: 1, scale: 1, duration: 0.3 }, spAsas.start - 0.12);
-      svgPartSpotlight(masterTl, a4N2, [a4N1, a4N3], spAsas.start - 0.1, span("kompleks", 1, "b1_sub2").start - 0.15, { tone: "accent" });
-      vocalHighlight(masterTl, c4.chips[1], spAsas.start, span("huruf es bukan zet", 1, "b1_sub2").end, { tone: "correct", fadeAfter: true });
-
-      const spKomp = span("kompleks", 1, "b1_sub2");
-      masterTl.to(c4.chips[2], { autoAlpha: 1, scale: 1, duration: 0.3 }, spKomp.start - 0.12);
-      svgPartSpotlight(masterTl, a4N3, [a4N1, a4N2], spKomp.start - 0.1, span("gugus ka dan es", 1, "b1_sub2").end + 0.4, { tone: "accent" });
-      vocalHighlight(masterTl, c4.chips[2], spKomp.start, span("gugus ka dan es", 1, "b1_sub2").end, { tone: "correct", fadeAfter: true });
-
-      // --- Choreography b1_sub3: Logika Pembeda ---
-      const tLog = at("Logika pembedanya jelas", 1, -0.12, "b1_sub3");
-      setCardTone(c4.slot, null, tLog);
-      masterTl.to(logicBar, { autoAlpha: 1, duration: 0.3 }, tLog);
-      masterTl.to(logicPane1, { autoAlpha: 1, duration: 0.3 }, tLog);
-      writeText(masterTl, logicText1, at("Telinga kita sering tertipu", 1, -0.1, "b1_sub3"), { duration: 2.2 });
-      const spSumber = span("bentuk asal bahasa sumber", 1, "b1_sub3");
-      vocalHighlight(masterTl, logicBadge1, spSumber.start, span("perubahan morfologi yang teratur", 1, "b1_sub3").end, { tone: "correct", fadeAfter: true });
-
-      // --- Choreography b1_end: Recap 4 classes + Bridge to Companion Table ---
-      const tEnd1 = at("Daftar lengkap empat kelas pola", 1, -0.12, "b1_end");
-      masterTl.to(logicPane1, { autoAlpha: 0, duration: 0.25 }, tEnd1);
-      masterTl.to(logicPane2, { autoAlpha: 1, duration: 0.3 }, tEnd1 + 0.2);
-
-      const recapTargets = [
-        { sp: span("Akhiran Asing", 1, "b1_end"), slot: c1.slot },
-        { sp: span("Bunyi ef vee pe", 1, "b1_end"), slot: c2.slot },
-        { sp: span("Vokal Jebakan", 1, "b1_end"), slot: c3.slot },
-        { sp: span("Konsonan Serapan", 1, "b1_end"), slot: c4.slot },
-      ];
-      recapTargets.forEach((rt) => {
-        setCardTone(rt.slot, "correct", rt.sp.start - 0.1);
-        masterTl.to(rt.slot, { scale: 1.02, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, rt.sp.start);
-      });
-
-      const tTable = at("tabel rujukan bawah layar", 1, -0.12, "b1_end");
-      writeText(masterTl, bridgeText, tTable - 0.2, { duration: 1.3 });
-      drawSvgStroke(masterTl, bridgePath, tTable, 0.45);
-      masterTl.to(bridgeArrowSvg, { y: 4, duration: 0.35, repeat: 3, yoyo: true, ease: "sine.inOut" }, tTable + 0.35);
-      vocalHighlight(masterTl, bridgePill, tTable, span("kamu saring kapan saja", 1, "b1_end").end, { tone: "correct", fadeAfter: false });
-    })();
-
-    // =========================================================================
-    // STINGER 1 -> BABAK 2 (134.45s .. 136.95s)
-    // =========================================================================
-    makeStinger("pbm0103-stinger-1", "BABAK 2 • WORKED EXAMPLE", "Bedah Kalimat 3 Cacat", 134.45, 136.95);
-
-    // =========================================================================
-    // STAGE 03: SENTENCE SURGERY (b2_setup .. b2_end: 137.20..228.10s)
-    // =========================================================================
-    (function buildStage03Surgery() {
-      const bSetup = blk("b2_setup");
-      const bEnd2 = blk("b2_end");
-      const stg = makeStage("pbm0103-stage-03-surgery", bSetup.start - 0.2, bEnd2.end + 0.15);
-
-      const head = htmlEl("div", { class: "sp-v10-head" });
-      const titleEl = htmlEl("h2", { class: "sp-v10-title" }, "Bedah Kalimat Multi-Cacat (3 Cacat)");
-      const badgeEl = htmlEl("span", { class: "sp-v10-pill is-danger" }, "3 CACAT TERDETEKSI");
-      head.append(titleEl, badgeEl);
-      stg.appendChild(head);
-
-      writeText(masterTl, titleEl, at("Sekarang mari bedah", 1, -0.1, "b2_setup"), { duration: 1.0 });
-
-      // Top Sentence Surgery Card
-      const topCard = htmlEl("div", { class: "v10-card pbm0103-surg-top" });
-      const rail = htmlEl("div", { class: "sp-v10-surg-rail" });
-      const railFill = htmlEl("div", {
-        style: "height:6px;width:100%;border-radius:99px;background:var(--v-accent);transform-origin:left center;",
-      });
-      gsap.set(railFill, { scaleX: 0 });
-      rail.appendChild(railFill);
-
-      function makeSurgSlot(idPrefix, badWord, goodWord) {
-        const slot = htmlEl("span", { id: `${idPrefix}-slot`, class: "pbm0103-surg-slot" });
-        const badWrap = htmlEl("span", { class: "pbm0103-surg-bad" }, badWord);
-        const strike = htmlEl("span", { class: "pbm0103-surg-strike" });
-        gsap.set(strike, { scaleX: 0 });
-        badWrap.appendChild(strike);
-        const arrow = htmlEl("span", { style: "color:var(--v-muted);font-weight:800;" }, "→");
-        const goodWrap = htmlEl("span", { class: "pbm0103-surg-good" }, goodWord);
-        gsap.set([arrow, goodWrap], { autoAlpha: 0, display: "none" });
-        slot.append(badWrap, arrow, goodWrap);
-        return { slot, badWrap, strike, arrow, goodWrap };
-      }
-
-      const sDef1 = makeSurgSlot("pbm0103-d1", "Analisa", "Analisis");
-      const sDef2 = makeSurgSlot("pbm0103-d2", "aktifitas", "aktivitas");
-      const sDef3 = makeSurgSlot("pbm0103-d3", "resiko", "risiko");
-
-      const seg1 = htmlEl("span", {}, " pakar ekonomi menunjukkan bahwa ");
-      const seg2 = htmlEl("span", {}, " pasar digital memiliki ");
-      const seg3 = htmlEl("span", {}, " fluktuasi tinggi.");
-
-      const sentBox = htmlEl("div", { class: "pbm0103-surg-sentence" }, [
-        sDef1.slot,
-        seg1,
-        sDef2.slot,
-        seg2,
-        sDef3.slot,
-        seg3,
-      ]);
-      gsap.set([sDef1.slot, seg1, sDef2.slot, seg2, sDef3.slot, seg3], { autoAlpha: 0 });
-      topCard.append(rail, sentBox);
-      stg.appendChild(topCard);
-
-      // Bottom Area: Left Scanner SVG (#7) + Right 3 Step Inspector Rows
-      const bottomGrid = htmlEl("div", { class: "pbm0103-surg-bottom" });
-      const scannerCard = htmlEl("div", { class: "v10-card pbm0103-scanner-card" });
-
-      const scanSvg = svgEl("svg", { viewBox: "0 0 310 250", "aria-hidden": "true" });
-      scanSvg.append(
-        svgEl("rect", { x: 10, y: 10, width: 290, height: 34, rx: 10, fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", "stroke-width": 1.5 }),
-        svgEl("text", { x: 155, y: 32, "text-anchor": "middle", "font-size": 15, "font-weight": 800, fill: "var(--v-accent)" }, "LENSA BEDAH EYD V")
-      );
-      const lensRing = svgEl("circle", { cx: 74, cy: 138, r: 44, fill: "var(--v-surface-alt)", stroke: "var(--v-accent)", "stroke-width": 3.5 });
-      const lensCrossH = svgEl("line", { x1: 42, y1: 138, x2: 106, y2: 138, stroke: "var(--v-accent)", "stroke-width": 1.8, "stroke-dasharray": "4 3" });
-      const lensCrossV = svgEl("line", { x1: 74, y1: 106, x2: 74, y2: 170, stroke: "var(--v-accent)", "stroke-width": 1.8, "stroke-dasharray": "4 3" });
-      const lensHandle = svgEl("line", { x1: 106, y1: 170, x2: 130, y2: 196, stroke: "var(--v-accent)", "stroke-width": 7, "stroke-linecap": "round" });
-      const lensCenterTxt = svgEl("text", { x: 74, y: 145, "text-anchor": "middle", "font-size": 20, "font-weight": 900, fill: "var(--v-ink)" }, "3/3");
-
-      function makeScanNode(y, label, code) {
-        const g = svgEl("g", {});
-        const r = svgEl("rect", { x: 146, y, width: 152, height: 50, rx: 12, fill: "var(--v-surface-alt)", stroke: "var(--v-border)", "stroke-width": 2 });
-        const dot = svgEl("circle", { cx: 168, cy: y + 25, r: 8, fill: "var(--v-danger)" });
-        const t1 = svgEl("text", { x: 184, y: y + 22, "font-size": 14.5, "font-weight": 800, fill: "var(--v-ink)" }, label);
-        const t2 = svgEl("text", { x: 184, y: y + 40, "font-size": 14, "font-weight": 700, fill: "var(--v-muted)" }, code);
-        g.append(r, dot, t1, t2);
-        scanSvg.appendChild(g);
-        return { g, r, dot, t1, t2 };
-      }
-
-      scanSvg.append(lensRing, lensCrossH, lensCrossV, lensHandle, lensCenterTxt);
-      const sn1 = makeScanNode(58, "Cacat 1", "-sa → -sis");
-      const sn2 = makeScanNode(122, "Cacat 2", "f → v (-itas)");
-      const sn3 = makeScanNode(186, "Cacat 3", "e → i (vokal)");
-      scannerCard.appendChild(scanSvg);
-
-      const stepsCol = htmlEl("div", { class: "pbm0103-steps-col" });
-      function makeStepRow(num, headText, descText, pillText) {
-        const row = htmlEl("div", { class: "pbm0103-step-row" });
-        const left = htmlEl("div", { class: "pbm0103-step-left" });
-        const hEl = htmlEl("div", { class: "pbm0103-step-head" }, [
-          htmlEl("span", { class: "sp-v10-pill" }, num),
-          htmlEl("span", {}, headText),
-        ]);
-        const dEl = htmlEl("div", { class: "pbm0103-step-desc" }, descText);
-        left.append(hEl, dEl);
-        const pill = htmlEl("span", { class: "pbm0103-chip is-correct" }, pillText);
-        gsap.set(pill, { autoAlpha: 0, scale: 0.85 });
-        row.append(left, pill);
-        gsap.set(row, { autoAlpha: 0.32 });
-        stepsCol.appendChild(row);
-        return { row, hEl, dEl, pill };
-      }
-
-      const sr1 = makeStepRow("01", "Analisa → Analisis", "Serapan Yunani mempertahankan akhiran -sis (huruf i dan s), bukan -sa.", "KELAS 1 • -sis");
-      const sr2 = makeStepRow("02", "aktifitas → aktivitas", "Kata dasar aktif + akhiran -itas wajib mengubah bunyi f menjadi v.", "KELAS 2 • f→v");
-      const sr3 = makeStepRow("03", "resiko → risiko", "Serapan resmi bahasa Belanda memakai vokal asli i, bukan e.", "KELAS 3 • e→i");
-
-      bottomGrid.append(scannerCard, stepsCol);
-      stg.appendChild(bottomGrid);
-
-      // --- Choreography b2_setup: Live sentence reveal ---
-      const wSpans = sentenceSpans(
-        "Analisa pakar ekonomi menunjukkan bahwa aktifitas pasar digital memiliki resiko fluktuasi tinggi",
-        1,
-        "b2_setup"
-      );
-      const tS1 = wSpans[0]?.start || at("Analisa", 1, -0.1, "b2_setup");
-      const tSeg1 = wSpans[1]?.start || tS1 + 0.3;
-      const tS2 = wSpans[5]?.start || at("aktifitas", 1, -0.1, "b2_setup");
-      const tSeg2 = wSpans[6]?.start || tS2 + 0.5;
-      const tS3 = wSpans[9]?.start || at("resiko", 1, -0.1, "b2_setup");
-      const tSeg3 = wSpans[10]?.start || tS3 + 0.5;
-
-      drawSvgStroke(masterTl, lensRing, at("tiga cacat sekaligus", 1, -0.1, "b2_setup"), 0.55);
-      masterTl.to(sDef1.slot, { autoAlpha: 1, duration: 0.25 }, tS1 - 0.1);
-      masterTl.to(seg1, { autoAlpha: 1, duration: 0.2 }, tSeg1 - 0.08);
-      writeText(masterTl, seg1, tSeg1 - 0.06, { duration: Math.max(0.8, tS2 - tSeg1 - 0.15) });
-      masterTl.to(sDef2.slot, { autoAlpha: 1, duration: 0.25 }, tS2 - 0.1);
-      masterTl.to(seg2, { autoAlpha: 1, duration: 0.2 }, tSeg2 - 0.08);
-      writeText(masterTl, seg2, tSeg2 - 0.06, { duration: Math.max(0.7, tS3 - tSeg2 - 0.15) });
-      masterTl.to(sDef3.slot, { autoAlpha: 1, duration: 0.25 }, tS3 - 0.1);
-      masterTl.to(seg3, { autoAlpha: 1, duration: 0.2 }, tSeg3 - 0.08);
-      writeText(masterTl, seg3, tSeg3 - 0.06, { duration: 0.9 });
-
-      // Highlight all 3 defects on "padahal tiga kata di dalamnya melanggar EYD lima"
-      const tMelanggar = at("padahal tiga kata", 1, -0.1, "b2_setup");
-      [sDef1.slot, sDef2.slot, sDef3.slot].forEach((sl, idx) => {
-        masterTl.call(() => sl.classList.add("is-spot-danger"), null, tMelanggar + idx * 0.22);
-      });
-      const spMel = span("melanggar EYD lima", 1, "b2_setup");
-      vocalHighlight(masterTl, badgeEl, spMel.start, spMel.end, { tone: "danger", fadeAfter: false });
-
-      // Helper for each surgical step
-      function runSurgeryStep(slotObj, scanNode, stepRow, sibNodes, tStart, tExplain, tFix, spGood, railProgress) {
-        masterTl.to(stepRow.row, { autoAlpha: 1, duration: 0.3 }, tStart);
-        setCardTone(stepRow.row, "accent", tStart);
-        svgPartSpotlight(masterTl, scanNode.g, sibNodes.map((n) => n.g), tStart, spGood.end + 0.6, { tone: "accent" });
-        writeText(masterTl, stepRow.dEl, tExplain, { duration: 1.5 });
-
-        masterTl.to(slotObj.strike, { scaleX: 1, duration: 0.35, ease: "power2.out" }, tFix);
-        masterTl.set([slotObj.arrow, slotObj.goodWrap], { display: "inline" }, tFix + 0.15);
-        masterTl.to([slotObj.arrow, slotObj.goodWrap], { autoAlpha: 1, duration: 0.3 }, tFix + 0.16);
-        writeText(masterTl, slotObj.goodWrap, tFix + 0.18, { duration: 0.48 });
-        masterTl.call(
-          () => {
-            slotObj.slot.classList.remove("is-spot-danger");
-            slotObj.slot.classList.add("is-spot-correct");
-          },
-          null,
-          tFix + 0.2
-        );
-        masterTl.to(scanNode.dot, { attr: { fill: "var(--v-correct)" }, duration: 0.25 }, tFix + 0.2);
-        masterTl.to(scanNode.r, { attr: { stroke: "var(--v-correct)" }, duration: 0.25 }, tFix + 0.2);
-        masterTl.to(stepRow.pill, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, tFix + 0.24);
-        setCardTone(stepRow.row, "correct", tFix + 0.24);
-        masterTl.to(railFill, { scaleX: railProgress, duration: 0.5, ease: "power2.out" }, tFix + 0.2);
-        vocalHighlight(masterTl, slotObj.goodWrap, spGood.start, spGood.end, { tone: "correct", fadeAfter: true });
-      }
-
-      // --- Step 1 (b2_step1) ---
-      runSurgeryStep(
-        sDef1,
-        sn1,
-        sr1,
-        [sn2, sn3],
-        at("Cacat pertama", 1, -0.14, "b2_step1"),
-        at("kelas akhiran asing", 1, -0.1, "b2_step1"),
-        at("kita ganti menjadi analisis", 1, -0.12, "b2_step1"),
-        span("analisis", 1, "b2_step1"),
-        0.33
-      );
-
-      // --- Step 2 (b2_step2) ---
-      runSurgeryStep(
-        sDef2,
-        sn2,
-        sr2,
-        [sn1, sn3],
-        at("Cacat kedua", 1, -0.14, "b2_step2"),
-        at("Kata dasar aktif", 1, -0.1, "b2_step2"),
-        at("Ubah aktifitas menjadi aktivitas", 1, -0.12, "b2_step2"),
-        span("aktivitas", 1, "b2_step2"),
-        0.66
-      );
-
-      // --- Step 3 (b2_step3) ---
-      runSurgeryStep(
-        sDef3,
-        sn3,
-        sr3,
-        [sn1, sn2],
-        at("Cacat ketiga", 1, -0.14, "b2_step3"),
-        at("bahasa Belanda", 1, -0.1, "b2_step3"),
-        at("perbaiki kata resiko menjadi risiko", 1, -0.12, "b2_step3"),
-        span("risiko", 2, "b2_step3"),
-        1.0
-      );
-
-      // --- b2_end: Final clean sweep ---
-      const tClean = at("Setelah dibedah tuntas", 1, -0.12, "b2_end");
-      masterTl.call(
-        () => {
-          badgeEl.classList.remove("is-danger");
-          badgeEl.classList.add("is-correct");
-          badgeEl.textContent = "✓ 100% BAKU EYD V";
-          lensCenterTxt.textContent = "✓";
-        },
-        null,
-        tClean
-      );
-      masterTl.to(lensRing, { attr: { stroke: "var(--v-correct)" }, duration: 0.35 }, tClean);
-
-      const spEnd1 = span("analisis", 1, "b2_end");
-      const spEnd2 = span("aktivitas", 1, "b2_end");
-      const spEnd3 = span("risiko", 1, "b2_end");
-      vocalHighlight(masterTl, sDef1.slot, spEnd1.start, spEnd1.end, { tone: "correct", fadeAfter: false });
-      vocalHighlight(masterTl, sDef2.slot, spEnd2.start, spEnd2.end, { tone: "correct", fadeAfter: false });
-      vocalHighlight(masterTl, sDef3.slot, spEnd3.start, spEnd3.end, { tone: "correct", fadeAfter: false });
-    })();
-
-    // =========================================================================
-    // STINGER 2 -> BABAK 3 (228.25s .. 230.75s)
-    // =========================================================================
-    makeStinger("pbm0103-stinger-2", "BABAK 3 • LAB KONTRAS", "Radar Jebakan Sejajar", 228.25, 230.75);
-
-    // =========================================================================
-    // STAGE 04: LAB KONTRAS & 3 LANGKAH CEK CEPAT (b3_wrong1 .. b3_end)
-    // =========================================================================
-    (function buildStage04Contrast() {
-      const bW1 = blk("b3_wrong1");
-      const bW2 = blk("b3_wrong2");
-      const bEnd3 = blk("b3_end");
-      const stg = makeStage("pbm0103-stage-04-contrast", bW1.start - 0.2, bEnd3.end + 0.15);
-
-      const head = htmlEl("div", { class: "sp-v10-head" });
-      const titleEl = htmlEl("h2", { class: "sp-v10-title" }, "Radar Jebakan: Bandingkan Sejajar");
-      const badgeEl = htmlEl("span", { class: "sp-v10-pill" }, "BABAK 3 • PASANGAN KONTRAS");
-      head.append(titleEl, badgeEl);
-      stg.appendChild(head);
-
-      writeText(masterTl, titleEl, at("Waspadai jebakan pertama", 1, -0.1, "b3_wrong1"), { duration: 1.0 });
-
-      const shell = htmlEl("div", { class: "pbm0103-contrast-shell" });
-      stg.appendChild(shell);
-
-      // Helper to build a Contrast Pair Pane with custom Radar SVG (#8 and #9)
-      function buildContrastPane(id, radarTitle, itemsMeta, wrongTokens, rightTokens, wrongNote, rightNote) {
-        const pane = htmlEl("div", { id, class: "pbm0103-contrast-pane" });
-
-        // Left Radar SVG
-        const radarCard = htmlEl("div", { class: "v10-card pbm0103-radar-card" });
-        const rSvg = svgEl("svg", { viewBox: "0 0 296 380", "aria-hidden": "true" });
-        rSvg.append(
-          svgEl("rect", { x: 14, y: 12, width: 268, height: 34, rx: 12, fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", "stroke-width": 1.5 }),
-          svgEl("text", { x: 148, y: 34, "text-anchor": "middle", "font-size": 15, "font-weight": 800, fill: "var(--v-accent)" }, radarTitle)
-        );
-        const radarRing = svgEl("circle", { cx: 148, cy: 112, r: 44, fill: "var(--v-surface-alt)", stroke: "var(--v-danger)", "stroke-width": 2.5, "stroke-dasharray": "6 4" });
-        const radarSweep = svgEl("path", { d: "M148 112 L182 86", fill: "none", stroke: "var(--v-accent)", "stroke-width": 3.5, "stroke-linecap": "round" });
-        const radarDot = svgEl("circle", { cx: 148, cy: 112, r: 6, fill: "var(--v-accent)" });
-        rSvg.append(radarRing, radarSweep, radarDot);
-
-        const diffNodes = itemsMeta.map((im, idx) => {
-          const y = 178 + idx * 96;
-          const g = svgEl("g", {});
-          const box = svgEl("rect", { x: 14, y, width: 268, height: 82, rx: 14, fill: "var(--v-surface-alt)", stroke: "var(--v-border)", "stroke-width": 2 });
-          const badT = svgEl("text", { x: 30, y: y + 32, "font-size": 18, "font-weight": 800, fill: "var(--v-danger)" }, `✕ ${im.bad}`);
-          const arrT = svgEl("text", { x: 142, y: y + 32, "text-anchor": "middle", "font-size": 17, "font-weight": 900, fill: "var(--v-muted)" }, "→");
-          const goodT = svgEl("text", { x: 164, y: y + 32, "font-size": 18, "font-weight": 900, fill: "var(--v-correct)" }, `✓ ${im.good}`);
-          const subT = svgEl("text", { x: 30, y: y + 62, "font-size": 14.5, "font-weight": 700, fill: "var(--v-muted)" }, im.rule);
-          g.append(box, badT, arrT, goodT, subT);
-          gsap.set(goodT, { autoAlpha: 0 });
-          rSvg.appendChild(g);
-          return { g, box, badT, goodT, subT };
-        });
-        radarCard.appendChild(rSvg);
-
-        // Right Column: Wrong Card + Right Card
-        const pairCol = htmlEl("div", { class: "pbm0103-pair-col" });
-
-        const wrongCard = htmlEl("div", { class: "pbm0103-sent-card is-wrong" });
-        const wrongHead = htmlEl("div", { class: "pbm0103-sent-meta" }, [
-          htmlEl("span", { class: "sp-v10-pill is-danger" }, "✕ JEBAKAN TIDAK BAKU"),
-          htmlEl("span", { class: "pbm0103-sent-note" }, wrongNote),
-        ]);
-        const wrongSentEl = htmlEl("div", { class: "pbm0103-sent-text" });
-        wrongCard.append(wrongHead, wrongSentEl);
-
-        const rightCard = htmlEl("div", { class: "pbm0103-sent-card is-right" });
-        const rightHead = htmlEl("div", { class: "pbm0103-sent-meta" }, [
-          htmlEl("span", { class: "sp-v10-pill is-correct" }, "✓ KALIMAT BAKU EYD V"),
-          htmlEl("span", { class: "pbm0103-sent-note" }, rightNote),
-        ]);
-        const rightSentEl = htmlEl("div", { class: "pbm0103-sent-text" });
-        rightCard.append(rightHead, rightSentEl);
-
-        gsap.set(rightCard, { autoAlpha: 0, y: 16 });
-        pairCol.append(wrongCard, rightCard);
-        pane.append(radarCard, pairCol);
-        gsap.set(pane, { autoAlpha: 0 });
-        shell.appendChild(pane);
-
-        return { pane, radarRing, radarSweep, diffNodes, wrongCard, wrongSentEl, rightCard, rightSentEl, wrongHead, rightHead };
-      }
-
-      // --- Pane 1: sekedar/karir vs sekadar/karier ---
-      const p1 = buildContrastPane(
-        "pbm0103-contrast-1",
-        "JEBAKAN 1 • VOKAL & DERET",
-        [
-          { bad: "sekedar", good: "sekadar", rule: "Dasar 'kadar' → pakai a" },
-          { bad: "karir", good: "karier", rule: "Deret vokal i + e (ka-ri-er)" },
-        ],
-        null,
-        null,
-        "Terasa akrab di telinga, tapi menyalahi vokal asli",
-        "Vokal a (kadar) + deret i-e (karier)"
-      );
-
-      masterTl.to(p1.pane, { autoAlpha: 1, duration: 0.3 }, bW1.start - 0.1);
-      drawSvgStroke(masterTl, p1.radarRing, bW1.start, 0.55);
-      masterTl.to(p1.radarSweep, { rotation: 360, transformOrigin: "148px 112px", duration: 2.2, repeat: 2, ease: "none" }, bW1.start + 0.2);
-
-      const w1Spans = sentenceSpans(
-        "Keputusan pindah divisi itu bukan sekedar ambisi pribadi melainkan strategi karir jangka panjang",
-        1,
-        "b3_wrong1"
-      );
-      const w1Items = w1Spans.map((ws) => ({
-        text: ws.word,
-        start: ws.start,
-        end: ws.end,
-        className: /sekedar|karir/i.test(ws.word) ? "pbm0103-inline-bad" : "",
-        vocalMark: /sekedar|karir/i.test(ws.word),
-      }));
-      writeWordSequence(masterTl, p1.wrongSentEl, w1Items, { leadSec: -0.06 });
-
-      const spErrSek = span("huruf e pada sekedar", 1, "b3_wrong1");
-      svgPartSpotlight(masterTl, p1.diffNodes[0].g, [p1.diffNodes[1].g], spErrSek.start - 0.1, span("bunyi karir", 1, "b3_wrong1").start - 0.1, { tone: "danger" });
-      const spErrKar = span("bunyi karir", 1, "b3_wrong1");
-      svgPartSpotlight(masterTl, p1.diffNodes[1].g, [p1.diffNodes[0].g], spErrKar.start - 0.1, span("BUKAN bentuk baku", 1, "b3_wrong1").end, { tone: "danger" });
-
-      // Reveal Right 1 (b3_right1)
-      const tR1 = at("Kata dasarnya kadar", 1, -0.12, "b3_right1");
-      masterTl.to(p1.rightCard, { autoAlpha: 1, y: 0, duration: 0.38, ease: "power3.out" }, tR1);
-      const spFixSek = span("memakai huruf a menjadi sekadar", 1, "b3_right1");
-      masterTl.to(p1.diffNodes[0].goodT, { autoAlpha: 1, duration: 0.3 }, spFixSek.start);
-      masterTl.to(p1.diffNodes[0].box, { attr: { stroke: "var(--v-correct)" }, duration: 0.3 }, spFixSek.start);
-
-      const spFixKar = span("karier memakai huruf i dan e", 1, "b3_right1");
-      masterTl.to(p1.diffNodes[1].goodT, { autoAlpha: 1, duration: 0.3 }, spFixKar.start);
-      masterTl.to(p1.diffNodes[1].box, { attr: { stroke: "var(--v-correct)" }, duration: 0.3 }, spFixKar.start);
-      masterTl.to(p1.radarRing, { attr: { stroke: "var(--v-correct)" }, duration: 0.35 }, spFixKar.start);
-
-      const r1Spans = sentenceSpans(
-        "keputusan pindah divisi itu bukan sekadar ambisi pribadi melainkan strategi karier jangka panjang",
-        1,
-        "b3_right1"
-      );
-      const r1Items = r1Spans.map((ws, i) => ({
-        text: i === 0 ? "Keputusan" : ws.word,
-        start: ws.start,
-        end: ws.end,
-        className: /sekadar|karier/i.test(ws.word) ? "pbm0103-inline-good" : "",
-        vocalMark: /sekadar|karier/i.test(ws.word),
-      }));
-      writeWordSequence(masterTl, p1.rightSentEl, r1Items, { leadSec: -0.06 });
-
-      // Exit Pane 1 -> Enter Pane 2 (b3_wrong2)
-      masterTl.to(p1.pane, { autoAlpha: 0, x: -20, duration: 0.3 }, bW2.start - 0.35);
-
-      // --- Pane 2: nafas/ijin vs napas/izin ---
-      const p2 = buildContrastPane(
-        "pbm0103-contrast-2",
-        "JEBAKAN 2 • KONSONAN SERAPAN",
-        [
-          { bad: "nafas", good: "napas", rule: "Serapan lama → pakai p bukan f" },
-          { bad: "ijin", good: "izin", rule: "Serapan Arab → pakai z bukan j" },
-        ],
-        null,
-        null,
-        "Pengaruh bunyi Arab & Inggris menipu tulisan baku",
-        "Serapan lama pakai p • serapan Arab pakai z"
-      );
-
-      masterTl.to(p2.pane, { autoAlpha: 1, duration: 0.32 }, bW2.start - 0.1);
-      drawSvgStroke(masterTl, p2.radarRing, bW2.start, 0.55);
-      masterTl.to(p2.radarSweep, { rotation: 360, transformOrigin: "148px 112px", duration: 2.2, repeat: 2, ease: "none" }, bW2.start + 0.2);
-
-      const w2Spans = sentenceSpans(
-        "Penyelam senior itu menahan nafas lebih lama setelah mengantongi ijin resmi dari panitia",
-        1,
-        "b3_wrong2"
-      );
-      const w2Items = w2Spans.map((ws) => ({
-        text: ws.word,
-        start: ws.start,
-        end: ws.end,
-        className: /nafas|ijin/i.test(ws.word) ? "pbm0103-inline-bad" : "",
-        vocalMark: /nafas|ijin/i.test(ws.word),
-      }));
-      writeWordSequence(masterTl, p2.wrongSentEl, w2Items, { leadSec: -0.06 });
-
-      const spErrNaf = span("nafas memakai ef", 1, "b3_wrong2");
-      svgPartSpotlight(masterTl, p2.diffNodes[0].g, [p2.diffNodes[1].g], spErrNaf.start - 0.1, span("ijin memakai je", 1, "b3_wrong2").start - 0.1, { tone: "danger" });
-      const spErrIjin = span("ijin memakai je", 1, "b3_wrong2");
-      svgPartSpotlight(masterTl, p2.diffNodes[1].g, [p2.diffNodes[0].g], spErrIjin.start - 0.1, span("padahal SALAH", 1, "b3_wrong2").end, { tone: "danger" });
-
-      // Reveal Right 2 (b3_right2)
-      const tR2 = at("Serapan lama", 1, -0.12, "b3_right2");
-      masterTl.to(p2.rightCard, { autoAlpha: 1, y: 0, duration: 0.38, ease: "power3.out" }, tR2);
-      const spFixNap = span("menjadi napas", 1, "b3_right2");
-      masterTl.to(p2.diffNodes[0].goodT, { autoAlpha: 1, duration: 0.3 }, spFixNap.start);
-      masterTl.to(p2.diffNodes[0].box, { attr: { stroke: "var(--v-correct)" }, duration: 0.3 }, spFixNap.start);
-
-      const spFixIz = span("huruf zet menjadi izin", 1, "b3_right2");
-      masterTl.to(p2.diffNodes[1].goodT, { autoAlpha: 1, duration: 0.3 }, spFixIz.start);
-      masterTl.to(p2.diffNodes[1].box, { attr: { stroke: "var(--v-correct)" }, duration: 0.3 }, spFixIz.start);
-      masterTl.to(p2.radarRing, { attr: { stroke: "var(--v-correct)" }, duration: 0.35 }, spFixIz.start);
-
-      const r2Spans = sentenceSpans(
-        "penyelam senior itu menahan napas lebih lama setelah mengantongi izin resmi dari panitia",
-        1,
-        "b3_right2"
-      );
-      const r2Items = r2Spans.map((ws, i) => ({
-        text: i === 0 ? "Penyelam" : ws.word,
-        start: ws.start,
-        end: ws.end,
-        className: /napas|izin/i.test(ws.word) ? "pbm0103-inline-good" : "",
-        vocalMark: /napas|izin/i.test(ws.word),
-      }));
-      writeWordSequence(masterTl, p2.rightSentEl, r2Items, { leadSec: -0.06 });
-
-      // --- Pane 3: 3-Step Quick Check (b3_end: 309.43..316.47s) ---
-      masterTl.to(p2.pane, { autoAlpha: 0, x: -20, duration: 0.28 }, bEnd3.start - 0.3);
-
-      const trikPane = htmlEl("div", { id: "pbm0103-trik-pane", class: "pbm0103-trik-pane" });
-      gsap.set(trikPane, { autoAlpha: 0 });
-      shell.appendChild(trikPane);
-
-      function makeTrikCard(num, title, desc, iconFn) {
-        const card = htmlEl("div", { class: "v10-card pbm0103-trik-card" });
-        const s = svgEl("svg", { viewBox: "0 0 112 112", class: "pbm0103-trik-svg", "aria-hidden": "true" });
-        const ring = svgEl("circle", { cx: 56, cy: 56, r: 46, fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", "stroke-width": 2.5 });
-        s.appendChild(ring);
-        const iconPath = iconFn(s);
-        const pill = htmlEl("span", { class: "sp-v10-pill" }, num);
-        const h = htmlEl("div", { class: "pbm0103-trik-title" }, title);
-        const d = htmlEl("div", { class: "pbm0103-trik-desc" }, desc);
-        card.append(s, pill, h, d);
-        gsap.set(card, { autoAlpha: 0, scale: 0.96 });
-        trikPane.appendChild(card);
-        return { card, ring, iconPath, h, d };
-      }
-
-      const tc1 = makeTrikCard("LANGKAH 1", "Deteksi Kata Serapan", "Tandai kata asing atau serapan yang terasa meragukan.", (s) => {
-        const p = svgEl("path", { d: "M48 34 A16 16 0 1 0 48.1 34 Z M60 60 L78 78", fill: "none", stroke: "var(--v-accent)", "stroke-width": 4.5, "stroke-linecap": "round" });
-        s.appendChild(p);
-        return p;
-      });
-      const tc2 = makeTrikCard("LANGKAH 2", "Lacak Huruf Pembeda", "Cek akhiran -sis, f/v/p, vokal i/e/a, atau konsonan z/s/ks.", (s) => {
-        const p = svgEl("path", { d: "M34 56 H78 M56 34 V78", fill: "none", stroke: "var(--v-accent)", "stroke-width": 4.5, "stroke-linecap": "round" });
-        s.appendChild(p);
-        return p;
-      });
-      const tc3 = makeTrikCard("LANGKAH 3", "Kunci Kelas Polanya", "Cocokkan dengan 4 kelas EYD V sebelum memilih opsi.", (s) => {
-        const p = svgEl("path", { d: "M34 58 L49 72 L78 40", fill: "none", stroke: "var(--v-correct)", "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" });
-        s.appendChild(p);
-        return p;
-      });
-
-      masterTl.to(trikPane, { autoAlpha: 1, duration: 0.25 }, bEnd3.start - 0.08);
-      const tT1 = at("Jadi setiap bertemu", 1, -0.1, "b3_end");
-      masterTl.to(tc1.card, { autoAlpha: 1, scale: 1, duration: 0.34, ease: "power3.out" }, tT1);
-      drawSvgStroke(masterTl, tc1.iconPath, tT1 + 0.05, 0.45);
-      writeText(masterTl, tc1.d, tT1 + 0.1, { duration: 1.0 });
-
-      const tT2 = at("langsung lacak", 1, -0.1, "b3_end");
-      masterTl.to(tc2.card, { autoAlpha: 1, scale: 1, duration: 0.34, ease: "power3.out" }, tT2);
-      drawSvgStroke(masterTl, tc2.iconPath, tT2 + 0.05, 0.45);
-      writeText(masterTl, tc2.d, tT2 + 0.1, { duration: 1.0 });
-
-      const tT3 = at("kelas polanya", 1, -0.1, "b3_end");
-      masterTl.to(tc3.card, { autoAlpha: 1, scale: 1, duration: 0.34, ease: "power3.out" }, tT3);
-      drawSvgStroke(masterTl, tc3.iconPath, tT3 + 0.05, 0.45);
-      writeText(masterTl, tc3.d, tT3 + 0.1, { duration: 1.0 });
-      setCardTone(tc3.card, "correct", span("sebelum memilih jawaban", 1, "b3_end").start);
-    })();
-
-    // =========================================================================
-    // STINGER 3 -> BABAK 4 (316.65s .. 319.12s)
-    // =========================================================================
-    makeStinger("pbm0103-stinger-3", "BABAK 4 • KUIS & JANGKAR", "Uji Ketelitian 3 Kata Baru", 316.65, 319.12);
-
-    // =========================================================================
-    // STAGE 05: KUIS INTERAKTIF (b4_premise .. b4_reveal: 319.37..369.14s)
-    // =========================================================================
-    const bPrem = blk("b4_premise");
-    const bCue = blk("b4_cue");
-    const bRev = blk("b4_reveal");
-    const bAnc = blk("b4_anchor");
-
-    const quizStage = makeStage("pbm0103-stage-05-quiz", bPrem.start - 0.2, bAnc.start - 0.35);
-
-    // Left Custom SVG Checklist Panel (#10, x: 48..452)
-    const leftPanel = htmlEl("div", { class: "v10-card sp-v10-quiz-left" });
-    const qSvg = svgEl("svg", { viewBox: "0 0 384 464", "aria-hidden": "true" });
-    qSvg.appendChild(
-      svgEl("rect", {
-        x: 16,
-        y: 14,
-        width: 214,
-        height: 36,
-        rx: 18,
-        fill: "var(--v-accent-soft)",
-        stroke: "var(--v-accent)",
-        "stroke-width": 1.6,
-      })
-    );
-    qSvg.appendChild(
-      svgEl(
-        "text",
-        {
-          x: 123,
-          y: 38,
-          "text-anchor": "middle",
-          "font-size": 16,
-          "font-weight": 800,
-          fill: "var(--v-accent)",
-        },
-        "3 TITIK UJI EYD V"
-      )
-    );
-
-    function makeQuizRow(y, title, sub, answerText, iconBuilder) {
-      const g = svgEl("g", {});
-      const lip = svgEl("rect", { x: 16, y: y + 4, width: 352, height: 112, rx: 18, fill: "var(--v-border)", opacity: "0.35" });
-      const box = svgEl("rect", { x: 16, y, width: 352, height: 112, rx: 18, fill: "var(--v-surface-alt)", stroke: "var(--v-border)", "stroke-width": 2.2 });
-      const iconBg = svgEl("circle", { cx: 64, cy: y + 56, r: 30, fill: "var(--v-surface)", stroke: "var(--v-accent)", "stroke-width": 2.6 });
-      const iconNode = iconBuilder(64, y + 56);
-      const t1 = svgEl("text", { x: 110, y: y + 44, "font-size": 19, "font-weight": 800, fill: "var(--v-ink)" }, title);
-      const t2 = svgEl("text", { x: 110, y: y + 72, "font-size": 16, "font-weight": 700, fill: "var(--v-muted)" }, sub);
-      const tAns = svgEl("text", { x: 110, y: y + 98, "font-size": 15.5, "font-weight": 900, fill: "var(--v-correct)" }, answerText);
-      gsap.set(tAns, { autoAlpha: 0 });
-      g.append(lip, box, iconBg, iconNode, t1, t2, tAns);
-      gsap.set(g, { autoAlpha: 0, y: 12 });
-      qSvg.appendChild(g);
-      return { g, box, iconBg, t1, t2, tAns };
-    }
-
-    const qRow1 = makeQuizRow(68, "1. diagnosa / diagnosis", "Kelas 1: Akhiran -sis", "✓ diagnosis (-sis utuh)", (cx, cy) => {
-      const ig = svgEl("g", {});
-      ig.append(
-        svgEl("rect", { x: cx - 13, y: cy - 13, width: 26, height: 26, rx: 6, fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", "stroke-width": 2.4 }),
-        svgEl("path", { d: `M${cx} ${cy - 7} V${cy + 7} M${cx - 7} ${cy} H${cx + 7}`, fill: "none", stroke: "var(--v-accent)", "stroke-width": 3, "stroke-linecap": "round" })
-      );
-      return ig;
+    const st1End = b1Sub1.start - 0.45;
+    const st1 = LK.createStage(virtualStage, masterTl, {
+      id: "st-hook",
+      archetype: "focal-center",
+      start: 0,
+      end: st1End,
     });
-    const qRow2 = makeQuizRow(200, "2. nasehat / nasihat", "Kelas 3: Vokal i vs e", "✓ nasihat (vokal i asli)", (cx, cy) => {
-      const ig = svgEl("g", {});
-      ig.append(
-        svgEl("path", { d: `M${cx - 14} ${cy - 10} H${cx + 14} V${cy + 6} H${cx + 2} L${cx - 6} ${cy + 14} V${cy + 6} H${cx - 14} Z`, fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", "stroke-width": 2.4, "stroke-linejoin": "round" })
-      );
-      return ig;
+    const hook = LK.focalCenter(st1, {
+      eyebrow: "PBM • KATA SERAPAN & BAKU",
+      eyebrowTone: "accent",
+      title: "4 Kata Akrab yang Sering Menjebak",
+      heroText: "analisa • aktifitas • resiko • karir",
+      chips: [
+        { label: "1. Akhiran -sis", tone: "accent" },
+        { label: "2. Huruf f / v / p", tone: "accent" },
+        { label: "3. Vokal Jebakan", tone: "accent" },
+        { label: "4. Konsonan Serapan", tone: "accent" },
+      ],
+      subtext: "Akrab di telinga, namun salah telak menurut kaidah EYD V.",
     });
-    const qRow3 = makeQuizRow(332, "3. apotik / apotek", "Serapan: apotheek", "✓ apotek (vokal e baku)", (cx, cy) => {
-      const ig = svgEl("g", {});
-      ig.append(
-        svgEl("rect", { x: cx - 15, y: cy - 8, width: 30, height: 16, rx: 8, fill: "var(--v-accent-soft)", stroke: "var(--v-accent)", "stroke-width": 2.4 }),
-        svgEl("line", { x1: cx, y1: cy - 8, x2: cx, y2: cy + 8, stroke: "var(--v-accent)", "stroke-width": 2.4 })
-      );
-      return ig;
+    const hookSvg = makeHookEarLensSvg();
+    hook.svgSlot.appendChild(hookSvg.root);
+
+    const hookTokens = LK.renderTokens(hook.heroWrite, [
+      { key: "w1", text: "analisa" },
+      { key: "sep1", text: "•" },
+      { key: "w2", text: "aktifitas" },
+      { key: "sep2", text: "•" },
+      { key: "w3", text: "resiko" },
+      { key: "sep3", text: "•" },
+      { key: "w4", text: "karir" },
+    ]);
+    LK.fitAll(st1);
+
+    WK.writeText(masterTl, hook.eyebrowWrite, 0.05, { duration: 0.45 });
+    WK.writeText(masterTl, hook.titleWrite, Math.max(0.55, b1Hook.start - 0.15), { duration: 0.75 });
+    LK.spotlightSvgPart(masterTl, hookSvg.root, "ear", b1Hook.start + 0.35, 1.4);
+
+    LK.highlightToken(masterTl, hookTokens.tokens.w1, at("analisa", 1, -0.08, "b1_hook"), 1.0, "danger");
+    LK.spotlightSvgPart(masterTl, hookSvg.root, "wave", at("analisa", 1, -0.08, "b1_hook"), 1.2);
+
+    LK.highlightToken(masterTl, hookTokens.tokens.w2, at("aktifitas", 1, -0.08, "b1_hook"), 1.0, "danger");
+    LK.spotlightSvgPart(masterTl, hookSvg.root, "ear", at("aktifitas", 1, -0.08, "b1_hook"), 1.05);
+
+    LK.highlightToken(masterTl, hookTokens.tokens.w3, at("resiko", 1, -0.08, "b1_hook"), 0.85, "danger");
+    LK.spotlightSvgPart(masterTl, hookSvg.root, "wave", at("resiko", 1, -0.08, "b1_hook"), 0.9);
+
+    LK.highlightToken(masterTl, hookTokens.tokens.w4, at("karir", 1, -0.08, "b1_hook"), 0.95, "danger");
+    LK.spotlightSvgPart(masterTl, hookSvg.root, "ear", at("karir", 1, -0.08, "b1_hook"), 1.0);
+
+    WK.writeText(masterTl, hook.subWrite, at("Telingamu menganggap", 1, -0.1, "b1_hook"), { duration: 0.9 });
+
+    const tSalah = at("keempatnya SALAH telak", 1, -0.08, "b1_hook");
+    LK.spotlightSvgPart(masterTl, hookSvg.root, "lens", tSalah, 1.5);
+    LK.swapWord(masterTl, hookTokens.tokens.w1, "analisis", tSalah);
+    LK.swapWord(masterTl, hookTokens.tokens.w2, "aktivitas", tSalah + 0.35);
+    LK.swapWord(masterTl, hookTokens.tokens.w3, "risiko", tSalah + 0.7);
+    LK.swapWord(masterTl, hookTokens.tokens.w4, "karier", tSalah + 1.05);
+
+    LK.spotlightSvgPart(masterTl, hookSvg.root, "badge", at("EYD lima", 1, -0.08, "b1_hook"), 1.2);
+    if (hook.chips && hook.chips.length) {
+      const tChips = at("empat kelas pola", 1, -0.1, "b1_hook");
+      const chipRoots = hook.chips.map((c) => c.root).filter(Boolean);
+      chipRoots.forEach((chipEl, idx) => {
+        LK.focusItem(masterTl, tChips + idx * 0.35, chipEl, chipRoots);
+      });
+      LK.resetFocus(masterTl, b1Hook.end - 0.1, chipRoots);
+    }
+
+    // =========================================================================
+    // STAGE 2: RADIAL MAP — b1_sub1 + b1_sub2 (b1Sub1.start - 0.15 .. b1Sub3.start - 0.45)
+    // =========================================================================
+    const st2Start = b1Sub1.start - 0.15;
+    const st2End = b1Sub3.start - 0.45;
+    const st2 = LK.createStage(virtualStage, masterTl, {
+      id: "st-map",
+      archetype: "radial-map",
+      start: st2Start,
+      end: st2End,
+    });
+    const rMap = LK.radialMap(st2, {
+      title: "Peta 4 Kelas Pola Kata Baku EYD V",
+      badge: "KERANGKA INTI",
+      badgeTone: "accent",
+      hubTitle: "4 Kelas EYD V",
+      hubSub: "Kenali pola, bukan hafal kamus",
+      branches: [
+        {
+          num: "1",
+          title: "Akhiran Asing",
+          rule: "Serapan Yunani & Inggris tetap -sis dan -ik.",
+          example: "analisis • hipotesis",
+          tone: "accent",
+        },
+        {
+          num: "2",
+          title: "Bunyi f / v / p",
+          rule: "-if + -itas wajib v; serapan lama pakai p.",
+          example: "aktivitas • produktivitas • napas • pikir",
+          tone: "accent",
+        },
+        {
+          num: "3",
+          title: "Vokal Jebakan",
+          rule: "Jaga vokal i/e, a/e, dan deret vokal ie.",
+          example: "risiko • sekadar • karier",
+          tone: "accent",
+        },
+        {
+          num: "4",
+          title: "Konsonan Serapan",
+          rule: "Jaga akar Arab (z/s) & gugus konsonan ks.",
+          example: "izin • asas • kompleks",
+          tone: "accent",
+        },
+      ],
     });
 
-    leftPanel.appendChild(qSvg);
-    quizStage.appendChild(leftPanel);
+    const b1Ex = LK.renderTokens(rMap.branches[0].exampleWrite, [
+      { key: "analisis", text: "analisis" },
+      { key: "hipotesis", text: "hipotesis" },
+    ]);
+    const b2Ex = LK.renderTokens(rMap.branches[1].exampleWrite, [
+      { key: "aktivitas", text: "aktivitas" },
+      { key: "produktivitas", text: "produktivitas" },
+      { key: "napas", text: "napas" },
+      { key: "pikir", text: "pikir" },
+    ]);
+    const b3Ex = LK.renderTokens(rMap.branches[2].exampleWrite, [
+      { key: "risiko", text: "risiko" },
+      { key: "sekadar", text: "sekadar" },
+      { key: "karier", text: "karier" },
+    ]);
+    const b4Ex = LK.renderTokens(rMap.branches[3].exampleWrite, [
+      { key: "izin", text: "izin" },
+      { key: "asas", text: "asas" },
+      { key: "kompleks", text: "kompleks" },
+    ]);
 
-    // Wire native #quiz-overlay
+    LK.fitAll(st2);
+
+    const allBranches = rMap.branches.map((b) => b.root);
+    WK.writeText(masterTl, rMap.titleWrite, st2Start + 0.05, { duration: 0.75 });
+    WK.writeText(masterTl, rMap.hubTitleWrite, at("bukan menghafal kamus", 1, -0.1, "b1_sub1"), { duration: 0.55 });
+    WK.writeText(masterTl, rMap.hubSubWrite, at("empat kelas pola", 1, -0.1, "b1_sub1"), { duration: 0.7 });
+
+    // Branch 1
+    const tK1 = at("Kelas satu", 1, -0.12, "b1_sub1");
+    LK.focusItem(masterTl, tK1, rMap.branches[0].root, allBranches);
+    if (rMap.connectorLines[0]) WK.drawSvgStroke(masterTl, rMap.connectorLines[0], tK1, 0.55);
+    WK.writeText(masterTl, rMap.branches[0].titleWrite, tK1, { duration: 0.55 });
+    WK.writeText(masterTl, rMap.branches[0].ruleWrite, at("bahasa Yunani", 1, -0.12, "b1_sub1"), { duration: 0.85 });
+    LK.highlightToken(masterTl, b1Ex.tokens.analisis, at("analisis", 1, -0.06, "b1_sub1"), 1.0, "correct");
+    LK.highlightToken(masterTl, b1Ex.tokens.hipotesis, at("hipotesis", 1, -0.06, "b1_sub1"), 1.1, "correct");
+
+    // Branch 2
+    const tK2 = at("Kelas dua", 1, -0.12, "b1_sub1");
+    LK.focusItem(masterTl, tK2, rMap.branches[1].root, allBranches);
+    if (rMap.connectorLines[1]) WK.drawSvgStroke(masterTl, rMap.connectorLines[1], tK2, 0.55);
+    WK.writeText(masterTl, rMap.branches[1].titleWrite, tK2, { duration: 0.55 });
+    WK.writeText(masterTl, rMap.branches[1].ruleWrite, at("berakhiran if", 1, -0.12, "b1_sub1"), { duration: 0.9 });
+    LK.highlightToken(masterTl, b2Ex.tokens.aktivitas, at("aktivitas", 1, -0.06, "b1_sub1"), 0.95, "correct");
+    LK.highlightToken(masterTl, b2Ex.tokens.produktivitas, at("produktivitas", 1, -0.06, "b1_sub1"), 1.2, "correct");
+    LK.highlightToken(masterTl, b2Ex.tokens.napas, at("napas", 1, -0.06, "b1_sub1"), 0.95, "accent");
+    LK.highlightToken(masterTl, b2Ex.tokens.pikir, at("pikir", 1, -0.06, "b1_sub1"), 1.1, "accent");
+
+    // Branch 3
+    const tK3 = at("Kelas tiga", 1, -0.12, "b1_sub2");
+    LK.focusItem(masterTl, tK3, rMap.branches[2].root, allBranches);
+    if (rMap.connectorLines[2]) WK.drawSvgStroke(masterTl, rMap.connectorLines[2], tK3, 0.55);
+    WK.writeText(masterTl, rMap.branches[2].titleWrite, tK3, { duration: 0.55 });
+    WK.writeText(masterTl, rMap.branches[2].ruleWrite, at("vokal jebakan", 1, -0.05, "b1_sub2"), { duration: 0.85 });
+    LK.highlightToken(masterTl, b3Ex.tokens.risiko, at("risiko", 1, -0.06, "b1_sub2"), 1.4, "correct");
+    LK.highlightToken(masterTl, b3Ex.tokens.sekadar, at("sekadar", 1, -0.06, "b1_sub2"), 1.5, "correct");
+    LK.highlightToken(masterTl, b3Ex.tokens.karier, at("karier", 1, -0.06, "b1_sub2"), 2.1, "correct");
+
+    // Branch 4
+    const tK4 = at("Kelas empat", 1, -0.12, "b1_sub2");
+    LK.focusItem(masterTl, tK4, rMap.branches[3].root, allBranches);
+    if (rMap.connectorLines[3]) WK.drawSvgStroke(masterTl, rMap.connectorLines[3], tK4, 0.55);
+    WK.writeText(masterTl, rMap.branches[3].titleWrite, tK4, { duration: 0.55 });
+    WK.writeText(masterTl, rMap.branches[3].ruleWrite, at("konsonan serapan", 1, -0.05, "b1_sub2"), { duration: 0.85 });
+    LK.highlightToken(masterTl, b4Ex.tokens.izin, at("izin", 1, -0.06, "b1_sub2"), 1.5, "correct");
+    LK.highlightToken(masterTl, b4Ex.tokens.asas, at("asas", 1, -0.06, "b1_sub2"), 1.5, "correct");
+    LK.highlightToken(masterTl, b4Ex.tokens.kompleks, at("kompleks", 1, -0.06, "b1_sub2"), 1.8, "correct");
+    LK.resetFocus(masterTl, b1Sub2.end - 0.15, allBranches);
+
+    // =========================================================================
+    // STAGE 3: CONTRAST DUEL — b1_sub3 + b1_end (b1Sub3.start - 0.15 .. b2Setup.start - 0.45)
+    // =========================================================================
+    const st3Start = b1Sub3.start - 0.15;
+    const st3End = b2Setup.start - 0.45;
+    const st3 = LK.createStage(virtualStage, masterTl, {
+      id: "st-logic",
+      archetype: "contrast-duel",
+      start: st3Start,
+      end: st3End,
+    });
+    const duel = LK.contrastDuel(st3, {
+      title: "Logika Pembeda: Telinga vs EYD V",
+      badge: "PRINSIP KUNCI",
+      left: {
+        badge: "JEBAKAN HARIAN",
+        title: "Pelafalan Santai",
+        hero: "Andalkan Telinga",
+        body: "Terasa akrab di lidah, namun sering menyimpang dari ejaan baku.",
+        tone: "danger",
+      },
+      right: {
+        badge: "ATURAN RESMI",
+        title: "Kaidah EYD V",
+        hero: "Asal & Morfologi",
+        body: "Ikuti bentuk asal bahasa sumber dan perubahan huruf teratur.",
+        tone: "correct",
+      },
+      note: "Daftar lengkap 4 kelas pola tersedia di tabel rujukan bawah layar ↓",
+    });
+
+    const earSvg = makeEarTrapSvg();
+    const prismSvg = makeRulePrismSvg();
+    const divSvg = makeDuelDividerSvg();
+    if (duel.left.svgSlot) duel.left.svgSlot.appendChild(earSvg.root);
+    if (duel.right.svgSlot) duel.right.svgSlot.appendChild(prismSvg.root);
+    if (duel.dividerSvgSlot) duel.dividerSvgSlot.appendChild(divSvg.root);
+
+    LK.fitAll(st3);
+
+    const duelSides = [duel.left.root, duel.right.root];
+    WK.writeText(masterTl, duel.titleWrite, st3Start + 0.05, { duration: 0.7 });
+
+    const tEar = at("Telinga kita", 1, -0.1, "b1_sub3");
+    LK.focusItem(masterTl, tEar, duel.left.root, duelSides);
+    WK.writeText(masterTl, duel.left.heroWrite, tEar, { duration: 0.55 });
+    WK.drawSvgStroke(masterTl, earSvg.w1, tEar + 0.2, 0.45);
+    WK.drawSvgStroke(masterTl, earSvg.w2, tEar + 0.35, 0.45);
+    LK.spotlightSvgPart(masterTl, earSvg.root, "cross", at("pelafalan santai", 1, -0.05, "b1_sub3"), 1.3);
+    WK.writeText(masterTl, duel.left.bodyWrite, at("pelafalan santai", 1, -0.05, "b1_sub3"), { duration: 0.8 });
+
+    const tBaku = at("penulisan baku", 1, -0.1, "b1_sub3");
+    LK.focusItem(masterTl, tBaku, duel.right.root, duelSides);
+    LK.spotlightSvgPart(masterTl, divSvg.root, "arrow", tBaku - 0.15, 0.9);
+    WK.writeText(masterTl, duel.right.heroWrite, tBaku, { duration: 0.6 });
+    WK.drawSvgStroke(masterTl, prismSvg.chk, at("asal bahasa sumber", 1, -0.08, "b1_sub3"), 0.55);
+    LK.spotlightSvgPart(masterTl, prismSvg.root, "lens", at("perubahan morfologi", 1, -0.08, "b1_sub3"), 1.3);
+    WK.writeText(masterTl, duel.right.bodyWrite, at("asal bahasa sumber", 1, -0.05, "b1_sub3"), { duration: 0.85 });
+
+    LK.resetFocus(masterTl, b1End.start - 0.1, duelSides);
+    WK.writeText(masterTl, duel.noteWrite, at("Akhiran Asing", 1, -0.12, "b1_end"), { duration: 1.0 });
+    LK.spotlightSvgPart(masterTl, prismSvg.root, "book", at("Bunyi ef vee pe", 1, -0.05, "b1_end"), 1.1);
+    LK.spotlightSvgPart(masterTl, divSvg.root, "spark", at("Vokal Jebakan", 1, -0.05, "b1_end"), 1.0);
+    LK.spotlightSvgPart(masterTl, prismSvg.root, "check", at("tabel rujukan bawah layar", 1, -0.08, "b1_end"), 1.8);
+
+    // =========================================================================
+    // STAGE 4: WORKBENCH EDITORIAL — b2_setup..b2_end (b2Setup.start - 0.15 .. b3W1.start - 0.45)
+    // =========================================================================
+    const st4Start = b2Setup.start - 0.15;
+    const st4End = b3W1.start - 0.45;
+    const st4 = LK.createStage(virtualStage, masterTl, {
+      id: "st-workbench",
+      archetype: "workbench-editorial",
+      start: st4Start,
+      end: st4End,
+    });
+    const wb1 = LK.workbenchEditorial(st4, {
+      title: "Bedah Kalimat Multi-Cacat (3 Cacat)",
+      badge: "WORKED EXAMPLE",
+      cols: 3,
+      tokens: [
+        { key: "def1", text: "Analisa" },
+        { key: "t1", text: "pakar" },
+        { key: "t2", text: "ekonomi" },
+        { key: "t3", text: "menunjukkan" },
+        { key: "t4", text: "bahwa" },
+        { key: "def2", text: "aktifitas" },
+        { key: "t5", text: "pasar" },
+        { key: "t6", text: "digital" },
+        { key: "t7", text: "memiliki" },
+        { key: "def3", text: "resiko" },
+        { key: "t8", text: "fluktuasi" },
+        { key: "t9", text: "tinggi." },
+      ],
+      notes: [
+        {
+          num: "1",
+          title: "Cacat 1: Akhiran -sis",
+          body: "Serapan Yunani wajib memakai akhiran -sis bukan -sa.",
+          diffOld: "Analisa",
+          diffNew: "Analisis",
+          tone: "accent",
+        },
+        {
+          num: "2",
+          title: "Cacat 2: Huruf v",
+          body: "Kata dasar aktif + -itas mengubah bunyi f menjadi v.",
+          diffOld: "aktifitas",
+          diffNew: "aktivitas",
+          tone: "accent",
+        },
+        {
+          num: "3",
+          title: "Cacat 3: Vokal i",
+          body: "Serapan Belanda risiko mempertahankan vokal i asli.",
+          diffOld: "resiko",
+          diffNew: "risiko",
+          tone: "accent",
+        },
+      ],
+    });
+
+    const loupe1 = makeLoupePointerSvg();
+    if (wb1.overlayEl) wb1.overlayEl.appendChild(loupe1.root);
+    LK.fitAll(st4);
+
+    const wb1Notes = wb1.notes.map((n) => n.root);
+    WK.writeText(masterTl, wb1.titleWrite, st4Start + 0.05, { duration: 0.75 });
+
+    // b2_setup typing + scan
+    const tWbTypeStart = at("Analisa pakar ekonomi", 1, -0.12, "b2_setup");
+    wb1.tokenList.forEach((tok, idx) => {
+      if (tok.writeEl) {
+        WK.writeText(masterTl, tok.writeEl, tWbTypeStart + idx * 0.22, { duration: 0.2 });
+      }
+    });
+    LK.highlightToken(masterTl, wb1.tokens.def1, at("Analisa", 1, -0.06, "b2_setup"), 1.0, "danger");
+    LK.highlightToken(masterTl, wb1.tokens.def2, at("aktifitas", 1, -0.06, "b2_setup"), 1.0, "danger");
+    LK.highlightToken(masterTl, wb1.tokens.def3, at("resiko", 1, -0.06, "b2_setup"), 1.0, "danger");
+
+    // b2_step1: Analisa -> Analisis
+    const tS1 = at("Cacat pertama", 1, -0.1, "b2_step1");
+    LK.focusItem(masterTl, tS1, wb1.notes[0].root, wb1Notes);
+    masterTl.to(loupe1.root, { opacity: 1, duration: 0.25 }, tS1);
+    masterTl.add(LK.pointAt(st4, loupe1.root, wb1.tokens.def1, { offsetY: -18, duration: 0.45 }), tS1);
+    LK.highlightToken(masterTl, wb1.tokens.def1, at("analisa", 1, -0.05, "b2_step1"), 1.4, "danger");
+    WK.writeText(masterTl, wb1.notes[0].titleWrite, tS1 + 0.1, { duration: 0.5 });
+    WK.writeText(masterTl, wb1.notes[0].bodyWrite, at("akhiran asing", 1, -0.1, "b2_step1"), { duration: 0.85 });
+    LK.spotlightSvgPart(masterTl, loupe1.root, "ring", at("akhiran sis", 1, -0.05, "b2_step1"), 1.1);
+    LK.swapWord(masterTl, wb1.tokens.def1, "Analisis", at("kita ganti menjadi analisis", 1, -0.05, "b2_step1"), "-sis");
+    LK.spotlightSvgPart(masterTl, loupe1.root, "nib", at("huruf i dan es", 1, -0.05, "b2_step1"), 1.0);
+
+    // b2_step2: aktifitas -> aktivitas
+    const tS2 = at("Cacat kedua", 1, -0.1, "b2_step2");
+    LK.focusItem(masterTl, tS2, wb1.notes[1].root, wb1Notes);
+    masterTl.add(LK.pointAt(st4, loupe1.root, wb1.tokens.def2, { offsetY: -18, duration: 0.45 }), tS2);
+    LK.highlightToken(masterTl, wb1.tokens.def2, at("aktifitas", 1, -0.05, "b2_step2"), 1.4, "danger");
+    WK.writeText(masterTl, wb1.notes[1].titleWrite, tS2 + 0.1, { duration: 0.5 });
+    WK.writeText(masterTl, wb1.notes[1].bodyWrite, at("Kata dasar aktif", 1, -0.1, "b2_step2"), { duration: 0.85 });
+    LK.spotlightSvgPart(masterTl, loupe1.root, "ring", at("akhiran itas", 1, -0.05, "b2_step2"), 1.1);
+    LK.swapWord(masterTl, wb1.tokens.def2, "aktivitas", at("Ubah aktifitas menjadi aktivitas", 1, -0.05, "b2_step2"), "f → v");
+    LK.spotlightSvgPart(masterTl, loupe1.root, "nib", at("huruf vee", 1, -0.05, "b2_step2"), 1.0);
+
+    // b2_step3: resiko -> risiko
+    const tS3 = at("Cacat ketiga", 1, -0.1, "b2_step3");
+    LK.focusItem(masterTl, tS3, wb1.notes[2].root, wb1Notes);
+    masterTl.add(LK.pointAt(st4, loupe1.root, wb1.tokens.def3, { offsetY: -18, duration: 0.45 }), tS3);
+    LK.highlightToken(masterTl, wb1.tokens.def3, at("resiko", 1, -0.05, "b2_step3"), 1.4, "danger");
+    WK.writeText(masterTl, wb1.notes[2].titleWrite, tS3 + 0.1, { duration: 0.5 });
+    WK.writeText(masterTl, wb1.notes[2].bodyWrite, at("bahasa Belanda", 1, -0.1, "b2_step3"), { duration: 0.85 });
+    LK.spotlightSvgPart(masterTl, loupe1.root, "ring", at("vokal e", 1, -0.05, "b2_step3"), 1.1);
+    LK.swapWord(masterTl, wb1.tokens.def3, "risiko", at("perbaiki kata resiko menjadi risiko", 1, -0.05, "b2_step3"), "e → i");
+    LK.spotlightSvgPart(masterTl, loupe1.root, "nib", at("huruf i", 1, -0.05, "b2_step3"), 1.0);
+
+    // b2_end: read clean sentence
+    masterTl.to(loupe1.root, { opacity: 0, duration: 0.25 }, at("dibedah tuntas", 1, -0.05, "b2_end"));
+    LK.resetFocus(masterTl, at("kalimat bakunya", 1, -0.08, "b2_end"), wb1Notes);
+    LK.highlightToken(masterTl, wb1.tokens.def1, at("analisis", 1, -0.06, "b2_end"), 1.2, "correct");
+    LK.highlightToken(masterTl, wb1.tokens.def2, at("aktivitas", 1, -0.06, "b2_end"), 1.2, "correct");
+    LK.highlightToken(masterTl, wb1.tokens.def3, at("risiko", 1, -0.06, "b2_end"), 1.4, "correct");
+
+    // =========================================================================
+    // STAGE 5: CONTRAST STACK — b3_wrong1 + b3_right1 (b3W1.start - 0.15 .. b3W2.start - 0.45)
+    // =========================================================================
+    const st5Start = b3W1.start - 0.15;
+    const st5End = b3W2.start - 0.45;
+    const st5 = LK.createStage(virtualStage, masterTl, {
+      id: "st-contrast1",
+      archetype: "contrast-stack",
+      start: st5Start,
+      end: st5End,
+    });
+    const cs1 = LK.contrastStack(st5, {
+      title: "Radar Jebakan 1: sekadar & karier",
+      badge: "LAB KONTRAS",
+      wrongLabel: "TIDAK BAKU",
+      rightLabel: "BAKU EYD V",
+      wrongSentence: "Keputusan pindah divisi itu bukan sekedar ambisi pribadi melainkan strategi karir jangka panjang.",
+      rightSentence: "Keputusan pindah divisi itu bukan sekadar ambisi pribadi melainkan strategi karier jangka panjang.",
+      wrongNote: "Huruf e pada sekedar & bunyi karir terasa akrab, padahal salah.",
+      rightNote: "Kata dasar kadar wajib pakai a (sekadar) • karier pakai i + e.",
+    });
+
+    const wrongSvg1 = makeWrongShieldSvg();
+    const rightSvg1 = makeRightSealSvg();
+    if (cs1.wrongIconSlot) cs1.wrongIconSlot.appendChild(wrongSvg1.root);
+    if (cs1.rightIconSlot) cs1.rightIconSlot.appendChild(rightSvg1.root);
+
+    const cs1WrongToks = LK.renderTokens(cs1.wrongWrite, [
+      { key: "a1", text: "Keputusan pindah divisi itu bukan" },
+      { key: "sekedar", text: "sekedar" },
+      { key: "a2", text: "ambisi pribadi melainkan strategi" },
+      { key: "karir", text: "karir" },
+      { key: "a3", text: "jangka panjang." },
+    ]);
+    const cs1RightToks = LK.renderTokens(cs1.rightWrite, [
+      { key: "b1", text: "Keputusan pindah divisi itu bukan" },
+      { key: "sekadar", text: "sekadar" },
+      { key: "b2", text: "ambisi pribadi melainkan strategi" },
+      { key: "karier", text: "karier" },
+      { key: "b3", text: "jangka panjang." },
+    ]);
+
+    LK.fitAll(st5);
+
+    const cs1Rows = [cs1.wrongRow, cs1.rightRow];
+    WK.writeText(masterTl, cs1.titleWrite, st5Start + 0.05, { duration: 0.7 });
+
+    // b3_wrong1
+    const tW1 = at("Keputusan pindah", 1, -0.1, "b3_wrong1");
+    LK.focusItem(masterTl, tW1, cs1.wrongRow, cs1Rows);
+    WK.drawSvgStroke(masterTl, wrongSvg1.xPath, tW1, 0.5);
+    cs1WrongToks.tokenList.forEach((tok, idx) => {
+      if (tok.writeEl) {
+        WK.writeText(masterTl, tok.writeEl, tW1 + 0.1 + idx * 0.34, { duration: 0.3 });
+      }
+    });
+    LK.highlightToken(masterTl, cs1WrongToks.tokens.sekedar, at("sekedar", 1, -0.06, "b3_wrong1"), 1.1, "danger");
+    LK.highlightToken(masterTl, cs1WrongToks.tokens.karir, at("karir", 1, -0.06, "b3_wrong1"), 1.1, "danger");
+    WK.writeText(masterTl, cs1.wrongNoteWrite, at("Pelajar sering terkecoh", 1, -0.1, "b3_wrong1"), { duration: 0.9 });
+    LK.highlightToken(masterTl, cs1WrongToks.tokens.sekedar, at("sekedar", 2, -0.06, "b3_wrong1"), 0.9, "danger");
+    LK.highlightToken(masterTl, cs1WrongToks.tokens.karir, at("karir", 2, -0.06, "b3_wrong1"), 0.9, "danger");
+    LK.spotlightSvgPart(masterTl, wrongSvg1.root, "xmark", at("BUKAN bentuk baku", 1, -0.05, "b3_wrong1"), 1.2);
+
+    // b3_right1
+    const tR1 = at("Kata dasarnya kadar", 1, -0.1, "b3_right1");
+    LK.focusItem(masterTl, tR1, cs1.rightRow, cs1Rows);
+    WK.drawSvgStroke(masterTl, rightSvg1.chk, tR1, 0.55);
+    cs1RightToks.tokenList.forEach((tok, idx) => {
+      if (tok.writeEl) {
+        WK.writeText(masterTl, tok.writeEl, tR1 + 0.1 + idx * 0.34, { duration: 0.3 });
+      }
+    });
+    WK.writeText(masterTl, cs1.rightNoteWrite, tR1 + 0.2, { duration: 0.9 });
+    LK.highlightToken(masterTl, cs1RightToks.tokens.sekadar, at("sekadar", 1, -0.06, "b3_right1"), 1.2, "correct");
+    LK.highlightToken(masterTl, cs1RightToks.tokens.karier, at("karier", 1, -0.06, "b3_right1"), 1.4, "correct");
+    LK.spotlightSvgPart(masterTl, rightSvg1.root, "check", at("ka ri er", 1, -0.05, "b3_right1"), 1.1);
+    LK.resetFocus(masterTl, at("Kalimat benarnya", 1, -0.08, "b3_right1"), cs1Rows);
+    LK.highlightToken(masterTl, cs1RightToks.tokens.sekadar, at("sekadar", 2, -0.06, "b3_right1"), 1.1, "correct");
+    LK.highlightToken(masterTl, cs1RightToks.tokens.karier, at("karier", 2, -0.06, "b3_right1"), 1.2, "correct");
+
+    // =========================================================================
+    // STAGE 6: WORKBENCH EDITORIAL — b3_wrong2 + b3_right2 (b3W2.start - 0.15 .. b3End.start - 0.45)
+    // =========================================================================
+    const st6Start = b3W2.start - 0.15;
+    const st6End = b3End.start - 0.45;
+    const st6 = LK.createStage(virtualStage, masterTl, {
+      id: "st-workbench2",
+      archetype: "workbench-editorial",
+      start: st6Start,
+      end: st6End,
+    });
+    const wb2 = LK.workbenchEditorial(st6, {
+      title: "Radar Jebakan 2: napas & izin",
+      badge: "SUNTING KONTRAS",
+      cols: 2,
+      tokens: [
+        { key: "p1", text: "Penyelam" },
+        { key: "p2", text: "senior" },
+        { key: "p3", text: "itu" },
+        { key: "p4", text: "menahan" },
+        { key: "nafas", text: "nafas" },
+        { key: "p5", text: "lebih" },
+        { key: "p6", text: "lama" },
+        { key: "p7", text: "setelah" },
+        { key: "p8", text: "mengantongi" },
+        { key: "ijin", text: "ijin" },
+        { key: "p9", text: "resmi" },
+        { key: "p10", text: "dari" },
+        { key: "p11", text: "panitia." },
+      ],
+      notes: [
+        {
+          num: "1",
+          title: "Serapan Lama: p bukan f",
+          body: "Serapan lama seperti napas & pikir baku memakai huruf p.",
+          diffOld: "nafas",
+          diffNew: "napas",
+          tone: "accent",
+        },
+        {
+          num: "2",
+          title: "Serapan Arab: z bukan j",
+          body: "Serapan Arab mempertahankan huruf z baku menjadi izin.",
+          diffOld: "ijin",
+          diffNew: "izin",
+          tone: "accent",
+        },
+      ],
+    });
+
+    const loupe2 = makeLoupePointerSvg();
+    if (wb2.overlayEl) wb2.overlayEl.appendChild(loupe2.root);
+    LK.fitAll(st6);
+
+    const wb2Notes = wb2.notes.map((n) => n.root);
+    WK.writeText(masterTl, wb2.titleWrite, st6Start + 0.05, { duration: 0.7 });
+
+    // b3_wrong2
+    wb2.tokenList.forEach((tok, idx) => {
+      if (tok.writeEl) {
+        WK.writeText(masterTl, tok.writeEl, st6Start + 0.75 + idx * 0.17, { duration: 0.15 });
+      }
+    });
+    LK.highlightToken(masterTl, wb2.tokens.nafas, at("nafas", 1, -0.06, "b3_wrong2"), 1.0, "danger");
+    LK.highlightToken(masterTl, wb2.tokens.ijin, at("ijin", 1, -0.06, "b3_wrong2"), 1.0, "danger");
+
+    const tW2Note = at("bunyi Arab", 1, -0.1, "b3_wrong2");
+    masterTl.to(loupe2.root, { opacity: 1, duration: 0.25 }, tW2Note);
+    masterTl.add(LK.pointAt(st6, loupe2.root, wb2.tokens.nafas, { offsetY: -18, duration: 0.45 }), at("nafas", 2, -0.15, "b3_wrong2"));
+    LK.highlightToken(masterTl, wb2.tokens.nafas, at("nafas", 2, -0.05, "b3_wrong2"), 1.0, "danger");
+    masterTl.add(LK.pointAt(st6, loupe2.root, wb2.tokens.ijin, { offsetY: -18, duration: 0.45 }), at("ijin", 2, -0.15, "b3_wrong2"));
+    LK.highlightToken(masterTl, wb2.tokens.ijin, at("ijin", 2, -0.05, "b3_wrong2"), 1.0, "danger");
+    LK.spotlightSvgPart(masterTl, loupe2.root, "ring", at("padahal SALAH", 1, -0.05, "b3_wrong2"), 0.9);
+
+    // b3_right2
+    const tR2A = at("Serapan lama", 1, -0.1, "b3_right2");
+    LK.focusItem(masterTl, tR2A, wb2.notes[0].root, wb2Notes);
+    masterTl.add(LK.pointAt(st6, loupe2.root, wb2.tokens.nafas, { offsetY: -18, duration: 0.45 }), tR2A);
+    WK.writeText(masterTl, wb2.notes[0].titleWrite, tR2A + 0.05, { duration: 0.5 });
+    WK.writeText(masterTl, wb2.notes[0].bodyWrite, tR2A + 0.6, { duration: 0.8 });
+    LK.swapWord(masterTl, wb2.tokens.nafas, "napas", at("napas", 1, -0.06, "b3_right2"), "f → p");
+
+    const tR2B = at("serapan Arab", 1, -0.1, "b3_right2");
+    LK.focusItem(masterTl, tR2B, wb2.notes[1].root, wb2Notes);
+    masterTl.add(LK.pointAt(st6, loupe2.root, wb2.tokens.ijin, { offsetY: -18, duration: 0.45 }), tR2B);
+    WK.writeText(masterTl, wb2.notes[1].titleWrite, tR2B + 0.05, { duration: 0.5 });
+    WK.writeText(masterTl, wb2.notes[1].bodyWrite, tR2B + 0.6, { duration: 0.8 });
+    LK.swapWord(masterTl, wb2.tokens.ijin, "izin", at("izin", 1, -0.06, "b3_right2"), "j → z");
+
+    masterTl.to(loupe2.root, { opacity: 0, duration: 0.25 }, at("Kalimat bakunya", 1, -0.05, "b3_right2"));
+    LK.resetFocus(masterTl, at("Kalimat bakunya", 1, -0.05, "b3_right2"), wb2Notes);
+    LK.highlightToken(masterTl, wb2.tokens.nafas, at("napas", 2, -0.06, "b3_right2"), 1.1, "correct");
+    LK.highlightToken(masterTl, wb2.tokens.ijin, at("izin", 2, -0.06, "b3_right2"), 1.2, "correct");
+
+    // =========================================================================
+    // STAGE 7: PIPELINE 3 — b3_end (b3End.start - 0.15 .. b4Prem.start - 0.45)
+    // =========================================================================
+    const st7Start = b3End.start - 0.15;
+    const st7End = b4Prem.start - 0.45;
+    const st7 = LK.createStage(virtualStage, masterTl, {
+      id: "st-pipeline",
+      archetype: "pipeline-3",
+      start: st7Start,
+      end: st7End,
+    });
+    const pipe = LK.pipeline3(st7, {
+      title: "Alur Cek Cepat Soal Kata Baku",
+      badge: "PROSEDUR UJIAN",
+      stations: [
+        {
+          num: "1",
+          badge: "DETEKSI",
+          title: "Temukan Kata Meragukan",
+          body: "Tandai kata serapan asing atau serapan Arab di opsi soal.",
+          tone: "accent",
+        },
+        {
+          num: "2",
+          badge: "LACAK",
+          title: "Cek Huruf Pembeda",
+          body: "Fokus pada akhiran -sis, f/v/p, vokal i/e/a, dan z/s/ks.",
+          tone: "accent",
+        },
+        {
+          num: "3",
+          badge: "KUNCI",
+          title: "Cocokkan Kelas Pola",
+          body: "Pilih bentuk baku EYD V sebelum mengunci jawaban.",
+          tone: "correct",
+        },
+      ],
+      note: "Jangan andalkan rasa akrab di telinga — selalu verifikasi polanya!",
+    });
+
+    const pipeSvg1 = makePipeStationSvg("scan");
+    const pipeSvg2 = makePipeStationSvg("letter");
+    const pipeSvg3 = makePipeStationSvg("grid");
+    if (pipe.stations[0].svgSlot) pipe.stations[0].svgSlot.appendChild(pipeSvg1.root);
+    if (pipe.stations[1].svgSlot) pipe.stations[1].svgSlot.appendChild(pipeSvg2.root);
+    if (pipe.stations[2].svgSlot) pipe.stations[2].svgSlot.appendChild(pipeSvg3.root);
+
+    LK.fitAll(st7);
+
+    const pipeRoots = pipe.stations.map((s) => s.root);
+    WK.writeText(masterTl, pipe.titleWrite, st7Start + 0.05, { duration: 0.65 });
+
+    const tP1 = at("kata serapan meragukan", 1, -0.1, "b3_end");
+    LK.focusItem(masterTl, tP1, pipe.stations[0].root, pipeRoots);
+    LK.spotlightSvgPart(masterTl, pipeSvg1.root, "core", tP1, 1.3);
+    WK.writeText(masterTl, pipe.stations[0].bodyWrite, tP1, { duration: 0.75 });
+
+    const tP2 = at("lacak huruf pembeda", 1, -0.1, "b3_end");
+    LK.focusItem(masterTl, tP2, pipe.stations[1].root, pipeRoots);
+    LK.spotlightSvgPart(masterTl, pipeSvg2.root, "accent", tP2, 1.2);
+    WK.writeText(masterTl, pipe.stations[1].bodyWrite, tP2, { duration: 0.7 });
+
+    const tP3 = at("kelas polanya", 1, -0.1, "b3_end");
+    LK.focusItem(masterTl, tP3, pipe.stations[2].root, pipeRoots);
+    LK.spotlightSvgPart(masterTl, pipeSvg3.root, "accent", tP3, 1.3);
+    WK.writeText(masterTl, pipe.stations[2].bodyWrite, tP3, { duration: 0.7 });
+
+    LK.resetFocus(masterTl, at("memilih jawaban", 1, -0.05, "b3_end"), pipeRoots);
+    WK.writeText(masterTl, pipe.noteWrite, at("memilih jawaban", 1, -0.05, "b3_end"), { duration: 0.7 });
+
+    // =========================================================================
+    // STAGE 8: QUIZ ARENA + NATIVE #quiz-overlay — b4_premise..b4_reveal
+    // =========================================================================
+    const quizEnd = b4Anc.start - 0.40;
+    const st8 = LK.createStage(virtualStage, masterTl, {
+      id: "st-quiz",
+      archetype: "quiz-arena",
+      start: b4Prem.start,
+      end: quizEnd,
+    });
+    const quizMedSvg = makeQuizMedSvg();
+    const qa = LK.quizArena(st8, {
+      svgContent: quizMedSvg.root,
+      checks: [
+        {
+          num: "1",
+          title: "Titik 1: Akhiran -sis",
+          sub: "diagnosa vs diagnosis",
+          tone: "accent",
+        },
+        {
+          num: "2",
+          title: "Titik 2: Vokal i/e",
+          sub: "nasehat vs nasihat",
+          tone: "accent",
+        },
+        {
+          num: "3",
+          title: "Titik 3: Serapan Belanda",
+          sub: "apotik vs apotek",
+          tone: "accent",
+        },
+      ],
+    });
+    LK.fitAll(st8);
+
+    const qaRoots = qa.checks.map((c) => c.root);
     const quizOverlay = document.getElementById("quiz-overlay");
     const quizPremiseRow = document.getElementById("quiz-premise-row");
     const quizPhaseBadge = quizOverlay?.querySelector(".quiz-phase-badge");
@@ -1827,7 +1143,6 @@
     const optB = document.getElementById("quiz-opt-b");
     const optStA = document.getElementById("quiz-opt-a-status");
     const optStB = document.getElementById("quiz-opt-b-status");
-
     ["c", "d", "e"].forEach((k) => {
       const el = document.getElementById(`quiz-opt-${k}`);
       if (el) el.hidden = true;
@@ -1837,34 +1152,30 @@
     if (quizPremiseRow) quizPremiseRow.hidden = false;
     if (quizPhaseBadge) quizPhaseBadge.textContent = "KUIS KILAT • UJI 3 KATA BARU";
     if (quizFactEl) quizFactEl.textContent = "Cek 3 titik: diagnosa/diagnosis, nasehat/nasihat, apotik/apotek";
-    if (quizConcEl) quizConcEl.textContent = "Tentukan kalimat yang 100% baku sesuai EYD V";
+    if (quizConcEl) quizConcEl.textContent = "Tentukan kalimat dengan seluruh kata baku EYD V";
 
     if (quizQuestionBox) {
-      quizQuestionBox.innerHTML =
-        'Manakah kalimat yang seluruh kata bakunya <span id="quiz-keyword-mark" class="quiz-keyword-mark">tepat sesuai EYD V</span>?';
+      quizQuestionBox.innerHTML = 'Manakah kalimat yang seluruh kata bakunya <span id="quiz-keyword-mark" class="quiz-keyword-mark">tepat sesuai EYD V</span>?';
     }
     const quizKwMark = document.getElementById("quiz-keyword-mark");
 
     const optAText = optA?.querySelector(".quiz-opt-text");
     const optBText = optB?.querySelector(".quiz-opt-text");
     if (optAText) {
-      optAText.innerHTML =
-        'Dokter menulis <span id="pbm0103-qa1" class="sp-ink-word">diagnosa</span> pasien lalu memberi <span id="pbm0103-qa2" class="sp-ink-word">nasehat</span> agar membeli obat di <span id="pbm0103-qa3" class="sp-ink-word">apotik</span>.';
+      optAText.innerHTML = 'Dokter menulis <span id="qa-1" class="sp-ink-word">diagnosa</span> pasien lalu memberi <span id="qa-2" class="sp-ink-word">nasehat</span> agar membeli obat di <span id="qa-3" class="sp-ink-word">apotik</span>.';
     }
     if (optBText) {
-      optBText.innerHTML =
-        'Dokter menulis <span id="pbm0103-qb1" class="sp-ink-word">diagnosis</span> pasien lalu memberi <span id="pbm0103-qb2" class="sp-ink-word">nasihat</span> agar membeli obat di <span id="pbm0103-qb3" class="sp-ink-word">apotek</span>.';
+      optBText.innerHTML = 'Dokter menulis <span id="qb-1" class="sp-ink-word">diagnosis</span> pasien lalu memberi <span id="qb-2" class="sp-ink-word">nasihat</span> agar membeli obat di <span id="qb-3" class="sp-ink-word">apotek</span>.';
     }
 
     const correctOpt = "B";
-    const tOverlayIn = bPrem.start;
-    const tQuestionIn = at("Manakah kalimat", 1, -0.14, "b4_premise");
-    const tOptAIn = at("Opsi A", 1, -0.14, "b4_premise");
-    const tOptBIn = at("Opsi B", 1, -0.14, "b4_premise");
+    const tOverlayIn = b4Prem.start;
+    const tQuestionIn = at("Manakah kalimat", 1, -0.15, "b4_premise");
+    const tOptAIn = at("Opsi A", 1, -0.15, "b4_premise");
+    const tOptBIn = at("Opsi B", 1, -0.15, "b4_premise");
     const tWaitIn = at("Jeda sejenak", 1, -0.12, "b4_cue");
     const countdownStart = qp.start;
     const answerStart = qp.answer_start;
-    const quizEnd = bAnc.start - 0.35;
 
     const ringCirc = 2 * Math.PI * 26;
     if (quizRingProg) gsap.set(quizRingProg, { strokeDasharray: ringCirc, strokeDashoffset: 0 });
@@ -1880,12 +1191,7 @@
     if (optA) {
       optA.hidden = false;
       optA.onclick = () => {
-        if (
-          ctx.state.interactiveQuizEnabled &&
-          !ctx.state.quizAnswered &&
-          ctx.state.currentTime >= tOptAIn &&
-          ctx.state.currentTime < answerStart
-        ) {
+        if (ctx.state.interactiveQuizEnabled && !ctx.state.quizAnswered && ctx.state.currentTime >= tOptAIn && ctx.state.currentTime < answerStart) {
           optA.classList.remove("is-shaking");
           void optA.offsetWidth;
           optA.classList.add("is-shaking");
@@ -1896,161 +1202,127 @@
     if (optB) {
       optB.hidden = false;
       optB.onclick = () => {
-        if (
-          ctx.state.interactiveQuizEnabled &&
-          !ctx.state.quizAnswered &&
-          ctx.state.currentTime >= tOptAIn &&
-          ctx.state.currentTime < answerStart
-        ) {
+        if (ctx.state.interactiveQuizEnabled && !ctx.state.quizAnswered && ctx.state.currentTime >= tOptAIn && ctx.state.currentTime < answerStart) {
           ctx.selectQuizOption("B");
         }
       };
     }
     if (quizSkipBtn) quizSkipBtn.onclick = () => ctx.skipQuiz();
 
-    // Quiz timeline choreography
-    if (quizOverlay) masterTl.to(quizOverlay, { opacity: 1, duration: 0.3 }, tOverlayIn);
-    if (quizPremiseRow) masterTl.to(quizPremiseRow, { opacity: 1, y: 0, duration: 0.35 }, tOverlayIn + 0.08);
-    masterTl.to([qRow1.g, qRow2.g, qRow3.g], { autoAlpha: 1, y: 0, duration: 0.35, stagger: 0.22 }, tOverlayIn + 0.15);
-
-    if (quizQuestionBox) masterTl.to(quizQuestionBox, { opacity: 1, y: 0, duration: 0.35 }, tQuestionIn);
+    masterTl.to(quizOverlay, { opacity: 1, duration: 0.3 }, tOverlayIn);
+    masterTl.to(quizPremiseRow, { opacity: 1, y: 0, duration: 0.36 }, tOverlayIn + 0.15);
+    masterTl.to(quizQuestionBox, { opacity: 1, y: 0, duration: 0.36 }, tQuestionIn);
     if (quizKwMark) {
-      const spKw = span("seluruh katanya baku", 1, "b4_premise");
-      masterTl.to(quizKwMark, { "--mark-progress": 1, duration: Math.max(0.45, spKw.end - spKw.start), ease: "power2.out" }, spKw.start);
+      WK.vocalHighlight(masterTl, quizKwMark, at("seluruh katanya baku", 1, -0.1, "b4_premise"), tOptAIn);
     }
 
-    if (optA) masterTl.to(optA, { opacity: 1, x: 0, duration: 0.38, ease: "power3.out" }, tOptAIn);
-    const qa1 = document.getElementById("pbm0103-qa1");
-    const qa2 = document.getElementById("pbm0103-qa2");
-    const qa3 = document.getElementById("pbm0103-qa3");
-    if (qa1) vocalHighlight(masterTl, qa1, span("diagnosa", 1, "b4_premise").start, span("diagnosa", 1, "b4_premise").end, { tone: "danger", fadeAfter: true });
-    if (qa2) vocalHighlight(masterTl, qa2, span("nasehat", 1, "b4_premise").start, span("nasehat", 1, "b4_premise").end, { tone: "danger", fadeAfter: true });
-    if (qa3) vocalHighlight(masterTl, qa3, span("apotik", 1, "b4_premise").start, span("apotik", 1, "b4_premise").end, { tone: "danger", fadeAfter: true });
+    masterTl.to(optA, { opacity: 1, x: 0, duration: 0.36, ease: "power3.out" }, tOptAIn);
+    WK.vocalHighlight(masterTl, document.getElementById("qa-1"), at("diagnosa", 1, -0.08, "b4_premise"), at("nasehat", 1, -0.1, "b4_premise"), { tone: "danger" });
+    WK.vocalHighlight(masterTl, document.getElementById("qa-2"), at("nasehat", 1, -0.08, "b4_premise"), at("apotik", 1, -0.1, "b4_premise"), { tone: "danger" });
+    WK.vocalHighlight(masterTl, document.getElementById("qa-3"), at("apotik", 1, -0.08, "b4_premise"), tOptBIn, { tone: "danger" });
 
-    if (optB) masterTl.to(optB, { opacity: 1, x: 0, duration: 0.38, ease: "power3.out" }, tOptBIn);
-    const qb1 = document.getElementById("pbm0103-qb1");
-    const qb2 = document.getElementById("pbm0103-qb2");
-    const qb3 = document.getElementById("pbm0103-qb3");
-    if (qb1) vocalHighlight(masterTl, qb1, span("diagnosis", 1, "b4_premise").start, span("diagnosis", 1, "b4_premise").end, { tone: "correct", fadeAfter: true });
-    if (qb2) vocalHighlight(masterTl, qb2, span("nasihat", 1, "b4_premise").start, span("nasihat", 1, "b4_premise").end, { tone: "correct", fadeAfter: true });
-    if (qb3) vocalHighlight(masterTl, qb3, span("apotek", 1, "b4_premise").start, span("apotek", 1, "b4_premise").end, { tone: "correct", fadeAfter: true });
+    masterTl.to(optB, { opacity: 1, x: 0, duration: 0.36, ease: "power3.out" }, tOptBIn);
+    WK.vocalHighlight(masterTl, document.getElementById("qb-1"), at("diagnosis", 1, -0.08, "b4_premise"), at("nasihat", 1, -0.1, "b4_premise"), { tone: "correct" });
+    WK.vocalHighlight(masterTl, document.getElementById("qb-2"), at("nasihat", 1, -0.08, "b4_premise"), at("apotek", 1, -0.1, "b4_premise"), { tone: "correct" });
+    WK.vocalHighlight(masterTl, document.getElementById("qb-3"), at("apotek", 1, -0.08, "b4_premise"), b4Cue.start, { tone: "correct" });
 
-    // Cue & Countdown
-    const tCueStart = at("Perhatikan tiap huruf pembedanya", 1, -0.1, "b4_cue");
-    masterTl.to([qRow1.box, qRow2.box, qRow3.box], { attr: { stroke: "var(--v-accent)" }, duration: 0.3, stagger: 0.25 }, tCueStart);
-    if (quizWaitBar) masterTl.to(quizWaitBar, { opacity: 1, duration: 0.3 }, tWaitIn);
+    LK.spotlightSvgPart(masterTl, quizMedSvg.root, "rx", at("huruf pembedanya", 1, -0.08, "b4_cue"), 1.3);
+    masterTl.to(quizWaitBar, { opacity: 1, duration: 0.3 }, tWaitIn);
     if (quizRingProg) {
-      masterTl.to(quizRingProg, { strokeDashoffset: ringCirc, duration: Math.max(0.5, qp.end - countdownStart), ease: "none" }, countdownStart);
+      masterTl.to(
+        quizRingProg,
+        { strokeDashoffset: ringCirc, duration: Math.max(0.5, answerStart - countdownStart), ease: "none" },
+        countdownStart
+      );
+    }
+    masterTl.to(quizWaitBar, { opacity: 0, duration: 0.2 }, answerStart - 0.12);
+    masterTl.to(quizAnswerBanner, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, answerStart);
+
+    // Reveal sync on left quiz-arena checks + med SVG
+    const tRev1 = at("Kata diagnosis", 1, -0.08, "b4_reveal");
+    LK.focusItem(masterTl, tRev1, qa.checks[0].root, qaRoots);
+    LK.spotlightSvgPart(masterTl, quizMedSvg.root, "board", tRev1, 2.5);
+    WK.writeText(masterTl, qa.checks[0].subWrite, at("akhiran sis", 1, -0.08, "b4_reveal"), {
+      duration: 0.65,
+      text: "diagnosis (-sis utuh) ✓",
+    });
+
+    const tRev2 = at("nasihat", 1, -0.08, "b4_reveal");
+    LK.focusItem(masterTl, tRev2, qa.checks[1].root, qaRoots);
+    LK.spotlightSvgPart(masterTl, quizMedSvg.root, "rx", tRev2, 2.5);
+    WK.writeText(masterTl, qa.checks[1].subWrite, at("huruf i", 1, -0.08, "b4_reveal"), {
+      duration: 0.65,
+      text: "nasihat (vokal i asli) ✓",
+    });
+
+    const tRev3 = at("apotek", 1, -0.08, "b4_reveal");
+    LK.focusItem(masterTl, tRev3, qa.checks[2].root, qaRoots);
+    LK.spotlightSvgPart(masterTl, quizMedSvg.root, "bottle", tRev3, 2.5);
+    WK.writeText(masterTl, qa.checks[2].subWrite, at("huruf e", 1, -0.08, "b4_reveal"), {
+      duration: 0.65,
+      text: "apotek (Belanda apotheek) ✓",
+    });
+
+    LK.spotlightSvgPart(masterTl, quizMedSvg.root, "check", at("apotheek", 1, -0.08, "b4_reveal"), 1.2);
+    LK.resetFocus(masterTl, b4Rev.end - 0.1, qaRoots);
+    masterTl.to(quizOverlay, { opacity: 0, duration: 0.28 }, quizEnd);
+
+    // =========================================================================
+    // STAGE 9: FOCAL CENTER — b4_anchor (b4Anc.start - 0.10 .. null)
+    // =========================================================================
+    const st9Start = b4Anc.start - 0.10;
+    const st9 = LK.createStage(virtualStage, masterTl, {
+      id: "st-anchor",
+      archetype: "focal-center",
+      start: st9Start,
+      end: null,
+    });
+    const anc = LK.focalCenter(st9, {
+      eyebrow: "JANGKAR MEMORI EYD V",
+      eyebrowTone: "correct",
+      title: "3 Rumus Kunci Kata Baku",
+      anchors: [
+        { num: "1", text: "Pertahankan akhiran -sis (analisis, diagnosis)", tone: "accent" },
+        { num: "2", text: "Ubah f ke v sebelum -itas (aktivitas)", tone: "accent" },
+        { num: "3", text: "Kunci vokal asli kata sumber (risiko, karier, apotek)", tone: "correct" },
+      ],
+      replayLabel: "↻ Ulangi Materi",
+    });
+    const ancSvg = makeAnchorCompassSvg();
+    anc.svgSlot.appendChild(ancSvg.root);
+    LK.fitAll(st9);
+
+    const ancRoots = anc.anchors.map((a) => a.root);
+    WK.writeText(masterTl, anc.titleWrite, st9Start + 0.05, { duration: 0.65 });
+    WK.drawSvgStroke(masterTl, ancSvg.shaft, at("rumus kuncinya", 1, -0.08, "b4_anchor"), 0.55);
+
+    const tA1 = at("pertahankan sis", 1, -0.08, "b4_anchor");
+    LK.focusItem(masterTl, tA1, anc.anchors[0].root, ancRoots);
+    LK.spotlightSvgPart(masterTl, ancSvg.root, "shield", tA1, 1.1);
+    WK.writeText(masterTl, anc.anchors[0].textWrite, tA1, { duration: 0.7 });
+
+    const tA2 = at("ubah ef ke vee", 1, -0.08, "b4_anchor");
+    LK.focusItem(masterTl, tA2, anc.anchors[1].root, ancRoots);
+    LK.spotlightSvgPart(masterTl, ancSvg.root, "key", tA2, 1.3);
+    WK.writeText(masterTl, anc.anchors[1].textWrite, tA2, { duration: 0.7 });
+
+    const tA3 = at("kunci vokal asli", 1, -0.08, "b4_anchor");
+    LK.focusItem(masterTl, tA3, anc.anchors[2].root, ancRoots);
+    LK.spotlightSvgPart(masterTl, ancSvg.root, "spark", tA3, 1.4);
+    WK.writeText(masterTl, anc.anchors[2].textWrite, tA3, { duration: 0.8 });
+
+    LK.resetFocus(masterTl, b4Anc.end - 0.1, ancRoots);
+
+    const replayBtn = anc.replayBtn;
+    if (replayBtn) {
+      replayBtn.style.pointerEvents = "none";
+      replayBtn.addEventListener("click", () => {
+        if (typeof ctx.replay === "function") ctx.replay();
+      });
     }
 
-    // Reveal (b4_reveal)
-    if (quizWaitBar) masterTl.to(quizWaitBar, { opacity: 0, duration: 0.22 }, answerStart - 0.05);
-    if (quizAnswerBanner) masterTl.to(quizAnswerBanner, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, answerStart);
-
-    const spRevDiag = span("diagnosis", 1, "b4_reveal");
-    svgPartSpotlight(masterTl, qRow1.g, [qRow2.g, qRow3.g], spRevDiag.start - 0.1, span("nasihat", 1, "b4_reveal").start - 0.15, { tone: "correct" });
-    masterTl.to(qRow1.tAns, { autoAlpha: 1, duration: 0.3 }, spRevDiag.start);
-    masterTl.to(qRow1.box, { attr: { stroke: "var(--v-correct)" }, duration: 0.3 }, spRevDiag.start);
-    if (qb1) vocalHighlight(masterTl, qb1, spRevDiag.start, span("akhiran sis bukan sa", 1, "b4_reveal").end, { tone: "correct", fadeAfter: false });
-
-    const spRevNas = span("nasihat", 1, "b4_reveal");
-    svgPartSpotlight(masterTl, qRow2.g, [qRow1.g, qRow3.g], spRevNas.start - 0.1, span("apotek", 1, "b4_reveal").start - 0.15, { tone: "correct" });
-    masterTl.to(qRow2.tAns, { autoAlpha: 1, duration: 0.3 }, spRevNas.start);
-    masterTl.to(qRow2.box, { attr: { stroke: "var(--v-correct)" }, duration: 0.3 }, spRevNas.start);
-    if (qb2) vocalHighlight(masterTl, qb2, spRevNas.start, span("huruf i bukan e", 1, "b4_reveal").end, { tone: "correct", fadeAfter: false });
-
-    const spRevApo = span("apotek", 1, "b4_reveal");
-    svgPartSpotlight(masterTl, qRow3.g, [qRow1.g, qRow2.g], spRevApo.start - 0.1, span("bahasa Belanda apotheek", 1, "b4_reveal").end + 0.4, { tone: "correct" });
-    masterTl.to(qRow3.tAns, { autoAlpha: 1, duration: 0.3 }, spRevApo.start);
-    masterTl.to(qRow3.box, { attr: { stroke: "var(--v-correct)" }, duration: 0.3 }, spRevApo.start);
-    if (qb3) vocalHighlight(masterTl, qb3, spRevApo.start, span("huruf e bukan i", 1, "b4_reveal").end, { tone: "correct", fadeAfter: false });
-
-    if (quizOverlay) masterTl.to(quizOverlay, { opacity: 0, duration: 0.28 }, quizEnd);
-
     // =========================================================================
-    // STAGE 06: JANGKAR MEMORI & REPLAY (b4_anchor .. totalEnd)
-    // =========================================================================
-    const ancStage = makeStage("pbm0103-stage-06-anchor", bAnc.start - 0.2, null);
-    const ancHead = htmlEl("div", { class: "sp-v10-head" });
-    const ancTitle = htmlEl("h2", { class: "sp-v10-title" }, "Jangkar Memori EYD V");
-    const ancBadge = htmlEl("span", { class: "sp-v10-pill is-correct" }, "RUMUS KUNCI UTBK");
-    ancHead.append(ancTitle, ancBadge);
-    ancStage.appendChild(ancHead);
-
-    writeText(masterTl, ancTitle, at("Ingat rumus kuncinya", 1, -0.1, "b4_anchor"), { duration: 0.9 });
-
-    const ancWrap = htmlEl("div", { class: "sp-v10-anchor-wrap" });
-
-    // Custom Memory Anchor Emblem SVG (#11)
-    const ancArt = htmlEl("div", { class: "v10-card sp-v10-anchor-art" });
-    const embSvg = svgEl("svg", { viewBox: "0 0 320 320", "aria-hidden": "true" });
-    const embOuter = svgEl("circle", { cx: 160, cy: 160, r: 126, fill: "var(--v-surface-alt)", stroke: "var(--v-accent)", "stroke-width": 2.5, "stroke-dasharray": "8 6" });
-    const embShield = svgEl("path", {
-      d: "M160 54 L236 86 V154 C236 206 202 246 160 266 C118 246 84 206 84 154 V86 Z",
-      fill: "var(--v-accent-soft)",
-      stroke: "var(--v-accent)",
-      "stroke-width": 3.5,
-      "stroke-linejoin": "round",
-    });
-    const embCheck = svgEl("path", {
-      d: "M126 162 L150 186 L198 132",
-      fill: "none",
-      stroke: "var(--v-correct)",
-      "stroke-width": 8,
-      "stroke-linecap": "round",
-      "stroke-linejoin": "round",
-    });
-    const embTag = svgEl("text", { x: 160, y: 212, "text-anchor": "middle", "font-size": 15.5, "font-weight": 900, fill: "var(--v-ink)" }, "EYD V LOCKED");
-    embSvg.append(embOuter, embShield, embCheck, embTag);
-    ancArt.appendChild(embSvg);
-
-    const ancRules = htmlEl("div", { class: "sp-v10-anchor-rules" });
-    function makeAncRule(num, title, desc) {
-      const r = htmlEl("div", { class: "v10-card sp-v10-anchor-rule" });
-      const pill = htmlEl("span", { class: "sp-v10-pill is-correct" }, num);
-      const t = htmlEl("div", { style: "font-size:21px;font-weight:800;color:var(--v-ink);" }, title);
-      const d = htmlEl("div", { style: "font-size:16.5px;font-weight:600;color:var(--v-muted);" }, desc);
-      r.append(pill, t, d);
-      gsap.set(r, { autoAlpha: 0, x: 18 });
-      ancRules.appendChild(r);
-      return { r, pill, t, d };
-    }
-
-    const ar1 = makeAncRule("01", "Pertahankan akhiran -sis", "analisis, hipotesis, diagnosis — bukan -sa.");
-    const ar2 = makeAncRule("02", "Ubah f ke v sebelum -itas", "aktivitas, produktivitas; serapan lama tetap p (napas).");
-    const ar3 = makeAncRule("03", "Kunci vokal asli kata sumber", "risiko (i), sekadar (a), karier (ie), nasihat (i), apotek (e).");
-
-    const replayBtn = htmlEl("button", { id: "end-replay-btn", class: "sp-v10-replay-btn", type: "button" }, "↻ Putar Ulang Episode");
-    replayBtn.onclick = () => ctx.replay();
-    gsap.set(replayBtn, { autoAlpha: 0, y: 10 });
-    ancRules.appendChild(replayBtn);
-
-    ancWrap.append(ancArt, ancRules);
-    ancStage.appendChild(ancWrap);
-
-    drawSvgStroke(masterTl, embShield, bAnc.start, 0.7);
-    drawSvgStroke(masterTl, embCheck, bAnc.start + 0.45, 0.5);
-    masterTl.to(embOuter, { rotation: 18, transformOrigin: "160px 160px", duration: 2.2, repeat: 3, yoyo: true, ease: "sine.inOut" }, bAnc.start + 0.5);
-
-    const spA1 = span("pertahankan sis", 1, "b4_anchor");
-    masterTl.to(ar1.r, { autoAlpha: 1, x: 0, duration: 0.34, ease: "power3.out" }, spA1.start - 0.12);
-    writeText(masterTl, ar1.t, spA1.start - 0.08, { duration: 0.7 });
-    setCardTone(ar1.r, "correct", spA1.start);
-
-    const spA2 = span("ubah ef ke vee sebelum itas", 1, "b4_anchor");
-    masterTl.to(ar2.r, { autoAlpha: 1, x: 0, duration: 0.34, ease: "power3.out" }, spA2.start - 0.12);
-    writeText(masterTl, ar2.t, spA2.start - 0.08, { duration: 0.85 });
-    setCardTone(ar2.r, "correct", spA2.start);
-
-    const spA3 = span("kunci vokal asli kata sumbernya", 1, "b4_anchor");
-    masterTl.to(ar3.r, { autoAlpha: 1, x: 0, duration: 0.34, ease: "power3.out" }, spA3.start - 0.12);
-    writeText(masterTl, ar3.t, spA3.start - 0.08, { duration: 0.9 });
-    setCardTone(ar3.r, "correct", spA3.start);
-
-    masterTl.to(replayBtn, { autoAlpha: 1, y: 0, duration: 0.35, ease: "power3.out" }, Math.min(bAnc.end - 0.55, spA3.end + 0.1));
-
-    // =========================================================================
-    // INTERACTIVE TICK & QUIZ STATE HOOKS
+    // RUNTIME HOOKS
     // =========================================================================
     function onTick(t) {
       const sel = ctx.state.selectedQuizOption;
@@ -2070,6 +1342,7 @@
         const rem = Math.max(1, Math.ceil((qp.end - t) / (Math.max(0.3, qp.end - qp.start) / 3)));
         quizRingNum.textContent = String(Math.min(3, rem));
       }
+
       if (quizRingWrap && quizWaitHint && quizSkipBtn) {
         if (interactive) {
           quizRingWrap.style.display = "none";
@@ -2098,7 +1371,8 @@
             st.className =
               "quiz-opt-status" +
               (answered && isSel ? (key === correctOpt ? " is-correct" : " is-danger") : isSel ? " is-accent" : "");
-            st.textContent = answered && isSel ? (key === correctOpt ? "✓ Tepat!" : "✕ Salah") : isSel ? "● Pilihanmu" : "";
+            st.textContent =
+              answered && isSel ? (key === correctOpt ? "✓ Tepat!" : "✕ Salah") : isSel ? "● Pilihanmu" : "";
           }
         });
       } else {
@@ -2133,11 +1407,13 @@
               ? "✕ Kurang Tepat — Jawabannya Opsi B"
               : "Kunci: Opsi B";
           quizAnsSub.textContent =
-            "diagnosis (-sis utuh) • nasihat (vokal i asli) • apotek (serapan apotheek → e)";
+            "diagnosis (akhiran -sis) • nasihat (vokal i asli) • apotek (serapan Belanda apotheek)";
         }
       }
 
-      replayBtn.style.pointerEvents = t >= bAnc.start ? "auto" : "none";
+      if (replayBtn) {
+        replayBtn.style.pointerEvents = t >= b4Anc.start ? "auto" : "none";
+      }
     }
 
     return {
@@ -2149,7 +1425,9 @@
         [optA, optB].forEach((el) => el?.classList.remove("is-shaking"));
         onTick(ctx.state.currentTime);
       },
-      autoFit() {},
+      autoFit() {
+        [st1, st2, st3, st4, st5, st6, st7, st8, st9].forEach((s) => LK.fitAll(s));
+      },
     };
   }
 
