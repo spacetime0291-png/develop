@@ -623,8 +623,12 @@
 
     // Branch 1
     const tK1 = at("Kelas satu", 1, -0.12, "b1_sub1");
+    LK.revealItem(masterTl, rMap.branches[0].root, tK1);
+    if (rMap.connectorLines[0]) {
+      LK.revealItem(masterTl, rMap.connectorLines[0], tK1, { y: 0, dur: 0.25 });
+      WK.drawSvgStroke(masterTl, rMap.connectorLines[0], tK1, 0.55);
+    }
     LK.focusItem(masterTl, tK1, rMap.branches[0].root, allBranches);
-    if (rMap.connectorLines[0]) WK.drawSvgStroke(masterTl, rMap.connectorLines[0], tK1, 0.55);
     WK.writeText(masterTl, rMap.branches[0].titleWrite, tK1, { duration: 0.55 });
     WK.writeText(masterTl, rMap.branches[0].ruleWrite, at("bahasa Yunani", 1, -0.12, "b1_sub1"), { duration: 0.85 });
     LK.highlightToken(masterTl, b1Ex.tokens.analisis, at("analisis", 1, -0.06, "b1_sub1"), 1.0, "correct");
@@ -632,8 +636,12 @@
 
     // Branch 2
     const tK2 = at("Kelas dua", 1, -0.12, "b1_sub1");
+    LK.revealItem(masterTl, rMap.branches[1].root, tK2);
+    if (rMap.connectorLines[1]) {
+      LK.revealItem(masterTl, rMap.connectorLines[1], tK2, { y: 0, dur: 0.25 });
+      WK.drawSvgStroke(masterTl, rMap.connectorLines[1], tK2, 0.55);
+    }
     LK.focusItem(masterTl, tK2, rMap.branches[1].root, allBranches);
-    if (rMap.connectorLines[1]) WK.drawSvgStroke(masterTl, rMap.connectorLines[1], tK2, 0.55);
     WK.writeText(masterTl, rMap.branches[1].titleWrite, tK2, { duration: 0.55 });
     WK.writeText(masterTl, rMap.branches[1].ruleWrite, at("berakhiran if", 1, -0.12, "b1_sub1"), { duration: 0.9 });
     LK.highlightToken(masterTl, b2Ex.tokens.aktivitas, at("aktivitas", 1, -0.06, "b1_sub1"), 0.95, "correct");
@@ -643,8 +651,12 @@
 
     // Branch 3
     const tK3 = at("Kelas tiga", 1, -0.12, "b1_sub2");
+    LK.revealItem(masterTl, rMap.branches[2].root, tK3);
+    if (rMap.connectorLines[2]) {
+      LK.revealItem(masterTl, rMap.connectorLines[2], tK3, { y: 0, dur: 0.25 });
+      WK.drawSvgStroke(masterTl, rMap.connectorLines[2], tK3, 0.55);
+    }
     LK.focusItem(masterTl, tK3, rMap.branches[2].root, allBranches);
-    if (rMap.connectorLines[2]) WK.drawSvgStroke(masterTl, rMap.connectorLines[2], tK3, 0.55);
     WK.writeText(masterTl, rMap.branches[2].titleWrite, tK3, { duration: 0.55 });
     WK.writeText(masterTl, rMap.branches[2].ruleWrite, at("vokal jebakan", 1, -0.05, "b1_sub2"), { duration: 0.85 });
     LK.highlightToken(masterTl, b3Ex.tokens.risiko, at("risiko", 1, -0.06, "b1_sub2"), 1.4, "correct");
@@ -653,8 +665,12 @@
 
     // Branch 4
     const tK4 = at("Kelas empat", 1, -0.12, "b1_sub2");
+    LK.revealItem(masterTl, rMap.branches[3].root, tK4);
+    if (rMap.connectorLines[3]) {
+      LK.revealItem(masterTl, rMap.connectorLines[3], tK4, { y: 0, dur: 0.25 });
+      WK.drawSvgStroke(masterTl, rMap.connectorLines[3], tK4, 0.55);
+    }
     LK.focusItem(masterTl, tK4, rMap.branches[3].root, allBranches);
-    if (rMap.connectorLines[3]) WK.drawSvgStroke(masterTl, rMap.connectorLines[3], tK4, 0.55);
     WK.writeText(masterTl, rMap.branches[3].titleWrite, tK4, { duration: 0.55 });
     WK.writeText(masterTl, rMap.branches[3].ruleWrite, at("konsonan serapan", 1, -0.05, "b1_sub2"), { duration: 0.85 });
     LK.highlightToken(masterTl, b4Ex.tokens.izin, at("izin", 1, -0.06, "b1_sub2"), 1.5, "correct");
@@ -714,6 +730,7 @@
     WK.writeText(masterTl, duel.left.bodyWrite, at("pelafalan santai", 1, -0.05, "b1_sub3"), { duration: 0.8 });
 
     const tBaku = at("penulisan baku", 1, -0.1, "b1_sub3");
+    LK.revealItem(masterTl, duel.right.root, tBaku);
     LK.focusItem(masterTl, tBaku, duel.right.root, duelSides);
     LK.spotlightSvgPart(masterTl, divSvg.root, "arrow", tBaku - 0.15, 0.9);
     WK.writeText(masterTl, duel.right.heroWrite, tBaku, { duration: 0.6 });
@@ -804,6 +821,7 @@
 
     // b2_step1: Analisa -> Analisis
     const tS1 = at("Cacat pertama", 1, -0.1, "b2_step1");
+    LK.revealItem(masterTl, wb1.notes[0].root, tS1);
     LK.focusItem(masterTl, tS1, wb1.notes[0].root, wb1Notes);
     masterTl.to(loupe1.root, { opacity: 1, duration: 0.25 }, tS1);
     masterTl.add(LK.pointAt(st4, loupe1.root, wb1.tokens.def1, { offsetY: -18, duration: 0.45 }), tS1);
@@ -816,6 +834,7 @@
 
     // b2_step2: aktifitas -> aktivitas
     const tS2 = at("Cacat kedua", 1, -0.1, "b2_step2");
+    LK.revealItem(masterTl, wb1.notes[1].root, tS2);
     LK.focusItem(masterTl, tS2, wb1.notes[1].root, wb1Notes);
     masterTl.add(LK.pointAt(st4, loupe1.root, wb1.tokens.def2, { offsetY: -18, duration: 0.45 }), tS2);
     LK.highlightToken(masterTl, wb1.tokens.def2, at("aktifitas", 1, -0.05, "b2_step2"), 1.4, "danger");
@@ -827,6 +846,7 @@
 
     // b2_step3: resiko -> risiko
     const tS3 = at("Cacat ketiga", 1, -0.1, "b2_step3");
+    LK.revealItem(masterTl, wb1.notes[2].root, tS3);
     LK.focusItem(masterTl, tS3, wb1.notes[2].root, wb1Notes);
     masterTl.add(LK.pointAt(st4, loupe1.root, wb1.tokens.def3, { offsetY: -18, duration: 0.45 }), tS3);
     LK.highlightToken(masterTl, wb1.tokens.def3, at("resiko", 1, -0.05, "b2_step3"), 1.4, "danger");
@@ -908,6 +928,7 @@
 
     // b3_right1
     const tR1 = at("Kata dasarnya kadar", 1, -0.1, "b3_right1");
+    LK.revealItem(masterTl, cs1.rightRow, tR1);
     LK.focusItem(masterTl, tR1, cs1.rightRow, cs1Rows);
     WK.drawSvgStroke(masterTl, rightSvg1.chk, tR1, 0.55);
     cs1RightToks.tokenList.forEach((tok, idx) => {
@@ -999,6 +1020,7 @@
 
     // b3_right2
     const tR2A = at("Serapan lama", 1, -0.1, "b3_right2");
+    LK.revealItem(masterTl, wb2.notes[0].root, tR2A);
     LK.focusItem(masterTl, tR2A, wb2.notes[0].root, wb2Notes);
     masterTl.add(LK.pointAt(st6, loupe2.root, wb2.tokens.nafas, { offsetY: -18, duration: 0.45 }), tR2A);
     WK.writeText(masterTl, wb2.notes[0].titleWrite, tR2A + 0.05, { duration: 0.5 });
@@ -1006,6 +1028,7 @@
     LK.swapWord(masterTl, wb2.tokens.nafas, "napas", at("napas", 1, -0.06, "b3_right2"), "f → p");
 
     const tR2B = at("serapan Arab", 1, -0.1, "b3_right2");
+    LK.revealItem(masterTl, wb2.notes[1].root, tR2B);
     LK.focusItem(masterTl, tR2B, wb2.notes[1].root, wb2Notes);
     masterTl.add(LK.pointAt(st6, loupe2.root, wb2.tokens.ijin, { offsetY: -18, duration: 0.45 }), tR2B);
     WK.writeText(masterTl, wb2.notes[1].titleWrite, tR2B + 0.05, { duration: 0.5 });
@@ -1297,16 +1320,19 @@
     WK.drawSvgStroke(masterTl, ancSvg.shaft, at("rumus kuncinya", 1, -0.08, "b4_anchor"), 0.55);
 
     const tA1 = at("pertahankan sis", 1, -0.08, "b4_anchor");
+    LK.revealItem(masterTl, anc.anchors[0].root, tA1);
     LK.focusItem(masterTl, tA1, anc.anchors[0].root, ancRoots);
     LK.spotlightSvgPart(masterTl, ancSvg.root, "shield", tA1, 1.1);
     WK.writeText(masterTl, anc.anchors[0].textWrite, tA1, { duration: 0.7 });
 
     const tA2 = at("ubah ef ke vee", 1, -0.08, "b4_anchor");
+    LK.revealItem(masterTl, anc.anchors[1].root, tA2);
     LK.focusItem(masterTl, tA2, anc.anchors[1].root, ancRoots);
     LK.spotlightSvgPart(masterTl, ancSvg.root, "key", tA2, 1.3);
     WK.writeText(masterTl, anc.anchors[1].textWrite, tA2, { duration: 0.7 });
 
     const tA3 = at("kunci vokal asli", 1, -0.08, "b4_anchor");
+    LK.revealItem(masterTl, anc.anchors[2].root, tA3);
     LK.focusItem(masterTl, tA3, anc.anchors[2].root, ancRoots);
     LK.spotlightSvgPart(masterTl, ancSvg.root, "spark", tA3, 1.4);
     WK.writeText(masterTl, anc.anchors[2].textWrite, tA3, { duration: 0.8 });
@@ -1315,8 +1341,35 @@
 
     const replayBtn = anc.replayBtn;
     if (replayBtn) {
+      LK.revealItem(masterTl, replayBtn, tA3 + 0.4);
       replayBtn.style.pointerEvents = "none";
       replayBtn.addEventListener("click", () => {
+        if (typeof ctx.replay === "function") ctx.replay();
+      });
+    }
+
+    // =========================================================================
+    // STAGE 10: SKOLACE END-CARD — Closing Frame (b4_anchor end)
+    // =========================================================================
+    const tEndCard = Math.min(b4Anc.end - 0.6, Math.max(tA3 + 1.5, b4Anc.end - 1.6));
+    const st10 = LK.createStage(virtualStage, masterTl, {
+      id: "st-endcard",
+      archetype: "focal-center",
+      start: tEndCard,
+      end: null,
+    });
+    const endCard = LK.buildEndCard(st10, {
+      brand: "SkolAce",
+      domain: "skolace.my.id",
+      subtitle: "Belajar UTBK Terarah & Interaktif",
+      replayLabel: "↻ Ulangi Materi",
+    });
+    LK.fitAll(st10);
+
+    const endReplayBtn = endCard?.replayBtn;
+    if (endReplayBtn) {
+      endReplayBtn.style.pointerEvents = "none";
+      endReplayBtn.addEventListener("click", () => {
         if (typeof ctx.replay === "function") ctx.replay();
       });
     }
@@ -1412,7 +1465,10 @@
       }
 
       if (replayBtn) {
-        replayBtn.style.pointerEvents = t >= b4Anc.start ? "auto" : "none";
+        replayBtn.style.pointerEvents = t >= tA3 + 0.4 && t < tEndCard ? "auto" : "none";
+      }
+      if (endReplayBtn) {
+        endReplayBtn.style.pointerEvents = t >= tEndCard ? "auto" : "none";
       }
     }
 
@@ -1426,7 +1482,7 @@
         onTick(ctx.state.currentTime);
       },
       autoFit() {
-        [st1, st2, st3, st4, st5, st6, st7, st8, st9].forEach((s) => LK.fitAll(s));
+        [st1, st2, st3, st4, st5, st6, st7, st8, st9, st10].forEach((s) => LK.fitAll(s));
       },
     };
   }

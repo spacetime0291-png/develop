@@ -331,15 +331,16 @@
     if (opts.autoConnectors !== false && !opts.svgContent) {
       const connSvg = svgNode("svg", {
         class: "ly-radial-connectors",
-        viewBox: "0 0 1178 445",
+        viewBox: "0 0 1000 1000",
+        preserveAspectRatio: "none",
         style: "position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;",
         "aria-hidden": "true",
       });
       const paths = [
-        "M 589 222.5 Q 502 162 416 102",
-        "M 589 222.5 Q 676 162 762 102",
-        "M 589 222.5 Q 502 283 416 343",
-        "M 589 222.5 Q 676 283 762 343",
+        "M 500 500 Q 440 320 365 230",
+        "M 500 500 Q 560 320 635 230",
+        "M 500 500 Q 440 680 365 770",
+        "M 500 500 Q 560 680 635 770",
       ];
       paths.forEach((d, idx) => {
         const p = svgNode("path", {
@@ -347,9 +348,11 @@
           class: "ly-dash-flow",
           fill: "none",
           stroke: "var(--v-accent)",
-          "stroke-width": 2.5,
+          "stroke-width": 2.8,
           "stroke-linecap": "round",
+          "vector-effect": "non-scaling-stroke",
           "data-conn-idx": idx,
+          "data-branch": String(idx + 1),
         });
         connSvg.appendChild(p);
         connectorLines.push(p);
@@ -1130,6 +1133,94 @@
     }
   }
 
+  function isRevealedAt(node, tAt) {
+    if (!node || !node.dataset || node.dataset.lyRevealAt === undefined) return true;
+    const rev = Number(node.dataset.lyRevealAt);
+    return !Number.isFinite(rev) || rev <= tAt + 0.05;
+  }
+
+  function revealItem(tl, targetEl, at, opts = {}) {
+    if (!tl) {
+      console.warn("SkolAceLayoutKit.revealItem: timeline null/undefined.");
+      return null;
+    }
+    const node = resolveTargetEl(targetEl, "revealItem");
+    if (!node) return null;
+    const tAt = normTime(at, "revealItem");
+    if (tAt === null) return null;
+
+    const y = Number.isFinite(Number(opts.y)) ? Number(opts.y) : 14;
+    const dur = normDur(opts.dur ?? 0.28, 0.28);
+
+    if (node.dataset) node.dataset.lyRevealAt = String(tAt);
+    gsap.set(node, { autoAlpha: 0, y });
+    tl.set(node, { autoAlpha: 0, y }, 0);
+    tl.to(node, { autoAlpha: 1, y: 0, duration: dur, ease: "power2.out", overwrite: "auto" }, tAt);
+    return node;
+  }
+
+  function buildEndCard(stageEl, opts = {}) {
+    stageEl = resolveTargetEl(stageEl, "buildEndCard");
+    if (!stageEl) return null;
+
+    const brand = opts.brand || "SkolAce";
+    const domain = opts.domain || "skolace.my.id";
+    const subtitle = opts.subtitle || "Belajar UTBK Terarah & Interaktif";
+    const replayLabel = opts.replayLabel || "↻ Ulangi Materi";
+
+    const card = el("div", { class: "ly-end-card" });
+
+    const emblemSlot = el("div", { class: "ly-end-emblem ly-ambient-float" });
+    const crestSvg = svgNode("svg", { viewBox: "0 0 96 96", "aria-hidden": "true" });
+    crestSvg.appendChild(svgNode("polygon", {
+      points: "48,6 84,26 84,70 48,90 12,70 12,26",
+      fill: "var(--v-accent-soft)",
+      stroke: "var(--v-accent)",
+      "stroke-width": 3,
+      "stroke-linejoin": "round",
+    }));
+    crestSvg.appendChild(svgNode("circle", {
+      cx: 48,
+      cy: 48,
+      r: 22,
+      fill: "var(--v-surface)",
+      stroke: "var(--v-accent)",
+      "stroke-width": 2.4,
+    }));
+    crestSvg.appendChild(svgNode("path", {
+      d: "M 36 49 L 44 57 L 61 38",
+      fill: "none",
+      stroke: "var(--v-correct)",
+      "stroke-width": 4.2,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+    }));
+    emblemSlot.appendChild(crestSvg);
+
+    const brandEl = el("h2", { class: "ly-end-brand ly-write-target" }, brand);
+    const domainEl = el("div", { class: "ly-end-domain" }, domain);
+    const subEl = el("p", { class: "ly-end-sub ly-write-target" }, subtitle);
+
+    const replayBtn = el(
+      "button",
+      { type: "button", id: "end-replay-btn", class: "ly-replay-btn ly-interactive" },
+      replayLabel
+    );
+
+    card.append(emblemSlot, brandEl, domainEl, subEl, replayBtn);
+    stageEl.appendChild(card);
+
+    return {
+      root: card,
+      emblemSlot,
+      crestSvg,
+      brandEl,
+      domainEl,
+      subEl,
+      replayBtn,
+    };
+  }
+
   function focusItem(tl, time, activeEl, siblingEls, opts = {}) {
     if (!tl) {
       console.warn("SkolAceLayoutKit.focusItem: timeline null/undefined.");
@@ -1145,10 +1236,10 @@
     const dur = normDur(opts.duration ?? 0.25, 0.25);
 
     tl.set(activeNode, { attr: { "data-focus": "active" } }, tAt);
-    tl.to(activeNode, { opacity: 1, scale, y: -2, duration: dur, ease: "power2.out", overwrite: "auto" }, tAt);
+    tl.to(activeNode, { autoAlpha: 1, opacity: 1, scale, y: -2, duration: dur, ease: "power2.out", overwrite: "auto" }, tAt);
     const sibs = (Array.isArray(siblingEls) ? siblingEls : [])
       .map((s) => (typeof s === "string" ? document.querySelector(s) : s?.root || s))
-      .filter((s) => s instanceof Element && s !== activeNode);
+      .filter((s) => s instanceof Element && s !== activeNode && isRevealedAt(s, tAt));
     if (sibs.length > 0) {
       tl.set(sibs, { attr: { "data-focus": "dim" } }, tAt);
       tl.to(sibs, { opacity: dimOpacity, scale: 1, y: 0, duration: dur, ease: "power2.out", overwrite: "auto" }, tAt);
@@ -1180,7 +1271,7 @@
     }
     const els = allEls
       .map((s) => (typeof s === "string" ? document.querySelector(s) : s?.root || s))
-      .filter((s) => s instanceof Element);
+      .filter((s) => s instanceof Element && isRevealedAt(s, tAt));
     if (els.length === 0) return;
     const dur = normDur(opts.duration ?? 0.25, 0.25);
     tl.set(els, { attr: { "data-focus": "" } }, tAt);
@@ -1238,8 +1329,10 @@
     contrastStack,
     contrastDuel,
     quizArena,
+    buildEndCard,
     renderTokens,
     buildSentence,
+    revealItem,
     highlightToken,
     swapWord,
     spotlightSvgPart,
