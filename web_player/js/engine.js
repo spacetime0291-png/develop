@@ -295,8 +295,15 @@
     const isCustomRegistered = Boolean(
       window.SkolAceCustomLessons && window.SkolAceCustomLessons[subbabId]
     );
+    const hasCompanionSheet =
+      matchedManifestItem &&
+      typeof matchedManifestItem.companion_sheet === "string" &&
+      matchedManifestItem.companion_sheet.trim() !== "" &&
+      matchedManifestItem.companion_sheet.trim().toUpperCase() !== "NONE";
     const skipSceneFetch =
-      rendererOverride !== "v10json" && (Boolean(customScriptPath) || isCustomRegistered);
+      rendererOverride !== "v10json" &&
+      !hasCompanionSheet &&
+      (Boolean(customScriptPath) || isCustomRegistered);
 
     const sceneUrl = `lessons/${subbabId}/scene.json?${cacheBust}`;
     const [timelineResp, sceneResp] = await Promise.all([
@@ -1249,6 +1256,10 @@
       : useDataDriven
       ? window.SkolAceSceneEngine.build(masterTl, sceneData, timeline, ctx) || {}
       : sceneModule.build(masterTl, timeline, ctx) || {};
+    const isMathEpisode =
+      String(timeline.subtes || matchedManifestItem?.subtes || "").toUpperCase() === "PK" ||
+      Boolean(playerShell?.classList.contains("ly-math-quiz-mode"));
+    if (playerShell && !isMathEpisode) playerShell.classList.remove("ly-has-stages");
     masterTl.to({}, { duration: 0.01 }, totalDuration);
     masterTl.progress(0).pause();
 
