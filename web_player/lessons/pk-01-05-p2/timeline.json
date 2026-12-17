@@ -1,0 +1,6553 @@
+{
+  "episode_id": "pk-01-05-p2",
+  "subbab_id": "pk-01-05",
+  "subtes": "PK",
+  "judul_episode": "Persamaan Kuadrat (Bag. 2: Diskriminan, Definit & Letak Akar)",
+  "voice": "Varo",
+  "pacing_profile": "B",
+  "tempo": 0.97,
+  "tempo_filter": "atempo+soxr",
+  "duration_sec": 239.265,
+  "bgm_mixed": false,
+  "align_match_ratio": 1.0,
+  "chapters": [
+    {
+      "babak": 1,
+      "label": "Intuisi & Kerangka",
+      "start": 0.366,
+      "end": 39.703
+    },
+    {
+      "babak": 2,
+      "label": "Worked Example",
+      "start": 41.352,
+      "end": 113.658
+    },
+    {
+      "babak": 3,
+      "label": "Lab Kontras",
+      "start": 115.369,
+      "end": 160.207
+    },
+    {
+      "babak": 4,
+      "label": "Kuis & Jangkar",
+      "start": 161.857,
+      "end": 239.244
+    }
+  ],
+  "modules": {
+    "A": {
+      "start": 0.0,
+      "end": 39.703
+    },
+    "B": {
+      "start": 41.352,
+      "end": 160.207
+    },
+    "C": {
+      "start": 161.857,
+      "end": 239.265
+    }
+  },
+  "quiz_pause": {
+    "start": 198.246,
+    "end": 201.246,
+    "answer_start": 201.246,
+    "duration_sec": 3.0
+  },
+  "blocks": [
+    {
+      "id": "b1_hook",
+      "babak": 1,
+      "role": "hook",
+      "text": "Di bagian pertama kita membedah jumlah dan hasil kali akar lewat Teorema Vieta, sedangkan sekarang kita menguji eksistensi akar real, letaknya terhadap nol, serta syarat ekspresi kuadrat definit.",
+      "start": 0.366,
+      "end": 11.376,
+      "words": [
+        {
+          "word": "Di",
+          "start": 0.366,
+          "end": 0.428
+        },
+        {
+          "word": "bagian",
+          "start": 0.428,
+          "end": 0.737
+        },
+        {
+          "word": "pertama",
+          "start": 0.737,
+          "end": 1.15
+        },
+        {
+          "word": "kita",
+          "start": 1.15,
+          "end": 1.521
+        },
+        {
+          "word": "membedah",
+          "start": 1.521,
+          "end": 1.995
+        },
+        {
+          "word": "jumlah",
+          "start": 1.995,
+          "end": 2.49
+        },
+        {
+          "word": "dan",
+          "start": 2.49,
+          "end": 2.696
+        },
+        {
+          "word": "hasil",
+          "start": 2.696,
+          "end": 3.005
+        },
+        {
+          "word": "kali",
+          "start": 3.005,
+          "end": 3.17
+        },
+        {
+          "word": "akar",
+          "start": 3.17,
+          "end": 3.541
+        },
+        {
+          "word": "lewat",
+          "start": 3.541,
+          "end": 3.809
+        },
+        {
+          "word": "Teorema",
+          "start": 3.933,
+          "end": 4.263
+        },
+        {
+          "word": "Vieta,",
+          "start": 4.263,
+          "end": 4.572
+        },
+        {
+          "word": "sedangkan",
+          "start": 5.273,
+          "end": 5.479
+        },
+        {
+          "word": "sekarang",
+          "start": 5.479,
+          "end": 5.768
+        },
+        {
+          "word": "kita",
+          "start": 5.768,
+          "end": 6.118
+        },
+        {
+          "word": "menguji",
+          "start": 6.118,
+          "end": 6.551
+        },
+        {
+          "word": "eksistensi",
+          "start": 6.551,
+          "end": 7.252
+        },
+        {
+          "word": "akar",
+          "start": 7.252,
+          "end": 7.52
+        },
+        {
+          "word": "real,",
+          "start": 7.52,
+          "end": 7.912
+        },
+        {
+          "word": "letaknya",
+          "start": 8.448,
+          "end": 8.551
+        },
+        {
+          "word": "terhadap",
+          "start": 8.551,
+          "end": 8.881
+        },
+        {
+          "word": "nol,",
+          "start": 8.881,
+          "end": 8.984
+        },
+        {
+          "word": "serta",
+          "start": 9.417,
+          "end": 9.664
+        },
+        {
+          "word": "syarat",
+          "start": 9.664,
+          "end": 9.953
+        },
+        {
+          "word": "ekspresi",
+          "start": 9.953,
+          "end": 10.53
+        },
+        {
+          "word": "kuadrat",
+          "start": 10.613,
+          "end": 10.881
+        },
+        {
+          "word": "definit.",
+          "start": 10.881,
+          "end": 11.376
+        }
+      ]
+    },
+    {
+      "id": "b1_concept",
+      "babak": 1,
+      "role": "subconcept",
+      "text": "Pada rumus kuadrat, diskriminan D sama dengan b kuadrat dikurangi empat a c di dalam tanda akar langsung menentukan eksistensi akar real karena akar bilangan negatif bukan real. Saat D kurang dari nol, kurva tidak menyentuh sumbu eks sehingga selalu positif jika a positif atau selalu negatif jika a negatif. Letak akar terhadap nol dikunci lewat irisan D dan Vieta.",
+      "start": 12.426,
+      "end": 36.053,
+      "words": [
+        {
+          "word": "Pada",
+          "start": 12.426,
+          "end": 12.57
+        },
+        {
+          "word": "rumus",
+          "start": 12.57,
+          "end": 12.817
+        },
+        {
+          "word": "kuadrat,",
+          "start": 12.817,
+          "end": 13.436
+        },
+        {
+          "word": "diskriminan",
+          "start": 13.642,
+          "end": 14.302
+        },
+        {
+          "word": "D",
+          "start": 14.302,
+          "end": 14.817
+        },
+        {
+          "word": "sama",
+          "start": 14.817,
+          "end": 15.271
+        },
+        {
+          "word": "dengan",
+          "start": 15.271,
+          "end": 15.539
+        },
+        {
+          "word": "b",
+          "start": 15.539,
+          "end": 15.786
+        },
+        {
+          "word": "kuadrat",
+          "start": 15.786,
+          "end": 16.24
+        },
+        {
+          "word": "dikurangi",
+          "start": 16.24,
+          "end": 16.714
+        },
+        {
+          "word": "empat",
+          "start": 16.714,
+          "end": 17.065
+        },
+        {
+          "word": "a",
+          "start": 17.126,
+          "end": 17.271
+        },
+        {
+          "word": "c",
+          "start": 17.333,
+          "end": 17.436
+        },
+        {
+          "word": "di",
+          "start": 17.436,
+          "end": 17.663
+        },
+        {
+          "word": "dalam",
+          "start": 17.745,
+          "end": 17.91
+        },
+        {
+          "word": "tanda",
+          "start": 17.91,
+          "end": 18.178
+        },
+        {
+          "word": "akar",
+          "start": 18.178,
+          "end": 18.549
+        },
+        {
+          "word": "langsung",
+          "start": 18.673,
+          "end": 19.147
+        },
+        {
+          "word": "menentukan",
+          "start": 19.147,
+          "end": 19.58
+        },
+        {
+          "word": "eksistensi",
+          "start": 19.58,
+          "end": 20.466
+        },
+        {
+          "word": "akar",
+          "start": 20.528,
+          "end": 20.817
+        },
+        {
+          "word": "real",
+          "start": 20.817,
+          "end": 21.147
+        },
+        {
+          "word": "karena",
+          "start": 21.683,
+          "end": 21.807
+        },
+        {
+          "word": "akar",
+          "start": 21.807,
+          "end": 22.095
+        },
+        {
+          "word": "bilangan",
+          "start": 22.116,
+          "end": 22.363
+        },
+        {
+          "word": "negatif",
+          "start": 22.363,
+          "end": 22.817
+        },
+        {
+          "word": "bukan",
+          "start": 22.817,
+          "end": 23.167
+        },
+        {
+          "word": "real.",
+          "start": 23.167,
+          "end": 23.497
+        },
+        {
+          "word": "Saat",
+          "start": 24.404,
+          "end": 24.631
+        },
+        {
+          "word": "D",
+          "start": 24.672,
+          "end": 24.776
+        },
+        {
+          "word": "kurang",
+          "start": 24.776,
+          "end": 25.085
+        },
+        {
+          "word": "dari",
+          "start": 25.085,
+          "end": 25.25
+        },
+        {
+          "word": "nol,",
+          "start": 25.25,
+          "end": 25.621
+        },
+        {
+          "word": "kurva",
+          "start": 25.909,
+          "end": 26.219
+        },
+        {
+          "word": "tidak",
+          "start": 26.219,
+          "end": 26.507
+        },
+        {
+          "word": "menyentuh",
+          "start": 26.507,
+          "end": 26.817
+        },
+        {
+          "word": "sumbu",
+          "start": 26.817,
+          "end": 27.043
+        },
+        {
+          "word": "eks",
+          "start": 27.043,
+          "end": 27.332
+        },
+        {
+          "word": "sehingga",
+          "start": 27.703,
+          "end": 27.868
+        },
+        {
+          "word": "selalu",
+          "start": 27.868,
+          "end": 28.177
+        },
+        {
+          "word": "positif",
+          "start": 28.177,
+          "end": 28.755
+        },
+        {
+          "word": "jika",
+          "start": 28.92,
+          "end": 29.023
+        },
+        {
+          "word": "a",
+          "start": 29.023,
+          "end": 29.188
+        },
+        {
+          "word": "positif",
+          "start": 29.538,
+          "end": 29.786
+        },
+        {
+          "word": "atau",
+          "start": 29.786,
+          "end": 30.033
+        },
+        {
+          "word": "selalu",
+          "start": 30.198,
+          "end": 30.487
+        },
+        {
+          "word": "negatif",
+          "start": 30.487,
+          "end": 30.92
+        },
+        {
+          "word": "jika",
+          "start": 30.92,
+          "end": 31.311
+        },
+        {
+          "word": "a",
+          "start": 31.311,
+          "end": 31.497
+        },
+        {
+          "word": "negatif.",
+          "start": 31.497,
+          "end": 31.765
+        },
+        {
+          "word": "Letak",
+          "start": 32.961,
+          "end": 33.064
+        },
+        {
+          "word": "akar",
+          "start": 33.064,
+          "end": 33.352
+        },
+        {
+          "word": "terhadap",
+          "start": 33.352,
+          "end": 33.703
+        },
+        {
+          "word": "nol",
+          "start": 33.703,
+          "end": 33.95
+        },
+        {
+          "word": "dikunci",
+          "start": 33.95,
+          "end": 34.445
+        },
+        {
+          "word": "lewat",
+          "start": 34.466,
+          "end": 34.775
+        },
+        {
+          "word": "irisan",
+          "start": 34.94,
+          "end": 35.084
+        },
+        {
+          "word": "D",
+          "start": 35.084,
+          "end": 35.497
+        },
+        {
+          "word": "dan",
+          "start": 35.497,
+          "end": 35.744
+        },
+        {
+          "word": "Vieta.",
+          "start": 35.744,
+          "end": 36.053
+        }
+      ]
+    },
+    {
+      "id": "b1_end",
+      "babak": 1,
+      "role": "chapter_end",
+      "text": "Prinsip ini langsung kita terapkan pada satu contoh inti.",
+      "start": 37.332,
+      "end": 39.703,
+      "words": [
+        {
+          "word": "Prinsip",
+          "start": 37.332,
+          "end": 37.6
+        },
+        {
+          "word": "ini",
+          "start": 37.6,
+          "end": 37.723
+        },
+        {
+          "word": "langsung",
+          "start": 37.723,
+          "end": 38.012
+        },
+        {
+          "word": "kita",
+          "start": 38.012,
+          "end": 38.177
+        },
+        {
+          "word": "terapkan",
+          "start": 38.259,
+          "end": 38.589
+        },
+        {
+          "word": "pada",
+          "start": 38.589,
+          "end": 38.816
+        },
+        {
+          "word": "satu",
+          "start": 38.816,
+          "end": 39.166
+        },
+        {
+          "word": "contoh",
+          "start": 39.166,
+          "end": 39.434
+        },
+        {
+          "word": "inti.",
+          "start": 39.434,
+          "end": 39.703
+        }
+      ]
+    },
+    {
+      "id": "b2_setup",
+      "babak": 2,
+      "role": "setup",
+      "text": "Tentukan batas nilai p agar eks kuadrat dikurangi kurung p ditambah dua eks ditambah p ditambah lima sama dengan nol memiliki dua akar real berbeda yang keduanya positif. Koefisiennya adalah a sama dengan satu, b negatif kurung p ditambah dua, dan c p ditambah lima.",
+      "start": 41.352,
+      "end": 58.795,
+      "words": [
+        {
+          "word": "Tentukan",
+          "start": 41.352,
+          "end": 41.456
+        },
+        {
+          "word": "batas",
+          "start": 41.456,
+          "end": 41.868
+        },
+        {
+          "word": "nilai",
+          "start": 41.95,
+          "end": 42.177
+        },
+        {
+          "word": "p",
+          "start": 42.301,
+          "end": 42.425
+        },
+        {
+          "word": "agar",
+          "start": 42.425,
+          "end": 43.002
+        },
+        {
+          "word": "eks",
+          "start": 43.002,
+          "end": 43.394
+        },
+        {
+          "word": "kuadrat",
+          "start": 43.538,
+          "end": 43.888
+        },
+        {
+          "word": "dikurangi",
+          "start": 43.888,
+          "end": 44.569
+        },
+        {
+          "word": "kurung",
+          "start": 44.569,
+          "end": 45.064
+        },
+        {
+          "word": "p",
+          "start": 45.064,
+          "end": 45.332
+        },
+        {
+          "word": "ditambah",
+          "start": 45.332,
+          "end": 45.723
+        },
+        {
+          "word": "dua",
+          "start": 45.723,
+          "end": 45.909
+        },
+        {
+          "word": "eks",
+          "start": 45.909,
+          "end": 46.362
+        },
+        {
+          "word": "ditambah",
+          "start": 46.754,
+          "end": 47.002
+        },
+        {
+          "word": "p",
+          "start": 47.043,
+          "end": 47.146
+        },
+        {
+          "word": "ditambah",
+          "start": 47.146,
+          "end": 47.496
+        },
+        {
+          "word": "lima",
+          "start": 47.496,
+          "end": 47.764
+        },
+        {
+          "word": "sama",
+          "start": 47.764,
+          "end": 47.868
+        },
+        {
+          "word": "dengan",
+          "start": 47.868,
+          "end": 48.115
+        },
+        {
+          "word": "nol",
+          "start": 48.115,
+          "end": 48.424
+        },
+        {
+          "word": "memiliki",
+          "start": 48.424,
+          "end": 49.146
+        },
+        {
+          "word": "dua",
+          "start": 49.146,
+          "end": 49.455
+        },
+        {
+          "word": "akar",
+          "start": 49.455,
+          "end": 49.806
+        },
+        {
+          "word": "real",
+          "start": 49.888,
+          "end": 49.991
+        },
+        {
+          "word": "berbeda",
+          "start": 49.991,
+          "end": 50.548
+        },
+        {
+          "word": "yang",
+          "start": 50.548,
+          "end": 50.775
+        },
+        {
+          "word": "keduanya",
+          "start": 50.94,
+          "end": 51.187
+        },
+        {
+          "word": "positif.",
+          "start": 51.187,
+          "end": 51.29
+        },
+        {
+          "word": "Koefisiennya",
+          "start": 52.589,
+          "end": 53.125
+        },
+        {
+          "word": "adalah",
+          "start": 53.125,
+          "end": 53.372
+        },
+        {
+          "word": "a",
+          "start": 53.372,
+          "end": 53.805
+        },
+        {
+          "word": "sama",
+          "start": 53.805,
+          "end": 54.053
+        },
+        {
+          "word": "dengan",
+          "start": 54.053,
+          "end": 54.259
+        },
+        {
+          "word": "satu,",
+          "start": 54.259,
+          "end": 54.795
+        },
+        {
+          "word": "b",
+          "start": 55.001,
+          "end": 55.29
+        },
+        {
+          "word": "negatif",
+          "start": 55.455,
+          "end": 55.888
+        },
+        {
+          "word": "kurung",
+          "start": 56.073,
+          "end": 56.238
+        },
+        {
+          "word": "p",
+          "start": 56.238,
+          "end": 56.486
+        },
+        {
+          "word": "ditambah",
+          "start": 56.486,
+          "end": 56.877
+        },
+        {
+          "word": "dua,",
+          "start": 56.877,
+          "end": 57.228
+        },
+        {
+          "word": "dan",
+          "start": 57.516,
+          "end": 57.661
+        },
+        {
+          "word": "c",
+          "start": 57.661,
+          "end": 57.929
+        },
+        {
+          "word": "p",
+          "start": 57.929,
+          "end": 58.259
+        },
+        {
+          "word": "ditambah",
+          "start": 58.259,
+          "end": 58.609
+        },
+        {
+          "word": "lima.",
+          "start": 58.609,
+          "end": 58.795
+        }
+      ]
+    },
+    {
+      "id": "b2_step1",
+      "babak": 2,
+      "role": "step",
+      "text": "Syarat dua akar real berbeda adalah D lebih dari nol, yaitu b kuadrat dikurangi empat a c lebih dari nol. Substitusi koefisien menghasilkan p ditambah dua dikuadratkan dikurangi empat kali satu dikali p ditambah lima lebih dari nol. Penjabarannya menghilangkan suku empat p, menyisakan p kuadrat dikurangi enam belas lebih dari nol. Pemfaktoran p dikurangi empat dikali p ditambah empat menghasilkan p kurang dari negatif empat atau p lebih dari empat.",
+      "start": 59.826,
+      "end": 85.618,
+      "words": [
+        {
+          "word": "Syarat",
+          "start": 59.826,
+          "end": 60.011
+        },
+        {
+          "word": "dua",
+          "start": 60.011,
+          "end": 60.217
+        },
+        {
+          "word": "akar",
+          "start": 60.217,
+          "end": 60.485
+        },
+        {
+          "word": "real",
+          "start": 60.588,
+          "end": 60.619
+        },
+        {
+          "word": "berbeda",
+          "start": 60.619,
+          "end": 61.001
+        },
+        {
+          "word": "adalah",
+          "start": 61.001,
+          "end": 61.248
+        },
+        {
+          "word": "D",
+          "start": 61.248,
+          "end": 61.578
+        },
+        {
+          "word": "lebih",
+          "start": 61.578,
+          "end": 61.784
+        },
+        {
+          "word": "dari",
+          "start": 61.784,
+          "end": 61.949
+        },
+        {
+          "word": "nol,",
+          "start": 61.949,
+          "end": 62.279
+        },
+        {
+          "word": "yaitu",
+          "start": 62.65,
+          "end": 62.856
+        },
+        {
+          "word": "b",
+          "start": 62.959,
+          "end": 63.083
+        },
+        {
+          "word": "kuadrat",
+          "start": 63.083,
+          "end": 63.537
+        },
+        {
+          "word": "dikurangi",
+          "start": 63.949,
+          "end": 64.052
+        },
+        {
+          "word": "empat",
+          "start": 64.052,
+          "end": 64.423
+        },
+        {
+          "word": "a",
+          "start": 64.629,
+          "end": 64.733
+        },
+        {
+          "word": "c",
+          "start": 64.733,
+          "end": 64.815
+        },
+        {
+          "word": "lebih",
+          "start": 64.815,
+          "end": 65.104
+        },
+        {
+          "word": "dari",
+          "start": 65.104,
+          "end": 65.289
+        },
+        {
+          "word": "nol.",
+          "start": 65.289,
+          "end": 65.392
+        },
+        {
+          "word": "Substitusi",
+          "start": 66.382,
+          "end": 66.732
+        },
+        {
+          "word": "koefisien",
+          "start": 66.794,
+          "end": 67.248
+        },
+        {
+          "word": "menghasilkan",
+          "start": 67.248,
+          "end": 67.805
+        },
+        {
+          "word": "p",
+          "start": 67.805,
+          "end": 68.176
+        },
+        {
+          "word": "ditambah",
+          "start": 68.176,
+          "end": 68.588
+        },
+        {
+          "word": "dua",
+          "start": 68.588,
+          "end": 68.794
+        },
+        {
+          "word": "dikuadratkan",
+          "start": 68.794,
+          "end": 69.557
+        },
+        {
+          "word": "dikurangi",
+          "start": 69.557,
+          "end": 70.155
+        },
+        {
+          "word": "empat",
+          "start": 70.155,
+          "end": 70.526
+        },
+        {
+          "word": "kali",
+          "start": 70.588,
+          "end": 70.691
+        },
+        {
+          "word": "satu",
+          "start": 70.691,
+          "end": 71.062
+        },
+        {
+          "word": "dikali",
+          "start": 71.062,
+          "end": 71.413
+        },
+        {
+          "word": "p",
+          "start": 71.557,
+          "end": 71.66
+        },
+        {
+          "word": "ditambah",
+          "start": 71.66,
+          "end": 72.031
+        },
+        {
+          "word": "lima",
+          "start": 72.031,
+          "end": 72.279
+        },
+        {
+          "word": "lebih",
+          "start": 72.279,
+          "end": 72.443
+        },
+        {
+          "word": "dari",
+          "start": 72.443,
+          "end": 72.588
+        },
+        {
+          "word": "nol.",
+          "start": 72.588,
+          "end": 72.876
+        },
+        {
+          "word": "Penjabarannya",
+          "start": 73.557,
+          "end": 74.031
+        },
+        {
+          "word": "menghilangkan",
+          "start": 74.031,
+          "end": 74.629
+        },
+        {
+          "word": "suku",
+          "start": 74.629,
+          "end": 74.876
+        },
+        {
+          "word": "empat",
+          "start": 74.876,
+          "end": 75.227
+        },
+        {
+          "word": "p,",
+          "start": 75.227,
+          "end": 75.742
+        },
+        {
+          "word": "menyisakan",
+          "start": 75.742,
+          "end": 76.134
+        },
+        {
+          "word": "p",
+          "start": 76.134,
+          "end": 76.485
+        },
+        {
+          "word": "kuadrat",
+          "start": 76.485,
+          "end": 76.917
+        },
+        {
+          "word": "dikurangi",
+          "start": 77.309,
+          "end": 77.412
+        },
+        {
+          "word": "enam",
+          "start": 77.412,
+          "end": 77.639
+        },
+        {
+          "word": "belas",
+          "start": 77.639,
+          "end": 77.866
+        },
+        {
+          "word": "lebih",
+          "start": 77.99,
+          "end": 78.093
+        },
+        {
+          "word": "dari",
+          "start": 78.093,
+          "end": 78.278
+        },
+        {
+          "word": "nol.",
+          "start": 78.278,
+          "end": 78.505
+        },
+        {
+          "word": "Pemfaktoran",
+          "start": 79.288,
+          "end": 79.742
+        },
+        {
+          "word": "p",
+          "start": 79.742,
+          "end": 80.051
+        },
+        {
+          "word": "dikurangi",
+          "start": 80.051,
+          "end": 80.526
+        },
+        {
+          "word": "empat",
+          "start": 80.526,
+          "end": 81.0
+        },
+        {
+          "word": "dikali",
+          "start": 81.0,
+          "end": 81.412
+        },
+        {
+          "word": "p",
+          "start": 81.536,
+          "end": 81.639
+        },
+        {
+          "word": "ditambah",
+          "start": 81.639,
+          "end": 81.989
+        },
+        {
+          "word": "empat",
+          "start": 81.989,
+          "end": 82.34
+        },
+        {
+          "word": "menghasilkan",
+          "start": 82.876,
+          "end": 83.0
+        },
+        {
+          "word": "p",
+          "start": 83.0,
+          "end": 83.247
+        },
+        {
+          "word": "kurang",
+          "start": 83.247,
+          "end": 83.639
+        },
+        {
+          "word": "dari",
+          "start": 83.639,
+          "end": 83.783
+        },
+        {
+          "word": "negatif",
+          "start": 83.783,
+          "end": 84.134
+        },
+        {
+          "word": "empat",
+          "start": 84.381,
+          "end": 84.608
+        },
+        {
+          "word": "atau",
+          "start": 84.608,
+          "end": 84.876
+        },
+        {
+          "word": "p",
+          "start": 85.041,
+          "end": 85.144
+        },
+        {
+          "word": "lebih",
+          "start": 85.144,
+          "end": 85.371
+        },
+        {
+          "word": "dari",
+          "start": 85.371,
+          "end": 85.515
+        },
+        {
+          "word": "empat.",
+          "start": 85.515,
+          "end": 85.618
+        }
+      ]
+    },
+    {
+      "id": "b2_step2",
+      "babak": 2,
+      "role": "step",
+      "text": "Agar kedua akar positif, jumlah negatif b dibagi a memberi p ditambah dua lebih dari nol sehingga p lebih dari negatif dua. Hasil kali c dibagi a memberi p ditambah lima lebih dari nol sehingga p lebih dari negatif lima. Irisan ketiga syarat pada garis bilangan menyisakan p lebih dari empat.",
+      "start": 86.855,
+      "end": 103.308,
+      "words": [
+        {
+          "word": "Agar",
+          "start": 86.855,
+          "end": 86.917
+        },
+        {
+          "word": "kedua",
+          "start": 86.917,
+          "end": 87.164
+        },
+        {
+          "word": "akar",
+          "start": 87.164,
+          "end": 87.391
+        },
+        {
+          "word": "positif,",
+          "start": 87.391,
+          "end": 88.01
+        },
+        {
+          "word": "jumlah",
+          "start": 88.195,
+          "end": 88.443
+        },
+        {
+          "word": "negatif",
+          "start": 88.443,
+          "end": 88.979
+        },
+        {
+          "word": "b",
+          "start": 89.102,
+          "end": 89.205
+        },
+        {
+          "word": "dibagi",
+          "start": 89.205,
+          "end": 89.556
+        },
+        {
+          "word": "a",
+          "start": 89.742,
+          "end": 89.865
+        },
+        {
+          "word": "memberi",
+          "start": 89.865,
+          "end": 90.546
+        },
+        {
+          "word": "p",
+          "start": 90.669,
+          "end": 90.772
+        },
+        {
+          "word": "ditambah",
+          "start": 90.772,
+          "end": 91.185
+        },
+        {
+          "word": "dua",
+          "start": 91.185,
+          "end": 91.35
+        },
+        {
+          "word": "lebih",
+          "start": 91.35,
+          "end": 91.576
+        },
+        {
+          "word": "dari",
+          "start": 91.576,
+          "end": 91.721
+        },
+        {
+          "word": "nol",
+          "start": 91.721,
+          "end": 92.113
+        },
+        {
+          "word": "sehingga",
+          "start": 92.113,
+          "end": 92.484
+        },
+        {
+          "word": "p",
+          "start": 92.484,
+          "end": 92.731
+        },
+        {
+          "word": "lebih",
+          "start": 92.731,
+          "end": 92.999
+        },
+        {
+          "word": "dari",
+          "start": 92.999,
+          "end": 93.205
+        },
+        {
+          "word": "negatif",
+          "start": 93.205,
+          "end": 93.556
+        },
+        {
+          "word": "dua.",
+          "start": 93.556,
+          "end": 93.865
+        },
+        {
+          "word": "Hasil",
+          "start": 94.566,
+          "end": 94.69
+        },
+        {
+          "word": "kali",
+          "start": 94.69,
+          "end": 94.875
+        },
+        {
+          "word": "c",
+          "start": 94.875,
+          "end": 95.164
+        },
+        {
+          "word": "dibagi",
+          "start": 95.164,
+          "end": 95.494
+        },
+        {
+          "word": "a",
+          "start": 95.617,
+          "end": 95.721
+        },
+        {
+          "word": "memberi",
+          "start": 95.721,
+          "end": 96.339
+        },
+        {
+          "word": "p",
+          "start": 96.401,
+          "end": 96.504
+        },
+        {
+          "word": "ditambah",
+          "start": 96.504,
+          "end": 96.875
+        },
+        {
+          "word": "lima",
+          "start": 96.875,
+          "end": 97.123
+        },
+        {
+          "word": "lebih",
+          "start": 97.123,
+          "end": 97.267
+        },
+        {
+          "word": "dari",
+          "start": 97.267,
+          "end": 97.432
+        },
+        {
+          "word": "nol",
+          "start": 97.432,
+          "end": 97.762
+        },
+        {
+          "word": "sehingga",
+          "start": 97.762,
+          "end": 98.195
+        },
+        {
+          "word": "p",
+          "start": 98.195,
+          "end": 98.38
+        },
+        {
+          "word": "lebih",
+          "start": 98.38,
+          "end": 98.628
+        },
+        {
+          "word": "dari",
+          "start": 98.628,
+          "end": 98.813
+        },
+        {
+          "word": "negatif",
+          "start": 98.916,
+          "end": 99.143
+        },
+        {
+          "word": "lima.",
+          "start": 99.143,
+          "end": 99.71
+        },
+        {
+          "word": "Irisan",
+          "start": 100.277,
+          "end": 100.483
+        },
+        {
+          "word": "ketiga",
+          "start": 100.483,
+          "end": 100.71
+        },
+        {
+          "word": "syarat",
+          "start": 100.71,
+          "end": 100.978
+        },
+        {
+          "word": "pada",
+          "start": 100.978,
+          "end": 101.205
+        },
+        {
+          "word": "garis",
+          "start": 101.205,
+          "end": 101.411
+        },
+        {
+          "word": "bilangan",
+          "start": 101.493,
+          "end": 101.72
+        },
+        {
+          "word": "menyisakan",
+          "start": 101.72,
+          "end": 102.256
+        },
+        {
+          "word": "p",
+          "start": 102.586,
+          "end": 102.689
+        },
+        {
+          "word": "lebih",
+          "start": 102.689,
+          "end": 103.019
+        },
+        {
+          "word": "dari",
+          "start": 103.019,
+          "end": 103.205
+        },
+        {
+          "word": "empat.",
+          "start": 103.205,
+          "end": 103.308
+        }
+      ]
+    },
+    {
+      "id": "b2_end",
+      "babak": 2,
+      "role": "chapter_end",
+      "text": "Uji p sama dengan lima memberi eks kuadrat dikurangi tujuh eks ditambah sepuluh sama dengan nol, berakar dua dan lima yang positif. Batas p lebih dari empat terverifikasi.",
+      "start": 104.607,
+      "end": 113.658,
+      "words": [
+        {
+          "word": "Uji",
+          "start": 104.607,
+          "end": 104.73
+        },
+        {
+          "word": "p",
+          "start": 104.73,
+          "end": 104.895
+        },
+        {
+          "word": "sama",
+          "start": 104.895,
+          "end": 105.04
+        },
+        {
+          "word": "dengan",
+          "start": 105.04,
+          "end": 105.225
+        },
+        {
+          "word": "lima",
+          "start": 105.225,
+          "end": 105.638
+        },
+        {
+          "word": "memberi",
+          "start": 105.638,
+          "end": 106.05
+        },
+        {
+          "word": "eks",
+          "start": 106.132,
+          "end": 106.277
+        },
+        {
+          "word": "kuadrat",
+          "start": 106.4,
+          "end": 106.751
+        },
+        {
+          "word": "dikurangi",
+          "start": 106.751,
+          "end": 107.266
+        },
+        {
+          "word": "tujuh",
+          "start": 107.266,
+          "end": 107.637
+        },
+        {
+          "word": "eks",
+          "start": 107.72,
+          "end": 107.947
+        },
+        {
+          "word": "ditambah",
+          "start": 108.153,
+          "end": 108.38
+        },
+        {
+          "word": "sepuluh",
+          "start": 108.38,
+          "end": 108.751
+        },
+        {
+          "word": "sama",
+          "start": 108.751,
+          "end": 108.854
+        },
+        {
+          "word": "dengan",
+          "start": 108.854,
+          "end": 109.101
+        },
+        {
+          "word": "nol,",
+          "start": 109.101,
+          "end": 109.431
+        },
+        {
+          "word": "berakar",
+          "start": 109.864,
+          "end": 110.215
+        },
+        {
+          "word": "dua",
+          "start": 110.215,
+          "end": 110.503
+        },
+        {
+          "word": "dan",
+          "start": 110.503,
+          "end": 110.771
+        },
+        {
+          "word": "lima",
+          "start": 110.771,
+          "end": 111.101
+        },
+        {
+          "word": "yang",
+          "start": 111.101,
+          "end": 111.184
+        },
+        {
+          "word": "positif.",
+          "start": 111.184,
+          "end": 111.41
+        },
+        {
+          "word": "Batas",
+          "start": 112.256,
+          "end": 112.544
+        },
+        {
+          "word": "p",
+          "start": 112.544,
+          "end": 112.792
+        },
+        {
+          "word": "lebih",
+          "start": 112.792,
+          "end": 113.019
+        },
+        {
+          "word": "dari",
+          "start": 113.019,
+          "end": 113.184
+        },
+        {
+          "word": "empat",
+          "start": 113.184,
+          "end": 113.555
+        },
+        {
+          "word": "terverifikasi.",
+          "start": 113.555,
+          "end": 113.658
+        }
+      ]
+    },
+    {
+      "id": "b3_wrong",
+      "babak": 3,
+      "role": "wrong_example",
+      "text": "Perhatikan jebakan pada soal tentukan batas a agar a eks kuadrat ditambah dua eks ditambah a lebih dari nol untuk semua eks real. Siswa sering hanya menghitung D kurang dari nol, yaitu empat dikurangi empat a kuadrat kurang dari nol, lalu menjawab a kurang dari negatif satu atau a lebih dari satu. Akibatnya a negatif dua ikut lolos padahal kurvanya selalu negatif.",
+      "start": 115.369,
+      "end": 136.538,
+      "words": [
+        {
+          "word": "Perhatikan",
+          "start": 115.369,
+          "end": 115.596
+        },
+        {
+          "word": "jebakan",
+          "start": 115.596,
+          "end": 115.905
+        },
+        {
+          "word": "pada",
+          "start": 115.905,
+          "end": 116.132
+        },
+        {
+          "word": "soal",
+          "start": 116.132,
+          "end": 116.544
+        },
+        {
+          "word": "tentukan",
+          "start": 116.544,
+          "end": 116.977
+        },
+        {
+          "word": "batas",
+          "start": 116.977,
+          "end": 117.451
+        },
+        {
+          "word": "a",
+          "start": 117.534,
+          "end": 117.699
+        },
+        {
+          "word": "agar",
+          "start": 117.699,
+          "end": 118.09
+        },
+        {
+          "word": "a",
+          "start": 118.09,
+          "end": 118.255
+        },
+        {
+          "word": "eks",
+          "start": 118.255,
+          "end": 118.482
+        },
+        {
+          "word": "kuadrat",
+          "start": 118.585,
+          "end": 118.915
+        },
+        {
+          "word": "ditambah",
+          "start": 118.915,
+          "end": 119.451
+        },
+        {
+          "word": "dua",
+          "start": 119.451,
+          "end": 119.678
+        },
+        {
+          "word": "eks",
+          "start": 119.678,
+          "end": 120.049
+        },
+        {
+          "word": "ditambah",
+          "start": 120.255,
+          "end": 120.503
+        },
+        {
+          "word": "a",
+          "start": 120.565,
+          "end": 120.688
+        },
+        {
+          "word": "lebih",
+          "start": 120.688,
+          "end": 120.998
+        },
+        {
+          "word": "dari",
+          "start": 120.998,
+          "end": 121.204
+        },
+        {
+          "word": "nol",
+          "start": 121.204,
+          "end": 121.472
+        },
+        {
+          "word": "untuk",
+          "start": 121.472,
+          "end": 121.698
+        },
+        {
+          "word": "semua",
+          "start": 121.843,
+          "end": 122.008
+        },
+        {
+          "word": "eks",
+          "start": 122.008,
+          "end": 122.338
+        },
+        {
+          "word": "real.",
+          "start": 122.338,
+          "end": 123.008
+        },
+        {
+          "word": "Siswa",
+          "start": 123.508,
+          "end": 123.631
+        },
+        {
+          "word": "sering",
+          "start": 123.631,
+          "end": 123.858
+        },
+        {
+          "word": "hanya",
+          "start": 123.858,
+          "end": 124.023
+        },
+        {
+          "word": "menghitung",
+          "start": 124.023,
+          "end": 124.353
+        },
+        {
+          "word": "D",
+          "start": 124.353,
+          "end": 124.662
+        },
+        {
+          "word": "kurang",
+          "start": 124.662,
+          "end": 124.972
+        },
+        {
+          "word": "dari",
+          "start": 124.972,
+          "end": 125.136
+        },
+        {
+          "word": "nol,",
+          "start": 125.136,
+          "end": 125.487
+        },
+        {
+          "word": "yaitu",
+          "start": 125.755,
+          "end": 125.961
+        },
+        {
+          "word": "empat",
+          "start": 125.961,
+          "end": 126.374
+        },
+        {
+          "word": "dikurangi",
+          "start": 126.642,
+          "end": 126.786
+        },
+        {
+          "word": "empat",
+          "start": 126.786,
+          "end": 127.095
+        },
+        {
+          "word": "a",
+          "start": 127.095,
+          "end": 127.281
+        },
+        {
+          "word": "kuadrat",
+          "start": 127.322,
+          "end": 127.611
+        },
+        {
+          "word": "kurang",
+          "start": 127.611,
+          "end": 127.961
+        },
+        {
+          "word": "dari",
+          "start": 127.961,
+          "end": 128.147
+        },
+        {
+          "word": "nol,",
+          "start": 128.147,
+          "end": 128.456
+        },
+        {
+          "word": "lalu",
+          "start": 128.806,
+          "end": 128.951
+        },
+        {
+          "word": "menjawab",
+          "start": 128.951,
+          "end": 129.363
+        },
+        {
+          "word": "a",
+          "start": 129.363,
+          "end": 129.61
+        },
+        {
+          "word": "kurang",
+          "start": 129.61,
+          "end": 129.92
+        },
+        {
+          "word": "dari",
+          "start": 129.92,
+          "end": 130.085
+        },
+        {
+          "word": "negatif",
+          "start": 130.085,
+          "end": 130.373
+        },
+        {
+          "word": "satu",
+          "start": 130.497,
+          "end": 130.724
+        },
+        {
+          "word": "atau",
+          "start": 130.724,
+          "end": 131.074
+        },
+        {
+          "word": "a",
+          "start": 131.219,
+          "end": 131.322
+        },
+        {
+          "word": "lebih",
+          "start": 131.322,
+          "end": 131.59
+        },
+        {
+          "word": "dari",
+          "start": 131.59,
+          "end": 131.734
+        },
+        {
+          "word": "satu.",
+          "start": 131.734,
+          "end": 131.858
+        },
+        {
+          "word": "Akibatnya",
+          "start": 132.889,
+          "end": 133.26
+        },
+        {
+          "word": "a",
+          "start": 133.26,
+          "end": 133.734
+        },
+        {
+          "word": "negatif",
+          "start": 133.734,
+          "end": 134.064
+        },
+        {
+          "word": "dua",
+          "start": 134.146,
+          "end": 134.27
+        },
+        {
+          "word": "ikut",
+          "start": 134.27,
+          "end": 134.497
+        },
+        {
+          "word": "lolos",
+          "start": 134.538,
+          "end": 134.909
+        },
+        {
+          "word": "padahal",
+          "start": 135.177,
+          "end": 135.342
+        },
+        {
+          "word": "kurvanya",
+          "start": 135.342,
+          "end": 135.796
+        },
+        {
+          "word": "selalu",
+          "start": 135.796,
+          "end": 136.27
+        },
+        {
+          "word": "negatif.",
+          "start": 136.27,
+          "end": 136.538
+        }
+      ]
+    },
+    {
+      "id": "b3_right",
+      "babak": 3,
+      "role": "right_example",
+      "text": "Untuk syarat DEFINIT positif, wajib iriskan D kurang dari nol dengan parabola terbuka ke atas yaitu a lebih dari nol. Irisan keduanya mengunci batas yang benar, yaitu a lebih dari satu.",
+      "start": 137.589,
+      "end": 149.692,
+      "words": [
+        {
+          "word": "Untuk",
+          "start": 137.589,
+          "end": 137.692
+        },
+        {
+          "word": "syarat",
+          "start": 137.713,
+          "end": 137.981
+        },
+        {
+          "word": "DEFINIT",
+          "start": 137.981,
+          "end": 138.414
+        },
+        {
+          "word": "positif,",
+          "start": 138.414,
+          "end": 138.971
+        },
+        {
+          "word": "wajib",
+          "start": 139.424,
+          "end": 139.899
+        },
+        {
+          "word": "iriskan",
+          "start": 139.96,
+          "end": 140.414
+        },
+        {
+          "word": "D",
+          "start": 140.414,
+          "end": 140.847
+        },
+        {
+          "word": "kurang",
+          "start": 140.847,
+          "end": 141.259
+        },
+        {
+          "word": "dari",
+          "start": 141.259,
+          "end": 141.424
+        },
+        {
+          "word": "nol",
+          "start": 141.507,
+          "end": 141.816
+        },
+        {
+          "word": "dengan",
+          "start": 141.816,
+          "end": 142.187
+        },
+        {
+          "word": "parabola",
+          "start": 142.187,
+          "end": 142.764
+        },
+        {
+          "word": "terbuka",
+          "start": 142.764,
+          "end": 143.156
+        },
+        {
+          "word": "ke",
+          "start": 143.156,
+          "end": 143.3
+        },
+        {
+          "word": "atas",
+          "start": 143.61,
+          "end": 143.754
+        },
+        {
+          "word": "yaitu",
+          "start": 144.166,
+          "end": 144.434
+        },
+        {
+          "word": "a",
+          "start": 144.434,
+          "end": 144.682
+        },
+        {
+          "word": "lebih",
+          "start": 144.682,
+          "end": 145.012
+        },
+        {
+          "word": "dari",
+          "start": 145.012,
+          "end": 145.238
+        },
+        {
+          "word": "nol.",
+          "start": 145.238,
+          "end": 145.548
+        },
+        {
+          "word": "Irisan",
+          "start": 146.311,
+          "end": 146.62
+        },
+        {
+          "word": "keduanya",
+          "start": 146.62,
+          "end": 147.032
+        },
+        {
+          "word": "mengunci",
+          "start": 147.032,
+          "end": 147.486
+        },
+        {
+          "word": "batas",
+          "start": 147.486,
+          "end": 147.774
+        },
+        {
+          "word": "yang",
+          "start": 147.774,
+          "end": 147.877
+        },
+        {
+          "word": "benar,",
+          "start": 147.877,
+          "end": 148.228
+        },
+        {
+          "word": "yaitu",
+          "start": 148.475,
+          "end": 148.743
+        },
+        {
+          "word": "a",
+          "start": 148.785,
+          "end": 149.011
+        },
+        {
+          "word": "lebih",
+          "start": 149.011,
+          "end": 149.341
+        },
+        {
+          "word": "dari",
+          "start": 149.341,
+          "end": 149.547
+        },
+        {
+          "word": "satu.",
+          "start": 149.547,
+          "end": 149.692
+        }
+      ]
+    },
+    {
+      "id": "b3_end",
+      "babak": 3,
+      "role": "chapter_end",
+      "text": "Setiap bertemu syarat selalu positif atau selalu negatif, langsung tulis dua syarat di baris pertama, yaitu D kurang dari nol dan cek TANDA a.",
+      "start": 150.929,
+      "end": 160.207,
+      "words": [
+        {
+          "word": "Setiap",
+          "start": 150.929,
+          "end": 151.114
+        },
+        {
+          "word": "bertemu",
+          "start": 151.341,
+          "end": 151.444
+        },
+        {
+          "word": "syarat",
+          "start": 151.444,
+          "end": 151.774
+        },
+        {
+          "word": "selalu",
+          "start": 151.774,
+          "end": 152.475
+        },
+        {
+          "word": "positif",
+          "start": 152.475,
+          "end": 153.094
+        },
+        {
+          "word": "atau",
+          "start": 153.156,
+          "end": 153.3
+        },
+        {
+          "word": "selalu",
+          "start": 153.3,
+          "end": 153.836
+        },
+        {
+          "word": "negatif,",
+          "start": 153.836,
+          "end": 154.289
+        },
+        {
+          "word": "langsung",
+          "start": 154.661,
+          "end": 155.155
+        },
+        {
+          "word": "tulis",
+          "start": 155.155,
+          "end": 155.465
+        },
+        {
+          "word": "dua",
+          "start": 155.465,
+          "end": 155.65
+        },
+        {
+          "word": "syarat",
+          "start": 155.65,
+          "end": 155.939
+        },
+        {
+          "word": "di",
+          "start": 155.939,
+          "end": 156.124
+        },
+        {
+          "word": "baris",
+          "start": 156.124,
+          "end": 156.269
+        },
+        {
+          "word": "pertama,",
+          "start": 156.269,
+          "end": 156.702
+        },
+        {
+          "word": "yaitu",
+          "start": 157.114,
+          "end": 157.361
+        },
+        {
+          "word": "D",
+          "start": 157.465,
+          "end": 157.65
+        },
+        {
+          "word": "kurang",
+          "start": 157.65,
+          "end": 158.042
+        },
+        {
+          "word": "dari",
+          "start": 158.042,
+          "end": 158.227
+        },
+        {
+          "word": "nol",
+          "start": 158.227,
+          "end": 158.681
+        },
+        {
+          "word": "dan",
+          "start": 158.681,
+          "end": 158.99
+        },
+        {
+          "word": "cek",
+          "start": 158.99,
+          "end": 159.464
+        },
+        {
+          "word": "TANDA",
+          "start": 159.588,
+          "end": 159.918
+        },
+        {
+          "word": "a.",
+          "start": 159.918,
+          "end": 160.207
+        }
+      ]
+    },
+    {
+      "id": "b4_premise",
+      "babak": 4,
+      "role": "quiz_premise",
+      "text": "Dengan p dan q bilangan real, apakah eks kuadrat ditambah p eks ditambah q sama dengan nol memiliki dua akar real berbeda? Putuskan apakah pernyataan satu dan dua berikut cukup. Pernyataan satu, q kurang dari nol. Pernyataan dua, p lebih dari dua dan q kurang dari atau sama dengan satu.",
+      "start": 161.857,
+      "end": 180.268,
+      "words": [
+        {
+          "word": "Dengan",
+          "start": 161.857,
+          "end": 162.104
+        },
+        {
+          "word": "p",
+          "start": 162.104,
+          "end": 162.393
+        },
+        {
+          "word": "dan",
+          "start": 162.393,
+          "end": 162.619
+        },
+        {
+          "word": "q",
+          "start": 162.619,
+          "end": 162.908
+        },
+        {
+          "word": "bilangan",
+          "start": 162.908,
+          "end": 163.217
+        },
+        {
+          "word": "real,",
+          "start": 163.217,
+          "end": 163.774
+        },
+        {
+          "word": "apakah",
+          "start": 164.207,
+          "end": 164.434
+        },
+        {
+          "word": "eks",
+          "start": 164.434,
+          "end": 164.929
+        },
+        {
+          "word": "kuadrat",
+          "start": 165.052,
+          "end": 165.382
+        },
+        {
+          "word": "ditambah",
+          "start": 165.382,
+          "end": 165.815
+        },
+        {
+          "word": "p",
+          "start": 165.815,
+          "end": 165.98
+        },
+        {
+          "word": "eks",
+          "start": 165.98,
+          "end": 166.227
+        },
+        {
+          "word": "ditambah",
+          "start": 166.475,
+          "end": 166.722
+        },
+        {
+          "word": "q",
+          "start": 166.784,
+          "end": 166.887
+        },
+        {
+          "word": "sama",
+          "start": 166.887,
+          "end": 167.073
+        },
+        {
+          "word": "dengan",
+          "start": 167.073,
+          "end": 167.3
+        },
+        {
+          "word": "nol",
+          "start": 167.3,
+          "end": 167.712
+        },
+        {
+          "word": "memiliki",
+          "start": 168.062,
+          "end": 168.166
+        },
+        {
+          "word": "dua",
+          "start": 168.166,
+          "end": 168.454
+        },
+        {
+          "word": "akar",
+          "start": 168.454,
+          "end": 168.805
+        },
+        {
+          "word": "real",
+          "start": 168.805,
+          "end": 168.949
+        },
+        {
+          "word": "berbeda?",
+          "start": 168.949,
+          "end": 169.444
+        },
+        {
+          "word": "Putuskan",
+          "start": 170.145,
+          "end": 170.475
+        },
+        {
+          "word": "apakah",
+          "start": 170.475,
+          "end": 171.073
+        },
+        {
+          "word": "pernyataan",
+          "start": 171.073,
+          "end": 171.526
+        },
+        {
+          "word": "satu",
+          "start": 171.65,
+          "end": 171.815
+        },
+        {
+          "word": "dan",
+          "start": 171.815,
+          "end": 171.98
+        },
+        {
+          "word": "dua",
+          "start": 171.98,
+          "end": 172.207
+        },
+        {
+          "word": "berikut",
+          "start": 172.207,
+          "end": 172.495
+        },
+        {
+          "word": "cukup.",
+          "start": 172.495,
+          "end": 172.763
+        },
+        {
+          "word": "Pernyataan",
+          "start": 173.794,
+          "end": 173.918
+        },
+        {
+          "word": "satu,",
+          "start": 173.918,
+          "end": 174.31
+        },
+        {
+          "word": "q",
+          "start": 174.784,
+          "end": 174.815
+        },
+        {
+          "word": "kurang",
+          "start": 174.815,
+          "end": 175.217
+        },
+        {
+          "word": "dari",
+          "start": 175.217,
+          "end": 175.402
+        },
+        {
+          "word": "nol.",
+          "start": 175.402,
+          "end": 175.691
+        },
+        {
+          "word": "Pernyataan",
+          "start": 176.474,
+          "end": 176.742
+        },
+        {
+          "word": "dua,",
+          "start": 176.742,
+          "end": 177.093
+        },
+        {
+          "word": "p",
+          "start": 177.34,
+          "end": 177.402
+        },
+        {
+          "word": "lebih",
+          "start": 177.402,
+          "end": 177.691
+        },
+        {
+          "word": "dari",
+          "start": 177.691,
+          "end": 177.938
+        },
+        {
+          "word": "dua",
+          "start": 177.938,
+          "end": 178.247
+        },
+        {
+          "word": "dan",
+          "start": 178.247,
+          "end": 178.536
+        },
+        {
+          "word": "q",
+          "start": 178.536,
+          "end": 178.845
+        },
+        {
+          "word": "kurang",
+          "start": 179.01,
+          "end": 179.237
+        },
+        {
+          "word": "dari",
+          "start": 179.237,
+          "end": 179.464
+        },
+        {
+          "word": "atau",
+          "start": 179.464,
+          "end": 179.691
+        },
+        {
+          "word": "sama",
+          "start": 179.691,
+          "end": 179.917
+        },
+        {
+          "word": "dengan",
+          "start": 179.917,
+          "end": 180.124
+        },
+        {
+          "word": "satu.",
+          "start": 180.124,
+          "end": 180.268
+        }
+      ]
+    },
+    {
+      "id": "b4_options",
+      "babak": 4,
+      "role": "quiz_option",
+      "text": "Opsi A: pernyataan satu saja cukup. Opsi B: pernyataan dua saja cukup. Opsi C: keduanya bersama-sama cukup. Opsi D: pernyataan satu saja cukup atau pernyataan dua saja cukup. Opsi E: keduanya tidak cukup.",
+      "start": 181.505,
+      "end": 194.576,
+      "words": [
+        {
+          "word": "Opsi",
+          "start": 181.505,
+          "end": 181.649
+        },
+        {
+          "word": "A:",
+          "start": 181.649,
+          "end": 181.897
+        },
+        {
+          "word": "pernyataan",
+          "start": 182.268,
+          "end": 182.598
+        },
+        {
+          "word": "satu",
+          "start": 182.598,
+          "end": 182.824
+        },
+        {
+          "word": "saja",
+          "start": 182.886,
+          "end": 183.031
+        },
+        {
+          "word": "cukup.",
+          "start": 183.031,
+          "end": 183.257
+        },
+        {
+          "word": "Opsi",
+          "start": 184.02,
+          "end": 184.226
+        },
+        {
+          "word": "B:",
+          "start": 184.226,
+          "end": 184.495
+        },
+        {
+          "word": "pernyataan",
+          "start": 184.68,
+          "end": 185.01
+        },
+        {
+          "word": "dua",
+          "start": 185.01,
+          "end": 185.196
+        },
+        {
+          "word": "saja",
+          "start": 185.196,
+          "end": 185.422
+        },
+        {
+          "word": "cukup.",
+          "start": 185.422,
+          "end": 185.567
+        },
+        {
+          "word": "Opsi",
+          "start": 186.494,
+          "end": 186.68
+        },
+        {
+          "word": "C:",
+          "start": 186.68,
+          "end": 186.927
+        },
+        {
+          "word": "keduanya",
+          "start": 187.072,
+          "end": 187.402
+        },
+        {
+          "word": "bersama-sama",
+          "start": 187.402,
+          "end": 188.061
+        },
+        {
+          "word": "cukup.",
+          "start": 188.061,
+          "end": 188.164
+        },
+        {
+          "word": "Opsi",
+          "start": 189.216,
+          "end": 189.34
+        },
+        {
+          "word": "D:",
+          "start": 189.34,
+          "end": 189.587
+        },
+        {
+          "word": "pernyataan",
+          "start": 189.814,
+          "end": 190.102
+        },
+        {
+          "word": "satu",
+          "start": 190.102,
+          "end": 190.37
+        },
+        {
+          "word": "saja",
+          "start": 190.474,
+          "end": 190.577
+        },
+        {
+          "word": "cukup",
+          "start": 190.577,
+          "end": 190.989
+        },
+        {
+          "word": "atau",
+          "start": 191.071,
+          "end": 191.216
+        },
+        {
+          "word": "pernyataan",
+          "start": 191.216,
+          "end": 191.752
+        },
+        {
+          "word": "dua",
+          "start": 191.752,
+          "end": 191.896
+        },
+        {
+          "word": "saja",
+          "start": 191.896,
+          "end": 192.144
+        },
+        {
+          "word": "cukup.",
+          "start": 192.144,
+          "end": 192.247
+        },
+        {
+          "word": "Opsi",
+          "start": 193.133,
+          "end": 193.401
+        },
+        {
+          "word": "E:",
+          "start": 193.401,
+          "end": 193.587
+        },
+        {
+          "word": "keduanya",
+          "start": 193.731,
+          "end": 194.04
+        },
+        {
+          "word": "tidak",
+          "start": 194.04,
+          "end": 194.473
+        },
+        {
+          "word": "cukup.",
+          "start": 194.473,
+          "end": 194.576
+        }
+      ]
+    },
+    {
+      "id": "b4_cue",
+      "babak": 4,
+      "role": "quiz_pause_cue",
+      "text": "Jeda sejenak, lalu tentukan jawabanmu di layar sekarang.",
+      "start": 195.607,
+      "end": 198.246,
+      "words": [
+        {
+          "word": "Jeda",
+          "start": 195.607,
+          "end": 195.772
+        },
+        {
+          "word": "sejenak,",
+          "start": 195.772,
+          "end": 196.453
+        },
+        {
+          "word": "lalu",
+          "start": 196.473,
+          "end": 196.597
+        },
+        {
+          "word": "tentukan",
+          "start": 196.597,
+          "end": 196.927
+        },
+        {
+          "word": "jawabanmu",
+          "start": 196.927,
+          "end": 197.463
+        },
+        {
+          "word": "di",
+          "start": 197.463,
+          "end": 197.566
+        },
+        {
+          "word": "layar",
+          "start": 197.566,
+          "end": 197.834
+        },
+        {
+          "word": "sekarang.",
+          "start": 197.834,
+          "end": 198.246
+        }
+      ]
+    },
+    {
+      "id": "b4_reveal",
+      "babak": 4,
+      "role": "quiz_reveal",
+      "text": "Jawabannya adalah opsi D karena masing-masing pernyataan saja cukup. Syarat dua akar real berbeda adalah D sama dengan p kuadrat dikurangi empat q lebih dari nol. Dari pernyataan satu, p kuadrat tidak pernah negatif dan negatif empat q pasti positif, sehingga D pasti positif. Dari pernyataan dua, p kuadrat lebih dari empat dan negatif empat q minimal negatif empat, sehingga selisihnya pasti lebih dari nol.",
+      "start": 201.246,
+      "end": 228.399,
+      "words": [
+        {
+          "word": "Jawabannya",
+          "start": 201.246,
+          "end": 201.679
+        },
+        {
+          "word": "adalah",
+          "start": 201.679,
+          "end": 201.968
+        },
+        {
+          "word": "opsi",
+          "start": 201.968,
+          "end": 202.524
+        },
+        {
+          "word": "D",
+          "start": 202.628,
+          "end": 202.792
+        },
+        {
+          "word": "karena",
+          "start": 202.792,
+          "end": 203.329
+        },
+        {
+          "word": "masing-masing",
+          "start": 203.329,
+          "end": 203.823
+        },
+        {
+          "word": "pernyataan",
+          "start": 203.865,
+          "end": 204.339
+        },
+        {
+          "word": "saja",
+          "start": 204.339,
+          "end": 204.566
+        },
+        {
+          "word": "cukup.",
+          "start": 204.566,
+          "end": 204.999
+        },
+        {
+          "word": "Syarat",
+          "start": 206.153,
+          "end": 206.318
+        },
+        {
+          "word": "dua",
+          "start": 206.318,
+          "end": 206.586
+        },
+        {
+          "word": "akar",
+          "start": 206.586,
+          "end": 206.916
+        },
+        {
+          "word": "real",
+          "start": 206.916,
+          "end": 207.04
+        },
+        {
+          "word": "berbeda",
+          "start": 207.04,
+          "end": 207.555
+        },
+        {
+          "word": "adalah",
+          "start": 207.555,
+          "end": 207.864
+        },
+        {
+          "word": "D",
+          "start": 207.864,
+          "end": 208.235
+        },
+        {
+          "word": "sama",
+          "start": 208.235,
+          "end": 208.483
+        },
+        {
+          "word": "dengan",
+          "start": 208.483,
+          "end": 208.792
+        },
+        {
+          "word": "p",
+          "start": 208.792,
+          "end": 209.06
+        },
+        {
+          "word": "kuadrat",
+          "start": 209.06,
+          "end": 209.473
+        },
+        {
+          "word": "dikurangi",
+          "start": 209.473,
+          "end": 209.988
+        },
+        {
+          "word": "empat",
+          "start": 209.988,
+          "end": 210.565
+        },
+        {
+          "word": "q",
+          "start": 210.627,
+          "end": 210.73
+        },
+        {
+          "word": "lebih",
+          "start": 210.73,
+          "end": 211.266
+        },
+        {
+          "word": "dari",
+          "start": 211.266,
+          "end": 211.596
+        },
+        {
+          "word": "nol.",
+          "start": 211.596,
+          "end": 211.947
+        },
+        {
+          "word": "Dari",
+          "start": 212.771,
+          "end": 212.833
+        },
+        {
+          "word": "pernyataan",
+          "start": 212.833,
+          "end": 213.225
+        },
+        {
+          "word": "satu,",
+          "start": 213.225,
+          "end": 213.617
+        },
+        {
+          "word": "p",
+          "start": 213.988,
+          "end": 214.019
+        },
+        {
+          "word": "kuadrat",
+          "start": 214.019,
+          "end": 214.338
+        },
+        {
+          "word": "tidak",
+          "start": 214.338,
+          "end": 214.586
+        },
+        {
+          "word": "pernah",
+          "start": 214.586,
+          "end": 214.771
+        },
+        {
+          "word": "negatif",
+          "start": 214.771,
+          "end": 215.204
+        },
+        {
+          "word": "dan",
+          "start": 215.637,
+          "end": 215.74
+        },
+        {
+          "word": "negatif",
+          "start": 215.74,
+          "end": 216.153
+        },
+        {
+          "word": "empat",
+          "start": 216.317,
+          "end": 216.441
+        },
+        {
+          "word": "q",
+          "start": 216.441,
+          "end": 216.647
+        },
+        {
+          "word": "pasti",
+          "start": 216.647,
+          "end": 217.018
+        },
+        {
+          "word": "positif,",
+          "start": 217.018,
+          "end": 217.328
+        },
+        {
+          "word": "sehingga",
+          "start": 218.07,
+          "end": 218.338
+        },
+        {
+          "word": "D",
+          "start": 218.338,
+          "end": 218.627
+        },
+        {
+          "word": "pasti",
+          "start": 218.627,
+          "end": 219.039
+        },
+        {
+          "word": "positif.",
+          "start": 219.039,
+          "end": 219.41
+        },
+        {
+          "word": "Dari",
+          "start": 220.523,
+          "end": 220.627
+        },
+        {
+          "word": "pernyataan",
+          "start": 220.627,
+          "end": 221.039
+        },
+        {
+          "word": "dua,",
+          "start": 221.039,
+          "end": 221.389
+        },
+        {
+          "word": "p",
+          "start": 221.637,
+          "end": 221.678
+        },
+        {
+          "word": "kuadrat",
+          "start": 221.678,
+          "end": 222.09
+        },
+        {
+          "word": "lebih",
+          "start": 222.09,
+          "end": 222.482
+        },
+        {
+          "word": "dari",
+          "start": 222.482,
+          "end": 222.709
+        },
+        {
+          "word": "empat",
+          "start": 222.709,
+          "end": 223.142
+        },
+        {
+          "word": "dan",
+          "start": 223.492,
+          "end": 223.595
+        },
+        {
+          "word": "negatif",
+          "start": 223.595,
+          "end": 224.008
+        },
+        {
+          "word": "empat",
+          "start": 224.008,
+          "end": 224.296
+        },
+        {
+          "word": "q",
+          "start": 224.4,
+          "end": 224.503
+        },
+        {
+          "word": "minimal",
+          "start": 224.503,
+          "end": 224.915
+        },
+        {
+          "word": "negatif",
+          "start": 224.915,
+          "end": 225.492
+        },
+        {
+          "word": "empat,",
+          "start": 225.492,
+          "end": 225.822
+        },
+        {
+          "word": "sehingga",
+          "start": 226.317,
+          "end": 226.564
+        },
+        {
+          "word": "selisihnya",
+          "start": 226.606,
+          "end": 227.1
+        },
+        {
+          "word": "pasti",
+          "start": 227.1,
+          "end": 227.595
+        },
+        {
+          "word": "lebih",
+          "start": 227.595,
+          "end": 227.884
+        },
+        {
+          "word": "dari",
+          "start": 227.884,
+          "end": 228.069
+        },
+        {
+          "word": "nol.",
+          "start": 228.069,
+          "end": 228.399
+        }
+      ]
+    },
+    {
+      "id": "b4_anchor",
+      "babak": 4,
+      "role": "memory_anchor",
+      "text": "Dua akar real berbeda butuh D lebih dari nol, kuadrat bilangan real tidak pernah negatif, cukup q negatif atau batas p kuadrat mengalahkan empat q.",
+      "start": 229.616,
+      "end": 239.244,
+      "words": [
+        {
+          "word": "Dua",
+          "start": 229.616,
+          "end": 229.657
+        },
+        {
+          "word": "akar",
+          "start": 229.657,
+          "end": 229.966
+        },
+        {
+          "word": "real",
+          "start": 229.966,
+          "end": 230.069
+        },
+        {
+          "word": "berbeda",
+          "start": 230.069,
+          "end": 230.544
+        },
+        {
+          "word": "butuh",
+          "start": 230.544,
+          "end": 230.997
+        },
+        {
+          "word": "D",
+          "start": 230.997,
+          "end": 231.348
+        },
+        {
+          "word": "lebih",
+          "start": 231.348,
+          "end": 231.616
+        },
+        {
+          "word": "dari",
+          "start": 231.616,
+          "end": 231.801
+        },
+        {
+          "word": "nol,",
+          "start": 231.801,
+          "end": 232.152
+        },
+        {
+          "word": "kuadrat",
+          "start": 232.832,
+          "end": 233.1
+        },
+        {
+          "word": "bilangan",
+          "start": 233.1,
+          "end": 233.389
+        },
+        {
+          "word": "real",
+          "start": 233.389,
+          "end": 233.739
+        },
+        {
+          "word": "tidak",
+          "start": 233.739,
+          "end": 234.11
+        },
+        {
+          "word": "pernah",
+          "start": 234.213,
+          "end": 234.358
+        },
+        {
+          "word": "negatif,",
+          "start": 234.358,
+          "end": 234.626
+        },
+        {
+          "word": "cukup",
+          "start": 235.492,
+          "end": 235.78
+        },
+        {
+          "word": "q",
+          "start": 235.883,
+          "end": 235.987
+        },
+        {
+          "word": "negatif",
+          "start": 235.987,
+          "end": 236.502
+        },
+        {
+          "word": "atau",
+          "start": 236.667,
+          "end": 236.77
+        },
+        {
+          "word": "batas",
+          "start": 236.77,
+          "end": 237.182
+        },
+        {
+          "word": "p",
+          "start": 237.306,
+          "end": 237.409
+        },
+        {
+          "word": "kuadrat",
+          "start": 237.409,
+          "end": 237.821
+        },
+        {
+          "word": "mengalahkan",
+          "start": 237.863,
+          "end": 238.564
+        },
+        {
+          "word": "empat",
+          "start": 238.564,
+          "end": 238.976
+        },
+        {
+          "word": "q.",
+          "start": 238.976,
+          "end": 239.244
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "idx": 0,
+      "babak": 1,
+      "role": "hook",
+      "module": "A",
+      "text": "Di bagian pertama kita membedah jumlah dan hasil kali akar lewat Teorema Vieta, sedangkan sekarang kita menguji eksistensi akar real, letaknya terhadap nol, serta syarat ekspresi kuadrat definit.",
+      "start": 0.366,
+      "end": 11.376,
+      "words": [
+        {
+          "word": "Di",
+          "start": 0.366,
+          "end": 0.428
+        },
+        {
+          "word": "bagian",
+          "start": 0.428,
+          "end": 0.737
+        },
+        {
+          "word": "pertama",
+          "start": 0.737,
+          "end": 1.15
+        },
+        {
+          "word": "kita",
+          "start": 1.15,
+          "end": 1.521
+        },
+        {
+          "word": "membedah",
+          "start": 1.521,
+          "end": 1.995
+        },
+        {
+          "word": "jumlah",
+          "start": 1.995,
+          "end": 2.49
+        },
+        {
+          "word": "dan",
+          "start": 2.49,
+          "end": 2.696
+        },
+        {
+          "word": "hasil",
+          "start": 2.696,
+          "end": 3.005
+        },
+        {
+          "word": "kali",
+          "start": 3.005,
+          "end": 3.17
+        },
+        {
+          "word": "akar",
+          "start": 3.17,
+          "end": 3.541
+        },
+        {
+          "word": "lewat",
+          "start": 3.541,
+          "end": 3.809
+        },
+        {
+          "word": "Teorema",
+          "start": 3.933,
+          "end": 4.263
+        },
+        {
+          "word": "Vieta,",
+          "start": 4.263,
+          "end": 4.572
+        },
+        {
+          "word": "sedangkan",
+          "start": 5.273,
+          "end": 5.479
+        },
+        {
+          "word": "sekarang",
+          "start": 5.479,
+          "end": 5.768
+        },
+        {
+          "word": "kita",
+          "start": 5.768,
+          "end": 6.118
+        },
+        {
+          "word": "menguji",
+          "start": 6.118,
+          "end": 6.551
+        },
+        {
+          "word": "eksistensi",
+          "start": 6.551,
+          "end": 7.252
+        },
+        {
+          "word": "akar",
+          "start": 7.252,
+          "end": 7.52
+        },
+        {
+          "word": "real,",
+          "start": 7.52,
+          "end": 7.912
+        },
+        {
+          "word": "letaknya",
+          "start": 8.448,
+          "end": 8.551
+        },
+        {
+          "word": "terhadap",
+          "start": 8.551,
+          "end": 8.881
+        },
+        {
+          "word": "nol,",
+          "start": 8.881,
+          "end": 8.984
+        },
+        {
+          "word": "serta",
+          "start": 9.417,
+          "end": 9.664
+        },
+        {
+          "word": "syarat",
+          "start": 9.664,
+          "end": 9.953
+        },
+        {
+          "word": "ekspresi",
+          "start": 9.953,
+          "end": 10.53
+        },
+        {
+          "word": "kuadrat",
+          "start": 10.613,
+          "end": 10.881
+        },
+        {
+          "word": "definit.",
+          "start": 10.881,
+          "end": 11.376
+        }
+      ]
+    },
+    {
+      "idx": 1,
+      "babak": 1,
+      "role": "subconcept",
+      "module": "A",
+      "text": "Pada rumus kuadrat, diskriminan D sama dengan b kuadrat dikurangi empat a c di dalam tanda akar langsung menentukan eksistensi akar real karena akar bilangan negatif bukan real.",
+      "start": 12.426,
+      "end": 23.497,
+      "words": [
+        {
+          "word": "Pada",
+          "start": 12.426,
+          "end": 12.57
+        },
+        {
+          "word": "rumus",
+          "start": 12.57,
+          "end": 12.817
+        },
+        {
+          "word": "kuadrat,",
+          "start": 12.817,
+          "end": 13.436
+        },
+        {
+          "word": "diskriminan",
+          "start": 13.642,
+          "end": 14.302
+        },
+        {
+          "word": "D",
+          "start": 14.302,
+          "end": 14.817
+        },
+        {
+          "word": "sama",
+          "start": 14.817,
+          "end": 15.271
+        },
+        {
+          "word": "dengan",
+          "start": 15.271,
+          "end": 15.539
+        },
+        {
+          "word": "b",
+          "start": 15.539,
+          "end": 15.786
+        },
+        {
+          "word": "kuadrat",
+          "start": 15.786,
+          "end": 16.24
+        },
+        {
+          "word": "dikurangi",
+          "start": 16.24,
+          "end": 16.714
+        },
+        {
+          "word": "empat",
+          "start": 16.714,
+          "end": 17.065
+        },
+        {
+          "word": "a",
+          "start": 17.126,
+          "end": 17.271
+        },
+        {
+          "word": "c",
+          "start": 17.333,
+          "end": 17.436
+        },
+        {
+          "word": "di",
+          "start": 17.436,
+          "end": 17.663
+        },
+        {
+          "word": "dalam",
+          "start": 17.745,
+          "end": 17.91
+        },
+        {
+          "word": "tanda",
+          "start": 17.91,
+          "end": 18.178
+        },
+        {
+          "word": "akar",
+          "start": 18.178,
+          "end": 18.549
+        },
+        {
+          "word": "langsung",
+          "start": 18.673,
+          "end": 19.147
+        },
+        {
+          "word": "menentukan",
+          "start": 19.147,
+          "end": 19.58
+        },
+        {
+          "word": "eksistensi",
+          "start": 19.58,
+          "end": 20.466
+        },
+        {
+          "word": "akar",
+          "start": 20.528,
+          "end": 20.817
+        },
+        {
+          "word": "real",
+          "start": 20.817,
+          "end": 21.147
+        },
+        {
+          "word": "karena",
+          "start": 21.683,
+          "end": 21.807
+        },
+        {
+          "word": "akar",
+          "start": 21.807,
+          "end": 22.095
+        },
+        {
+          "word": "bilangan",
+          "start": 22.116,
+          "end": 22.363
+        },
+        {
+          "word": "negatif",
+          "start": 22.363,
+          "end": 22.817
+        },
+        {
+          "word": "bukan",
+          "start": 22.817,
+          "end": 23.167
+        },
+        {
+          "word": "real.",
+          "start": 23.167,
+          "end": 23.497
+        }
+      ]
+    },
+    {
+      "idx": 2,
+      "babak": 1,
+      "role": "subconcept",
+      "module": "A",
+      "text": "Saat D kurang dari nol, kurva tidak menyentuh sumbu eks sehingga selalu positif jika a positif atau selalu negatif jika a negatif.",
+      "start": 24.404,
+      "end": 31.765,
+      "words": [
+        {
+          "word": "Saat",
+          "start": 24.404,
+          "end": 24.631
+        },
+        {
+          "word": "D",
+          "start": 24.672,
+          "end": 24.776
+        },
+        {
+          "word": "kurang",
+          "start": 24.776,
+          "end": 25.085
+        },
+        {
+          "word": "dari",
+          "start": 25.085,
+          "end": 25.25
+        },
+        {
+          "word": "nol,",
+          "start": 25.25,
+          "end": 25.621
+        },
+        {
+          "word": "kurva",
+          "start": 25.909,
+          "end": 26.219
+        },
+        {
+          "word": "tidak",
+          "start": 26.219,
+          "end": 26.507
+        },
+        {
+          "word": "menyentuh",
+          "start": 26.507,
+          "end": 26.817
+        },
+        {
+          "word": "sumbu",
+          "start": 26.817,
+          "end": 27.043
+        },
+        {
+          "word": "eks",
+          "start": 27.043,
+          "end": 27.332
+        },
+        {
+          "word": "sehingga",
+          "start": 27.703,
+          "end": 27.868
+        },
+        {
+          "word": "selalu",
+          "start": 27.868,
+          "end": 28.177
+        },
+        {
+          "word": "positif",
+          "start": 28.177,
+          "end": 28.755
+        },
+        {
+          "word": "jika",
+          "start": 28.92,
+          "end": 29.023
+        },
+        {
+          "word": "a",
+          "start": 29.023,
+          "end": 29.188
+        },
+        {
+          "word": "positif",
+          "start": 29.538,
+          "end": 29.786
+        },
+        {
+          "word": "atau",
+          "start": 29.786,
+          "end": 30.033
+        },
+        {
+          "word": "selalu",
+          "start": 30.198,
+          "end": 30.487
+        },
+        {
+          "word": "negatif",
+          "start": 30.487,
+          "end": 30.92
+        },
+        {
+          "word": "jika",
+          "start": 30.92,
+          "end": 31.311
+        },
+        {
+          "word": "a",
+          "start": 31.311,
+          "end": 31.497
+        },
+        {
+          "word": "negatif.",
+          "start": 31.497,
+          "end": 31.765
+        }
+      ]
+    },
+    {
+      "idx": 3,
+      "babak": 1,
+      "role": "subconcept",
+      "module": "A",
+      "text": "Letak akar terhadap nol dikunci lewat irisan D dan Vieta.",
+      "start": 32.961,
+      "end": 36.053,
+      "words": [
+        {
+          "word": "Letak",
+          "start": 32.961,
+          "end": 33.064
+        },
+        {
+          "word": "akar",
+          "start": 33.064,
+          "end": 33.352
+        },
+        {
+          "word": "terhadap",
+          "start": 33.352,
+          "end": 33.703
+        },
+        {
+          "word": "nol",
+          "start": 33.703,
+          "end": 33.95
+        },
+        {
+          "word": "dikunci",
+          "start": 33.95,
+          "end": 34.445
+        },
+        {
+          "word": "lewat",
+          "start": 34.466,
+          "end": 34.775
+        },
+        {
+          "word": "irisan",
+          "start": 34.94,
+          "end": 35.084
+        },
+        {
+          "word": "D",
+          "start": 35.084,
+          "end": 35.497
+        },
+        {
+          "word": "dan",
+          "start": 35.497,
+          "end": 35.744
+        },
+        {
+          "word": "Vieta.",
+          "start": 35.744,
+          "end": 36.053
+        }
+      ]
+    },
+    {
+      "idx": 4,
+      "babak": 1,
+      "role": "chapter_end",
+      "module": "A",
+      "text": "Prinsip ini langsung kita terapkan pada satu contoh inti.",
+      "start": 37.332,
+      "end": 39.703,
+      "words": [
+        {
+          "word": "Prinsip",
+          "start": 37.332,
+          "end": 37.6
+        },
+        {
+          "word": "ini",
+          "start": 37.6,
+          "end": 37.723
+        },
+        {
+          "word": "langsung",
+          "start": 37.723,
+          "end": 38.012
+        },
+        {
+          "word": "kita",
+          "start": 38.012,
+          "end": 38.177
+        },
+        {
+          "word": "terapkan",
+          "start": 38.259,
+          "end": 38.589
+        },
+        {
+          "word": "pada",
+          "start": 38.589,
+          "end": 38.816
+        },
+        {
+          "word": "satu",
+          "start": 38.816,
+          "end": 39.166
+        },
+        {
+          "word": "contoh",
+          "start": 39.166,
+          "end": 39.434
+        },
+        {
+          "word": "inti.",
+          "start": 39.434,
+          "end": 39.703
+        }
+      ]
+    },
+    {
+      "idx": 5,
+      "babak": 2,
+      "role": "setup",
+      "module": "B",
+      "text": "Tentukan batas nilai p agar eks kuadrat dikurangi kurung p ditambah dua eks ditambah p ditambah lima sama dengan nol memiliki dua akar real berbeda yang keduanya positif.",
+      "start": 41.352,
+      "end": 51.29,
+      "words": [
+        {
+          "word": "Tentukan",
+          "start": 41.352,
+          "end": 41.456
+        },
+        {
+          "word": "batas",
+          "start": 41.456,
+          "end": 41.868
+        },
+        {
+          "word": "nilai",
+          "start": 41.95,
+          "end": 42.177
+        },
+        {
+          "word": "p",
+          "start": 42.301,
+          "end": 42.425
+        },
+        {
+          "word": "agar",
+          "start": 42.425,
+          "end": 43.002
+        },
+        {
+          "word": "eks",
+          "start": 43.002,
+          "end": 43.394
+        },
+        {
+          "word": "kuadrat",
+          "start": 43.538,
+          "end": 43.888
+        },
+        {
+          "word": "dikurangi",
+          "start": 43.888,
+          "end": 44.569
+        },
+        {
+          "word": "kurung",
+          "start": 44.569,
+          "end": 45.064
+        },
+        {
+          "word": "p",
+          "start": 45.064,
+          "end": 45.332
+        },
+        {
+          "word": "ditambah",
+          "start": 45.332,
+          "end": 45.723
+        },
+        {
+          "word": "dua",
+          "start": 45.723,
+          "end": 45.909
+        },
+        {
+          "word": "eks",
+          "start": 45.909,
+          "end": 46.362
+        },
+        {
+          "word": "ditambah",
+          "start": 46.754,
+          "end": 47.002
+        },
+        {
+          "word": "p",
+          "start": 47.043,
+          "end": 47.146
+        },
+        {
+          "word": "ditambah",
+          "start": 47.146,
+          "end": 47.496
+        },
+        {
+          "word": "lima",
+          "start": 47.496,
+          "end": 47.764
+        },
+        {
+          "word": "sama",
+          "start": 47.764,
+          "end": 47.868
+        },
+        {
+          "word": "dengan",
+          "start": 47.868,
+          "end": 48.115
+        },
+        {
+          "word": "nol",
+          "start": 48.115,
+          "end": 48.424
+        },
+        {
+          "word": "memiliki",
+          "start": 48.424,
+          "end": 49.146
+        },
+        {
+          "word": "dua",
+          "start": 49.146,
+          "end": 49.455
+        },
+        {
+          "word": "akar",
+          "start": 49.455,
+          "end": 49.806
+        },
+        {
+          "word": "real",
+          "start": 49.888,
+          "end": 49.991
+        },
+        {
+          "word": "berbeda",
+          "start": 49.991,
+          "end": 50.548
+        },
+        {
+          "word": "yang",
+          "start": 50.548,
+          "end": 50.775
+        },
+        {
+          "word": "keduanya",
+          "start": 50.94,
+          "end": 51.187
+        },
+        {
+          "word": "positif.",
+          "start": 51.187,
+          "end": 51.29
+        }
+      ]
+    },
+    {
+      "idx": 6,
+      "babak": 2,
+      "role": "setup",
+      "module": "B",
+      "text": "Koefisiennya adalah a sama dengan satu, b negatif kurung p ditambah dua, dan c p ditambah lima.",
+      "start": 52.589,
+      "end": 58.795,
+      "words": [
+        {
+          "word": "Koefisiennya",
+          "start": 52.589,
+          "end": 53.125
+        },
+        {
+          "word": "adalah",
+          "start": 53.125,
+          "end": 53.372
+        },
+        {
+          "word": "a",
+          "start": 53.372,
+          "end": 53.805
+        },
+        {
+          "word": "sama",
+          "start": 53.805,
+          "end": 54.053
+        },
+        {
+          "word": "dengan",
+          "start": 54.053,
+          "end": 54.259
+        },
+        {
+          "word": "satu,",
+          "start": 54.259,
+          "end": 54.795
+        },
+        {
+          "word": "b",
+          "start": 55.001,
+          "end": 55.29
+        },
+        {
+          "word": "negatif",
+          "start": 55.455,
+          "end": 55.888
+        },
+        {
+          "word": "kurung",
+          "start": 56.073,
+          "end": 56.238
+        },
+        {
+          "word": "p",
+          "start": 56.238,
+          "end": 56.486
+        },
+        {
+          "word": "ditambah",
+          "start": 56.486,
+          "end": 56.877
+        },
+        {
+          "word": "dua,",
+          "start": 56.877,
+          "end": 57.228
+        },
+        {
+          "word": "dan",
+          "start": 57.516,
+          "end": 57.661
+        },
+        {
+          "word": "c",
+          "start": 57.661,
+          "end": 57.929
+        },
+        {
+          "word": "p",
+          "start": 57.929,
+          "end": 58.259
+        },
+        {
+          "word": "ditambah",
+          "start": 58.259,
+          "end": 58.609
+        },
+        {
+          "word": "lima.",
+          "start": 58.609,
+          "end": 58.795
+        }
+      ]
+    },
+    {
+      "idx": 7,
+      "babak": 2,
+      "role": "step",
+      "module": "B",
+      "text": "Syarat dua akar real berbeda adalah D lebih dari nol, yaitu b kuadrat dikurangi empat a c lebih dari nol.",
+      "start": 59.826,
+      "end": 65.392,
+      "words": [
+        {
+          "word": "Syarat",
+          "start": 59.826,
+          "end": 60.011
+        },
+        {
+          "word": "dua",
+          "start": 60.011,
+          "end": 60.217
+        },
+        {
+          "word": "akar",
+          "start": 60.217,
+          "end": 60.485
+        },
+        {
+          "word": "real",
+          "start": 60.588,
+          "end": 60.619
+        },
+        {
+          "word": "berbeda",
+          "start": 60.619,
+          "end": 61.001
+        },
+        {
+          "word": "adalah",
+          "start": 61.001,
+          "end": 61.248
+        },
+        {
+          "word": "D",
+          "start": 61.248,
+          "end": 61.578
+        },
+        {
+          "word": "lebih",
+          "start": 61.578,
+          "end": 61.784
+        },
+        {
+          "word": "dari",
+          "start": 61.784,
+          "end": 61.949
+        },
+        {
+          "word": "nol,",
+          "start": 61.949,
+          "end": 62.279
+        },
+        {
+          "word": "yaitu",
+          "start": 62.65,
+          "end": 62.856
+        },
+        {
+          "word": "b",
+          "start": 62.959,
+          "end": 63.083
+        },
+        {
+          "word": "kuadrat",
+          "start": 63.083,
+          "end": 63.537
+        },
+        {
+          "word": "dikurangi",
+          "start": 63.949,
+          "end": 64.052
+        },
+        {
+          "word": "empat",
+          "start": 64.052,
+          "end": 64.423
+        },
+        {
+          "word": "a",
+          "start": 64.629,
+          "end": 64.733
+        },
+        {
+          "word": "c",
+          "start": 64.733,
+          "end": 64.815
+        },
+        {
+          "word": "lebih",
+          "start": 64.815,
+          "end": 65.104
+        },
+        {
+          "word": "dari",
+          "start": 65.104,
+          "end": 65.289
+        },
+        {
+          "word": "nol.",
+          "start": 65.289,
+          "end": 65.392
+        }
+      ]
+    },
+    {
+      "idx": 8,
+      "babak": 2,
+      "role": "step",
+      "module": "B",
+      "text": "Substitusi koefisien menghasilkan p ditambah dua dikuadratkan dikurangi empat kali satu dikali p ditambah lima lebih dari nol.",
+      "start": 66.382,
+      "end": 72.876,
+      "words": [
+        {
+          "word": "Substitusi",
+          "start": 66.382,
+          "end": 66.732
+        },
+        {
+          "word": "koefisien",
+          "start": 66.794,
+          "end": 67.248
+        },
+        {
+          "word": "menghasilkan",
+          "start": 67.248,
+          "end": 67.805
+        },
+        {
+          "word": "p",
+          "start": 67.805,
+          "end": 68.176
+        },
+        {
+          "word": "ditambah",
+          "start": 68.176,
+          "end": 68.588
+        },
+        {
+          "word": "dua",
+          "start": 68.588,
+          "end": 68.794
+        },
+        {
+          "word": "dikuadratkan",
+          "start": 68.794,
+          "end": 69.557
+        },
+        {
+          "word": "dikurangi",
+          "start": 69.557,
+          "end": 70.155
+        },
+        {
+          "word": "empat",
+          "start": 70.155,
+          "end": 70.526
+        },
+        {
+          "word": "kali",
+          "start": 70.588,
+          "end": 70.691
+        },
+        {
+          "word": "satu",
+          "start": 70.691,
+          "end": 71.062
+        },
+        {
+          "word": "dikali",
+          "start": 71.062,
+          "end": 71.413
+        },
+        {
+          "word": "p",
+          "start": 71.557,
+          "end": 71.66
+        },
+        {
+          "word": "ditambah",
+          "start": 71.66,
+          "end": 72.031
+        },
+        {
+          "word": "lima",
+          "start": 72.031,
+          "end": 72.279
+        },
+        {
+          "word": "lebih",
+          "start": 72.279,
+          "end": 72.443
+        },
+        {
+          "word": "dari",
+          "start": 72.443,
+          "end": 72.588
+        },
+        {
+          "word": "nol.",
+          "start": 72.588,
+          "end": 72.876
+        }
+      ]
+    },
+    {
+      "idx": 9,
+      "babak": 2,
+      "role": "step",
+      "module": "B",
+      "text": "Penjabarannya menghilangkan suku empat p, menyisakan p kuadrat dikurangi enam belas lebih dari nol.",
+      "start": 73.557,
+      "end": 78.505,
+      "words": [
+        {
+          "word": "Penjabarannya",
+          "start": 73.557,
+          "end": 74.031
+        },
+        {
+          "word": "menghilangkan",
+          "start": 74.031,
+          "end": 74.629
+        },
+        {
+          "word": "suku",
+          "start": 74.629,
+          "end": 74.876
+        },
+        {
+          "word": "empat",
+          "start": 74.876,
+          "end": 75.227
+        },
+        {
+          "word": "p,",
+          "start": 75.227,
+          "end": 75.742
+        },
+        {
+          "word": "menyisakan",
+          "start": 75.742,
+          "end": 76.134
+        },
+        {
+          "word": "p",
+          "start": 76.134,
+          "end": 76.485
+        },
+        {
+          "word": "kuadrat",
+          "start": 76.485,
+          "end": 76.917
+        },
+        {
+          "word": "dikurangi",
+          "start": 77.309,
+          "end": 77.412
+        },
+        {
+          "word": "enam",
+          "start": 77.412,
+          "end": 77.639
+        },
+        {
+          "word": "belas",
+          "start": 77.639,
+          "end": 77.866
+        },
+        {
+          "word": "lebih",
+          "start": 77.99,
+          "end": 78.093
+        },
+        {
+          "word": "dari",
+          "start": 78.093,
+          "end": 78.278
+        },
+        {
+          "word": "nol.",
+          "start": 78.278,
+          "end": 78.505
+        }
+      ]
+    },
+    {
+      "idx": 10,
+      "babak": 2,
+      "role": "step",
+      "module": "B",
+      "text": "Pemfaktoran p dikurangi empat dikali p ditambah empat menghasilkan p kurang dari negatif empat atau p lebih dari empat.",
+      "start": 79.288,
+      "end": 85.618,
+      "words": [
+        {
+          "word": "Pemfaktoran",
+          "start": 79.288,
+          "end": 79.742
+        },
+        {
+          "word": "p",
+          "start": 79.742,
+          "end": 80.051
+        },
+        {
+          "word": "dikurangi",
+          "start": 80.051,
+          "end": 80.526
+        },
+        {
+          "word": "empat",
+          "start": 80.526,
+          "end": 81.0
+        },
+        {
+          "word": "dikali",
+          "start": 81.0,
+          "end": 81.412
+        },
+        {
+          "word": "p",
+          "start": 81.536,
+          "end": 81.639
+        },
+        {
+          "word": "ditambah",
+          "start": 81.639,
+          "end": 81.989
+        },
+        {
+          "word": "empat",
+          "start": 81.989,
+          "end": 82.34
+        },
+        {
+          "word": "menghasilkan",
+          "start": 82.876,
+          "end": 83.0
+        },
+        {
+          "word": "p",
+          "start": 83.0,
+          "end": 83.247
+        },
+        {
+          "word": "kurang",
+          "start": 83.247,
+          "end": 83.639
+        },
+        {
+          "word": "dari",
+          "start": 83.639,
+          "end": 83.783
+        },
+        {
+          "word": "negatif",
+          "start": 83.783,
+          "end": 84.134
+        },
+        {
+          "word": "empat",
+          "start": 84.381,
+          "end": 84.608
+        },
+        {
+          "word": "atau",
+          "start": 84.608,
+          "end": 84.876
+        },
+        {
+          "word": "p",
+          "start": 85.041,
+          "end": 85.144
+        },
+        {
+          "word": "lebih",
+          "start": 85.144,
+          "end": 85.371
+        },
+        {
+          "word": "dari",
+          "start": 85.371,
+          "end": 85.515
+        },
+        {
+          "word": "empat.",
+          "start": 85.515,
+          "end": 85.618
+        }
+      ]
+    },
+    {
+      "idx": 11,
+      "babak": 2,
+      "role": "step",
+      "module": "B",
+      "text": "Agar kedua akar positif, jumlah negatif b dibagi a memberi p ditambah dua lebih dari nol sehingga p lebih dari negatif dua.",
+      "start": 86.855,
+      "end": 93.865,
+      "words": [
+        {
+          "word": "Agar",
+          "start": 86.855,
+          "end": 86.917
+        },
+        {
+          "word": "kedua",
+          "start": 86.917,
+          "end": 87.164
+        },
+        {
+          "word": "akar",
+          "start": 87.164,
+          "end": 87.391
+        },
+        {
+          "word": "positif,",
+          "start": 87.391,
+          "end": 88.01
+        },
+        {
+          "word": "jumlah",
+          "start": 88.195,
+          "end": 88.443
+        },
+        {
+          "word": "negatif",
+          "start": 88.443,
+          "end": 88.979
+        },
+        {
+          "word": "b",
+          "start": 89.102,
+          "end": 89.205
+        },
+        {
+          "word": "dibagi",
+          "start": 89.205,
+          "end": 89.556
+        },
+        {
+          "word": "a",
+          "start": 89.742,
+          "end": 89.865
+        },
+        {
+          "word": "memberi",
+          "start": 89.865,
+          "end": 90.546
+        },
+        {
+          "word": "p",
+          "start": 90.669,
+          "end": 90.772
+        },
+        {
+          "word": "ditambah",
+          "start": 90.772,
+          "end": 91.185
+        },
+        {
+          "word": "dua",
+          "start": 91.185,
+          "end": 91.35
+        },
+        {
+          "word": "lebih",
+          "start": 91.35,
+          "end": 91.576
+        },
+        {
+          "word": "dari",
+          "start": 91.576,
+          "end": 91.721
+        },
+        {
+          "word": "nol",
+          "start": 91.721,
+          "end": 92.113
+        },
+        {
+          "word": "sehingga",
+          "start": 92.113,
+          "end": 92.484
+        },
+        {
+          "word": "p",
+          "start": 92.484,
+          "end": 92.731
+        },
+        {
+          "word": "lebih",
+          "start": 92.731,
+          "end": 92.999
+        },
+        {
+          "word": "dari",
+          "start": 92.999,
+          "end": 93.205
+        },
+        {
+          "word": "negatif",
+          "start": 93.205,
+          "end": 93.556
+        },
+        {
+          "word": "dua.",
+          "start": 93.556,
+          "end": 93.865
+        }
+      ]
+    },
+    {
+      "idx": 12,
+      "babak": 2,
+      "role": "step",
+      "module": "B",
+      "text": "Hasil kali c dibagi a memberi p ditambah lima lebih dari nol sehingga p lebih dari negatif lima.",
+      "start": 94.566,
+      "end": 99.71,
+      "words": [
+        {
+          "word": "Hasil",
+          "start": 94.566,
+          "end": 94.69
+        },
+        {
+          "word": "kali",
+          "start": 94.69,
+          "end": 94.875
+        },
+        {
+          "word": "c",
+          "start": 94.875,
+          "end": 95.164
+        },
+        {
+          "word": "dibagi",
+          "start": 95.164,
+          "end": 95.494
+        },
+        {
+          "word": "a",
+          "start": 95.617,
+          "end": 95.721
+        },
+        {
+          "word": "memberi",
+          "start": 95.721,
+          "end": 96.339
+        },
+        {
+          "word": "p",
+          "start": 96.401,
+          "end": 96.504
+        },
+        {
+          "word": "ditambah",
+          "start": 96.504,
+          "end": 96.875
+        },
+        {
+          "word": "lima",
+          "start": 96.875,
+          "end": 97.123
+        },
+        {
+          "word": "lebih",
+          "start": 97.123,
+          "end": 97.267
+        },
+        {
+          "word": "dari",
+          "start": 97.267,
+          "end": 97.432
+        },
+        {
+          "word": "nol",
+          "start": 97.432,
+          "end": 97.762
+        },
+        {
+          "word": "sehingga",
+          "start": 97.762,
+          "end": 98.195
+        },
+        {
+          "word": "p",
+          "start": 98.195,
+          "end": 98.38
+        },
+        {
+          "word": "lebih",
+          "start": 98.38,
+          "end": 98.628
+        },
+        {
+          "word": "dari",
+          "start": 98.628,
+          "end": 98.813
+        },
+        {
+          "word": "negatif",
+          "start": 98.916,
+          "end": 99.143
+        },
+        {
+          "word": "lima.",
+          "start": 99.143,
+          "end": 99.71
+        }
+      ]
+    },
+    {
+      "idx": 13,
+      "babak": 2,
+      "role": "step",
+      "module": "B",
+      "text": "Irisan ketiga syarat pada garis bilangan menyisakan p lebih dari empat.",
+      "start": 100.277,
+      "end": 103.308,
+      "words": [
+        {
+          "word": "Irisan",
+          "start": 100.277,
+          "end": 100.483
+        },
+        {
+          "word": "ketiga",
+          "start": 100.483,
+          "end": 100.71
+        },
+        {
+          "word": "syarat",
+          "start": 100.71,
+          "end": 100.978
+        },
+        {
+          "word": "pada",
+          "start": 100.978,
+          "end": 101.205
+        },
+        {
+          "word": "garis",
+          "start": 101.205,
+          "end": 101.411
+        },
+        {
+          "word": "bilangan",
+          "start": 101.493,
+          "end": 101.72
+        },
+        {
+          "word": "menyisakan",
+          "start": 101.72,
+          "end": 102.256
+        },
+        {
+          "word": "p",
+          "start": 102.586,
+          "end": 102.689
+        },
+        {
+          "word": "lebih",
+          "start": 102.689,
+          "end": 103.019
+        },
+        {
+          "word": "dari",
+          "start": 103.019,
+          "end": 103.205
+        },
+        {
+          "word": "empat.",
+          "start": 103.205,
+          "end": 103.308
+        }
+      ]
+    },
+    {
+      "idx": 14,
+      "babak": 2,
+      "role": "chapter_end",
+      "module": "B",
+      "text": "Uji p sama dengan lima memberi eks kuadrat dikurangi tujuh eks ditambah sepuluh sama dengan nol, berakar dua dan lima yang positif.",
+      "start": 104.607,
+      "end": 111.41,
+      "words": [
+        {
+          "word": "Uji",
+          "start": 104.607,
+          "end": 104.73
+        },
+        {
+          "word": "p",
+          "start": 104.73,
+          "end": 104.895
+        },
+        {
+          "word": "sama",
+          "start": 104.895,
+          "end": 105.04
+        },
+        {
+          "word": "dengan",
+          "start": 105.04,
+          "end": 105.225
+        },
+        {
+          "word": "lima",
+          "start": 105.225,
+          "end": 105.638
+        },
+        {
+          "word": "memberi",
+          "start": 105.638,
+          "end": 106.05
+        },
+        {
+          "word": "eks",
+          "start": 106.132,
+          "end": 106.277
+        },
+        {
+          "word": "kuadrat",
+          "start": 106.4,
+          "end": 106.751
+        },
+        {
+          "word": "dikurangi",
+          "start": 106.751,
+          "end": 107.266
+        },
+        {
+          "word": "tujuh",
+          "start": 107.266,
+          "end": 107.637
+        },
+        {
+          "word": "eks",
+          "start": 107.72,
+          "end": 107.947
+        },
+        {
+          "word": "ditambah",
+          "start": 108.153,
+          "end": 108.38
+        },
+        {
+          "word": "sepuluh",
+          "start": 108.38,
+          "end": 108.751
+        },
+        {
+          "word": "sama",
+          "start": 108.751,
+          "end": 108.854
+        },
+        {
+          "word": "dengan",
+          "start": 108.854,
+          "end": 109.101
+        },
+        {
+          "word": "nol,",
+          "start": 109.101,
+          "end": 109.431
+        },
+        {
+          "word": "berakar",
+          "start": 109.864,
+          "end": 110.215
+        },
+        {
+          "word": "dua",
+          "start": 110.215,
+          "end": 110.503
+        },
+        {
+          "word": "dan",
+          "start": 110.503,
+          "end": 110.771
+        },
+        {
+          "word": "lima",
+          "start": 110.771,
+          "end": 111.101
+        },
+        {
+          "word": "yang",
+          "start": 111.101,
+          "end": 111.184
+        },
+        {
+          "word": "positif.",
+          "start": 111.184,
+          "end": 111.41
+        }
+      ]
+    },
+    {
+      "idx": 15,
+      "babak": 2,
+      "role": "chapter_end",
+      "module": "B",
+      "text": "Batas p lebih dari empat terverifikasi.",
+      "start": 112.256,
+      "end": 113.658,
+      "words": [
+        {
+          "word": "Batas",
+          "start": 112.256,
+          "end": 112.544
+        },
+        {
+          "word": "p",
+          "start": 112.544,
+          "end": 112.792
+        },
+        {
+          "word": "lebih",
+          "start": 112.792,
+          "end": 113.019
+        },
+        {
+          "word": "dari",
+          "start": 113.019,
+          "end": 113.184
+        },
+        {
+          "word": "empat",
+          "start": 113.184,
+          "end": 113.555
+        },
+        {
+          "word": "terverifikasi.",
+          "start": 113.555,
+          "end": 113.658
+        }
+      ]
+    },
+    {
+      "idx": 16,
+      "babak": 3,
+      "role": "wrong_example",
+      "module": "B",
+      "text": "Perhatikan jebakan pada soal tentukan batas a agar a eks kuadrat ditambah dua eks ditambah a lebih dari nol untuk semua eks real.",
+      "start": 115.369,
+      "end": 123.008,
+      "words": [
+        {
+          "word": "Perhatikan",
+          "start": 115.369,
+          "end": 115.596
+        },
+        {
+          "word": "jebakan",
+          "start": 115.596,
+          "end": 115.905
+        },
+        {
+          "word": "pada",
+          "start": 115.905,
+          "end": 116.132
+        },
+        {
+          "word": "soal",
+          "start": 116.132,
+          "end": 116.544
+        },
+        {
+          "word": "tentukan",
+          "start": 116.544,
+          "end": 116.977
+        },
+        {
+          "word": "batas",
+          "start": 116.977,
+          "end": 117.451
+        },
+        {
+          "word": "a",
+          "start": 117.534,
+          "end": 117.699
+        },
+        {
+          "word": "agar",
+          "start": 117.699,
+          "end": 118.09
+        },
+        {
+          "word": "a",
+          "start": 118.09,
+          "end": 118.255
+        },
+        {
+          "word": "eks",
+          "start": 118.255,
+          "end": 118.482
+        },
+        {
+          "word": "kuadrat",
+          "start": 118.585,
+          "end": 118.915
+        },
+        {
+          "word": "ditambah",
+          "start": 118.915,
+          "end": 119.451
+        },
+        {
+          "word": "dua",
+          "start": 119.451,
+          "end": 119.678
+        },
+        {
+          "word": "eks",
+          "start": 119.678,
+          "end": 120.049
+        },
+        {
+          "word": "ditambah",
+          "start": 120.255,
+          "end": 120.503
+        },
+        {
+          "word": "a",
+          "start": 120.565,
+          "end": 120.688
+        },
+        {
+          "word": "lebih",
+          "start": 120.688,
+          "end": 120.998
+        },
+        {
+          "word": "dari",
+          "start": 120.998,
+          "end": 121.204
+        },
+        {
+          "word": "nol",
+          "start": 121.204,
+          "end": 121.472
+        },
+        {
+          "word": "untuk",
+          "start": 121.472,
+          "end": 121.698
+        },
+        {
+          "word": "semua",
+          "start": 121.843,
+          "end": 122.008
+        },
+        {
+          "word": "eks",
+          "start": 122.008,
+          "end": 122.338
+        },
+        {
+          "word": "real.",
+          "start": 122.338,
+          "end": 123.008
+        }
+      ]
+    },
+    {
+      "idx": 17,
+      "babak": 3,
+      "role": "wrong_example",
+      "module": "B",
+      "text": "Siswa sering hanya menghitung D kurang dari nol, yaitu empat dikurangi empat a kuadrat kurang dari nol, lalu menjawab a kurang dari negatif satu atau a lebih dari satu.",
+      "start": 123.508,
+      "end": 131.858,
+      "words": [
+        {
+          "word": "Siswa",
+          "start": 123.508,
+          "end": 123.631
+        },
+        {
+          "word": "sering",
+          "start": 123.631,
+          "end": 123.858
+        },
+        {
+          "word": "hanya",
+          "start": 123.858,
+          "end": 124.023
+        },
+        {
+          "word": "menghitung",
+          "start": 124.023,
+          "end": 124.353
+        },
+        {
+          "word": "D",
+          "start": 124.353,
+          "end": 124.662
+        },
+        {
+          "word": "kurang",
+          "start": 124.662,
+          "end": 124.972
+        },
+        {
+          "word": "dari",
+          "start": 124.972,
+          "end": 125.136
+        },
+        {
+          "word": "nol,",
+          "start": 125.136,
+          "end": 125.487
+        },
+        {
+          "word": "yaitu",
+          "start": 125.755,
+          "end": 125.961
+        },
+        {
+          "word": "empat",
+          "start": 125.961,
+          "end": 126.374
+        },
+        {
+          "word": "dikurangi",
+          "start": 126.642,
+          "end": 126.786
+        },
+        {
+          "word": "empat",
+          "start": 126.786,
+          "end": 127.095
+        },
+        {
+          "word": "a",
+          "start": 127.095,
+          "end": 127.281
+        },
+        {
+          "word": "kuadrat",
+          "start": 127.322,
+          "end": 127.611
+        },
+        {
+          "word": "kurang",
+          "start": 127.611,
+          "end": 127.961
+        },
+        {
+          "word": "dari",
+          "start": 127.961,
+          "end": 128.147
+        },
+        {
+          "word": "nol,",
+          "start": 128.147,
+          "end": 128.456
+        },
+        {
+          "word": "lalu",
+          "start": 128.806,
+          "end": 128.951
+        },
+        {
+          "word": "menjawab",
+          "start": 128.951,
+          "end": 129.363
+        },
+        {
+          "word": "a",
+          "start": 129.363,
+          "end": 129.61
+        },
+        {
+          "word": "kurang",
+          "start": 129.61,
+          "end": 129.92
+        },
+        {
+          "word": "dari",
+          "start": 129.92,
+          "end": 130.085
+        },
+        {
+          "word": "negatif",
+          "start": 130.085,
+          "end": 130.373
+        },
+        {
+          "word": "satu",
+          "start": 130.497,
+          "end": 130.724
+        },
+        {
+          "word": "atau",
+          "start": 130.724,
+          "end": 131.074
+        },
+        {
+          "word": "a",
+          "start": 131.219,
+          "end": 131.322
+        },
+        {
+          "word": "lebih",
+          "start": 131.322,
+          "end": 131.59
+        },
+        {
+          "word": "dari",
+          "start": 131.59,
+          "end": 131.734
+        },
+        {
+          "word": "satu.",
+          "start": 131.734,
+          "end": 131.858
+        }
+      ]
+    },
+    {
+      "idx": 18,
+      "babak": 3,
+      "role": "wrong_example",
+      "module": "B",
+      "text": "Akibatnya a negatif dua ikut lolos padahal kurvanya selalu negatif.",
+      "start": 132.889,
+      "end": 136.538,
+      "words": [
+        {
+          "word": "Akibatnya",
+          "start": 132.889,
+          "end": 133.26
+        },
+        {
+          "word": "a",
+          "start": 133.26,
+          "end": 133.734
+        },
+        {
+          "word": "negatif",
+          "start": 133.734,
+          "end": 134.064
+        },
+        {
+          "word": "dua",
+          "start": 134.146,
+          "end": 134.27
+        },
+        {
+          "word": "ikut",
+          "start": 134.27,
+          "end": 134.497
+        },
+        {
+          "word": "lolos",
+          "start": 134.538,
+          "end": 134.909
+        },
+        {
+          "word": "padahal",
+          "start": 135.177,
+          "end": 135.342
+        },
+        {
+          "word": "kurvanya",
+          "start": 135.342,
+          "end": 135.796
+        },
+        {
+          "word": "selalu",
+          "start": 135.796,
+          "end": 136.27
+        },
+        {
+          "word": "negatif.",
+          "start": 136.27,
+          "end": 136.538
+        }
+      ]
+    },
+    {
+      "idx": 19,
+      "babak": 3,
+      "role": "right_example",
+      "module": "B",
+      "text": "Untuk syarat DEFINIT positif, wajib iriskan D kurang dari nol dengan parabola terbuka ke atas yaitu a lebih dari nol.",
+      "start": 137.589,
+      "end": 145.548,
+      "words": [
+        {
+          "word": "Untuk",
+          "start": 137.589,
+          "end": 137.692
+        },
+        {
+          "word": "syarat",
+          "start": 137.713,
+          "end": 137.981
+        },
+        {
+          "word": "DEFINIT",
+          "start": 137.981,
+          "end": 138.414
+        },
+        {
+          "word": "positif,",
+          "start": 138.414,
+          "end": 138.971
+        },
+        {
+          "word": "wajib",
+          "start": 139.424,
+          "end": 139.899
+        },
+        {
+          "word": "iriskan",
+          "start": 139.96,
+          "end": 140.414
+        },
+        {
+          "word": "D",
+          "start": 140.414,
+          "end": 140.847
+        },
+        {
+          "word": "kurang",
+          "start": 140.847,
+          "end": 141.259
+        },
+        {
+          "word": "dari",
+          "start": 141.259,
+          "end": 141.424
+        },
+        {
+          "word": "nol",
+          "start": 141.507,
+          "end": 141.816
+        },
+        {
+          "word": "dengan",
+          "start": 141.816,
+          "end": 142.187
+        },
+        {
+          "word": "parabola",
+          "start": 142.187,
+          "end": 142.764
+        },
+        {
+          "word": "terbuka",
+          "start": 142.764,
+          "end": 143.156
+        },
+        {
+          "word": "ke",
+          "start": 143.156,
+          "end": 143.3
+        },
+        {
+          "word": "atas",
+          "start": 143.61,
+          "end": 143.754
+        },
+        {
+          "word": "yaitu",
+          "start": 144.166,
+          "end": 144.434
+        },
+        {
+          "word": "a",
+          "start": 144.434,
+          "end": 144.682
+        },
+        {
+          "word": "lebih",
+          "start": 144.682,
+          "end": 145.012
+        },
+        {
+          "word": "dari",
+          "start": 145.012,
+          "end": 145.238
+        },
+        {
+          "word": "nol.",
+          "start": 145.238,
+          "end": 145.548
+        }
+      ]
+    },
+    {
+      "idx": 20,
+      "babak": 3,
+      "role": "right_example",
+      "module": "B",
+      "text": "Irisan keduanya mengunci batas yang benar, yaitu a lebih dari satu.",
+      "start": 146.311,
+      "end": 149.692,
+      "words": [
+        {
+          "word": "Irisan",
+          "start": 146.311,
+          "end": 146.62
+        },
+        {
+          "word": "keduanya",
+          "start": 146.62,
+          "end": 147.032
+        },
+        {
+          "word": "mengunci",
+          "start": 147.032,
+          "end": 147.486
+        },
+        {
+          "word": "batas",
+          "start": 147.486,
+          "end": 147.774
+        },
+        {
+          "word": "yang",
+          "start": 147.774,
+          "end": 147.877
+        },
+        {
+          "word": "benar,",
+          "start": 147.877,
+          "end": 148.228
+        },
+        {
+          "word": "yaitu",
+          "start": 148.475,
+          "end": 148.743
+        },
+        {
+          "word": "a",
+          "start": 148.785,
+          "end": 149.011
+        },
+        {
+          "word": "lebih",
+          "start": 149.011,
+          "end": 149.341
+        },
+        {
+          "word": "dari",
+          "start": 149.341,
+          "end": 149.547
+        },
+        {
+          "word": "satu.",
+          "start": 149.547,
+          "end": 149.692
+        }
+      ]
+    },
+    {
+      "idx": 21,
+      "babak": 3,
+      "role": "chapter_end",
+      "module": "B",
+      "text": "Setiap bertemu syarat selalu positif atau selalu negatif, langsung tulis dua syarat di baris pertama, yaitu D kurang dari nol dan cek TANDA a.",
+      "start": 150.929,
+      "end": 160.207,
+      "words": [
+        {
+          "word": "Setiap",
+          "start": 150.929,
+          "end": 151.114
+        },
+        {
+          "word": "bertemu",
+          "start": 151.341,
+          "end": 151.444
+        },
+        {
+          "word": "syarat",
+          "start": 151.444,
+          "end": 151.774
+        },
+        {
+          "word": "selalu",
+          "start": 151.774,
+          "end": 152.475
+        },
+        {
+          "word": "positif",
+          "start": 152.475,
+          "end": 153.094
+        },
+        {
+          "word": "atau",
+          "start": 153.156,
+          "end": 153.3
+        },
+        {
+          "word": "selalu",
+          "start": 153.3,
+          "end": 153.836
+        },
+        {
+          "word": "negatif,",
+          "start": 153.836,
+          "end": 154.289
+        },
+        {
+          "word": "langsung",
+          "start": 154.661,
+          "end": 155.155
+        },
+        {
+          "word": "tulis",
+          "start": 155.155,
+          "end": 155.465
+        },
+        {
+          "word": "dua",
+          "start": 155.465,
+          "end": 155.65
+        },
+        {
+          "word": "syarat",
+          "start": 155.65,
+          "end": 155.939
+        },
+        {
+          "word": "di",
+          "start": 155.939,
+          "end": 156.124
+        },
+        {
+          "word": "baris",
+          "start": 156.124,
+          "end": 156.269
+        },
+        {
+          "word": "pertama,",
+          "start": 156.269,
+          "end": 156.702
+        },
+        {
+          "word": "yaitu",
+          "start": 157.114,
+          "end": 157.361
+        },
+        {
+          "word": "D",
+          "start": 157.465,
+          "end": 157.65
+        },
+        {
+          "word": "kurang",
+          "start": 157.65,
+          "end": 158.042
+        },
+        {
+          "word": "dari",
+          "start": 158.042,
+          "end": 158.227
+        },
+        {
+          "word": "nol",
+          "start": 158.227,
+          "end": 158.681
+        },
+        {
+          "word": "dan",
+          "start": 158.681,
+          "end": 158.99
+        },
+        {
+          "word": "cek",
+          "start": 158.99,
+          "end": 159.464
+        },
+        {
+          "word": "TANDA",
+          "start": 159.588,
+          "end": 159.918
+        },
+        {
+          "word": "a.",
+          "start": 159.918,
+          "end": 160.207
+        }
+      ]
+    },
+    {
+      "idx": 22,
+      "babak": 4,
+      "role": "quiz_premise",
+      "module": "C",
+      "text": "Dengan p dan q bilangan real, apakah eks kuadrat ditambah p eks ditambah q sama dengan nol memiliki dua akar real berbeda?",
+      "start": 161.857,
+      "end": 169.444,
+      "words": [
+        {
+          "word": "Dengan",
+          "start": 161.857,
+          "end": 162.104
+        },
+        {
+          "word": "p",
+          "start": 162.104,
+          "end": 162.393
+        },
+        {
+          "word": "dan",
+          "start": 162.393,
+          "end": 162.619
+        },
+        {
+          "word": "q",
+          "start": 162.619,
+          "end": 162.908
+        },
+        {
+          "word": "bilangan",
+          "start": 162.908,
+          "end": 163.217
+        },
+        {
+          "word": "real,",
+          "start": 163.217,
+          "end": 163.774
+        },
+        {
+          "word": "apakah",
+          "start": 164.207,
+          "end": 164.434
+        },
+        {
+          "word": "eks",
+          "start": 164.434,
+          "end": 164.929
+        },
+        {
+          "word": "kuadrat",
+          "start": 165.052,
+          "end": 165.382
+        },
+        {
+          "word": "ditambah",
+          "start": 165.382,
+          "end": 165.815
+        },
+        {
+          "word": "p",
+          "start": 165.815,
+          "end": 165.98
+        },
+        {
+          "word": "eks",
+          "start": 165.98,
+          "end": 166.227
+        },
+        {
+          "word": "ditambah",
+          "start": 166.475,
+          "end": 166.722
+        },
+        {
+          "word": "q",
+          "start": 166.784,
+          "end": 166.887
+        },
+        {
+          "word": "sama",
+          "start": 166.887,
+          "end": 167.073
+        },
+        {
+          "word": "dengan",
+          "start": 167.073,
+          "end": 167.3
+        },
+        {
+          "word": "nol",
+          "start": 167.3,
+          "end": 167.712
+        },
+        {
+          "word": "memiliki",
+          "start": 168.062,
+          "end": 168.166
+        },
+        {
+          "word": "dua",
+          "start": 168.166,
+          "end": 168.454
+        },
+        {
+          "word": "akar",
+          "start": 168.454,
+          "end": 168.805
+        },
+        {
+          "word": "real",
+          "start": 168.805,
+          "end": 168.949
+        },
+        {
+          "word": "berbeda?",
+          "start": 168.949,
+          "end": 169.444
+        }
+      ]
+    },
+    {
+      "idx": 23,
+      "babak": 4,
+      "role": "quiz_premise",
+      "module": "C",
+      "text": "Putuskan apakah pernyataan satu dan dua berikut cukup.",
+      "start": 170.145,
+      "end": 172.763,
+      "words": [
+        {
+          "word": "Putuskan",
+          "start": 170.145,
+          "end": 170.475
+        },
+        {
+          "word": "apakah",
+          "start": 170.475,
+          "end": 171.073
+        },
+        {
+          "word": "pernyataan",
+          "start": 171.073,
+          "end": 171.526
+        },
+        {
+          "word": "satu",
+          "start": 171.65,
+          "end": 171.815
+        },
+        {
+          "word": "dan",
+          "start": 171.815,
+          "end": 171.98
+        },
+        {
+          "word": "dua",
+          "start": 171.98,
+          "end": 172.207
+        },
+        {
+          "word": "berikut",
+          "start": 172.207,
+          "end": 172.495
+        },
+        {
+          "word": "cukup.",
+          "start": 172.495,
+          "end": 172.763
+        }
+      ]
+    },
+    {
+      "idx": 24,
+      "babak": 4,
+      "role": "quiz_premise",
+      "module": "C",
+      "text": "Pernyataan satu, q kurang dari nol.",
+      "start": 173.794,
+      "end": 175.691,
+      "words": [
+        {
+          "word": "Pernyataan",
+          "start": 173.794,
+          "end": 173.918
+        },
+        {
+          "word": "satu,",
+          "start": 173.918,
+          "end": 174.31
+        },
+        {
+          "word": "q",
+          "start": 174.784,
+          "end": 174.815
+        },
+        {
+          "word": "kurang",
+          "start": 174.815,
+          "end": 175.217
+        },
+        {
+          "word": "dari",
+          "start": 175.217,
+          "end": 175.402
+        },
+        {
+          "word": "nol.",
+          "start": 175.402,
+          "end": 175.691
+        }
+      ]
+    },
+    {
+      "idx": 25,
+      "babak": 4,
+      "role": "quiz_premise",
+      "module": "C",
+      "text": "Pernyataan dua, p lebih dari dua dan q kurang dari atau sama dengan satu.",
+      "start": 176.474,
+      "end": 180.268,
+      "words": [
+        {
+          "word": "Pernyataan",
+          "start": 176.474,
+          "end": 176.742
+        },
+        {
+          "word": "dua,",
+          "start": 176.742,
+          "end": 177.093
+        },
+        {
+          "word": "p",
+          "start": 177.34,
+          "end": 177.402
+        },
+        {
+          "word": "lebih",
+          "start": 177.402,
+          "end": 177.691
+        },
+        {
+          "word": "dari",
+          "start": 177.691,
+          "end": 177.938
+        },
+        {
+          "word": "dua",
+          "start": 177.938,
+          "end": 178.247
+        },
+        {
+          "word": "dan",
+          "start": 178.247,
+          "end": 178.536
+        },
+        {
+          "word": "q",
+          "start": 178.536,
+          "end": 178.845
+        },
+        {
+          "word": "kurang",
+          "start": 179.01,
+          "end": 179.237
+        },
+        {
+          "word": "dari",
+          "start": 179.237,
+          "end": 179.464
+        },
+        {
+          "word": "atau",
+          "start": 179.464,
+          "end": 179.691
+        },
+        {
+          "word": "sama",
+          "start": 179.691,
+          "end": 179.917
+        },
+        {
+          "word": "dengan",
+          "start": 179.917,
+          "end": 180.124
+        },
+        {
+          "word": "satu.",
+          "start": 180.124,
+          "end": 180.268
+        }
+      ]
+    },
+    {
+      "idx": 26,
+      "babak": 4,
+      "role": "quiz_option",
+      "module": "C",
+      "text": "Opsi A: pernyataan satu saja cukup.",
+      "start": 181.505,
+      "end": 183.257,
+      "words": [
+        {
+          "word": "Opsi",
+          "start": 181.505,
+          "end": 181.649
+        },
+        {
+          "word": "A:",
+          "start": 181.649,
+          "end": 181.897
+        },
+        {
+          "word": "pernyataan",
+          "start": 182.268,
+          "end": 182.598
+        },
+        {
+          "word": "satu",
+          "start": 182.598,
+          "end": 182.824
+        },
+        {
+          "word": "saja",
+          "start": 182.886,
+          "end": 183.031
+        },
+        {
+          "word": "cukup.",
+          "start": 183.031,
+          "end": 183.257
+        }
+      ]
+    },
+    {
+      "idx": 27,
+      "babak": 4,
+      "role": "quiz_option",
+      "module": "C",
+      "text": "Opsi B: pernyataan dua saja cukup.",
+      "start": 184.02,
+      "end": 185.567,
+      "words": [
+        {
+          "word": "Opsi",
+          "start": 184.02,
+          "end": 184.226
+        },
+        {
+          "word": "B:",
+          "start": 184.226,
+          "end": 184.495
+        },
+        {
+          "word": "pernyataan",
+          "start": 184.68,
+          "end": 185.01
+        },
+        {
+          "word": "dua",
+          "start": 185.01,
+          "end": 185.196
+        },
+        {
+          "word": "saja",
+          "start": 185.196,
+          "end": 185.422
+        },
+        {
+          "word": "cukup.",
+          "start": 185.422,
+          "end": 185.567
+        }
+      ]
+    },
+    {
+      "idx": 28,
+      "babak": 4,
+      "role": "quiz_option",
+      "module": "C",
+      "text": "Opsi C: keduanya bersama-sama cukup.",
+      "start": 186.494,
+      "end": 188.164,
+      "words": [
+        {
+          "word": "Opsi",
+          "start": 186.494,
+          "end": 186.68
+        },
+        {
+          "word": "C:",
+          "start": 186.68,
+          "end": 186.927
+        },
+        {
+          "word": "keduanya",
+          "start": 187.072,
+          "end": 187.402
+        },
+        {
+          "word": "bersama-sama",
+          "start": 187.402,
+          "end": 188.061
+        },
+        {
+          "word": "cukup.",
+          "start": 188.061,
+          "end": 188.164
+        }
+      ]
+    },
+    {
+      "idx": 29,
+      "babak": 4,
+      "role": "quiz_option",
+      "module": "C",
+      "text": "Opsi D: pernyataan satu saja cukup atau pernyataan dua saja cukup.",
+      "start": 189.216,
+      "end": 192.247,
+      "words": [
+        {
+          "word": "Opsi",
+          "start": 189.216,
+          "end": 189.34
+        },
+        {
+          "word": "D:",
+          "start": 189.34,
+          "end": 189.587
+        },
+        {
+          "word": "pernyataan",
+          "start": 189.814,
+          "end": 190.102
+        },
+        {
+          "word": "satu",
+          "start": 190.102,
+          "end": 190.37
+        },
+        {
+          "word": "saja",
+          "start": 190.474,
+          "end": 190.577
+        },
+        {
+          "word": "cukup",
+          "start": 190.577,
+          "end": 190.989
+        },
+        {
+          "word": "atau",
+          "start": 191.071,
+          "end": 191.216
+        },
+        {
+          "word": "pernyataan",
+          "start": 191.216,
+          "end": 191.752
+        },
+        {
+          "word": "dua",
+          "start": 191.752,
+          "end": 191.896
+        },
+        {
+          "word": "saja",
+          "start": 191.896,
+          "end": 192.144
+        },
+        {
+          "word": "cukup.",
+          "start": 192.144,
+          "end": 192.247
+        }
+      ]
+    },
+    {
+      "idx": 30,
+      "babak": 4,
+      "role": "quiz_option",
+      "module": "C",
+      "text": "Opsi E: keduanya tidak cukup.",
+      "start": 193.133,
+      "end": 194.576,
+      "words": [
+        {
+          "word": "Opsi",
+          "start": 193.133,
+          "end": 193.401
+        },
+        {
+          "word": "E:",
+          "start": 193.401,
+          "end": 193.587
+        },
+        {
+          "word": "keduanya",
+          "start": 193.731,
+          "end": 194.04
+        },
+        {
+          "word": "tidak",
+          "start": 194.04,
+          "end": 194.473
+        },
+        {
+          "word": "cukup.",
+          "start": 194.473,
+          "end": 194.576
+        }
+      ]
+    },
+    {
+      "idx": 31,
+      "babak": 4,
+      "role": "quiz_pause_cue",
+      "module": "C",
+      "text": "Jeda sejenak, lalu tentukan jawabanmu di layar sekarang.",
+      "start": 195.607,
+      "end": 198.246,
+      "words": [
+        {
+          "word": "Jeda",
+          "start": 195.607,
+          "end": 195.772
+        },
+        {
+          "word": "sejenak,",
+          "start": 195.772,
+          "end": 196.453
+        },
+        {
+          "word": "lalu",
+          "start": 196.473,
+          "end": 196.597
+        },
+        {
+          "word": "tentukan",
+          "start": 196.597,
+          "end": 196.927
+        },
+        {
+          "word": "jawabanmu",
+          "start": 196.927,
+          "end": 197.463
+        },
+        {
+          "word": "di",
+          "start": 197.463,
+          "end": 197.566
+        },
+        {
+          "word": "layar",
+          "start": 197.566,
+          "end": 197.834
+        },
+        {
+          "word": "sekarang.",
+          "start": 197.834,
+          "end": 198.246
+        }
+      ]
+    },
+    {
+      "idx": 32,
+      "babak": 4,
+      "role": "quiz_reveal",
+      "module": "C",
+      "text": "Jawabannya adalah opsi D karena masing-masing pernyataan saja cukup.",
+      "start": 201.246,
+      "end": 204.999,
+      "words": [
+        {
+          "word": "Jawabannya",
+          "start": 201.246,
+          "end": 201.679
+        },
+        {
+          "word": "adalah",
+          "start": 201.679,
+          "end": 201.968
+        },
+        {
+          "word": "opsi",
+          "start": 201.968,
+          "end": 202.524
+        },
+        {
+          "word": "D",
+          "start": 202.628,
+          "end": 202.792
+        },
+        {
+          "word": "karena",
+          "start": 202.792,
+          "end": 203.329
+        },
+        {
+          "word": "masing-masing",
+          "start": 203.329,
+          "end": 203.823
+        },
+        {
+          "word": "pernyataan",
+          "start": 203.865,
+          "end": 204.339
+        },
+        {
+          "word": "saja",
+          "start": 204.339,
+          "end": 204.566
+        },
+        {
+          "word": "cukup.",
+          "start": 204.566,
+          "end": 204.999
+        }
+      ]
+    },
+    {
+      "idx": 33,
+      "babak": 4,
+      "role": "quiz_reveal",
+      "module": "C",
+      "text": "Syarat dua akar real berbeda adalah D sama dengan p kuadrat dikurangi empat q lebih dari nol.",
+      "start": 206.153,
+      "end": 211.947,
+      "words": [
+        {
+          "word": "Syarat",
+          "start": 206.153,
+          "end": 206.318
+        },
+        {
+          "word": "dua",
+          "start": 206.318,
+          "end": 206.586
+        },
+        {
+          "word": "akar",
+          "start": 206.586,
+          "end": 206.916
+        },
+        {
+          "word": "real",
+          "start": 206.916,
+          "end": 207.04
+        },
+        {
+          "word": "berbeda",
+          "start": 207.04,
+          "end": 207.555
+        },
+        {
+          "word": "adalah",
+          "start": 207.555,
+          "end": 207.864
+        },
+        {
+          "word": "D",
+          "start": 207.864,
+          "end": 208.235
+        },
+        {
+          "word": "sama",
+          "start": 208.235,
+          "end": 208.483
+        },
+        {
+          "word": "dengan",
+          "start": 208.483,
+          "end": 208.792
+        },
+        {
+          "word": "p",
+          "start": 208.792,
+          "end": 209.06
+        },
+        {
+          "word": "kuadrat",
+          "start": 209.06,
+          "end": 209.473
+        },
+        {
+          "word": "dikurangi",
+          "start": 209.473,
+          "end": 209.988
+        },
+        {
+          "word": "empat",
+          "start": 209.988,
+          "end": 210.565
+        },
+        {
+          "word": "q",
+          "start": 210.627,
+          "end": 210.73
+        },
+        {
+          "word": "lebih",
+          "start": 210.73,
+          "end": 211.266
+        },
+        {
+          "word": "dari",
+          "start": 211.266,
+          "end": 211.596
+        },
+        {
+          "word": "nol.",
+          "start": 211.596,
+          "end": 211.947
+        }
+      ]
+    },
+    {
+      "idx": 34,
+      "babak": 4,
+      "role": "quiz_reveal",
+      "module": "C",
+      "text": "Dari pernyataan satu, p kuadrat tidak pernah negatif dan negatif empat q pasti positif, sehingga D pasti positif.",
+      "start": 212.771,
+      "end": 219.41,
+      "words": [
+        {
+          "word": "Dari",
+          "start": 212.771,
+          "end": 212.833
+        },
+        {
+          "word": "pernyataan",
+          "start": 212.833,
+          "end": 213.225
+        },
+        {
+          "word": "satu,",
+          "start": 213.225,
+          "end": 213.617
+        },
+        {
+          "word": "p",
+          "start": 213.988,
+          "end": 214.019
+        },
+        {
+          "word": "kuadrat",
+          "start": 214.019,
+          "end": 214.338
+        },
+        {
+          "word": "tidak",
+          "start": 214.338,
+          "end": 214.586
+        },
+        {
+          "word": "pernah",
+          "start": 214.586,
+          "end": 214.771
+        },
+        {
+          "word": "negatif",
+          "start": 214.771,
+          "end": 215.204
+        },
+        {
+          "word": "dan",
+          "start": 215.637,
+          "end": 215.74
+        },
+        {
+          "word": "negatif",
+          "start": 215.74,
+          "end": 216.153
+        },
+        {
+          "word": "empat",
+          "start": 216.317,
+          "end": 216.441
+        },
+        {
+          "word": "q",
+          "start": 216.441,
+          "end": 216.647
+        },
+        {
+          "word": "pasti",
+          "start": 216.647,
+          "end": 217.018
+        },
+        {
+          "word": "positif,",
+          "start": 217.018,
+          "end": 217.328
+        },
+        {
+          "word": "sehingga",
+          "start": 218.07,
+          "end": 218.338
+        },
+        {
+          "word": "D",
+          "start": 218.338,
+          "end": 218.627
+        },
+        {
+          "word": "pasti",
+          "start": 218.627,
+          "end": 219.039
+        },
+        {
+          "word": "positif.",
+          "start": 219.039,
+          "end": 219.41
+        }
+      ]
+    },
+    {
+      "idx": 35,
+      "babak": 4,
+      "role": "quiz_reveal",
+      "module": "C",
+      "text": "Dari pernyataan dua, p kuadrat lebih dari empat dan negatif empat q minimal negatif empat, sehingga selisihnya pasti lebih dari nol.",
+      "start": 220.523,
+      "end": 228.399,
+      "words": [
+        {
+          "word": "Dari",
+          "start": 220.523,
+          "end": 220.627
+        },
+        {
+          "word": "pernyataan",
+          "start": 220.627,
+          "end": 221.039
+        },
+        {
+          "word": "dua,",
+          "start": 221.039,
+          "end": 221.389
+        },
+        {
+          "word": "p",
+          "start": 221.637,
+          "end": 221.678
+        },
+        {
+          "word": "kuadrat",
+          "start": 221.678,
+          "end": 222.09
+        },
+        {
+          "word": "lebih",
+          "start": 222.09,
+          "end": 222.482
+        },
+        {
+          "word": "dari",
+          "start": 222.482,
+          "end": 222.709
+        },
+        {
+          "word": "empat",
+          "start": 222.709,
+          "end": 223.142
+        },
+        {
+          "word": "dan",
+          "start": 223.492,
+          "end": 223.595
+        },
+        {
+          "word": "negatif",
+          "start": 223.595,
+          "end": 224.008
+        },
+        {
+          "word": "empat",
+          "start": 224.008,
+          "end": 224.296
+        },
+        {
+          "word": "q",
+          "start": 224.4,
+          "end": 224.503
+        },
+        {
+          "word": "minimal",
+          "start": 224.503,
+          "end": 224.915
+        },
+        {
+          "word": "negatif",
+          "start": 224.915,
+          "end": 225.492
+        },
+        {
+          "word": "empat,",
+          "start": 225.492,
+          "end": 225.822
+        },
+        {
+          "word": "sehingga",
+          "start": 226.317,
+          "end": 226.564
+        },
+        {
+          "word": "selisihnya",
+          "start": 226.606,
+          "end": 227.1
+        },
+        {
+          "word": "pasti",
+          "start": 227.1,
+          "end": 227.595
+        },
+        {
+          "word": "lebih",
+          "start": 227.595,
+          "end": 227.884
+        },
+        {
+          "word": "dari",
+          "start": 227.884,
+          "end": 228.069
+        },
+        {
+          "word": "nol.",
+          "start": 228.069,
+          "end": 228.399
+        }
+      ]
+    },
+    {
+      "idx": 36,
+      "babak": 4,
+      "role": "memory_anchor",
+      "module": "C",
+      "text": "Dua akar real berbeda butuh D lebih dari nol, kuadrat bilangan real tidak pernah negatif, cukup q negatif atau batas p kuadrat mengalahkan empat q.",
+      "start": 229.616,
+      "end": 239.244,
+      "words": [
+        {
+          "word": "Dua",
+          "start": 229.616,
+          "end": 229.657
+        },
+        {
+          "word": "akar",
+          "start": 229.657,
+          "end": 229.966
+        },
+        {
+          "word": "real",
+          "start": 229.966,
+          "end": 230.069
+        },
+        {
+          "word": "berbeda",
+          "start": 230.069,
+          "end": 230.544
+        },
+        {
+          "word": "butuh",
+          "start": 230.544,
+          "end": 230.997
+        },
+        {
+          "word": "D",
+          "start": 230.997,
+          "end": 231.348
+        },
+        {
+          "word": "lebih",
+          "start": 231.348,
+          "end": 231.616
+        },
+        {
+          "word": "dari",
+          "start": 231.616,
+          "end": 231.801
+        },
+        {
+          "word": "nol,",
+          "start": 231.801,
+          "end": 232.152
+        },
+        {
+          "word": "kuadrat",
+          "start": 232.832,
+          "end": 233.1
+        },
+        {
+          "word": "bilangan",
+          "start": 233.1,
+          "end": 233.389
+        },
+        {
+          "word": "real",
+          "start": 233.389,
+          "end": 233.739
+        },
+        {
+          "word": "tidak",
+          "start": 233.739,
+          "end": 234.11
+        },
+        {
+          "word": "pernah",
+          "start": 234.213,
+          "end": 234.358
+        },
+        {
+          "word": "negatif,",
+          "start": 234.358,
+          "end": 234.626
+        },
+        {
+          "word": "cukup",
+          "start": 235.492,
+          "end": 235.78
+        },
+        {
+          "word": "q",
+          "start": 235.883,
+          "end": 235.987
+        },
+        {
+          "word": "negatif",
+          "start": 235.987,
+          "end": 236.502
+        },
+        {
+          "word": "atau",
+          "start": 236.667,
+          "end": 236.77
+        },
+        {
+          "word": "batas",
+          "start": 236.77,
+          "end": 237.182
+        },
+        {
+          "word": "p",
+          "start": 237.306,
+          "end": 237.409
+        },
+        {
+          "word": "kuadrat",
+          "start": 237.409,
+          "end": 237.821
+        },
+        {
+          "word": "mengalahkan",
+          "start": 237.863,
+          "end": 238.564
+        },
+        {
+          "word": "empat",
+          "start": 238.564,
+          "end": 238.976
+        },
+        {
+          "word": "q.",
+          "start": 238.976,
+          "end": 239.244
+        }
+      ]
+    }
+  ],
+  "visual_cues": {
+    "babak_1_title": "Diskriminan, Definit & Letak Akar Kuadrat",
+    "babak_1_component": "cartesian_plot",
+    "babak_1_points": [
+      "D = b² - 4ac menentukan jumlah titik potong sumbu-x (2, 1, atau 0)",
+      "D < 0 & a > 0 → definit positif; D < 0 & a < 0 → definit negatif",
+      "Letak akar terhadap 0 = irisan syarat D, jumlah (-b/a), dan hasil kali (c/a)"
+    ],
+    "babak_2_title": "Irisan Diskriminan & Vieta untuk Akar Positif",
+    "babak_2_component": "scale_line",
+    "babak_2_steps": [
+      "D > 0 → p² - 16 > 0 → p < -4 atau p > 4",
+      "x₁ + x₂ > 0 → p > -2 dan x₁x₂ > 0 → p > -5",
+      "Irisan garis bilangan → p > 4 (uji p = 5 → akar 2 dan 5)"
+    ],
+    "babak_3_title": "Lab Kontras: Jebakan Syarat Definit Positif",
+    "babak_3_component": "cartesian_plot",
+    "babak_3_wrong": "ax² + 2x + a > 0 → hanya D < 0 → a < -1 atau a > 1 (a = -2 lolos!)",
+    "babak_3_right": "Wajib D < 0 DAN a > 0 → irisan menghasilkan a > 1",
+    "babak_4_quiz": {
+      "format": "DS_5OPT",
+      "question": "Dengan p dan q adalah bilangan real, apakah persamaan kuadrat x² + px + q = 0 memiliki dua akar real yang berbeda? Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut.\n(1) q < 0\n(2) p > 2 dan q ≤ 1",
+      "options": {
+        "A": "Pernyataan (1) SAJA cukup, (2) saja tidak cukup",
+        "B": "Pernyataan (2) SAJA cukup, (1) saja tidak cukup",
+        "C": "DUA pernyataan BERSAMA-SAMA cukup, satu saja tidak cukup",
+        "D": "Pernyataan (1) SAJA cukup ATAU pernyataan (2) SAJA cukup",
+        "E": "Pernyataan (1) dan (2) TIDAK CUKUP"
+      },
+      "correct": "D",
+      "anchor_text": "Dua akar real berbeda butuh D > 0; kuadrat real tak pernah negatif, cukup q < 0 atau batas p² mengalahkan 4q."
+    }
+  }
+}

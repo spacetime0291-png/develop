@@ -1,0 +1,2423 @@
+/* ============================================================================
+ * SkolAce Locked 1280x720 Percentage Layout System (layouts_1280.css)
+ * - Strictly scoped under .ly-stage (zero leakage to legacy lessons or player UI).
+ * - 100% CSS custom properties var(--v-*) + color-mix() (ZERO hardcoded hex).
+ * - Mobile-safe virtual typography floor >= 16px (readable at 0.50x on 800x360).
+ * - Wave 1 (7 active archetypes) + Wave 2-3 (4 architectural stubs).
+ * ============================================================================ */
+
+.ly-stage,
+.ly-stage *,
+.ly-stage *::before,
+.ly-stage *::after {
+  box-sizing: border-box;
+}
+
+/* Absolute Safe Zone inside 1280x720 Virtual Stage (expanded top when narrator badge hidden) */
+.skolace-player.ly-has-stages .voice-pulse-pill,
+.skolace-player.ly-has-stages #voice-pulse {
+  display: none !important;
+}
+
+.ly-stage {
+  position: absolute;
+  left: 2.5%;
+  top: 2.8%;
+  width: 95%;
+  height: 79.8%;
+  z-index: 6;
+  overflow: hidden;
+  pointer-events: none;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--v-ink);
+}
+
+/* Fallback normalization if a caller mounts .ly-stage inside #active-zone (1200x513) */
+.sp-active-zone > .ly-stage {
+  left: 0.9333%;
+  top: 0%;
+  width: 98.1333%;
+  height: 100%;
+}
+
+.ly-stage .ly-interactive,
+.ly-stage button,
+.ly-stage [role="button"] {
+  pointer-events: auto;
+}
+
+/* ============================================================================
+ * MOBILE-SAFE VIRTUAL TYPOGRAPHY FLOOR (>= 16px virtual)
+ * ============================================================================ */
+.ly-stage .ly-eyebrow,
+.ly-stage .ly-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--v-accent-soft);
+  color: var(--v-accent);
+  border: 1px solid color-mix(in srgb, var(--v-accent) 40%, var(--v-border));
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ly-stage .ly-badge.is-correct,
+.ly-stage .ly-eyebrow.is-correct {
+  background: var(--v-correct-bg);
+  color: var(--v-correct);
+  border-color: color-mix(in srgb, var(--v-correct) 48%, var(--v-border));
+}
+
+.ly-stage .ly-badge.is-danger,
+.ly-stage .ly-eyebrow.is-danger {
+  background: var(--v-danger-bg);
+  color: var(--v-danger);
+  border-color: color-mix(in srgb, var(--v-danger) 48%, var(--v-border));
+}
+
+.ly-stage .ly-badge.is-neutral,
+.ly-stage .ly-eyebrow.is-neutral {
+  background: var(--v-surface-alt);
+  color: var(--v-muted);
+  border-color: var(--v-border);
+}
+
+.ly-stage .ly-title {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: var(--v-ink);
+}
+
+.ly-stage .ly-hero-text,
+.ly-stage .ly-sentence {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.42;
+  color: var(--v-ink);
+}
+
+.ly-stage .ly-body,
+.ly-stage .ly-note-body {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--v-ink);
+}
+
+.ly-stage .ly-stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 4px 8px;
+  border-bottom: 1px solid var(--v-border);
+}
+
+.ly-stage .ly-stage-head .ly-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* ============================================================================
+ * PURE TEXT LEAF SLOTS & DIFF / FOCUS STATES
+ * ============================================================================ */
+.ly-stage .ly-write-target {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+}
+
+.ly-stage .is-dimmed,
+.ly-stage [data-focus="dim"] {
+  opacity: 0.28;
+  filter: saturate(0.65);
+  transform: translateY(0) scale(1);
+  transition: opacity 0.25s ease, filter 0.25s ease, transform 0.25s ease;
+}
+
+.ly-stage .is-focused,
+.ly-stage [data-focus="active"] {
+  opacity: 1;
+  filter: none;
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--v-surface) 88%, var(--v-accent) 12%) 0%,
+    color-mix(in srgb, var(--v-surface) 92%, var(--v-ink) 8%) 100%
+  );
+  border-color: var(--v-accent);
+  box-shadow:
+    0 0 0 1.5px color-mix(in srgb, var(--v-accent) 55%, transparent),
+    0 10px 26px color-mix(in srgb, var(--v-accent) 20%, transparent);
+  transform: translateY(-2px) scale(1.015);
+  transition: opacity 0.25s ease, filter 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+/* ============================================================================
+ * 4-THEME ADAPTIVE WORD HIGHLIGHTING (STABILO) & INLINE SWAP
+ * ============================================================================ */
+.ly-stage .ly-tok,
+.ly-stage .ly-token {
+  position: relative;
+  display: inline;
+  padding: 0;
+  margin: 0;
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+  border-bottom: none;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ly-stage .ly-tok-hl,
+.ly-stage .ly-tok[data-hl="accent"],
+.ly-stage .ly-token[data-hl="accent"] {
+  background: color-mix(in srgb, var(--v-accent) 24%, transparent);
+  color: var(--v-accent);
+  padding: 0;
+  font-weight: 800;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--v-accent) 24%, transparent), inset 0 -2px 0 currentColor;
+}
+
+.ly-stage .ly-tok-wrong,
+.ly-stage .ly-tok[data-hl="danger"],
+.ly-stage .ly-token[data-hl="danger"] {
+  background: color-mix(in srgb, var(--v-danger) 24%, transparent);
+  color: var(--v-danger);
+  padding: 0;
+  font-weight: 800;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--v-danger) 24%, transparent), inset 0 -2px 0 currentColor;
+}
+
+.ly-stage .ly-tok-right,
+.ly-stage .ly-tok[data-hl="correct"],
+.ly-stage .ly-token[data-hl="correct"] {
+  background: color-mix(in srgb, var(--v-correct) 24%, transparent);
+  color: var(--v-correct);
+  padding: 0;
+  font-weight: 800;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--v-correct) 24%, transparent), inset 0 -2px 0 currentColor;
+}
+
+:root[data-theme="light"] .ly-stage .ly-tok-hl,
+:root[data-theme="light"] .ly-stage .ly-tok[data-hl="accent"],
+:root[data-theme="light"] .ly-stage .ly-token[data-hl="accent"],
+:root[data-theme="prism"] .ly-stage .ly-tok-hl,
+:root[data-theme="prism"] .ly-stage .ly-tok[data-hl="accent"],
+:root[data-theme="prism"] .ly-stage .ly-token[data-hl="accent"] {
+  color: color-mix(in srgb, var(--v-accent) 82%, var(--v-ink) 18%);
+}
+
+:root[data-theme="light"] .ly-stage .ly-tok-wrong,
+:root[data-theme="light"] .ly-stage .ly-tok[data-hl="danger"],
+:root[data-theme="light"] .ly-stage .ly-token[data-hl="danger"],
+:root[data-theme="prism"] .ly-stage .ly-tok-wrong,
+:root[data-theme="prism"] .ly-stage .ly-tok[data-hl="danger"],
+:root[data-theme="prism"] .ly-stage .ly-token[data-hl="danger"] {
+  color: color-mix(in srgb, var(--v-danger) 82%, var(--v-ink) 18%);
+}
+
+:root[data-theme="light"] .ly-stage .ly-tok-right,
+:root[data-theme="light"] .ly-stage .ly-tok[data-hl="correct"],
+:root[data-theme="light"] .ly-stage .ly-token[data-hl="correct"],
+:root[data-theme="prism"] .ly-stage .ly-tok-right,
+:root[data-theme="prism"] .ly-stage .ly-tok[data-hl="correct"],
+:root[data-theme="prism"] .ly-stage .ly-token[data-hl="correct"] {
+  color: color-mix(in srgb, var(--v-correct) 82%, var(--v-ink) 18%);
+}
+
+.ly-stage .ly-tok[data-struck="1"],
+.ly-stage .ly-token[data-struck="1"],
+.ly-stage .ly-tok[data-struck="1"] .ly-swap-old,
+.ly-stage .ly-token[data-struck="1"] .ly-swap-old {
+  text-decoration: line-through;
+  text-decoration-thickness: 2.5px;
+  text-decoration-color: var(--v-danger);
+}
+
+.ly-stage .ly-swap-new {
+  font-size: 1em;
+  font-weight: 800;
+  color: var(--v-correct);
+}
+
+/* ============================================================================
+ * PURE CSS MOTION UTILITIES
+ * ============================================================================ */
+.ly-stage .ly-dash-flow {
+  stroke-dasharray: 7 5;
+  animation: lyDashFlow 1.4s linear infinite;
+}
+
+@keyframes lyDashFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.ly-stage .ly-ambient-float {
+  animation: lyAmbientFloat 4s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes lyAmbientFloat {
+  0%, 100% {
+    transform: translateY(-3px);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+.ly-stage .ly-diff-old {
+  display: inline-block;
+  color: var(--v-danger);
+  background: var(--v-danger-bg);
+  text-decoration: line-through;
+  text-decoration-thickness: 2.5px;
+  text-decoration-color: var(--v-danger);
+  padding: 2px 9px;
+  border-radius: 7px;
+  font-weight: 700;
+}
+
+.ly-stage .ly-diff-new {
+  display: inline-block;
+  color: var(--v-correct);
+  background: var(--v-correct-bg);
+  padding: 2px 10px;
+  border-radius: 7px;
+  font-weight: 800;
+  animation: lyDiffPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes lyDiffPop {
+  0% { transform: scale(0.92); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.ly-stage .ly-num-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 17px;
+  font-weight: 800;
+  background: var(--v-accent-soft);
+  color: var(--v-accent);
+  border: 1px solid color-mix(in srgb, var(--v-accent) 42%, var(--v-border));
+  flex-shrink: 0;
+}
+
+.ly-stage .ly-num-badge.is-correct {
+  background: var(--v-correct-bg);
+  color: var(--v-correct);
+  border-color: color-mix(in srgb, var(--v-correct) 48%, var(--v-border));
+}
+
+.ly-stage .ly-num-badge.is-danger {
+  background: var(--v-danger-bg);
+  color: var(--v-danger);
+  border-color: color-mix(in srgb, var(--v-danger) 48%, var(--v-border));
+}
+
+.ly-stage .ly-svg-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  min-width: 0;
+}
+
+.ly-stage .ly-svg-slot svg,
+.ly-stage .ly-duel-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ly-stage .ly-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 14px;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+  background: linear-gradient(
+    155deg,
+    var(--v-surface) 0%,
+    color-mix(in srgb, var(--v-surface) 90%, var(--v-ink) 10%) 100%
+  );
+  border: 1px solid var(--v-border);
+  border-left: 3px solid var(--v-accent);
+  box-shadow: var(--v-card-shadow);
+  color: var(--v-ink);
+}
+
+.ly-stage .ly-chip.is-correct {
+  background: var(--v-correct-bg);
+  border-color: color-mix(in srgb, var(--v-correct) 50%, var(--v-border));
+  color: var(--v-correct);
+}
+
+.ly-stage .ly-chip.is-danger {
+  background: var(--v-danger-bg);
+  border-color: color-mix(in srgb, var(--v-danger) 50%, var(--v-border));
+  color: var(--v-danger);
+}
+
+.ly-stage .ly-chip.is-accent {
+  background: var(--v-accent-soft);
+  border-color: color-mix(in srgb, var(--v-accent) 50%, var(--v-border));
+  color: var(--v-accent);
+}
+
+.ly-stage .ly-replay-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 24px;
+  border-radius: 999px;
+  border: 1.5px solid var(--v-accent);
+  background: var(--v-accent);
+  color: var(--v-surface);
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 800;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: var(--v-card-shadow);
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.ly-stage .ly-replay-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* ============================================================================
+ * ARCHETYPE 1: .ly-focal-center (Centered Editorial Focus + Integrated SVG)
+ * ============================================================================ */
+.ly-stage.ly-focal-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ly-stage.ly-focal-center .ly-focal-wrap {
+  width: 88%;
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  padding: 8px 0;
+}
+
+.ly-stage.ly-focal-center .ly-focal-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 96%;
+  flex-shrink: 0;
+}
+
+.ly-stage.ly-focal-center .ly-title {
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.14;
+}
+
+.ly-stage.ly-focal-center .ly-hero-text {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--v-ink);
+}
+
+.ly-stage.ly-focal-center .ly-svg-inline,
+.ly-stage.ly-focal-center .ly-svg-slot {
+  width: 480px;
+  height: 180px;
+  margin: 6px auto;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ly-stage.ly-focal-center .ly-svg-inline svg,
+.ly-stage.ly-focal-center .ly-svg-slot svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ly-stage.ly-focal-center .ly-focal-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.ly-stage.ly-focal-center .ly-chips-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ly-stage.ly-focal-center .ly-chips-row .ly-chip {
+  height: 50px;
+  padding: 0 18px;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.ly-stage.ly-focal-center .ly-focal-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 92%;
+  max-width: 1080px;
+  flex-shrink: 0;
+}
+
+.ly-stage.ly-focal-center .ly-anchor-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.ly-stage.ly-focal-center .ly-anchor-row {
+  height: 62px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 20px;
+  border-radius: 12px;
+  background: linear-gradient(
+    155deg,
+    var(--v-surface) 0%,
+    color-mix(in srgb, var(--v-surface) 90%, var(--v-ink) 10%) 100%
+  );
+  border: 1px solid var(--v-border);
+  border-left: 3px solid var(--v-accent);
+  box-shadow: var(--v-card-shadow);
+}
+
+.ly-stage.ly-focal-center .ly-anchor-row .ly-body,
+.ly-stage.ly-focal-center .ly-focal-foot .ly-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.ly-stage.ly-focal-center:has(.ly-anchor-list) .ly-title,
+.ly-stage.ly-focal-center.is-anchor-variant .ly-title {
+  font-size: 40px;
+}
+
+.ly-stage.ly-focal-center:has(.ly-anchor-list) .ly-svg-slot,
+.ly-stage.ly-focal-center.is-anchor-variant .ly-svg-slot {
+  width: 240px;
+  height: 96px;
+  margin: 0 auto;
+}
+
+.ly-stage.ly-focal-center:has(.ly-anchor-list) .ly-replay-btn,
+.ly-stage.ly-focal-center.is-anchor-variant .ly-replay-btn {
+  height: 46px;
+  padding: 0 24px;
+}
+
+/* ============================================================================
+ * ARCHETYPE 2: .ly-radial-map (Hub + 4 Quadrant Branches + Full Connector SVG)
+ * ============================================================================ */
+.ly-stage.ly-radial-map .ly-stage-head {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 56px;
+}
+
+.ly-stage.ly-radial-map .ly-radial-body {
+  position: relative;
+  width: 100%;
+  height: calc(100% - 64px);
+  margin-top: 64px;
+}
+
+.ly-stage.ly-radial-map .ly-connector-layer,
+.ly-stage.ly-radial-map .ly-radial-connectors {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ly-stage.ly-radial-map .ly-connector-layer svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ly-stage.ly-radial-map .ly-hub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 24.5%;
+  height: 31%;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 18px;
+  text-align: center;
+  border-radius: 16px;
+  background: var(--v-surface);
+  border: 1.5px solid var(--v-accent);
+  box-shadow: var(--v-card-shadow);
+}
+
+.ly-stage.ly-radial-map .ly-hub-title {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.18;
+  color: var(--v-accent);
+}
+
+.ly-stage.ly-radial-map .ly-hub-sub {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--v-muted);
+}
+
+.ly-stage.ly-radial-map .ly-branch {
+  position: absolute;
+  width: 35.5%;
+  height: 47.5%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: linear-gradient(
+    155deg,
+    var(--v-surface) 0%,
+    color-mix(in srgb, var(--v-surface) 90%, var(--v-ink) 10%) 100%
+  );
+  border: 1px solid var(--v-border);
+  border-top: 3px solid var(--v-accent);
+  box-shadow: var(--v-card-shadow);
+  overflow: hidden;
+  transition: opacity 0.25s ease, filter 0.25s ease, transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ly-stage.ly-radial-map .ly-branch.is-tl { left: 0; top: 0; }
+.ly-stage.ly-radial-map .ly-branch.is-tr { right: 0; top: 0; }
+.ly-stage.ly-radial-map .ly-branch.is-bl { left: 0; bottom: 0; }
+.ly-stage.ly-radial-map .ly-branch.is-br { right: 0; bottom: 0; }
+
+.ly-stage.ly-radial-map .ly-branch.is-correct {
+  border-color: color-mix(in srgb, var(--v-correct) 55%, var(--v-border));
+  border-top-color: var(--v-correct);
+}
+
+.ly-stage.ly-radial-map .ly-branch.is-danger {
+  border-color: color-mix(in srgb, var(--v-danger) 55%, var(--v-border));
+  border-top-color: var(--v-danger);
+}
+
+.ly-stage.ly-radial-map .ly-branch-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.ly-stage.ly-radial-map .ly-branch-title {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--v-ink);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ly-stage.ly-radial-map .ly-branch-rule {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.28;
+  color: var(--v-ink);
+  flex: 0 1 auto;
+  min-height: 0;
+}
+
+.ly-stage.ly-radial-map .ly-branch-example {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--v-accent);
+  padding-top: 6px;
+  border-top: 1px solid var(--v-border);
+  flex-shrink: 0;
+}
+
+.ly-stage.ly-radial-map .ly-branch-example .ly-tok {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: var(--v-surface-alt);
+  border: 1px solid var(--v-border);
+}
+
+/* ============================================================================
+ * ARCHETYPE 3: .ly-pipeline-3 (3 Sequential Stations + 2 SVG Connectors)
+ * ============================================================================ */
+.ly-stage.ly-pipeline-3 .ly-stage-head {
+  position: absolute;
+  left: 0%;
+  top: 0%;
+  width: 100%;
+  height: 14%;
+}
+
+.ly-stage.ly-pipeline-3 .ly-station {
+  position: absolute;
+  top: 22%;
+  width: 28%;
+  height: 64%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: linear-gradient(
+    155deg,
+    var(--v-surface) 0%,
+    color-mix(in srgb, var(--v-surface) 90%, var(--v-ink) 10%) 100%
+  );
+  border: 1px solid var(--v-border);
+  border-top: 3px solid var(--v-accent);
+  box-shadow: var(--v-card-shadow);
+  overflow: hidden;
+  transition: opacity 0.25s ease, filter 0.25s ease, transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ly-stage.ly-pipeline-3 .ly-station.is-s1 { left: 0%; }
+.ly-stage.ly-pipeline-3 .ly-station.is-s2 { left: 36%; }
+.ly-stage.ly-pipeline-3 .ly-station.is-s3 { left: 72%; }
+
+.ly-stage.ly-pipeline-3 .ly-station.is-correct { border-top-color: var(--v-correct); }
+.ly-stage.ly-pipeline-3 .ly-station.is-danger { border-top-color: var(--v-danger); }
+
+.ly-stage.ly-pipeline-3 .ly-station-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.ly-stage.ly-pipeline-3 .ly-station-svg {
+  width: 100%;
+  height: 76px;
+  flex-shrink: 0;
+}
+
+.ly-stage.ly-pipeline-3 .ly-station-title {
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.22;
+  color: var(--v-ink);
+  flex-shrink: 0;
+}
+
+.ly-stage.ly-pipeline-3 .ly-station-body {
+  font-size: 22px;
+  line-height: 1.32;
+  color: var(--v-ink);
+  flex: 0 1 auto;
+  min-height: 0;
+}
+
+.ly-stage.ly-pipeline-3 .ly-station-example {
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.28;
+  color: var(--v-accent);
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--v-surface-alt);
+  border: 1px solid var(--v-border);
+  flex-shrink: 0;
+}
+
+.ly-stage.ly-pipeline-3 .ly-pipe-connector {
+  position: absolute;
+  top: 22%;
+  width: 8%;
+  height: 64%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.ly-stage.ly-pipeline-3 .ly-pipe-connector.is-c1 { left: 28%; }
+.ly-stage.ly-pipeline-3 .ly-pipe-connector.is-c2 { left: 64%; }
+
+.ly-stage.ly-pipeline-3 .ly-pipe-note {
+  position: absolute;
+  left: 0%;
+  top: 88%;
+  width: 100%;
+  height: 12%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 6px 18px;
+  border-top: 1px solid var(--v-border);
+  text-align: center;
+}
+
+.ly-stage.ly-pipeline-3 .ly-pipe-note .ly-body {
+  font-weight: 600;
+  color: var(--v-muted);
+}
+
+/* ============================================================================
+ * ARCHETYPE 4: .ly-workbench-editorial (Full-Width Sentence + Overlay + Notes)
+ * ============================================================================ */
+.ly-stage.ly-workbench-editorial .ly-stage-head {
+  position: absolute;
+  left: 0%;
+  top: 0%;
+  width: 100%;
+  height: 9.5%;
+}
+
+.ly-stage.ly-workbench-editorial .ly-workbench-deck {
+  position: absolute;
+  left: 0;
+  top: 10.5%;
+  width: 100%;
+  height: 33.5%;
+  display: flex;
+  align-items: center;
+  padding: 18px 26px;
+  border-radius: 16px;
+  background: linear-gradient(
+    155deg,
+    var(--v-surface) 0%,
+    color-mix(in srgb, var(--v-surface) 90%, var(--v-ink) 10%) 100%
+  );
+  border: 1px solid var(--v-border);
+  border-left: 4px solid var(--v-accent);
+  box-shadow: var(--v-card-shadow);
+  overflow: visible;
+}
+
+.ly-stage.ly-workbench-editorial .ly-sentence-area {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.42;
+  color: var(--v-ink);
+}
+
+.ly-stage.ly-workbench-editorial .ly-token {
+  position: relative;
+  display: inline;
+  padding: 0;
+  margin: 0;
+  border-radius: 4px;
+}
+
+.ly-stage.ly-workbench-editorial .ly-token.is-mark {
+  background: var(--v-mark-bg);
+  color: var(--v-mark-ink);
+}
+
+.ly-stage.ly-workbench-editorial .ly-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+}
+
+.ly-stage.ly-workbench-editorial .ly-pointer-prop {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.ly-stage.ly-workbench-editorial .ly-workbench-notes {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 54%;
+  display: grid;
+  grid-template-columns: repeat(var(--ly-cols, 3), minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ly-stage.ly-workbench-editorial .ly-note-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: linear-gradient(
+    155deg,
+    var(--v-surface) 0%,
+    color-mix(in srgb, var(--v-surface) 90%, var(--v-ink) 10%) 100%
+  );
+  border: 1px solid var(--v-border);
+  border-top: 3px solid var(--v-accent);
+  box-shadow: var(--v-card-shadow);
+  overflow: hidden;
+  min-height: 0;
+  transition: opacity 0.25s ease, filter 0.25s ease, transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ly-stage.ly-workbench-editorial .ly-note-card.is-correct {
+  border-color: color-mix(in srgb, var(--v-correct) 52%, var(--v-border));
+  border-top-color: var(--v-correct);
+}
+
+.ly-stage.ly-workbench-editorial .ly-note-card.is-danger {
+  border-color: color-mix(in srgb, var(--v-danger) 52%, var(--v-border));
+  border-top-color: var(--v-danger);
+}
+
+.ly-stage.ly-workbench-editorial .ly-note-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.ly-stage.ly-workbench-editorial .ly-note-title {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--v-ink);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ly-stage.ly-workbench-editorial .ly-note-body {
+  font-size: 22.5px;
+  line-height: 1.32;
+  color: var(--v-muted);
+  flex: 0 1 auto;
+  min-height: 0;
+}
+
+.ly-stage.ly-workbench-editorial .ly-note-diff {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 25.5px;
+  font-weight: 800;
+  padding-top: 10px;
+  border-top: 1px solid var(--v-border);
+  flex-shrink: 0;
+}
+
+.ly-stage.ly-workbench-editorial .ly-note-diff .ly-diff-old,
+.ly-stage.ly-workbench-editorial .ly-note-diff .ly-diff-new {
+  padding: 5px 14px;
+}
+
+.ly-stage.ly-workbench-editorial .ly-diff-arrow {
+  color: var(--v-muted);
+  font-weight: 800;
+}
+
+/* ============================================================================
+ * ARCHETYPE 5: .ly-contrast-stack (2 Full-Width Horizontal Sentence Lanes)
+ * ============================================================================ */
+.ly-stage.ly-contrast-stack .ly-stage-head {
+  position: absolute;
+  left: 0%;
+  top: 0%;
+  width: 100%;
+  height: 13%;
+}
+
+.ly-stage.ly-contrast-stack .ly-stack-row {
+  position: absolute;
+  left: 1%;
+  width: 98%;
+  height: 238px;
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  padding: 14px 20px;
+  border-radius: 16px;
+  background: var(--v-surface);
+  border: 1px solid var(--v-border);
+  overflow: hidden;
+}
+
+.ly-stage.ly-contrast-stack .ly-stack-row.is-wrong {
+  top: 68px;
+  border-left: 5px solid var(--v-danger);
+  background: color-mix(in srgb, var(--v-danger-bg) 32%, var(--v-surface));
+}
+
+.ly-stage.ly-contrast-stack .ly-stack-row.is-right {
+  top: 322px;
+  border-left: 5px solid var(--v-correct);
+  background: color-mix(in srgb, var(--v-correct-bg) 34%, var(--v-surface));
+}
+
+.ly-stage.ly-contrast-stack .ly-stack-rail {
+  width: 176px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-right: 1px solid var(--v-border);
+  padding-right: 12px;
+}
+
+.ly-stage.ly-contrast-stack .ly-stack-rail .ly-badge {
+  font-size: 16.5px;
+}
+
+.ly-stage.ly-contrast-stack .ly-stack-rail .ly-svg-slot {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.ly-stage.ly-contrast-stack .ly-stack-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ly-stage.ly-contrast-stack .ly-stack-content .ly-sentence {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.36;
+}
+
+.ly-stage.ly-contrast-stack .ly-stack-content .ly-note-body {
+  font-size: 22px;
+  color: var(--v-muted);
+}
+
+/* ============================================================================
+ * ARCHETYPE 6: .ly-contrast-duel (Left vs Right Symmetrical Columns + Divider)
+ * ============================================================================ */
+.ly-stage.ly-contrast-duel .ly-stage-head {
+  position: absolute;
+  left: 0%;
+  top: 0%;
+  width: 100%;
+  height: 13%;
+}
+
+.ly-stage.ly-contrast-duel .ly-duel-col {
+  position: absolute;
+  top: 68px;
+  width: 556px;
+  height: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 20px 24px;
+  border-radius: 18px;
+  background: linear-gradient(
+    155deg,
+    var(--v-surface) 0%,
+    color-mix(in srgb, var(--v-surface) 90%, var(--v-ink) 10%) 100%
+  );
+  border: 1px solid var(--v-border);
+  border-top: 4px solid var(--v-accent);
+  box-shadow: var(--v-card-shadow);
+  overflow: hidden;
+  transition: opacity 0.25s ease, filter 0.25s ease, transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ly-stage.ly-contrast-duel .ly-duel-col.is-left { left: 0; }
+.ly-stage.ly-contrast-duel .ly-duel-col.is-right { right: 0; left: auto; }
+
+.ly-stage.ly-contrast-duel .ly-duel-col.is-danger {
+  border-top: 4px solid var(--v-danger);
+  background: color-mix(in srgb, var(--v-danger-bg) 28%, var(--v-surface));
+}
+
+.ly-stage.ly-contrast-duel .ly-duel-col.is-correct {
+  border-top: 4px solid var(--v-correct);
+  background: color-mix(in srgb, var(--v-correct-bg) 30%, var(--v-surface));
+}
+
+.ly-stage.ly-contrast-duel .ly-duel-col .ly-svg-slot,
+.ly-stage.ly-contrast-duel .ly-duel-icon {
+  width: 112px;
+  height: 112px;
+  max-height: 112px;
+  flex-shrink: 0;
+}
+
+.ly-stage.ly-contrast-duel .ly-duel-title {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--v-ink);
+}
+
+.ly-stage.ly-contrast-duel .ly-duel-hero {
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.18;
+}
+
+.ly-stage.ly-contrast-duel .ly-duel-col .ly-body {
+  font-size: 22px;
+}
+
+.ly-stage.ly-contrast-duel .ly-duel-divider {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 68px;
+  width: 84px;
+  height: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  pointer-events: none;
+}
+
+.ly-stage.ly-contrast-duel .ly-divider-symbol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--v-accent-soft);
+  border: 1.5px solid var(--v-accent);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--v-accent);
+  flex-shrink: 0;
+}
+
+.ly-stage.ly-contrast-duel .ly-duel-divider .ly-svg-slot {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.ly-stage.ly-contrast-duel .ly-duel-note {
+  position: absolute;
+  left: 0%;
+  top: 90%;
+  width: 100%;
+  height: 10%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-top: 1px solid var(--v-border);
+  padding: 6px 16px;
+}
+
+.ly-stage.ly-contrast-duel .ly-duel-note .ly-body {
+  font-weight: 600;
+  color: var(--v-muted);
+}
+
+/* ============================================================================
+ * ARCHETYPE 7: .ly-quiz-arena (Left 32% Context Panel, Synced w/ #quiz-overlay)
+ * ============================================================================ */
+.ly-stage.ly-quiz-arena .ly-quiz-panel {
+  position: absolute;
+  left: 0%;
+  top: 0%;
+  width: 32%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 18px;
+  background: linear-gradient(
+    155deg,
+    var(--v-surface) 0%,
+    color-mix(in srgb, var(--v-surface) 90%, var(--v-ink) 10%) 100%
+  );
+  border: 1px solid var(--v-border);
+  border-top: 3px solid var(--v-accent);
+  box-shadow: var(--v-card-shadow);
+  overflow: hidden;
+}
+
+.ly-stage.ly-quiz-arena .ly-quiz-art {
+  width: 100%;
+  height: 196px;
+  flex: 0 0 196px;
+  border-radius: 12px;
+  background: var(--v-surface-alt);
+  border: 1px solid var(--v-border);
+  padding: 12px;
+  overflow: hidden;
+}
+
+.ly-stage.ly-quiz-arena .ly-quiz-art svg {
+  width: 88%;
+  height: 88%;
+}
+
+.ly-stage.ly-quiz-arena .ly-quiz-question {
+  margin-top: 14px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--v-ink);
+  flex-shrink: 0;
+}
+
+.ly-stage.ly-quiz-arena .ly-quiz-checks {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.ly-stage.ly-quiz-arena .ly-quiz-check-row {
+  flex: 0 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: linear-gradient(
+    155deg,
+    var(--v-surface-alt) 0%,
+    color-mix(in srgb, var(--v-surface) 90%, var(--v-ink) 10%) 100%
+  );
+  border: 1px solid var(--v-border);
+  border-left: 3px solid var(--v-accent);
+  overflow: hidden;
+  transition: opacity 0.25s ease, filter 0.25s ease, transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ly-stage.ly-quiz-arena .ly-quiz-check-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ly-stage.ly-quiz-arena .ly-quiz-check-title {
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--v-ink);
+}
+
+.ly-stage.ly-quiz-arena .ly-quiz-check-sub {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.24;
+  color: var(--v-muted);
+}
+
+/* Scoped #quiz-overlay overrides when LK stages are active (zero edits to player.css) */
+.skolace-player.ly-has-stages .quiz-overlay {
+  top: 2.8%;
+  bottom: 16.5%;
+  height: auto;
+  gap: 10px;
+}
+
+.skolace-player.ly-has-stages .quiz-overlay .quiz-premise-row {
+  padding: 10px 16px;
+  gap: 4px;
+}
+
+.skolace-player.ly-has-stages .quiz-overlay .quiz-phase-badge {
+  font-size: 16px;
+}
+
+.skolace-player.ly-has-stages .quiz-overlay .quiz-premise-fact {
+  font-size: 22px;
+  line-height: 1.24;
+}
+
+.skolace-player.ly-has-stages .quiz-overlay .quiz-premise-conc {
+  font-size: 21px;
+  line-height: 1.24;
+}
+
+.skolace-player.ly-has-stages .quiz-overlay .quiz-question-box {
+  font-size: 30px;
+  line-height: 1.24;
+}
+
+.skolace-player.ly-has-stages .quiz-overlay .quiz-options-grid {
+  gap: 10px;
+  align-content: start;
+}
+
+.skolace-player.ly-has-stages .quiz-overlay .quiz-options-grid:has(#quiz-opt-c:not([hidden])):not(:has(#quiz-opt-e:not([hidden]))) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.skolace-player.ly-has-stages .quiz-overlay .quiz-options-grid:has(#quiz-opt-e:not([hidden])) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.skolace-player.ly-has-stages .quiz-overlay .quiz-options-grid:has(#quiz-opt-e:not([hidden])) #quiz-opt-e {
+  grid-column: 1 / -1;
+}
+
+.skolace-player.ly-has-stages .quiz-overlay .quiz-option-card {
+  padding: 10px 16px;
+  gap: 4px;
+  min-height: 0;
+}
+
+.skolace-player.ly-has-stages .quiz-overlay .quiz-options-grid:has(#quiz-opt-e:not([hidden])) .quiz-option-card {
+  padding: 7px 14px;
+  gap: 2px;
+}
+
+.skolace-player.ly-has-stages .quiz-overlay .quiz-opt-pill,
+.skolace-player.ly-has-stages .quiz-overlay .quiz-opt-status {
+  font-size: 16px;
+}
+
+.skolace-player.ly-has-stages .quiz-overlay .quiz-opt-text {
+  font-size: 23.5px;
+  line-height: 1.26;
+}
+
+.skolace-player.ly-has-stages .quiz-overlay .quiz-options-grid:has(#quiz-opt-e:not([hidden])) .quiz-opt-text {
+  font-size: 22px;
+  line-height: 1.22;
+}
+
+.skolace-player.ly-has-stages .quiz-overlay .katex {
+  font-size: 1.04em;
+  line-height: 1.2;
+  color: inherit;
+}
+
+.skolace-player.ly-has-stages .quiz-overlay .katex-display {
+  margin: 2px 0;
+  font-size: 24px;
+}
+
+.skolace-player.ly-has-stages .quiz-overlay .quiz-footer-slot {
+  min-height: 76px;
+}
+
+.skolace-player.ly-has-stages .quiz-overlay .quiz-wait-hint {
+  font-size: 21px;
+}
+
+.skolace-player.ly-has-stages .quiz-overlay .quiz-answer-banner {
+  padding: 10px 16px;
+  gap: 4px;
+}
+
+.skolace-player.ly-has-stages .quiz-overlay .quiz-ans-title {
+  font-size: 23px;
+  line-height: 1.2;
+}
+
+.skolace-player.ly-has-stages .quiz-overlay .quiz-ans-sub {
+  font-size: 21.5px;
+  line-height: 1.3;
+}
+
+/* Math Quiz Board coordination: scoped to .ly-math-quiz-mode (0% effect on language episodes) */
+.skolace-player.ly-math-quiz-mode .quiz-overlay {
+  left: 56.5% !important;
+  right: 3.5% !important;
+  width: 40% !important;
+  top: 9% !important;
+  bottom: auto !important;
+  max-height: none !important;
+  height: auto !important;
+  padding: 10px 14px !important;
+  gap: 10px !important;
+  justify-content: flex-start !important;
+  overflow: visible !important;
+}
+
+.skolace-player.ly-math-quiz-mode.ly-quiz-has-left-problem .quiz-overlay .quiz-premise-row,
+.skolace-player.ly-math-quiz-mode.ly-quiz-has-left-problem .quiz-overlay .quiz-question-box {
+  display: none !important;
+}
+
+.skolace-player.ly-math-quiz-mode .quiz-overlay .quiz-options-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 0 0 auto !important;
+  gap: 10px !important;
+}
+
+.skolace-player.ly-math-quiz-mode .quiz-overlay .quiz-option-card {
+  flex: 0 0 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 10px 14px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 4px !important;
+}
+
+.skolace-player.ly-math-quiz-mode .quiz-overlay .quiz-opt-text {
+  font-size: 21.5px !important;
+  line-height: 1.28 !important;
+}
+
+.skolace-player.ly-math-quiz-mode .quiz-overlay .quiz-footer-slot {
+  flex: 0 0 auto !important;
+  min-height: 48px !important;
+}
+
+.skolace-player.ly-math-quiz-mode .quiz-overlay .quiz-wait-hint {
+  font-size: 20px !important;
+}
+
+.skolace-player.ly-math-quiz-mode .quiz-overlay .quiz-answer-banner {
+  flex: 0 0 auto !important;
+  padding: 12px 16px !important;
+  gap: 6px !important;
+}
+
+.skolace-player.ly-math-quiz-mode .quiz-overlay .quiz-ans-sub {
+  line-height: 1.45 !important;
+}
+
+/* ============================================================================
+ * MATH WHITEBOARD PRIMITIVES V2 (T03-T06, 0% card clutter, 0% scrollbar)
+ * ============================================================================ */
+.ly-stage .ly-math-board,
+.ly-stage.ly-math-board,
+.ly-stage .ly-math-board *,
+.ly-stage .ly-math-lines,
+.ly-stage .ly-math-lines *,
+.ly-stage .ly-math-quiz-board,
+.ly-stage.ly-math-quiz-board,
+.ly-stage .ly-math-quiz-board *,
+.ly-stage .ly-math-anchor-board,
+.ly-stage.ly-math-anchor-board,
+.ly-stage .ly-math-anchor-board * {
+  overflow: visible !important;
+}
+
+.ly-stage .ly-math-board,
+.ly-stage.ly-math-board {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 12px;
+}
+
+.ly-stage.ly-math-board {
+  top: 10.5%;
+  height: 67.3%;
+}
+
+.ly-stage .ly-math-anchor-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 20px;
+  min-height: 38px;
+  max-height: 44px;
+  padding: 4px 14px;
+  border-left: 3px solid var(--v-accent);
+  border-radius: 0 6px 6px 0;
+  background: color-mix(in srgb, var(--v-surface) 72%, transparent);
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--v-ink);
+  flex-shrink: 0;
+}
+
+.ly-stage .ly-math-anchor-bar-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.ly-stage .ly-math-anchor-bar-label {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--v-accent);
+}
+
+.ly-stage .ly-math-anchor-bar-expr {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--v-ink);
+}
+
+.ly-stage .ly-math-board-split {
+  display: flex;
+  align-items: stretch;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+}
+
+.ly-stage .ly-math-col-left {
+  flex: 0 0 49%;
+  width: 49%;
+  padding-right: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ly-stage .ly-math-divider {
+  width: 0;
+  border-left: 2px dashed var(--v-border);
+  margin: 4px 0;
+  flex-shrink: 0;
+}
+
+.ly-stage .ly-math-col-right {
+  flex: 0 0 47%;
+  width: 47%;
+  margin-left: auto;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ly-stage .ly-math-board-single {
+  flex: 1 1 auto;
+  width: 92%;
+  max-width: 92%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ly-stage .ly-math-col-heading {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--v-accent);
+  letter-spacing: 0.01em;
+}
+
+.ly-stage .ly-math-formula-tint {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--v-accent) 12%, transparent);
+  border-left: 3px solid var(--v-accent);
+  box-shadow: none;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--v-ink);
+  transform-origin: left center;
+}
+
+.ly-stage .ly-math-formula-tint.is-correct {
+  background: color-mix(in srgb, var(--v-correct) 12%, transparent);
+  border-left-color: var(--v-correct);
+}
+
+.ly-stage .ly-math-lines {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+}
+
+.ly-stage .ly-math-problem {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--v-ink);
+}
+
+.ly-stage .ly-math-problem-label {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--v-accent);
+  flex-shrink: 0;
+}
+
+.ly-stage .ly-math-problem-body {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--v-ink);
+}
+
+.ly-stage .ly-math-answer-label {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--v-ink);
+  padding-bottom: 3px;
+  margin-top: 6px;
+  border-bottom: 2px solid color-mix(in srgb, var(--v-accent) 48%, transparent);
+}
+
+.ly-stage .ly-math-lines-list {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  row-gap: 6px;
+  width: 100%;
+}
+
+.ly-stage .ly-math-line {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 16px;
+  row-gap: 3px;
+  padding: 2px 10px;
+  border: none;
+  border-left: 3px solid transparent;
+  background: transparent;
+  box-shadow: none;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.32;
+  color: var(--v-ink);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.ly-stage .ly-math-line.has-frac {
+  line-height: 1.58;
+}
+
+.ly-stage .ly-math-line.is-kind-known {
+  border-left: 3px solid var(--v-accent);
+  background: color-mix(in srgb, var(--v-accent) 6%, transparent);
+  border-radius: 0 6px 6px 0;
+  padding: 4px 12px;
+}
+
+.ly-stage .ly-math-line.is-kind-result1 {
+  margin-top: 6px;
+  border-left: 3px solid var(--v-accent);
+  background: color-mix(in srgb, var(--v-accent) 11%, transparent);
+  border-radius: 0 8px 8px 0;
+  padding: 4px 12px;
+  transform-origin: left center;
+}
+
+.ly-stage .ly-math-line.is-kind-work {
+  margin-top: 1px;
+}
+
+.ly-stage .ly-math-line.is-kind-cont,
+.ly-stage .ly-math-cont {
+  padding-left: 34px;
+  margin-top: 0;
+}
+
+.ly-stage .ly-math-line.is-kind-result1 + .ly-math-line.is-kind-work,
+.ly-stage .ly-math-line.is-kind-known + .ly-math-line.is-kind-work {
+  margin-top: 8px;
+}
+
+.ly-stage .ly-math-line.is-kind-final {
+  margin-top: 6px;
+  border-left: 3px solid var(--v-correct);
+  background: color-mix(in srgb, var(--v-correct) 12%, transparent);
+  border-radius: 0 8px 8px 0;
+  padding: 4px 12px;
+  transform-origin: left center;
+}
+
+.ly-stage .ly-math-line.is-kind-wrong,
+.ly-stage .ly-math-line.is-kind-correct {
+  margin-top: 8px;
+  margin-bottom: 4px;
+}
+
+.ly-stage .ly-math-line.is-focused {
+  border-left-color: var(--v-accent);
+  background: color-mix(in srgb, var(--v-accent) 9%, transparent);
+  border-radius: 0 6px 6px 0;
+}
+
+.ly-stage .ly-math-zone-tag {
+  grid-column: 1 / -1;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--v-accent);
+  line-height: 1.15;
+  margin-bottom: 2px;
+}
+
+.ly-stage .ly-math-line.is-kind-final .ly-math-zone-tag {
+  color: var(--v-correct);
+}
+
+.ly-stage .ly-math-line.is-accent {
+  color: var(--v-accent);
+}
+
+.ly-stage .ly-math-line.is-correct {
+  color: var(--v-correct);
+}
+
+.ly-stage .ly-math-line.is-danger {
+  color: var(--v-danger);
+}
+
+.ly-stage .ly-math-line-expr {
+  font-size: 25px;
+  line-height: inherit;
+  min-width: 0;
+}
+
+.ly-stage .ly-math-line-note {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.32;
+  color: var(--v-muted);
+  opacity: 0.82;
+  max-width: 310px;
+  white-space: normal;
+  text-align: left;
+}
+
+.ly-stage .ly-math-line.is-note-below {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ly-stage .ly-math-line.is-note-below .ly-math-line-note {
+  max-width: 100%;
+  font-size: 22px;
+  margin-top: 2px;
+}
+
+.ly-stage .ly-math-lines .katex,
+.ly-stage .ly-math-board .katex,
+.ly-stage .ly-math-quiz-board .katex,
+.ly-stage .ly-math-anchor-board .katex {
+  font-size: 1.04em;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.ly-stage .ly-math-tok {
+  display: inline-block;
+  position: relative;
+}
+
+.ly-stage .ly-math-tok.is-hl-marker {
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--v-mark-bg, var(--v-accent)) 55%, transparent);
+  transition: background-color 0.18s ease;
+}
+
+.ly-stage .ly-math-tok.is-hl-tint {
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--v-accent) 22%, transparent);
+  color: var(--v-accent);
+}
+
+.ly-stage .is-hl-dual {
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--v-mark-bg, var(--v-accent)) 45%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--v-mark-bg, var(--v-accent)) 22%, transparent);
+  transition: background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ly-stage .ly-pen-mark-layer,
+.ly-stage .ly-pen-mark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 8;
+}
+
+.ly-stage .ly-math-quiz-board,
+.ly-stage.ly-math-quiz-board {
+  display: flex;
+  align-items: stretch;
+}
+
+.ly-stage .ly-math-quiz-left {
+  position: absolute;
+  left: 2.5%;
+  top: 1.5%;
+  width: 52%;
+  height: 92%;
+  padding: 4px 16px 4px 8px;
+  border-right: 2px dashed var(--v-border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.ly-stage .ly-math-quiz-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ly-stage .ly-math-quiz-problem {
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid color-mix(in srgb, var(--v-border) 75%, transparent);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--v-ink);
+}
+
+.ly-stage .ly-math-quiz-left .ly-math-answer-label {
+  font-size: 14px;
+  margin-bottom: 1px;
+}
+
+.ly-stage .ly-math-quiz-left .ly-math-lines-list {
+  row-gap: 3px;
+}
+
+.ly-stage .ly-math-quiz-left .ly-math-line {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0px;
+  padding: 2px 8px;
+  margin-top: 0;
+  line-height: 1.18;
+}
+
+.ly-stage .ly-math-quiz-left .ly-math-line.has-frac {
+  line-height: 1.28;
+}
+
+.ly-stage .ly-math-quiz-left .ly-math-zone-tag {
+  font-size: 10px;
+  padding: 1px 6px;
+  margin-bottom: 1px;
+}
+
+.ly-stage .ly-math-quiz-left .ly-math-line-expr {
+  font-size: 17px;
+}
+
+.ly-stage .ly-math-quiz-left .ly-math-line-note {
+  font-size: 13px;
+  line-height: 1.15;
+  max-width: 100%;
+  margin-top: 0px;
+}
+
+.ly-stage .ly-math-quiz-right {
+  position: absolute;
+  left: 56.5%;
+  top: 6%;
+  width: 40%;
+  height: 74%;
+  pointer-events: none;
+}
+
+/* Math Anchor Board (3 flat formula rows, 0 card boxes) */
+.ly-stage .ly-math-anchor-board,
+.ly-stage.ly-math-anchor-board {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  padding: 12px 32px;
+}
+
+.ly-stage .ly-math-anchor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.ly-stage .ly-math-anchor-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  border-left: 4px solid var(--v-accent);
+  background: color-mix(in srgb, var(--v-accent) 7%, transparent);
+  border-radius: 0 10px 10px 0;
+}
+
+.ly-stage .ly-math-anchor-row.is-correct {
+  border-left-color: var(--v-correct);
+  background: color-mix(in srgb, var(--v-correct) 9%, transparent);
+}
+
+.ly-stage .ly-math-anchor-label {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--v-accent);
+  min-width: 130px;
+  flex-shrink: 0;
+}
+
+.ly-stage .ly-math-anchor-expr {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--v-ink);
+}
+
+/* ============================================================================
+ * WAVE 2-3 ARCHITECTURAL STUBS (T01, T02/T06, T03-T05, T09/T10)
+ * ============================================================================ */
+
+/* T09 / T10: Evidence Board (Reading Comprehension / Passage Proof) */
+.ly-stage.ly-evidence-board {
+  display: grid;
+  grid-template-columns: minmax(0, 56%) minmax(0, 42%);
+  gap: 2%;
+  align-items: stretch;
+}
+.ly-stage.ly-evidence-board .ly-passage-pane,
+.ly-stage.ly-evidence-board .ly-claims-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--v-surface);
+  border: 1px solid var(--v-border);
+  overflow: hidden;
+}
+
+/* T01: Logic Stage (Syllogism / Deductive Reasoning) */
+.ly-stage.ly-logic-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+.ly-stage.ly-logic-stage .ly-premise-strip,
+.ly-stage.ly-logic-stage .ly-conclusion-bar {
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: var(--v-surface);
+  border: 1px solid var(--v-border);
+}
+
+/* T03 - T05: Dual Math (Equation / Geometry + Step Derivation) */
+.ly-stage.ly-dual-math {
+  display: grid;
+  grid-template-columns: minmax(0, 46%) minmax(0, 52%);
+  gap: 2%;
+  align-items: stretch;
+}
+.ly-stage.ly-dual-math .ly-math-canvas,
+.ly-stage.ly-dual-math .ly-math-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--v-surface);
+  border: 1px solid var(--v-border);
+  overflow: hidden;
+}
+
+/* T02 / T06: Simulation Dashboard (Interactive / Data / Physics Chart) */
+.ly-stage.ly-sim-dashboard {
+  display: grid;
+  grid-template-rows: 13% 69% 14%;
+  gap: 2%;
+}
+.ly-stage.ly-sim-dashboard .ly-sim-viewport,
+.ly-stage.ly-sim-dashboard .ly-sim-readout {
+  border-radius: 16px;
+  background: var(--v-surface);
+  border: 1px solid var(--v-border);
+  padding: 14px 18px;
+  overflow: hidden;
+}
+
+/* ============================================================================
+ * END-CARD BRANDING (SkolAce Closing Stage, 100% var(--v-*) tokens)
+ * ============================================================================ */
+.ly-stage .ly-end-card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px 32px;
+  text-align: center;
+  border-radius: 22px;
+  background: linear-gradient(
+    155deg,
+    var(--v-surface) 0%,
+    color-mix(in srgb, var(--v-surface) 88%, var(--v-accent) 12%) 100%
+  );
+  border: 1.5px solid color-mix(in srgb, var(--v-accent) 42%, var(--v-border));
+  box-shadow: var(--v-card-shadow);
+}
+
+.ly-stage .ly-end-emblem {
+  width: 96px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ly-stage .ly-end-emblem svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ly-stage .ly-end-brand {
+  margin: 0;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--v-ink);
+}
+
+.ly-stage .ly-end-domain {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 22px;
+  border-radius: 999px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  background: var(--v-accent-soft);
+  color: var(--v-accent);
+  border: 1.5px solid color-mix(in srgb, var(--v-accent) 45%, var(--v-border));
+}
+
+.ly-stage .ly-end-sub {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--v-muted);
+}
+
+.ly-stage .ly-end-card .ly-replay-btn {
+  margin-top: 6px;
+  height: 50px;
+  padding: 0 28px;
+  font-size: 22px;
+}
+
+/* ============================================================================
+ * SCOPED KATEX & MATH PRIMITIVES (Virtual 1280x720 px, ZERO hardcoded hex)
+ * ============================================================================ */
+.ly-stage .katex {
+  font-size: 22px;
+  line-height: 1.25;
+  color: var(--v-ink);
+}
+
+.ly-stage .katex-display {
+  margin: 4px 0;
+  overflow-x: hidden;
+  overflow-y: visible;
+}
+
+.ly-stage .katex-display > .katex {
+  font-size: 26px;
+  line-height: 1.25;
+}
+
+.ly-stage .ly-title .katex,
+.ly-stage .ly-hero-text .katex,
+.ly-stage .ly-duel-hero .katex {
+  font-size: 1em;
+}
+
+.ly-stage .ly-math-accent .katex {
+  color: var(--v-accent);
+}
+
+.ly-stage .ly-math-fallback {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--v-ink);
+}
+
+/* Math Stepper */
+.ly-stage .ly-math-stepper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ly-stage .ly-math-step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: linear-gradient(
+    155deg,
+    var(--v-surface) 0%,
+    color-mix(in srgb, var(--v-surface) 90%, var(--v-ink) 10%) 100%
+  );
+  border: 1px solid var(--v-border);
+  border-left: 4px solid var(--v-accent);
+  box-shadow: var(--v-card-shadow);
+  transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+.ly-stage .ly-math-step.is-dimmed {
+  opacity: 0.36;
+}
+
+.ly-stage .ly-math-step.is-active {
+  opacity: 1;
+  border-color: var(--v-accent);
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--v-accent) 45%, transparent), var(--v-card-shadow);
+}
+
+.ly-stage .ly-math-step.is-correct {
+  border-left-color: var(--v-correct);
+}
+
+.ly-stage .ly-math-step.is-danger {
+  border-left-color: var(--v-danger);
+}
+
+.ly-stage .ly-math-step-expr {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 26px;
+  color: var(--v-ink);
+}
+
+.ly-stage .ly-math-step-expr .katex,
+.ly-stage .ly-math-step-expr .katex-display > .katex {
+  font-size: 26px;
+  text-align: left;
+}
+
+.ly-stage .ly-math-step-expr .katex-display {
+  margin: 0;
+  text-align: left;
+}
+
+.ly-stage .ly-math-step-note {
+  flex: 0 1 auto;
+  max-width: 42%;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.28;
+  color: var(--v-muted);
+  text-align: right;
+}
+
+/* Coord Plot */
+.ly-stage .ly-coord-plot {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  min-width: 0;
+}
+
+.ly-stage .ly-coord-svg {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  display: block;
+}
+
+/* Compare P vs Q */
+.ly-stage .ly-compare-pq {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 88px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 14px;
+}
+
+.ly-stage .ly-pq-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: linear-gradient(
+    155deg,
+    var(--v-surface) 0%,
+    color-mix(in srgb, var(--v-surface) 90%, var(--v-ink) 10%) 100%
+  );
+  border: 1px solid var(--v-border);
+  border-top: 4px solid var(--v-accent);
+  box-shadow: var(--v-card-shadow);
+  text-align: center;
+  min-width: 0;
+}
+
+.ly-stage .ly-pq-math {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--v-ink);
+}
+
+.ly-stage .ly-pq-math .katex,
+.ly-stage .ly-pq-math .katex-display > .katex {
+  font-size: 28px;
+}
+
+.ly-stage .ly-pq-sub {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--v-muted);
+}
+
+.ly-stage .ly-pq-rel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ly-stage .ly-pq-rel-badge {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  font-weight: 800;
+  background: var(--v-accent-soft);
+  color: var(--v-accent);
+  border: 2px solid var(--v-accent);
+  box-shadow: var(--v-card-shadow);
+}
+
+.ly-stage .ly-pq-rel-badge.is-correct {
+  background: var(--v-correct-bg);
+  color: var(--v-correct);
+  border-color: var(--v-correct);
+}
+
+.ly-stage .ly-pq-rel-badge.is-danger {
+  background: var(--v-danger-bg);
+  color: var(--v-danger);
+  border-color: var(--v-danger);
+}
+
+/* Data Sufficiency Card */
+.ly-stage .ly-ds-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ly-stage .ly-ds-stem {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: linear-gradient(
+    155deg,
+    var(--v-surface) 0%,
+    color-mix(in srgb, var(--v-surface) 90%, var(--v-ink) 10%) 100%
+  );
+  border: 1px solid var(--v-border);
+  border-left: 4px solid var(--v-accent);
+  box-shadow: var(--v-card-shadow);
+}
+
+.ly-stage .ly-ds-stem-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--v-ink);
+}
+
+.ly-stage .ly-ds-statements {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ly-stage .ly-ds-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: var(--v-surface);
+  border: 1px solid var(--v-border);
+  box-shadow: var(--v-card-shadow);
+}
+
+.ly-stage .ly-ds-row.is-correct {
+  border-color: color-mix(in srgb, var(--v-correct) 55%, var(--v-border));
+  background: color-mix(in srgb, var(--v-correct-bg) 25%, var(--v-surface));
+}
+
+.ly-stage .ly-ds-row.is-danger {
+  border-color: color-mix(in srgb, var(--v-danger) 55%, var(--v-border));
+  background: color-mix(in srgb, var(--v-danger-bg) 25%, var(--v-surface));
+}
+
+.ly-stage .ly-ds-tex {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--v-ink);
+}
+
+.ly-stage .ly-ds-status {
+  flex-shrink: 0;
+}
+
+/* ============================================================================
+ * SUBTITLE DEFAULT SCALE OVERRIDE (+28-35%, respects --sub-font-scale 80-150%)
+ * ============================================================================ */
+.skolace-player .sp-subtitle-pill {
+  max-width: min(94%, 880px);
+  font-size: calc(clamp(17px, 2vw, 24px) * var(--sub-font-scale, 1));
+}
+
+@media (max-width: 960px), (max-height: 540px) {
+  .skolace-player:fullscreen .sp-subtitle-pill,
+  .skolace-player.is-pseudo-fullscreen .sp-subtitle-pill {
+    font-size: calc(15.5px * var(--sub-font-scale, 1));
+  }
+  .skolace-player:not(:fullscreen):not(.is-pseudo-fullscreen) .sp-subtitle-pill {
+    font-size: calc(12px * var(--sub-font-scale, 1));
+  }
+}

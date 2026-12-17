@@ -200,6 +200,7 @@
     const rendererOverride = (params.get("renderer") || "").trim().toLowerCase();
 
     const playerShell = document.getElementById("player-shell");
+    if (playerShell) playerShell.classList.remove("ly-has-stages");
     const stageViewport = document.getElementById("stage-viewport");
     const virtualStage = document.getElementById("virtual-stage");
     const controlsBar = document.getElementById("controls-bar");
@@ -246,12 +247,14 @@
         ? String(manifestItems[0].episode_id || manifestItems[0].subbab_id || "").trim()
         : "";
     let subbabId = params.get("lesson") || firstManifestId;
+    let matchedManifestItem = null;
     if (subbabId && manifestItems.length > 0) {
-      const matchedItem = manifestItems.find(
-        (it) => it.episode_id === subbabId || it.subbab_id === subbabId
-      );
-      if (matchedItem && matchedItem.episode_id) {
-        subbabId = String(matchedItem.episode_id).trim();
+      matchedManifestItem =
+        manifestItems.find(
+          (it) => it.episode_id === subbabId || it.subbab_id === subbabId
+        ) || null;
+      if (matchedManifestItem && matchedManifestItem.episode_id) {
+        subbabId = String(matchedManifestItem.episode_id).trim();
       }
     }
     if (!subbabId) {
@@ -282,13 +285,23 @@
       });
     }
 
-    // Load timeline.json and scene.json (no-store + cache-buster; audio stays preload="none" until user interacts)
+    // Load timeline.json and scene.json (skip scene.json for custom lessons to avoid 404 console errors)
     const cacheBust = `t=${Date.now()}`;
     const timelineUrl = `lessons/${subbabId}/timeline.json?${cacheBust}`;
+    const customScriptPath =
+      matchedManifestItem && typeof matchedManifestItem.custom_script === "string"
+        ? matchedManifestItem.custom_script.trim()
+        : "";
+    const isCustomRegistered = Boolean(
+      window.SkolAceCustomLessons && window.SkolAceCustomLessons[subbabId]
+    );
+    const skipSceneFetch =
+      rendererOverride !== "v10json" && (Boolean(customScriptPath) || isCustomRegistered);
+
     const sceneUrl = `lessons/${subbabId}/scene.json?${cacheBust}`;
     const [timelineResp, sceneResp] = await Promise.all([
       fetch(timelineUrl, { cache: "no-store" }),
-      fetch(sceneUrl, { cache: "no-store" }).catch(() => null),
+      skipSceneFetch ? Promise.resolve(null) : fetch(sceneUrl, { cache: "no-store" }).catch(() => null),
     ]);
     if (!timelineResp.ok) {
       throw new Error(`Gagal memuat timeline.json (${timelineResp.status})`);
@@ -297,6 +310,31 @@
     let sceneData = null;
     if (sceneResp && sceneResp.ok) {
       sceneData = await sceneResp.json();
+    }
+
+    // Dynamic Custom Lesson Loader (reads manifest.json "custom_script" when not yet registered)
+    if (
+      rendererOverride !== "v10json" &&
+      customScriptPath &&
+      !isCustomRegistered
+    ) {
+      const sep = customScriptPath.includes("?") ? "&" : "?";
+      const verTag = encodeURIComponent(
+        String(
+          matchedManifestItem.custom_script_version ||
+            matchedManifestItem.schema_version ||
+            "9.0"
+        )
+      );
+      const scriptSrc = `${customScriptPath}${sep}v=${verTag}&t=${Date.now()}`;
+      await new Promise((resolve, reject) => {
+        const scriptEl = document.createElement("script");
+        scriptEl.src = scriptSrc;
+        scriptEl.async = false;
+        scriptEl.onload = () => resolve();
+        scriptEl.onerror = () => reject(new Error(`Gagal memuat custom_script '${customScriptPath}'.`));
+        document.head.appendChild(scriptEl);
+      });
     }
 
     const previewOnly = Boolean(
@@ -333,7 +371,10 @@
     const compSearchInput = document.getElementById("companion-search-input");
     const compCountBadge = document.getElementById("companion-count-badge");
     const compFilterBar = document.getElementById("companion-filter-bar");
-    const compTableData = sceneData && sceneData.companion_reference_table;
+    const loadedCustomModule = window.SkolAceCustomLessons && window.SkolAceCustomLessons[subbabId];
+    const compTableData =
+      (sceneData && sceneData.companion_reference_table) ||
+      (loadedCustomModule && loadedCustomModule.companion_reference_table);
     if (
       compSection &&
       compThead &&
