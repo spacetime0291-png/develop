@@ -66,6 +66,7 @@ Referensi struktur JSON aktif: [schema_materi_reference.txt](schema_materi_refer
 - Langkah hitungan vertikal: **1 baris = 1 langkah**.
 - LaTeX di JSON wajib **double backslash** (`\\frac`, `\\sqrt`, `\\neq`) dan koma desimal di dalam `$...$` memakai `{,}` (contoh: `$2{,}5$`).
 - Blok `<svg>...</svg>` wajib XML valid dan memiliki `viewBox`. Jangan pernah meninggalkan placeholder `[SVG_STRIPPED:` atau `[SVG_TERLAMPIR:`.
+- Hindari menempatkan format miring (`*...*`) di dalam cetak tebal (`**...**`) pada markdown agar parser HTML tidak menampilkan tanda `**` mentah.
 
 ### Adaptasi Lintas Subtes
 - **PU & PPU (non-wacana)**: pakai format `pu-02-01` / `pu-02-02` secara langsung.

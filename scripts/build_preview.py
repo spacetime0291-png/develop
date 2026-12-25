@@ -292,6 +292,14 @@ BASE_CSS = """
     gap: 4px;
     flex-wrap: nowrap;
   }
+  .var-nav-single {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+  .var-nav-single .var-pills {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
   .var-pill {
     border: 1px solid var(--border-strong);
     background: var(--surface-2);
@@ -682,6 +690,7 @@ def render_three_zone_page(data: dict) -> tuple[str, str]:
             cat_short = cat.replace("Sangat Sulit & Tricky", "Sulit").replace(" • ", " / ")
             groups.setdefault(cat_short, []).append(v)
 
+        single_row = len(groups) == 1
         nav_rows = []
         panels_html = []
         first_id = None
@@ -732,10 +741,15 @@ def render_three_zone_page(data: dict) -> tuple[str, str]:
                 ]
                 panels_html.append("".join(panel_parts))
 
-            nav_rows.append(
-                f'<div class="var-nav-row"><span class="var-nav-label">{html.escape(g_label)}</span>'
-                f'<div class="var-pills">{"".join(pills_html)}</div></div>'
-            )
+            if single_row:
+                nav_rows.append(
+                    f'<div class="var-nav-row var-nav-single"><div class="var-pills">{"".join(pills_html)}</div></div>'
+                )
+            else:
+                nav_rows.append(
+                    f'<div class="var-nav-row"><span class="var-nav-label">{html.escape(g_label)}</span>'
+                    f'<div class="var-pills">{"".join(pills_html)}</div></div>'
+                )
 
         body.append(
             '<div class="card"><h2>Variasi Soal</h2>'
