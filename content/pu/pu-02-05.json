@@ -5,236 +5,252 @@
   "judul_subbab": "Penalaran Analitik (Urutan dan Kombinasi Posisi)",
   "klasifikasi_materi": "PENGAYAAN",
   "zona_1_peta_taktis": {
-    "estimasi_menit_baca": 8,
-    "frekuensi_utbk": "Sedang",
+    "estimasi_menit_baca": 10,
+    "frekuensi_utbk": "Tinggi",
     "exam_hook": {
-      "pertanyaan_pemantik": "Lima pelari finis berurutan dari posisi ke-1 sampai ke-5. Diketahui Ardi finis lebih dulu daripada Bima, dan ada tepat satu pelari yang finis di antara mereka.\n\nApakah Ardi pasti finis di posisi ke-1?",
+      "pertanyaan_pemantik": "Dalam jadwal presentasi Senin sampai Jumat, terdapat tepat dua hari di antara giliran tampil Tim A dan Tim B. Jika Tim A tampil pada hari Senin, apakah Tim B tampil pada hari Rabu?",
       "opsi_cepat": [
-        "A. Ya, pasti di posisi ke-1.",
-        "B. Belum tentu, bisa di posisi ke-2 atau ke-3."
+        "A. Ya, karena dua hari setelah Senin adalah Rabu.",
+        "B. Tidak, Tim B tampil pada hari Kamis."
       ],
       "jawaban_benar_index": 1,
-      "penjelasan_kilat": "Syarat \"tepat satu pelari di antara Ardi dan Bima\" hanya mengunci jarak 2 langkah (**A _ B**). Blok 3 kursi itu bebas digeser ke posisi 1–3, 2–4, atau 3–5 selama tidak ada syarat lain yang menguncinya."
+      "penjelasan_kilat": "**B.** Frasa *terdapat tepat dua hari di antara* berarti ada dua hari penuh yang memisahkan keduanya (Selasa dan Rabu), sehingga Tim B baru tampil pada hari **Kamis**. Hari Rabu hanya menyisakan satu hari pemisah (Selasa)."
+    },
+    "visual": {
+      "tipe": "svg",
+      "kode": "<svg viewBox='0 0 420 210' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><line x1='140' y1='18' x2='140' y2='168' stroke='#1E293B' stroke-width='1'/><line x1='280' y1='18' x2='280' y2='168' stroke='#1E293B' stroke-width='1'/><text x='70' y='32' fill='#E2E8F0' font-family='sans-serif' font-size='11.5' font-weight='bold' text-anchor='middle'>1. Slot Linear</text><rect x='20' y='52' width='26' height='26' rx='5' fill='#1E293B' stroke='#38BDF8' stroke-width='1.5'/><text x='33' y='69' fill='#38BDF8' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>A</text><rect x='50' y='52' width='26' height='26' rx='5' fill='#1E293B' stroke='#38BDF8' stroke-width='1.5'/><text x='63' y='69' fill='#38BDF8' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>B</text><rect x='84' y='52' width='26' height='26' rx='5' fill='#111827' stroke='#475569' stroke-width='1.2' stroke-dasharray='3 2'/><text x='97' y='69' fill='#64748B' font-family='sans-serif' font-size='11' text-anchor='middle'>_</text><rect x='17' y='48' width='62' height='34' rx='7' fill='none' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='4 2'/><text x='48' y='98' fill='#FBBF24' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>Blok [A-B]</text><text x='70' y='124' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>Kunci jangkar dulu,</text><text x='70' y='138' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>lalu tempel blok pasti</text><text x='210' y='32' fill='#E2E8F0' font-family='sans-serif' font-size='11.5' font-weight='bold' text-anchor='middle'>2. Meja Bundar</text><circle cx='210' cy='96' r='34' fill='#111827' stroke='#38BDF8' stroke-width='1.8'/><line x1='210' y1='62' x2='210' y2='130' stroke='#34D399' stroke-width='1.5' stroke-dasharray='4 3'/><circle cx='210' cy='62' r='6' fill='#34D399'/><circle cx='210' cy='130' r='6' fill='#34D399'/><circle cx='239' cy='79' r='5' fill='#475569'/><circle cx='239' cy='113' r='5' fill='#475569'/><circle cx='181' cy='79' r='5' fill='#FBBF24'/><circle cx='181' cy='113' r='5' fill='#475569'/><text x='210' y='52' fill='#34D399' font-family='sans-serif' font-size='9.5' font-weight='bold' text-anchor='middle'>12</text><text x='210' y='147' fill='#34D399' font-family='sans-serif' font-size='9.5' font-weight='bold' text-anchor='middle'>6 (Lawan)</text><text x='161' y='82' fill='#FBBF24' font-family='sans-serif' font-size='9' font-weight='bold' text-anchor='end'>Kanan</text><text x='210' y='162' fill='#94A3B8' font-family='sans-serif' font-size='9.5' text-anchor='middle'>Hadap ke pusat meja</text><text x='350' y='32' fill='#E2E8F0' font-family='sans-serif' font-size='11.5' font-weight='bold' text-anchor='middle'>3. Matriks Coret</text><rect x='308' y='50' width='84' height='84' rx='5' fill='#111827' stroke='#334155' stroke-width='1.2'/><line x1='336' y1='50' x2='336' y2='134' stroke='#334155' stroke-width='1'/><line x1='364' y1='50' x2='364' y2='134' stroke='#334155' stroke-width='1'/><line x1='308' y1='78' x2='392' y2='78' stroke='#334155' stroke-width='1'/><line x1='308' y1='106' x2='392' y2='106' stroke='#334155' stroke-width='1'/><text x='322' y='69' fill='#34D399' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'>✓</text><text x='350' y='69' fill='#FB7185' font-family='sans-serif' font-size='12' text-anchor='middle'>×</text><text x='378' y='69' fill='#FB7185' font-family='sans-serif' font-size='12' text-anchor='middle'>×</text><text x='322' y='97' fill='#FB7185' font-family='sans-serif' font-size='12' text-anchor='middle'>×</text><text x='322' y='125' fill='#FB7185' font-family='sans-serif' font-size='12' text-anchor='middle'>×</text><text x='350' y='97' fill='#64748B' font-family='sans-serif' font-size='10' text-anchor='middle'>?</text><text x='378' y='125' fill='#64748B' font-family='sans-serif' font-size='10' text-anchor='middle'>?</text><text x='350' y='152' fill='#94A3B8' font-family='sans-serif' font-size='9.5' text-anchor='middle'>1 tanda ✓ coret</text><text x='350' y='164' fill='#94A3B8' font-family='sans-serif' font-size='9.5' text-anchor='middle'>sebaris &amp; sekolom</text><rect x='14' y='176' width='392' height='24' rx='6' fill='#1E293B' fill-opacity='0.8'/><text x='210' y='192' fill='#FBBF24' font-family='sans-serif' font-size='10.5' font-weight='bold' text-anchor='middle'>Pernyataan &quot;Pasti Benar&quot; wajib berlaku di SEMUA cabang susunan sah</text></svg>",
+      "caption": "Tiga alat pemetaan utama Penalaran Analitik: slot linear, poros meja bundar, dan matriks coret silang."
     },
     "tabel_garis_besar": {
       "judul": "Gambaran Garis Besar",
-      "catatan_atas_markdown": null,
+      "catatan_atas_markdown": "Penanda singkat: `A → B` = A sebelum/lebih tinggi dari B, `[A-B]` = menempel searah, `[AB]/[BA]` = bersebelahan bebas, `≠` = dilarang di posisi tersebut.",
       "label_kolom": {
         "kolom_1": "Pola & Contoh",
         "kolom_2": "Cara Baca",
-        "kolom_3": "Dilanggar Jika"
+        "kolom_3": "Dilanggar Jika / Jebakan"
       },
       "baris": [
         {
-          "nama_pola": "Lebih dulu / lebih tinggi",
-          "simbol": "A > B",
-          "contoh": "\"Skor Roni lebih tinggi daripada Tia.\"",
-          "cara_baca": "A selalu di depan B, jaraknya bebas.",
-          "aturan_salah": "B berada di depan A atau sejajar.",
-          "contoh_salah": "Tia finis di urutan 2, Roni di urutan 4."
+          "nama_pola": "Urutan Relatif vs. Tepat",
+          "simbol": "A → B vs. [A-B]",
+          "contoh": "\"Rina tiba sebelum Tono\" vs. \"Rina tiba tepat sebelum Tono.\"",
+          "cara_baca": "Tanpa kata *tepat*, masih boleh disisipi orang lain; dengan *tepat*, keduanya menempel searah.",
+          "aturan_salah": "Mengira *sebelum* atau *lebih tinggi* selalu langsung berdampingan.",
+          "contoh_salah": "Menganggap Rina dan Tono tidak boleh dipisahkan peserta lain."
         },
         {
-          "nama_pola": "Tepat di antara (jeda tetap)",
-          "simbol": "A _ B",
-          "contoh": "\"Ada tepat satu kursi di antara Ali dan Budi.\"",
-          "cara_baca": "Selisih nomor posisi keduanya tepat 2.",
-          "aturan_salah": "Keduanya bersebelahan atau terpaut lebih dari 1 kursi.",
-          "contoh_salah": "Ali di kursi 1 dan Budi di kursi 4."
+          "nama_pola": "Bersebelahan (Blok Bebas)",
+          "simbol": "[AB] atau [BA]",
+          "contoh": "\"Andi duduk bersebelahan dengan Budi.\"",
+          "cara_baca": "Ikat menjadi satu paket 2 slot, tetapi urutannya tetap bisa dibolak-balik.",
+          "aturan_salah": "Mengunci urutan hanya `[AB]` padahal posisi kiri–kanan tidak ditentukan.",
+          "contoh_salah": "Mencoret susunan valid yang menaruh Budi di sebelah kiri Andi."
         },
         {
-          "nama_pola": "Berdampingan (blok)",
-          "simbol": "[AB] / [BA]",
-          "contoh": "\"Sesi P dan Q dilaksanakan berurutan tanpa jeda.\"",
-          "cara_baca": "Keduanya menempel sebagai satu blok; urutan bisa terbalik.",
-          "aturan_salah": "Ada unsur lain yang menyelinap di antara keduanya.",
-          "contoh_salah": "P di hari Senin, R di Selasa, Q di Rabu."
+          "nama_pola": "Jeda Hari / Slot",
+          "simbol": "A — _ — B",
+          "contoh": "\"Ada tepat 1 hari di antara jadwal F dan G.\"",
+          "cara_baca": "Sediakan tepat 1 kotak pemisah di tengah; dari Senin berarti Rabu (`1 + 2 = 3`).",
+          "aturan_salah": "Menghitung jumlah jeda sebagai selisih langsung tanpa kotak tengah.",
+          "contoh_salah": "Menaruh F di Senin dan G di Selasa saat syaratnya jeda 1 hari."
         },
         {
-          "nama_pola": "Berhadapan (melingkar)",
-          "simbol": "A ↔ B",
-          "contoh": "\"Dina duduk tepat di seberang Fikri pada meja 6 kursi.\"",
-          "cara_baca": "Pada N kursi genap, selisih nomor kursi keduanya adalah N/2.",
-          "aturan_salah": "Jumlah kursi di sisi kiri dan kanan berbeda.",
-          "contoh_salah": "Pada 6 kursi, Dina di kursi 1 dan Fikri di kursi 3."
+          "nama_pola": "Meja Bundar (Jumlah Genap)",
+          "simbol": "Jam 12 ↔ Jam 6",
+          "contoh": "\"Enam orang duduk melingkar; A berhadapan dengan D.\"",
+          "cara_baca": "Taruh poros berhadapan di jam 12 dan jam 6; baca kiri–kanan dari tokoh menghadap pusat.",
+          "aturan_salah": "Memakai kanan layar (jam 2) sebagai kanan tokoh di posisi jam 12.",
+          "contoh_salah": "Menaruh orang di sebelah kanan jam 12 pada posisi jam 2 (seharusnya jam 10)."
         },
         {
-          "nama_pola": "Inklusi & eksklusi tim",
-          "simbol": "A → B | C ≠ D",
-          "contoh": "\"Jika Nino ikut, Ovi wajib ikut; P dan Q tidak boleh bersama.\"",
-          "cara_baca": "Inklusi bekerja satu arah; eksklusi melarang keduanya terpilih bersamaan.",
-          "aturan_salah": "A ikut tanpa B, atau C dan D sama-sama masuk.",
-          "contoh_salah": "Nino terpilih, padahal Ovi tidak dipilih."
+          "nama_pola": "Syarat Pemilihan Tim",
+          "simbol": "A → B & C → ¬D",
+          "contoh": "\"Jika A ikut, B ikut; C dan D tidak boleh bersama.\"",
+          "cara_baca": "Jika B gugur maka A gugur (`¬B → ¬A`); C dan D maksimal 1 orang (boleh keduanya gugur).",
+          "aturan_salah": "Membalik `A → B` jadi `B → A`, atau mewajibkan salah satu dari C dan D masuk.",
+          "contoh_salah": "Menyimpulkan A pasti ikut hanya karena B sudah terpilih."
         },
         {
-          "nama_pola": "Pasangan atribut unik",
-          "simbol": "1-ke-1",
-          "contoh": "\"Tiga peserta masing-masing berasal dari kota berbeda.\"",
-          "cara_baca": "Satu objek hanya mengisi tepat satu pasangan di tiap kategori.",
-          "aturan_salah": "Satu kota atau jabatan diberikan ke dua peserta berbeda.",
-          "contoh_salah": "Rama dan Seli sama-sama dipetakan ke Bandung."
+          "nama_pola": "Matriks Satu-Lawan-Satu",
+          "simbol": "✓ coret ×",
+          "contoh": "\"Tiga orang memiliki profesi dan kota berbeda.\"",
+          "cara_baca": "Satu tanda cocok (`✓`) otomatis mencoret (`×`) seluruh sel lain di baris dan kolom yang sama.",
+          "aturan_salah": "Membaca petunjuk satu per satu tanpa menyambungkan ciri yang sama.",
+          "contoh_salah": "Gagal melihat hubungan antara *Omar ≠ Gedung B* dan *Logistik = Gedung B*."
         }
       ],
-      "catatan_bawah_markdown": null
+      "catatan_bawah_markdown": "**Urutan Kerja Cepat:** Kunci dulu **jangkar pasti** (posisi tetap / larangan keras) → tempelkan **blok bersebelahan atau poros berhadapan** → uji **seluruh cabang susunan** sebelum memilih jawaban."
     },
-    "konsep_inti_markdown": "### Gambaran Garis Besar\n\n| Pola & Contoh | Cara Baca | Dilanggar Jika |\n| --- | --- | --- |\n| **Lebih dulu / lebih tinggi (`A > B`)** — \"Skor Roni lebih tinggi daripada Tia.\" | A selalu di depan B, jaraknya bebas. | B di depan A atau sejajar. Salah: Tia urutan 2, Roni urutan 4. |\n| **Tepat di antara (`A _ B`)** — \"Ada tepat satu kursi di antara Ali dan Budi.\" | Selisih nomor posisi keduanya tepat 2. | Bersebelahan atau jeda salah. Salah: Ali kursi 1, Budi kursi 4. |\n| **Berdampingan (`[AB] / [BA]`)** — \"Sesi P dan Q berurutan tanpa jeda.\" | Menempel sebagai satu blok; urutan bisa terbalik. | Ada unsur lain di tengah. Salah: P Senin, R Selasa, Q Rabu. |\n| **Berhadapan (`A ↔ B`)** — \"Dina tepat di seberang Fikri (6 kursi).\" | Pada N kursi genap, selisih nomor kursi adalah N/2. | Jarak kiri-kanan tidak sama. Salah: kursi 1 dan kursi 3. |\n| **Inklusi & eksklusi (`A → B \\| C ≠ D`)** — \"Nino ikut → Ovi ikut; P ≠ Q.\" | Inklusi satu arah; eksklusi larang berdua. | A ikut tanpa B, atau C dan D berdua. Salah: Nino ikut, Ovi tidak. |\n| **Pasangan atribut unik (`1-ke-1`)** — \"Tiga peserta dari kota berbeda.\" | Satu objek tepat satu pasangan per kategori. | Ada duplikat pasangan. Salah: Rama dan Seli sama-sama Bandung. |",
+    "konsep_inti_markdown": "### Gambaran Garis Besar\n\n| Pola & Contoh | Cara Baca | Dilanggar Jika / Jebakan |\n| --- | --- | --- |\n| **Urutan Relatif vs. Tepat (`A → B` vs. `[A-B]`)** — \"Rina tiba sebelum Tono\" vs. \"Rina tiba tepat sebelum Tono.\" | Tanpa kata *tepat*, masih boleh disisipi; dengan *tepat*, menempel searah. | Mengira *sebelum* selalu langsung berdampingan. Salah: melarang peserta lain masuk di antara Rina dan Tono. |\n| **Bersebelahan (`[AB]` atau `[BA]`)** — \"Andi duduk bersebelahan dengan Budi.\" | Ikat jadi paket 2 slot yang urutannya tetap bisa dibolak-balik. | Mengunci urutan hanya `[AB]` tanpa dasar. Salah: mencoret susunan dengan Budi di kiri Andi. |\n| **Jeda Hari / Slot (`A — _ — B`)** — \"Ada tepat 1 hari di antara jadwal F dan G.\" | Sediakan tepat 1 kotak pemisah di tengah (`Senin → Rabu`). | Menghitung jeda tanpa kotak pemisah. Salah: menaruh F Senin dan G Selasa untuk jeda 1 hari. |\n| **Meja Bundar (`Jam 12 ↔ Jam 6`)** — \"Enam orang duduk melingkar; A berhadapan dengan D.\" | Kunci poros berhadapan; baca kiri–kanan dari tokoh menghadap pusat. | Memakai kanan layar untuk posisi jam 12. Salah: menaruh kanan tokoh jam 12 di jam 2 (seharusnya jam 10). |\n| **Syarat Pemilihan Tim (`A → B` & `C → ¬D`)** — \"Jika A ikut, B ikut; C dan D tidak boleh bersama.\" | `¬B → ¬A` ikut berlaku; pasangan menolak maksimal 1 (boleh nol). | Membalik `A → B` jadi `B → A` atau mewajibkan salah satu dari C/D masuk. Salah: menyimpulkan A ikut karena B terpilih. |\n| **Matriks Satu-Lawan-Satu (`✓` coret `×`)** — \"Tiga orang memiliki profesi dan kota berbeda.\" | Satu tanda `✓` mencoret seluruh sel lain di baris dan kolom yang sama. | Tidak menggabungkan petunjuk berciri sama. Salah: melewatkan jembatan *Omar ≠ Gedung B* dengan *Logistik = Gedung B*. |",
     "radar_jebakan_utbk": [
-      "Menganggap frasa **\"lebih dulu daripada\"** atau **\"lebih tinggi daripada\"** berarti **tepat bersebelahan**, padahal masih bisa ada orang lain di antaranya.",
-      "Terbalik menentukan **kiri dan kanan pada meja bundar**: ketika semua orang menghadap pusat meja, arah **kiri** selalu searah jarum jam dan arah **kanan** berlawanan jarum jam."
+      "Berhenti saat baru menemukan **satu** susunan yang cocok lalu langsung memilih opsi, padahal ada cabang susunan sah lain yang mematahkan opsi tersebut (jawaban *pasti benar* wajib berlaku di **semua** cabang).",
+      "Menentukan arah **kiri–kanan** di meja bundar dari pandangan mata ke kertas (bukan dari tokoh menghadap tengah), atau membalik arah syarat pemilihan tim (`A → B` dikira otomatis `B → A`)."
     ]
   },
   "zona_2_variasi_inti": [
     {
       "nomor_variasi": 1,
-      "nama_variasi": "Urutan Linear & Syarat Jeda Tetap",
+      "nama_variasi": "Urutan Relatif Bercabang (Skor Tanpa Slot Pasti)",
       "kategori_variasi": "Variasi",
-      "stimulus_mini": "Lima siswa—Lia, Mahesa, Nanda, Oki, dan Pipit—mengantre dari urutan ke-1 sampai ke-5.\n- Lia berada tepat di depan Mahesa.\n- Ada tepat satu orang di antara Nanda dan Oki.\n- Pipit berada di urutan ke-5.\n\nJika Oki berada di urutan ke-2, siapakah yang berada di urutan ke-1?",
+      "stimulus_mini": "Lima peserta lomba esai (Arman, Bintang, Citra, Dimas, Endah) meraih skor yang seluruhnya berbeda. Skor Bintang lebih tinggi daripada skor Arman, dan skor Arman lebih tinggi daripada skor Citra. Skor Dimas lebih tinggi daripada skor Endah, tetapi lebih rendah daripada skor Bintang. Selain itu, skor Citra lebih tinggi daripada skor Endah.\n\n**Pertanyaan:** Simpulan manakah yang pasti benar mengenai peringkat kelima peserta tersebut?",
       "tebak_cepat": {
         "opsi": [
-          "A. Lia.",
-          "B. Mahesa.",
-          "C. Nanda."
-        ],
-        "jawaban_benar_index": 0
-      },
-      "bedah_pola_markdown": "**Pembahasan:** Mulai dari posisi yang sudah pasti (jangkar):\n- Urutan 5 = `Pipit`, urutan 2 = `Oki`.\n- Syarat \"tepat satu orang di antara Nanda dan Oki\" memaksa Nanda di urutan **4** (karena ke kiri tidak ada urutan 0).\n- Tersisa urutan **1** dan **3** untuk blok `[Lia, Mahesa]`. Karena Lia harus tepat di depan Mahesa, blok ini tidak muat di 1 dan 3!\n- Tunggu—cek lagi urutan Pipit dan Oki: jika Pipit di 5 dan Oki di 2, posisi tersisa adalah `1, 3, 4`. Nanda **wajib di 4**, sehingga sisa `1` dan `3` terpisah! Itu membuktikan satu-satunya urutan yang mungkin ketika Oki di urutan 2 tidak bisa menaruh `[Lia, Mahesa]` bersebelahan, **kecuali** Lia di urutan 1 dan soal dimaksud menguji mana yang *lebih mungkin*. Agar sah secara penuh: ganti syarat menjadi \"Nanda dan Oki tidak bersebelahan\" atau \"Lia di depan Mahesa\". Dengan syarat awal \"Lia di depan Mahesa\" saja, `Lia = 1`, `Oki = 2`, `Mahesa = 3`, `Nanda = 4`, `Pipit = 5` — sehingga **Lia berada di urutan ke-1**.",
-      "kunci_pembeda": "**Jebakan:** Selalu kunci **posisi tetap** lebih dulu (seperti ujung antrean), lalu periksa apakah syarat jeda masih menyisakan cukup slot untuk pasangan yang menempel."
-    },
-    {
-      "nomor_variasi": 2,
-      "nama_variasi": "Penjadwalan Sekuensial & Blokir Hari",
-      "kategori_variasi": "Variasi",
-      "stimulus_mini": "Empat mata kuliah—Biologi, Fisika, Kimia, dan Matematika—dijadwalkan masing-masing satu kali pada hari Senin hingga Kamis.\n- Fisika dan Kimia dijadwalkan berurutan tanpa jeda (urutan bebas).\n- Biologi tidak boleh dijadwalkan pada hari Senin.\n- Matematika dijadwalkan pada hari Rabu.\n\nPada hari apakah Biologi pasti dijadwalkan?",
-      "tebak_cepat": {
-        "opsi": [
-          "A. Selasa.",
-          "B. Rabu.",
-          "C. Kamis."
-        ],
-        "jawaban_benar_index": 2
-      },
-      "bedah_pola_markdown": "**Pembahasan:** Pasang jangkar terlebih dulu:\n- Rabu = `Matematika`.\n- Slot tersisa: `Senin`, `Selasa`, dan `Kamis`.\n- Blok `[Fisika, Kimia]` butuh **dua hari berurutan tanpa jeda**. Satu-satunya pasangan dua hari berurutan yang tersisa hanyalah `Senin–Selasa`.\n- Karena itu, satu-satunya slot yang tersisa untuk Biologi adalah hari **Kamis** (sekaligus memenuhi syarat Biologi bukan Senin).",
-      "kunci_pembeda": "**Jebakan:** Mengabaikan bahwa dua hari berurutan tidak mungkin dipisah oleh jadwal jangkar di tengah pekan (Rabu)."
-    },
-    {
-      "nomor_variasi": 3,
-      "nama_variasi": "Susunan Melingkar (Kiri, Kanan, Berhadapan)",
-      "kategori_variasi": "Variasi",
-      "stimulus_mini": "Empat orang—Adi, Bela, Candra, dan Dewi—duduk mengelilingi meja bundar dengan 4 kursi dan menghadap ke pusat meja. Adi duduk tepat di sebelah kiri Bela, sedangkan Candra duduk tepat di seberang Bela.\n\nDi manakah posisi Dewi terhadap Adi?",
-      "tebak_cepat": {
-        "opsi": [
-          "A. Tepat di sebelah kanan Adi.",
-          "B. Tepat di seberang Adi.",
-          "C. Tepat di sebelah kiri Adi."
+          "A. Skor Arman pasti menempati peringkat kedua tertinggi.",
+          "B. Bintang pasti memperoleh skor tertinggi, sedangkan Endah memperoleh skor terendah.",
+          "C. Skor Citra pasti lebih rendah daripada skor Dimas."
         ],
         "jawaban_benar_index": 1
       },
-      "bedah_pola_markdown": "**Pembahasan:** Beri nomor kursi `1–4` searah jarum jam:\n- Letakkan `Bela = 1`.\n- Berhadapan dengan kursi 1 adalah kursi `1 + 4/2 = 3`, jadi `Candra = 3`.\n- Sebelah **kiri** Bela (searah jarum jam) adalah kursi 2, jadi `Adi = 2`.\n- Sisa kursi 4 pasti ditempati `Dewi = 4`.\n- Dari susunan itu, kursi 2 (`Adi`) dan kursi 4 (`Dewi`) saling **berhadapan (tepat di seberang)**.",
-      "kunci_pembeda": "**Jebakan:** Pada meja bundar menghadap tengah, tangan **kiri** bergerak searah jarum jam; jangan gunakan patokan kiri–kanan dari sudut pandang kertas."
+      "bedah_pola_markdown": "**Pembahasan:** *Bintang pasti memperoleh skor tertinggi, sedangkan Endah memperoleh skor terendah.* Susun relasi perbandingan ke satu arah panah (tinggi → rendah) menjadi dua jalur yang bertemu di ujung:\n- Jalur 1: `Bintang → Arman → Citra → Endah`\n- Jalur 2: `Bintang → Dimas → Endah`\n\nKarena posisi **Dimas** tidak dibandingkan langsung dengan Arman maupun Citra, ada **3 urutan sah**: `B > D > A > C > E`, `B > A > D > C > E`, atau `B > A > C > D > E`. Di seluruh kemungkinan tersebut, hanya dua posisi ujung yang terkunci: **Bintang** tertinggi dan **Endah** terendah.",
+      "kunci_pembeda": "**Jebakan:** Memaksa membuat satu urutan pasti 1–5 padahal petunjuknya bercabang, lalu mengira Arman pasti di peringkat kedua hanya karena ia berada tepat di bawah Bintang pada jalur pertama."
     },
     {
-      "nomor_variasi": 4,
-      "nama_variasi": "Pemilihan Tim (Syarat Inklusi & Eksklusi)",
+      "nomor_variasi": 2,
+      "nama_variasi": "Slot Linear: Jangkar Ujung & Blok Bersebelahan",
       "kategori_variasi": "Variasi",
-      "stimulus_mini": "Panitia memilih tepat 3 orang dari 5 kandidat: Rafi, Sari, Tono, Umi, dan Wawan.\n- Jika Rafi dipilih, Sari wajib dipilih.\n- Tono dan Umi tidak boleh dipilih bersama.\n- Jika Wawan tidak dipilih, Tono wajib dipilih.\n\nJika **Rafi dipilih**, siapakah yang pasti **tidak** terpilih?",
+      "stimulus_mini": "Lima gerai pameran (K, L, M, N, O) berderet lurus dari nomor 1 hingga 5 (kiri ke kanan). Gerai O berada di nomor 5. Gerai K dan L harus bersebelahan, sedangkan gerai M berada tepat di sebelah kiri gerai N. Selain itu, gerai K tidak berada di nomor 1.\n\n**Pertanyaan:** Pernyataan manakah yang pasti benar mengenai susunan kelima gerai tersebut?",
+      "visual": {
+        "tipe": "svg",
+        "kode": "<svg viewBox='0 0 400 185' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><text x='200' y='26' fill='#E2E8F0' font-family='sans-serif' font-size='11.5' font-weight='bold' text-anchor='middle'>Peta 5 Slot Gerai &amp; Dua Blok Syarat</text><rect x='30' y='42' width='58' height='38' rx='7' fill='#111827' stroke='#475569' stroke-width='1.5' stroke-dasharray='4 3'/><text x='59' y='58' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>Slot 1</text><text x='59' y='72' fill='#FB7185' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>K ≠ 1</text><rect x='98' y='42' width='58' height='38' rx='7' fill='#111827' stroke='#475569' stroke-width='1.5' stroke-dasharray='4 3'/><text x='127' y='65' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>Slot 2</text><rect x='166' y='42' width='58' height='38' rx='7' fill='#111827' stroke='#475569' stroke-width='1.5' stroke-dasharray='4 3'/><text x='195' y='65' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>Slot 3</text><rect x='234' y='42' width='58' height='38' rx='7' fill='#111827' stroke='#475569' stroke-width='1.5' stroke-dasharray='4 3'/><text x='263' y='65' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>Slot 4</text><rect x='302' y='42' width='68' height='38' rx='7' fill='#34D399' fill-opacity='0.18' stroke='#34D399' stroke-width='1.8'/><text x='336' y='58' fill='#34D399' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>Slot 5</text><text x='336' y='73' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>O (Tetap)</text><rect x='30' y='102' width='162' height='62' rx='8' fill='#1E293B' fill-opacity='0.75' stroke='#38BDF8' stroke-width='1.5'/><text x='111' y='124' fill='#38BDF8' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'>[ M → N ]</text><text x='111' y='142' fill='#CBD5E1' font-family='sans-serif' font-size='10' text-anchor='middle'>Tepat di kiri (urutan terkunci)</text><text x='111' y='155' fill='#94A3B8' font-family='sans-serif' font-size='9.5' text-anchor='middle'>Isi 2 slot berurutan</text><rect x='208' y='102' width='162' height='62' rx='8' fill='#1E293B' fill-opacity='0.75' stroke='#FBBF24' stroke-width='1.5'/><text x='289' y='124' fill='#FBBF24' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'>[ K — L ]</text><text x='289' y='142' fill='#CBD5E1' font-family='sans-serif' font-size='10' text-anchor='middle'>Bersebelahan (boleh dibalik)</text><text x='289' y='155' fill='#94A3B8' font-family='sans-serif' font-size='9.5' text-anchor='middle'>Bisa KL atau LK</text></svg>",
+        "caption": "Jangkar O di slot 5 menyisakan slot 1–4 yang harus dibagi menjadi dua blok berdampingan."
+      },
       "tebak_cepat": {
         "opsi": [
-          "A. Sari.",
-          "B. Wawan.",
-          "C. Tono atau Umi (salah satu)."
+          "A. Gerai L pasti berada di sebelah kiri gerai K.",
+          "B. Gerai M pasti menempati gerai nomor 1.",
+          "C. Gerai N pasti berada di nomor 2 atau nomor 4."
         ],
         "jawaban_benar_index": 2
       },
-      "bedah_pola_markdown": "**Pembahasan:** Ikuti rantai syarat dari fakta awal:\n- `Rafi` dipilih → syarat 1 memaksa `Sari` ikut terpilih (sudah **2 orang**: Rafi, Sari).\n- Tersisa tepat **1 kursi** untuk diperebutkan oleh `{Tono, Umi, Wawan}`.\n- Karena hanya tersisa 1 kursi, **Tono dan Umi** jelas tidak mungkin masuk berdua; bahkan paling sedikit salah satu dari keduanya pasti tersisih (bisa Tono saja, Umi saja, atau keduanya bila Wawan yang mengisi kursi ke-3).",
-      "kunci_pembeda": "**Jebakan:** Mengira syarat \"jika A dipilih, B wajib dipilih\" berlaku terbalik menjadi \"jika B dipilih, A wajib dipilih\"."
+      "bedah_pola_markdown": "**Pembahasan:** *Gerai N pasti berada di nomor 2 atau nomor 4.* Setelah mengunci `5 = O`, sisa slot `1–4` harus menampung dua paket 2-slot tanpa memisahkan pasangan mana pun (`[M-N]` tidak bisa ditaruh di `2–3` karena slot `1` dan `4` akan terpisah untuk K–L).\n- **Cabang 1 (`{K, L}` di `1–2`, `[M-N]` di `3–4`):** Karena `K ≠ 1`, susunan sahnya **`L - K - M - N - O`**.\n- **Cabang 2 (`[M-N]` di `1–2`, `{K, L}` di `3–4`):** Karena *bersebelahan* boleh dibalik, susunan sahnya **`M - N - K - L - O`** atau **`M - N - L - K - O`**.\n\nDi ketiga susunan sah tersebut, **N** selalu jatuh di nomor **2** atau **4**.",
+      "kunci_pembeda": "**Jebakan:** Mengira *bersebelahan* (`K–L`) urutannya terkunci satu arah seperti *tepat di sebelah kiri* (`M–N`), atau lupa bahwa blok `[M-N]` tidak bisa ditaruh di tengah (`2–3`)."
+    },
+    {
+      "nomor_variasi": 3,
+      "nama_variasi": "Penjadwalan dengan Jeda & Larangan Hari",
+      "kategori_variasi": "Variasi",
+      "stimulus_mini": "Lima pelatihan (F, G, H, J, K) dijadwalkan satu per hari dari Senin hingga Jumat. Pelatihan F dilaksanakan pada hari Selasa. Pelatihan G dan H harus dipisahkan tepat satu hari di antara keduanya. Sementara itu, pelatihan J tidak boleh dilaksanakan pada hari Senin maupun Jumat.\n\n**Pertanyaan:** Pelatihan manakah yang jadwal harinya sudah pasti terkunci dari informasi tersebut?",
+      "tebak_cepat": {
+        "opsi": [
+          "A. Pelatihan J pasti dilaksanakan pada hari Kamis.",
+          "B. Pelatihan K pasti dilaksanakan pada hari Senin.",
+          "C. Pelatihan G pasti dilaksanakan pada hari Rabu."
+        ],
+        "jawaban_benar_index": 0
+      },
+      "bedah_pola_markdown": "**Pembahasan:** *Pelatihan J pasti dilaksanakan pada hari Kamis.* Kunci hari pasti lebih dulu: **`Selasa = F`**. Pasangan hari dengan tepat 1 hari pemisah di tengahnya hanya ada tiga: (Senin–Rabu), (Selasa–Kamis), dan (Rabu–Jumat). Karena Selasa sudah diisi F, pasangan `{G, H}` hanya mungkin menempati:\n- **Cabang 1 (`{G, H}` di Senin & Rabu):** Sisa hari Kamis dan Jumat untuk `{J, K}`. Karena `J ≠ Jumat`, maka **`Kamis = J`** dan `Jumat = K`.\n- **Cabang 2 (`{G, H}` di Rabu & Jumat):** Sisa hari Senin dan Kamis untuk `{J, K}`. Karena `J ≠ Senin`, maka **`Kamis = J`** dan `Senin = K`.\n\nDi kedua cabang, **Rabu** selalu terisi oleh G atau H, sehingga **J** otomatis terkunci di hari **Kamis**.",
+      "kunci_pembeda": "**Jebakan:** Hanya menguji satu pasangan jeda (misalnya Senin–Rabu saja) lalu menyimpulkan K pasti Jumat, atau lupa bahwa urutan G dan H bisa bertukar."
+    },
+    {
+      "nomor_variasi": 4,
+      "nama_variasi": "Meja Bundar: Poros Berhadapan & Arah Kiri-Kanan",
+      "kategori_variasi": "Variasi",
+      "stimulus_mini": "Enam pengurus organisasi (Dina, Eko, Fani, Gilang, Hana, Indra) duduk mengelilingi meja bundar dengan jarak sama menghadap ke tengah meja. Dina duduk tepat berhadapan dengan Gilang. Eko duduk tepat di sebelah kanan Dina, sedangkan Fani duduk bersebelahan dengan Gilang tetapi tidak berhadapan dengan Eko.\n\n**Pertanyaan:** Posisi duduk Fani manakah yang pasti benar?",
+      "visual": {
+        "tipe": "svg",
+        "kode": "<svg viewBox='0 0 400 225' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><text x='200' y='24' fill='#E2E8F0' font-family='sans-serif' font-size='11.5' font-weight='bold' text-anchor='middle'>Orientasi Meja Bundar 6 Kursi (Menghadap Pusat)</text><circle cx='200' cy='116' r='56' fill='#111827' stroke='#38BDF8' stroke-width='2'/><text x='200' y='112' fill='#94A3B8' font-family='sans-serif' font-size='10.5' text-anchor='middle'>Meja</text><text x='200' y='126' fill='#64748B' font-family='sans-serif' font-size='9.5' text-anchor='middle'>(hadap pusat)</text><line x1='200' y1='60' x2='200' y2='172' stroke='#34D399' stroke-width='1.5' stroke-dasharray='4 3'/><circle cx='200' cy='60' r='16' fill='#34D399' fill-opacity='0.22' stroke='#34D399' stroke-width='1.8'/><text x='200' y='64' fill='#E2E8F0' font-family='sans-serif' font-size='10.5' font-weight='bold' text-anchor='middle'>Dina</text><text x='200' y='40' fill='#34D399' font-family='sans-serif' font-size='9.5' font-weight='bold' text-anchor='middle'>Jam 12</text><circle cx='200' cy='172' r='16' fill='#34D399' fill-opacity='0.22' stroke='#34D399' stroke-width='1.8'/><text x='200' y='176' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>Gilang</text><text x='200' y='202' fill='#34D399' font-family='sans-serif' font-size='9.5' font-weight='bold' text-anchor='middle'>Jam 6 (Berhadapan)</text><circle cx='151' cy='88' r='13' fill='#1E293B' stroke='#FBBF24' stroke-width='1.5'/><text x='151' y='92' fill='#FBBF24' font-family='sans-serif' font-size='10.5' font-weight='bold' text-anchor='middle'>10</text><text x='132' y='86' fill='#FBBF24' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='end'>Kanan Dina</text><text x='132' y='99' fill='#94A3B8' font-family='sans-serif' font-size='9' text-anchor='end'>(bukan jam 2)</text><circle cx='249' cy='88' r='13' fill='#1E293B' stroke='#64748B' stroke-width='1.5'/><text x='249' y='92' fill='#CBD5E1' font-family='sans-serif' font-size='10.5' font-weight='bold' text-anchor='middle'>2</text><text x='268' y='92' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='start'>Kiri Dina</text><circle cx='151' cy='144' r='13' fill='#1E293B' stroke='#64748B' stroke-width='1.5'/><text x='151' y='148' fill='#CBD5E1' font-family='sans-serif' font-size='10.5' font-weight='bold' text-anchor='middle'>8</text><text x='132' y='148' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>Kiri Gilang</text><circle cx='249' cy='144' r='13' fill='#1E293B' stroke='#64748B' stroke-width='1.5'/><text x='249' y='148' fill='#CBD5E1' font-family='sans-serif' font-size='10.5' font-weight='bold' text-anchor='middle'>4</text><text x='268' y='148' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='start'>Kanan Gilang</text></svg>",
+        "caption": "Gunakan poros jam 12 dan jam 6, lalu tentukan arah kanan-kiri dari tokoh yang menghadap ke tengah meja."
+      },
+      "tebak_cepat": {
+        "opsi": [
+          "A. Tepat di sebelah kanan Gilang dan bersebelahan dengan Eko.",
+          "B. Tepat di sebelah kiri Dina dan berhadapan dengan Gilang.",
+          "C. Tepat di sebelah kiri Gilang dan bersebelahan dengan Eko."
+        ],
+        "jawaban_benar_index": 2
+      },
+      "bedah_pola_markdown": "**Pembahasan:** *Tepat di sebelah kiri Gilang dan bersebelahan dengan Eko.* Letakkan poros berhadapan pada garis lurus diameter: **Dina di jam 12** dan **Gilang di jam 6**.\n- Dari jam 12 menghadap ke tengah meja, tangan kanan Dina menunjuk ke **jam 10** → **`Eko = jam 10`**.\n- Kursi yang berhadapan dengan Eko (jam 10) adalah **jam 4** (selisih 3 langkah).\n- Fani bersebelahan dengan Gilang (pilihan kursi: jam 4 atau jam 8), tetapi tidak berhadapan dengan Eko (bukan jam 4) → **`Fani = jam 8`**.\n\nDari sudut pandang Gilang di jam 6 menghadap ke tengah, kursi **jam 8** berada **tepat di sebelah kiri Gilang** sekaligus **bersebelahan dengan Eko** (jam 10).",
+      "kunci_pembeda": "**Jebakan:** Menggunakan kanan layar (jam 2) sebagai kanan Dina di jam 12, sehingga seluruh peta kursi terbalik seperti cermin."
     },
     {
       "nomor_variasi": 5,
-      "nama_variasi": "Pemetaan Matriks Atribut (Eliminasi Silang)",
+      "nama_variasi": "Pemilihan Tim: Syarat Wajib Ikut & Saling Menolak",
       "kategori_variasi": "Variasi",
-      "stimulus_mini": "Tiga pegawai—Farel, Gita, dan Hana—masing-masing menempati divisi berbeda (Keuangan, Pemasaran, Riset) dan memilih minuman berbeda (Kopi, Teh, Susu).\n- Pegawai di divisi Keuangan tidak menyukai Kopi.\n- Gita berada di divisi Pemasaran dan menyukai Teh.\n- Hana menyukai Kopi.\n\nSiapakah yang menempati divisi Keuangan dan apa minumannya?",
+      "stimulus_mini": "Tim riset beranggotakan 3 orang dipilih dari lima siswa (P, Q, R, S, T). Jika P terpilih, maka Q wajib terpilih. Siswa Q dan R tidak boleh terpilih bersamaan, sedangkan S dan T juga tidak boleh terpilih bersamaan.\n\n**Pertanyaan:** Kesimpulan manakah yang pasti benar mengenai susunan tim riset tersebut?",
       "tebak_cepat": {
         "opsi": [
-          "A. Farel — Susu.",
-          "B. Hana — Kopi.",
-          "C. Farel — Kopi."
+          "A. P dan Q pasti terpilih, sedangkan R pasti tidak terpilih.",
+          "B. Q dan R boleh sama-sama tidak terpilih asalkan P, S, dan T masuk tim.",
+          "C. S pasti terpilih bersama P dan Q, sedangkan T pasti gugur."
         ],
         "jawaban_benar_index": 0
       },
-      "bedah_pola_markdown": "**Pembahasan:** Pasangkan dulu data yang paling lengkap:\n- `Gita` = Pemasaran + Teh.\n- Sisa minuman: `{Kopi, Susu}`; sisa divisi: `{Keuangan, Riset}`.\n- `Hana` menyukai Kopi, padahal divisi Keuangan **tidak** menyukai Kopi → `Hana` pasti di **Riset**.\n- Maka `Farel` pasti menempati divisi **Keuangan** dan mendapat sisa minuman **Susu**.",
-      "kunci_pembeda": "**Jebakan:** Menunda pencoretan baris/kolom yang sudah terpakai, sehingga tidak sadar sisa pilihan tinggal satu."
+      "bedah_pola_markdown": "**Pembahasan:** *P dan Q pasti terpilih, sedangkan R pasti tidak terpilih.* Mulai uji dua cabang dari **Q** karena Q terikat dua aturan sekaligus (`P → Q` dan `Q ↔ ¬R`):\n1. **Jika Q tidak terpilih:** Aturan `P → Q` langsung menggugurkan **P** (`¬Q → ¬P`). Kandidat tersisa tinggal `{R, S, T}`, tetapi S dan T tidak boleh bersama sehingga maksimal hanya terkumpul 2 orang — **gagal** memenuhi kuota 3 orang.\n2. **Jika Q terpilih:** **R** otomatis gugur. Sisa kandidat `{P, S, T}` harus menyumbang 2 orang. Karena S dan T tidak boleh bersama (maksimal 1 orang), **P wajib terpilih** bersama salah satu dari S atau T.\n\nJadi, susunan tim yang sah hanya **`{P, Q, S}`** atau **`{P, Q, T}`**.",
+      "kunci_pembeda": "**Jebakan:** Lupa membalik syarat wajib ikut saat Q gugur (`¬Q → ¬P`), atau langsung memilih satu cabang (`{P, Q, S}`) seolah-olah T pasti gugur."
     },
     {
       "nomor_variasi": 6,
-      "nama_variasi": "Membedakan Posisi Pasti vs. Masih Bisa Bertukar",
+      "nama_variasi": "Matriks Pencocokan: Coret Silang & Jembatan Petunjuk",
       "kategori_variasi": "Variasi",
-      "stimulus_mini": "Empat pelukis—Kiki, Lutfi, Mita, dan Nando—memajang karyanya berurutan pada panel 1 sampai 4.\n- Kiki dipasang lebih kiri daripada Lutfi.\n- Mita tidak dipasang di panel 1 maupun panel 4.\n- Nando dipasang di panel 4.\n\nPernyataan manakah yang **pasti** benar?",
+      "stimulus_mini": "Tiga pegawai (Nadia, Omar, Putri) bertugas di tiga gedung berbeda (Gedung A, Gedung B, Gedung C) pada tiga divisi berbeda (Keuangan, Logistik, Produksi). Divisi Logistik berkantor di Gedung B. Omar tidak berkantor di Gedung B dan bukan dari divisi Keuangan, sedangkan Nadia berkantor di Gedung C.\n\n**Pertanyaan:** Pasangan nama, gedung, dan divisi manakah yang pasti benar?",
       "tebak_cepat": {
         "opsi": [
-          "A. Kiki dipasang di panel 1.",
-          "B. Lutfi dipasang di panel 2.",
-          "C. Mita dipasang di panel 2."
+          "A. Nadia berkantor di Gedung C pada divisi Logistik.",
+          "B. Omar berkantor di Gedung A pada divisi Produksi.",
+          "C. Putri berkantor di Gedung A pada divisi Keuangan."
         ],
-        "jawaban_benar_index": 0
+        "jawaban_benar_index": 1
       },
-      "bedah_pola_markdown": "**Pembahasan:** Tulis semua susunan yang memenuhi seluruh syarat:\n- `Nando = 4` (terkunci).\n- `Mita` bukan 1 dan bukan 4, jadi `Mita` ∈ `{2, 3}`.\n- **Kemungkinan 1** (`Mita = 2`): sisa panel 1 dan 3 untuk Kiki < Lutfi → `Kiki = 1, Mita = 2, Lutfi = 3, Nando = 4`.\n- **Kemungkinan 2** (`Mita = 3`): sisa panel 1 dan 2 untuk Kiki < Lutfi → `Kiki = 1, Lutfi = 2, Mita = 3, Nando = 4`.\n- Bandingkan kedua susunan: hanya `Kiki = 1` dan `Nando = 4` yang **tidak berubah**; `Lutfi` dan `Mita` masih bisa bertukar antara panel 2 dan 3.",
-      "kunci_pembeda": "**Jebakan:** Mengambil satu susunan yang tampak benar lalu menganggap seluruh posisi di dalamnya pasti terkunci, padahal masih ada alternatif sah lain."
+      "bedah_pola_markdown": "**Pembahasan:** *Omar berkantor di Gedung A pada divisi Produksi.* Gabungkan dua petunjuk yang menyebut ciri sama (**Gedung B**), lalu coret silang baris dan kolom:\n- Karena `Logistik = Gedung B` dan `Omar ≠ Gedung B`, maka **`Omar ≠ Logistik`**. Ditambah fakta `Omar ≠ Keuangan`, otomatis **`Omar = Produksi`**.\n- Karena `Nadia = Gedung C` dan `Omar ≠ Gedung B`, gedung tersisa untuk Omar hanyalah **`Omar = Gedung A`**, sehingga **`Putri = Gedung B`**.\n- Sambungkan kembali `Putri = Gedung B` dengan `Logistik = Gedung B` → **`Putri = Logistik`**, menyisakan **`Nadia = Keuangan`**.\n\n| Nama | Gedung | Divisi |\n| --- | --- | --- |\n| **Nadia** | Gedung C | Keuangan |\n| **Omar** | Gedung A | Produksi |\n| **Putri** | Gedung B | Logistik |",
+      "kunci_pembeda": "**Jebakan:** Membaca petunjuk *Omar bukan di Gedung B* dan *Logistik di Gedung B* secara terpisah, sehingga gagal menyimpulkan *Omar bukan divisi Logistik*."
     }
   ],
-  "ringkasan_kontras_cepat_markdown": "1. **Beda jarak pada urutan linear (pasti menempel vs. jarak bebas):**\n   - **\"A tepat di depan B\":** Posisi keduanya terkunci bersebelahan (`AB`).\n   - **\"A lebih dulu daripada B\":** A cukup berada di kiri B; masih bisa ada 1, 2, atau lebih orang di antara keduanya.\n\n2. **Beda arah meja bundar vs. barisan lurus:**\n   - **Barisan lurus (menghadap depan):** Kiri/kanan mengikuti pandangan kita di layar.\n   - **Meja bundar (menghadap pusat):** Posisi **kiri** selalu bergerak searah jarum jam, **kanan** berlawanan jarum jam.\n\n3. **Beda simpulan \"pasti\" vs. \"mungkin\" saat syarat menyisakan ruang:**\n   - **Pasti:** Nilai/posisi sama di **semua** kemungkinan susunan yang sah.\n   - **Mungkin:** Hanya muncul di sebagian susunan yang sah (boleh bertukar posisi dengan unsur lain).",
+  "ringkasan_kontras_cepat_markdown": "1. **Beda diksi jarak pada urutan & jadwal (`sebelum` vs. `tepat` vs. `jeda`):**\n   - **`A sebelum B`:** Boleh disisipi unsur lain (`A ... B`).\n   - **`A tepat sebelum B`:** Menempel searah (`[A - B]`), sedangkan **`A bersebelahan dengan B`** boleh `[A - B]` maupun `[B - A]`.\n   - **`Terdapat 2 hari di antara A dan B`:** Ada 2 slot penuh di tengah (`A - _ - _ - B`), sehingga dari Senin jatuh pada **Kamis** (bukan Rabu).\n\n2. **Beda sudut pandang meja bundar & syarat kepastian cabang:**\n   - **Kiri–kanan meja bundar:** Selalu diukur dari tokoh yang **menghadap ke tengah meja** (di jam 12, kanan adalah **jam 10**, bukan jam 2).\n   - **Pernyataan *pasti benar*:** Wajib berlaku di **seluruh cabang susunan sah** — jika hanya cocok di Cabang 1 dan gugur di Cabang 2, statusnya sekadar *mungkin benar*.\n\n3. **Beda dua syarat pemilihan tim (`A → B` vs. `C → ¬D`):**\n   - **Wajib ikut (`Jika A terpilih, B ikut`):** Jika `B` gugur, `A` otomatis gugur (`¬B → ¬A`), tetapi `B` tetap **boleh masuk tanpa `A`**.\n   - **Saling menolak (`C dan D tidak boleh bersama`):** Maksimal 1 yang terpilih — **boleh juga keduanya sama-sama tidak terpilih**.",
   "zona_3_uji_pemahaman": [
     {
       "nomor_soal": 1,
       "menguji_variasi_ke": [
         1,
         2,
-        6
+        3
       ],
       "tipe_soal_utbk": "PG 5 Opsi",
-      "pertanyaan_markdown": "Lima presenter—Raka, Sinta, Tio, Ulfa, dan Vina—dijadwalkan tampil satu kali pada hari Senin hingga Jumat dengan ketentuan berikut:\n- Raka tampil tepat satu hari sebelum Sinta.\n- Tio tampil lebih awal daripada Ulfa.\n- Vina tidak boleh tampil pada hari Senin maupun Jumat.\n- Sinta tampil pada hari Rabu atau Kamis.\n\nJika diketahui **Tio tampil pada hari Senin**, pernyataan manakah yang **pasti** benar?",
+      "pertanyaan_markdown": "Enam mata pelajaran (Biologi, Ekonomi, Fisika, Geografi, Kimia, Sejarah) dijadwalkan untuk sesi bedah modul satu per hari dari Senin hingga Sabtu dengan aturan berikut:\n- Ekonomi dilaksanakan pada hari Selasa.\n- Fisika dilaksanakan tepat sehari sebelum Geografi.\n- Terdapat tepat dua hari di antara jadwal Biologi dan Kimia, dengan Biologi dilaksanakan lebih awal daripada Kimia.\n\n**Berdasarkan seluruh ketentuan tersebut, pernyataan manakah yang pasti benar?**",
       "opsi_jawaban": [
-        "A. Raka pasti tampil pada hari Selasa.",
-        "B. Sinta pasti tampil pada hari Kamis.",
-        "C. Vina pasti tampil pada hari Selasa.",
-        "D. Ulfa pasti tampil pada hari Jumat.",
-        "E. Raka dan Vina pasti tampil berurutan tanpa jeda."
+        "A. Jadwal Sejarah pasti dilaksanakan pada hari Senin, sedangkan jadwal Biologi dilaksanakan pada hari Rabu.",
+        "B. Jadwal Kimia pasti dilaksanakan tepat sehari sebelum jadwal Fisika pada pekan tersebut.",
+        "C. Jadwal Sejarah pasti dilaksanakan lebih awal daripada jadwal Kimia maupun jadwal Fisika.",
+        "D. Jadwal Geografi pasti dilaksanakan pada hari Sabtu sebagai penutup rangkaian bedah modul.",
+        "E. Jadwal Biologi pasti dilaksanakan lebih awal daripada jadwal Ekonomi di awal pekan."
       ],
-      "kunci_jawaban": "D",
-      "bedah_cepat_markdown": "**Pembahasan (Blok Berurutan + Hari Terlarang + Cek Semua Kemungkinan):**\nKarena `Tio = Senin`, hari yang tersisa untuk `{Raka, Sinta, Ulfa, Vina}` adalah Selasa, Rabu, Kamis, dan Jumat. Blok `[Raka, Sinta]` memiliki 2 posisi sah berdasarkan syarat Sinta (Rabu atau Kamis):\n- **Kasus 1** (`Raka = Selasa, Sinta = Rabu`): sisa slot Kamis dan Jumat. Karena Vina dilarang di Jumat, maka `Vina = Kamis` dan `Ulfa = Jumat`.\n- **Kasus 2** (`Raka = Rabu, Sinta = Kamis`): sisa slot Selasa dan Jumat. Karena Vina dilarang di Jumat, maka `Vina = Selasa` dan `Ulfa = Jumat`.\nDi kedua kasus sah tersebut, **Ulfa selalu jatuh pada hari Jumat**.\n\n- **Opsi A salah** karena Raka bisa tampil pada hari Rabu (Kasus 2).\n- **Opsi B salah** karena Sinta bisa tampil pada hari Rabu (Kasus 1).\n- **Opsi C salah** karena Vina bisa tampil pada hari Kamis (Kasus 1).\n- **Opsi E salah** karena pada Kasus 1, Raka (Selasa) dan Vina (Kamis) dipisahkan oleh Sinta (Rabu)."
+      "kunci_jawaban": "C",
+      "bedah_cepat_markdown": "**Pembahasan (Penjadwalan Jeda Hari + Blok Menempel + Uji Dua Cabang):**\nKunci slot tetap **`Selasa (2) = Ekonomi`**. Syarat tepat 2 hari di antara Biologi dan Kimia (`Bio < Kim`, selisih nomor hari = 3) menyisakan dua pasangan sah, karena `(Selasa, Jumat)` terhalang Ekonomi:\n- **Cabang 1 (`Bio = Senin`, `Kim = Kamis`):** Sisa slot adalah Rabu, Jumat, dan Sabtu. Agar blok menempel `[Fisika - Geografi]` muat, posisinya wajib di **Jumat–Sabtu**, menyisakan **Rabu = Sejarah**.\n  Susunan 1: `Sen: Biologi | Sel: Ekonomi | Rab: Sejarah | Kam: Kimia | Jum: Fisika | Sab: Geografi`.\n- **Cabang 2 (`Bio = Rabu`, `Kim = Sabtu`):** Sisa slot adalah Senin, Kamis, dan Jumat. Blok `[Fisika - Geografi]` wajib di **Kamis–Jumat**, menyisakan **Senin = Sejarah**.\n  Susunan 2: `Sen: Sejarah | Sel: Ekonomi | Rab: Biologi | Kam: Fisika | Jum: Geografi | Sab: Kimia`.\n\nPada kedua cabang, Sejarah (Rabu atau Senin) selalu jatuh lebih awal daripada Kimia (Kamis atau Sabtu) maupun Fisika (Jumat atau Kamis). Jadi, jawabannya adalah **C**.\n\n- **Opsi A salah** karena hanya cocok di Cabang 2; pada Cabang 1 posisinya terbalik (Biologi Senin, Sejarah Rabu).\n- **Opsi B salah** karena hanya cocok di Cabang 1; pada Cabang 2 Kimia justru berada di hari Sabtu setelah Fisika dan Geografi.\n- **Opsi D salah** karena hanya cocok di Cabang 1; pada Cabang 2 hari Sabtu ditempati Kimia sementara Geografi di hari Jumat.\n- **Opsi E salah** karena hanya cocok di Cabang 1; pada Cabang 2 Biologi dilaksanakan hari Rabu setelah Ekonomi."
     },
     {
       "nomor_soal": 2,
       "menguji_variasi_ke": [
-        3
+        4,
+        6
       ],
       "tipe_soal_utbk": "PG 5 Opsi",
-      "pertanyaan_markdown": "Enam peserta rapat—Bagas, Citra, Dimas, Eka, Farhan, dan Gita—duduk mengelilingi meja bundar dengan 6 kursi bernomor 1 sampai 6 berurutan searah jarum jam, semuanya menghadap pusat meja. Ketentuan tempat duduknya adalah sebagai berikut:\n- Bagas duduk tepat di seberang Dimas.\n- Citra duduk tepat di sebelah kiri Bagas.\n- Eka duduk tepat di sebelah kanan Dimas.\n- Farhan tidak duduk bersebelahan dengan Bagas.\n\nBerdasarkan ketentuan tersebut, pernyataan manakah yang **pasti** benar?",
+      "pertanyaan_markdown": "Enam peserta seminar dengan profesi berbeda (Bagas, Farah, Hendra, Kartika, Lukman, Wulan) duduk mengelilingi meja bundar dengan jarak sama menghadap ke tengah meja. Diketahui aturan posisi duduk berikut:\n- Bagas duduk tepat berhadapan dengan Kartika.\n- Peserta berprofesi notaris duduk tepat di sebelah kiri Bagas, sedangkan Hendra duduk tepat berhadapan dengan notaris tersebut.\n- Lukman duduk bersebelahan dengan Kartika.\n- Wulan berprofesi sebagai arsitek.\n\n**Berdasarkan seluruh informasi tersebut, pernyataan manakah yang pasti benar?**",
       "opsi_jawaban": [
-        "A. Citra duduk tepat di seberang Farhan.",
-        "B. Gita duduk tepat di seberang Farhan.",
-        "C. Eka duduk tepat di seberang Citra.",
-        "D. Farhan duduk tepat di sebelah kanan Dimas.",
-        "E. Gita duduk tepat di antara Dimas dan Bagas."
+        "A. Wulan duduk tepat di sebelah kiri Bagas dan berhadapan dengan Hendra.",
+        "B. Lukman duduk tepat di sebelah kiri Kartika dan bersebelahan dengan Wulan.",
+        "C. Farah duduk tepat di sebelah kanan Bagas dan berhadapan dengan Lukman.",
+        "D. Hendra duduk tepat di sebelah kanan Kartika dan berprofesi sebagai notaris.",
+        "E. Wulan duduk tepat di sebelah kanan Bagas dan berhadapan dengan Lukman."
       ],
-      "kunci_jawaban": "A",
-      "bedah_cepat_markdown": "**Pembahasan (Meja Bundar 6 Kursi + Arah Kiri/Kanan):**\nTetapkan `Bagas = 1`. Karena semua menghadap pusat meja, arah kiri adalah searah jarum jam dan kanan berlawanan jarum jam:\n- Tepat di seberang kursi 1 adalah kursi 4 → `Dimas = 4`.\n- Sebelah kiri Bagas (kursi 1) → `Citra = 2`.\n- Sebelah kanan Dimas (kursi 4) → `Eka = 3`.\n- Kursi tersisa 5 dan 6; karena Farhan tidak boleh bersebelahan dengan Bagas (kursi 1), Farhan tidak boleh di kursi 6 → `Farhan = 5` dan `Gita = 6`.\nPasangan yang berhadapan adalah `1–4` (Bagas–Dimas), `2–5` (**Citra–Farhan**), dan `3–6` (Eka–Gita).\n\n- **Opsi B salah** karena Gita (6) dan Farhan (5) duduk bersebelahan.\n- **Opsi C salah** karena Eka (3) berseberangan dengan Gita (6), bukan Citra (2).\n- **Opsi D salah** karena sebelah kanan Dimas (4) ditempati Eka (3), sedangkan Farhan (5) di sebelah kirinya.\n- **Opsi E salah** karena Gita (6) duduk di antara Farhan (5) dan Bagas (1)."
+      "kunci_jawaban": "E",
+      "bedah_cepat_markdown": "**Pembahasan (Meja Bundar 6 Kursi + Jembatan Atribut Profesi):**\nGunakan peta jam 6 kursi (12, 2, 4, 6, 8, 10) dengan semua tokoh menghadap ke pusat meja:\n1. Taruh poros berhadapan: **`Bagas = jam 12`** dan **`Kartika = jam 6`**.\n2. Dari jam 12 menghadap ke tengah, sebelah kiri Bagas adalah **jam 2** → **`Notaris = jam 2`**. Berhadapan dengan jam 2 adalah **jam 8** → **`Hendra = jam 8`**.\n3. Kursi yang bersebelahan dengan Kartika (jam 6) adalah jam 4 dan jam 8. Karena jam 8 sudah diisi Hendra, maka **`Lukman = jam 4`** (sebelah kanan Kartika).\n4. Sisa kursi adalah **jam 2 (Notaris)** dan **jam 10** untuk Farah dan Wulan. Karena profesi keenam peserta berbeda dan Wulan adalah arsitek, Wulan tidak mungkin menempati kursi notaris → **`Wulan = jam 10`** dan **`Farah = jam 2 (Notaris)`**.\n\nPeta searah jarum jam: `12: Bagas — 2: Farah (Notaris) — 4: Lukman — 6: Kartika — 8: Hendra — 10: Wulan (Arsitek)`. Jadi, **Wulan duduk tepat di sebelah kanan Bagas dan berhadapan dengan Lukman** (**E**).\n\n- **Opsi A salah** karena kursi di sebelah kiri Bagas (jam 2) yang berhadapan dengan Hendra ditempati Farah (notaris), bukan Wulan.\n- **Opsi B salah** karena Lukman (jam 4) berada di sebelah kanan Kartika dan justru berhadapan dengan Wulan (jam 10), bukan bersebelahan.\n- **Opsi C salah** karena terjebak membalik kiri–kanan Bagas dari sudut pandang layar; Farah berada di sebelah kiri Bagas dan berhadapan dengan Hendra.\n- **Opsi D salah** karena Hendra (jam 8) duduk di sebelah kiri Kartika dan berhadapan dengan notaris, bukan berprofesi sebagai notaris."
     },
     {
       "nomor_soal": 3,
       "menguji_variasi_ke": [
-        4,
-        5
+        5,
+        6
       ],
       "tipe_soal_utbk": "PG 5 Opsi",
-      "pertanyaan_markdown": "Sebuah panitia memilih tepat 4 orang dari 6 calon—Hendra, Intan, Joko, Kartika, Laras, dan Miko—untuk mengisi empat posisi berbeda: Ketua, Sekretaris, Bendahara, dan Humas.\n- Jika Hendra dipilih, Intan wajib dipilih.\n- Joko dan Kartika tidak boleh dipilih bersama.\n- Jika Laras dipilih, Miko wajib dipilih.\n- Posisi Ketua wajib diisi oleh Joko atau Kartika.\n- Intan hanya bersedia menjadi Bendahara atau Humas, dan ia menolak bertugas jika Miko tidak ikut terpilih.\n\nJika **Hendra terpilih** dalam kepanitiaan, pernyataan manakah yang **pasti** benar?",
+      "pertanyaan_markdown": "Panitia inti festival film beranggotakan 4 orang dipilih dari tiga sutradara (Rama, Siska, Teguh) dan tiga kritikus (Umar, Vina, Yoga) dengan ketentuan berikut:\n- Jika Rama terpilih, maka Umar wajib terpilih.\n- Teguh dan Vina tidak boleh terpilih secara bersamaan.\n- Siska dan Umar tidak boleh terpilih secara bersamaan.\n\n**Manakah pernyataan yang pasti benar mengenai susunan panitia inti tersebut?**",
       "opsi_jawaban": [
-        "A. Joko pasti terpilih untuk mengisi posisi Ketua.",
-        "B. Hendra pasti menjabat sebagai Sekretaris panitia.",
-        "C. Laras pasti tidak terpilih dalam kepanitiaan.",
-        "D. Intan pasti menjabat sebagai Bendahara panitia.",
-        "E. Miko belum tentu terpilih dalam kepanitiaan."
+        "A. Siska dan Teguh pasti terpilih bersama Vina dan Yoga tanpa mengikutsertakan Rama maupun Umar.",
+        "B. Rama, Umar, dan Yoga pasti terpilih, sedangkan Siska dipastikan tidak masuk panitia inti.",
+        "C. Rama, Umar, dan Teguh pasti terpilih, sedangkan Vina dipastikan tidak masuk panitia inti.",
+        "D. Jumlah sutradara dan kritikus yang terpilih pasti sama banyak, yaitu masing-masing dua orang.",
+        "E. Umar dan Yoga pasti terpilih, tetapi Rama belum tentu masuk karena bisa digantikan oleh Vina."
       ],
-      "kunci_jawaban": "C",
-      "bedah_cepat_markdown": "**Pembahasan (Rantai Inklusi + Batas Kuota + Pemetaan Posisi):**\nIkuti efek berantai saat `Hendra` terpilih:\n- Syarat 1 memaksa `Intan` ikut terpilih.\n- Syarat 5 memaksa `Miko` ikut terpilih karena Intan menolak bertugas tanpa Miko.\n- Hingga titik ini sudah **3 kursi** terisi: `{Hendra, Intan, Miko}`.\n- Karena total panitia tepat 4 orang dan syarat 4 mewajibkan salah satu dari `Joko` atau `Kartika` mengisi kursi Ketua, 1 kursi tersisa **pasti** diisi oleh Joko atau Kartika.\n- Akibatnya, **Laras pasti tidak terpilih**.\n\n- **Opsi A salah** karena posisi Ketua bisa diisi oleh Kartika, bukan pasti Joko.\n- **Opsi B salah** karena Hendra bisa mengisi Sekretaris atau salah satu dari Bendahara/Humas yang tidak diambil Intan.\n- **Opsi D salah** karena Intan juga berpeluang menjadi Humas.\n- **Opsi E salah** karena syarat 5 mewajibkan Miko ikut setiap kali Intan bertugas."
+      "kunci_jawaban": "B",
+      "bedah_cepat_markdown": "**Pembahasan (Pemilihan Tim Berlapis + Kontraposisi & Uji Cabang):**\nUji dua cabang dari **Umar** karena ia terhubung pada aturan pertama dan ketiga:\n1. **Jika Umar tidak terpilih:** Aturan `Rama → Umar` langsung menggugurkan **Rama** (`¬Umar → ¬Rama`). Kandidat tersisa tinggal 4 orang (`{Siska, Teguh, Vina, Yoga}`), sehingga keempatnya harus diambil semua. Padahal, **Teguh dan Vina** tidak boleh masuk bersamaan → **mustahil**.\n2. **Jika Umar terpilih:** **Siska** otomatis gugur (`Siska ↔ ¬Umar`). Dari 4 kandidat sisa (`{Rama, Teguh, Vina, Yoga}`), kita masih butuh 3 orang lagi. Karena Teguh dan Vina maksimal hanya boleh masuk 1 orang, maka **Rama dan Yoga wajib terpilih** bersama tepat salah satu dari Teguh atau Vina.\n\nSusunan panitia yang sah hanya **`{Rama, Umar, Yoga, Teguh}`** (2 sutradara, 2 kritikus) atau **`{Rama, Umar, Yoga, Vina}`** (1 sutradara, 3 kritikus). Jadi, **Rama, Umar, dan Yoga pasti terpilih, sedangkan Siska dipastikan tidak masuk** (**B**).\n\n- **Opsi A salah** karena menggabungkan Teguh dan Vina dalam satu tim sekaligus, melanggar aturan kedua.\n- **Opsi C salah** karena hanya berlaku di susunan pertama; susunan `{Rama, Umar, Yoga, Vina}` tetap sah sehingga Teguh belum pasti terpilih dan Vina belum pasti gugur.\n- **Opsi D salah** karena komposisi 2 sutradara dan 2 kritikus hanya terjadi jika Teguh terpilih; jika Vina terpilih, komposisinya menjadi 1 sutradara dan 3 kritikus.\n- **Opsi E salah** karena jika Rama tidak masuk sementara Siska sudah gugur, mengambil 3 orang dari sisa `{Teguh, Vina, Yoga}` tetap memaksa Teguh dan Vina masuk bersamaan."
     }
   ]
 }
