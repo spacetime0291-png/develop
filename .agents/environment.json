@@ -1,0 +1,17 @@
+{
+  "name": "utbk-develop",
+  "runtime": "python3",
+  "python_min_version": "3.9",
+  "dependencies": [],
+  "notes": "Semua skrip di scripts/ wajib 100% Python stdlib tanpa instalasi paket eksternal.",
+  "checks": [
+    {
+      "name": "python3",
+      "command": "python3 --version"
+    }
+  ],
+  "commands": {
+    "validate": "python3 scripts/validate_content.py --all",
+    "preview": "python3 scripts/build_preview.py --all"
+  }
+}
