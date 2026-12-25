@@ -8,6 +8,8 @@ Dokumen ini mengunci seluruh keputusan final kurikulum, standar konten, dan alur
 - **Abaikan sistem lama**: tidak ada otomasi Chrome CDP port 9222, tidak ada sistem v3.3 (`bridge-*`, DAG ketat, 3-Tier, kontrak DB/CI-CD).
 - **Repo produksi web utama** bersifat **read-only**. Pemindahan file ke produksi hanya dilakukan manual/terkontrol untuk modul berstatus `final`.
 - **Dilarang mencetak/menyimpan secret/token/PIN** di file repo maupun log.
+- **Dilarang commit file biner media** (`*.mp4`, `*.mov`, `*.wav`, `*.mp3`, `*.webp`, `*.png`) ke repo `develop`.
+- **SSOT Video Final**: seluruh keputusan arsitektur & produksi video mengacu ke [KONTEKS_VIDEO_FINAL.md](KONTEKS_VIDEO_FINAL.md). Folder `web_player/` adalah **LEGACY** dan dilarang dihidupkan kembali.
 - **Rangkuman & drilling**: rangkuman dibuat ulang belakangan; bank soal drilling tetap memakai data lama yang disesuaikan seperlunya.
 
 ## 2. Kurikulum Acuan (106 Sub-bab + 3 Tambalan Terarah)

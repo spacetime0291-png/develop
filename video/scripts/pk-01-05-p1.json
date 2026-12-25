@@ -1,0 +1,302 @@
+{
+  "episode_id": "pk-01-05-p1",
+  "subbab_id": "pk-01-05",
+  "part_number": 1,
+  "total_parts": 3,
+  "depth_tier": "STANDAR",
+  "tipe_materi": "T03",
+  "pacing_profile": "B",
+  "quiz_format": "PQ_4OPT",
+  "teaching_mode": "POLA_A_DEEP_DIVE",
+  "companion_sheet": "TABLE_RUMUS_PK_GEO",
+  "blocks": [
+    {
+      "id": "b1_hook",
+      "babak": 1,
+      "role": "hook",
+      "text": "Persamaan kuadrat bentuk baku a eks kuadrat tambah b eks tambah c sama dengan nol, dengan a tidak nol, menyimpan hubungan akar langsung pada koefisiennya. Jika akarnya eks satu dan eks dua, bentuk bakunya identik dengan a dikali eks kurang eks satu dikali eks kurang eks dua sama dengan nol.",
+      "visual_hint": {
+        "component": "balance_scale",
+        "caption": "Identitas bentuk baku dan bentuk faktor"
+      },
+      "screen_steps": [
+        {
+          "kind": "formula",
+          "latex": "ax^2 + bx + c = a(x - x_1)(x - x_2) = 0, \\quad a \\neq 0",
+          "note": "Bentuk baku identik dengan bentuk faktor"
+        }
+      ]
+    },
+    {
+      "id": "b1_concept",
+      "babak": 1,
+      "role": "subconcept",
+      "text": "Saat bentuk faktor dijabarkan lalu koefisien tiap pangkat eks disejajarkan dengan bentuk baku, langsung terbukti Teorema Vieta. Jumlah akar sama dengan minus b per a, sedangkan hasil kali akar sama dengan c per a. Prinsip pencocokan koefisien ini memungkinkan kita menyusun persamaan kuadrat baru lewat pola eks kuadrat kurang jumlah baru kali eks tambah kali baru sama dengan nol, tanpa menyentuh rumus akar kuadrat.",
+      "screen_steps": [
+        {
+          "kind": "work",
+          "latex": "ax^2 + bx + c = ax^2 - a(x_1 + x_2)x + a(x_1x_2)",
+          "note": "Penjabaran bentuk faktor"
+        },
+        {
+          "kind": "formula",
+          "latex": "x_1 + x_2 = -\\frac{b}{a}, \\qquad x_1x_2 = \\frac{c}{a}",
+          "note": "Teorema Vieta"
+        },
+        {
+          "kind": "formula",
+          "latex": "x^2 - (\\text{Jumlah Baru})x + (\\text{Kali Baru}) = 0",
+          "note": "Pola susun persamaan kuadrat baru"
+        }
+      ]
+    },
+    {
+      "id": "b1_end",
+      "babak": 1,
+      "role": "chapter_end",
+      "text": "Kunci utamanya ada pada ketepatan membaca koefisien a, b, dan c."
+    },
+    {
+      "id": "b2_setup",
+      "babak": 2,
+      "role": "setup",
+      "text": "Perhatikan contoh berikut. Persamaan kuadrat eks kuadrat kurang lima eks tambah tiga sama dengan nol memiliki akar eks satu dan eks dua. Susunlah persamaan kuadrat baru yang akarnya dua eks satu kurang satu dan dua eks dua kurang satu.",
+      "visual_hint": {
+        "component": "katex_stepper",
+        "caption": "Transformasi akar linear (2x₁ - 1) dan (2x₂ - 1)"
+      },
+      "screen_steps": [
+        {
+          "kind": "known",
+          "latex": "x^2 - 5x + 3 = 0 \\quad (\\text{akar } x_1, x_2)",
+          "note": "Persamaan asal"
+        },
+        {
+          "kind": "known",
+          "latex": "\\alpha = 2x_1 - 1, \\quad \\beta = 2x_2 - 1",
+          "note": "Akar persamaan baru"
+        }
+      ]
+    },
+    {
+      "id": "b2_step1",
+      "babak": 2,
+      "role": "step",
+      "text": "Dari persamaan di layar, koefisien a bernilai satu, b minus lima, dan c tiga. Karena akarnya irasional, kita langsung pakai Teorema Vieta. Jumlah akar asal bernilai minus b per a, menghasilkan lima. Hasil kali akar asal bernilai c per a, menghasilkan tiga.",
+      "screen_steps": [
+        {
+          "kind": "known",
+          "latex": "a = 1, \\quad b = -5, \\quad c = 3",
+          "note": "Identifikasi koefisien"
+        },
+        {
+          "kind": "formula",
+          "latex": "x_1 + x_2 = -\\frac{b}{a} = -\\frac{-5}{1} = 5",
+          "note": "Jumlah akar asal"
+        },
+        {
+          "kind": "result1",
+          "latex": "x_1x_2 = \\frac{c}{a} = \\frac{3}{1} = 3",
+          "note": "Hasil kali akar asal"
+        }
+      ]
+    },
+    {
+      "id": "b2_step2",
+      "babak": 2,
+      "role": "step",
+      "text": "Sekarang kita hitung jumlah dan hasil kali akar baru. Pada penjumlahan dua eks satu kurang satu ditambah dua eks dua kurang satu, kelompokkan suku eks lalu keluarkan faktor dua menjadi dua dikali jumlah akar asal dikurangi dua. Substitusi nilai lima menghasilkan delapan. Pada perkaliannya, jabarkan secara distributif penuh menjadi empat kali hasil kali akar, kurang dua eks satu, kurang dua eks dua, tambah satu. Faktorkan dua suku tengah menjadi minus dua dikali jumlah akar asal. Substitusi nilai tiga dan lima menghasilkan hasil kali akar baru sama dengan tiga.",
+      "screen_steps": [
+        {
+          "kind": "work",
+          "latex": "\\alpha + \\beta = (2x_1 - 1) + (2x_2 - 1) = 2(x_1 + x_2) - 2",
+          "note": "Kelompokkan suku x dan faktorkan 2"
+        },
+        {
+          "kind": "result1",
+          "latex": "\\alpha + \\beta = 2(5) - 2 = 10 - 2 = 8",
+          "note": "Jumlah akar baru"
+        },
+        {
+          "kind": "work",
+          "latex": "\\alpha\\beta = (2x_1 - 1)(2x_2 - 1) = 4x_1x_2 - 2x_1 - 2x_2 + 1",
+          "note": "Perkalian distributif penuh"
+        },
+        {
+          "kind": "cont",
+          "latex": "\\alpha\\beta = 4x_1x_2 - 2(x_1 + x_2) + 1",
+          "note": "Faktorkan -2 pada suku tengah"
+        },
+        {
+          "kind": "result1",
+          "latex": "\\alpha\\beta = 4(3) - 2(5) + 1 = 12 - 10 + 1 = 3",
+          "note": "Hasil kali akar baru"
+        }
+      ]
+    },
+    {
+      "id": "b2_step3",
+      "babak": 2,
+      "role": "step",
+      "text": "Substitusikan jumlah delapan dan kali tiga ke pola persamaan kuadrat baru. Kita langsung memperoleh eks kuadrat kurang delapan eks tambah tiga sama dengan nol.",
+      "screen_steps": [
+        {
+          "kind": "formula",
+          "latex": "x^2 - (\\alpha + \\beta)x + \\alpha\\beta = 0",
+          "note": "Pola persamaan kuadrat baru"
+        },
+        {
+          "kind": "final",
+          "latex": "x^2 - 8x + 3 = 0",
+          "note": "Persamaan kuadrat baru"
+        }
+      ]
+    },
+    {
+      "id": "b2_end",
+      "babak": 2,
+      "role": "chapter_end",
+      "text": "Semua selesai bersih tanpa perlu mencari nilai eks satu maupun eks dua."
+    },
+    {
+      "id": "b3_wrong",
+      "babak": 3,
+      "role": "wrong_example",
+      "text": "Perhatikan dua baris hitung salah ini. Pada dua eks kuadrat tambah enam eks kurang lima sama dengan nol, sering langsung ditulis jumlah akar sama dengan minus enam karena lupa membagi koefisien a yang bernilai dua. Lalu saat menyusun persamaan baru dengan jumlah empat dan kali tiga, sering tertulis eks kuadrat tambah empat eks tambah tiga sama dengan nol karena tanda suku tengahnya tertukar.",
+      "visual_hint": {
+        "component": "katex_stepper",
+        "caption": "Kontras salah vs benar: pembagi a dan tanda suku tengah"
+      },
+      "screen_steps": [
+        {
+          "kind": "wrong",
+          "latex": "2x^2 + 6x - 5 = 0 \\implies x_1 + x_2 = -6 \\quad (\\text{SALAH})",
+          "note": "Lupa membagi dengan a = 2"
+        },
+        {
+          "kind": "wrong",
+          "latex": "\\text{Jumlah} = 4, \\; \\text{Kali} = 3 \\implies x^2 + 4x + 3 = 0 \\quad (\\text{SALAH})",
+          "note": "Tertukar tanda suku tengah"
+        }
+      ]
+    },
+    {
+      "id": "b3_right",
+      "babak": 3,
+      "role": "right_example",
+      "text": "Koreksi benarnya jelas. Pada persamaan tersebut, selalu BAGI A terlebih dahulu sehingga jumlah akar menjadi minus enam per dua, yaitu minus tiga. Saat menyusun persamaan baru dari jumlah empat dan kali tiga, kunci tanda suku tengah sebagai MINUS JUMLAH sehingga menjadi eks kuadrat kurang empat eks tambah tiga sama dengan nol.",
+      "screen_steps": [
+        {
+          "kind": "correct",
+          "latex": "2x^2 + 6x - 5 = 0 \\implies x_1 + x_2 = -\\frac{6}{2} = -3 \\quad (\\text{BAGI A})",
+          "note": "Wajib bagi koefisien a = 2"
+        },
+        {
+          "kind": "correct",
+          "latex": "\\text{Jumlah} = 4, \\; \\text{Kali} = 3 \\implies x^2 - 4x + 3 = 0 \\quad (\\text{MINUS JUMLAH})",
+          "note": "Kunci tanda minus pada suku tengah"
+        }
+      ]
+    },
+    {
+      "id": "b3_end",
+      "babak": 3,
+      "role": "chapter_end",
+      "text": "Pastikan pembagi a dan tanda minus suku tengah selalu aman sebelum lanjut."
+    },
+    {
+      "id": "b4_premise",
+      "babak": 4,
+      "role": "quiz_premise",
+      "text": "Sekarang kerjakan kuis ini. Persamaan kuadrat dua eks kuadrat kurang delapan eks tambah tiga sama dengan nol memiliki akar eks satu dan eks dua. Bandingkan kuantitas P yaitu eks satu kuadrat tambah eks dua kuadrat dengan kuantitas Q yaitu dua belas.",
+      "visual_hint": {
+        "component": "katex_stepper",
+        "caption": "Kuis PQ: Teorema Vieta & jumlah kuadrat akar"
+      }
+    },
+    {
+      "id": "b4_options",
+      "babak": 4,
+      "role": "quiz_option",
+      "text": "Opsi A, P lebih besar dari Q. Opsi B, Q lebih besar dari P. Opsi C, P sama dengan Q. Opsi D, informasi tidak cukup."
+    },
+    {
+      "id": "b4_cue",
+      "babak": 4,
+      "role": "quiz_pause_cue",
+      "text": "Jeda sejenak, hitung dengan cermat, lalu tentukan jawabanmu di layar sekarang."
+    },
+    {
+      "id": "b4_reveal",
+      "babak": 4,
+      "role": "quiz_reveal",
+      "text": "Jawabannya adalah opsi A karena P lebih besar dari Q. Dari persamaan di layar, jumlah akar bernilai delapan per dua yaitu empat, dan hasil kali akar bernilai tiga per dua. Gunakan identitas kuadrat tambah kuadrat sama dengan kuadrat jumlah akar dikurangi dua kali hasil kali akar. Hasilnya enam belas dikurangi tiga sama dengan tiga belas, sehingga P lebih besar dari Q.",
+      "screen_steps": [
+        {
+          "kind": "known",
+          "latex": "2x^2 - 8x + 3 = 0 \\implies a = 2, \\; b = -8, \\; c = 3",
+          "note": "Identifikasi koefisien"
+        },
+        {
+          "kind": "work",
+          "latex": "x_1 + x_2 = -\\frac{-8}{2} = 4, \\qquad x_1x_2 = \\frac{3}{2}",
+          "note": "Ekstrak Teorema Vieta (bagi a = 2)"
+        },
+        {
+          "kind": "formula",
+          "latex": "P = x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1x_2",
+          "note": "Identitas jumlah kuadrat akar"
+        },
+        {
+          "kind": "work",
+          "latex": "P = 4^2 - 2\\left(\\frac{3}{2}\\right) = 16 - 3 = 13",
+          "note": "Substitusi nilai Vieta"
+        },
+        {
+          "kind": "final",
+          "latex": "P = 13 > Q = 12 \\implies \\text{Opsi A } (P > Q)",
+          "note": "Kesimpulan perbandingan"
+        }
+      ]
+    },
+    {
+      "id": "b4_anchor",
+      "babak": 4,
+      "role": "memory_anchor",
+      "text": "Jumlah akar minus b per a, kali akar c per a, kuadrat tambah kuadrat selalu dikurangi dua kali akar."
+    }
+  ],
+  "visual_cues": {
+    "babak_1_title": "Asal Teorema Vieta dari Pencocokan Koefisien",
+    "babak_1_component": "balance_scale",
+    "babak_1_points": [
+      "ax² + bx + c = a(x - x₁)(x - x₂) = ax² - a(x₁ + x₂)x + a(x₁x₂)",
+      "x₁ + x₂ = -b/a  |  x₁x₂ = c/a",
+      "Persamaan baru: x² - (Jumlah Baru)x + (Kali Baru) = 0"
+    ],
+    "babak_2_title": "Susun Persamaan Baru Akar (2x₁ - 1) & (2x₂ - 1)",
+    "babak_2_component": "katex_stepper",
+    "babak_2_steps": [
+      "x² - 5x + 3 = 0 → x₁ + x₂ = 5 dan x₁x₂ = 3",
+      "α + β = 2(x₁ + x₂) - 2 = 2(5) - 2 = 8",
+      "αβ = 4x₁x₂ - 2(x₁ + x₂) + 1 = 4(3) - 2(5) + 1 = 3",
+      "Persamaan baru: x² - 8x + 3 = 0"
+    ],
+    "babak_3_title": "Lab Kontras: Wajib BAGI A & MINUS JUMLAH",
+    "babak_3_component": "katex_stepper",
+    "babak_3_wrong": "2x² + 6x - 5 = 0 → x₁ + x₂ = -6 | Jumlah 4, Kali 3 → x² + 4x + 3 = 0",
+    "babak_3_right": "BAGI A: x₁ + x₂ = -6/2 = -3 | MINUS JUMLAH: x² - 4x + 3 = 0",
+    "babak_4_quiz": {
+      "format": "PQ_4OPT",
+      "question": "2x² - 8x + 3 = 0 berakar x₁, x₂. Bandingkan P = x₁² + x₂² dengan Q = 12.",
+      "options": {
+        "A": "Kuantitas P lebih besar daripada Q (P > Q)",
+        "B": "Kuantitas Q lebih besar daripada P (Q > P)",
+        "C": "Kuantitas P sama dengan Q (P = Q)",
+        "D": "Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas"
+      },
+      "correct": "A",
+      "anchor_text": "Jumlah = -b/a | Kali = c/a | x₁² + x₂² = (x₁ + x₂)² - 2x₁x₂"
+    }
+  }
+}

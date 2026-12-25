@@ -1,0 +1,1044 @@
+{
+  "episode_id": "pbm-01-03",
+  "subbab_id": "pbm-01-03",
+  "part_number": 1,
+  "total_parts": 1,
+  "depth_tier": "STANDAR",
+  "tipe_materi": "T08",
+  "pacing_profile": "A",
+  "quiz_format": "VERBAL_2OPT",
+  "teaching_mode": "POLA_B_RULE_MATRIX",
+  "companion_sheet": "TABLE_KATA_BAKU",
+  "judul_episode": "Penulisan Kata Serapan dan Kata Baku",
+  "blocks": [
+    {
+      "id": "b1_hook",
+      "babak": 1,
+      "segmen": 1,
+      "role": "hook",
+      "text": "Setiap hari kamu sering melihat kata analisa, aktifitas, resiko, dan karir di media sosial maupun berita. Telingamu menganggap keempat kata itu sudah wajar. Padahal, di lembar ujian tulis, keempatnya SALAH telak menurut kaidah ejaan EYD lima. Hari ini kita bedah empat kelas pola penentunya!",
+      "visual_hint": {
+        "component": "word_spell_morph",
+        "caption": "4 Kata Akrab Menjebak"
+      },
+      "stage_payload": {
+        "primitive": "word_spell_morph",
+        "headline": "4 Kata Akrab yang Sering Menjebak",
+        "sync_anchor_phrase": "keempatnya SALAH telak",
+        "anticipation_ms": -130,
+        "items": [
+          {
+            "id": "w1",
+            "wrong": "analisa",
+            "right": "analisis",
+            "bad_part": "a",
+            "good_part": "is",
+            "action_type": "replace_suffix",
+            "pill": "Akhiran -sis",
+            "sync_phrase": "analisa"
+          },
+          {
+            "id": "w2",
+            "wrong": "aktifitas",
+            "right": "aktivitas",
+            "bad_part": "f",
+            "good_part": "v",
+            "action_type": "char_swap",
+            "pill": "Pakai huruf v",
+            "sync_phrase": "aktifitas"
+          },
+          {
+            "id": "w3",
+            "wrong": "resiko",
+            "right": "risiko",
+            "bad_part": "e",
+            "good_part": "i",
+            "action_type": "char_swap",
+            "pill": "Pakai huruf i",
+            "sync_phrase": "resiko"
+          },
+          {
+            "id": "w4",
+            "wrong": "karir",
+            "right": "karier",
+            "bad_part": "i",
+            "good_part": "ie",
+            "action_type": "insert_char",
+            "pill": "Pakai i + e",
+            "sync_phrase": "karir"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b1_sub1",
+      "babak": 1,
+      "segmen": 2,
+      "role": "subconcept",
+      "text": "Kunci utamanya bukan menghafal kamus, melainkan mengenali empat kelas pola EYD lima. Kelas satu, akhiran asing seperti sis dan ik. Kata serapan dari bahasa Yunani dan Inggris mempertahankan akhiran sis, misalnya analisis dan hipotesis, bukan analisa. Kelas dua, bunyi ef, vee, dan pe. Kata sifat berakhiran if bila ditambah itas WAJIB memakai huruf vee bukan ef, seperti aktivitas dan produktivitas. Namun serapan lama seperti napas dan pikir memakai huruf pe bukan ef.",
+      "visual_hint": {
+        "component": "rule_transform_lab",
+        "caption": "Kelas 1 & 2 Pola EYD V"
+      },
+      "stage_payload": {
+        "primitive": "taxonomy_tree",
+        "headline": "Peta 4 Kelas Pola Kata Baku EYD V",
+        "sync_anchor_phrase": "Kelas satu, akhiran asing",
+        "anticipation_ms": -130,
+        "items": [
+          {
+            "id": "c1",
+            "label": "1. Akhiran Asing",
+            "rule": "-sis, -ik, -is tetap utuh",
+            "example": "analisa → analisis",
+            "sync_phrase": "Kelas satu"
+          },
+          {
+            "id": "c2",
+            "label": "2. Bunyi f/v/p",
+            "rule": "-if + -itas → v | serapan lama → p",
+            "example": "aktivitas (vee) | napas (pe)",
+            "sync_phrase": "Kelas dua"
+          },
+          {
+            "id": "c3",
+            "label": "3. Vokal Jebakan",
+            "rule": "i/e, a/e, dan deret vokal ie",
+            "example": "risiko (i), sekadar (a), karier (ie)",
+            "sync_phrase": "Kelas tiga"
+          },
+          {
+            "id": "c4",
+            "label": "4. Konsonan Serapan",
+            "rule": "z, s, gugus ks di akhir kata",
+            "example": "izin (zet), asas (es), kompleks (ks)",
+            "sync_phrase": "Kelas empat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b1_sub2",
+      "babak": 1,
+      "segmen": 2,
+      "role": "subconcept",
+      "text": "Kelas tiga, vokal jebakan i dengan e, a dengan e, serta deret i dan e. Kata baku risiko memakai huruf i bukan e, sekadar memakai huruf a bukan e, sedangkan karier memakai huruf i dan e, ka ri er, bukan karir. Kelas empat, konsonan serapan ganda, gugus, dan serapan Arab. Tulisan baku izin memakai huruf zet bukan je, asas memakai huruf es bukan zet, dan kompleks tetap mempertahankan gugus ka dan es di ujung kata.",
+      "visual_hint": {
+        "component": "rule_transform_lab",
+        "caption": "Kelas 3 & 4 Pola EYD V"
+      },
+      "stage_payload": {
+        "primitive": "taxonomy_tree",
+        "headline": "Peta 4 Kelas Pola Kata Baku EYD V",
+        "sync_anchor_phrase": "Kelas tiga, vokal jebakan",
+        "anticipation_ms": -130,
+        "items": [
+          {
+            "id": "c3",
+            "label": "3. Vokal Jebakan",
+            "rule": "risiko (i, bukan e) | karier (i + e)",
+            "example": "sekadar (a, bukan e)",
+            "sync_phrase": "Kelas tiga"
+          },
+          {
+            "id": "c4",
+            "label": "4. Konsonan Serapan",
+            "rule": "izin (zet) | asas (es) | kompleks (ks)",
+            "example": "Jaga akar Arab & gugus akhir",
+            "sync_phrase": "Kelas empat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b1_sub3",
+      "babak": 1,
+      "segmen": 2,
+      "role": "subconcept",
+      "text": "Logika pembedanya jelas. Telinga kita sering tertipu pelafalan santai setiap hari, padahal penulisan baku mengacu pada bentuk asal bahasa sumber dan perubahan morfologi yang teratur.",
+      "visual_hint": {
+        "component": "rule_transform_lab",
+        "caption": "Logika Pembeda EYD V"
+      },
+      "stage_payload": {
+        "primitive": "taxonomy_tree",
+        "headline": "Peta 4 Kelas Pola Kata Baku EYD V",
+        "sync_anchor_phrase": "Logika pembedanya jelas",
+        "anticipation_ms": -130,
+        "items": [
+          {
+            "id": "logic",
+            "label": "Prinsip Inti",
+            "rule": "Jangan percaya telinga santai; cek asal huruf & morfologi",
+            "example": "4 kelas pola menutup 90% soal EYD V",
+            "sync_phrase": "Logika pembedanya"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b1_end",
+      "babak": 1,
+      "segmen": 2,
+      "role": "chapter_end",
+      "text": "Daftar lengkap empat kelas pola yaitu Akhiran Asing, Bunyi ef vee pe, Vokal Jebakan, dan Konsonan Serapan sudah tersedia rapi di tabel rujukan bawah layar untuk kamu saring kapan saja.",
+      "visual_hint": {
+        "component": "rule_transform_lab",
+        "caption": "Jembatan Tabel Rujukan"
+      },
+      "stage_payload": {
+        "primitive": "taxonomy_tree",
+        "headline": "Peta 4 Kelas Pola Kata Baku EYD V",
+        "sync_anchor_phrase": "tabel rujukan bawah layar",
+        "anticipation_ms": -130,
+        "table_bridge_hint": "Lengkap di Tabel Bawah ↓",
+        "items": []
+      }
+    },
+    {
+      "id": "b2_setup",
+      "babak": 2,
+      "segmen": 3,
+      "role": "setup",
+      "text": "Sekarang mari bedah satu kalimat utuh berisi tiga cacat sekaligus. Analisa pakar ekonomi menunjukkan bahwa aktifitas pasar digital memiliki resiko fluktuasi tinggi. Sekilas kalimat ini terdengar meyakinkan, padahal tiga kata di dalamnya melanggar EYD lima.",
+      "visual_hint": {
+        "component": "sentence_surgery",
+        "caption": "Bedah Kalimat 3 Cacat"
+      },
+      "stage_payload": {
+        "primitive": "sentence_surgery",
+        "headline": "Bedah Kalimat Multi-Cacat (3 Cacat)",
+        "sync_anchor_phrase": "Analisa pakar ekonomi",
+        "anticipation_ms": -130,
+        "sentence": "Analisa pakar ekonomi menunjukkan bahwa aktifitas pasar digital memiliki resiko fluktuasi tinggi.",
+        "items": [
+          {
+            "text": "Analisa",
+            "id": "def_1",
+            "wrong": "Analisa",
+            "right": "Analisis",
+            "bad_part": "a",
+            "good_part": "is",
+            "action_type": "replace_suffix",
+            "pill": "Akhiran -sis"
+          },
+          {
+            "text": "pakar ekonomi menunjukkan bahwa"
+          },
+          {
+            "text": "aktifitas",
+            "id": "def_2",
+            "wrong": "aktifitas",
+            "right": "aktivitas",
+            "bad_part": "f",
+            "good_part": "v",
+            "action_type": "char_swap",
+            "pill": "Huruf v bukan f"
+          },
+          {
+            "text": "pasar digital memiliki"
+          },
+          {
+            "text": "resiko",
+            "id": "def_3",
+            "wrong": "resiko",
+            "right": "risiko",
+            "bad_part": "e",
+            "good_part": "i",
+            "action_type": "char_swap",
+            "pill": "Huruf i bukan e"
+          },
+          {
+            "text": "fluktuasi tinggi."
+          }
+        ]
+      }
+    },
+    {
+      "id": "b2_step1",
+      "babak": 2,
+      "segmen": 3,
+      "role": "step",
+      "text": "Cacat pertama terletak pada kata analisa di awal kalimat. Sesuai kelas akhiran asing, kata serapan dari bahasa Yunani ini wajib memakai akhiran sis bukan sa. Jadi analisa kita ganti menjadi analisis dengan huruf i dan es di bagian akhir.",
+      "visual_hint": {
+        "component": "sentence_surgery",
+        "caption": "Koreksi Cacat 1: Analisis"
+      },
+      "stage_payload": {
+        "primitive": "sentence_surgery",
+        "headline": "Bedah Kalimat Multi-Cacat (3 Cacat)",
+        "sync_anchor_phrase": "kita ganti menjadi analisis",
+        "anticipation_ms": -130,
+        "focus_word": "Analisa",
+        "letter_action": {
+          "type": "replace_suffix",
+          "target": "def_1",
+          "from": "a",
+          "to": "is",
+          "pill": "Kelas 1: -sis bukan -sa",
+          "note": "Analisa → Analisis (akhiran -sis baku)"
+        }
+      }
+    },
+    {
+      "id": "b2_step2",
+      "babak": 2,
+      "segmen": 3,
+      "role": "step",
+      "text": "Cacat kedua adalah kata aktifitas di bagian tengah. Kata dasar aktif mendapat akhiran itas sehingga bunyi ef wajib berubah. Ubah aktifitas menjadi aktivitas dengan huruf vee bukan ef agar kaidah morfologinya tepat.",
+      "visual_hint": {
+        "component": "sentence_surgery",
+        "caption": "Koreksi Cacat 2: Aktivitas"
+      },
+      "stage_payload": {
+        "primitive": "sentence_surgery",
+        "headline": "Bedah Kalimat Multi-Cacat (3 Cacat)",
+        "sync_anchor_phrase": "Ubah aktifitas menjadi aktivitas",
+        "anticipation_ms": -130,
+        "focus_word": "aktifitas",
+        "letter_action": {
+          "type": "char_swap",
+          "target": "def_2",
+          "from": "f",
+          "to": "v",
+          "pill": "Kelas 2: huruf v bukan f",
+          "note": "aktif + -itas → aktivitas (pakai huruf vee)"
+        }
+      }
+    },
+    {
+      "id": "b2_step3",
+      "babak": 2,
+      "segmen": 3,
+      "role": "step",
+      "text": "Cacat ketiga muncul pada kata resiko menjelang akhir kalimat. Kata serapan dari risiko bahasa Belanda ini sering meleset menjadi vokal e di lidah kita. Maka perbaiki kata resiko menjadi risiko memakai huruf i bukan e.",
+      "visual_hint": {
+        "component": "sentence_surgery",
+        "caption": "Koreksi Cacat 3: Risiko"
+      },
+      "stage_payload": {
+        "primitive": "sentence_surgery",
+        "headline": "Bedah Kalimat Multi-Cacat (3 Cacat)",
+        "sync_anchor_phrase": "perbaiki kata resiko menjadi risiko",
+        "anticipation_ms": -130,
+        "focus_word": "resiko",
+        "letter_action": {
+          "type": "char_swap",
+          "target": "def_3",
+          "from": "e",
+          "to": "i",
+          "pill": "Kelas 3: huruf i bukan e",
+          "note": "resiko → risiko (vokal i asli)"
+        }
+      }
+    },
+    {
+      "id": "b2_end",
+      "babak": 2,
+      "segmen": 3,
+      "role": "chapter_end",
+      "text": "Setelah dibedah tuntas dari awal hingga akhir, kalimat bakunya berbunyi, analisis pakar ekonomi menunjukkan bahwa aktivitas pasar digital memiliki risiko fluktuasi tinggi.",
+      "visual_hint": {
+        "component": "sentence_surgery",
+        "caption": "Kalimat Bersih 100% Baku"
+      },
+      "stage_payload": {
+        "primitive": "sentence_surgery",
+        "headline": "Bedah Kalimat Multi-Cacat (3 Cacat)",
+        "sync_anchor_phrase": "kalimat bakunya berbunyi",
+        "anticipation_ms": -130,
+        "letter_action": {
+          "type": "all_clean",
+          "pill": "✓ 100% BAKU EYD V",
+          "note": "Semua 3 cacat ejaan berhasil disunting!"
+        }
+      }
+    },
+    {
+      "id": "b3_wrong1",
+      "babak": 3,
+      "segmen": 4,
+      "role": "wrong_example",
+      "text": "Waspadai jebakan pertama pada kalimat berikut. Keputusan pindah divisi itu bukan sekedar ambisi pribadi melainkan strategi karir jangka panjang. Pelajar sering terkecoh karena huruf e pada sekedar dan bunyi karir terasa akrab, padahal BUKAN bentuk baku.",
+      "visual_hint": {
+        "component": "sentence_compare",
+        "caption": "Jebakan 1: sekedar & karir"
+      },
+      "stage_payload": {
+        "primitive": "sentence_diff",
+        "headline": "Radar Jebakan: Bandingkan Sejajar",
+        "sync_anchor_phrase": "Keputusan pindah divisi",
+        "anticipation_ms": -130,
+        "wrong_sentence": "Keputusan pindah divisi itu bukan sekedar ambisi pribadi melainkan strategi karir jangka panjang.",
+        "right_sentence": "Keputusan pindah divisi itu bukan sekadar ambisi pribadi melainkan strategi karier jangka panjang.",
+        "diff_pairs": [
+          {
+            "wrong": "sekedar",
+            "right": "sekadar",
+            "reason": "Dasar 'kadar' → pakai a bukan e"
+          },
+          {
+            "wrong": "karir",
+            "right": "karier",
+            "reason": "Pakai deret i + e (ka-ri-er)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b3_right1",
+      "babak": 3,
+      "segmen": 4,
+      "role": "right_example",
+      "text": "Kata dasarnya kadar sehingga WAJIB memakai huruf a menjadi sekadar, lalu karier memakai huruf i dan e, ka ri er. Kalimat benarnya, keputusan pindah divisi itu bukan sekadar ambisi pribadi melainkan strategi karier jangka panjang.",
+      "visual_hint": {
+        "component": "sentence_compare",
+        "caption": "Solusi 1: sekadar & karier"
+      },
+      "stage_payload": {
+        "primitive": "sentence_diff",
+        "headline": "Radar Jebakan: Bandingkan Sejajar",
+        "sync_anchor_phrase": "keputusan pindah divisi itu bukan sekadar",
+        "anticipation_ms": -130,
+        "pair_index": 0,
+        "phase": "reveal_right"
+      }
+    },
+    {
+      "id": "b3_wrong2",
+      "babak": 3,
+      "segmen": 4,
+      "role": "wrong_example",
+      "text": "Jebakan kedua sering muncul di kalimat ini. Penyelam senior itu menahan nafas lebih lama setelah mengantongi ijin resmi dari panitia. Pengaruh bunyi Arab dan Inggris membuat penulisan nafas memakai ef dan ijin memakai je tampak benar, padahal SALAH.",
+      "visual_hint": {
+        "component": "sentence_compare",
+        "caption": "Jebakan 2: nafas & ijin"
+      },
+      "stage_payload": {
+        "primitive": "sentence_diff",
+        "headline": "Radar Jebakan: Bandingkan Sejajar",
+        "sync_anchor_phrase": "Penyelam senior itu",
+        "anticipation_ms": -130,
+        "wrong_sentence": "Penyelam senior itu menahan nafas lebih lama setelah mengantongi ijin resmi dari panitia.",
+        "right_sentence": "Penyelam senior itu menahan napas lebih lama setelah mengantongi izin resmi dari panitia.",
+        "diff_pairs": [
+          {
+            "wrong": "nafas",
+            "right": "napas",
+            "reason": "Serapan lama → pakai p bukan f"
+          },
+          {
+            "wrong": "ijin",
+            "right": "izin",
+            "reason": "Serapan Arab → pakai z bukan j"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b3_right2",
+      "babak": 3,
+      "segmen": 4,
+      "role": "right_example",
+      "text": "Serapan lama TIDAK memakai ef sehingga menjadi napas, dan serapan Arab memakai huruf zet menjadi izin. Kalimat bakunya berbunyi, penyelam senior itu menahan napas lebih lama setelah mengantongi izin resmi dari panitia.",
+      "visual_hint": {
+        "component": "sentence_compare",
+        "caption": "Solusi 2: napas & izin"
+      },
+      "stage_payload": {
+        "primitive": "sentence_diff",
+        "headline": "Radar Jebakan: Bandingkan Sejajar",
+        "sync_anchor_phrase": "penyelam senior itu menahan napas",
+        "anticipation_ms": -130,
+        "pair_index": 1,
+        "phase": "reveal_right"
+      }
+    },
+    {
+      "id": "b3_end",
+      "babak": 3,
+      "segmen": 4,
+      "role": "chapter_end",
+      "text": "Jadi setiap bertemu kata serapan meragukan, langsung lacak huruf pembeda dan kelas polanya sebelum memilih jawaban.",
+      "visual_hint": {
+        "component": "sentence_compare",
+        "caption": "Aturan Cek Cepat"
+      },
+      "stage_payload": {
+        "primitive": "sentence_diff",
+        "headline": "Radar Jebakan: Bandingkan Sejajar",
+        "sync_anchor_phrase": "lacak huruf pembeda",
+        "anticipation_ms": -130,
+        "phase": "rule_summary",
+        "rule_note": "Cek kelas pola & huruf pembeda — jangan andalkan telinga!"
+      }
+    },
+    {
+      "id": "b4_premise",
+      "babak": 4,
+      "segmen": 5,
+      "role": "quiz_premise",
+      "text": "Sekarang uji ketelitianmu pada tiga kata baru. Manakah kalimat yang seluruh katanya baku sesuai EYD lima? Opsi A, dokter menulis diagnosa pasien lalu memberi nasehat agar membeli obat di apotik. Opsi B, dokter menulis diagnosis pasien lalu memberi nasihat agar membeli obat di apotek.",
+      "visual_hint": {
+        "component": "quiz_split",
+        "caption": "Kuis Kilat EYD V"
+      },
+      "stage_payload": {
+        "primitive": "quiz_split",
+        "headline": "Kuis Kilat: Uji 3 Kata Baru",
+        "sync_anchor_phrase": "Manakah kalimat yang seluruh katanya baku",
+        "anticipation_ms": -130,
+        "items": [
+          {
+            "key": "A",
+            "sentence": "Dokter menulis diagnosa pasien lalu memberi nasehat agar membeli obat di apotik.",
+            "defects": [
+              "diagnosa",
+              "nasehat",
+              "apotik"
+            ]
+          },
+          {
+            "key": "B",
+            "sentence": "Dokter menulis diagnosis pasien lalu memberi nasihat agar membeli obat di apotek.",
+            "fixes": [
+              "diagnosis",
+              "nasihat",
+              "apotek"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "b4_cue",
+      "babak": 4,
+      "segmen": 5,
+      "role": "quiz_pause_cue",
+      "text": "Perhatikan tiap huruf pembedanya. Jeda sejenak, lalu tentukan pilihanmu di layar sekarang.",
+      "visual_hint": {
+        "component": "quiz_split",
+        "caption": "Jeda Pilih Jawaban"
+      },
+      "stage_payload": {
+        "primitive": "quiz_split",
+        "headline": "Kuis Kilat: Uji 3 Kata Baru",
+        "sync_anchor_phrase": "di layar sekarang",
+        "anticipation_ms": -130
+      }
+    },
+    {
+      "id": "b4_reveal",
+      "babak": 4,
+      "segmen": 5,
+      "role": "quiz_reveal",
+      "text": "Jawabannya adalah opsi B. Kata diagnosis mempertahankan akhiran sis bukan sa, nasihat memakai huruf i bukan e sesuai akar katanya, dan apotek wajib memakai huruf e bukan i mengikuti serapan resmi bahasa Belanda apotheek.",
+      "visual_hint": {
+        "component": "quiz_split",
+        "caption": "Pembahasan Kunci B"
+      },
+      "stage_payload": {
+        "primitive": "quiz_split",
+        "headline": "Kunci: Opsi B",
+        "sync_anchor_phrase": "Jawabannya adalah opsi B",
+        "anticipation_ms": -130
+      }
+    },
+    {
+      "id": "b4_anchor",
+      "babak": 4,
+      "segmen": 5,
+      "role": "memory_anchor",
+      "text": "Ingat rumus kuncinya dengan kuat saat ujian nanti, pertahankan sis, ubah ef ke vee sebelum itas, dan kunci vokal asli kata sumbernya.",
+      "visual_hint": {
+        "component": "quiz_split",
+        "caption": "Jangkar Memori"
+      },
+      "stage_payload": {
+        "primitive": "quiz_split",
+        "headline": "Jangkar Memori EYD V",
+        "sync_anchor_phrase": "pertahankan sis",
+        "anticipation_ms": -130
+      }
+    }
+  ],
+  "visual_cues": {
+    "babak_1_title": "4 Kelas Pola Kata Baku EYD V",
+    "babak_1_component": "rule_transform_lab",
+    "babak_1_points": [
+      "1. Akhiran Asing: -sis, -ik, -is utuh",
+      "2. Bunyi f/v/p: -if + -itas → v | napas, paham",
+      "3. Vokal Jebakan: risiko (i), karier (ie), sekadar (a)",
+      "4. Konsonan Serapan: izin (z), asas (s), kompleks (ks)"
+    ],
+    "babak_2_title": "Bedah Kalimat Multi-Cacat (3 Cacat)",
+    "babak_2_component": "sentence_surgery",
+    "babak_2_wrong": "Analisa pakar ekonomi menunjukkan bahwa aktifitas pasar digital memiliki resiko fluktuasi tinggi.",
+    "babak_2_right": "Analisis pakar ekonomi menunjukkan bahwa aktivitas pasar digital memiliki risiko fluktuasi tinggi.",
+    "babak_2_steps": [
+      "Analisa → Analisis (akhiran -sis)",
+      "aktifitas → aktivitas (-if + -itas → v)",
+      "resiko → risiko (vokal i bukan e)"
+    ],
+    "babak_3_title": "Radar Jebakan: Bandingkan Sejajar",
+    "babak_3_component": "sentence_compare",
+    "babak_3_wrong": "Keputusan pindah divisi itu bukan sekedar ambisi pribadi melainkan strategi karir jangka panjang.",
+    "babak_3_right": "Keputusan pindah divisi itu bukan sekadar ambisi pribadi melainkan strategi karier jangka panjang.",
+    "babak_4_quiz": {
+      "format": "VERBAL_2OPT",
+      "question": "Manakah kalimat yang seluruh kata bakunya tepat sesuai EYD V?",
+      "options": {
+        "A": "Dokter menulis diagnosa pasien lalu memberi nasehat agar membeli obat di apotik.",
+        "B": "Dokter menulis diagnosis pasien lalu memberi nasihat agar membeli obat di apotek."
+      },
+      "correct": "B",
+      "anchor_text": "Pertahankan -sis, ubah f ke v sebelum -itas, dan kunci vokal asli kata sumbernya."
+    }
+  },
+  "companion_reference_table": {
+    "title": "Kamus Cepat Kata Baku UTBK (4 Kelas Pola EYD V)",
+    "columns": [
+      "Kelas Pola",
+      "Tidak Baku ❌",
+      "Baku ✅",
+      "Titik Pembeda",
+      "Contoh Frasa"
+    ],
+    "rows": [
+      [
+        "1. Akhiran Asing",
+        "analisa",
+        "analisis",
+        "Akhiran Yunani -sis tetap -sis, bukan -sa",
+        "analisis data kualitatif"
+      ],
+      [
+        "1. Akhiran Asing",
+        "hipotesa",
+        "hipotesis",
+        "Akhiran -sis dipertahankan utuh",
+        "uji hipotesis awal"
+      ],
+      [
+        "1. Akhiran Asing",
+        "diagnosa",
+        "diagnosis",
+        "Akhiran medis -sis baku memakai i-s",
+        "diagnosis dokter spesialis"
+      ],
+      [
+        "1. Akhiran Asing",
+        "sintesa",
+        "sintesis",
+        "Akhiran -sis bukan -sa",
+        "sintesis gagasan bacaan"
+      ],
+      [
+        "1. Akhiran Asing",
+        "prognosa",
+        "prognosis",
+        "Akhiran -sis sesuai istilah medis baku",
+        "prognosis pemulihan pasien"
+      ],
+      [
+        "1. Akhiran Asing",
+        "metamorfosa",
+        "metamorfosis",
+        "Akhiran -sis dipertahankan",
+        "metamorfosis sempurna serangga"
+      ],
+      [
+        "1. Akhiran Asing",
+        "praktek",
+        "praktik",
+        "Serapan Belanda praktijk → akhiran -ik",
+        "praktik laboratorium kimia"
+      ],
+      [
+        "1. Akhiran Asing",
+        "tehnik",
+        "teknik",
+        "Gugus ch/k diserap menjadi k, bukan h",
+        "teknik membaca cepat"
+      ],
+      [
+        "1. Akhiran Asing",
+        "tehnologi",
+        "teknologi",
+        "Gugus ch diserap menjadi k",
+        "teknologi kecerdasan buatan"
+      ],
+      [
+        "1. Akhiran Asing",
+        "metoda",
+        "metode",
+        "Serapan Belanda methode → akhir -e",
+        "metode penelitian kuantitatif"
+      ],
+      [
+        "1. Akhiran Asing",
+        "sistim",
+        "sistem",
+        "Serapan system → vokal e di akhir",
+        "sistem pertahanan tubuh"
+      ],
+      [
+        "1. Akhiran Asing",
+        "apotik",
+        "apotek",
+        "Serapan apotheek → memakai vokal e",
+        "membeli resep di apotek"
+      ],
+      [
+        "1. Akhiran Asing",
+        "atlit",
+        "atlet",
+        "Serapan atleet → memakai vokal e",
+        "pelatihan atlet nasional"
+      ],
+      [
+        "1. Akhiran Asing",
+        "konkrit",
+        "konkret",
+        "Serapan concreet → vokal e bukan i",
+        "contoh konkret di teks"
+      ],
+      [
+        "1. Akhiran Asing",
+        "komoditi",
+        "komoditas",
+        "Akhiran -ty Inggris → diserap -tas",
+        "komoditas ekspor unggulan"
+      ],
+      [
+        "2. Bunyi f/v/p",
+        "aktifitas",
+        "aktivitas",
+        "-if + -itas wajib berubah menjadi huruf v",
+        "aktivitas warga pagi hari"
+      ],
+      [
+        "2. Bunyi f/v/p",
+        "efektifitas",
+        "efektivitas",
+        "-if + -itas memakai huruf v bukan f",
+        "efektivitas program kerja"
+      ],
+      [
+        "2. Bunyi f/v/p",
+        "produktifitas",
+        "produktivitas",
+        "-if + -itas memakai huruf v bukan f",
+        "produktivitas sektor industri"
+      ],
+      [
+        "2. Bunyi f/v/p",
+        "kreatifitas",
+        "kreativitas",
+        "-if + -itas memakai huruf v bukan f",
+        "kreativitas pelajar daerah"
+      ],
+      [
+        "2. Bunyi f/v/p",
+        "sportifitas",
+        "sportivitas",
+        "-if + -itas memakai huruf v bukan f",
+        "menjunjung sportivitas tanding"
+      ],
+      [
+        "2. Bunyi f/v/p",
+        "objektifitas",
+        "objektivitas",
+        "-if + -itas memakai huruf v bukan f",
+        "objektivitas laporan berita"
+      ],
+      [
+        "2. Bunyi f/v/p",
+        "subjektifitas",
+        "subjektivitas",
+        "-if + -itas memakai huruf v bukan f",
+        "menghindari subjektivitas penulis"
+      ],
+      [
+        "2. Bunyi f/v/p",
+        "selektifitas",
+        "selektivitas",
+        "-if + -itas memakai huruf v bukan f",
+        "selektivitas masuk perguruan"
+      ],
+      [
+        "2. Bunyi f/v/p",
+        "nafas",
+        "napas",
+        "Serapan lama Arab-Melayu memakai huruf p",
+        "menarik napas panjang"
+      ],
+      [
+        "2. Bunyi f/v/p",
+        "faham",
+        "paham",
+        "Serapan lama beradaptasi ke konsonan p",
+        "paham isi paragraf"
+      ],
+      [
+        "2. Bunyi f/v/p",
+        "fikir",
+        "pikir",
+        "Kata dasar baku memakai p (berpikir)",
+        "pola pikir kritis"
+      ],
+      [
+        "2. Bunyi f/v/p",
+        "hapal",
+        "hafal",
+        "Serapan Arab mempertahankan huruf f",
+        "hafal kaidah dasar"
+      ],
+      [
+        "2. Bunyi f/v/p",
+        "maap",
+        "maaf",
+        "Serapan Arab mempertahankan f di akhir",
+        "memohon maaf resmi"
+      ],
+      [
+        "2. Bunyi f/v/p",
+        "aktip",
+        "aktif",
+        "Akhiran kata sifat serapan tetap -if",
+        "anggota aktif organisasi"
+      ],
+      [
+        "2. Bunyi f/v/p",
+        "tarip",
+        "tarif",
+        "Konsonan akhir tetap f bukan p",
+        "penyesuaian tarif tol"
+      ],
+      [
+        "2. Bunyi f/v/p",
+        "syaraf",
+        "saraf",
+        "Konsonan awal s bukan sy; akhir f",
+        "jaringan saraf pusat"
+      ],
+      [
+        "3. Vokal Jebakan",
+        "resiko",
+        "risiko",
+        "Serapan Belanda risico → vokal i bukan e",
+        "mitigasi risiko bencana"
+      ],
+      [
+        "3. Vokal Jebakan",
+        "karir",
+        "karier",
+        "Deret vokal i-e dipertahankan (ka-ri-er)",
+        "jenjang karier profesional"
+      ],
+      [
+        "3. Vokal Jebakan",
+        "sekedar",
+        "sekadar",
+        "Kata dasar kadar → vokal a bukan e",
+        "bukan sekadar wacana"
+      ],
+      [
+        "3. Vokal Jebakan",
+        "nasehat",
+        "nasihat",
+        "Serapan Arab nashihah → vokal i bukan e",
+        "menerima nasihat guru"
+      ],
+      [
+        "3. Vokal Jebakan",
+        "hakekat",
+        "hakikat",
+        "Serapan Arab haqiqah → vokal i bukan e",
+        "hakikat ilmu pengetahuan"
+      ],
+      [
+        "3. Vokal Jebakan",
+        "hirarki",
+        "hierarki",
+        "Deret vokal i-e dipertahankan (hierarchy)",
+        "hierarki kebutuhan manusia"
+      ],
+      [
+        "3. Vokal Jebakan",
+        "kaedah",
+        "kaidah",
+        "Serapan Arab qaidah → vokal i bukan e",
+        "sesuai kaidah ejaan"
+      ],
+      [
+        "3. Vokal Jebakan",
+        "antri",
+        "antre",
+        "Serapan Belanda aantreden → akhir e",
+        "mengantre di loket"
+      ],
+      [
+        "3. Vokal Jebakan",
+        "cidera",
+        "cedera",
+        "Suku pertama memakai vokal e bukan i",
+        "mengalami cedera ringan"
+      ],
+      [
+        "3. Vokal Jebakan",
+        "cendikia",
+        "cendekia",
+        "Suku kedua e bukan i (cendekiawan)",
+        "kaum cendekia bangsa"
+      ],
+      [
+        "3. Vokal Jebakan",
+        "pondasi",
+        "fondasi",
+        "Konsonan awal f dan vokal o",
+        "fondasi bangunan kokoh"
+      ],
+      [
+        "3. Vokal Jebakan",
+        "propinsi",
+        "provinsi",
+        "Memakai konsonan v dan vokal o",
+        "pemerintah provinsi setempat"
+      ],
+      [
+        "3. Vokal Jebakan",
+        "lembab",
+        "lembap",
+        "Huruf akhir p bukan b (kelembapan)",
+        "udara terasa lembap"
+      ],
+      [
+        "3. Vokal Jebakan",
+        "detil",
+        "detail",
+        "Deret vokal a-i dipertahankan",
+        "penjelasan sangat detail"
+      ],
+      [
+        "3. Vokal Jebakan",
+        "kwalitas",
+        "kualitas",
+        "Gugus qu diserap menjadi ku- bukan kw-",
+        "menjaga kualitas produk"
+      ],
+      [
+        "3. Vokal Jebakan",
+        "kwantitas",
+        "kuantitas",
+        "Gugus qu diserap menjadi ku- bukan kw-",
+        "kuantitas barang beredar"
+      ],
+      [
+        "4. Konsonan Serapan",
+        "ijin",
+        "izin",
+        "Serapan Arab idzn → huruf z bukan j",
+        "mengurus izin usaha"
+      ],
+      [
+        "4. Konsonan Serapan",
+        "azas",
+        "asas",
+        "Serapan Arab asas → huruf s bukan z",
+        "berdasarkan asas keadilan"
+      ],
+      [
+        "4. Konsonan Serapan",
+        "komplek",
+        "kompleks",
+        "Gugus konsonan -ks di akhir tetap utuh",
+        "masalah sangat kompleks"
+      ],
+      [
+        "4. Konsonan Serapan",
+        "kontek",
+        "konteks",
+        "Gugus konsonan -ks di akhir tetap utuh",
+        "sesuai konteks kalimat"
+      ],
+      [
+        "4. Konsonan Serapan",
+        "eksport",
+        "ekspor",
+        "Konsonan t di akhir gugus tanggal",
+        "volume ekspor komoditas"
+      ],
+      [
+        "4. Konsonan Serapan",
+        "import",
+        "impor",
+        "Konsonan t di akhir gugus tanggal",
+        "kebijakan impor pangan"
+      ],
+      [
+        "4. Konsonan Serapan",
+        "pasport",
+        "paspor",
+        "Konsonan t di akhir gugus tanggal",
+        "memeriksa paspor penumpang"
+      ],
+      [
+        "4. Konsonan Serapan",
+        "jendral",
+        "jenderal",
+        "Sisipan vokal e wajib ditulis (jen-de-ral)",
+        "pangkat jenderal bintang"
+      ],
+      [
+        "4. Konsonan Serapan",
+        "mentri",
+        "menteri",
+        "Sisipan vokal e wajib ditulis (men-te-ri)",
+        "keputusan menteri terkait"
+      ],
+      [
+        "4. Konsonan Serapan",
+        "indera",
+        "indra",
+        "Bentuk baku tanpa vokal sisipan e",
+        "kelima indra manusia"
+      ],
+      [
+        "4. Konsonan Serapan",
+        "jaman",
+        "zaman",
+        "Serapan Arab zaman → huruf z bukan j",
+        "perubahan zaman modern"
+      ],
+      [
+        "4. Konsonan Serapan",
+        "iklas",
+        "ikhlas",
+        "Gugus konsonan Arab kh tetap ditulis",
+        "bekerja dengan ikhlas"
+      ],
+      [
+        "4. Konsonan Serapan",
+        "obyek",
+        "objek",
+        "Serapan Belanda object → huruf j bukan y",
+        "objek kajian penelitian"
+      ],
+      [
+        "4. Konsonan Serapan",
+        "subyek",
+        "subjek",
+        "Serapan Belanda subject → huruf j bukan y",
+        "subjek kalimat efektif"
+      ],
+      [
+        "4. Konsonan Serapan",
+        "kawatir",
+        "khawatir",
+        "Gugus konsonan Arab kh tetap ditulis",
+        "tidak perlu khawatir"
+      ]
+    ]
+  }
+}

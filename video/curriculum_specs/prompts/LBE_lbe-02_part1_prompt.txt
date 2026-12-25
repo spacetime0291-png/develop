@@ -1,0 +1,187 @@
+Kamu adalah Lead Curriculum Architect UTBK-SNBT Generasi 2.5 Dual-Layer (Video Daging + Companion Cheat Sheet Tables, Standar Bimbel Top).
+Susun **RPP Mikro (Curriculum Spec Lock)** untuk **4 episode** pada Bab `lbe-02` (LBE — Bagian 1/2).
+
+=== PETA KONTEKS BAB lbe-02 (ANTI-DUPLIKASI ANTAR-EPISODE) ===
+- lbe-02-03 (Restating/Paraphrasing Sentences) [TARGET CHUNK INI]
+- lbe-02-01 (Stated Detail Questions (True/False/Not Given)) [TARGET CHUNK INI]
+- lbe-02-02 (Unstated Details and Exceptions) [TARGET CHUNK INI]
+- lbe-02-04-p1 (Reference & Modals (Part 1: Pronoun/Demonstrative Reference & Pragmatic Modals)) [TARGET CHUNK INI]
+- lbe-02-04-p2 (Contextual Vocabulary (Part 2: Polysemy, Nuance & Forum Idioms/Phrasal Verbs)) [EPISODE LAIN DI BAB SAMA - JANGAN DUPLIKASI]
+
+=== DAFTAR EPISODE TARGET YANG WAJIB DIKERJAKAN (4 EPISODE) ===
+- episode_id: lbe-02-03 (subbab_id: lbe-02-03, part 1/1, tipe: T10, pola: POLA_D_DIAGNOSTIC_TOOL, companion: NONE, depth: STANDAR [520..660 kata]) [PILOT BATCH: P04-SLBE]
+  judul_episode          : Restating/Paraphrasing Sentences
+  cakupan_konsep_wajib   : ["Best restatement preserving core clause and logic", "Equivalent conditional or causal structure", "Summarizing commenter core argument"]
+  quiz_format_wajib      : VERBAL_2OPT (kunci jawaban wajib: B)
+- episode_id: lbe-02-01 (subbab_id: lbe-02-01, part 1/1, tipe: T10, pola: POLA_D_DIAGNOSTIC_TOOL, companion: TABLE_LBE_TONE_VOCAB, depth: STANDAR [520..660 kata])
+  judul_episode          : Stated Detail Questions (True/False/Not Given)
+  cakupan_konsep_wajib   : ["True statement accurate paraphrase", "Specific causal or procedural details", "Matching commenters to opinions in thread", "True False Not Given matrix statements"]
+  quiz_format_wajib      : VERBAL_2OPT (kunci jawaban wajib: B)
+- episode_id: lbe-02-02 (subbab_id: lbe-02-02, part 1/1, tipe: T10, pola: POLA_D_DIAGNOSTIC_TOOL, companion: NONE, depth: STANDAR [520..660 kata])
+  judul_episode          : Unstated Details and Exceptions
+  cakupan_konsep_wajib   : ["Negative factual information EXCEPT questions", "Topic aspect NOT discussed", "Commenter contradicting majority in thread"]
+  quiz_format_wajib      : VERBAL_2OPT (kunci jawaban wajib: B)
+- episode_id: lbe-02-04-p1 (subbab_id: lbe-02-04, part 1/2, tipe: T10, pola: POLA_D_DIAGNOSTIC_TOOL, companion: TABLE_LBE_TONE_VOCAB, depth: STANDAR [520..660 kata])
+  judul_episode          : Reference & Modals (Part 1: Pronoun/Demonstrative Reference & Pragmatic Modals)
+  cakupan_konsep_wajib   : ["Pronoun and demonstrative reference tracing across clauses", "Pragmatic function of modal verbs in author stance and hedging", "Antecedent agreement check"]
+  quiz_format_wajib      : VERBAL_2OPT (kunci jawaban wajib: B)
+
+=== ATURAN TIPE MATERI YANG TERLIBAT ===
+- T10 (Literasi Bahasa Inggris): Profil A | Preferred Visuals: text_highlight, sentence_compare, story_flow | Babak 2: Bedah satu sampai dua kutipan pendek Bahasa Inggris (maksimal 1-2 kalimat per kutipan, akhiri setiap blok dengan kalimat Bahasa Indonesia yang natural) untuk menunjukkan cara memetakan klausa inti atau sikap commenter.
+
+=== ATURAN POLA MENGAJAR (TEACHING MODES) ===
+- POLA_D_DIAGNOSTIC_TOOL (Pola D — Wacana Berbasis Alat Bedah Khas (Diagnostic Tool)): Setiap episode LBI/PPU/PBM/LBE wajib mengunci satu `diagnostic_tool_name` yang unik dan relevan (mis. Detektor Pronomina, Teleskop Ide Pokok, Radar Tone & Hedging, Filter Extreme Wording) agar pendekatan bedah wacana tidak monoton. | Audio Rule: Gunakan cuplikan singkat 1-2 kalimat yang tajam; dilarang membacakan paragraf panjang secara datar.
+
+=== DUAL-LAYER COMPANION TABLES ===
+- TABLE_LBE_TONE_VOCAB: Tabel Tone/Attitude Markers, Pragmatic Modals, & Academic Collocations LBE (WAJIB isi `companion_reference_table` **6–20 baris padat**)
+
+=== OPSI BAKU KUIS KUANTITATIF (PQ_4OPT & DS_5OPT) ===
+{
+  "PQ_4OPT": {
+    "label": "Perbandingan Kuantitas P vs Q (4 Opsi Baku UTBK)",
+    "screen_options": {
+      "A": "Kuantitas P lebih besar daripada Q (P > Q)",
+      "B": "Kuantitas Q lebih besar daripada P (Q > P)",
+      "C": "Kuantitas P sama dengan Q (P = Q)",
+      "D": "Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas"
+    },
+    "tts_options": {
+      "A": "pe lebih besar dari ki",
+      "B": "ki lebih besar dari pe",
+      "C": "pe sama dengan ki",
+      "D": "informasi tidak cukup"
+    }
+  },
+  "DS_5OPT": {
+    "label": "Kecukupan Data / Data Sufficiency (5 Opsi Baku UTBK Asli)",
+    "screen_options": {
+      "A": "Pernyataan (1) SAJA cukup, (2) saja tidak cukup",
+      "B": "Pernyataan (2) SAJA cukup, (1) saja tidak cukup",
+      "C": "DUA pernyataan BERSAMA-SAMA cukup, satu saja tidak cukup",
+      "D": "Pernyataan (1) SAJA cukup ATAU pernyataan (2) SAJA cukup",
+      "E": "Pernyataan (1) dan (2) TIDAK CUKUP"
+    },
+    "tts_options": {
+      "A": "pernyataan satu saja cukup",
+      "B": "pernyataan dua saja cukup",
+      "C": "keduanya bersama-sama cukup",
+      "D": "pernyataan satu saja cukup atau pernyataan dua saja cukup",
+      "E": "keduanya tidak cukup"
+    },
+    "tts_spoken_sequence": "Opsi A: pernyataan satu saja cukup. Opsi B: pernyataan dua saja cukup. Opsi C: keduanya bersama-sama cukup. Opsi D: pernyataan satu saja cukup atau pernyataan dua saja cukup. Opsi E: keduanya tidak cukup."
+  }
+}
+
+=== KATALOG 15 KOMPONEN VISUAL VALID (EXACT ENUM — PILIH MANDIRI SESUAI SIFAT MATERI!) ===
+- 15 Komponen Konten: story_flow, bridge_diagram, venn_logic, scale_line, balance_scale, flowchart_tracer, slot_simulator, katex_stepper, cartesian_plot, geometry_canvas, split_story_math, data_chart, syntax_blocks, sentence_compare, text_highlight
+- Variant Wajib/Opsional: {"data_chart": ["bar", "line", "table"], "sentence_compare": ["contrast", "proofread_lens"], "text_highlight": ["excerpt", "paired", "forum_thread", "tone_meter"], "quiz_split": ["2opt", "pq_4opt", "ds_5opt"]}
+- Preset Wajib `geometry_canvas`: right_triangle, circle_tangent, cube_3d, prism_3d, pyramid_3d, similar_triangles
+PERINGATAN VISUAL: Pilihlah komponen visual secara mandiri yang BENAR-BENAR relevan dengan sifat materi episode (misal: JANGAN menempelkan `cartesian_plot` atau `venn_logic` pada materi yang tidak menggunakan grafik Kartesius atau himpunan!).
+
+=== ATURAN MUTLAK RPP MIKRO STANDAR BIMBEL TOP ===
+1. `core_concepts_must_cover` WAJIB memuat **100% seluruh poin `cakupan_konsep_wajib`** tanpa memotong satu pun, dan seluruh poin wajib dipetakan di `concept_coverage_map`.
+2. `teaching_mode` & `companion_sheet` WAJIB persis mengikuti nilai CSV tiap episode. Jika `POLA_B_RULE_MATRIX` (mis. `ppu-02-01*`, `pbm-01-03`), video WAJIB berfokus pada tes uji cepat & bedah kalimat multi-cacat, DILARANG merancang pembacaan daftar hafalan mentah di audio; seluruh daftar referensi ditaruh di `companion_reference_table` (6–20 baris padat standar, atau khusus `TABLE_KATA_BAKU` `pbm-01-03` WAJIB **60–100 baris** dengan kolom `["Tidak Baku", "Baku", "Pola / Alasan"]` dikelompokkan per pola). Jika `POLA_D_DIAGNOSTIC_TOOL`, `diagnostic_tool_name` WAJIB terisi nama alat bedah yang unik.
+3. `babak_1_intuition.first_principle_why` WAJIB menjelaskan akar alasan logis mengapa kaidah/konsep bekerja (bukan sekadar hafalan). Jika `part_number >= 2`, `bridge_from_prev` WAJIB diisi kalimat jembatan mandiri.
+4. `babak_2_worked_example` WAJIB berisi `exact_problem` siap pakai (angka ramah otak / kutipan nyata), `key_steps` min. 2 langkah dengan hasil antara, dan `verified_final_answer` yang dihitung tuntas.
+5. `babak_3_contrast_lab` WAJIB berisi `wrong_case` & `right_case` KONKRET (contoh nyata salah vs benar), `why_tricky` psikologi jebakan UTBK spesifik, `quick_check_rule` (aturan cek cepat 3 detik), dan `all_caps_keywords` (1–2 kata KAPITAL spesifik materi).
+6. `babak_4_quiz_plan` WAJIB berisi soal final siap pakai: `exact_question`, `exact_options` (2 opsi untuk `VERBAL_2OPT`, 4 opsi baku untuk `PQ_4OPT`, 5 opsi baku untuk `DS_5OPT` sesuai `standard_quiz_options`), `correct_key` sesuai kunci wajib, `verified_solution_reason`, `distractor_flaws`, dan `memory_anchor_exact`.
+7. DILARANG menulis teks placeholder/isian kosong atau klise AI (`isi ringkas`, `placeholder`, `terjebak makna permukaan`, `Pernahkah kamu bertanya-tanya`, `peserta didik`).
+8. Set `spec_status` ke `"DRAFT"`.
+
+=== FORMAT OUTPUT WAJIB ===
+Keluarkan HANYA blok JSON valid (` ```json ... ``` `) untuk **4 episode target di atas** yang diapit persis oleh `<<<SPEC_JSON_START>>>` dan `<<<SPEC_JSON_END>>>`, tanpa teks lain di luar delimiter.
+
+<<<SPEC_JSON_START>>>
+```json
+{
+  "subtes": "LBE",
+  "bab_code": "lbe-02",
+  "episodes": [
+    {
+      "episode_id": "<episode_id>",
+      "subbab_id": "<subbab_id>",
+      "bab_code": "lbe-02",
+      "part_number": 1,
+      "total_parts": 1,
+      "judul_episode": "<judul_episode>",
+      "tipe_materi": "<T01..T10>",
+      "depth_tier": "<RINGKAS|STANDAR|MENDALAM>",
+      "teaching_mode": "<POLA_A_DEEP_DIVE|POLA_B_RULE_MATRIX|POLA_C_LIVE_TRACE|POLA_D_DIAGNOSTIC_TOOL sesuai CSV>",
+      "companion_sheet": "<NONE atau TABLE_* sesuai CSV>",
+      "diagnostic_tool_name": "<WAJIB nama alat bedah khas jika POLA_D_DIAGNOSTIC_TOOL; null jika bukan POLA_D>",
+      "spec_status": "DRAFT",
+      "learning_goal": "<1 kalimat kemampuan konkret siswa>",
+      "babak_1_intuition": {
+        "first_principle_why": "<akar alasan logis mengapa aturan ini bekerja, bukan hafalan>",
+        "analogy": "<analogi konkret relevan dengan materi>",
+        "mental_model": "<model mental inti>",
+        "bridge_from_prev": "<WAJIB diisi jika part_number >= 2; kosongkan '' jika part 1>"
+      },
+      "core_concepts_must_cover": [
+        "<salin 100% seluruh poin cakupan_konsep tanpa memotong>"
+      ],
+      "concept_coverage_map": {
+        "<poin_1>": "Babak 1 & Babak 2"
+      },
+      "babak_2_worked_example": {
+        "case_type": "<jenis kasus UTBK>",
+        "exact_problem": "<soal konkret final lengkap dengan angka ramah otak / kutipan asli>",
+        "key_steps": [
+          "<langkah 1 + hasil antara>",
+          "<langkah 2 + verifikasi akhir>"
+        ],
+        "verified_final_answer": "<jawaban akhir terverifikasi>",
+        "clean_numbers_or_excerpt": "<ringkasan angka bersih atau kutipan 1-2 kalimat>"
+      },
+      "babak_3_contrast_lab": {
+        "wrong_case": "<contoh kalimat/hitungan salah konkret, bukan deskripsi abstrak>",
+        "why_tricky": "<psikologi jebakan UTBK spesifik pada topik ini>",
+        "right_case": "<contoh kalimat/hitungan benar konkret>",
+        "quick_check_rule": "<1 aturan cek cepat 3 detik>",
+        "all_caps_keywords": [
+          "<1-2 kata KAPITAL spesifik materi>"
+        ]
+      },
+      "babak_4_quiz_plan": {
+        "quiz_format": "<VERBAL_2OPT|PQ_4OPT|DS_5OPT sesuai CSV>",
+        "tested_concept": "<konsep spesifik yang diuji>",
+        "exact_question": "<soal kuis final siap pakai>",
+        "exact_options": [
+          "<Opsi A>",
+          "<Opsi B (tambah C, D untuk PQ_4OPT; tambah C, D, E untuk DS_5OPT)>"
+        ],
+        "correct_key": "<A|B|C|D|E sesuai kunci wajib>",
+        "verified_solution_reason": "<alasan singkat kenapa opsi benar tepat>",
+        "distractor_flaws": {
+          "<opsi_salah>": "<alasan singkat kenapa pengecoh salah>"
+        },
+        "memory_anchor_exact": "<1 kalimat pegangan pendek>"
+      },
+      "visual_components_plan": [
+        {
+          "babak": 1,
+          "component": "<pilih mandiri dari 15 enum>",
+          "variant": "<variant/preset atau null>",
+          "note": "<alasan relevansi visual>"
+        }
+      ],
+      "companion_reference_table": {
+        "title": "<Judul Tabel Referensi Web (atau set seluruh objek ke null jika companion_sheet == 'NONE')>",
+        "columns": [
+          "<Kolom 1>",
+          "<Kolom 2>",
+          "<Kolom 3>"
+        ],
+        "rows": [
+          [
+            "<sel 1>",
+            "<sel 2>",
+            "<sel 3> (6–20 baris padat standar, atau 60–100 baris khusus TABLE_KATA_BAKU)"
+          ]
+        ]
+      }
+    }
+  ]
+}
+```
+<<<SPEC_JSON_END>>>

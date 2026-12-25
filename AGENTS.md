@@ -1,12 +1,16 @@
 # AGENTS.md — Aturan Kerja Repo `spacetime0291-png/develop`
 
-Acuan utama tunggal: [docs/KONTEKS_FINAL.md](docs/KONTEKS_FINAL.md). Wajib dibaca sebelum menyusun atau merevisi materi.
+Acuan utama tunggal materi: [docs/KONTEKS_FINAL.md](docs/KONTEKS_FINAL.md).
+Acuan utama tunggal video: [docs/KONTEKS_VIDEO_FINAL.md](docs/KONTEKS_VIDEO_FINAL.md).
+Wajib dibaca sebelum menyusun atau merevisi materi/naskah video.
 
 ## Aturan Wajib
 
 1. **1 Repo Tunggal & Isolasi Produksi**
    - Seluruh pengerjaan berlangsung di `spacetime0291-png/develop` (branch `main`).
    - Tanpa branch tambahan, tanpa otomasi CDP port 9222, tanpa sistem lama v3.3.
+   - Folder `web_player/` berstatus **LEGACY** dan dilarang dihidupkan kembali.
+   - **Dilarang keras commit file biner media** (`*.mp4`, `*.mov`, `*.wav`, `*.mp3`, `*.webp`, `*.png`) ke repo `develop`. File biner video/audio/Remotion hanya hidup di pabrik lokal `d:\audio final`.
    - Repo produksi web utama adalah **100% read-only**. Rilis hanya manual/terkontrol untuk file berstatus `final`.
 
 2. **Revisi Parsial & Perlindungan SVG**

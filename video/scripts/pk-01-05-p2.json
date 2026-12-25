@@ -1,0 +1,284 @@
+{
+  "episode_id": "pk-01-05-p2",
+  "subbab_id": "pk-01-05",
+  "part_number": 2,
+  "total_parts": 3,
+  "depth_tier": "STANDAR",
+  "tipe_materi": "T03",
+  "pacing_profile": "B",
+  "quiz_format": "DS_5OPT",
+  "teaching_mode": "POLA_A_DEEP_DIVE",
+  "companion_sheet": "TABLE_RUMUS_PK_GEO",
+  "blocks": [
+    {
+      "id": "b1_hook",
+      "babak": 1,
+      "role": "hook",
+      "text": "Di bagian pertama kita membedah jumlah dan hasil kali akar lewat Teorema Vieta, sedangkan sekarang kita menguji eksistensi akar real, letaknya terhadap nol, serta syarat ekspresi kuadrat definit.",
+      "visual_hint": {
+        "component": "cartesian_plot",
+        "caption": "Posisi parabola terhadap sumbu-x berdasarkan nilai D dan a"
+      }
+    },
+    {
+      "id": "b1_concept",
+      "babak": 1,
+      "role": "subconcept",
+      "text": "Pada rumus kuadrat, diskriminan D sama dengan b kuadrat dikurangi empat a c di dalam tanda akar langsung menentukan eksistensi akar real karena akar bilangan negatif bukan real. Saat D kurang dari nol, kurva tidak menyentuh sumbu eks sehingga selalu positif jika a positif atau selalu negatif jika a negatif. Letak akar terhadap nol dikunci lewat irisan D dan Vieta.",
+      "screen_steps": [
+        {
+          "kind": "formula",
+          "latex": "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a},\\; D = b^2 - 4ac",
+          "note": "Diskriminan di dalam tanda akar"
+        },
+        {
+          "kind": "work",
+          "latex": "D < 0,\\; a > 0 \\implies \\text{Definit Positif}",
+          "note": "Kurva selalu di atas sumbu-x"
+        },
+        {
+          "kind": "work",
+          "latex": "D < 0,\\; a < 0 \\implies \\text{Definit Negatif}",
+          "note": "Kurva selalu di bawah sumbu-x"
+        }
+      ]
+    },
+    {
+      "id": "b1_end",
+      "babak": 1,
+      "role": "chapter_end",
+      "text": "Prinsip ini langsung kita terapkan pada satu contoh inti."
+    },
+    {
+      "id": "b2_setup",
+      "babak": 2,
+      "role": "setup",
+      "text": "Tentukan batas nilai p agar eks kuadrat dikurangi kurung p ditambah dua eks ditambah p ditambah lima sama dengan nol memiliki dua akar real berbeda yang keduanya positif. Koefisiennya adalah a sama dengan satu, b negatif kurung p ditambah dua, dan c p ditambah lima.",
+      "visual_hint": {
+        "component": "scale_line",
+        "caption": "Irisan batas parameter p pada garis bilangan"
+      },
+      "screen_steps": [
+        {
+          "kind": "known",
+          "latex": "x^2 - (p+2)x + (p+5) = 0",
+          "note": "Persamaan kuadrat"
+        },
+        {
+          "kind": "known",
+          "latex": "a = 1,\\; b = -(p+2),\\; c = p+5",
+          "note": "Identifikasi koefisien"
+        }
+      ]
+    },
+    {
+      "id": "b2_step1",
+      "babak": 2,
+      "role": "step",
+      "text": "Syarat dua akar real berbeda adalah D lebih dari nol, yaitu b kuadrat dikurangi empat a c lebih dari nol. Substitusi koefisien menghasilkan p ditambah dua dikuadratkan dikurangi empat kali satu dikali p ditambah lima lebih dari nol. Penjabarannya menghilangkan suku empat p, menyisakan p kuadrat dikurangi enam belas lebih dari nol. Pemfaktoran p dikurangi empat dikali p ditambah empat menghasilkan p kurang dari negatif empat atau p lebih dari empat.",
+      "screen_steps": [
+        {
+          "kind": "formula",
+          "latex": "D = b^2 - 4ac > 0",
+          "note": "Syarat dua akar real berbeda"
+        },
+        {
+          "kind": "work",
+          "latex": "(p+2)^2 - 4(1)(p+5) > 0",
+          "note": "Substitusi koefisien"
+        },
+        {
+          "kind": "cont",
+          "latex": "p^2 + 4p + 4 - 4p - 20 > 0",
+          "note": "Jabarkan dan distributif"
+        },
+        {
+          "kind": "cont",
+          "latex": "p^2 - 16 > 0 \\implies (p-4)(p+4) > 0",
+          "note": "Faktorkan selisih kuadrat"
+        },
+        {
+          "kind": "result1",
+          "latex": "p < -4 \\text{ atau } p > 4",
+          "note": "Batas pertama dari D > 0"
+        }
+      ]
+    },
+    {
+      "id": "b2_step2",
+      "babak": 2,
+      "role": "step",
+      "text": "Agar kedua akar positif, jumlah negatif b dibagi a memberi p ditambah dua lebih dari nol sehingga p lebih dari negatif dua. Hasil kali c dibagi a memberi p ditambah lima lebih dari nol sehingga p lebih dari negatif lima. Irisan ketiga syarat pada garis bilangan menyisakan p lebih dari empat.",
+      "screen_steps": [
+        {
+          "kind": "formula",
+          "latex": "x_1 + x_2 = -\\frac{b}{a} > 0 \\implies p + 2 > 0 \\implies p > -2",
+          "note": "Syarat jumlah akar positif"
+        },
+        {
+          "kind": "formula",
+          "latex": "x_1 x_2 = \\frac{c}{a} > 0 \\implies p + 5 > 0 \\implies p > -5",
+          "note": "Syarat hasil kali akar positif"
+        },
+        {
+          "kind": "final",
+          "latex": "(p < -4 \\text{ atau } p > 4) \\cap (p > -2) \\cap (p > -5) \\implies p > 4",
+          "note": "Irisan final pada garis bilangan"
+        }
+      ]
+    },
+    {
+      "id": "b2_end",
+      "babak": 2,
+      "role": "chapter_end",
+      "text": "Uji p sama dengan lima memberi eks kuadrat dikurangi tujuh eks ditambah sepuluh sama dengan nol, berakar dua dan lima yang positif. Batas p lebih dari empat terverifikasi.",
+      "screen_steps": [
+        {
+          "kind": "work",
+          "latex": "p = 5 \\implies x^2 - 7x + 10 = 0 \\implies (x-2)(x-5) = 0",
+          "note": "Verifikasi titik uji p = 5"
+        },
+        {
+          "kind": "final",
+          "latex": "x_1 = 2,\\; x_2 = 5 \\; (\\text{real, berbeda, positif})",
+          "note": "Jawaban p > 4 terverifikasi"
+        }
+      ]
+    },
+    {
+      "id": "b3_wrong",
+      "babak": 3,
+      "role": "wrong_example",
+      "text": "Perhatikan jebakan pada soal tentukan batas a agar a eks kuadrat ditambah dua eks ditambah a lebih dari nol untuk semua eks real. Siswa sering hanya menghitung D kurang dari nol, yaitu empat dikurangi empat a kuadrat kurang dari nol, lalu menjawab a kurang dari negatif satu atau a lebih dari satu. Akibatnya a negatif dua ikut lolos padahal kurvanya selalu negatif.",
+      "visual_hint": {
+        "component": "cartesian_plot",
+        "caption": "Kurva a > 0 (definit positif) vs a < 0 (definit negatif)"
+      },
+      "screen_steps": [
+        {
+          "kind": "wrong",
+          "latex": "D < 0 \\implies 4 - 4a^2 < 0 \\implies a^2 > 1 \\implies a < -1 \\text{ atau } a > 1",
+          "note": "Salah: lupa syarat a > 0"
+        },
+        {
+          "kind": "cont",
+          "latex": "a = -2 \\implies -2x^2 + 2x - 2 < 0",
+          "note": "Menghasilkan definit negatif"
+        }
+      ]
+    },
+    {
+      "id": "b3_right",
+      "babak": 3,
+      "role": "right_example",
+      "text": "Untuk syarat DEFINIT positif, wajib iriskan D kurang dari nol dengan parabola terbuka ke atas yaitu a lebih dari nol. Irisan keduanya mengunci batas yang benar, yaitu a lebih dari satu.",
+      "screen_steps": [
+        {
+          "kind": "correct",
+          "latex": "D < 0 \\text{ dan } a > 0",
+          "note": "Dua syarat wajib definit positif"
+        },
+        {
+          "kind": "final",
+          "latex": "(a < -1 \\text{ atau } a > 1) \\cap (a > 0) \\implies a > 1",
+          "note": "Batas benar"
+        }
+      ]
+    },
+    {
+      "id": "b3_end",
+      "babak": 3,
+      "role": "chapter_end",
+      "text": "Setiap bertemu syarat selalu positif atau selalu negatif, langsung tulis dua syarat di baris pertama, yaitu D kurang dari nol dan cek TANDA a."
+    },
+    {
+      "id": "b4_premise",
+      "babak": 4,
+      "role": "quiz_premise",
+      "text": "Dengan p dan q bilangan real, apakah eks kuadrat ditambah p eks ditambah q sama dengan nol memiliki dua akar real berbeda? Putuskan apakah pernyataan satu dan dua berikut cukup. Pernyataan satu, q kurang dari nol. Pernyataan dua, p lebih dari dua dan q kurang dari atau sama dengan satu.",
+      "visual_hint": {
+        "component": "katex_stepper",
+        "caption": "Uji kecukupan data untuk syarat D > 0"
+      }
+    },
+    {
+      "id": "b4_options",
+      "babak": 4,
+      "role": "quiz_option",
+      "text": "Opsi A: pernyataan satu saja cukup. Opsi B: pernyataan dua saja cukup. Opsi C: keduanya bersama-sama cukup. Opsi D: pernyataan satu saja cukup atau pernyataan dua saja cukup. Opsi E: keduanya tidak cukup."
+    },
+    {
+      "id": "b4_cue",
+      "babak": 4,
+      "role": "quiz_pause_cue",
+      "text": "Jeda sejenak, lalu tentukan jawabanmu di layar sekarang."
+    },
+    {
+      "id": "b4_reveal",
+      "babak": 4,
+      "role": "quiz_reveal",
+      "text": "Jawabannya adalah opsi D karena masing-masing pernyataan saja cukup. Syarat dua akar real berbeda adalah D sama dengan p kuadrat dikurangi empat q lebih dari nol. Dari pernyataan satu, p kuadrat tidak pernah negatif dan negatif empat q pasti positif, sehingga D pasti positif. Dari pernyataan dua, p kuadrat lebih dari empat dan negatif empat q minimal negatif empat, sehingga selisihnya pasti lebih dari nol.",
+      "screen_steps": [
+        {
+          "kind": "formula",
+          "latex": "D = p^2 - 4q > 0",
+          "note": "Target: pastikan D > 0"
+        },
+        {
+          "kind": "work",
+          "latex": "(1)\\; q < 0 \\implies p^2 \\ge 0,\\; -4q > 0 \\implies p^2 - 4q > 0",
+          "note": "Pernyataan (1) cukup (YA)"
+        },
+        {
+          "kind": "work",
+          "latex": "(2)\\; p > 2,\\; q \\le 1 \\implies p^2 > 4,\\; -4q \\ge -4 \\implies p^2 - 4q > 0",
+          "note": "Pernyataan (2) cukup (YA)"
+        },
+        {
+          "kind": "final",
+          "latex": "\\text{Opsi D}",
+          "note": "(1) saja cukup ATAU (2) saja cukup"
+        }
+      ]
+    },
+    {
+      "id": "b4_anchor",
+      "babak": 4,
+      "role": "memory_anchor",
+      "text": "Dua akar real berbeda butuh D lebih dari nol, kuadrat bilangan real tidak pernah negatif, cukup q negatif atau batas p kuadrat mengalahkan empat q."
+    }
+  ],
+  "visual_cues": {
+    "babak_1_title": "Diskriminan, Definit & Letak Akar Kuadrat",
+    "babak_1_component": "cartesian_plot",
+    "babak_1_points": [
+      "D = b² - 4ac menentukan jumlah titik potong sumbu-x (2, 1, atau 0)",
+      "D < 0 & a > 0 → definit positif; D < 0 & a < 0 → definit negatif",
+      "Letak akar terhadap 0 = irisan syarat D, jumlah (-b/a), dan hasil kali (c/a)"
+    ],
+    "babak_2_title": "Irisan Diskriminan & Vieta untuk Akar Positif",
+    "babak_2_component": "scale_line",
+    "babak_2_steps": [
+      "D > 0 → p² - 16 > 0 → p < -4 atau p > 4",
+      "x₁ + x₂ > 0 → p > -2 dan x₁x₂ > 0 → p > -5",
+      "Irisan garis bilangan → p > 4 (uji p = 5 → akar 2 dan 5)"
+    ],
+    "babak_3_title": "Lab Kontras: Jebakan Syarat Definit Positif",
+    "babak_3_component": "cartesian_plot",
+    "babak_3_wrong": "ax² + 2x + a > 0 → hanya D < 0 → a < -1 atau a > 1 (a = -2 lolos!)",
+    "babak_3_right": "Wajib D < 0 DAN a > 0 → irisan menghasilkan a > 1",
+    "babak_4_quiz": {
+      "format": "DS_5OPT",
+      "question": "Dengan p dan q adalah bilangan real, apakah persamaan kuadrat x² + px + q = 0 memiliki dua akar real yang berbeda? Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut.\n(1) q < 0\n(2) p > 2 dan q ≤ 1",
+      "options": {
+        "A": "Pernyataan (1) SAJA cukup, (2) saja tidak cukup",
+        "B": "Pernyataan (2) SAJA cukup, (1) saja tidak cukup",
+        "C": "DUA pernyataan BERSAMA-SAMA cukup, satu saja tidak cukup",
+        "D": "Pernyataan (1) SAJA cukup ATAU pernyataan (2) SAJA cukup",
+        "E": "Pernyataan (1) dan (2) TIDAK CUKUP"
+      },
+      "correct": "D",
+      "anchor_text": "Dua akar real berbeda butuh D > 0; kuadrat real tak pernah negatif, cukup q < 0 atau batas p² mengalahkan 4q."
+    }
+  }
+}
