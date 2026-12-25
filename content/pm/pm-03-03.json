@@ -1,0 +1,252 @@
+{
+  "kode_subbab": "pm-03-03",
+  "subtes": "Subtes 7: Penalaran Matematika (PM)",
+  "bab": "Bab 3: Geometri Terapan dan Pengukuran",
+  "judul_subbab": "Kesebangunan pada Bayangan dan Peta",
+  "klasifikasi_materi": "PENGAYAAN",
+  "indikator_klasifikasi_web": "Pengayaan (Pendalaman Skor 700+)",
+  "zona_1_peta_taktis": {
+    "estimasi_menit_baca": 7,
+    "frekuensi_utbk": "Tinggi",
+    "exam_hook": {
+      "pertanyaan_pemantik": "Seorang petugas setinggi $1,6\\text{ m}$ berjalan menjauhi tiang lampu jalan setinggi $4,8\\text{ m}$ dengan kecepatan tetap $1,2\\text{ m/s}$. Apakah panjang bayangannya ikut bertambah secepat langkahnya ($1,2\\text{ m/s}$)?",
+      "opsi_cepat": [
+        "Ya, sama-sama 1,2 m/s",
+        "Tidak, hanya 0,6 m/s"
+      ],
+      "jawaban_benar_index": 1,
+      "penjelasan_kilat": "Jangan langsung menulis $\\frac{s}{x} = \\frac{h}{H}$. Segitiga bayangan menumpuk di dalam segitiga tiang, jadi alas segitiga besarnya adalah $(x + s)$. Dari $\\frac{s}{x+s} = \\frac{1,6}{4,8} = \\frac{1}{3}$, kita dapat $s = 0,5x$. Artinya, bayangan memanjang hanya setengah dari kecepatan jalan, yaitu $0,6\\text{ m/s}$."
+    },
+    "konsep_inti_markdown": "Dua segitiga dikatakan sebangun jika sudut-sudut yang bersesuaian sama besar. Akibatnya, perbandingan sisi yang bersesuaian selalu tetap:\n- **Bayangan Matahari & Cermin Datar:** $\\frac{T_{\\text{objek}}}{T_{\\text{acuan}}} = \\frac{B_{\\text{objek}}}{B_{\\text{acuan}}}$ dan $\\frac{T_{\\text{objek}}}{d_{\\text{objek}}} = \\frac{h_{\\text{mata}}}{d_{\\text{pengamat}}}$.\n- **Bayangan di Bawah Lampu Jalan:** $\\frac{s}{x + s} = \\frac{h_{\\text{orang}}}{H_{\\text{tiang}}}$.\n- **Lebar Sungai dengan Patok:** Dua segitiga siku-siku bertolak belakang menghasilkan $\\frac{L_{\\text{sungai}}}{d_{\\text{tepi}}} = \\frac{a_1}{a_2}$.\n- **Lensa Kamera & Proyektor:** $\\frac{h_{\\text{bayangan}}}{f} = \\frac{H_{\\text{objek}}}{d_{\\text{objek}}}$.",
+    "radar_jebakan_utbk": [
+      "Menulis rasio lampu jalan sebagai s/x = h/H dan lupa menjumlahkan alas segitiga besar menjadi (x + s).",
+      "Lupa menyamakan satuan panjang (mm, cm, dan m) saat menghitung bayangan pada lensa kamera atau proyektor."
+    ],
+    "stimulus_utama_bersama": "Tim Ekspedisi Konservasi Hutan Lindung Meranti melakukan empat pengukuran lapangan dan dokumentasi dengan data berikut:\n1. **Tinggi Pohon Meranti:** Pukul 09.30 WIB, bayangan pohon meranti tercatat $14,4\\text{ m}$. Pada jam yang sama, tongkat vertikal $1,5\\text{ m}$ menghasilkan bayangan $1,2\\text{ m}$. Untuk mengecek ulang, pengamat dengan tinggi mata $h_{\\text{mata}} = 1,6\\text{ m}$ meletakkan cermin datar di tanah sejauh $13,5\\text{ m}$ dari pangkal pohon, lalu mundur $1,2\\text{ m}$ dari cermin hingga puncak pohon terlihat tepat di tengah cermin.\n2. **Patroli Jalur Lampu Solar:** Di jalan setapak berdiri tiang lampu tenaga surya setinggi $H = 4,8\\text{ m}$. Petugas patroli setinggi $h = 1,6\\text{ m}$ berjalan lurus menjauhi pangkal tiang dengan kecepatan tetap $v = 1,2\\text{ m/s}$, dimulai tepat dari bawah lampu ($t = 0$).\n3. **Survei Lebar Sungai:** Tim menancapkan patok $A$ di tepi selatan tepat di seberang pohon penanda $P$ di tepi utara ($AP$ tegak lurus tepi sungai). Dari $A$, tim menyusuri tepi selatan sejauh $24\\text{ m}$ ke patok $B$, lalu lanjut lurus $8\\text{ m}$ ke patok $C$. Dari $C$, tim berjalan tegak lurus menjauhi sungai sejauh $6\\text{ m}$ ke patok $D$ hingga titik $D$, $B$, dan $P$ berada dalam satu garis lurus.\n4. **Dokumentasi Kamera & Proyektor:** Pohon meranti setinggi $18\\text{ m}$ dipotret memakai kamera *full-frame* (tinggi sensor $24\\text{ mm}$, fokus lensa $f = 50\\text{ mm}$) dari jarak mendatar $d = 60\\text{ m}$ (jarak sensor ke lensa dianggap sama dengan $f$). Foto tersebut lalu ditampilkan lewat proyektor: *slide* selebar $3,6\\text{ cm}$ pada jarak $15\\text{ cm}$ dari lensa menghasilkan gambar tajam selebar $2,4\\text{ m}$ di layar.",
+    "visual": {
+      "tipe": "svg",
+      "kode": "<svg viewBox='0 0 420 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><line x1='24' y1='186' x2='396' y2='186' stroke='#E2E8F0' stroke-width='2'/><polygon points='46,186 246,186 46,56' fill='#38BDF8' fill-opacity='0.14' stroke='#38BDF8' stroke-width='2'/><polygon points='166,186 246,186 166,134' fill='#34D399' fill-opacity='0.22' stroke='#34D399' stroke-width='2'/><polyline points='46,176 56,176 56,186' fill='none' stroke='#E2E8F0' stroke-width='1.5'/><polyline points='166,176 176,176 176,186' fill='none' stroke='#34D399' stroke-width='1.5'/><circle cx='46' cy='50' r='6' fill='#FBBF24'/><line x1='46' y1='56' x2='246' y2='186' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='5 4'/><path d='M 224 186 A 22 22 0 0 1 228 174' fill='none' stroke='#FBBF24' stroke-width='1.5'/><text x='36' y='125' fill='#38BDF8' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='end'>H</text><text x='158' y='165' fill='#34D399' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='end'>h</text><line x1='46' y1='198' x2='166' y2='198' stroke='#94A3B8' stroke-width='1.5'/><line x1='46' y1='194' x2='46' y2='202' stroke='#94A3B8' stroke-width='1.5'/><line x1='166' y1='194' x2='166' y2='202' stroke='#94A3B8' stroke-width='1.5'/><text x='106' y='214' fill='#E2E8F0' font-family='sans-serif' font-size='12' text-anchor='middle'>x</text><line x1='166' y1='198' x2='246' y2='198' stroke='#34D399' stroke-width='1.5'/><line x1='246' y1='194' x2='246' y2='202' stroke='#34D399' stroke-width='1.5'/><text x='206' y='214' fill='#34D399' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>s</text><text x='146' y='230' fill='#FBBF24' font-family='sans-serif' font-size='12' text-anchor='middle'>Alas Total = x + s</text><line x1='266' y1='32' x2='266' y2='218' stroke='#1E293B' stroke-width='1.5'/><text x='334' y='52' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Rasio Segitiga</text><text x='334' y='78' fill='#34D399' font-family='sans-serif' font-size='12' text-anchor='middle'>s / (x + s) = h / H</text><text x='334' y='108' fill='#94A3B8' font-family='sans-serif' font-size='12' text-anchor='middle'>H = 4,8 m | h = 1,6 m</text><text x='334' y='132' fill='#38BDF8' font-family='sans-serif' font-size='12' text-anchor='middle'>s / (x + s) = 1 / 3</text><text x='334' y='158' fill='#FBBF24' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>s = 0,5 x</text><text x='334' y='184' fill='#E2E8F0' font-family='sans-serif' font-size='12' text-anchor='middle'>ds/dt = 0,5 v</text><text x='334' y='204' fill='#34D399' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>= 0,6 m/s</text></svg>",
+      "caption": "Dua segitiga siku-siku bertumpuk pada bayangan lampu jalan dengan alas total (x + s) dan sudut puncak berimpit."
+    },
+    "detail_materi_lengkap": {
+      "judul_blok": "Katalog Rumus & Trik Kesebangunan Terapan",
+      "subjudul_ringkas": "Rangkuman rumus praktis bayangan, cermin, patok sungai, kamera, proyektor, dan skala peta untuk UTBK-SNBT.",
+      "mode_tampilan": "katalog_rumus_sifat",
+      "label_kolom": {
+        "kolom_1": "Rumus & Syarat Utama",
+        "kolom_2": "Contoh Hitung Mini",
+        "kolom_3": "Jebakan & Trik Cepat"
+      },
+      "kelompok": [
+        {
+          "nama_kelompok": "Mengukur Tinggi dengan Bayangan & Cermin",
+          "ringkasan_kelompok": "Cara cepat menghitung tinggi objek memakai bayangan matahari, cermin datar, dan lampu jalan.",
+          "buka_default": true,
+          "butir": [
+            {
+              "judul_poin": "Bayangan Matahari di Waktu yang Sama",
+              "penjelasan_singkat": "Pada jam yang sama, sudut sinar matahari sama untuk semua benda sehingga rasio tinggi dan bayangannya tetap: $\\frac{T_1}{B_1} = \\frac{T_2}{B_2}$.",
+              "contoh_penerapan": "Tongkat $2\\text{ m}$ berbayangan $1,5\\text{ m}$ saat gedung berbayangan $12\\text{ m}$. Tinggi gedungnya **$\\frac{2}{1,5} \\times 12 = 16\\text{ m}$**.",
+              "jebakan_atau_catatan": "Pastikan kedua benda diukur pada waktu yang sama dan berdiri tegak di permukaan tanah yang datar.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Pantulan Cermin Datar di Tanah",
+              "penjelasan_singkat": "Sudut datang sama dengan sudut pantul membentuk dua segitiga siku-siku sebangun: $\\frac{T_{\\text{objek}}}{d_{\\text{objek}}} = \\frac{h_{\\text{mata}}}{d_{\\text{pengamat}}}$.",
+              "contoh_penerapan": "Pengamat bermata setinggi $1,6\\text{ m}$ berdiri $2\\text{ m}$ dari cermin. Puncak pohon berjarak $10\\text{ m}$ dari cermin terlihat pas, jadi tinggi pohon **$8\\text{ m}$**.",
+              "jebakan_atau_catatan": "Selalu pakai tinggi mata pengamat dari tanah ($h_{\\text{mata}}$), bukan tinggi badan sampai puncak kepala.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Bayangan Diam di Bawah Lampu Jalan",
+              "penjelasan_singkat": "Segitiga orang-bayangan menumpuk di dalam segitiga tiang-bayangan: $\\frac{s}{x + s} = \\frac{h_{\\text{orang}}}{H_{\\text{tiang}}}$.",
+              "contoh_penerapan": "Orang setinggi $1,5\\text{ m}$ berdiri $3\\text{ m}$ dari tiang lampu $4,5\\text{ m}$. Panjang bayangannya **$s = 1,5\\text{ m}$**.",
+              "jebakan_atau_catatan": "Alas segitiga besar adalah $x + s$ (jarak ke tiang ditambah bayangan), jangan hanya menulis $x$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Kecepatan Bayangan Saat Berjalan",
+              "penjelasan_singkat": "Saat orang menjauhi tiang dengan kecepatan $v$, bayangan memanjang dengan laju $v_s = \\frac{h}{H-h}v$, sedangkan ujung bayangan melaju $v_{\\text{ujung}} = \\frac{H}{H-h}v$.",
+              "contoh_penerapan": "Tiang $6\\text{ m}$, orang $1,5\\text{ m}$ berjalan $3\\text{ m/s}$ menjauhi tiang. Panjang bayangannya bertambah **$v_s = \\frac{1,5}{4,5} \\times 3 = 1\\text{ m/s}$**.",
+              "jebakan_atau_catatan": "Baca soal dengan teliti: apakah yang ditanya kecepatan *bayangan memanjang* ($v_s$) atau kecepatan *ujung bayangan bergerak* ($v + v_s$)?",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Mengukur Lebar Sungai & Jarak Tak Terjangkau",
+          "ringkasan_kelompok": "Trik patok segitiga dan sudut pandang untuk mengukur jarak tanpa menyeberang.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Dua Segitiga Siku-Siku Bertolak Belakang",
+              "penjelasan_singkat": "Dua garis lurus berpotongan di satu patok membentuk sudut bertolak belakang sama besar: $\\frac{L_{\\text{sungai}}}{d_{\\text{tepi}}} = \\frac{a_1}{a_2}$.",
+              "contoh_penerapan": "Diketahui $a_1 = 12\\text{ m}$, $a_2 = 4\\text{ m}$, dan jarak patok tegak lurus $d_{\\text{tepi}} = 5\\text{ m}$. Lebar sungainya **$L = 15\\text{ m}$**.",
+              "jebakan_atau_catatan": "Pastikan sisi $L$ dan $d_{\\text{tepi}}$ sejajar (sama-sama tegak lurus tepi sungai) sebelum membandingkan.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Segitiga Bertumpuk Garis Sejajar (Trapesium)",
+              "penjelasan_singkat": "Dua baris patok sejajar tepi sungai memotong segitiga besar: $\\frac{L_{\\text{sungai}}}{L_{\\text{sungai}} + d} = \\frac{p_{\\text{pendek}}}{p_{\\text{panjang}}}$.",
+              "contoh_penerapan": "Rentang patok depan $6\\text{ m}$, patok belakang $9\\text{ m}$, dan jarak antarbaris $d = 4\\text{ m}$. Lebar sungainya **$L = 8\\text{ m}$**.",
+              "jebakan_atau_catatan": "Jangan langsung menulis $\\frac{L}{d} = \\frac{p_{\\text{pendek}}}{p_{\\text{panjang}}}$; sisi segitiga besar wajib dijumlahkan menjadi $L + d$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Dua Sudut Elevasi Tanpa Mendekat Penuh",
+              "penjelasan_singkat": "Dua titik pengamatan berjarak $d$ dengan sudut pandang $\\alpha$ dan $\\beta$ memberi tinggi objek $T = \\frac{d}{\\cot\\alpha - \\cot\\beta}$.",
+              "contoh_penerapan": "Sudut pandang puncak menara naik dari $30^\\circ$ ke $45^\\circ$ setelah maju $20\\text{ m}$. Tinggi menaranya **$\\frac{20}{\\sqrt{3}-1} = 10(\\sqrt{3}+1)\\text{ m}$**.",
+              "jebakan_atau_catatan": "Jika soal menyebutkan tinggi alat atau tinggi mata pengamat, jangan lupa menambahkannya ke hasil $T$.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Optik Kamera, Proyektor, dan Skala Peta",
+          "ringkasan_kelompok": "Perbandingan segitiga pada lensa optik serta konversi skala panjang dan luas peta.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Perbandingan Lensa Kamera ke Sensor",
+              "penjelasan_singkat": "Cahaya lurus lewat pusat lensa membentuk dua segitiga sebangun: $\\frac{h_{\\text{sensor}}}{f} = \\frac{H_{\\text{objek}}}{d_{\\text{objek}}}$.",
+              "contoh_penerapan": "Lensa fokus $50\\text{ mm}$ memotret gedung $30\\text{ m}$ dari jarak $100\\text{ m}$. Tinggi bayangan di sensor **$15\\text{ mm}$**.",
+              "jebakan_atau_catatan": "Pasangkan satuan yang sama: biarkan $h_{\\text{sensor}}$ dan $f$ dalam $\\text{mm}$, lalu $H_{\\text{objek}}$ dan $d_{\\text{objek}}$ dalam $\\text{m}$ agar cepat dicoret.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Pembesaran Gambar di Layar Proyektor",
+              "penjelasan_singkat": "Lebar gambar di layar berbanding lurus dengan jarak layar ke lensa: $\\frac{L_{\\text{layar}}}{L_{\\text{slide}}} = \\frac{d_{\\text{layar}}}{d_{\\text{lensa}}}$.",
+              "contoh_penerapan": "*Slide* lebar $3\\text{ cm}$ berjarak $15\\text{ cm}$ dari lensa ditembakkan ke layar berjarak $6\\text{ m}$. Lebar gambarnya **$1,2\\text{ m}$**.",
+              "jebakan_atau_catatan": "Jika proyektor dimundurkan sejauh $\\Delta d$, jarak barunya adalah $d_{\\text{layar}} + \\Delta d$ (dijumlah, bukan dikali).",
+              "visual": null
+            },
+            {
+              "judul_poin": "Skala Peta untuk Jarak dan Luas",
+              "penjelasan_singkat": "Pada peta berskala $1 : k$, perbandingan jarak adalah $\\frac{1}{k}$, sedangkan perbandingan luasnya adalah $\\frac{1}{k^2}$.",
+              "contoh_penerapan": "Pada peta $1 : 20.000$, luas danau adalah $5\\text{ cm}^2$. Luas aslinya **$5 \\times (20.000)^2\\text{ cm}^2 = 20\\text{ hektare}$**.",
+              "jebakan_atau_catatan": "Jebakan klasik UTBK: mengalikan luas peta dengan $k$ saja. Untuk luas, faktor skala wajib dikuadratkan ($k^2$).",
+              "visual": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zona_2_variasi_inti": [
+    {
+      "nomor_variasi": 1,
+      "nama_variasi": "Mengukur Tinggi Pohon atau Gedung dengan Bayangan dan Cermin Datar",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Data 1 Stimulus Utama: bayangan pohon meranti $14,4\\text{ m}$ saat tongkat $1,5\\text{ m}$ berbayangan $1,2\\text{ m}$. Pada cek ulang memakai cermin datar, $h_{\\text{mata}} = 1,6\\text{ m}$, jarak cermin ke pohon $13,5\\text{ m}$, dan jarak pengamat ke cermin $1,2\\text{ m}$.",
+      "bedah_pola_markdown": "1. **Pahami Situasinya:** Sinar matahari yang sejajar membuat segitiga bayangan pohon dan tongkat memiliki sudut sama. Begitu juga cermin datar: sudut datang sama dengan sudut pantul, sehingga segitiga pengamat dan pohon pasti sebangun.\n2. **Susun Perbandingannya:** Bandingkan sisi tegak dengan sisi alasnya. Untuk bayangan: $\\frac{T}{B_{\\text{pohon}}} = \\frac{T_{\\text{tongkat}}}{B_{\\text{tongkat}}}$. Untuk cermin: $\\frac{T}{d_{\\text{pohon}}} = \\frac{h_{\\text{mata}}}{d_{\\text{pengamat}}}$.\n3. **Hitung Cepat & Cek Logika Lapangan:** Dari metode bayangan, rasio tongkatnya adalah $\\frac{1,5}{1,2} = \\frac{5}{4}$. Langsung kalikan: $T = 14,4 \\times \\frac{5}{4} = 3,6 \\times 5 = 18\\text{ m}$. Cek pakai cermin: rasio mata pengamat $\\frac{1,6}{1,2} = \\frac{4}{3}$, jadi $T = 13,5 \\times \\frac{4}{3} = 4,5 \\times 4 = 18\\text{ m}$. Hasilnya klop! Di lapangan, pastikan tanah benar-benar datar dan ukur tinggi sampai mata, bukan ubun-ubun.",
+      "kunci_pembeda": "Dua segitiga siku-siku berdiri terpisah; langsung bandingkan tinggi terhadap panjang bayangan atau jarak ke cermin.",
+      "visual": {
+        "tipe": "svg",
+        "kode": "<svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><text x='115' y='28' fill='#38BDF8' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Metode 1: Bayangan</text><line x1='24' y1='174' x2='196' y2='174' stroke='#E2E8F0' stroke-width='2'/><polygon points='44,174 128,174 44,58' fill='#38BDF8' fill-opacity='0.18' stroke='#38BDF8' stroke-width='2'/><polygon points='146,174 182,174 146,124' fill='#34D399' fill-opacity='0.22' stroke='#34D399' stroke-width='2'/><line x1='44' y1='58' x2='128' y2='174' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='5 4'/><line x1='146' y1='124' x2='182' y2='174' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='5 4'/><polyline points='44,165 53,165 53,174' fill='none' stroke='#E2E8F0' stroke-width='1.5'/><polyline points='146,165 155,165 155,174' fill='none' stroke='#34D399' stroke-width='1.5'/><text x='38' y='118' fill='#38BDF8' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='end'>T</text><text x='86' y='192' fill='#E2E8F0' font-family='sans-serif' font-size='12' text-anchor='middle'>14,4 m</text><text x='141' y='150' fill='#34D399' font-family='sans-serif' font-size='12' text-anchor='end'>1,5</text><text x='166' y='192' fill='#34D399' font-family='sans-serif' font-size='12' text-anchor='middle'>1,2</text><text x='110' y='218' fill='#94A3B8' font-family='sans-serif' font-size='12' text-anchor='middle'>T / 14,4 = 1,5 / 1,2</text><line x1='204' y1='22' x2='204' y2='218' stroke='#1E293B' stroke-width='1.5'/><text x='302' y='28' fill='#FBBF24' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Metode 2: Cermin Datar</text><line x1='216' y1='174' x2='384' y2='174' stroke='#E2E8F0' stroke-width='2'/><polygon points='234,174 328,174 234,58' fill='#38BDF8' fill-opacity='0.18' stroke='#38BDF8' stroke-width='2'/><polygon points='328,174 368,174 368,124' fill='#34D399' fill-opacity='0.22' stroke='#34D399' stroke-width='2'/><line x1='234' y1='58' x2='328' y2='174' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='5 4'/><line x1='328' y1='174' x2='368' y2='124' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='5 4'/><rect x='320' y='172' width='16' height='4' fill='#FBBF24'/><path d='M 314 174 A 14 14 0 0 1 318 164' fill='none' stroke='#FBBF24' stroke-width='1.5'/><path d='M 342 174 A 14 14 0 0 0 338 164' fill='none' stroke='#FBBF24' stroke-width='1.5'/><text x='229' y='118' fill='#38BDF8' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='end'>T</text><text x='280' y='192' fill='#E2E8F0' font-family='sans-serif' font-size='12' text-anchor='middle'>13,5 m</text><text x='373' y='150' fill='#34D399' font-family='sans-serif' font-size='12' text-anchor='start'>1,6</text><text x='348' y='192' fill='#34D399' font-family='sans-serif' font-size='12' text-anchor='middle'>1,2</text><text x='302' y='218' fill='#94A3B8' font-family='sans-serif' font-size='12' text-anchor='middle'>T / 13,5 = 1,6 / 1,2</text></svg>",
+        "caption": "Perbandingan dua segitiga siku-siku terpisah pada metode bayangan matahari dan metode pemantulan cermin datar."
+      }
+    },
+    {
+      "nomor_variasi": 2,
+      "nama_variasi": "Bayangan Dinamis Orang yang Berjalan di Bawah Lampu Jalan",
+      "kategori_variasi": "Pengayaan",
+      "stimulus_mini": "Data 2 Stimulus Utama: tiang lampu $4,8\\text{ m}$ dan petugas setinggi $1,6\\text{ m}$ berjalan menjauhi tiang dengan kecepatan $1,2\\text{ m/s}$ mulai dari $t = 0$.",
+      "bedah_pola_markdown": "1. **Pahami Situasinya:** Tiang lampu ($4,8\\text{ m}$) dan petugas ($1,6\\text{ m}$) membentuk dua segitiga siku-siku yang saling bertumpuk. Makin jauh petugas melangkah ($x = 1,2t$), makin panjang pula bayangannya ($s$).\n2. **Susun Perbandingannya:** Karena segitiga kecil ada di dalam segitiga besar, alas segitiga besarnya adalah jarak orang ditambah bayangan, yaitu $(x + s)$. Jadi, rumusnya adalah $\\frac{s}{x + s} = \\frac{h}{H}$.\n3. **Hitung Cepat & Cek Logika Lapangan:** Sederhanakan rasio tingginya dulu: $\\frac{1,6}{4,8} = \\frac{1}{3}$. Masukkan ke perbandingan: $\\frac{s}{x + s} = \\frac{1}{3} \\Rightarrow 3s = x + s \\Rightarrow 2s = x$, sehingga $s = 0,5x$. Jadi pada $t = 5\\text{ detik}$, petugas berada di $x = 6\\text{ m}$ dan panjang bayangannya tepat setengahnya, yaitu $3\\text{ m}$. Karena $s = 0,5(1,2t) = 0,6t$, bayangan memanjang dengan laju $0,6\\text{ m/s}$, sementara ujung bayangannya melaju di tanah sebesar $1,2 + 0,6 = 1,8\\text{ m/s}$.",
+      "kunci_pembeda": "Segitiga kecil menumpuk di dalam segitiga besar, sehingga penyebut perbandingannya wajib berbentuk (x + s).",
+      "visual": {
+        "tipe": "svg",
+        "kode": "<svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><line x1='24' y1='172' x2='376' y2='172' stroke='#E2E8F0' stroke-width='2'/><polygon points='54,172 324,172 54,42' fill='#38BDF8' fill-opacity='0.15' stroke='#38BDF8' stroke-width='2'/><polygon points='234,172 324,172 234,128' fill='#34D399' fill-opacity='0.24' stroke='#34D399' stroke-width='2'/><polyline points='54,162 64,162 64,172' fill='none' stroke='#E2E8F0' stroke-width='1.5'/><polyline points='234,162 244,162 244,172' fill='none' stroke='#34D399' stroke-width='1.5'/><circle cx='54' cy='36' r='6' fill='#FBBF24'/><circle cx='234' cy='121' r='5' fill='#34D399'/><line x1='54' y1='42' x2='324' y2='172' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='5 4'/><line x1='154' y1='105' x2='206' y2='105' stroke='#34D399' stroke-width='1.5'/><polygon points='206,101 214,105 206,109' fill='#34D399'/><text x='180' y='98' fill='#34D399' font-family='sans-serif' font-size='12' text-anchor='middle'>v = 1,2 m/s</text><text x='48' y='110' fill='#38BDF8' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='end'>4,8 m</text><text x='228' y='152' fill='#34D399' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='end'>1,6 m</text><line x1='54' y1='186' x2='234' y2='186' stroke='#94A3B8' stroke-width='1.5'/><line x1='54' y1='182' x2='54' y2='190' stroke='#94A3B8' stroke-width='1.5'/><line x1='234' y1='182' x2='234' y2='190' stroke='#94A3B8' stroke-width='1.5'/><text x='144' y='202' fill='#E2E8F0' font-family='sans-serif' font-size='12' text-anchor='middle'>x(t) = 1,2t</text><line x1='234' y1='186' x2='324' y2='186' stroke='#FBBF24' stroke-width='1.5'/><line x1='324' y1='182' x2='324' y2='190' stroke='#FBBF24' stroke-width='1.5'/><text x='279' y='202' fill='#FBBF24' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>s(t) = 0,6t</text><text x='200' y='224' fill='#38BDF8' font-family='sans-serif' font-size='12' text-anchor='middle'>t = 5 s → x = 6 m, s = 3 m (Ujung bayangan = 1,8 m/s)</text></svg>",
+        "caption": "Dinamika pertumbuhan jarak petugas x(t) dan panjang bayangan s(t) yang membentuk rasio s / (x + s) = 1,6 / 4,8."
+      }
+    },
+    {
+      "nomor_variasi": 3,
+      "nama_variasi": "Mengukur Lebar Sungai Menggunakan Patok Segitiga Sebangun",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Data 3 Stimulus Utama: patok tepi sungai $AB = 24\\text{ m}$, $BC = 8\\text{ m}$, dan patok tegak lurus $CD = 6\\text{ m}$ hingga titik $D$, $B$, dan pohon seberang $P$ segaris.",
+      "bedah_pola_markdown": "1. **Pahami Situasinya:** Garis tepi sungai dan garis pandang $DBP$ berpotongan di patok $B$. Ini membentuk dua segitiga siku-siku bertolak belakang ($\\triangle PAB$ dan $\\triangle DCB$) dengan sudut di $B$ sama besar.\n2. **Susun Perbandingannya:** Pasangkan sisi yang letaknya sama: lebar sungai $AP$ berpasangan dengan $CD$, sementara $AB$ berpasangan dengan $BC$. Persamaannya: $\\frac{AP}{CD} = \\frac{AB}{BC}$. Jangan terkecoh memakai panjang total $AC$!\n3. **Hitung Cepat & Cek Logika Lapangan:** Masukkan angkanya: $\\frac{L}{6} = \\frac{24}{8}$. Karena $\\frac{24}{8} = 3$, langsung kita dapat lebar sungai $L = 6 \\times 3 = 18\\text{ m}$. Catatan penting di lapangan: angka $18\\text{ m}$ baru lebar permukaan airnya saja. Jika ingin membangun jembatan, panjang kabel wajib ditambah area pondasi di kedua tepi.",
+      "kunci_pembeda": "Dua segitiga siku-siku bertemu ujung di patok tengah B, jadi bandingkan segmen AB langsung dengan BC.",
+      "visual": {
+        "tipe": "svg",
+        "kode": "<svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><rect x='24' y='30' width='352' height='105' fill='#38BDF8' fill-opacity='0.08' rx='4'/><line x1='24' y1='30' x2='376' y2='30' stroke='#38BDF8' stroke-width='1.5' stroke-dasharray='6 4'/><line x1='24' y1='135' x2='376' y2='135' stroke='#38BDF8' stroke-width='2'/><text x='368' y='46' fill='#38BDF8' font-family='sans-serif' font-size='12' text-anchor='end' opacity='0.85'>Aliran Sungai</text><polygon points='80,30 80,135 260,135' fill='#38BDF8' fill-opacity='0.18' stroke='#38BDF8' stroke-width='2'/><polygon points='260,135 320,135 320,170' fill='#34D399' fill-opacity='0.22' stroke='#34D399' stroke-width='2'/><line x1='80' y1='30' x2='320' y2='170' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='5 4'/><polyline points='80,123 92,123 92,135' fill='none' stroke='#E2E8F0' stroke-width='1.5'/><polyline points='308,135 308,147 320,147' fill='none' stroke='#E2E8F0' stroke-width='1.5'/><path d='M 244,135 A 16,16 0 0 1 246.2,126.9' fill='none' stroke='#FBBF24' stroke-width='1.5'/><path d='M 276,135 A 16,16 0 0 1 273.8,143.1' fill='none' stroke='#FBBF24' stroke-width='1.5'/><circle cx='80' cy='30' r='4' fill='#34D399'/><circle cx='80' cy='135' r='3.5' fill='#E2E8F0'/><circle cx='260' cy='135' r='4' fill='#FBBF24'/><circle cx='320' cy='135' r='3.5' fill='#E2E8F0'/><circle cx='320' cy='170' r='3.5' fill='#34D399'/><text x='70' y='26' fill='#34D399' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='end'>P (Pohon)</text><text x='74' y='152' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>A</text><text x='260' y='152' fill='#FBBF24' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>B</text><text x='324' y='128' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold'>C</text><text x='324' y='182' fill='#34D399' font-family='sans-serif' font-size='12' font-weight='bold'>D</text><text x='72' y='86' fill='#38BDF8' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='end'>L = 18 m</text><text x='170' y='153' fill='#E2E8F0' font-family='sans-serif' font-size='12' text-anchor='middle'>AB = 24 m</text><text x='290' y='128' fill='#94A3B8' font-family='sans-serif' font-size='12' text-anchor='middle'>8 m</text><text x='328' y='157' fill='#34D399' font-family='sans-serif' font-size='12'>6 m</text><text x='200' y='215' fill='#94A3B8' font-family='sans-serif' font-size='12' text-anchor='middle'>Kesebangunan: AP / CD = AB / BC → L / 6 = 24 / 8</text></svg>",
+        "caption": "Model dua segitiga siku-siku bertolak belakang pada titik B untuk mengukur lebar sungai L."
+      }
+    },
+    {
+      "nomor_variasi": 4,
+      "nama_variasi": "Perbandingan Dimensi pada Lensa Kamera dan Layar Proyektor",
+      "kategori_variasi": "Pengayaan",
+      "stimulus_mini": "Data 4 Stimulus Utama: pohon $18\\text{ m}$ dipotret dari jarak $60\\text{ m}$ memakai lensa $50\\text{ mm}$ pada sensor $24\\text{ mm}$. Untuk proyektor, *slide* $3,6\\text{ cm}$ pada jarak $15\\text{ cm}$ menghasilkan gambar selebar $2,4\\text{ m}$.",
+      "bedah_pola_markdown": "1. **Pahami Situasinya:** Berkas cahaya lurus yang menembus titik pusat lensa membentuk dua segitiga bertolak belakang antara sisi objek asli dan sisi sensor kamera (atau layar proyektor).\n2. **Susun Perbandingannya:** Untuk kamera (saat jarak objek jauh lebih besar dari fokus), berlaku $\\frac{h_{\\text{bayangan}}}{f} = \\frac{H_{\\text{objek}}}{d}$. Untuk proyektor, prinsipnya persis sama: $\\frac{W_{\\text{layar}}}{d_{\\text{layar}}} = \\frac{W_{\\text{slide}}}{d_{\\text{slide}}}$. Kunci utamanya: jaga konsistensi satuan di tiap pasangan rasio.\n3. **Hitung Cepat & Cek Logika Lapangan:** Pada kamera, biarkan sisi kiri dalam $\\text{mm}$ dan sisi kanan dalam $\\text{m}$ agar lebih cepat: $\\frac{h_{\\text{bayangan}}}{50} = \\frac{18}{60} = \\frac{3}{10} \\Rightarrow h_{\\text{bayangan}} = 15\\text{ mm}$. Karena sensor tingginya $24\\text{ mm}$, gambar pohon muat penuh ($62,5\\%$ sensor). Pada proyektor, ubah lebar layar menjadi $240\\text{ cm}$: $d_{\\text{layar}} = \\frac{240}{3,6} \\times 15 = 1.000\\text{ cm} = 10\\text{ m}$. Artinya, ruang presentasi minimal harus lebih panjang dari $10\\text{ m}$.",
+      "kunci_pembeda": "Pusat optik lensa menjadi titik temu dua segitiga bertolak belakang; jaga konsistensi satuan pada tiap pasangan sisi.",
+      "visual": {
+        "tipe": "svg",
+        "kode": "<svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><line x1='24' y1='115' x2='376' y2='115' stroke='#94A3B8' stroke-width='1' stroke-dasharray='4 4'/><polygon points='70,45 70,185 245,115' fill='#38BDF8' fill-opacity='0.18' stroke='#38BDF8' stroke-width='2'/><polygon points='245,115 335,80 335,150' fill='#34D399' fill-opacity='0.22' stroke='#34D399' stroke-width='2'/><line x1='70' y1='45' x2='335' y2='150' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='5 4'/><line x1='70' y1='185' x2='335' y2='80' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='5 4'/><ellipse cx='245' cy='115' rx='5' ry='48' fill='#38BDF8' fill-opacity='0.35' stroke='#38BDF8' stroke-width='2'/><circle cx='245' cy='115' r='3.5' fill='#FBBF24'/><line x1='70' y1='45' x2='70' y2='185' stroke='#38BDF8' stroke-width='3'/><line x1='335' y1='80' x2='335' y2='150' stroke='#34D399' stroke-width='3'/><text x='70' y='36' fill='#38BDF8' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Objek (H)</text><text x='245' y='58' fill='#FBBF24' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Pusat Lensa</text><text x='335' y='70' fill='#34D399' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Sensor / Layar</text><text x='62' y='119' fill='#E2E8F0' font-family='sans-serif' font-size='12' text-anchor='end'>18 m</text><text x='343' y='119' fill='#34D399' font-family='sans-serif' font-size='12'>h = 15 mm</text><line x1='70' y1='198' x2='245' y2='198' stroke='#94A3B8' stroke-width='1.2'/><line x1='70' y1='194' x2='70' y2='202' stroke='#94A3B8' stroke-width='1.2'/><line x1='245' y1='194' x2='245' y2='202' stroke='#94A3B8' stroke-width='1.2'/><text x='157' y='214' fill='#E2E8F0' font-family='sans-serif' font-size='12' text-anchor='middle'>Jarak d = 60 m</text><line x1='245' y1='198' x2='335' y2='198' stroke='#94A3B8' stroke-width='1.2'/><line x1='335' y1='194' x2='335' y2='202' stroke='#94A3B8' stroke-width='1.2'/><text x='290' y='214' fill='#E2E8F0' font-family='sans-serif' font-size='12' text-anchor='middle'>f = 50 mm</text></svg>",
+        "caption": "Skema optik kamera dan proyektor: dua segitiga sebangun bertolak belakang di titik pusat lensa."
+      }
+    }
+  ],
+  "zona_3_uji_pemahaman": [
+    {
+      "nomor_soal": 1,
+      "menguji_variasi_ke": [
+        1,
+        2
+      ],
+      "tipe_soal_utbk": "Standard MC (5 Opsi)",
+      "pertanyaan_markdown": "Mengacu pada data tim konservasi, petugas patroli setinggi $1,6\\text{ m}$ berjalan menjauhi tiang lampu solar setinggi $4,8\\text{ m}$ dengan kecepatan tetap $1,2\\text{ m/s}$ selama $10\\text{ detik}$, lalu berhenti. Sementara itu, pada pukul 09.30 WIB (saat tongkat $1,5\\text{ m}$ menghasilkan bayangan $1,2\\text{ m}$), sebatang anakan pohon memiliki bayangan sepanjang $3,6\\text{ m}$. Jika dibandingkan dengan tinggi anakan pohon tersebut, panjang bayangan petugas saat berhenti adalah ....",
+      "opsi_jawaban": [
+        "A. $1,5\\text{ m}$ lebih pendek",
+        "B. $0,9\\text{ m}$ lebih pendek",
+        "C. sama panjang",
+        "D. $0,9\\text{ m}$ lebih panjang",
+        "E. $1,5\\text{ m}$ lebih panjang"
+      ],
+      "kunci_jawaban": "E",
+      "bedah_cepat_markdown": "Kita hitung kedua nilainya satu per satu:\n1. **Panjang bayangan petugas ($s$):** Setelah berjalan $10\\text{ detik}$, jarak petugas dari tiang adalah $x = 1,2 \\times 10 = 12\\text{ m}$. Pakai rasio segitiga bertumpuk lampu jalan: $\\frac{s}{12 + s} = \\frac{1,6}{4,8} = \\frac{1}{3}$. Kali silang menjadi $3s = 12 + s \\Rightarrow 2s = 12 \\Rightarrow s = 6\\text{ m}$.\n2. **Tinggi anakan pohon ($T$):** Rasio tinggi terhadap bayangan pada pukul 09.30 WIB adalah $\\frac{1,5}{1,2} = \\frac{5}{4}$. Maka $T = 3,6 \\times \\frac{5}{4} = 0,9 \\times 5 = 4,5\\text{ m}$.\n\nSekarang bandingkan: bayangan petugas ($6\\text{ m}$) terhadap tinggi anakan pohon ($4,5\\text{ m}$) selisihnya $6 - 4,5 = 1,5\\text{ m}$ lebih panjang. Jadi jawabannya **E**. *(Catatan: opsi A terbalik arah bandingnya, sedangkan B dan D muncul jika kamu lupa menjumlahkan alas $x + s$).* ",
+      "visual": {
+        "tipe": "svg",
+        "kode": "<svg viewBox='0 0 380 230' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><line x1='24' y1='185' x2='356' y2='185' stroke='#E2E8F0' stroke-width='2'/><polygon points='75,45 75,185 330,185' fill='#38BDF8' fill-opacity='0.14' stroke='#38BDF8' stroke-width='1.5'/><polygon points='235,125 235,185 330,185' fill='#34D399' fill-opacity='0.24' stroke='#34D399' stroke-width='2'/><line x1='75' y1='45' x2='330' y2='185' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='5 4'/><line x1='75' y1='45' x2='75' y2='185' stroke='#38BDF8' stroke-width='3'/><circle cx='75' cy='45' r='6' fill='#FBBF24'/><line x1='235' y1='134' x2='235' y2='185' stroke='#34D399' stroke-width='3'/><circle cx='235' cy='127' r='5' fill='#34D399'/><polyline points='75,175 85,175 85,185' fill='none' stroke='#E2E8F0' stroke-width='1.2'/><polyline points='235,175 245,175 245,185' fill='none' stroke='#E2E8F0' stroke-width='1.2'/><text x='75' y='32' fill='#FBBF24' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Lampu Solar</text><text x='235' y='115' fill='#34D399' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Petugas</text><text x='155' y='176' fill='#94A3B8' font-family='sans-serif' font-size='12' text-anchor='middle'>Jalan t = 10 detik</text><line x1='235' y1='198' x2='330' y2='198' stroke='#FB7185' stroke-width='1.5'/><line x1='235' y1='193' x2='235' y2='203' stroke='#FB7185' stroke-width='1.5'/><line x1='330' y1='193' x2='330' y2='203' stroke='#FB7185' stroke-width='1.5'/><text x='282' y='215' fill='#FB7185' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Bayangan = ?</text></svg>",
+        "caption": "Ilustrasi posisi petugas patroli setelah berjalan 10 detik menjauhi tiang lampu solar dan panjang bayangannya (?)."
+      }
+    },
+    {
+      "nomor_soal": 2,
+      "menguji_variasi_ke": [
+        3
+      ],
+      "tipe_soal_utbk": "Isian Singkat",
+      "pertanyaan_markdown": "Dari hasil survei patok sungai pada teks utama, diketahui jarak $AB = 24\\text{ m}$, $BC = 8\\text{ m}$, dan jarak tegak lurus $CD = 6\\text{ m}$ hingga titik $D$, $B$, dan pohon seberang $P$ segaris. Tim merancang jembatan gantung melintasi lebar sungai $AP$ dengan tambahan landasan pondasi jangkar masing-masing $2,5\\text{ m}$ di tepi utara dan selatan. Untuk mengantisipasi lengkungan kabel baja, total bentang lurus tersebut masih harus ditambah kelonggaran $10\\%$, lalu dibulatkan ke atas ke satuan meter terdekat untuk pemesanan gulungan baja. Berapa meter panjang minimal gulungan baja yang harus dipesan? *(Tuliskan jawaban berupa bilangan bulat saja)*",
+      "opsi_jawaban": [],
+      "kunci_jawaban": "26",
+      "bedah_cepat_markdown": "Mari kita runut dari lebar sungainya dulu:\n1. **Lebar sungai ($L = AP$):** Dari dua segitiga siku-siku bertolak belakang ($\\triangle PAB \\sim \\triangle DCB$), berlaku $\\frac{L}{6} = \\frac{24}{8} = 3$, sehingga $L = 18\\text{ m}$.\n2. **Total bentang lurus:** Tambahkan landasan pondasi di kedua tepi (utara dan selatan): $18 + 2,5 + 2,5 = 23\\text{ m}$.\n3. **Tambahan kelonggaran $10\\%$:** Hitung $10\\%$ dari $23\\text{ m}$, yaitu $2,3\\text{ m}$. Total kebutuhan kabel menjadi $23 + 2,3 = 25,3\\text{ m}$.\n\nKarena membeli material gulungan baja tidak boleh kurang di lapangan, $25,3\\text{ m}$ wajib dibulatkan ke atas menjadi **$26$** meter.",
+      "visual": {
+        "tipe": "svg",
+        "kode": "<svg viewBox='0 0 380 230' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><rect x='25' y='85' width='330' height='60' fill='#38BDF8' fill-opacity='0.14'/><line x1='25' y1='85' x2='355' y2='85' stroke='#38BDF8' stroke-width='2'/><line x1='25' y1='145' x2='355' y2='145' stroke='#38BDF8' stroke-width='2'/><text x='338' y='77' fill='#94A3B8' font-family='sans-serif' font-size='12' text-anchor='end'>Tepi Utara</text><text x='338' y='162' fill='#94A3B8' font-family='sans-serif' font-size='12' text-anchor='end'>Tepi Selatan</text><rect x='184' y='52' width='12' height='10' rx='2' fill='#34D399'/><rect x='184' y='168' width='12' height='10' rx='2' fill='#34D399'/><line x1='190' y1='62' x2='190' y2='168' stroke='#E2E8F0' stroke-width='2.5'/><line x1='182' y1='85' x2='198' y2='85' stroke='#FBBF24' stroke-width='1.5'/><line x1='182' y1='145' x2='198' y2='145' stroke='#FBBF24' stroke-width='1.5'/><line x1='150' y1='62' x2='150' y2='85' stroke='#34D399' stroke-width='1.5'/><line x1='146' y1='62' x2='154' y2='62' stroke='#34D399' stroke-width='1.5'/><line x1='146' y1='85' x2='154' y2='85' stroke='#34D399' stroke-width='1.5'/><text x='140' y='78' fill='#34D399' font-family='sans-serif' font-size='12' text-anchor='end'>2,5 m</text><line x1='150' y1='85' x2='150' y2='145' stroke='#38BDF8' stroke-width='1.5'/><line x1='146' y1='145' x2='154' y2='145' stroke='#38BDF8' stroke-width='1.5'/><text x='140' y='119' fill='#38BDF8' font-family='sans-serif' font-size='12' text-anchor='end'>Lebar Sungai (L)</text><line x1='150' y1='145' x2='150' y2='168' stroke='#34D399' stroke-width='1.5'/><line x1='146' y1='168' x2='154' y2='168' stroke='#34D399' stroke-width='1.5'/><text x='140' y='161' fill='#34D399' font-family='sans-serif' font-size='12' text-anchor='end'>2,5 m</text><line x1='225' y1='62' x2='225' y2='168' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='5 4'/><line x1='221' y1='62' x2='229' y2='62' stroke='#FBBF24' stroke-width='1.5'/><line x1='221' y1='168' x2='229' y2='168' stroke='#FBBF24' stroke-width='1.5'/><text x='235' y='112' fill='#FBBF24' font-family='sans-serif' font-size='12'>Bentang Total</text><text x='235' y='128' fill='#FB7185' font-family='sans-serif' font-size='12' font-weight='bold'>+10% Kabel = ? m</text><text x='190' y='28' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Sketsa Bentang Jembatan Gantung &amp; Kelonggaran Kabel</text><text x='190' y='208' fill='#94A3B8' font-family='sans-serif' font-size='12' text-anchor='middle'>Panjang Gulungan Baja = Pembulatan ke Atas (Satuan Meter)</text></svg>",
+        "caption": "Sketsa bentang jembatan gantung melintasi lebar sungai L dengan tambahan landasan pondasi 2,5 m di kedua tepi dan kelonggaran kabel 10%."
+      }
+    },
+    {
+      "nomor_soal": 3,
+      "menguji_variasi_ke": [
+        4
+      ],
+      "tipe_soal_utbk": "Pernyataan 1-2-3-4",
+      "pertanyaan_markdown": "Pohon meranti setinggi $18\\text{ m}$ dipotret dari jarak $60\\text{ m}$ menggunakan kamera bersensor tinggi $24\\text{ mm}$ dan lensa fokus $f = 50\\text{ mm}$. Foto tersebut lalu diproyeksikan memakai *slide* selebar $3,6\\text{ cm}$ pada jarak $15\\text{ cm}$ dari lensa sehingga tampil selebar $2,4\\text{ m}$ di layar. Evaluasi keempat pernyataan berikut:\n1. Tinggi bayangan pohon meranti pada sensor kamera dari jarak $60\\text{ m}$ adalah $15\\text{ mm}$.\n2. Agar tinggi bayangan pohon memenuhi tepat $100\\%$ tinggi sensor ($24\\text{ mm}$) tanpa mengganti lensa, fotografer harus maju hingga jarak $37,5\\text{ m}$.\n3. Jarak layar proyektor dari lensa agar gambar *slide* selebar $3,6\\text{ cm}$ tampil selebar $2,4\\text{ m}$ adalah $10\\text{ m}$.\n4. Jika layar proyektor dimundurkan $2,5\\text{ m}$ dari posisi pada pernyataan (3), lebar gambar di layar menjadi $2,8\\text{ m}$.\n\nPernyataan yang benar adalah ....",
+      "opsi_jawaban": [
+        "A. (1), (2), dan (3) SAJA yang benar",
+        "B. (1) dan (3) SAJA yang benar",
+        "C. (2) dan (4) SAJA yang benar",
+        "D. HANYA (4) yang benar",
+        "E. SEMUA pilihan benar"
+      ],
+      "kunci_jawaban": "A",
+      "bedah_cepat_markdown": "Cek satu per satu memakai rasio kesebangunan lensa:\n- **(1) Benar:** Pakai $\\frac{h_{\\text{bayangan}}}{50\\text{ mm}} = \\frac{18\\text{ m}}{60\\text{ m}} = \\frac{3}{10}$, langsung dapat $h_{\\text{bayangan}} = 50 \\times \\frac{3}{10} = 15\\text{ mm}$.\n- **(2) Benar:** Ganti tinggi bayangan menjadi $24\\text{ mm}$: $\\frac{24}{50} = \\frac{18}{d'} \\Rightarrow d' = \\frac{18 \\times 50}{24} = \\frac{900}{24} = 37,5\\text{ m}$.\n- **(3) Benar:** Ubah lebar layar ke sentimeter ($2,4\\text{ m} = 240\\text{ cm}$). Maka $d_{\\text{layar}} = \\frac{240}{3,6} \\times 15 = \\frac{2.400}{36} \\times 15 = \\frac{200}{3} \\times 15 = 1.000\\text{ cm} = 10\\text{ m}$.\n- **(4) Salah:** Jika layar dimundurkan $2,5\\text{ m}$, jarak barunya menjadi $12,5\\text{ m}$ (naik $25\\%$ atau $\\frac{5}{4}$ kali dari $10\\text{ m}$). Lebar gambarnya ikut naik $\\frac{5}{4}$ kali: $2,4 \\times \\frac{5}{4} = 3,0\\text{ m}$, bukan $2,8\\text{ m}$.\n\nJadi, hanya pernyataan (1), (2), dan (3) yang benar (**A**).",
+      "visual": {
+        "tipe": "svg",
+        "kode": "<svg viewBox='0 0 380 230' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><text x='190' y='24' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Kesebangunan Lensa Kamera &amp; Proyektor</text><line x1='25' y1='115' x2='355' y2='115' stroke='#1E293B' stroke-width='1'/><text x='100' y='44' fill='#38BDF8' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>1. Sensor Kamera</text><polygon points='35,70 115,105 115,125 35,160' fill='#38BDF8' fill-opacity='0.14'/><polygon points='115,105 165,127 165,103 115,125' fill='#34D399' fill-opacity='0.18'/><line x1='35' y1='70' x2='165' y2='127' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='5 4'/><line x1='35' y1='160' x2='165' y2='103' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='5 4'/><line x1='35' y1='70' x2='35' y2='160' stroke='#34D399' stroke-width='2.5'/><ellipse cx='115' cy='115' rx='4' ry='22' fill='#0B1120' stroke='#38BDF8' stroke-width='2'/><line x1='165' y1='96' x2='165' y2='134' stroke='#E2E8F0' stroke-width='2.5'/><text x='35' y='62' fill='#34D399' font-family='sans-serif' font-size='12' text-anchor='middle'>Pohon</text><text x='165' y='90' fill='#E2E8F0' font-family='sans-serif' font-size='12' text-anchor='middle'>24 mm</text><text x='75' y='178' fill='#94A3B8' font-family='sans-serif' font-size='12' text-anchor='middle'>60 m / 37,5 m</text><text x='142' y='152' fill='#38BDF8' font-family='sans-serif' font-size='12' text-anchor='middle'>f</text><line x1='190' y1='38' x2='190' y2='210' stroke='#1E293B' stroke-width='1.5' stroke-dasharray='4 3'/><text x='285' y='44' fill='#38BDF8' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>2. Layar Proyektor</text><polygon points='215,105 260,115 215,125' fill='#34D399' fill-opacity='0.18'/><polygon points='260,115 350,65 350,165' fill='#38BDF8' fill-opacity='0.14'/><line x1='215' y1='105' x2='350' y2='165' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='5 4'/><line x1='215' y1='125' x2='350' y2='65' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='5 4'/><line x1='215' y1='103' x2='215' y2='127' stroke='#34D399' stroke-width='2.5'/><ellipse cx='260' cy='115' rx='4' ry='22' fill='#0B1120' stroke='#38BDF8' stroke-width='2'/><line x1='350' y1='65' x2='350' y2='165' stroke='#E2E8F0' stroke-width='2.5'/><text x='220' y='95' fill='#34D399' font-family='sans-serif' font-size='12' text-anchor='middle'>3,6 cm</text><text x='338' y='57' fill='#E2E8F0' font-family='sans-serif' font-size='12' text-anchor='middle'>2,4 m / ?</text><text x='305' y='178' fill='#94A3B8' font-family='sans-serif' font-size='12' text-anchor='middle'>10 m (+2,5 m)</text><text x='285' y='204' fill='#FB7185' font-family='sans-serif' font-size='12' text-anchor='middle'>Evaluasi Pernyataan (1)-(4)</text></svg>",
+        "caption": "Diagram perbandingan segitiga sebangun pada sistem optik sensor kamera (kiri) dan proyeksi layar proyektor (kanan)."
+      }
+    }
+  ]
+}

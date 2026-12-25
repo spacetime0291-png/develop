@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ekuivalensi &amp; Negasi Pernyataan — Preview UTBK</title>
+  <style>
+  :root {
+    --font-scale: 1;
+    --bg: #0B1120;
+    --surface: #111827;
+    --surface-2: #0F172A;
+    --border: #1E293B;
+    --border-strong: #334155;
+    --text: #E2E8F0;
+    --text-muted: #94A3B8;
+    --text-strong: #F8FAFC;
+    --accent: #38BDF8;
+    --accent-soft: #7DD3FC;
+    --ok: #22C55E;
+    --ok-text: #4ADE80;
+    --warn-text: #FCD34D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 12px 10px 48px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .container {
+    width: 100%;
+    max-width: 460px;
+    min-width: 300px;
+    margin: 0 auto;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(11, 17, 32, 0.94);
+    backdrop-filter: blur(8px);
+    padding: 8px 2px;
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .font-ctrl {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 2px 4px;
+  }
+  .font-ctrl button {
+    background: transparent;
+    border: none;
+    color: var(--text-strong);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .font-ctrl button:hover { background: #1E293B; }
+  .font-ctrl .font-pct {
+    font-size: 11px;
+    color: var(--accent-soft);
+    min-width: 34px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Seluruh teks isi materi diskalakan via --font-scale */
+  #content-root {
+    font-size: calc(15px * var(--font-scale));
+    line-height: 1.6;
+  }
+  #content-root h1 {
+    margin: 0 0 8px;
+    font-size: 1.32em;
+    line-height: 1.3;
+    color: var(--text-strong);
+  }
+  #content-root h2 {
+    margin: 0 0 8px;
+    font-size: 1.04em;
+    color: var(--accent-soft);
+  }
+  #content-root h3 {
+    margin: 12px 0 6px;
+    font-size: 0.96em;
+    color: var(--text-strong);
+  }
+  #content-root p { margin: 0 0 8px; font-size: 1em; }
+  #content-root p:last-child { margin-bottom: 0; }
+  #content-root ul, #content-root ol { margin: 6px 0 10px 18px; padding: 0; font-size: 1em; }
+  #content-root li { margin-bottom: 5px; }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    color: var(--accent-soft);
+    font-size: 0.74em;
+    font-weight: 600;
+  }
+  .badge-freq {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: var(--warn-text);
+    font-size: 0.75em;
+    font-weight: 600;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .card-soft {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 11px 12px;
+    margin-top: 10px;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88em;
+    background: #1E293B;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #FDE68A;
+  }
+  pre {
+    background: #020617;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    font-size: 0.82em;
+    line-height: 1.5;
+  }
+  .svg-wrap {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px;
+    margin: 10px 0;
+    overflow-x: auto;
+    text-align: center;
+  }
+  .svg-wrap svg {
+    max-width: 100%;
+    height: auto;
+    display: inline-block;
+  }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85em;
+    line-height: 1.42;
+  }
+  th, td {
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    padding: 8px 7px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th:last-child, td:last-child { border-right: none; }
+  tr:last-child td { border-bottom: none; }
+  th {
+    background: #1E293B;
+    color: var(--text-strong);
+    font-weight: 700;
+    font-size: 0.92em;
+  }
+  .cell-top {
+    font-weight: 700;
+    color: var(--text-strong);
+    margin-bottom: 3px;
+  }
+  .cell-sub {
+    color: var(--text-muted);
+    font-size: 0.93em;
+  }
+  .cell-err-top {
+    font-weight: 600;
+    color: #FCA5A5;
+    margin-bottom: 3px;
+  }
+  .cell-simbol {
+    display: inline-block;
+    margin-left: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88em;
+    color: var(--accent-soft);
+    background: #1E293B;
+    padding: 0 5px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  /* Navigasi variasi 2 baris ringkas */
+  .var-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 10px 0 12px;
+  }
+  .var-nav-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+  .var-nav-label {
+    font-size: 0.74em;
+    font-weight: 700;
+    color: var(--text-muted);
+    white-space: nowrap;
+    min-width: 96px;
+    flex-shrink: 0;
+  }
+  .var-pills {
+    display: flex;
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+  .var-pill {
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-size: 0.78em;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    min-width: 34px;
+    text-align: center;
+  }
+  .var-pill.active {
+    background: #0284C7;
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+  .var-panel { display: none; }
+  .var-panel.active { display: block; }
+  .opsi-item {
+    display: flex;
+    gap: 8px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 0.94em;
+  }
+  .opsi-item.benar {
+    border-color: var(--ok);
+    background: rgba(20, 83, 45, 0.35);
+  }
+  .opsi-label {
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 18px;
+  }
+  .opsi-item.benar .opsi-label { color: var(--ok-text); }
+  .btn-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    margin-top: 8px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: #1E293B;
+    color: var(--accent-soft);
+    font-size: 0.88em;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-toggle:hover { border-color: var(--accent); }
+  .reveal-box {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-strong);
+  }
+  .reveal-box.open { display: block; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+  .index-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+  }
+  .index-link:hover { border-color: var(--accent); }
+  .index-title { font-weight: 600; color: var(--text-strong); margin-bottom: 2px; font-size: 0.96em; }
+  .index-meta { font-size: 0.78em; color: var(--text-muted); }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+  .filter-chip {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.76em;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-chip.active {
+    background: #0284C7;
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .footer {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 11px;
+    color: #64748B;
+  }
+</style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+
+</head>
+<body>
+  <main class="container">
+    <div class="topbar">
+      <a href="index.html">&larr; Daftar</a>
+      <div class="font-ctrl" aria-label="Ukuran teks"><button type="button" id="font-dec">A-</button><span class="font-pct" id="font-pct">100%</span><button type="button" id="font-reset">100%</button><button type="button" id="font-inc">A+</button></div>
+    </div>
+    <div id="content-root">
+      <div class="card"><div class="meta-row"><span class="badge">PU</span><span class="badge">INTI</span><span class="badge-freq">🔥 Frekuensi UTBK: Sangat Tinggi</span></div><h1>Ekuivalensi &amp; Negasi Pernyataan</h1><div class="cell-sub">Bab 2: Penalaran Deduktif</div></div>
+<div class="card"><h2>Pemantik Cepat</h2><p>Toko daring menulis aturan: &quot;Jika pelanggan memesan sebelum pukul 14.00, paket dikirim hari yang sama.&quot;</p><p>Apakah kalimat &quot;Jika pelanggan tidak memesan sebelum pukul 14.00, paket tidak dikirim hari yang sama&quot; memiliki makna yang pasti setara?</p><div style="margin-top:8px;"><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item"><div>A. Ya, pasti setara</div></div><div class="opsi-item benar"><div>B. Tidak setara</div></div><p><strong>B.</strong> Memasang kata <em>tidak</em> tanpa membalik posisi (invers) tidak setara—toko tetap boleh mengirim hari yang sama meski pesanan lewat pukul 14.00. Kalimat yang pasti setara harus <strong>dibalik sekaligus diingkari</strong> (kontraposisi): <em>&quot;Jika paket tidak dikirim hari yang sama, pelanggan tidak memesan sebelum pukul 14.00.&quot;</em></p></div></div></div>
+<div class="card"><h2>Gambaran Garis Besar</h2><p>Penanda singkat: <code>[P]</code> = syarat awal, <code>[Q]</code> = akibat, <code>¬</code> = tidak/ingkaran, <code>∧</code> = dan, <code>∨</code> = atau, <code>→</code> = jika ... maka, <code>↔</code> = jika dan hanya jika, <code>≡</code> = setara.</p><div class="table-wrap"><table><thead><tr><th>Pola &amp; Contoh</th><th>Cara Baca</th><th>Jebakan / Salahnya</th></tr></thead><tbody><tr><td><div class="cell-top">Kontraposisi<span class="cell-simbol">P → Q ≡ ¬Q → ¬P</span></div><div class="cell-sub">&quot;Jika hujan [P], jalan basah [Q]&quot; ≡ &quot;Jika jalan tidak basah [¬Q], tidak hujan [¬P].&quot;</div></td><td>Balik posisi, lalu ingkari keduanya.</td><td><div class="cell-err-top">Hanya dibalik (konvers) atau hanya diingkari (invers).</div><div class="cell-sub">&quot;Jika tidak hujan, jalan tidak basah.&quot;</div></td></tr><tr><td><div class="cell-top">Ubah Syarat ke &quot;Atau&quot;<span class="cell-simbol">P → Q ≡ ¬P ∨ Q</span></div><div class="cell-sub">&quot;Jika hujan [P], jalan basah [Q]&quot; ≡ &quot;Tidak hujan [¬P] atau jalan basah [Q].&quot;</div></td><td>Ingkari syarat depan, ganti panah jadi <em>atau</em>, belakang tetap.</td><td><div class="cell-err-top">Lupa mengingkari syarat depan atau memakai <em>dan</em>.</div><div class="cell-sub">&quot;Hujan atau jalan basah.&quot;</div></td></tr><tr><td><div class="cell-top">Bantahan Syarat<span class="cell-simbol">¬(P → Q) ≡ P ∧ ¬Q</span></div><div class="cell-sub">&quot;Jika hujan [P], jalan basah [Q]&quot; dibantah oleh &quot;Hujan [P], tetapi jalan tidak basah [¬Q].&quot;</div></td><td>Syarat terjadi, akibat gagal (tanpa kata <em>jika</em>).</td><td><div class="cell-err-top">Masih memakai kata <em>jika</em> (bukan fakta kejadian).</div><div class="cell-sub">&quot;Jika hujan, jalan tidak basah.&quot;</div></td></tr><tr><td><div class="cell-top">Ingkaran &quot;Dan&quot;<span class="cell-simbol">¬(P ∧ Q) ≡ ¬P ∨ ¬Q</span></div><div class="cell-sub">Ingkaran &quot;Hadir [P] dan kumpul tugas [Q]&quot; → &quot;Tidak hadir [¬P] atau tidak kumpul tugas [¬Q].&quot;</div></td><td>Ingkari keduanya, ubah <em>dan</em> jadi <em>atau</em>.</td><td><div class="cell-err-top">Membiarkan kata <em>dan</em> tetap utuh.</div><div class="cell-sub">&quot;Tidak hadir dan tidak kumpul tugas.&quot;</div></td></tr><tr><td><div class="cell-top">Ingkaran &quot;Atau&quot;<span class="cell-simbol">¬(P ∨ Q) ≡ ¬P ∧ ¬Q</span></div><div class="cell-sub">Ingkaran &quot;Bayar tunai [P] atau QRIS [Q]&quot; → &quot;Tidak bayar tunai [¬P] dan tidak pakai QRIS [¬Q].&quot;</div></td><td>Ingkari keduanya, ubah <em>atau</em> jadi <em>dan</em>.</td><td><div class="cell-err-top">Membiarkan kata <em>atau</em> tetap utuh.</div><div class="cell-sub">&quot;Tidak bayar tunai atau tidak pakai QRIS.&quot;</div></td></tr><tr><td><div class="cell-top">Bantahan Dua Arah<span class="cell-simbol">¬(P ↔ Q) ≡ (P ∧ ¬Q) ∨ (¬P ∧ Q)</span></div><div class="cell-sub">Bantahan &quot;Aktif [P] jika dan hanya jika bayar [Q]&quot; → &quot;(Aktif tapi belum bayar) atau (nonaktif padahal sudah bayar).&quot;</div></td><td>Kedua sisi tidak kompak (satu terjadi, satunya gagal).</td><td><div class="cell-err-top">Mengingkari kedua sisi sekaligus (itu justru setara).</div><div class="cell-sub">&quot;Tidak aktif jika dan hanya jika belum bayar.&quot;</div></td></tr></tbody></table></div><p><strong>Batas Angka di Titik Negasi:</strong></p><ul><li>Ingkaran <strong>minimal 75 (<code>≥ 75</code>)</strong> adalah <strong>kurang dari 75 (<code>&lt; 75</code>)</strong> — angka 75 keluar.</li><li>Ingkaran <strong>melampaui 75 (<code>&gt; 75</code>)</strong> adalah <strong>tidak lebih dari 75 (<code>≤ 75</code>)</strong> — angka 75 masuk.</li></ul></div>
+<div class="card"><h2>Yang Sering Bikin Terkecoh</h2><ul><li>Menukar <strong>kontraposisi</strong> (<code>¬Q → ¬P</code>) dengan <strong>konvers</strong> (<code>Q → P</code>) atau <strong>invers</strong> (<code>¬P → ¬Q</code>).</li><li>Lupa membalik kata hubung <strong><code>dan</code> ↔ <code>atau</code></strong> saat mengingkari kalimat majemuk atau salah menggeser titik batas angka (<code>≥</code> ↔ <code>&lt;</code>, <code>&gt;</code> ↔ <code>≤</code>).</li></ul></div>
+<div class="card"><h2>Variasi Soal</h2><div class="var-nav"><div class="var-nav-row"><span class="var-nav-label">Bagian 1 / Umum</span><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button><button type="button" class="var-pill" data-target="var-5">V5</button></div></div><div class="var-nav-row"><span class="var-nav-label">Bagian 2 / Sulit</span><div class="var-pills"><button type="button" class="var-pill" data-target="var-6">V6</button><button type="button" class="var-pill" data-target="var-7">V7</button><button type="button" class="var-pill" data-target="var-8">V8</button><button type="button" class="var-pill" data-target="var-9">V9</button><button type="button" class="var-pill" data-target="var-10">V10</button></div></div></div><div class="var-panel active" id="var-1"><h3>V1. Kalimat Setara Dibalik &amp; Diingkari (Kontraposisi)</h3><p>Sebuah kajian lingkungan menyatakan: &quot;Jika kerapatan sabuk mangrove terjaga minimal 70%, laju abrasi pantai dapat ditekan di bawah 1 meter per tahun.&quot;</p><p><strong>Pertanyaan:</strong> Pernyataan manakah yang memiliki makna setara dengan kajian tersebut?</p><div class="opsi-item"><div>A. Jika abrasi ditekan di bawah 1 m/tahun, mangrove minimal 70%.</div></div><div class="opsi-item"><div>B. Jika mangrove kurang dari 70%, abrasi minimal 1 m/tahun.</div></div><div class="opsi-item"><div>C. Jika abrasi minimal 1 m/tahun, mangrove kurang dari 70%.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-1" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><div class="opsi-item"><div>A. Jika abrasi ditekan di bawah 1 m/tahun, mangrove minimal 70%.</div></div><div class="opsi-item"><div>B. Jika mangrove kurang dari 70%, abrasi minimal 1 m/tahun.</div></div><div class="opsi-item benar"><div>C. Jika abrasi minimal 1 m/tahun, mangrove kurang dari 70%.</div></div><p><strong>Pembahasan:</strong> <em>Jika laju abrasi pantai tidak dapat ditekan di bawah 1 meter per tahun (minimal 1 meter per tahun), kerapatan sabuk mangrove kurang dari 70%.</em> Balik letak sebab dan akibat, lalu ingkari keduanya—ingkaran dari minimal 70% (<code>≥ 70%</code>) adalah kurang dari 70% (<code>&lt; 70%</code>).</p><div class="card-soft"><p><strong>Jebakan:</strong> Memilih konvers (&quot;jika abrasi ditekan, mangrove terjaga&quot;) atau invers (&quot;jika mangrove kurang dari 70%, abrasi tidak dapat ditekan&quot;).</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Ubah &quot;Jika–Maka&quot; Menjadi Kalimat &quot;Atau&quot;</h3><p>Regulasi ekspor menetapkan: &quot;Jika koperasi ingin memasarkan kopi ke Uni Eropa, koperasi wajib menyertakan sertifikat geolokasi kebun.&quot;</p><p><strong>Pertanyaan:</strong> Bentuk pernyataan <em>atau</em> manakah yang memiliki nilai kebenaran sama dengan regulasi tersebut?</p><div class="opsi-item"><div>A. Koperasi ingin ekspor ke Uni Eropa atau wajib menyertakan sertifikat.</div></div><div class="opsi-item"><div>B. Koperasi tidak ingin ekspor ke Uni Eropa atau wajib menyertakan sertifikat.</div></div><div class="opsi-item"><div>C. Koperasi tidak ingin ekspor ke Uni Eropa dan tidak wajib menyertakan sertifikat.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-2" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><div class="opsi-item"><div>A. Koperasi ingin ekspor ke Uni Eropa atau wajib menyertakan sertifikat.</div></div><div class="opsi-item benar"><div>B. Koperasi tidak ingin ekspor ke Uni Eropa atau wajib menyertakan sertifikat.</div></div><div class="opsi-item"><div>C. Koperasi tidak ingin ekspor ke Uni Eropa dan tidak wajib menyertakan sertifikat.</div></div><p><strong>Pembahasan:</strong> <em>Koperasi tidak ingin memasarkan kopi ke Uni Eropa, atau koperasi wajib menyertakan sertifikat geolokasi kebun.</em> Ingkari bagian depan (<code>¬P</code>), ubah panah menjadi <strong>atau</strong> (<code>∨</code>), dan biarkan bagian belakang (<code>Q</code>) tetap utuh. Arah baliknya juga berlaku: kalimat <code>A atau B</code> setara dengan <code>Jika tidak A, maka B</code>.</p><div class="card-soft"><p><strong>Jebakan:</strong> Mempertahankan bagian depan tanpa kata <em>tidak</em> (&quot;ingin memasarkan atau wajib sertifikat&quot;), atau mengganti <em>atau</em> menjadi <em>dan</em>.</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Cara Membantah Kalimat &quot;Jika–Maka&quot;</h3><p>Sebuah iklan menulis: &quot;Jika seseorang mengonsumsi suplemen X dua kali sehari selama sebulan, kadar kolesterolnya pasti turun.&quot;</p><p><strong>Pertanyaan:</strong> Temuan nyata manakah yang mematahkan klaim iklan tersebut?</p><div class="opsi-item"><div>A. Seseorang mengonsumsi rutin sebulan, tetapi kolesterolnya tidak turun.</div></div><div class="opsi-item"><div>B. Jika seseorang mengonsumsi rutin sebulan, kolesterolnya tidak turun.</div></div><div class="opsi-item"><div>C. Seseorang tidak mengonsumsi suplemen X, dan kolesterolnya tidak turun.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-3" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><div class="opsi-item benar"><div>A. Seseorang mengonsumsi rutin sebulan, tetapi kolesterolnya tidak turun.</div></div><div class="opsi-item"><div>B. Jika seseorang mengonsumsi rutin sebulan, kolesterolnya tidak turun.</div></div><div class="opsi-item"><div>C. Seseorang tidak mengonsumsi suplemen X, dan kolesterolnya tidak turun.</div></div><p><strong>Pembahasan:</strong> <em>Seseorang mengonsumsi suplemen X dua kali sehari selama sebulan, tetapi kadar kolesterolnya tidak turun.</em> Kata <em>tetapi</em>, <em>meskipun</em>, atau <em>padahal</em> berfungsi sama seperti <strong>dan</strong> (<code>∧</code>). Syarat terpenuhi tetapi akibat gagal adalah satu-satunya bukti penyangkal aturan satu arah.</p><div class="card-soft"><p><strong>Jebakan:</strong> Memilih kondisi &quot;tidak mengonsumsi dan tidak turun&quot; (tidak membantah iklan), atau menambahkan kata <em>jika</em> lagi.</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Ingkaran Kalimat &quot;Dan&quot; &amp; Batas Angka</h3><p>Suatu ruang laboratorium dinyatakan memenuhi standar keamanan jika teknisi mengenakan sarung tangan tahan kimia dan suhu ruang tidak lebih dari 25°C.</p><p><strong>Pertanyaan:</strong> Kondisi manakah yang merupakan ingkaran dari syarat standar keamanan tersebut?</p><div class="opsi-item"><div>A. Tidak memakai sarung tangan dan suhu ruang lebih dari 25°C.</div></div><div class="opsi-item"><div>B. Tidak memakai sarung tangan atau suhu ruang lebih dari 25°C.</div></div><div class="opsi-item"><div>C. Tidak memakai sarung tangan atau suhu ruang kurang dari 25°C.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-4" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><div class="opsi-item"><div>A. Tidak memakai sarung tangan dan suhu ruang lebih dari 25°C.</div></div><div class="opsi-item benar"><div>B. Tidak memakai sarung tangan atau suhu ruang lebih dari 25°C.</div></div><div class="opsi-item"><div>C. Tidak memakai sarung tangan atau suhu ruang kurang dari 25°C.</div></div><p><strong>Pembahasan:</strong> <em>Teknisi tidak mengenakan sarung tangan tahan kimia, atau suhu ruang lebih dari 25°C.</em> Saat mengingkari <strong>dan</strong>, kata hubung berubah menjadi <strong>atau</strong>—cukup satu syarat gagal, standar sudah tidak terpenuhi. Selain itu, ingkaran dari <em>tidak lebih dari 25°C</em> (<code>≤ 25</code>) adalah <em>lebih dari 25°C</em> (<code>&gt; 25</code>); angka 25 tidak ikut masuk ke ingkarannya.</p><div class="card-soft"><p><strong>Jebakan:</strong> Membiarkan kata <em>dan</em> tetap utuh (seolah kedua kondisi harus salah bersamaan), atau mengubah <code>≤ 25</code> menjadi <code>&lt; 25</code>.</p></div></div></div><div class="var-panel" id="var-5"><h3>V5. Ingkaran Kalimat &quot;Atau&quot; &amp; Ingkaran Ganda</h3><p>Loket stasiun menerima pembayaran tiket apabila penumpang membawa kartu uang elektronik atau memiliki saldo dompet digital aktif.</p><p><strong>Pertanyaan:</strong> Dalam kondisi apa syarat pembayaran tersebut gagal total (ingkaran syarat)?</p><div class="opsi-item"><div>A. Tidak membawa kartu atau tidak memiliki saldo dompet digital.</div></div><div class="opsi-item"><div>B. Membawa kartu, tetapi tidak memiliki saldo dompet digital.</div></div><div class="opsi-item"><div>C. Tidak membawa kartu dan tidak memiliki saldo dompet digital.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-5" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-5"><div class="opsi-item"><div>A. Tidak membawa kartu atau tidak memiliki saldo dompet digital.</div></div><div class="opsi-item"><div>B. Membawa kartu, tetapi tidak memiliki saldo dompet digital.</div></div><div class="opsi-item benar"><div>C. Tidak membawa kartu dan tidak memiliki saldo dompet digital.</div></div><p><strong>Pembahasan:</strong> <em>Penumpang tidak membawa kartu uang elektronik dan tidak memiliki saldo dompet digital aktif.</em> Saat mengingkari <strong>atau</strong>, kedua bagian harus diingkari dan kata hubung berubah menjadi <strong>dan</strong>.</p><p><em>Catatan ingkaran ganda:</em> Bila muncul dua kata ingkaran sekaligus seperti &quot;tidak benar bahwa loket tidak buka&quot;, keduanya saling meniadakan sehingga artinya menjadi &quot;loket buka&quot; (<code>¬(¬P) ≡ P</code>).</p><div class="card-soft"><p><strong>Jebakan:</strong> Membiarkan kata <em>atau</em> tetap utuh, padahal gagal pada satu opsi saja belum menggagalkan pilihan terbuka <em>atau</em>.</p></div></div></div><div class="var-panel" id="var-6"><h3>V6. Kalimat Setara untuk &quot;Hanya Jika&quot; &amp; &quot;Tanpa&quot;</h3><p>Aturan beasiswa menyatakan: &quot;Mahasiswa diterima magang riset hanya jika skor kemampuan bahasa Inggrisnya minimal 550&quot; (bentuk lain yang sama artinya: &quot;Tanpa skor bahasa Inggris minimal 550, mahasiswa tidak mungkin diterima magang riset&quot;).</p><p><strong>Pertanyaan:</strong> Pernyataan <em>jika–maka</em> manakah yang setara dengan aturan tersebut?</p><div class="opsi-item"><div>A. Jika skor kurang dari 550, mahasiswa tidak diterima magang riset.</div></div><div class="opsi-item"><div>B. Jika skor minimal 550, mahasiswa pasti diterima magang riset.</div></div><div class="opsi-item"><div>C. Jika mahasiswa tidak diterima magang riset, skornya kurang dari 550.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-6" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-6"><div class="opsi-item benar"><div>A. Jika skor kurang dari 550, mahasiswa tidak diterima magang riset.</div></div><div class="opsi-item"><div>B. Jika skor minimal 550, mahasiswa pasti diterima magang riset.</div></div><div class="opsi-item"><div>C. Jika mahasiswa tidak diterima magang riset, skornya kurang dari 550.</div></div><p><strong>Pembahasan:</strong> <em>Jika skor bahasa Inggris mahasiswa kurang dari 550, ia pasti tidak diterima magang riset.</em> Pola <em>P hanya jika Q</em> dan <em>tanpa Q, tidak mungkin P</em> sama-sama berarti <code>P → Q</code> (<code>Diterima → Skor ≥ 550</code>). Setelah dibalik dan diingkari (<code>¬Q → ¬P</code>), hasilnya menjadi: <code>Skor &lt; 550 → Tidak diterima</code>.</p><div class="card-soft"><p><strong>Jebakan:</strong> Mengira <em>hanya jika</em> berarti &quot;jika skor ≥ 550, pasti diterima&quot;, sehingga saat dibalik arahnya ikut keliru.</p></div></div></div><div class="var-panel" id="var-7"><h3>V7. Kalimat Setara &amp; Bantahan Pola &quot;Kecuali&quot;</h3><p>Peraturan perpustakaan berbunyi: &quot;Ruang koleksi langka dikunci, kecuali kepala pustakawan berada di tempat.&quot;</p><p><strong>Pertanyaan:</strong> Fakta manakah yang membuktikan peraturan tersebut dilanggar?</p><div class="opsi-item"><div>A. Kepala pustakawan di tempat, tetapi ruang tetap dikunci.</div></div><div class="opsi-item"><div>B. Kepala pustakawan tidak di tempat, tetapi ruang tidak dikunci.</div></div><div class="opsi-item"><div>C. Jika kepala pustakawan tidak di tempat, ruang tidak dikunci.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-7" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-7"><div class="opsi-item"><div>A. Kepala pustakawan di tempat, tetapi ruang tetap dikunci.</div></div><div class="opsi-item benar"><div>B. Kepala pustakawan tidak di tempat, tetapi ruang tidak dikunci.</div></div><div class="opsi-item"><div>C. Jika kepala pustakawan tidak di tempat, ruang tidak dikunci.</div></div><p><strong>Pembahasan:</strong> Pola <em>Q, kecuali P</em> setara dengan <code>¬P → Q</code>: <em>&quot;Jika kepala pustakawan tidak berada di tempat, ruang koleksi langka dikunci.&quot;</em> Karena itu, peraturan dilanggar saat kepala pustakawan <strong>tidak berada di tempat</strong>, tetapi ruang koleksi langka <strong>tidak dikunci (terbuka)</strong> (<code>¬P ∧ ¬Q</code>).</p><div class="card-soft"><p><strong>Jebakan:</strong> Mengira peraturan dilanggar saat kepala pustakawan berada di tempat tetapi ruangan tetap dikunci (kondisi itu tetap sah).</p></div></div></div><div class="var-panel" id="var-8"><h3>V8. Kontraposisi untuk Syarat Ganda &quot;Dan&quot;</h3><p>Sebuah hipotesis astrobiologi menyatakan: &quot;Jika sebuah eksoplanet memiliki tekanan atmosfer memadai dan suhu rata-rata di atas titik beku, air cair dapat bertahan stabil di permukaannya.&quot;</p><p><strong>Pertanyaan:</strong> Jika pada suatu eksoplanet tidak ditemukan air cair stabil, apa simpulan yang pasti setara?</p><div class="opsi-item"><div>A. Tekanan tidak memadai atau suhu tidak di atas titik beku.</div></div><div class="opsi-item"><div>B. Tekanan tidak memadai dan suhu tidak di atas titik beku.</div></div><div class="opsi-item"><div>C. Tekanan memadai, tetapi suhu di bawah titik beku.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-8" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-8"><div class="opsi-item benar"><div>A. Tekanan tidak memadai atau suhu tidak di atas titik beku.</div></div><div class="opsi-item"><div>B. Tekanan tidak memadai dan suhu tidak di atas titik beku.</div></div><div class="opsi-item"><div>C. Tekanan memadai, tetapi suhu di bawah titik beku.</div></div><p><strong>Pembahasan:</strong> <em>Eksoplanet tersebut tidak memiliki tekanan atmosfer memadai atau suhu rata-ratanya tidak di atas titik beku (kurang dari atau sama dengan titik beku).</em> Saat membalik <code>(A ∧ B) → C</code>, ingkaran pada sisi <code>(A ∧ B)</code> wajib diubah dari <strong>dan</strong> menjadi <strong>atau</strong> (<code>¬A ∨ ¬B</code>).</p><div class="card-soft"><p><strong>Jebakan:</strong> Membiarkan kata <em>dan</em> tetap utuh (<code>¬A ∧ ¬B</code>), seolah kedua syarat pasti gagal bersamaan.</p></div></div></div><div class="var-panel" id="var-9"><h3>V9. Ingkaran Berlapis (&quot;Dan&quot; di Dalam &quot;Atau&quot;)</h3><p>Izin masuk ruang tangki kimia diberikan hanya apabila (kadar oksigen aman dan ventilasi aktif) atau teknisi mengenakan alat bantu pernapasan.</p><p><strong>Pertanyaan:</strong> Dalam kondisi apa izin masuk pasti tidak diberikan?</p><div class="opsi-item"><div>A. (Oksigen tidak aman dan ventilasi mati) dan tanpa alat bantu.</div></div><div class="opsi-item"><div>B. (Oksigen tidak aman atau ventilasi mati) atau tanpa alat bantu.</div></div><div class="opsi-item"><div>C. (Oksigen tidak aman atau ventilasi mati) dan tanpa alat bantu.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-9" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-9"><div class="opsi-item"><div>A. (Oksigen tidak aman dan ventilasi mati) dan tanpa alat bantu.</div></div><div class="opsi-item"><div>B. (Oksigen tidak aman atau ventilasi mati) atau tanpa alat bantu.</div></div><div class="opsi-item benar"><div>C. (Oksigen tidak aman atau ventilasi mati) dan tanpa alat bantu.</div></div><p><strong>Pembahasan:</strong> <em>(Kadar oksigen tidak aman atau ventilasi tidak aktif) dan teknisi tidak mengenakan alat bantu pernapasan.</em> Karena memakai syarat wajib <em>hanya apabila</em> (<code>Izin → ((O ∧ V) ∨ S)</code>), gagalnya seluruh syarat wajib memastikan izin tidak diberikan. Pecah ingkarannya dari luar ke dalam: <strong>atau</strong> utama berubah menjadi <strong>dan</strong>, sedangkan <strong>dan</strong> di dalam kurung berubah menjadi <strong>atau</strong>.</p><div class="card-soft"><p><strong>Jebakan:</strong> Mengubah semua kata hubung menjadi seragam (<em>dan</em> semua atau <em>atau</em> semua), atau menyamakan <em>hanya apabila</em> dengan <em>apabila</em> satu arah.</p></div></div></div><div class="var-panel" id="var-10"><h3>V10. Cara Membantah Syarat Dua Arah (Jika dan Hanya Jika)</h3><p>Sistem gerbang parkir menetapkan: &quot;Palang pintu terbuka jika dan hanya jika tiket telah dipindai.&quot;</p><p><strong>Pertanyaan:</strong> Kondisi lengkap manakah yang membuktikan sistem gerbang parkir melanggar aturan?</p><div class="opsi-item"><div>A. Palang tertutup jika dan hanya jika tiket belum dipindai.</div></div><div class="opsi-item"><div>B. (Palang terbuka dan tiket belum dipindai) atau (palang tertutup dan tiket sudah dipindai).</div></div><div class="opsi-item"><div>C. Palang terbuka dan tiket belum dipindai saja.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-10" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-10"><div class="opsi-item"><div>A. Palang tertutup jika dan hanya jika tiket belum dipindai.</div></div><div class="opsi-item benar"><div>B. (Palang terbuka dan tiket belum dipindai) atau (palang tertutup dan tiket sudah dipindai).</div></div><div class="opsi-item"><div>C. Palang terbuka dan tiket belum dipindai saja.</div></div><p><strong>Pembahasan:</strong> <em>(Palang pintu terbuka dan tiket belum dipindai) atau (palang pintu tertutup dan tiket telah dipindai).</em> Pelanggaran syarat dua arah terjadi kapan saja kedua sisi tidak kompak (<code>P ∧ ¬Q</code> atau <code>¬P ∧ Q</code>).</p><div class="card-soft"><p><strong>Jebakan:</strong> Hanya menyebut satu kasus pelanggaran (palang terbuka tanpa pindai) dan melupakan kebalikannya, atau mengingkari keduanya sekaligus (<code>¬P ↔ ¬Q</code>) yang justru setara.</p></div></div></div></div>
+<div class="card"><h2>Ringkasan Kontras Cepat</h2><p>1. <strong>Beda setara, bantahan, dan jebakan pada kalimat <code>&quot;Jika hujan, jalan basah&quot;</code>:</strong></p><ul><li><strong>Setara (Kontraposisi):</strong> <code>&quot;Jika jalan tidak basah, tidak hujan&quot;</code> (dibalik + diingkari keduanya).</li><li><strong>Setara (Bentuk <code>Atau</code>):</strong> <code>&quot;Tidak hujan atau jalan basah&quot;</code> (ingkari syarat depan + ubah jadi <code>atau</code>).</li><li><strong>Bantahan / Negasi:</strong> <code>&quot;Hujan, tetapi jalan tidak basah&quot;</code> (syarat terjadi, akibat gagal — tanpa kata <code>jika</code>).</li><li><strong>Jebakan Salah (Konvers / Invers):</strong> <code>&quot;Jika jalan basah, hujan&quot;</code> atau <code>&quot;Jika tidak hujan, jalan tidak basah&quot;</code> → Keduanya <strong>tidak setara</strong>.</li></ul><p>2. <strong>Beda ingkaran <code>&quot;Dan&quot;</code> vs. ingkaran <code>&quot;Atau&quot;</code> (kata hubung wajib dibalik):</strong></p><ul><li><strong>Ingkaran <code>&quot;Dan&quot;</code> (<code>A ∧ B</code>):</strong> Jadi <code>&quot;Tidak A atau tidak B&quot;</code> (cukup satu gagal sudah mematahkan).</li><li><strong>Ingkaran <code>&quot;Atau&quot;</code> (<code>A ∨ B</code>):</strong> Jadi <code>&quot;Tidak A dan tidak B&quot;</code> (keduanya harus gagal bersamaan).</li></ul><p>3. <strong>Ingkaran titik batas angka &amp; syarat dua arah:</strong></p><ul><li><strong>Tanda sama dengan ikut berpindah:</strong> Ingkaran <code>≥ 75</code> adalah <code>&lt; 75</code> (75 keluar); ingkaran <code>&gt; 75</code> adalah <code>≤ 75</code> (75 masuk).</li><li><strong>Bantahan <code>&quot;Jika dan hanya jika&quot;</code>:</strong> Terjadi saat kedua sisi tidak kompak (<code>P ∧ ¬Q</code> atau <code>¬P ∧ Q</code>); mengingkari keduanya sekaligus (<code>¬P ↔ ¬Q</code>) justru <strong>setara</strong>, bukan membantah.</li></ul></div>
+<h3>Uji Pemahaman (3 Soal)</h3><div class="card"><h3>Soal 1</h3><p>Regulasi taman nasional menetapkan bahwa pendaki dilarang membuka tenda di zona puncak, kecuali memiliki izin khusus dari balai taman dan membawa perlengkapan keselamatan lengkap. Sementara itu, tim SAR menyatakan bahwa jalur evakuasi barat baru ditutup jika kecepatan angin melampaui 40 km/jam.</p><p><strong>Manakah pernyataan berikut yang memiliki makna sama dengan kedua ketentuan di atas?</strong></p><div class="opsi-item"><div>A. Jika pendaki tidak memiliki izin khusus atau tidak membawa perlengkapan keselamatan lengkap, ia dilarang membuka tenda di zona puncak; selain itu, jika jalur evakuasi barat tidak ditutup, kecepatan angin tidak melebihi 40 km/jam.</div></div><div class="opsi-item"><div>B. Jika pendaki memiliki izin khusus dan membawa perlengkapan keselamatan lengkap, ia pasti diizinkan membuka tenda di zona puncak; selain itu, jika kecepatan angin kurang dari 40 km/jam, jalur evakuasi barat tidak ditutup.</div></div><div class="opsi-item"><div>C. Jika pendaki tidak memiliki izin khusus atau tidak membawa perlengkapan keselamatan lengkap, ia dilarang membuka tenda di zona puncak; selain itu, jika kecepatan angin tidak melebihi 40 km/jam, jalur evakuasi barat tidak ditutup.</div></div><div class="opsi-item"><div>D. Jika pendaki tidak memiliki izin khusus dan tidak membawa perlengkapan keselamatan lengkap, ia dilarang membuka tenda di zona puncak; selain itu, jika kecepatan angin kurang dari 40 km/jam, jalur evakuasi barat tidak ditutup.</div></div><div class="opsi-item"><div>E. Jika pendaki tidak memiliki izin khusus atau tidak membawa perlengkapan keselamatan lengkap, ia dilarang membuka tenda di zona puncak; selain itu, jika kecepatan angin melampaui 40 km/jam, jalur evakuasi barat pasti ditutup.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: C</strong></p><p>**Pembahasan (<em>Kecuali</em> Larangan + Ingkaran <em>Dan</em> + Syarat Wajib <em>Baru ... Jika</em> + Kontraposisi + Batas Angka):**</p><p>Kalimat pertama berpola <em>Dilarang, kecuali</em> (<code>I ∧ L</code>), yang setara dengan <code>¬(I ∧ L) → Dilarang</code>. Dengan ingkaran <em>dan</em>, bentuknya menjadi <code>(¬I ∨ ¬L) → Dilarang</code> (&quot;tidak memiliki izin khusus atau tidak membawa perlengkapan keselamatan lengkap → dilarang&quot;). Kalimat kedua berpola syarat wajib <code>Tutup → Angin &gt; 40</code>; kontraposisinya (<code>¬Q → ¬P</code>) adalah <code>Angin ≤ 40 → Tidak ditutup</code> (&quot;jika kecepatan angin tidak melebihi 40 km/jam, jalur evakuasi barat tidak ditutup&quot;).</p><ul><li><strong>Opsi A salah</strong> karena kalimat keduanya merupakan invers (<code>¬P → ¬Q</code>: <em>Tidak ditutup → Angin ≤ 40</em>), bukan kontraposisi—jalur tidak ditutup tidak otomatis memastikan angin <code>≤ 40 km/jam</code>.</li><li><strong>Opsi B salah</strong> karena lolos dari syarat <em>kecuali</em> belum tentu menjamin izin membuka tenda, serta mempersempit batas <code>≤ 40</code> menjadi <code>&lt; 40</code> (melewatkan kondisi tepat 40 km/jam).</li><li><strong>Opsi D salah</strong> karena gagal mengubah kata hubung <em>dan</em> menjadi <em>atau</em> saat mengingkari syarat pengecualian.</li><li><strong>Opsi E salah</strong> karena membentuk konvers (<code>Angin &gt; 40 → Ditutup</code>) yang tidak setara dengan syarat wajib <code>Ditutup → Angin &gt; 40</code>.</li></ul></div></div><div class="card"><h3>Soal 2</h3><p>Sebuah perguruan tinggi memberlakukan aturan perpanjangan beasiswa lanjutan: &quot;Beasiswa penuh mahasiswa diperpanjang apabila ia meraih IPS minimal 3,50 serta menyelesaikan tidak kurang dari 20 SKS tanpa nilai D atau E.&quot;</p><p>Seorang auditor akademik hendak membuktikan bahwa pihak kampus melanggar aturan tersebut dalam suatu kasus evaluasi beasiswa. <strong>Temuan fakta manakah yang pasti mematahkan kepatuhan terhadap aturan tersebut?</strong></p><div class="opsi-item"><div>A. Mahasiswa meraih IPS 3,45 dan menyelesaikan 20 SKS tanpa nilai D atau E, dan beasiswanya tidak diperpanjang.</div></div><div class="opsi-item"><div>B. Mahasiswa meraih IPS 3,50 dan menyelesaikan 20 SKS dengan satu nilai D, tetapi beasiswanya tetap diperpanjang.</div></div><div class="opsi-item"><div>C. Mahasiswa meraih IPS 3,70 dan menyelesaikan 24 SKS tanpa nilai D atau E, dan beasiswanya diperpanjang.</div></div><div class="opsi-item"><div>D. Mahasiswa meraih IPS 3,50 dan menyelesaikan 20 SKS tanpa nilai D atau E, tetapi perpanjangan beasiswanya ditolak kampus.</div></div><div class="opsi-item"><div>E. Mahasiswa meraih IPS 3,20 dan menyelesaikan 20 SKS tanpa nilai D atau E, tetapi beasiswanya tetap diperpanjang lewat jalur khusus.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: D</strong></p><p>**Pembahasan (Bantahan Implikasi <code>P ∧ ¬Q</code> + Syarat Cukup Terbalik <em>Apabila</em> + Batas Angka Tepat):**</p><p>Aturan di atas berpola syarat cukup terbalik: <code>(IPS ≥ 3,50 ∧ SKS ≥ 20 ∧ Tanpa D/E) → Diperpanjang</code>. Bukti pelanggaran aturan satu arah <code>P → Q</code> hanya satu: seluruh syarat <code>P</code> terpenuhi, tetapi akibat <code>Q</code> gagal (<code>P ∧ ¬Q</code>). Pada opsi D, IPS 3,50 memenuhi minimal 3,50 dan 20 SKS memenuhi tidak kurang dari 20, tanpa nilai D atau E—seluruh syarat <code>P</code> lengkap, namun perpanjangan beasiswanya ditolak kampus.</p><ul><li><strong>Opsi A salah</strong> karena syarat IPS gagal (<code>3,45 &lt; 3,50</code>), sehingga tidak memperpanjang beasiswa tidak melanggar aturan.</li><li><strong>Opsi B salah</strong> karena ada satu nilai D sehingga syarat <code>P</code> tidak terpenuhi; pada aturan satu arah <em>apabila</em>, tetap memperpanjang beasiswa saat syarat gagal tidak melanggar ketentuan.</li><li><strong>Opsi C salah</strong> karena syarat dan akibat sama-sama terpenuhi, yang justru mematuhi aturan.</li><li><strong>Opsi E salah</strong> karena syarat <code>P</code> gagal (IPS 3,20); pada aturan satu arah, memberi perpanjangan lewat jalur khusus tidak melanggar ketentuan tersebut.</li></ul></div></div><div class="card"><h3>Soal 3</h3><p>Di sebuah fasilitas pengolahan air, alarm darurat berbunyi jika dan hanya jika (kekeruhan air melebihi 5 NTU dan kadar klorin kurang dari 0,5 mg/L) atau tekanan pipa utama turun di bawah 2 bar.</p><p>Teknisi ingin mencatat kondisi lengkap ketika alarm darurat pasti tidak berbunyi sesuai ketentuan fasilitas tersebut. <strong>Kondisi manakah yang pasti sesuai dengan keadaan alarm darurat tidak berbunyi?</strong></p><div class="opsi-item"><div>A. (Kekeruhan air tidak melebihi 5 NTU atau kadar klorin minimal 0,5 mg/L) dan tekanan pipa utama minimal 2 bar.</div></div><div class="opsi-item"><div>B. (Kekeruhan air kurang dari 5 NTU atau kadar klorin lebih dari 0,5 mg/L) dan tekanan pipa utama lebih dari 2 bar.</div></div><div class="opsi-item"><div>C. (Kekeruhan air tidak melebihi 5 NTU dan kadar klorin minimal 0,5 mg/L) dan tekanan pipa utama minimal 2 bar.</div></div><div class="opsi-item"><div>D. (Kekeruhan air tidak melebihi 5 NTU atau kadar klorin minimal 0,5 mg/L) atau tekanan pipa utama minimal 2 bar.</div></div><div class="opsi-item"><div>E. (Kekeruhan air melebihi 5 NTU atau kadar klorin minimal 0,5 mg/L) dan tekanan pipa utama minimal 2 bar.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: A</strong></p><p><strong>Pembahasan (Syarat Dua Arah + Ingkaran Berlapis + Batas Angka Tepat):</strong></p><p>Karena aturannya <em>jika dan hanya jika</em>, kondisi <code>¬Alarm</code> setara langsung dengan ingkaran sisi syarat: <code>¬[(Kekeruhan &gt; 5 ∧ Klorin &lt; 0,5) ∨ Tekanan &lt; 2]</code>. Pecah secara bertahap dari luar ke dalam:</p><p>1. Ubah <strong>atau</strong> utama menjadi <strong>dan</strong>: <code>¬(Kekeruhan &gt; 5 ∧ Klorin &lt; 0,5) ∧ ¬(Tekanan &lt; 2)</code>.</p><p>2. Ubah <strong>dan</strong> di dalam kurung menjadi <strong>atau</strong> serta balik tiap batas angkanya secara tepat: <code>(Kekeruhan ≤ 5 ∨ Klorin ≥ 0,5) ∧ Tekanan ≥ 2</code>.</p><p>Hasilnya: <em>(kekeruhan air tidak melebihi 5 NTU atau kadar klorin minimal 0,5 mg/L) dan tekanan pipa utama minimal 2 bar.</em></p><ul><li><strong>Opsi B salah</strong> karena menggeser ketiga batas angka tepat (<code>≤ 5</code> menjadi <code>&lt; 5</code>, <code>≥ 0,5</code> menjadi <code>&gt; 0,5</code>, dan <code>≥ 2</code> menjadi <code>&gt; 2</code>).</li><li><strong>Opsi C salah</strong> karena gagal mengubah kata <em>dan</em> di dalam kurung menjadi <em>atau</em>.</li><li><strong>Opsi D salah</strong> karena gagal mengubah kata <em>atau</em> utama menjadi <em>dan</em>.</li><li><strong>Opsi E salah</strong> karena lupa mengingkari pernyataan pertama (kekeruhan air melebihi 5 NTU).</li></ul></div></div>
+    </div>
+    <div class="footer">content/pu/pu-02-02.json &middot; 2026-12-25 10:05 WIB</div>
+  </main>
+  
+<script>
+  (function () {
+    const scales = [0.85, 0.92, 1, 1.1, 1.2, 1.32];
+    let idx = 2;
+    const root = document.documentElement;
+    const pct = document.getElementById('font-pct');
+    function applyScale() {
+      const s = scales[idx];
+      root.style.setProperty('--font-scale', String(s));
+      if (pct) pct.textContent = Math.round(s * 100) + '%';
+    }
+    const btnDec = document.getElementById('font-dec');
+    const btnReset = document.getElementById('font-reset');
+    const btnInc = document.getElementById('font-inc');
+    if (btnDec) btnDec.addEventListener('click', () => { if (idx > 0) { idx--; applyScale(); } });
+    if (btnReset) btnReset.addEventListener('click', () => { idx = 2; applyScale(); });
+    if (btnInc) btnInc.addEventListener('click', () => { if (idx < scales.length - 1) { idx++; applyScale(); } });
+
+    // Tab variasi
+    const pills = document.querySelectorAll('.var-pill[data-target]');
+    const panels = document.querySelectorAll('.var-panel');
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const target = pill.getAttribute('data-target');
+        pills.forEach((p) => p.classList.toggle('active', p === pill));
+        panels.forEach((pn) => pn.classList.toggle('active', pn.id === target));
+      });
+    });
+
+    // Toggle pembahasan tersembunyi default
+    document.querySelectorAll('.btn-toggle[data-reveal]').forEach((btn) => {
+      const labelClosed = btn.getAttribute('data-label-closed') || 'Lihat Jawaban & Bedah Pola';
+      const labelOpen = btn.getAttribute('data-label-open') || 'Sembunyikan Pembahasan';
+      btn.addEventListener('click', () => {
+        const box = document.getElementById(btn.getAttribute('data-reveal'));
+        if (!box) return;
+        const isOpen = box.classList.toggle('open');
+        btn.textContent = isOpen ? labelOpen : labelClosed;
+      });
+    });
+
+    // Filter index
+    document.querySelectorAll('.filter-chip[data-subtes]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const sub = chip.getAttribute('data-subtes');
+        document.querySelectorAll('.filter-chip').forEach((c) => c.classList.toggle('active', c === chip));
+        document.querySelectorAll('.index-link[data-subtes]').forEach((link) => {
+          link.style.display = (sub === 'ALL' || link.getAttribute('data-subtes') === sub) ? 'block' : 'none';
+        });
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

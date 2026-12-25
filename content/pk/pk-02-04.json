@@ -1,0 +1,246 @@
+{
+  "kode_subbab": "pk-02-04",
+  "subtes": "Subtes 4: Pengetahuan Kuantitatif (PK)",
+  "bab": "Bab 2: Fungsi dan Barisan",
+  "judul_subbab": "Barisan dan Deret Aritmetika & Geometri",
+  "klasifikasi_materi": "INTI",
+  "indikator_klasifikasi_web": "Inti (Prioritas Utama UTBK)",
+  "zona_1_peta_taktis": {
+    "estimasi_menit_baca": 8,
+    "frekuensi_utbk": "Sangat Tinggi",
+    "exam_hook": {
+      "pertanyaan_pemantik": "Diketahui jumlah $n$ suku pertama suatu deret adalah $S_n = 2n^2 + 3n + 1$. Berapakah nilai suku pertama ($U_1$) barisan tersebut?",
+      "opsi_cepat": [
+        "5",
+        "6"
+      ],
+      "jawaban_benar_index": 1,
+      "penjelasan_kilat": "Suku pertama wajib dicari lewat $U_1 = S_1 = 2(1)^2 + 3(1) + 1 = 6$. Rumus cepat $U_n = 4n + 1$ baru berlaku mulai $n \\ge 2$ karena ada konstanta $+1$ yang menggeser suku awal."
+    },
+    "konsep_inti_markdown": "- **Aritmetika (beda $b$ tetap):** $U_n = a + (n-1)b$ dan $S_n = \\frac{n}{2}(a + U_n) = \\frac{n}{2}(2a + (n-1)b)$.\n- **Geometri (rasio $r$ tetap):** $U_n = ar^{n-1}$ dan $S_n = \\frac{a(r^n - 1)}{r - 1}$ untuk $r \\neq 1$.\n- **Hubungan Umum:** $U_n = S_n - S_{n-1}$ (untuk $n \\ge 2$) dan $U_1 = S_1$.\n- **Deret Geometri Tak Hingga ($-1 < r < 1$):** $S_{\\infty} = \\frac{a}{1 - r}$.",
+    "radar_jebakan_utbk": [
+      "Langsung memakai rumus cepat $U_n = 2pn + (q - p)$ untuk mencari $U_1$ padahal $S_n = pn^2 + qn + c$ punya konstanta $c \\neq 0$. Ingat, $U_1$ selalu sama dengan $S_1$.",
+      "Lupa mengecek syarat deret tak hingga ($-1 < r < 1$) atau salah memakai rasio $r$—padahal untuk suku ganjil atau genap saja, rasionya adalah $r^2$."
+    ],
+    "stimulus_utama_bersama": null,
+    "visual": null,
+    "detail_materi_lengkap": {
+      "judul_blok": "Katalog Rumus & Sifat Barisan dan Deret Aritmetika-Geometri",
+      "subjudul_ringkas": "Kumpulan sifat cepat, syarat batas, trik hasil kali, deret tak hingga, dan pola rekurensi yang sering muncul di UTBK.",
+      "mode_tampilan": "katalog_rumus_sifat",
+      "label_kolom": {
+        "kolom_1": "Sifat / Rumus & Syarat",
+        "kolom_2": "Contoh Hitung Mini",
+        "kolom_3": "Jebakan / Trik Cepat"
+      },
+      "kelompok": [
+        {
+          "nama_kelompok": "Sifat & Rumus Cepat Barisan Aritmetika",
+          "ringkasan_kelompok": "Cara cepat baca rumus $S_n$ kuadrat, cari beda antarsuku, suku tengah, dan sisipan.",
+          "buka_default": true,
+          "butir": [
+            {
+              "judul_poin": "Cari $U_n$ Langsung dari Rumus Kuadrat $S_n$",
+              "penjelasan_singkat": "Jika $S_n = An^2 + Bn$ tanpa konstanta, barisannya pasti aritmetika dengan beda $b = 2A$ dan rumus $U_n = 2An + (B - A)$.",
+              "contoh_penerapan": "Diketahui $S_n = 3n^2 - 2n$. Langsung dapat beda **$b = 2(3) = 6$** dan **$U_4 = 6(4) - 5 = 19$**.",
+              "jebakan_atau_catatan": "Kalau $S_n$ punya konstanta $C \\neq 0$, rumus cepat ini tidak berlaku untuk $U_1$. Hitung $U_1 = S_1$ secara manual.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Selisih Antarsuku dan Suku Tengah Aritmetika",
+              "penjelasan_singkat": "Beda bisa dicari dari dua suku mana saja: $b = \\frac{U_p - U_q}{p - q}$. Untuk jumlah suku $n$ ganjil, suku tengahnya adalah rata-rata ujung: $U_t = \\frac{U_1 + U_n}{2}$.",
+              "contoh_penerapan": "Jika $U_3 = 10$ dan $U_7 = 26$, maka **$b = \\frac{26-10}{7-3} = 4$** dan suku tengahnya **$U_5 = \\frac{10+26}{2} = 18$**.",
+              "jebakan_atau_catatan": "Suku tengah $U_t$ hanya ada kalau banyak suku $n$ ganjil, tepat di posisi $t = \\frac{n+1}{2}$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Sisipan Bilangan pada Barisan Aritmetika",
+              "penjelasan_singkat": "Menyisipkan $k$ bilangan di antara dua suku berurutan mengubah beda menjadi $b' = \\frac{b}{k + 1}$ dengan total suku baru $n' = n + (n-1)k$.",
+              "contoh_penerapan": "Di antara $4$ dan $28$ ($b = 24$) disisipkan $3$ bilangan, maka beda barunya **$b' = \\frac{24}{3+1} = 6$**.",
+              "jebakan_atau_catatan": "Pembaginya selalu $k + 1$, bukan $k$. Banyak siswa keliru langsung membagi beda lama dengan $k$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Pemisalan Simetris Tiga Suku Aritmetika",
+              "penjelasan_singkat": "Kalau jumlah tiga suku aritmetika diketahui, misalkan sebagai $a - b, a, a + b$. Saat dijumlahkan, variabel $b$ langsung habis.",
+              "contoh_penerapan": "Tiga bilangan aritmetika berjumlah $24$. Dari $3a = 24$, kamu langsung dapat suku tengah **$a = 8$**.",
+              "jebakan_atau_catatan": "Jangan pakai $a, a+b, a+2b$ saat jumlahnya diketahui karena malah bikin persamaan dua variabel yang ribet.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Sifat & Hasil Kali Barisan Geometri",
+          "ringkasan_kelompok": "Cari rasio antarsuku, trik cepat perkalian suku, sisipan geometri, dan perubahan dari aritmetika.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Rasio Antarsuku dan Suku Tengah Geometri",
+              "penjelasan_singkat": "Rasio memenuhi $r^{p-q} = \\frac{U_p}{U_q}$. Jika banyak suku $n$ ganjil, kuadrat suku tengah sama dengan hasil kali ujung: $U_t^2 = U_1 \\cdot U_n$.",
+              "contoh_penerapan": "Diketahui $U_2 = 6$ dan $U_5 = 48$. Maka $r^3 = \\frac{48}{6} = 8$, sehingga rasionya **$r = 2$**.",
+              "jebakan_atau_catatan": "Hati-hati jika pangkat $p - q$ genap: nilai $r$ bisa positif atau negatif, kecuali soal menegaskan semua suku positif.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Simetri Hasil Kali Suku Barisan Geometri",
+              "penjelasan_singkat": "Hasil kali pasangan suku yang berjarak sama dari ujung selalu sama: $U_1 \\cdot U_n = U_2 \\cdot U_{n-1} = U_t^2$.",
+              "contoh_penerapan": "Pada $5$ suku geometri dengan $U_3 = 4$, hasil kali kelima sukunya langsung **$U_3^5 = 4^5 = 1024$**.",
+              "jebakan_atau_catatan": "Tidak perlu cari $a$ dan $r$ satu per satu. Cukup pasangkan suku ujungnya atau pangkatkan suku tengahnya.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Sisipan Bilangan pada Barisan Geometri",
+              "penjelasan_singkat": "Menyisipkan $k$ bilangan di antara dua suku berurutan mengubah rasio lama $r$ menjadi $r' = \\sqrt[k+1]{r}$.",
+              "contoh_penerapan": "Di antara $2$ dan $162$ ($r = 81$) disisipkan $3$ bilangan positif, maka rasio barunya **$r' = \\sqrt[3+1]{81} = 3$**.",
+              "jebakan_atau_catatan": "Jika $k + 1$ genap dan rasio lama positif, $r'$ juga bisa bernilai negatif bila soal tidak membatasi sukunya harus positif.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Ubah Tiga Suku Aritmetika Jadi Geometri",
+              "penjelasan_singkat": "Mulai dengan pemisalan $a-b, a, a+b$, ubah suku sesuai soal, lalu masukkan ke syarat geometri $U_2^2 = U_1 \\cdot U_3$.",
+              "contoh_penerapan": "Suku $4-b, 4, 4+b$ jika suku ketiga ditambah $2$ menjadi geometri, maka **$4^2 = (4-b)(6+b)$**, menghasilkan **$b = 2$** atau **$b = -4$**.",
+              "jebakan_atau_catatan": "Pastikan nilai $b$ tidak menghasilkan barisan yang semua sukunya sama ($r = 1$) jika soal mensyaratkan bilangan berbeda.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Deret Tak Hingga & Pola Rekurensi",
+          "ringkasan_kelompok": "Syarat deret tak hingga punya jumlah, trik suku ganjil-genap, dan pola berulang pada rekurensi.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Syarat Konvergen & Suku Ganjil-Genap Tak Hingga",
+              "penjelasan_singkat": "Deret punya jumlah tetap (konvergen) jika $-1 < r < 1$. Jumlah suku ganjil $S_{\\text{ganjil}} = \\frac{a}{1 - r^2}$ dan rasio $r = \\frac{S_{\\text{genap}}}{S_{\\text{ganjil}}}$.",
+              "contoh_penerapan": "Jika jumlah suku ganjil $12$ dan suku genap $4$, langsung dapat **$r = \\frac{4}{12} = \\frac{1}{3}$** dan **$S_{\\infty} = 16$**.",
+              "jebakan_atau_catatan": "Jika $|r| \\ge 1$ (termasuk $r = 1$ dan $r = -1$), deret tidak punya jumlah tetap (divergen). Selalu cek rentang $-1 < r < 1$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Pola Rekurensi Maju dan Mundur",
+              "penjelasan_singkat": "Pada aturan seperti $a_{n+1} = f(a_n, a_{n-1})$, substitusikan nilai $n$ secara berurutan untuk mencari suku berikutnya atau mundur ke suku awal.",
+              "contoh_penerapan": "Jika $a_{n+2} = 2a_{n+1} - a_n$ dengan $a_1 = 3$ dan $a_2 = 5$, maka **$a_3 = 7$** dan **$a_4 = 9$**.",
+              "jebakan_atau_catatan": "Cek indeks mulainya ($a_0$ atau $a_1$) sebelum memasukkan nilai $n$ agar urutan hitungmu tidak meleset satu langkah.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Pola Berulang (Siklik) pada Barisan Rekurensi",
+              "penjelasan_singkat": "Hitung beberapa suku awal sampai angkanya mulai berulang. Untuk suku besar, bagi nomor suku dengan panjang siklus $P$ lalu ambil sisanya.",
+              "contoh_penerapan": "Jika pola berulang tiap $4$ suku ($2, 5, 3, -2$), karena $2026$ dibagi $4$ bersisa $2$, maka **$a_{2026} = a_2 = 5$**.",
+              "jebakan_atau_catatan": "Kalau sisa pembagiannya $0$, nilainya sama dengan suku terakhir siklus ($a_P$), bukan $a_0$.",
+              "visual": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zona_2_variasi_inti": [
+    {
+      "nomor_variasi": 1,
+      "nama_variasi": "Hubungan Suku ke-n (U_n) dan Jumlah n Suku Pertama (S_n) pada Barisan Aritmetika",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Jumlah $n$ suku pertama suatu deret aritmetika dinyatakan dengan $S_n = 3n^2 - 4n$. Tentukan nilai dari $U_5 + U_7$.",
+      "bedah_pola_markdown": "**1. Jalur Konsep Dasar**\nGunakan hubungan dasar $U_n = S_n - S_{n-1}$ untuk mencari tiap suku. Untuk $U_5$, hitung $S_5 = 3(5)^2 - 4(5) = 55$ dan $S_4 = 3(4)^2 - 4(4) = 32$, sehingga $U_5 = 55 - 32 = 23$. Lakukan hal sama untuk $U_7$: $S_7 = 3(7)^2 - 4(7) = 119$ dan $S_6 = 3(6)^2 - 4(6) = 84$, maka $U_7 = 119 - 84 = 35$. Jumlahnya adalah $U_5 + U_7 = 23 + 35 = 58$.\n\n**2. Jalur Taktis UTBK**\nLihat bentuk $S_n = 3n^2 - 4n$: karena tidak ada konstanta, langsung ubah ke rumus suku ke-$n$ memakai $U_n = 2pn + (q - p)$. Didapat $U_n = 6n - 7$. Tidak perlu hitung $U_5$ dan $U_7$ terpisah—pada aritmetika, $U_5 + U_7$ selalu sama dengan $2U_6$. Masukkan $n = 6$: $2(6(6) - 7) = 2(29) = 58$. Selesai dalam hitungan detik.",
+      "kunci_pembeda": "Jika $S_n = pn^2 + qn$ tanpa konstanta, ubah langsung ke $U_n = 2pn + (q - p)$ supaya tidak perlu menghitung $S_n - S_{n-1}$ berulang kali.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 2,
+      "nama_variasi": "Sifat Suku Tengah dan Sisipan pada Barisan Aritmetika maupun Geometri",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Di antara bilangan $4$ dan $256$ disisipkan $5$ bilangan sehingga membentuk barisan geometri dengan rasio positif. Tentukan nilai suku tengah barisan baru tersebut.",
+      "bedah_pola_markdown": "**1. Jalur Konsep Dasar**\nMenyisipkan $k = 5$ bilangan di antara $a = 4$ dan $U_n = 256$ membuat total sukunya menjadi $n = 5 + 2 = 7$. Cari dulu rasio barunya: $r' = \\sqrt[5+1]{\\frac{256}{4}} = \\sqrt[6]{64} = 2$. Karena total sukunya $7$ (ganjil), suku tengah ada di urutan ke-$\\frac{7+1}{2} = 4$. Maka $U_4 = 4 \\times 2^{4-1} = 4 \\times 8 = 32$.\n\n**2. Jalur Taktis UTBK**\nSelama banyak sukunya ganjil (jumlah sisipan $k$ ganjil), menyisipkan bilangan sebanyak apa pun tidak akan mengubah suku tengahnya! Jadi, kamu tidak perlu menghitung rasio baru. Langsung pakai rumus suku tengah geometri $U_t = \\sqrt{a \\times U_{\\text{akhir}}}$. Hitung $U_t = \\sqrt{4 \\times 256} = 2 \\times 16 = 32$. Untuk aritmetika, cukup pakai rata-ratanya: $U_t = \\frac{a + U_{\\text{akhir}}}{2}$.",
+      "kunci_pembeda": "Selama total suku ganjil, sisipan tidak mengubah nilai suku tengah ($U_t = \\frac{a+U_n}{2}$ untuk aritmetika, $U_t = \\sqrt{a \\cdot U_n}$ untuk geometri).",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 3,
+      "nama_variasi": "Tiga Bilangan Membentuk Barisan Aritmetika, Jika Diubah Sukunya Membentuk Barisan Geometri (dan Sebaliknya)",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Tiga bilangan membentuk barisan aritmetika dengan jumlah $18$. Jika suku ketiga ditambah $3$, ketiga bilangan tersebut membentuk barisan geometri. Tentukan rasio barisan geometri yang mungkin.",
+      "bedah_pola_markdown": "**1. Jalur Konsep Dasar**\nMisalkan tiga suku aritmetika itu $a - b, a, a + b$. Karena jumlahnya $18$, kita dapat $3a = 18 \\implies a = 6$. Barisannya menjadi $6 - b, 6, 6 + b$. Setelah suku ketiga ditambah $3$, barisan geometrinya adalah $6 - b, 6, 9 + b$. Pakai syarat geometri $U_2^2 = U_1 \\cdot U_3$: $36 = (6 - b)(9 + b) \\iff b^2 + 3b - 18 = 0 \\iff (b + 6)(b - 3) = 0$. Jika $b = 3$, barisannya $3, 6, 12$ ($r = 2$). Jika $b = -6$, barisannya $12, 6, 3$ ($r = \\frac{1}{2}$).\n\n**2. Jalur Taktis UTBK**\nBegitu melihat jumlah $3$ suku aritmetika $= 18$, langsung kunci suku tengahnya $a = \\frac{18}{3} = 6$. Setelah masuk ke bentuk $(6 - b)(9 + b) = 36$, coba pasangan faktor $36$ yang selisih faktornya cocok dengan $(9 + b) - (6 - b)$ atau cek cepat $3 \\times 12 = 36$. Kamu langsung dapat dua kemungkinan barisan: $3, 6, 12$ ($r = 2$) dan $12, 6, 3$ ($r = \\frac{1}{2}$).",
+      "kunci_pembeda": "Kunci suku tengah aritmetika lewat $a = \\frac{S_3}{3}$ dengan pemisalan $a-b, a, a+b$, lalu masukkan ke syarat geometri $U_2^2 = U_1 \\cdot U_3$.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 4,
+      "nama_variasi": "Rasio, Suku ke-n, dan Hasil Kali Suku-suku pada Barisan Geometri",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Diketahui barisan geometri positif dengan $U_2 = \\frac{3}{2}$ dan $U_6 = 24$. Tentukan hasil kali lima suku pertama barisan tersebut ($U_1 \\times U_2 \\times U_3 \\times U_4 \\times U_5$).",
+      "bedah_pola_markdown": "**1. Jalur Konsep Dasar**\nBandingkan kedua suku untuk mencari rasio: $\\frac{U_6}{U_2} = r^4 = \\frac{24}{3/2} = 16$. Karena semua sukunya positif, didapat $r = 2$. Dari $U_2 = ar = \\frac{3}{2}$, kita peroleh $a = \\frac{3}{4}$. Jadi, lima suku pertamanya adalah $\\frac{3}{4}, \\frac{3}{2}, 3, 6, 12$. Jika dikalikan semua: $\\frac{3}{4} \\times \\frac{3}{2} \\times 3 \\times 6 \\times 12 = \\frac{9}{8} \\times 216 = 9 \\times 27 = 243$.\n\n**2. Jalur Taktis UTBK**\nJangan repot-repot mencari $U_1$ dan mengalikan pecahan satu per satu! Pada barisan geometri, berlaku sifat simetri $U_1 \\cdot U_5 = U_2 \\cdot U_4 = U_3^2$, sehingga hasil kali $5$ suku pertama selalu sama dengan $(U_3)^5$. Dari $r = \\sqrt[4]{16} = 2$, langsung cari suku tengahnya: $U_3 = U_2 \\cdot r = \\frac{3}{2} \\times 2 = 3$. Maka hasil kalinya adalah $3^5 = 243$.",
+      "kunci_pembeda": "Hasil kali $n$ suku pertama barisan geometri (dengan $n$ ganjil) selalu sama dengan pangkat $n$ dari suku tengahnya: $P_n = (U_{\\text{tengah}})^n$.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 5,
+      "nama_variasi": "Deret Geometri Tak Hingga Konvergen (|r| < 1, Jumlah Suku Ganjil vs Suku Genap)",
+      "kategori_variasi": "Pengayaan",
+      "stimulus_mini": "Jumlah suatu deret geometri tak hingga konvergen adalah $18$, sedangkan jumlah suku-suku bernomor ganjilnya adalah $12$. Tentukan suku pertama ($a$) dan rasio ($r$) deret tersebut.",
+      "bedah_pola_markdown": "**1. Jalur Konsep Dasar**\nDiketahui $S_{\\infty} = \\frac{a}{1 - r} = 18$. Suku-suku bernomor ganjil ($U_1 + U_3 + U_5 + \\dots$) punya suku awal $a$ dan rasio $r^2$, sehingga $S_{\\text{ganjil}} = \\frac{a}{1 - r^2} = 12$. Pecah penyebutnya menjadi $\\frac{a}{(1 - r)(1 + r)} = 12$. Karena $\\frac{a}{1 - r} = 18$, persamaannya berubah menjadi $\\frac{18}{1 + r} = 12 \\iff 1 + r = \\frac{3}{2}$, sehingga $r = \\frac{1}{2}$. Masukkan ke rumus awal: $a = 18\\left(1 - \\frac{1}{2}\\right) = 9$.\n\n**2. Jalur Taktis UTBK**\nGunakan dua rumus cepat ini: $S_{\\infty} = S_{\\text{ganjil}} + S_{\\text{genap}}$ dan $r = \\frac{S_{\\text{genap}}}{S_{\\text{ganjil}}}$. Karena $S_{\\infty} = 18$ dan $S_{\\text{ganjil}} = 12$, otomatis $S_{\\text{genap}} = 18 - 12 = 6$. Tanpa perlu aljabar panjang, langsung dapat $r = \\frac{6}{12} = \\frac{1}{2}$ dan $a = 18\\left(1 - \\frac{1}{2}\\right) = 9$.",
+      "kunci_pembeda": "Pada deret geometri tak hingga konvergen, rasio $r$ selalu sama dengan perbandingan jumlah suku genap dibagi jumlah suku ganjil ($r = \\frac{S_{\\text{genap}}}{S_{\\text{ganjil}}}$).",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 6,
+      "nama_variasi": "Barisan Rekurensi Sederhana (Mencari Suku Awal a_4, a_5 atau Pola Siklik Berulang)",
+      "kategori_variasi": "Pengayaan",
+      "stimulus_mini": "Barisan bilangan $a_1, a_2, a_3, \\dots$ memenuhi aturan $a_{n+2} = 2a_{n+1} - a_n$ untuk setiap bilangan asli $n$. Jika $a_1 = 3$ dan $a_4 = 15$, tentukan nilai $a_6$.",
+      "bedah_pola_markdown": "**1. Jalur Konsep Dasar**\nMasukkan nilai $n$ satu per satu. Untuk $n = 1$: $a_3 = 2a_2 - a_1 = 2a_2 - 3$. Untuk $n = 2$: $a_4 = 2a_3 - a_2$. Ganti $a_3$ dan $a_4 = 15$, sehingga $15 = 2(2a_2 - 3) - a_2 \\iff 15 = 3a_2 - 6 \\iff a_2 = 7$. Dari sini kita peroleh $a_3 = 2(7) - 3 = 11$. Lanjutkan maju: $a_5 = 2(15) - 11 = 19$ dan $a_6 = 2(19) - 15 = 23$.\n\n**2. Jalur Taktis UTBK**\nCoba pindahkan salah satu $a_{n+1}$ ke ruas kiri: $a_{n+2} - a_{n+1} = a_{n+1} - a_n$. Selisih dua suku berurutan selalu sama—artinya ini cuma **barisan aritmetika** yang menyamar! Dari $a_1 = 3$ dan $a_4 = 15$, langsung hitung beda $b = \\frac{15 - 3}{4 - 1} = 4$. Maka $a_6 = a_4 + 2b = 15 + 2(4) = 23$.",
+      "kunci_pembeda": "Cek bentuk penyamaran rekurensi: $a_{n+2} - a_{n+1} = a_{n+1} - a_n$ adalah barisan aritmetika, sedangkan $a_{n+2} = a_{n+1} - a_n$ selalu berulang tiap $6$ suku.",
+      "visual": null
+    }
+  ],
+  "zona_3_uji_pemahaman": [
+    {
+      "nomor_soal": 1,
+      "menguji_variasi_ke": [
+        1,
+        2
+      ],
+      "tipe_soal_utbk": "Pernyataan 1-2-3-4",
+      "pertanyaan_markdown": "Jumlah $n$ suku pertama suatu deret aritmetika dinyatakan dengan $S_n = 2n^2 + 5n$. Berdasarkan informasi tersebut, manakah pernyataan berikut yang bernilai benar?\n\n(1) Suku pertama barisan tersebut adalah $7$.\n(2) Beda antarsuku yang berdekatan adalah $2$.\n(3) Suku ke-$10$ barisan tersebut adalah $43$.\n(4) Jika di antara dua suku berurutan disisipkan $3$ bilangan sehingga terbentuk barisan aritmetika baru, beda barisan baru menjadi $2$.",
+      "opsi_jawaban": [
+        "A. (1), (2), dan (3) SAJA yang benar.",
+        "B. (1) dan (3) SAJA yang benar.",
+        "C. (2) dan (4) SAJA yang benar.",
+        "D. HANYA (4) yang benar.",
+        "E. SEMUA pilihan benar."
+      ],
+      "kunci_jawaban": "B",
+      "bedah_cepat_markdown": "Karena $S_n = 2n^2 + 5n$ tidak punya konstanta, langsung ubah ke rumus suku ke-$n$: $U_n = 2(2)n + (5 - 2) = 4n + 3$.\n- **(1) Benar:** $U_1 = 4(1) + 3 = 7$.\n- **(2) Salah:** Beda adalah koefisien $n$ pada $U_n$, yaitu $b = 4$, bukan $2$.\n- **(3) Benar:** $U_{10} = 4(10) + 3 = 43$.\n- **(4) Salah:** Disisipkan $k = 3$ bilangan membuat beda barunya $b' = \\frac{b}{k+1} = \\frac{4}{4} = 1$.\nJadi, pernyataan yang benar hanya (1) dan (3).",
+      "visual": null
+    },
+    {
+      "nomor_soal": 2,
+      "menguji_variasi_ke": [
+        3,
+        5
+      ],
+      "tipe_soal_utbk": "Kuantitas P vs Q",
+      "pertanyaan_markdown": "Tiga bilangan positif berbeda membentuk barisan aritmetika dengan jumlah $36$. Jika suku ketiga ditambah $1$, ketiga bilangan tersebut membentuk barisan geometri. Berdasarkan informasi yang diberikan, manakah hubungan antara kuantitas $P$ dan $Q$ berikut yang benar?\n\n| $P$ | $Q$ |\n| :--- | :--- |\n| Jumlah tak hingga deret geometri baru yang konvergen ($0 < r < 1$) | $60$ |",
+      "opsi_jawaban": [
+        "A. $P > Q$",
+        "B. $Q > P$",
+        "C. $P = Q$",
+        "D. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas."
+      ],
+      "kunci_jawaban": "A",
+      "bedah_cepat_markdown": "Jumlah $3$ suku aritmetika adalah $36$, jadi suku tengahnya $a = \\frac{36}{3} = 12$. Misalkan barisannya $12 - b, 12, 12 + b$. Setelah suku ketiga ditambah $1$, barisan geometrinya menjadi $12 - b, 12, 13 + b$. Pakai $U_2^2 = U_1 \\cdot U_3$: $144 = (12 - b)(13 + b) \\iff b^2 + b - 12 = 0 \\iff (b + 4)(b - 3) = 0$.\n- Jika $b = 3$, barisannya $9, 12, 16$ dengan $r = \\frac{4}{3}$ (divergen, tidak memenuhi syarat konvergen).\n- Jika $b = -4$, barisannya $16, 12, 9$ dengan $r = \\frac{3}{4}$ (konvergen).\nMaka $P = S_{\\infty} = \\frac{16}{1 - 3/4} = \\frac{16}{1/4} = 64$. Karena $64 > 60$, maka $P > Q$.",
+      "visual": null
+    },
+    {
+      "nomor_soal": 3,
+      "menguji_variasi_ke": [
+        4,
+        6
+      ],
+      "tipe_soal_utbk": "Isian Singkat",
+      "pertanyaan_markdown": "Barisan bilangan positif $u_1, u_2, u_3, \\dots$ memenuhi hubungan rekurensi $u_{n+1}^2 = u_n \\cdot u_{n+2}$ untuk setiap bilangan asli $n$. Jika $u_2 = 2$ dan $u_6 = 32$, tentukan nilai dari hasil kali lima suku pertama barisan tersebut ($u_1 \\times u_2 \\times u_3 \\times u_4 \\times u_5$). *(Tuliskan jawaban dalam bilangan bulat saja)*",
+      "opsi_jawaban": [],
+      "kunci_jawaban": "1024",
+      "bedah_cepat_markdown": "Persamaan $u_{n+1}^2 = u_n \\cdot u_{n+2}$ bisa ditulis menjadi $\\frac{u_{n+1}}{u_n} = \\frac{u_{n+2}}{u_{n+1}}$. Artinya, rasio antarsukunya selalu tetap—jadi ini adalah **barisan geometri**. Dari $u_2 = 2$ dan $u_6 = 32$, didapat $r^4 = \\frac{32}{2} = 16$, sehingga $r = 2$ (karena semua suku positif). Suku tengah dari lima suku pertama adalah $u_3 = u_2 \\cdot r = 2 \\times 2 = 4$. Dengan sifat simetri hasil kali geometri, $u_1 \\times u_2 \\times u_3 \\times u_4 \\times u_5 = (u_3)^5 = 4^5 = 1024$.",
+      "visual": null
+    }
+  ]
+}

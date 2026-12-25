@@ -5,15 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Daftar Preview UTBK — Preview UTBK</title>
   <style>
+  :root {
+    --font-scale: 1;
+    --bg: #0B1120;
+    --surface: #111827;
+    --surface-2: #0F172A;
+    --border: #1E293B;
+    --border-strong: #334155;
+    --text: #E2E8F0;
+    --text-muted: #94A3B8;
+    --text-strong: #F8FAFC;
+    --accent: #38BDF8;
+    --accent-soft: #7DD3FC;
+    --ok: #22C55E;
+    --ok-text: #4ADE80;
+    --warn-text: #FCD34D;
+  }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    padding: 16px 12px 48px;
-    background: #0B1120;
-    color: #E2E8F0;
+    padding: 12px 10px 48px;
+    background: var(--bg);
+    color: var(--text);
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 15px;
-    line-height: 1.65;
+    line-height: 1.6;
   }
   .container {
     width: 100%;
@@ -26,55 +42,119 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-bottom: 14px;
+    margin-bottom: 10px;
     font-size: 12px;
-    color: #94A3B8;
+    color: var(--text-muted);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(11, 17, 32, 0.94);
+    backdrop-filter: blur(8px);
+    padding: 8px 2px;
+    border-bottom: 1px solid var(--border);
   }
   .topbar a {
-    color: #38BDF8;
+    color: var(--accent);
     text-decoration: none;
     font-weight: 600;
+    white-space: nowrap;
   }
+  .font-ctrl {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 2px 4px;
+  }
+  .font-ctrl button {
+    background: transparent;
+    border: none;
+    color: var(--text-strong);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .font-ctrl button:hover { background: #1E293B; }
+  .font-ctrl .font-pct {
+    font-size: 11px;
+    color: var(--accent-soft);
+    min-width: 34px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Seluruh teks isi materi diskalakan via --font-scale */
+  #content-root {
+    font-size: calc(15px * var(--font-scale));
+    line-height: 1.6;
+  }
+  #content-root h1 {
+    margin: 0 0 8px;
+    font-size: 1.32em;
+    line-height: 1.3;
+    color: var(--text-strong);
+  }
+  #content-root h2 {
+    margin: 0 0 8px;
+    font-size: 1.04em;
+    color: var(--accent-soft);
+  }
+  #content-root h3 {
+    margin: 12px 0 6px;
+    font-size: 0.96em;
+    color: var(--text-strong);
+  }
+  #content-root p { margin: 0 0 8px; font-size: 1em; }
+  #content-root p:last-child { margin-bottom: 0; }
+  #content-root ul, #content-root ol { margin: 6px 0 10px 18px; padding: 0; font-size: 1em; }
+  #content-root li { margin-bottom: 5px; }
   .badge {
     display: inline-block;
     padding: 2px 8px;
     border-radius: 999px;
     background: #1E293B;
-    border: 1px solid #334155;
-    color: #7DD3FC;
-    font-size: 11px;
+    border: 1px solid var(--border-strong);
+    color: var(--accent-soft);
+    font-size: 0.74em;
     font-weight: 600;
   }
+  .badge-freq {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: var(--warn-text);
+    font-size: 0.75em;
+    font-weight: 600;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 6px;
+  }
   .card {
-    background: #111827;
-    border: 1px solid #1E293B;
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 16px;
+    padding: 14px;
     margin-bottom: 12px;
   }
-  h1 {
-    margin: 0 0 8px;
-    font-size: 20px;
-    line-height: 1.3;
-    color: #F8FAFC;
+  .card-soft {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 11px 12px;
+    margin-top: 10px;
   }
-  h2 {
-    margin: 0 0 8px;
-    font-size: 15px;
-    color: #7DD3FC;
-  }
-  h3 {
-    margin: 12px 0 6px;
-    font-size: 14px;
-    color: #E2E8F0;
-  }
-  p { margin: 0 0 10px; }
-  p:last-child { margin-bottom: 0; }
-  ul, ol { margin: 6px 0 10px 18px; padding: 0; }
-  li { margin-bottom: 4px; }
   code {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 13px;
+    font-size: 0.88em;
     background: #1E293B;
     padding: 1px 5px;
     border-radius: 4px;
@@ -82,18 +162,18 @@
   }
   pre {
     background: #020617;
-    border: 1px solid #1E293B;
+    border: 1px solid var(--border);
     border-radius: 10px;
     padding: 10px 12px;
     overflow-x: auto;
-    font-size: 12px;
+    font-size: 0.82em;
     line-height: 1.5;
   }
   .svg-wrap {
-    background: #0F172A;
-    border: 1px solid #1E293B;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 10px;
+    padding: 8px;
     margin: 10px 0;
     overflow-x: auto;
     text-align: center;
@@ -106,62 +186,183 @@
   .table-wrap {
     width: 100%;
     overflow-x: auto;
-    margin: 10px 0;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
   }
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 13px;
+    font-size: 0.85em;
+    line-height: 1.42;
   }
   th, td {
-    border: 1px solid #334155;
-    padding: 6px 8px;
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    padding: 8px 7px;
     text-align: left;
+    vertical-align: top;
   }
+  th:last-child, td:last-child { border-right: none; }
+  tr:last-child td { border-bottom: none; }
   th {
     background: #1E293B;
-    color: #F8FAFC;
+    color: var(--text-strong);
+    font-weight: 700;
+    font-size: 0.92em;
   }
-  .kv-key {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #94A3B8;
-    margin-bottom: 2px;
+  .cell-top {
+    font-weight: 700;
+    color: var(--text-strong);
+    margin-bottom: 3px;
   }
+  .cell-sub {
+    color: var(--text-muted);
+    font-size: 0.93em;
+  }
+  .cell-err-top {
+    font-weight: 600;
+    color: #FCA5A5;
+    margin-bottom: 3px;
+  }
+  .cell-simbol {
+    display: inline-block;
+    margin-left: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88em;
+    color: var(--accent-soft);
+    background: #1E293B;
+    padding: 0 5px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  /* Navigasi variasi 2 baris ringkas */
+  .var-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 10px 0 12px;
+  }
+  .var-nav-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+  .var-nav-label {
+    font-size: 0.74em;
+    font-weight: 700;
+    color: var(--text-muted);
+    white-space: nowrap;
+    min-width: 96px;
+    flex-shrink: 0;
+  }
+  .var-pills {
+    display: flex;
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+  .var-pill {
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-size: 0.78em;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    min-width: 34px;
+    text-align: center;
+  }
+  .var-pill.active {
+    background: #0284C7;
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+  .var-panel { display: none; }
+  .var-panel.active { display: block; }
   .opsi-item {
     display: flex;
     gap: 8px;
     padding: 8px 10px;
     margin-bottom: 6px;
     border-radius: 10px;
-    background: #0F172A;
-    border: 1px solid #1E293B;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 0.94em;
   }
   .opsi-item.benar {
-    border-color: #22C55E;
+    border-color: var(--ok);
     background: rgba(20, 83, 45, 0.35);
   }
   .opsi-label {
     font-weight: 700;
-    color: #38BDF8;
+    color: var(--accent);
     min-width: 18px;
   }
-  .opsi-item.benar .opsi-label { color: #4ADE80; }
+  .opsi-item.benar .opsi-label { color: var(--ok-text); }
+  .btn-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    margin-top: 8px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: #1E293B;
+    color: var(--accent-soft);
+    font-size: 0.88em;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-toggle:hover { border-color: var(--accent); }
+  .reveal-box {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-strong);
+  }
+  .reveal-box.open { display: block; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
   .index-link {
     display: block;
     text-decoration: none;
     color: inherit;
-    background: #111827;
-    border: 1px solid #1E293B;
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 12px;
     padding: 12px 14px;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
-  .index-link:hover { border-color: #38BDF8; }
-  .index-title { font-weight: 600; color: #F8FAFC; margin-bottom: 2px; }
-  .index-meta { font-size: 12px; color: #94A3B8; }
-  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+  .index-link:hover { border-color: var(--accent); }
+  .index-title { font-weight: 600; color: var(--text-strong); margin-bottom: 2px; font-size: 0.96em; }
+  .index-meta { font-size: 0.78em; color: var(--text-muted); }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+  .filter-chip {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.76em;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-chip.active {
+    background: #0284C7;
+    border-color: var(--accent);
+    color: #fff;
+  }
   .footer {
     margin-top: 20px;
     text-align: center;
@@ -178,11 +379,68 @@
 <body>
   <main class="container">
     <div class="topbar">
-      <span class="badge">Index Preview</span>
-      <span>preview/index.html</span>
+      <span class="badge">Daftar Preview</span>
+      <div class="font-ctrl" aria-label="Ukuran teks"><button type="button" id="font-dec">A-</button><span class="font-pct" id="font-pct">100%</span><button type="button" id="font-reset">100%</button><button type="button" id="font-inc">A+</button></div>
     </div>
-    <div class="card"><h1>Preview Materi UTBK</h1><p>Tampilan Dark Mode ramah layar HP (360px&ndash;480px) dengan KaTeX &amp; inline SVG.</p></div><a class="index-link" href="_sample_uji_koneksi.html"><div class="index-title">Contoh Uji Koneksi — Perbandingan Senilai</div><div class="index-meta">content/_sample_uji_koneksi.json &rarr; preview/_sample_uji_koneksi.html</div></a>
-    <div class="footer">Dibuat otomatis oleh scripts/build_preview.py &middot; 2026-12-25 09:45 WIB</div>
+    <div id="content-root">
+      <div class="card"><h1>Preview Materi UTBK</h1><p>Total 2 modul siap pratinjau di layar HP 360px (Dark Mode).</p></div><div class="filter-bar"><button type="button" class="filter-chip active" data-subtes="ALL">Semua</button><button type="button" class="filter-chip" data-subtes="PU">PU</button></div><a class="index-link" data-subtes="PU" href="pu-02-01.html"><div class="index-title">pu-02-01</div><div class="index-meta">PU &middot; preview/pu-02-01.html</div></a><a class="index-link" data-subtes="PU" href="pu-02-02.html"><div class="index-title">Ekuivalensi &amp; Negasi Pernyataan</div><div class="index-meta">PU &middot; content/pu/pu-02-02.json</div></a>
+    </div>
+    <div class="footer">preview/index.html &middot; 2026-12-25 10:05 WIB</div>
   </main>
+  
+<script>
+  (function () {
+    const scales = [0.85, 0.92, 1, 1.1, 1.2, 1.32];
+    let idx = 2;
+    const root = document.documentElement;
+    const pct = document.getElementById('font-pct');
+    function applyScale() {
+      const s = scales[idx];
+      root.style.setProperty('--font-scale', String(s));
+      if (pct) pct.textContent = Math.round(s * 100) + '%';
+    }
+    const btnDec = document.getElementById('font-dec');
+    const btnReset = document.getElementById('font-reset');
+    const btnInc = document.getElementById('font-inc');
+    if (btnDec) btnDec.addEventListener('click', () => { if (idx > 0) { idx--; applyScale(); } });
+    if (btnReset) btnReset.addEventListener('click', () => { idx = 2; applyScale(); });
+    if (btnInc) btnInc.addEventListener('click', () => { if (idx < scales.length - 1) { idx++; applyScale(); } });
+
+    // Tab variasi
+    const pills = document.querySelectorAll('.var-pill[data-target]');
+    const panels = document.querySelectorAll('.var-panel');
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const target = pill.getAttribute('data-target');
+        pills.forEach((p) => p.classList.toggle('active', p === pill));
+        panels.forEach((pn) => pn.classList.toggle('active', pn.id === target));
+      });
+    });
+
+    // Toggle pembahasan tersembunyi default
+    document.querySelectorAll('.btn-toggle[data-reveal]').forEach((btn) => {
+      const labelClosed = btn.getAttribute('data-label-closed') || 'Lihat Jawaban & Bedah Pola';
+      const labelOpen = btn.getAttribute('data-label-open') || 'Sembunyikan Pembahasan';
+      btn.addEventListener('click', () => {
+        const box = document.getElementById(btn.getAttribute('data-reveal'));
+        if (!box) return;
+        const isOpen = box.classList.toggle('open');
+        btn.textContent = isOpen ? labelOpen : labelClosed;
+      });
+    });
+
+    // Filter index
+    document.querySelectorAll('.filter-chip[data-subtes]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const sub = chip.getAttribute('data-subtes');
+        document.querySelectorAll('.filter-chip').forEach((c) => c.classList.toggle('active', c === chip));
+        document.querySelectorAll('.index-link[data-subtes]').forEach((link) => {
+          link.style.display = (sub === 'ALL' || link.getAttribute('data-subtes') === sub) ? 'block' : 'none';
+        });
+      });
+    });
+  })();
+</script>
+
 </body>
 </html>

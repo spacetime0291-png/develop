@@ -1,0 +1,241 @@
+{
+  "kode_subbab": "pk-04-01",
+  "subtes": "Subtes 4: Pengetahuan Kuantitatif (PK)",
+  "bab": "Bab 4: Statistika Dasar",
+  "judul_subbab": "Ukuran Pemusatan (Mean, Median, Modus)",
+  "klasifikasi_materi": "INTI",
+  "indikator_klasifikasi_web": "Inti (Prioritas Utama UTBK)",
+  "zona_1_peta_taktis": {
+    "estimasi_menit_baca": 7,
+    "frekuensi_utbk": "Sangat Tinggi",
+    "exam_hook": {
+      "pertanyaan_pemantik": "Lima bilangan bulat positif punya rata-rata $10$ dan median $8$. Berapa nilai maksimum yang mungkin untuk bilangan terbesarnya?",
+      "opsi_cepat": [
+        "$30$",
+        "$32$"
+      ],
+      "jawaban_benar_index": 1,
+      "penjelasan_kilat": "Banyak siswa mengira angkanya wajib berbeda, lalu mengisi $1, 2, 8, 9$ dan mendapat $30$. Padahal soal tidak melarang angka kembar. Tekan empat angka pertama jadi $1, 1, 8, 8$, sehingga sisa maksimumnya $50 - 18 = 32$."
+    },
+    "konsep_inti_markdown": "- **Mean ($\\bar{x}$):** Rata-rata seluruh data ($\\bar{x} = \\frac{\\sum x_i}{n}$). Di UTBK, rumus ini paling sering dibalik jadi $\\sum x_i = n \\cdot \\bar{x}$ untuk mencari total data.\n- **Median ($Me$):** Nilai tengah setelah data diurutkan dari terkecil ke terbesar. Jika $n$ ganjil, ambil data ke-$\\frac{n+1}{2}$. Jika $n$ genap, ambil rata-rata data ke-$\\frac{n}{2}$ dan ke-$(\\frac{n}{2}+1)$.\n- **Modus ($Mo$):** Nilai yang paling sering muncul. Satu kumpulan data bisa punya satu modus (tunggal), lebih dari satu, atau tidak punya modus sama sekali.",
+    "radar_jebakan_utbk": [
+      "Langsung mengambil angka tengah tanpa mengurutkan data dari terkecil ke terbesar terlebih dahulu.",
+      "Mengira semua angka harus berbeda pada soal nilai maksimum/minimum bilangan bulat positif. Angka kembar tetap boleh dipakai kecuali soal menulis syarat 'berbeda'."
+    ],
+    "stimulus_utama_bersama": null,
+    "visual": {
+      "tipe": "svg",
+      "kode": "<svg viewBox='0 0 420 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><defs><marker id='arrow4' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='5' markerHeight='5' orient='auto-start-reverse'><path d='M 0 1.5 L 8 5 L 0 8.5 z' fill='#64748B'/></marker></defs><text x='210' y='22' fill='#E2E8F0' font-family='system-ui, sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Perbandingan Posisi Mean, Median, Modus &amp; Efek Pencilan</text><g transform='translate(20, 20)'><line x1='15' y1='145' x2='375' y2='145' stroke='#475569' stroke-width='1.5' marker-end='url(#arrow4)'/><text x='375' y='160' fill='#94A3B8' font-family='sans-serif' font-size='9' text-anchor='end'>Nilai Data (x)</text><path d='M 25 145 C 50 145, 80 40, 110 40 C 140 40, 180 90, 240 125 C 290 140, 340 144, 365 145' fill='none' stroke='#38BDF8' stroke-width='2.5'/><line x1='110' y1='40' x2='110' y2='145' stroke='#A78BFA' stroke-width='1.8' stroke-dasharray='3 3'/><circle cx='110' cy='40' r='3.5' fill='#A78BFA'/><rect x='70' y='18' width='80' height='18' rx='4' fill='#0F172A' stroke='#A78BFA' stroke-width='1'/><text x='110' y='31' fill='#A78BFA' font-family='sans-serif' font-size='9' font-weight='bold' text-anchor='middle'>Modus (Puncak)</text><line x1='155' y1='70' x2='155' y2='145' stroke='#34D399' stroke-width='1.8' stroke-dasharray='3 3'/><circle cx='155' cy='70' r='3.5' fill='#34D399'/><rect x='125' y='55' width='60' height='18' rx='4' fill='#0F172A' stroke='#34D399' stroke-width='1'/><text x='155' y='68' fill='#34D399' font-family='sans-serif' font-size='9' font-weight='bold' text-anchor='middle'>Median</text><line x1='210' y1='108' x2='210' y2='145' stroke='#FBBF24' stroke-width='1.8' stroke-dasharray='3 3'/><circle cx='210' cy='108' r='3.5' fill='#FBBF24'/><rect x='185' y='92' width='50' height='18' rx='4' fill='#0F172A' stroke='#FBBF24' stroke-width='1'/><text x='210' y='105' fill='#FBBF24' font-family='sans-serif' font-size='9' font-weight='bold' text-anchor='middle'>Mean</text><circle cx='350' cy='145' r='4' fill='#F43F5E'/><text x='350' y='130' fill='#F43F5E' font-family='sans-serif' font-size='8.5' font-weight='bold' text-anchor='middle'>Pencilan &gt;&gt;</text></g><g transform='translate(20, 180)'><rect width='380' height='45' rx='6' fill='#0F172A' stroke='#334155' stroke-width='1'/><text x='15' y='18' fill='#E2E8F0' font-family='sans-serif' font-size='9' font-weight='bold'>Aturan Resonansi Nilai Ekstrem (UTBK):</text><text x='15' y='32' fill='#94A3B8' font-family='sans-serif' font-size='8.5'>• <tspan fill='#FBBF24' font-weight='bold'>Mean</tspan> sangat sensitif &amp; tertarik ke arah nilai ekstrem (pencilan).</text><text x='195' y='32' fill='#94A3B8' font-family='sans-serif' font-size='8.5'>• <tspan fill='#34D399' font-weight='bold'>Median</tspan> &amp; <tspan fill='#A78BFA' font-weight='bold'>Modus</tspan> resisten (kebal terhadap pencilan).</text></g></svg>",
+      "caption": "Ilustrasi perbandingan posisi Mean, Median, dan Modus pada kumpulan data terurut serta pengaruh nilai ekstrem."
+    },
+    "detail_materi_lengkap": {
+      "judul_blok": "Katalog Sifat, Rumus, & Strategi Ukuran Pemusatan",
+      "subjudul_ringkas": "Panduan padat aljabar mean, tabel frekuensi, trik nilai maksimum/minimum, dan efek pencilan untuk UTBK.",
+      "mode_tampilan": "katalog_rumus_sifat",
+      "label_kolom": {
+        "kolom_1": "Sifat / Rumus & Syarat",
+        "kolom_2": "Contoh Hitung Mini",
+        "kolom_3": "Jebakan / Trik Cepat"
+      },
+      "kelompok": [
+        {
+          "nama_kelompok": "Aljabar Mean & Hubungan Kelompok Data",
+          "ringkasan_kelompok": "Mengolah total data, rata-rata gabungan, trik selisih nol, dan efek operasi hitung pada semua data.",
+          "buka_default": true,
+          "butir": [
+            {
+              "judul_poin": "Ubah Mean Jadi Total Data untuk Cari Variabel Hilang",
+              "penjelasan_singkat": "Selalu ubah rata-rata menjadi total jumlah data memakai $\\sum x_i = n \\cdot \\bar{x}$ sebelum mencari nilai variabel.",
+              "contoh_penerapan": "Rata-rata dari $4, 7, x, 9$ adalah $7$. Maka $4 + 7 + x + 9 = 4 \\times 7 = 28$, sehingga **$x = 8$**.",
+              "jebakan_atau_catatan": "Jangan lupa menghitung variabel yang dicari ke dalam banyak data $n$. Banyak siswa lupa memasukkannya.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Rata-Rata Gabungan Dua Kelompok Data",
+              "penjelasan_singkat": "Jika kelompok $n_1$ (mean $\\bar{x}_1$) digabung dengan $n_2$ (mean $\\bar{x}_2$), maka $\\bar{x}_{\\text{gab}} = \\frac{n_1\\bar{x}_1 + n_2\\bar{x}_2}{n_1 + n_2}$.",
+              "contoh_penerapan": "Kelas A ($20$ siswa, mean $80$) digabung Kelas B ($30$ siswa, mean $70$). Hasilnya **$\\bar{x}_{\\text{gab}} = \\frac{1600+2100}{50} = 74$**.",
+              "jebakan_atau_catatan": "Jangan langsung merata-ratakan $\\frac{\\bar{x}_1 + \\bar{x}_2}{2}$, kecuali jumlah anggota kedua kelompok sama ($n_1 = n_2$).",
+              "visual": null
+            },
+            {
+              "judul_poin": "Trik Selisih Nol terhadap Mean",
+              "penjelasan_singkat": "Jumlah selisih setiap angka terhadap rata-ratanya selalu nol: $\\sum (x_i - \\bar{x}) = 0$.",
+              "contoh_penerapan": "Data $72, 76, 83, x$ punya mean $75$. Selisihnya $(-3) + (+1) + (+8) + (x - 75) = 0$, jadi **$x = 69$**.",
+              "jebakan_atau_catatan": "Trik ampuh saat angka soal besar. Cukup hitung selisih tiap data ke target mean tanpa menjumlahkan ratusan.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Efek Kali, Bagi, Tambah, Kurang pada Semua Data",
+              "penjelasan_singkat": "Jika tiap data diubah menjadi $ax_i + b$, maka Mean, Median, dan Modus ikut berubah persis sama: dikali $a$ lalu ditambah $b$.",
+              "contoh_penerapan": "Data dengan $\\bar{x} = 12$ dan $Me = 10$ dikali $2$ lalu dikurangi $3$. Hasilnya **$\\bar{x}_{\\text{baru}} = 21$** dan **$Me_{\\text{baru}} = 17$**.",
+              "jebakan_atau_catatan": "Berbeda dengan jangkauan atau simpangan baku, ukuran pemusatan selalu ikut berubah saat data ditambah atau dikurangi konstanta $b$.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Tabel Frekuensi, Diagram Batang, & Syarat Gabungan",
+          "ringkasan_kelompok": "Menghitung mean dan median dari tabel frekuensi serta memadukan syarat median dan modus.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Mean Berbobot pada Tabel dan Diagram Batang",
+              "penjelasan_singkat": "Kalikan setiap nilai $x_i$ dengan frekuensinya $f_i$, lalu bagi dengan total seluruh frekuensi: $\\bar{x} = \\frac{\\sum (f_i \\cdot x_i)}{\\sum f_i}$.",
+              "contoh_penerapan": "Nilai $6$ ($f=2$), $8$ ($f=3$), dan $10$ ($f=5$) punya mean **$\\bar{x} = \\frac{12 + 24 + 50}{2+3+5} = 8,6$**.",
+              "jebakan_atau_catatan": "Jangan membagi dengan banyak kategori nilai ($3$). Pembaginya wajib total frekuensi ($\\sum f_i = 10$).",
+              "visual": null
+            },
+            {
+              "judul_poin": "Cari Median Pakai Frekuensi Kumulatif",
+              "penjelasan_singkat": "Urutkan nilai dari terkecil, jumlahkan frekuensinya bertahap ($F_k$), lalu cek posisi data ke-$\\frac{n+1}{2}$ (ganjil) atau dua data tengah (genap).",
+              "contoh_penerapan": "Dari $n = 20$ data terurut ($F_k$ nilai $7$ sampai ke-$9$, nilai $8$ sampai ke-$15$), **$Me = \\frac{x_{10}+x_{11}}{2} = 8$**.",
+              "jebakan_atau_catatan": "Pastikan nilai pada tabel atau sumbu mendatar diagram sudah urut dari kecil ke besar sebelum menghitung $F_k$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Memadukan Syarat Modus Tunggal, Median, dan Mean",
+              "penjelasan_singkat": "Pakai syarat modus tunggal ($Mo$) untuk mengunci minimal dua angka kembar, lalu atur posisinya agar cocok dengan $Me$ dan $\\bar{x}$.",
+              "contoh_penerapan": "Empat bilangan bulat punya $Mo = 6$, $Me = 7$, dan $\\bar{x} = 8$. Susunan terurutnya adalah **$6, 6, 8, 12$**.",
+              "jebakan_atau_catatan": "Jika $n=4$, modus tunggal, dan $Me > Mo$, maka dua angka terkecil wajib sama dengan $Mo$ agar tidak muncul modus ganda.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Trik Nilai Maksimum/Minimum & Ketahanan Pencilan",
+          "ringkasan_kelompok": "Mencari batas ekstrem pada urutan bilangan bulat serta memahami kenapa median tahan terhadap nilai ekstrem.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Memaksimalkan Angka Terbesar dalam Urutan Data",
+              "penjelasan_singkat": "Susun $x_1 \\le x_2 \\le \\dots \\le x_n$. Agar $x_n$ paling besar saat $\\bar{x}$ dan $Me$ tetap, tekan semua angka lain sekecil mungkin.",
+              "contoh_penerapan": "Lima bilangan bulat positif berbeda berata-rata $10$ (total $50$) dengan $Me = 8$. Tekan empat data awal jadi $1, 2, 8, 9$, maka **$x_5 = 30$**.",
+              "jebakan_atau_catatan": "Cek dua kata kunci: 'bulat positif' (minimal $1$) dan 'berbeda' (tidak boleh kembar, jadi angka setelah $8$ wajib minimal $9$).",
+              "visual": null
+            },
+            {
+              "judul_poin": "Meminimalkan Angka Terbesar atau Memaksimalkan Angka Terkecil",
+              "penjelasan_singkat": "Agar $x_n$ sekecil mungkin (atau $x_1$ sebesar mungkin), rapatkan jarak antarangka sedekat mungkin ke median atau mean.",
+              "contoh_penerapan": "Empat bilangan bulat berbeda berjumlah $30$ dengan $Me = 7$. Agar $x_4$ minimum, pilih $x_2=6, x_3=8, x_1=5$, sehingga **$x_4 = 11$**.",
+              "jebakan_atau_catatan": "Jika angka boleh kembar, samakan angka di kanan median dengan $Me$. Jika wajib berbeda, pakai bilangan bulat berurutan.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Kenapa Median Lebih Tahan Pencilan (Outlier) dibanding Mean",
+              "penjelasan_singkat": "Median tahan (*robust*) terhadap angka ekstrem (*outlier*), sedangkan mean sangat sensitif dan langsung tertarik ke arah angka ekstrem tersebut.",
+              "contoh_penerapan": "Data $4, 5, 6, 7, 8$ ($\\bar{x}=6, Me=6$) ditambah pencilan $90$: **$\\bar{x}$ melonjak ke $20$**, sedangkan **$Me$ cuma bergeser ke $6,5$**.",
+              "jebakan_atau_catatan": "Di soal konsep UTBK, jika ada satu angka jauh lebih besar di sisi kanan, urutannya hampir selalu $Mo \\le Me < \\bar{x}$.",
+              "visual": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zona_2_variasi_inti": [
+    {
+      "nomor_variasi": 1,
+      "nama_variasi": "Mencari Variabel Hilang dari Syarat Mean, Median, dan Modus",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Diketahui kumpulan data $2, 7, x, 3, 7, y, 4$ memiliki rata-rata $6$, median $6$, dan modus tunggal $7$. Tentukan nilai $|x - y|$.",
+      "bedah_pola_markdown": "**(1) Jalur Konsep Dasar**\nUbah dulu rata-rata menjadi total data: $\\frac{2 + 7 + x + 3 + 7 + y + 4}{7} = 6$. Kita dapat $23 + x + y = 42$, sehingga $x + y = 19$. Sekarang urutkan lima angka yang sudah ada: $2, 3, 4, 7, 7$. Karena total ada $7$ data (ganjil), median adalah data ke-$4$. Agar data ke-$4$ bernilai $6$, salah satu dari $x$ atau $y$ wajib bernilai $6$.\n\n**(2) Jalur Taktis UTBK**\nLangsung kunci mediannya dulu. Dari urutan $2, 3, 4, 7, 7$, pasang $x = 6$ di tengah, lalu pastikan pasangan satunya lebih besar dari $6$. Cek sisanya dari total $42$: $y = 19 - 6 = 13$. Cek cepat: urutannya jadi $2, 3, 4, 6, 7, 7, 13$ dan modusnya tetap tunggal yaitu $7$. Jadi, $|x - y| = |6 - 13| = 7$.",
+      "kunci_pembeda": "Kunci tipe ini ada pada pemetaan posisi median dan syarat modus untuk membongkar persamaan total rata-rata.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 2,
+      "nama_variasi": "Cari Nilai Maksimum/Minimum pada Urutan Bilangan Bulat Positif",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Lima bilangan bulat positif terurut memiliki rata-rata $7$, median $7$, dan modus tunggal $9$. Tentukan nilai maksimum yang mungkin untuk bilangan terkecilnya.",
+      "bedah_pola_markdown": "**(1) Jalur Konsep Dasar**\nTulis lima bilangan terurut sebagai $a \\le b \\le c \\le d \\le e$. Mediannya $7$, berarti $c = 7$. Total semua data adalah $5 \\times 7 = 35$. Karena $9$ adalah modus tunggal, angka $9$ wajib muncul minimal dua kali di posisi paling kanan, jadi $d = 9$ dan $e = 9$. Masukkan ke total data: $a + b + 7 + 9 + 9 = 35$, sehingga $a + b = 10$ dengan syarat $a \\le b \\le 7$.\n\n**(2) Jalur Taktis UTBK**\nUntuk membuat $a$ sebesar mungkin, kita harus mendekatkan $a$ dan $b$ tanpa merusak modus tunggal $9$. Coba dari pasangan paling rapat untuk $a + b = 10$: jika $a = 5, b = 5$, muncul dua modus ($5$ dan $9$) — gugur! Turunkan satu langkah ke $a = 4, b = 6$. Urutannya $4, 6, 7, 9, 9$ dan modusnya tetap tunggal ($9$). Jadi, nilai maksimum $a$ adalah $4$.",
+      "kunci_pembeda": "Tipe ini menguji ketelitianmu menggeser angka lain ke batas ekstrem tanpa melanggar aturan urutan dan modus tunggal.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 3,
+      "nama_variasi": "Mean dan Median dari Tabel Distribusi Frekuensi Tunggal",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Nilai ujian Matematika kelas XII terdiri atas nilai $5, 6, 7, 8, 9$ dengan frekuensi berturut-turut $3, k, 5, 6, 2$. Jika rata-rata kelas tersebut adalah $7$, tentukan mediannya.",
+      "bedah_pola_markdown": "**(1) Jalur Konsep Dasar**\nPakai rumus rata-rata berbobot: $\\frac{5(3) + 6k + 7(5) + 8(6) + 9(2)}{3 + k + 5 + 6 + 2} = 7$. Hitung pembilang dan penyebutnya: $\\frac{116 + 6k}{16 + k} = 7$. Kali silang menjadi $116 + 6k = 112 + 7k$, didapat $k = 4$. Total siswa sekarang $N = 20$ (genap), jadi median ada di antara data ke-$10$ dan ke-$11$. Cek frekuensi kumulatif ($3, 7, 12$): data ke-$10$ dan ke-$11$ keduanya berada di nilai $7$.\n\n**(2) Jalur Taktis UTBK**\nHindari perkalian panjang dengan trik selisih nol terhadap target mean $7$. Kalikan selisih tiap nilai dengan frekuensinya: $(-2)(3) + (-1)(k) + 0(5) + (+1)(6) + (+2)(2) = 0$. Langsung terlihat $-6 - k + 6 + 4 = 0$, maka $k = 4$. Cek kumulatif cepat: $3 + 4 = 7$, lalu $7 + 5 = 12$. Posisi ke-$10$ dan ke-$11$ pasti jatuh di nilai $7$.",
+      "kunci_pembeda": "Data disajikan dalam bentuk tabel frekuensi atau diagram batang, sehingga mencari median wajib lewat frekuensi kumulatif.",
+      "visual": {
+        "tipe": "svg",
+        "kode": "<svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><text x='200' y='18' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Distribusi Frekuensi Nilai Ujian Matematika (N = 20)</text><defs><marker id='arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#94A3B8'/></marker></defs><text x='38' y='196.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>0</text><line x1='44' y1='138.0' x2='376' y2='138.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='142.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>2</text><line x1='44' y1='84.0' x2='376' y2='84.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='88.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>4</text><line x1='44' y1='30.0' x2='376' y2='30.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='34.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>6</text><line x1='44' y1='192' x2='376' y2='192' stroke='#94A3B8' stroke-width='1.5'/><line x1='44' y1='192' x2='44' y2='30' stroke='#94A3B8' stroke-width='1.5'/><text x='77.2' y='207' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>Nilai 5</text><rect x='57.3' y='111.0' width='37.8' height='81.0' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='76.2' y='107.0' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>3</text><text x='143.6' y='207' fill='#E2E8F0' font-family='sans-serif' font-size='10' text-anchor='middle'><tspan x='143.6' dy='0'>Nilai</tspan><tspan x='143.6' dy='12'>6 (k=4)</tspan></text><rect x='123.7' y='84.0' width='37.8' height='108.0' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='142.6' y='80.0' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>4</text><text x='210.0' y='207' fill='#E2E8F0' font-family='sans-serif' font-size='10' text-anchor='middle'><tspan x='210.0' dy='0'>Nilai 7</tspan><tspan x='210.0' dy='12'>(Median)</tspan></text><rect x='190.1' y='57.0' width='37.8' height='135.0' fill='#FBBF24' rx='3' fill-opacity='0.9'/><text x='209.0' y='53.0' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>5</text><text x='276.4' y='207' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>Nilai 8</text><rect x='256.5' y='30.0' width='37.8' height='162.0' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='275.4' y='26.0' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>6</text><text x='342.8' y='207' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>Nilai 9</text><rect x='322.9' y='138.0' width='37.8' height='54.0' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='341.8' y='134.0' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>2</text></svg>",
+        "caption": "Distribusi frekuensi tunggal nilai ujian Matematika dengan k = 4 dan kelas median pada nilai 7."
+      }
+    },
+    {
+      "nomor_variasi": 4,
+      "nama_variasi": "Pengaruh Pencilan (Outlier) terhadap Mean dan Median",
+      "kategori_variasi": "Pengayaan",
+      "stimulus_mini": "Gaji bulanan $5$ karyawan di suatu divisi adalah $4, 5, 5, 6,$ dan $5$ juta rupiah. Jika seorang manajer bergaji $35$ juta rupiah ikut dihitung, berapa selisih perubahan antara rata-rata dan median yang baru?",
+      "bedah_pola_markdown": "**(1) Jalur Konsep Dasar**\nUrutkan data awal: $4, 5, 5, 5, 6$. Rata-rata awalnya $\\frac{25}{5} = 5$ dan mediannya $5$. Saat gaji $35$ juta masuk, datanya jadi $4, 5, 5, 5, 6, 35$ ($n = 6$). Rata-rata baru melonjak ke $\\frac{25 + 35}{6} = 10$ (naik $5$ juta). Median barunya adalah rata-rata data ke-$3$ dan ke-$4$, yaitu $\\frac{5+5}{2} = 5$ (perubahan $0$). Selisih perubahan keduanya adalah $5 - 0 = 5$ juta rupiah.\n\n**(2) Jalur Taktis UTBK**\nIngat sifat kuncinya: **mean sangat sensitif terhadap angka ekstrem, sedangkan median tetap stabil**. Kenaikan mean dari satu data baru bisa langsung dihitung lewat $\\Delta \\bar{x} = \\frac{x_{\\text{baru}} - \\bar{x}_{\\text{awal}}}{n_{\\text{baru}}} = \\frac{35 - 5}{6} = 5$. Sementara itu, posisi median cuma geser setengah langkah dan masih terjebak di angka $5$, jadi $\\Delta Me = 0$.",
+      "kunci_pembeda": "Variasi ini menguji seberapa jauh satu angka ekstrem menarik rata-rata sambil nyaris tidak mengubah median.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 5,
+      "nama_variasi": "Rata-Rata Gabungan Dua Kelompok Data",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Rata-rata nilai ujian $30$ siswa adalah $74$. Jika rata-rata siswa putra adalah $70$ dan siswa putri adalah $80$, tentukan selisih banyak siswa putra dan putri di kelas tersebut.",
+      "bedah_pola_markdown": "**(1) Jalur Konsep Dasar**\nMisalkan banyak putra $n_1$ dan putri $n_2$, dengan $n_1 + n_2 = 30$. Masukkan ke rumus rata-rata gabungan: $74 = \\frac{70n_1 + 80n_2}{30}$, sehingga $70n_1 + 80n_2 = 2220$. Bagi semua dengan $10$ agar enteng: $7n_1 + 8n_2 = 222$. Substitusi $n_1 = 30 - n_2$, diperoleh $7(30 - n_2) + 8n_2 = 222$, sehingga $n_2 = 12$ dan $n_1 = 18$. Selisihnya $18 - 12 = 6$ siswa.\n\n**(2) Jalur Taktis UTBK**\nPakai trik perbandingan terbalik jarak ke mean gabungan ($74$). Jarak putra: $|70 - 74| = 4$. Jarak putri: $|80 - 74| = 6$. Balik rasionya untuk mendapat perbandingan jumlah orang: $n_1 : n_2 = 6 : 4 = 3 : 2$. Selisih rasionya $3 - 2 = 1$ dari total $5$ bagian, jadi selisihnya $\\frac{1}{5} \\times 30 = 6$ siswa.",
+      "kunci_pembeda": "Trik perbandingan terbalik jarak ke mean gabungan membuat soal campuran dua kelompok selesai dalam 15 detik.",
+      "visual": null
+    }
+  ],
+  "zona_3_uji_pemahaman": [
+    {
+      "nomor_soal": 1,
+      "menguji_variasi_ke": [
+        1,
+        2
+      ],
+      "tipe_soal_utbk": "Pernyataan 1-2-3-4",
+      "pertanyaan_markdown": "Empat bilangan bulat positif $a, b, c,$ dan $d$ memenuhi $a \\le b \\le c \\le d$. Diketahui rata-rata keempat bilangan tersebut adalah $8$, mediannya $7$, dan modusnya tunggal. Manakah pernyataan berikut yang benar?\n\n(1) Nilai maksimum yang mungkin untuk $d$ adalah $18$.\n(2) Nilai minimum yang mungkin untuk $a$ adalah $1$.\n(3) Nilai $c$ tidak mungkin sama dengan $7$.\n(4) Nilai $b + c$ selalu sama dengan $14$.",
+      "opsi_jawaban": [
+        "A. (1), (2), dan (3) SAJA yang benar.",
+        "B. (1) dan (3) SAJA yang benar.",
+        "C. (2) dan (4) SAJA yang benar.",
+        "D. HANYA (4) yang benar.",
+        "E. SEMUA pilihan benar."
+      ],
+      "kunci_jawaban": "C",
+      "bedah_cepat_markdown": "Karena mediannya $7$, maka $\\frac{b+c}{2} = 7$ sehingga $b + c = 14$ — **(4) pasti benar**. Total keempat data adalah $4 \\times 8 = 32$, berarti $a + d = 32 - 14 = 18$. Ingat, $a$ bilangan bulat positif ($a \\ge 1$), jadi nilai terbesar $d$ cuma sampai $18 - 1 = 17$, bukan $18$ — **(1) salah**. Sekarang uji susunan $1, 7, 7, 17$: rata-ratanya $8$, mediannya $7$, dan modusnya tunggal ($7$). Ini langsung membuktikan $a$ bisa bernilai $1$ — **(2) benar**, sekaligus membantah pernyataan (3) karena $c$ boleh bernilai $7$ — **(3) salah**.",
+      "visual": {
+        "tipe": "svg",
+        "kode": "<svg viewBox='0 0 380 230' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><defs><marker id='nl-arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#E2E8F0'/></marker><marker id='sol-arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#38BDF8'/></marker></defs><text x='190' y='9' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'><tspan x='190' dy='0'>Posisi Empat Bilangan Bulat Positif</tspan><tspan x='190' dy='13'>Terurut (Median = 7, Mean = 8)</tspan></text><line x1='56.8' y1='130.6' x2='323.2' y2='130.6' stroke='#38BDF8' stroke-width='3.5'/><line x1='27' y1='142.6' x2='353' y2='142.6' stroke='#E2E8F0' stroke-width='2' marker-start='url(#nl-arrow)' marker-end='url(#nl-arrow)'/><line x1='42.0' y1='138.6' x2='42.0' y2='146.6' stroke='#94A3B8' stroke-width='1.5'/><text x='42.0' y='158.6' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>0</text><line x1='71.6' y1='138.6' x2='71.6' y2='146.6' stroke='#94A3B8' stroke-width='1.5'/><text x='71.6' y='158.6' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>2</text><line x1='101.2' y1='138.6' x2='101.2' y2='146.6' stroke='#94A3B8' stroke-width='1.5'/><text x='101.2' y='158.6' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>4</text><line x1='130.8' y1='138.6' x2='130.8' y2='146.6' stroke='#94A3B8' stroke-width='1.5'/><text x='130.8' y='158.6' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>6</text><line x1='160.4' y1='138.6' x2='160.4' y2='146.6' stroke='#94A3B8' stroke-width='1.5'/><text x='160.4' y='158.6' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>8</text><line x1='190.0' y1='138.6' x2='190.0' y2='146.6' stroke='#94A3B8' stroke-width='1.5'/><text x='190.0' y='158.6' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>10</text><line x1='219.6' y1='138.6' x2='219.6' y2='146.6' stroke='#94A3B8' stroke-width='1.5'/><text x='219.6' y='158.6' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>12</text><line x1='249.2' y1='138.6' x2='249.2' y2='146.6' stroke='#94A3B8' stroke-width='1.5'/><text x='249.2' y='158.6' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>14</text><line x1='278.8' y1='138.6' x2='278.8' y2='146.6' stroke='#94A3B8' stroke-width='1.5'/><text x='278.8' y='158.6' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>16</text><line x1='308.4' y1='138.6' x2='308.4' y2='146.6' stroke='#94A3B8' stroke-width='1.5'/><text x='308.4' y='158.6' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>18</text><line x1='338.0' y1='138.6' x2='338.0' y2='146.6' stroke='#94A3B8' stroke-width='1.5'/><text x='338.0' y='158.6' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>20</text><text x='71.6' y='118.6' fill='#FB7185' font-family='sans-serif' font-size='16' font-weight='bold' text-anchor='middle'>a</text><text x='116.0' y='118.6' fill='#FB7185' font-family='sans-serif' font-size='16' font-weight='bold' text-anchor='middle'>b</text><text x='175.2' y='118.6' fill='#FB7185' font-family='sans-serif' font-size='16' font-weight='bold' text-anchor='middle'>c</text><text x='278.8' y='118.6' fill='#FB7185' font-family='sans-serif' font-size='16' font-weight='bold' text-anchor='middle'>d</text><circle cx='145.6' cy='142.6' r='5.5' fill='#0B1120' stroke='#38BDF8' stroke-width='2.5'/><text x='145.6' y='124.6' fill='#FBBF24' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>Median = 7</text><circle cx='160.4' cy='142.6' r='5.5' fill='#0B1120' stroke='#38BDF8' stroke-width='2.5'/><text x='160.4' y='124.6' fill='#FBBF24' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>Mean = 8</text></svg>",
+        "caption": "Ilustrasi posisi relatif empat bilangan bulat terurut a <= b <= c <= d dengan garis median di 7 dan rata-rata 8."
+      }
+    },
+    {
+      "nomor_soal": 2,
+      "menguji_variasi_ke": [
+        3,
+        4
+      ],
+      "tipe_soal_utbk": "Kuantitas P vs Q",
+      "pertanyaan_markdown": "Tabel berikut menunjukkan distribusi skor kuis dari $10$ peserta:\n\n| Skor | $60$ | $70$ | $80$ | $90$ |\n| :--- | :---: | :---: | :---: | :---: |\n| **Frekuensi** | $1$ | $4$ | $1$ | $4$ |\n\nKemudian, satu peserta susulan dengan skor $100$ ditambahkan ke dalam data.\n\nBerdasarkan informasi di atas, manakah hubungan yang benar antara kuantitas $P$ dan $Q$ berikut?\n\n| $P$ | $Q$ |\n| :---: | :---: |\n| Selisih antara rata-rata baru dan rata-rata awal | Selisih antara median baru dan median awal |",
+      "opsi_jawaban": [
+        "A. Kuantitas P lebih besar daripada Q.",
+        "B. Kuantitas Q lebih besar daripada P.",
+        "C. Kuantitas P sama dengan Q.",
+        "D. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas."
+      ],
+      "kunci_jawaban": "B",
+      "bedah_cepat_markdown": "Hitung rata-rata awal dulu: $\\bar{x}_{\\text{awal}} = \\frac{60(1) + 70(4) + 80(1) + 90(4)}{10} = \\frac{780}{10} = 78$. Saat skor $100$ masuk ($n = 11$), kenaikan rata-ratanya adalah $P = \\frac{100 - 78}{11} = \\frac{22}{11} = 2$. Sekarang cek mediannya. Awalnya ($n = 10$), frekuensi kumulatif skor $70$ sampai data ke-$5$, dan skor $80$ di data ke-$6$. Maka $Me_{\\text{awal}} = \\frac{70 + 80}{2} = 75$. Setelah skor $100$ masuk ($n = 11$), median bergeser tepat ke data ke-$6$, yaitu $80$. Jadi, $Q = 80 - 75 = 5$. Karena $5 > 2$, maka kuantitas $Q$ lebih besar daripada $P$.",
+      "visual": null
+    },
+    {
+      "nomor_soal": 3,
+      "menguji_variasi_ke": [
+        5
+      ],
+      "tipe_soal_utbk": "Isian Singkat",
+      "pertanyaan_markdown": "Sebuah bimbingan belajar menggabungkan dua kelas intensif untuk tryout akbar. Kelas A punya $24$ siswa dengan rata-rata skor $620$, sedangkan Kelas B punya rata-rata skor $680$. Jika rata-rata gabungan kedua kelas adalah $644$, berapa banyak siswa di Kelas B? *(Tuliskan jawaban dalam bentuk bilangan bulat saja)*",
+      "opsi_jawaban": [],
+      "kunci_jawaban": "16",
+      "bedah_cepat_markdown": "Langsung pakai perbandingan terbalik selisih terhadap rata-rata gabungan $644$. Selisih Kelas A adalah $|620 - 644| = 24$, sedangkan selisih Kelas B adalah $|680 - 644| = 36$. Balik posisinya untuk rasio jumlah siswa: $n_A : n_B = 36 : 24 = 3 : 2$. Karena $n_A = 24$ mewakili $3$ bagian ($1$ bagian $= 8$ siswa), maka banyak siswa Kelas B adalah $n_B = 2 \\times 8 = 16$.",
+      "visual": null
+    }
+  ]
+}

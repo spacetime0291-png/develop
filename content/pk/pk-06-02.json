@@ -1,0 +1,241 @@
+{
+  "kode_subbab": "pk-06-02",
+  "subtes": "Subtes 4: Pengetahuan Kuantitatif (PK)",
+  "bab": "Bab 6: Geometri Transformasi Dasar dan Trigonometri Segitiga Siku-Siku",
+  "judul_subbab": "Trigonometri Segitiga Siku-Siku dalam Pengukuran Geometri",
+  "klasifikasi_materi": "PENGAYAAN",
+  "indikator_klasifikasi_web": "Pengayaan (Pendalaman Skor 700+)",
+  "zona_1_peta_taktis": {
+    "estimasi_menit_baca": 8,
+    "frekuensi_utbk": "Tinggi",
+    "exam_hook": {
+      "pertanyaan_pemantik": "Pada segitiga $ABC$ yang siku-siku di $B$, diketahui $\\sin A = \\frac{3}{5}$ dan panjang $BC = 6\\text{ cm}$. Berapakah nilai $\\cos C$?",
+      "opsi_cepat": [
+        "$\\frac{4}{5}$",
+        "$\\frac{3}{5}$"
+      ],
+      "jawaban_benar_index": 1,
+      "penjelasan_kilat": "Banyak peserta terkecoh menjawab $\\frac{4}{5}$ karena refleks ingat tripel $3\\text{-}4\\text{-}5$, padahal sudut yang ditanya berpindah ke $C$. Karena $A + C = 90^\\circ$, nilai $\\cos C$ otomatis sama dengan $\\sin A = \\frac{3}{5}$—info $BC = 6\\text{ cm}$ cuma pengecoh!"
+    },
+    "konsep_inti_markdown": "Pada segitiga siku-siku dengan sudut lancip $\\theta$:\n- **Rasio Dasar (Demi-Sami-Desa):** $\\sin \\theta = \\frac{\\text{Depan}}{\\text{Miring}}$, $\\cos \\theta = \\frac{\\text{Samping}}{\\text{Miring}}$, dan $\\tan \\theta = \\frac{\\text{Depan}}{\\text{Samping}}$.\n- **Identitas Wajib Hafal:** $\\sin^2 \\theta + \\cos^2 \\theta = 1$ serta aturan berpenyiku $\\sin(90^\\circ - \\theta) = \\cos \\theta$.\n- **Rasio Cepat Sudut Istimewa:**\n  - $30^\\circ : 60^\\circ : 90^\\circ \\rightarrow 1 : \\sqrt{3} : 2$\n  - $45^\\circ : 45^\\circ : 90^\\circ \\rightarrow 1 : 1 : \\sqrt{2}$",
+    "radar_jebakan_utbk": [
+      "Tertukar sisi Depan dan Samping saat sudut $\\theta$ diletakkan di puncak atas segitiga, bukan di sudut alas.",
+      "Langsung memakai rasio $1 : \\sqrt{3} : 2$ pada segitiga sembarang tanpa menarik garis tinggi siku-siku terlebih dahulu."
+    ],
+    "stimulus_utama_bersama": null,
+    "visual": {
+      "tipe": "svg",
+      "kode": "<svg viewBox='0 0 420 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><polygon points='60,185 220,185 220,65' fill='#38BDF8' fill-opacity='0.18' stroke='#38BDF8' stroke-width='2' stroke-linejoin='round'/><polyline points='208,185 208,173 220,173' fill='none' stroke='#E2E8F0' stroke-width='1.5'/><path d='M 90,185 A 30,30 0 0,0 84,167' fill='none' stroke='#FBBF24' stroke-width='2'/><path d='M 220,95 A 30,30 0 0,0 196,83' fill='none' stroke='#34D399' stroke-width='2'/><text x='44' y='192' fill='#E2E8F0' font-family='sans-serif' font-size='14' font-weight='bold'>A</text><text x='226' y='192' fill='#E2E8F0' font-family='sans-serif' font-size='14' font-weight='bold'>B</text><text x='224' y='58' fill='#E2E8F0' font-family='sans-serif' font-size='14' font-weight='bold'>C</text><text x='95' y='175' fill='#FBBF24' font-family='sans-serif' font-size='13' font-weight='bold'>θ</text><text x='172' y='105' fill='#34D399' font-family='sans-serif' font-size='12' font-weight='bold'>90°-θ</text><text x='140' y='204' fill='#94A3B8' font-family='sans-serif' font-size='12' text-anchor='middle'>Samping θ (4)</text><text x='230' y='128' fill='#34D399' font-family='sans-serif' font-size='12'>Depan θ (3)</text><text x='125' y='115' fill='#38BDF8' font-family='sans-serif' font-size='12' text-anchor='end'>Miring (5)</text><rect x='275' y='35' width='125' height='170' rx='8' fill='#0F172A' stroke='#1E293B' stroke-width='1'/><text x='337' y='58' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Identitas Penyiku</text><line x1='288' y1='68' x2='387' y2='68' stroke='#1E293B' stroke-width='1'/><text x='337' y='92' fill='#FBBF24' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>A + C = 90°</text><text x='337' y='118' fill='#34D399' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>cos C = sin A</text><text x='337' y='142' fill='#38BDF8' font-family='sans-serif' font-size='14' font-weight='bold' text-anchor='middle'>= 3 / 5</text><line x1='288' y1='156' x2='387' y2='156' stroke='#1E293B' stroke-width='1'/><text x='337' y='176' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>30°:60°:90° = 1:√3:2</text><text x='337' y='193' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>45°:45°:90° = 1:1:√2</text></svg>",
+      "caption": "Ilustrasi segitiga siku-siku ABC dengan perbandingan sisi depan, samping, miring dan relasi sudut berpenyiku cos C = sin A."
+    },
+    "detail_materi_lengkap": {
+      "judul_blok": "Katalog Rumus & Sifat Trigonometri Segitiga Siku-Siku",
+      "subjudul_ringkas": "Ringkasan rasio trigonometri, sudut istimewa, dan trik segitiga bersusun untuk soal pengukuran geometri UTBK.",
+      "mode_tampilan": "katalog_rumus_sifat",
+      "label_kolom": {
+        "kolom_1": "Sifat / Rumus & Syarat",
+        "kolom_2": "Contoh Hitung Mini",
+        "kolom_3": "Jebakan / Trik Cepat"
+      },
+      "kelompok": [
+        {
+          "nama_kelompok": "Perbandingan Trigonometri Dasar & Identitas",
+          "ringkasan_kelompok": "Rasio sisi dasar, rasio kebalikan, dan hubungan sudut pada segitiga siku-siku.",
+          "buka_default": true,
+          "butir": [
+            {
+              "judul_poin": "Rasio Sinus, Kosinus, dan Tangen",
+              "penjelasan_singkat": "Untuk sudut lancip $\\theta$: $\\sin \\theta = \\frac{\\text{De}}{\\text{Mi}}$, $\\cos \\theta = \\frac{\\text{Sa}}{\\text{Mi}}$, dan $\\tan \\theta = \\frac{\\text{De}}{\\text{Sa}}$ dengan sisi miring sebagai sisi terpanjang.",
+              "contoh_penerapan": "Jika sisi depan $3$ dan samping $4$, sisi miringnya $\\sqrt{3^2+4^2}=5$, sehingga **$\\sin \\theta = \\frac{3}{5}$**.",
+              "jebakan_atau_catatan": "Posisi depan dan samping selalu mengikuti sudut $\\theta$, bukan patokan garis mendatar atau tegak di gambar.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Rasio Kebalikan: Cosecan, Secan, dan Cotangen",
+              "penjelasan_singkat": "Cukup balik pecahan rasio dasarnya: $\\csc \\theta = \\frac{\\text{Mi}}{\\text{De}}$, $\\sec \\theta = \\frac{\\text{Mi}}{\\text{Sa}}$, dan $\\cot \\theta = \\frac{\\text{Sa}}{\\text{De}}$ untuk $0^\\circ < \\theta < 90^\\circ$.",
+              "contoh_penerapan": "Jika $\\cos \\theta = \\frac{5}{13}$ (tripel $5\\text{-}12\\text{-}13$), maka **$\\sec \\theta = \\frac{13}{5}$** dan **$\\cot \\theta = \\frac{5}{12}$**.",
+              "jebakan_atau_catatan": "Ingat pasangan huruf awal yang berlawanan: $\\sec$ kebalikan $\\cos$, sedangkan $\\csc$ kebalikan $\\sin$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Identitas Tangen dan Pythagoras",
+              "penjelasan_singkat": "Berlaku $\\tan \\theta = \\frac{\\sin \\theta}{\\cos \\theta}$ ($\\cos \\theta \\neq 0$), $\\sin^2 \\theta + \\cos^2 \\theta = 1$, dan $1 + \\tan^2 \\theta = \\sec^2 \\theta$.",
+              "contoh_penerapan": "Jika $\\sin \\theta = \\frac{2}{3}$ pada sudut lancip, maka $\\cos \\theta = \\sqrt{1 - (\\frac{2}{3})^2} =$ **$\\frac{\\sqrt{5}}{3}$**.",
+              "jebakan_atau_catatan": "Daripada hafal banyak identitas, cukup gambar segitiga siku-siku bantu lalu cari sisi ketiganya dengan Pythagoras.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Aturan Sudut Berpenyiku (Jumlah $90^\\circ$)",
+              "penjelasan_singkat": "Karena dua sudut lancip segitiga siku-siku berjumlah $90^\\circ$, berlaku $\\sin(90^\\circ - \\theta) = \\cos \\theta$ dan $\\tan(90^\\circ - \\theta) = \\cot \\theta$.",
+              "contoh_penerapan": "Pada $\\triangle ABC$ siku-siku di $C$, jika $\\sin A = \\frac{7}{25}$, maka **$\\cos B = \\sin A = \\frac{7}{25}$**.",
+              "jebakan_atau_catatan": "Selama $A + B = 90^\\circ$, nilai $\\sin A$ selalu sama dengan $\\cos B$—kamu tidak perlu menghitung panjang sisinya lagi.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Sudut Istimewa & Aplikasi Bangun Datar",
+          "ringkasan_kelompok": "Nilai pasti sudut $0^\\circ\\text{--}90^\\circ$ dan cara cepat menghitung tinggi serta luas bangun datar.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Nilai Pasti Sudut Istimewa ($0^\\circ$ hingga $90^\\circ$)",
+              "penjelasan_singkat": "Urutan $\\sin \\theta$ untuk $0^\\circ, 30^\\circ, 45^\\circ, 60^\\circ, 90^\\circ$ adalah $0, \\frac{1}{2}, \\frac{1}{2}\\sqrt{2}, \\frac{1}{2}\\sqrt{3}, 1$; untuk $\\cos \\theta$, balik saja urutannya.",
+              "contoh_penerapan": "Nilai $\\tan 60^\\circ \\times \\sin 30^\\circ + \\cos 0^\\circ = \\sqrt{3} \\times \\frac{1}{2} + 1 =$ **$\\frac{1}{2}\\sqrt{3} + 1$**.",
+              "jebakan_atau_catatan": "Hati-hati, $\\tan 90^\\circ$ tidak terdefinisi karena dibagi $\\cos 90^\\circ = 0$, sedangkan $\\tan 0^\\circ = 0$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Rasio Sisi Segitiga Siku-Siku Khusus",
+              "penjelasan_singkat": "Sisi di depan sudut $(30^\\circ : 60^\\circ : 90^\\circ)$ berbanding $1 : \\sqrt{3} : 2$, sedangkan $(45^\\circ : 45^\\circ : 90^\\circ)$ berbanding $1 : 1 : \\sqrt{2}$.",
+              "contoh_penerapan": "Jika sisi miring segitiga $30^\\circ\\text{-}60^\\circ\\text{-}90^\\circ$ adalah $10\\text{ cm}$, sisi depan $30^\\circ$ bernilai **$5\\text{ cm}$** dan depan $60^\\circ$ bernilai **$5\\sqrt{3}\\text{ cm}$**.",
+              "jebakan_atau_catatan": "Angka $\\sqrt{3}$ selalu di depan $60^\\circ$, bukan di sisi miring. Sisi terpanjang (rasio $2$) tetap di depan $90^\\circ$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Mencari Tinggi dan Luas Bangun Datar",
+              "penjelasan_singkat": "Cari tinggi tegak lurus dengan $t = s \\sin \\theta$, lalu masukkan ke rumus luas $L = \\frac{1}{2} a t$ (segitiga) atau $L = a t$ (jajargenjang).",
+              "contoh_penerapan": "Jajargenjang beralas $8\\text{ cm}$, sisi miring $6\\text{ cm}$, dan sudut apit $30^\\circ$ punya tinggi $6 \\sin 30^\\circ = 3\\text{ cm}$, sehingga luasnya **$24\\text{ cm}^2$**.",
+              "jebakan_atau_catatan": "Jangan langsung mengalikan alas dengan sisi miring! Kamu wajib mengalikan faktor $\\sin \\theta$ agar mendapat tinggi tegak lurus.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Garis Tinggi Bantu pada Segitiga Sembarang",
+              "penjelasan_singkat": "Tarik satu garis tinggi untuk memecah segitiga sembarang menjadi dua segitiga siku-siku yang bisa dihitung dengan rasio sudut.",
+              "contoh_penerapan": "Pada $\\triangle ABC$ dengan $AB = 4\\sqrt{2}$, $\\angle A = 45^\\circ$, dan $\\angle C = 30^\\circ$, garis tinggi $BD = 4$ langsung memberi **$BC = 8$**.",
+              "jebakan_atau_catatan": "Jangan paksa pakai $\\frac{\\text{Depan}}{\\text{Miring}}$ sebelum ada sudut $90^\\circ$ dari garis tinggi bantu.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Segitiga Siku-Siku Bersusun & Pengukuran Tak Langsung",
+          "ringkasan_kelompok": "Trik menyelesaikan bangun gabungan dua segitiga siku-siku dan soal sudut elevasi.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Segitiga Siku-Siku Bersusun Berbagi Satu Sisi",
+              "penjelasan_singkat": "Saat dua segitiga siku-siku menempel, jadikan sisi bersama (persekutuan) sebagai jembatan untuk pindah dari segitiga pertama ke kedua.",
+              "contoh_penerapan": "Pada $\\triangle ABD$ siku-siku di $B$ ($AB=6$, $\\angle A=30^\\circ$), sisi bersama $BD = 6\\tan 30^\\circ = 2\\sqrt{3}$. Jika menempel pada $\\triangle BCD$ siku-siku di $D$ ($\\angle DBC=45^\\circ$), maka **$CD = BD = 2\\sqrt{3}$**.",
+              "jebakan_atau_catatan": "Cek letak sudut $90^\\circ$ di masing-masing segitiga. Sisi bersama bisa jadi sisi tegak di segitiga pertama, tapi berubah fungsi di segitiga kedua.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Dua Sudut Elevasi pada Satu Objek",
+              "penjelasan_singkat": "Objek setinggi $t$ yang dilihat dari dua titik segaris bersudut $\\alpha$ dan $\\beta$ memenuhi selisih jarak $\\Delta x = t(\\cot \\alpha - \\cot \\beta)$.",
+              "contoh_penerapan": "Menara dilihat dengan sudut $30^\\circ$, lalu pengamat maju $20\\text{ m}$ hingga sudutnya $60^\\circ$. Tingginya $t = \\frac{20}{\\sqrt{3} - \\frac{1}{3}\\sqrt{3}} =$ **$10\\sqrt{3}\\text{ m}$**.",
+              "jebakan_atau_catatan": "Sudut elevasi (mendongak) dan depresi (menunduk) selalu diukur dari garis mendatar, bukan dari tiang vertikal.",
+              "visual": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zona_2_variasi_inti": [
+    {
+      "nomor_variasi": 1,
+      "nama_variasi": "Mencari Nilai Sinus, Kosinus, dan Tangen dari Dua Sisi Segitiga",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Diketahui segitiga siku-siku $PQR$ dengan siku-siku di $Q$. Jika panjang $PQ = 2\\sqrt{6}\\text{ cm}$ dan sisi miring $PR = 5\\text{ cm}$, berapakah nilai $\\tan P + \\cos R$?",
+      "bedah_pola_markdown": "**(1) Cara Konsep Dasar**\nPertama, kita butuh panjang sisi ketiga ($QR$) sebelum menghitung rasio sudutnya. Karena $PR$ adalah sisi miring, pakai Pythagoras:\n$$QR = \\sqrt{PR^2 - PQ^2} = \\sqrt{5^2 - (2\\sqrt{6})^2} = \\sqrt{25 - 24} = 1\\text{ cm}$$\nSekarang cek posisi sisi terhadap masing-masing sudut yang diminta:\n- Dari sudut $P$: sisi depan adalah $QR = 1$ dan samping adalah $PQ = 2\\sqrt{6}$. Maka $\\tan P = \\frac{1}{2\\sqrt{6}} = \\frac{\\sqrt{6}}{12}$.\n- Dari sudut $R$: sisi samping adalah $QR = 1$ dan miring adalah $PR = 5$. Maka $\\cos R = \\frac{1}{5}$.\n\nTinggal samakan penyebutnya: $\\frac{\\sqrt{6}}{12} + \\frac{1}{5} = \\frac{5\\sqrt{6} + 12}{60}$.\n\n**(2) Trik Cepat UTBK**\nJangan terlalu lama menulis rumus Pythagoras. Langsung kuadratkan di kepala: $5^2 = 25$ dan $(2\\sqrt{6})^2 = 24$, selisihnya $1$, jadi $QR = 1$. Untuk $\\cos R$, kamu juga bisa langsung pakai sifat berpenyiku $\\cos R = \\sin P = \\frac{1}{5}$ tanpa mengubah sudut pandang.",
+      "kunci_pembeda": "Soal hanya memberi dua panjang sisi, jadi langkah wajib pertamamu selalu mencari sisi ketiga dengan Pythagoras atau tripel istimewa.",
+      "visual": {
+        "tipe": "svg",
+        "kode": "<svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><polygon points='65,180 265,180 265,95' fill='#38BDF8' fill-opacity='0.18' stroke='#38BDF8' stroke-width='2' stroke-linejoin='round'/><polyline points='253,180 253,168 265,168' fill='none' stroke='#E2E8F0' stroke-width='1.5'/><path d='M 98,180 A 33,33 0 0,0 95,167' fill='none' stroke='#FBBF24' stroke-width='2'/><path d='M 265,123 A 28,28 0 0,0 240,106' fill='none' stroke='#34D399' stroke-width='2'/><text x='48' y='186' fill='#FBBF24' font-family='sans-serif' font-size='14' font-weight='bold'>P</text><text x='272' y='186' fill='#E2E8F0' font-family='sans-serif' font-size='14' font-weight='bold'>Q</text><text x='270' y='88' fill='#34D399' font-family='sans-serif' font-size='14' font-weight='bold'>R</text><text x='165' y='202' fill='#E2E8F0' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'>PQ = 2√6 cm</text><text x='155' y='125' fill='#38BDF8' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='end'>PR = 5 cm</text><text x='275' y='142' fill='#34D399' font-family='sans-serif' font-size='13' font-weight='bold'>QR = 1 cm</text><rect x='45' y='24' width='310' height='36' rx='6' fill='#0F172A' stroke='#1E293B' stroke-width='1'/><text x='200' y='46' fill='#94A3B8' font-family='sans-serif' font-size='12' text-anchor='middle'>Pythagoras: QR = √(5² - (2√6)²) = √(25 - 24) = 1</text></svg>",
+        "caption": "Segitiga siku-siku PQR untuk menentukan sisi ketiga QR menggunakan Pythagoras sebelum menghitung tan P + cos R."
+      }
+    },
+    {
+      "nomor_variasi": 2,
+      "nama_variasi": "Memakai Sudut Istimewa untuk Menghitung Panjang Sisi dan Luas Bangun Datar",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Jajargenjang $ABCD$ memiliki panjang alas $AB = 10\\text{ cm}$, sisi miring $AD = 6\\text{ cm}$, dan $\\angle BAD = 60^\\circ$. Hitunglah luas jajargenjang $ABCD$ tersebut.",
+      "bedah_pola_markdown": "**(1) Cara Konsep Dasar**\nLuas jajargenjang adalah alas $\\times$ tinggi, sementara kita belum punya tingginya. Tarik garis tinggi $DE$ tegak lurus ke alas $AB$ agar muncul segitiga siku-siku $AED$ dengan sudut $60^\\circ$ dan sisi miring $AD = 6\\text{ cm}$.\n\nKarena $DE$ ada di depan sudut $60^\\circ$, gunakan sinus:\n$$\\sin 60^\\circ = \\frac{DE}{AD} \\Rightarrow \\frac{\\sqrt{3}}{2} = \\frac{DE}{6} \\Rightarrow DE = 3\\sqrt{3}\\text{ cm}$$\nSetelah tingginya ketemu, langsung kalikan dengan alasnya:\n$$L = AB \\times DE = 10 \\times 3\\sqrt{3} = 30\\sqrt{3}\\text{ cm}^2$$\n\n**(2) Trik Cepat UTBK**\nLewati penulisan rumus $\\sin 60^\\circ$. Langsung pakai skala $30^\\circ : 60^\\circ : 90^\\circ = 1 : \\sqrt{3} : 2$. Sisi miring (rasio $2$) bernilai $6\\text{ cm}$, artinya faktor pengalinya $3$. Jadi sisi di depan $60^\\circ$ (rasio $\\sqrt{3}$) pasti $3\\sqrt{3}\\text{ cm}$. Kalikan $10$, beres dalam 15 detik!",
+      "kunci_pembeda": "Muncul sudut $30^\\circ$, $45^\\circ$, atau $60^\\circ$ pada bangun datar non-siku-siku yang mengharuskanmu menarik garis tinggi bantu.",
+      "visual": {
+        "tipe": "svg",
+        "kode": "<svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><polygon points='55,180 265,180 335,65 125,65' fill='#38BDF8' fill-opacity='0.18' stroke='#38BDF8' stroke-width='2' stroke-linejoin='round'/><line x1='125' y1='65' x2='125' y2='180' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='5 4'/><polyline points='125,168 137,168 137,180' fill='none' stroke='#FBBF24' stroke-width='1.5'/><path d='M 85,180 A 30,30 0 0,0 71,154' fill='none' stroke='#FBBF24' stroke-width='2'/><text x='40' y='186' fill='#E2E8F0' font-family='sans-serif' font-size='14' font-weight='bold'>A</text><text x='272' y='186' fill='#E2E8F0' font-family='sans-serif' font-size='14' font-weight='bold'>B</text><text x='342' y='65' fill='#E2E8F0' font-family='sans-serif' font-size='14' font-weight='bold'>C</text><text x='118' y='56' fill='#E2E8F0' font-family='sans-serif' font-size='14' font-weight='bold'>D</text><text x='120' y='196' fill='#FBBF24' font-family='sans-serif' font-size='13' font-weight='bold'>E</text><text x='86' y='168' fill='#FBBF24' font-family='sans-serif' font-size='12' font-weight='bold'>60°</text><text x='78' y='118' fill='#38BDF8' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='end'>6 cm</text><text x='132' y='126' fill='#34D399' font-family='sans-serif' font-size='13' font-weight='bold'>t = 3√3 cm</text><text x='200' y='204' fill='#E2E8F0' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'>AB = 10 cm</text><rect x='195' y='24' width='175' height='30' rx='6' fill='#0F172A' stroke='#1E293B' stroke-width='1'/><text x='282' y='43' fill='#34D399' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Luas = 10 × 3√3 = 30√3 cm²</text></svg>",
+        "caption": "Jajargenjang ABCD dengan garis tinggi bantu DE membentuk segitiga istimewa 30°-60°-90° untuk menghitung tinggi dan luas."
+      }
+    },
+    {
+      "nomor_variasi": 3,
+      "nama_variasi": "Menghubungkan Segitiga Siku-Siku Bersusun untuk Mencari Panjang Ruas Garis",
+      "kategori_variasi": "Pengayaan",
+      "stimulus_mini": "Titik $D$ terletak pada sisi $BC$ dari segitiga $ABC$ yang siku-siku di $B$. Jika $\\angle BAC = 60^\\circ$, $\\angle BDA = 45^\\circ$, dan panjang $DC = (6 - 2\\sqrt{3})\\text{ cm}$, tentukan panjang $AB$.",
+      "bedah_pola_markdown": "**(1) Cara Konsep Dasar**\nDi gambar ada dua segitiga siku-siku yang menempel di sisi $AB$: yaitu $\\triangle ABD$ dan $\\triangle ABC$. Misalkan sisi bersama $AB = x$ supaya bisa jadi jembatan.\n\nLihat $\\triangle ABD$ yang punya sudut $45^\\circ$:\n$$\\tan 45^\\circ = \\frac{AB}{BD} \\Rightarrow 1 = \\frac{x}{BD} \\Rightarrow BD = x$$\nSekarang pindah ke segitiga besar $\\triangle ABC$ dengan sudut $\\angle BAC = 60^\\circ$. Panjang total $BC = BD + DC = x + 6 - 2\\sqrt{3}$:\n$$\\tan 60^\\circ = \\frac{BC}{AB} \\Rightarrow \\sqrt{3} = \\frac{x + 6 - 2\\sqrt{3}}{x}$$\nKalikan silang dan kumpulkan $x$ di ruas kiri:\n$$x\\sqrt{3} - x = 6 - 2\\sqrt{3} \\Rightarrow x(\\sqrt{3} - 1) = 2\\sqrt{3}(\\sqrt{3} - 1)$$\nCoret $(\\sqrt{3} - 1)$ di kedua ruas, langsung ketemu $x = 2\\sqrt{3}\\text{ cm}$.\n\n**(2) Trik Cepat UTBK**\nKunci soal segitiga bersusun adalah mengunci sisi bersamanya ($AB = x$). Dari rasio sudut istimewa, kita langsung tahu $BD = x$ dan $BC = x\\sqrt{3}$. Selisihnya adalah $DC = x(\\sqrt{3} - 1)$. Faktorkan angka soal $6 - 2\\sqrt{3}$ menjadi $2\\sqrt{3}(\\sqrt{3} - 1)$ agar faktor akar bisa dicoret tanpa merasionalkan penyebut.",
+      "kunci_pembeda": "Ada dua segitiga siku-siku yang berbagi satu sisi tegak atau miring, sehingga kamu perlu memisalkan sisi bersama itu sebagai $x$.",
+      "visual": {
+        "tipe": "svg",
+        "kode": "<svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><polygon points='95,45 95,180 315,180' fill='#38BDF8' fill-opacity='0.12'/><polygon points='95,45 95,180 230,180' fill='#34D399' fill-opacity='0.15'/><line x1='95' y1='45' x2='95' y2='180' stroke='#38BDF8' stroke-width='2.5'/><line x1='95' y1='180' x2='315' y2='180' stroke='#E2E8F0' stroke-width='2'/><line x1='95' y1='45' x2='315' y2='180' stroke='#E2E8F0' stroke-width='2'/><line x1='95' y1='45' x2='230' y2='180' stroke='#FBBF24' stroke-width='2' stroke-dasharray='5 4'/><polyline points='95,166 109,166 109,180' fill='none' stroke='#94A3B8' stroke-width='1.5'/><path d='M 95 75 A 30 30 0 0 0 121 61' fill='none' stroke='#38BDF8' stroke-width='1.5'/><path d='M 206 180 A 24 24 0 0 1 213 163' fill='none' stroke='#FBBF24' stroke-width='1.5'/><text x='90' y='36' fill='#E2E8F0' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'>A</text><text x='83' y='193' fill='#E2E8F0' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'>B</text><text x='230' y='198' fill='#FBBF24' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'>D</text><text x='324' y='193' fill='#E2E8F0' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'>C</text><text x='85' y='118' fill='#38BDF8' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='end'>x = ?</text><text x='117' y='92' fill='#38BDF8' font-family='sans-serif' font-size='12'>60°</text><text x='184' y='172' fill='#FBBF24' font-family='sans-serif' font-size='12'>45°</text><text x='162' y='198' fill='#34D399' font-family='sans-serif' font-size='12' text-anchor='middle'>x</text><text x='273' y='215' fill='#FB7185' font-family='sans-serif' font-size='12' text-anchor='middle'>6 - 2√3 cm</text><line x1='232' y1='186' x2='313' y2='186' stroke='#FB7185' stroke-width='1.5'/></svg>",
+        "caption": "Segitiga siku-siku bersusun ABC dan ABD dengan sisi persekutuan AB = x"
+      }
+    }
+  ],
+  "zona_3_uji_pemahaman": [
+    {
+      "nomor_soal": 1,
+      "menguji_variasi_ke": [
+        1,
+        2
+      ],
+      "tipe_soal_utbk": "Pernyataan 1-2-3-4",
+      "pertanyaan_markdown": "Diketahui segitiga siku-siku $ABC$ dengan siku-siku di $B$. Jika $\\sin A = \\frac{1}{3}$ dan panjang sisi $AB = 4\\sqrt{2}\\text{ cm}$, perhatikan empat pernyataan berikut:\n\n(1) Panjang sisi $BC = 2\\text{ cm}$.\n(2) Nilai $\\tan C = 2\\sqrt{2}$.\n(3) Luas segitiga $ABC$ adalah $4\\sqrt{2}\\text{ cm}^2$.\n(4) Nilai $\\cos A + \\sin C = \\frac{4\\sqrt{2}}{3}$.\n\nPernyataan yang bernilai benar adalah ....",
+      "opsi_jawaban": [
+        "A. (1), (2), dan (3) SAJA yang benar.",
+        "B. (1) dan (3) SAJA yang benar.",
+        "C. (2) dan (4) SAJA yang benar.",
+        "D. HANYA (4) yang benar.",
+        "E. SEMUA pernyataan benar."
+      ],
+      "kunci_jawaban": "E",
+      "bedah_cepat_markdown": "Langkah pertama, ubah rasio $\\sin A = \\frac{BC}{AC} = \\frac{1}{3}$ menjadi permisalan sisi: $BC = k$ dan sisi miring $AC = 3k$. Dengan Pythagoras, sisi sampingnya adalah $AB = \\sqrt{9k^2 - k^2} = 2\\sqrt{2}k$.\n\nKarena di soal $AB = 4\\sqrt{2}$, berarti $k = 2$. Dari sini semua panjang sisi terbuka: $BC = 2\\text{ cm}$ dan $AC = 6\\text{ cm}$. Mari kita cek satu per satu:\n- **(1) Benar:** $BC = 2\\text{ cm}$.\n- **(2) Benar:** $\\tan C = \\frac{\\text{Depan } C}{\\text{Samping } C} = \\frac{AB}{BC} = \\frac{4\\sqrt{2}}{2} = 2\\sqrt{2}$.\n- **(3) Benar:** $\\text{Luas} = \\frac{1}{2} \\times 4\\sqrt{2} \\times 2 = 4\\sqrt{2}\\text{ cm}^2$.\n- **(4) Benar:** Karena $A + C = 90^\\circ$, nilai $\\sin C = \\cos A$. Jadi $\\cos A + \\sin C = 2\\cos A = 2\\left(\\frac{4\\sqrt{2}}{6}\\right) = \\frac{4\\sqrt{2}}{3}$.",
+      "visual": {
+        "tipe": "svg",
+        "kode": "<svg viewBox='0 0 380 230' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><polygon points='85,55 85,175 295,175' fill='#38BDF8' fill-opacity='0.16' stroke='#38BDF8' stroke-width='2'/><polyline points='85,161 99,161 99,175' fill='none' stroke='#94A3B8' stroke-width='1.5'/><path d='M 263 175 A 32 32 0 0 1 267 159' fill='none' stroke='#FBBF24' stroke-width='1.5'/><text x='306' y='182' fill='#E2E8F0' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='start'>A</text><text x='73' y='185' fill='#E2E8F0' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'>B</text><text x='85' y='44' fill='#E2E8F0' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'>C</text><text x='242' y='168' fill='#FBBF24' font-family='sans-serif' font-size='12'>A</text><text x='190' y='195' fill='#E2E8F0' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'>4√2 cm</text><text x='72' y='118' fill='#94A3B8' font-family='sans-serif' font-size='12' text-anchor='end'>?</text><text x='202' y='105' fill='#94A3B8' font-family='sans-serif' font-size='12' text-anchor='start'>?</text><rect x='235' y='35' width='115' height='32' rx='6' fill='#1E293B' stroke='#38BDF8' stroke-width='1'/><text x='292' y='55' fill='#38BDF8' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>sin A = 1 / 3</text></svg>",
+        "caption": "Segitiga siku-siku ABC di B dengan panjang AB = 4√2 cm dan rasio sin A = 1/3"
+      }
+    },
+    {
+      "nomor_soal": 2,
+      "menguji_variasi_ke": [
+        2,
+        3
+      ],
+      "tipe_soal_utbk": "Kuantitas P vs Q",
+      "pertanyaan_markdown": "Pada trapesium siku-siku $ABCD$ dengan $AB \\parallel DC$ dan $\\angle A = \\angle D = 90^\\circ$, diketahui panjang $AD = 6\\text{ cm}$, $DC = 5\\text{ cm}$, dan $\\angle ABC = 30^\\circ$.\n\nBerdasarkan informasi tersebut, manakah hubungan yang tepat antara kuantitas $P$ dan $Q$ berikut?\n\n- **$P$**: Luas trapesium $ABCD$ (dalam $\\text{cm}^2$)\n- **$Q$**: $30 + 18\\sqrt{3}$",
+      "opsi_jawaban": [
+        "A. P > Q",
+        "B. Q > P",
+        "C. P = Q",
+        "D. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas.",
+        "E. P + Q = 60"
+      ],
+      "kunci_jawaban": "C",
+      "bedah_cepat_markdown": "Untuk mencari alas bawah $AB$, potong trapesium dengan garis tinggi $CE \\perp AB$. Bagian kirinya adalah persegi panjang, jadi $AE = DC = 5\\text{ cm}$ dan $CE = AD = 6\\text{ cm}$.\n\nSekarang fokus ke segitiga siku-siku $BEC$ dengan $\\angle B = 30^\\circ$. Sisi $CE = 6\\text{ cm}$ berada di depan sudut $30^\\circ$ (rasio $1$). Maka sisi $EB$ yang berada di depan sudut $60^\\circ$ (rasio $\\sqrt{3}$) otomatis bernilai $6\\sqrt{3}\\text{ cm}$. Akibatnya, panjang $AB = 5 + 6\\sqrt{3}\\text{ cm}$.\n\nMasukkan ke rumus luas trapesium:\n$$P = \\frac{(AB + DC) \\times AD}{2} = \\frac{(10 + 6\\sqrt{3}) \\times 6}{2} = 30 + 18\\sqrt{3}$$\nHasilnya sama persis dengan $Q = 30 + 18\\sqrt{3}$, sehingga **$P = Q$**.",
+      "visual": {
+        "tipe": "svg",
+        "kode": "<svg viewBox='0 0 380 230' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><polygon points='65,65 155,65 315,175 65,175' fill='#38BDF8' fill-opacity='0.16' stroke='#38BDF8' stroke-width='2'/><line x1='155' y1='65' x2='155' y2='175' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='5 4'/><polyline points='65,79 79,79 79,65' fill='none' stroke='#94A3B8' stroke-width='1.5'/><polyline points='65,161 79,161 79,175' fill='none' stroke='#94A3B8' stroke-width='1.5'/><polyline points='155,161 169,161 169,175' fill='none' stroke='#FBBF24' stroke-width='1.2'/><path d='M 282 175 A 33 33 0 0 1 288 156' fill='none' stroke='#FBBF24' stroke-width='1.5'/><text x='55' y='188' fill='#E2E8F0' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'>A</text><text x='324' y='188' fill='#E2E8F0' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'>B</text><text x='158' y='55' fill='#E2E8F0' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'>C</text><text x='55' y='60' fill='#E2E8F0' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'>D</text><text x='53' y='124' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='end'>6 cm</text><text x='110' y='55' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>5 cm</text><text x='262' y='168' fill='#FBBF24' font-family='sans-serif' font-size='12' font-weight='bold'>30°</text><text x='190' y='196' fill='#94A3B8' font-family='sans-serif' font-size='12' text-anchor='middle'>AB = ?</text></svg>",
+        "caption": "Trapesium siku-siku ABCD dengan AD = 6 cm, DC = 5 cm, dan sudut ABC = 30 derajat"
+      }
+    },
+    {
+      "nomor_soal": 3,
+      "menguji_variasi_ke": [
+        2,
+        3
+      ],
+      "tipe_soal_utbk": "Isian Singkat",
+      "pertanyaan_markdown": "Sebuah menara pengawas $TP$ berdiri tegak lurus pada bidang datar. Dari titik $A$ dan titik $B$ yang segaris dengan kaki menara $P$ (dengan $B$ terletak di antara $A$ dan $P$), sudut elevasi puncak menara $T$ berturut-turut adalah $30^\\circ$ dan $60^\\circ$. Jika jarak antara titik $A$ dan titik $B$ adalah $24\\text{ meter}$, tinggi menara $TP$ adalah $k\\sqrt{3}\\text{ meter}$. Nilai bilangan bulat $k$ adalah .... *(Tuliskan jawaban dalam bentuk bilangan bulat eksak)*",
+      "opsi_jawaban": [],
+      "kunci_jawaban": "12",
+      "bedah_cepat_markdown": "Ada jalan pintas geometri yang jauh lebih cepat daripada memakai rumus kotangen. Lihat $\\triangle TAB$: sudut luar $\\angle TBP = 60^\\circ$ sama dengan jumlah dua sudut dalam jauhnya ($\\angle TAB + \\angle ATB$). Karena $\\angle TAB = 30^\\circ$, maka $\\angle ATB = 60^\\circ - 30^\\circ = 30^\\circ$.\n\nArtinya, $\\triangle TAB$ adalah segitiga sama kaki sehingga panjang $TB = AB = 24\\text{ meter}$. Sekarang tinggal hitung tinggi menara $TP$ di segitiga siku-siku $TBP$:\n$$TP = TB \\times \\sin 60^\\circ = 24 \\times \\frac{\\sqrt{3}}{2} = 12\\sqrt{3}\\text{ meter}$$\nKarena $TP = k\\sqrt{3}$, nilai $k$ adalah **12**.",
+      "visual": {
+        "tipe": "svg",
+        "kode": "<svg viewBox='0 0 380 230' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><polygon points='60,180 310,180 310,45' fill='#38BDF8' fill-opacity='0.1'/><polygon points='230,180 310,180 310,45' fill='#38BDF8' fill-opacity='0.14'/><line x1='35' y1='180' x2='345' y2='180' stroke='#94A3B8' stroke-width='1.5'/><line x1='310' y1='45' x2='310' y2='180' stroke='#38BDF8' stroke-width='2.5'/><line x1='60' y1='180' x2='310' y2='45' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='5 4'/><line x1='230' y1='180' x2='310' y2='45' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='5 4'/><polyline points='298,180 298,168 310,168' fill='none' stroke='#E2E8F0' stroke-width='1.5'/><path d='M 92,180 A 32,32 0 0,0 88.2,164.8' fill='none' stroke='#FBBF24' stroke-width='1.5'/><path d='M 252,180 A 22,22 0 0,0 241.3,160.8' fill='none' stroke='#FBBF24' stroke-width='1.5'/><line x1='60' y1='190' x2='60' y2='200' stroke='#34D399' stroke-width='1.2'/><line x1='230' y1='190' x2='230' y2='200' stroke='#34D399' stroke-width='1.2'/><line x1='60' y1='195' x2='115' y2='195' stroke='#34D399' stroke-width='1.2'/><line x1='175' y1='195' x2='230' y2='195' stroke='#34D399' stroke-width='1.2'/><circle cx='60' cy='180' r='3' fill='#E2E8F0'/><circle cx='230' cy='180' r='3' fill='#E2E8F0'/><circle cx='310' cy='180' r='3' fill='#E2E8F0'/><circle cx='310' cy='45' r='3' fill='#38BDF8'/><text x='310' y='35' fill='#38BDF8' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'>T</text><text x='315' y='197' fill='#E2E8F0' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='start'>P</text><text x='50' y='197' fill='#E2E8F0' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'>A</text><text x='236' y='197' fill='#E2E8F0' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='start'>B</text><text x='100' y='173' fill='#FBBF24' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='start'>30°</text><text x='255' y='171' fill='#FBBF24' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='start'>60°</text><text x='145' y='199' fill='#34D399' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>24 m</text><text x='320' y='116' fill='#38BDF8' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='start'>k√3 m</text></svg>",
+        "caption": "Ilustrasi sudut elevasi puncak menara TP dari titik A (30°) dan titik B (60°) yang berjarak 24 m."
+      }
+    }
+  ]
+}

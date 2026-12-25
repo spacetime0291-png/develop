@@ -1,0 +1,250 @@
+{
+  "kode_subbab": "pm-03-04",
+  "subtes": "Subtes 7: Penalaran Matematika (PM)",
+  "bab": "Bab 3: Geometri Terapan dan Pengukuran",
+  "judul_subbab": "Pengukuran Waktu, Zona Waktu, Jadwal Siklik, dan Rute",
+  "klasifikasi_materi": "INTI",
+  "indikator_klasifikasi_web": "Inti (Prioritas Utama UTBK)",
+  "zona_1_peta_taktis": {
+    "estimasi_menit_baca": 7,
+    "frekuensi_utbk": "Sangat Tinggi",
+    "exam_hook": {
+      "pertanyaan_pemantik": "Pesawat berangkat dari Jakarta pukul 22.30 WIB menuju Jayapura dengan lama terbang 5 jam 15 menit. Kenapa penumpang tidak mendarat pukul 03.45 WIT keesokan harinya?",
+      "opsi_cepat": [
+        "Karena beda zona waktu menambah 2 jam menjadi pukul 05.45 WIT",
+        "Karena beda zona waktu mengurangi 2 jam menjadi pukul 01.45 WIT"
+      ],
+      "jawaban_benar_index": 0,
+      "penjelasan_kilat": "Jayapura ($\\text{UTC}+9$) berada 2 jam lebih cepat di timur Jakarta ($\\text{UTC}+7$). Jadi, setelah menambah durasi terbang ($03.45\\text{ WIB}$), kamu wajib menambah $+2\\text{ jam}$ lagi sehingga tiba pukul $05.45\\text{ WIT}$."
+    },
+    "konsep_inti_markdown": "- **Konversi Zona Waktu:** $\\text{Waktu Tujuan} = \\text{Waktu Asal} + \\text{Durasi} + (\\text{UTC}_{\\text{Tujuan}} - \\text{UTC}_{\\text{Asal}})$. Bergerak ke timur ditambah ($+$), ke barat dikurangi ($-$).\n- **Zona Indonesia:** $\\text{WIB}$ ($\\text{UTC}+7$), $\\text{WITA}$ ($\\text{UTC}+8$), dan $\\text{WIT}$ ($\\text{UTC}+9$).\n- **Durasi Multi-Transit:** Jumlahkan dulu semua waktu terbang dan transit di satu zona waktu yang sama, baru konversi di akhir.\n- **Jadwal Siklik:** Jadwal bertemu lagi mengikuti $\\text{KPK}$ periode. Untuk mencari nama harinya, cukup ambil sisa bagi $\\text{KPK}$ terhadap $7$.\n- **Optimasi Rute:** Dahulukan lokasi dengan jam tutup paling ketat, baru cari rute dengan total waktu tersingkat.",
+    "radar_jebakan_utbk": [
+      "Menghitung durasi perjalanan lintas zona tanpa menyamakan zona waktunya dulu, sehingga selisih jam terhitung ganda atau malah terlewat.",
+      "Salah menentukan ganti hari saat melewati tengah malam ($00.00$ atau $24.00$): ke timur tanggal bisa maju, ke barat tanggal bisa mundur.",
+      "Asal memilih rute terdekat tanpa mengecek jam tutup lokasi, sehingga kurir tiba saat tempat tujuan sudah tutup."
+    ],
+    "stimulus_utama_bersama": "**Operasional Penerbangan Kargo dan Distribusi Medis PT Dirgantara Logistik (DILOG)**\n\nPT Dirgantara Logistik (DILOG) menjalankan pengiriman kargo udara dan darat lintas zona waktu dengan acuan standar berikut: Jakarta ($\\text{WIB} = \\text{UTC}+7$), Makassar ($\\text{WITA} = \\text{UTC}+8$), Jayapura ($\\text{WIT} = \\text{UTC}+9$), Frankfurt ($\\text{CET} = \\text{UTC}+1$), dan Tokyo ($\\text{JST} = \\text{UTC}+9$).\n\n**1. Jadwal Penerbangan Berantai (DILOG-01)**\nSetiap hari Senin, pesawat kargo DILOG-01 terbang dari Bandara Soekarno-Hatta Jakarta (CGK) ke Bandara Sentani Jayapura (DJJ) dengan transit di Bandara Sultan Hasanuddin Makassar (UPG):\n- Berangkat dari Jakarta (CGK): **Senin, pukul 06.30 WIB**.\n- Lama terbang murni CGK $\\rightarrow$ UPG: **2 jam 25 menit**.\n- Jeda wajib bongkar muat dan isi bahan bakar di UPG: **1 jam 15 menit**.\n- Lama terbang murni UPG $\\rightarrow$ DJJ: **3 jam 10 menit**.\n\n**2. Jadwal Siklik Pemeliharaan & Terminal**\n- Pesawat DILOG-01 menjalani perawatan rutin: inspeksi mesin tiap **6 hari**, kalibrasi radar tiap **8 hari**, dan audit keamanan kargo tiap **12 hari**. Ketiganya dilakukan bersamaan pertama kali pada hari **Senin**.\n- Di terminal kargo CGK, batch vaksin diberangkatkan tiap **45 menit** sekali sejak pukul 06.00 WIB, sedangkan truk pendingin mitra datang tiap **60 menit** sekali sejak pukul 06.00 WIB.\n\n**3. Jaringan Distribusi Darat Jayapura**\nSetibanya di Bandara DJJ, muatan medis dipindahkan ke mobil kurir selama **10 menit**. Kurir lalu mengantar paket ke tiga rumah sakit: **RS Harapan (H)**, **RS Sentani (S)**, dan **RS Abepura (A)**, kemudian harus kembali ke **Bandara (B)** paling lambat pukul **18.00 WIT**. Waktu tempuh antar-titik (bolak-balik sama) ada di tabel berikut:\n\n| Rute Antar-Titik | Waktu Tempuh | Rute Antar-Titik | Waktu Tempuh |\n| :--- | :---: | :--- | :---: |\n| Bandara (B) $\\leftrightarrow$ RS Harapan (H) | 25 menit | RS Harapan (H) $\\leftrightarrow$ RS Sentani (S) | 15 menit |\n| Bandara (B) $\\leftrightarrow$ RS Sentani (S) | 20 menit | RS Harapan (H) $\\leftrightarrow$ RS Abepura (A) | 30 menit |\n| Bandara (B) $\\leftrightarrow$ RS Abepura (A) | 40 menit | RS Sentani (S) $\\leftrightarrow$ RS Abepura (A) | 35 menit |\n\n*Catatan Operasional:* Bongkar muat di tiap rumah sakit memakan waktu **10 menit**. **RS Abepura (A)** menutup loket penerimaan tepat pukul **16.30 WIT** (kurir wajib tiba paling lambat pukul 16.30 WIT), sedangkan RS Harapan dan RS Sentani buka hingga pukul 18.00 WIT.",
+    "visual": null,
+    "detail_materi_lengkap": {
+      "judul_blok": "Katalog Rumus dan Trik Waktu, Zona Waktu, Jadwal Siklik, serta Rute",
+      "subjudul_ringkas": "Ringkasan praktis rumus beda zona waktu, perjalanan multi-transit, jadwal berulang (KPK-modulo), dan optimasi rute berbatas jam tutup.",
+      "mode_tampilan": "katalog_rumus_sifat",
+      "label_kolom": {
+        "kolom_1": "Konsep / Rumus & Syarat",
+        "kolom_2": "Contoh Hitung Mini",
+        "kolom_3": "Jebakan / Trik Cepat"
+      },
+      "kelompok": [
+        {
+          "nama_kelompok": "Konversi Zona Waktu Nasional dan Internasional",
+          "ringkasan_kelompok": "Cara cepat menggeser jam lokal antarwilayah Indonesia dan lintas zona UTC dunia.",
+          "buka_default": true,
+          "butir": [
+            {
+              "judul_poin": "Beda Zona Waktu Indonesia ($\\text{WIB}, \\text{WITA}, \\text{WIT}$)",
+              "penjelasan_singkat": "Tiap zona berselisih $1\\text{ jam}$. Semakin ke timur jam semakin maju ($+$), semakin ke barat semakin mundur ($-$).",
+              "contoh_penerapan": "Rapat daring pukul $09.00\\text{ WIB}$ berarti dimulai bersamaan pada pukul **$10.00\\text{ WITA}$** dan **$11.00\\text{ WIT}$**.",
+              "jebakan_atau_catatan": "Jangan malah menambah jam saat terbang dari Jayapura ($\\text{WIT}$) ke Jakarta ($\\text{WIB}$). Arah barat wajib dikurangi $2\\text{ jam}$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Rumus Umum Lintas Zona $\\text{UTC}$",
+              "penjelasan_singkat": "Pakai rumus $T_{\\text{tujuan}} = T_{\\text{asal}} + \\Delta t_{\\text{tempuh}} + (\\text{UTC}_{\\text{tujuan}} - \\text{UTC}_{\\text{asal}})$. Ingat, zona barat bernilai negatif ($-$).",
+              "contoh_penerapan": "Terbang dari Jakarta ($\\text{UTC}+7$) pukul $10.00$ selama $14\\text{ jam}$ ke London ($\\text{UTC}+0$) tiba pukul **$17.00\\text{ waktu London}$**.",
+              "jebakan_atau_catatan": "Hati-hati dengan zona barat seperti $\\text{UTC}-5$. Selisihnya dari $\\text{UTC}+7$ adalah $-5 - 7 = -12\\text{ jam}$, bukan $2\\text{ jam}$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Aturan Ganti Hari di Batas Pukul $24.00$",
+              "penjelasan_singkat": "Jika hasil hitungan $\\ge 24.00$, kurangi $24\\text{ jam}$ dan maju $1\\text{ hari}$. Jika $< 00.00$, tambah $24\\text{ jam}$ dan mundur $1\\text{ hari}$.",
+              "contoh_penerapan": "Pukul $02.00\\text{ WIB}$ hari Selasa diubah ke New York ($\\text{UTC}-5$, selisih $-12\\text{ jam}$) menjadi **$14.00\\text{ hari Senin}$**.",
+              "jebakan_atau_catatan": "Soal UTBK sering menjebak lewat nama hari, bukan cuma jamnya. Selalu cek apakah hitunganmu melewati pukul $00.00$ atau $24.00$.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Durasi Perjalanan Multi-Transit",
+          "ringkasan_kelompok": "Cara menghitung total waktu tempuh dan jeda transit lintas zona tanpa salah hitung.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Samakan Zona Waktu Sebelum Hitung Durasi",
+              "penjelasan_singkat": "Ubah dulu jam berangkat dan jam tiba ke satu zona $\\text{UTC}$ yang sama, baru cari selisih waktunya.",
+              "contoh_penerapan": "Berangkat $08.00\\text{ WIB}$ ($\\text{UTC}+7$) dan tiba $15.00\\text{ WIT}$ ($\\text{UTC}+9$ atau $13.00\\text{ WIB}$). Jadi, durasi totalnya **$5\\text{ jam}$**.",
+              "jebakan_atau_catatan": "Langsung mengurangkan $15.00 - 08.00 = 7\\text{ jam}$ tanpa menyamakan zona $\\text{UTC}$ adalah kesalahan paling sering terjadi.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Memecah Waktu Terbang dan Jeda Transit",
+              "penjelasan_singkat": "Total perjalanan adalah $T_{\\text{total}} = \\sum t_{\\text{terbang}} + \\sum t_{\\text{transit}}$. Jeda transit cukup dihitung dari jam tiba sampai berangkat di bandara yang sama.",
+              "contoh_penerapan": "Terbang $2\\text{ jam}$, transit $1\\text{ jam } 30\\text{ menit}$, lalu terbang lagi $3\\text{ jam}$. Total durasi perjalanan = **$6\\text{ jam } 30\\text{ menit}$**.",
+              "jebakan_atau_catatan": "Selama transit di satu bandara, zona waktunya tidak berubah. Jadi kamu tidak perlu menambah atau mengurangi selisih UTC saat transit.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Hitung Mundur dari Batas Jam Tiba",
+              "penjelasan_singkat": "Untuk mencari jam berangkat maksimal, balik rumusnya: $T_{\\text{berangkat}} = T_{\\text{tiba}} - T_{\\text{total}} - (\\text{UTC}_{\\text{tujuan}} - \\text{UTC}_{\\text{asal}})$.",
+              "contoh_penerapan": "Rapat di Makassar pukul $13.00\\text{ WITA}$ ($12.00\\text{ WIB}$). Dengan lama terbang $2\\text{ jam } 30\\text{ menit}$, kamu wajib berangkat dari Jakarta maksimal **$09.30\\text{ WIB}$**.",
+              "jebakan_atau_catatan": "Jika soal menyebut syarat *check-in* atau lapor diri di bandara, jangan lupa masukkan durasi itu ke dalam $T_{\\text{total}}$.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Jadwal Siklik, KPK, dan Sisa Bagi (Modulo)",
+          "ringkasan_kelompok": "Menentukan kapan dua atau lebih jadwal berulang bertemu lagi pada hari atau jam yang sama.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Jadwal Bertemu Lagi Pakai $\\text{KPK}$",
+              "penjelasan_singkat": "Beberapa kegiatan dengan jeda waktu $p_1, p_2, \\dots, p_n$ akan bertemu bersamaan lagi setiap kelipatan persekutuan terkecilnya: $\\text{KPK}(p_1, p_2, \\dots, p_n)$.",
+              "contoh_penerapan": "Bus A berangkat tiap $15\\text{ menit}$ dan Bus B tiap $20\\text{ menit}$ mulai $06.00$. Karena $\\text{KPK}(15, 20) = 60$, keduanya bertemu lagi pukul **$07.00$**.",
+              "jebakan_atau_catatan": "Pastikan satuan semua jeda waktu sudah sama (semua menit, semua jam, atau semua hari) sebelum mencari $\\text{KPK}$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Cari Nama Hari dengan Sisa Bagi $7$",
+              "penjelasan_singkat": "Karena $1\\text{ minggu} = 7\\text{ hari}$, cukup bagi $\\text{KPK}$ dengan $7$, lalu geser hari awal maju sesuai sisa baginya: $(H + \\text{KPK}) \\pmod{7}$.",
+              "contoh_penerapan": "Patroli bareng hari Rabu dengan $\\text{KPK} = 24\\text{ hari}$. Karena $24$ dibagi $7$ bersisa $3$, geser $3\\text{ hari}$ setelah Rabu menjadi hari **Sabtu**.",
+              "jebakan_atau_catatan": "Jika soal menanyakan jadwal sebelumnya (mundur ke masa lalu), geser mundur hari awal sesuai sisa baginya, bukan maju.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Cari Jam Pertemuan dengan Sisa Bagi $24$",
+              "penjelasan_singkat": "Untuk siklus jam, cari $(J_{\\text{awal}} + \\text{KPK}) \\pmod{24}$ untuk jamnya, dan hasil bagi bulat $\\lfloor \\frac{J_{\\text{awal}} + \\text{KPK}}{24} \\rfloor$ untuk tambahan harinya.",
+              "contoh_penerapan": "Mesin dicek bareng pukul $14.00$ dengan $\\text{KPK} = 30\\text{ jam}$. Totalnya $14 + 30 = 44\\text{ jam} = 1\\text{ hari } 20\\text{ jam}$, jadi bertemu lagi pukul **$20.00$ esoknya**.",
+              "jebakan_atau_catatan": "Jika sisa bagi terhadap $24$ adalah $0$, artinya tepat pukul $00.00$ (tengah malam hari baru), bukan pukul $24.00$ hari sebelumnya.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Siklus dengan Jam Mulai Berbeda (*Offset*)",
+              "penjelasan_singkat": "Jika dua kegiatan tidak mulai bersamaan, daftar dulu kelipatan waktunya masing-masing sampai ketemu titik temu pertama.",
+              "contoh_penerapan": "Lampu A nyala tiap $4\\text{ menit}$ mulai $08.00$ ($08.00, 08.04, 08.08$), lampu B tiap $6\\text{ menit}$ mulai $08.02$ ($08.02, 08.08$). Keduanya bareng pukul **$08.08$**.",
+              "jebakan_atau_catatan": "Jangan langsung pakai $\\text{KPK}(4,6) = 12$ dari pukul $08.00$ karena start kedua lampu tidak bersamaan.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Optimasi Rute dan Batas Jam Operasional",
+          "ringkasan_kelompok": "Trik menyusun urutan kunjungan banyak lokasi agar tidak telat dari jam tutup sekaligus paling cepat.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Dahulukan Lokasi dengan Jam Tutup Terketat",
+              "penjelasan_singkat": "Kunjungi dulu tempat yang tutup paling awal selama waktunya masih terkejar, baru urutkan sisanya untuk menghemat waktu.",
+              "contoh_penerapan": "Kurir pukul $15.00$ wajib ke **Kantor Pos (tutup $16.00$)** dulu ketimbang Gudang (tutup $20.00$), meski Gudang lebih dekat.",
+              "jebakan_atau_catatan": "Asal memilih lokasi terdekat tanpa melirik jam tutup bikin kurir gagal mengirim paket ke lokasi berikutnya.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Hitung Waktu Tunggu Jika Tiba Kepagian",
+              "penjelasan_singkat": "Kalau kurir tiba sebelum jam buka $B_i$, jam selesai layanan dihitung dari $B_i + t_{\\text{layanan}}$, bukan dari jam tiba.",
+              "contoh_penerapan": "Tiba di bank pukul $07.45$, padahal bank baru buka $08.00$ dengan layanan $15\\text{ menit}$. Kurir baru bisa jalan lagi pukul **$08.15$**.",
+              "jebakan_atau_catatan": "Jangan langsung menjumlahkan waktu jalan dan layanan tanpa menghitung jeda menunggu saat tiba terlalu pagi.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Cek Rute Valid dan Total Batas Waktu",
+              "penjelasan_singkat": "Rute dianggap valid jika $T_{\\text{tiba}, i} \\le T_{\\text{tutup}, i}$ di semua titik dan total waktu (jalan + layanan + tunggu) $\\le T_{\\text{maks}}$.",
+              "contoh_penerapan": "Antara dua rute valid A–B–C ($95\\text{ menit}$) dan B–A–C ($85\\text{ menit}$), pilih **B–A–C** karena menghemat **$10\\text{ menit}$**.",
+              "jebakan_atau_catatan": "Cek baik-baik kalimat soal: apakah kurir wajib pulang ke titik awal (rute tertutup) atau boleh selesai di titik terakhir.",
+              "visual": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zona_2_variasi_inti": [
+    {
+      "nomor_variasi": 1,
+      "nama_variasi": "Konversi Zona Waktu Nasional (WIB, WITA, WIT) dan Internasional (UTC/GMT) untuk Penerbangan & Rapat Daring",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Merujuk jadwal DILOG-01: pesawat berangkat dari Jakarta pukul 06.30 WIB dan terbang 2 jam 25 menit menuju Makassar (WITA). Jika tepat saat mendarat di Makassar langsung diadakan rapat daring bersama kantor Frankfurt (CET) dan Tokyo (JST), pukul berapa rapat dimulai di ketiga kota itu?",
+      "bedah_pola_markdown": "**1. Petakan Data (Formulating)**\nPesawat berangkat pukul $06.30\\text{ WIB}$ ($\\text{UTC}+7$) dengan lama terbang $2\\text{ jam } 25\\text{ menit}$. Kita diminta mencari jam mendarat dalam waktu lokal Makassar ($\\text{UTC}+8$), Frankfurt ($\\text{UTC}+1$), dan Tokyo ($\\text{UTC}+9$).\n\n**2. Susun Strategi (Employing)**\nJangan langsung loncat zona. Cari dulu jam mendarat dalam zona asal ($\\text{WIB}$), lalu geser ke tiap kota memakai selisih $\\text{UTC}$:\n$$\\text{Waktu Tujuan} = \\text{Waktu WIB} + (\\text{UTC}_{\\text{Tujuan}} - 7)$$\n\n**3. Hitung Cepat & Cek Logika (Interpreting & Evaluating)**\nJam mendarat dalam acuan Jakarta adalah $06.30 + 02.25 = 08.55\\text{ WIB}$. Sekarang tinggal kita geser sesuai selisih $\\text{UTC}$ masing-masing kota:\n- **Makassar ($+1\\text{ jam}$):** $08.55 + 01.00 = 09.55\\text{ WITA}$.\n- **Frankfurt ($-6\\text{ jam}$):** $08.55 - 06.00 = 02.55\\text{ CET}$ (Senin dini hari).\n- **Tokyo ($+2\\text{ jam}$):** $08.55 + 02.00 = 10.55\\text{ JST}$.\nDari sisi praktik kerja, pukul $02.55\\text{ CET}$ tentu tidak ideal bagi tim Frankfurt karena masih tengah malam.",
+      "kunci_pembeda": "Fokus variasi ini adalah mengubah satu titik waktu kejadian yang sama ke beberapa zona waktu sekaligus memakai selisih jam UTC.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 2,
+      "nama_variasi": "Durasi Perjalanan Multi-Transit dengan Perubahan Zona Waktu dan Jeda Transit",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Merujuk jadwal DILOG-01: pesawat berangkat dari Jakarta pukul 06.30 WIB, terbang 2 jam 25 menit ke Makassar, transit 1 jam 15 menit, lalu terbang 3 jam 10 menit ke Jayapura (WIT). Pukul berapa pesawat mendarat di Jayapura?",
+      "bedah_pola_markdown": "**1. Petakan Data (Formulating)**\nAda tiga potongan waktu beruntun: terbang pertama $2\\text{ jam } 25\\text{ menit}$, transit $1\\text{ jam } 15\\text{ menit}$, dan terbang kedua $3\\text{ jam } 10\\text{ menit}$. Start dari Jakarta ($\\text{UTC}+7$) pukul $06.30\\text{ WIB}$ dan finish di Jayapura ($\\text{UTC}+9$).\n\n**2. Susun Strategi (Employing)**\nTrik anti-salah untuk soal multi-transit: abaikan dulu zona waktu Makassar! Jumlahkan seluruh durasi dalam acuan $\\text{WIB}$, baru konversi sekali di akhir ke $\\text{WIT}$:\n$$\\text{Tiba}_{\\text{WIT}} = \\text{Berangkat}_{\\text{WIB}} + \\sum \\text{Durasi} + (9 - 7)$$\n\n**3. Hitung Cepat & Cek Logika (Interpreting & Evaluating)**\nJumlahkan dulu semua durasinya:\n$$(2\\text{ j } 25\\text{ m}) + (1\\text{ j } 15\\text{ m}) + (3\\text{ j } 10\\text{ m}) = 6\\text{ jam } 50\\text{ menit}$$\nTambahkan ke jam berangkat: $06.30 + 06.50 = 13.20\\text{ WIB}$. Terakhir, ubah ke $\\text{WIT}$ ($+2\\text{ jam}$) sehingga mendarat pukul **$15.20\\text{ WIT}$** pada hari Senin yang sama.",
+      "kunci_pembeda": "Semua waktu terbang dan jeda transit digabung jadi satu total durasi dulu di zona asal, baru dikonversi satu kali ke zona tujuan akhir.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 3,
+      "nama_variasi": "Pertemuan Jadwal Siklik (Shift Kerja, Perawatan, Armada) Menggunakan KPK dan Sisa Bagi Hari/Jam",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Merujuk jadwal pemeliharaan DILOG-01: inspeksi mesin (tiap 6 hari), kalibrasi radar (tiap 8 hari), dan audit keamanan (tiap 12 hari) dilakukan bersamaan pertama kali pada hari Senin. Pada hari apa ketiganya berlangsung bersamaan untuk kedua kalinya setelah hari Senin tersebut?",
+      "bedah_pola_markdown": "**1. Petakan Data (Formulating)**\nAda tiga siklus berulang: $6\\text{ hari}$, $8\\text{ hari}$, dan $12\\text{ hari}$, dengan start bersamaan hari Senin. Perhatikan kalimat soal: yang ditanya adalah pertemuan **kedua kalinya setelah Senin tersebut**, bukan pertemuan pertama setelah Senin.\n\n**2. Susun Strategi (Employing)**\nCari dulu jarak satu siklus pertemuan memakai $\\text{KPK}(6, 8, 12)$. Karena diminta pertemuan kedua setelah Senin awal, kalikan hasilnya dengan $2$, lalu cari sisa baginya terhadap $7$ untuk menentukan hari.\n\n**3. Hitung Cepat & Cek Logika (Interpreting & Evaluating)**\nDari faktorisasi prima, $\\text{KPK}(6, 8, 12) = 2^3 \\times 3 = 24\\text{ hari}$. Untuk pertemuan kedua setelah Senin awal, kita maju $2 \\times 24 = 48\\text{ hari}$. Bagi $48$ dengan $7$: hasilnya $6\\text{ minggu}$ bersisa **$6\\text{ hari}$** ($48 \\equiv 6 \\pmod{7}$). Geser $6\\text{ hari}$ setelah Senin (atau cukup mundur $1\\text{ hari}$ dari Senin), ketemu hari **Minggu**.",
+      "kunci_pembeda": "Soal ini fokus menyinkronkan jadwal berulang pakai KPK lalu memetakan nama hari atau jam memakai sisa bagi (modulo).",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 4,
+      "nama_variasi": "Optimasi Rute Multi-Titik dengan Batas Jam Tutup dan Batas Waktu Kembali",
+      "kategori_variasi": "Pengayaan",
+      "stimulus_mini": "Merujuk distribusi darat Jayapura: kurir berangkat dari Bandara (B) pukul 15.30 WIT, wajib mengunjungi RS Harapan (H), RS Sentani (S), dan RS Abepura (A) dengan bongkar muat 10 menit tiap RS. Syaratnya: tiba di A paling lambat pukul 16.30 WIT dan kembali ke B maksimal pukul 18.00 WIT. Tentukan rute tercepat!",
+      "bedah_pola_markdown": "**1. Petakan Data (Formulating)**\nStart dari B pukul $15.30\\text{ WIT}$ dan wajib kembali maksimal $18.00\\text{ WIT}$ (total jatah waktu $150\\text{ menit}$). Karena bongkar muat di tiga RS memakan $3 \\times 10 = 30\\text{ menit}$, sisa jatah waktu di jalan maksimal $120\\text{ menit}$. Syarat terketat: wajib tiba di A maksimal $16.30\\text{ WIT}$ ($60\\text{ menit}$ dari start).\n\n**2. Susun Strategi (Employing)**\nCoret dulu rute yang membuat kurir telat tiba di A (lewat $16.30\\text{ WIT}$). Dari rute yang lolos syarat A, pilih yang total waktu jalannya paling singkat.\n\n**3. Hitung Cepat & Cek Logika (Interpreting & Evaluating)**\nCoba cek jika mampir ke S atau H dulu sebelum ke A:\n- Lewat S dulu ($B \\rightarrow S \\rightarrow A$): $20 + 10\\text{ (bongkar)} + 35 = 65\\text{ menit}$ (tiba pukul $16.35\\text{ WIT}$ — telat!).\n- Lewat H dulu ($B \\rightarrow H \\rightarrow A$): $25 + 10\\text{ (bongkar)} + 30 = 65\\text{ menit}$ (tiba pukul $16.35\\text{ WIT}$ — telat!).\nArtinya, kurir **wajib langsung ke A dulu** ($40\\text{ menit}$, tiba $16.10\\text{ WIT}$). Dari dua pilihan tersisa:\n- $B \\rightarrow A \\rightarrow H \\rightarrow S \\rightarrow B$: waktu jalan $40 + 30 + 15 + 20 = 105\\text{ menit}$ (total $135\\text{ menit}$, tiba di B pukul **$17.45\\text{ WIT}$**).\n- $B \\rightarrow A \\rightarrow S \\rightarrow H \\rightarrow B$: waktu jalan $40 + 35 + 15 + 25 = 115\\text{ menit}$ (total $145\\text{ menit}$, tiba di B pukul $17.55\\text{ WIT}$).\nJadi, rute tercepat yang aman adalah **$B \\rightarrow A \\rightarrow H \\rightarrow S \\rightarrow B$**.",
+      "kunci_pembeda": "Bukan sekadar mencari jalur terpendek, variasi ini menyaring rute lewat syarat jam tutup (time window) yang ketat.",
+      "visual": null
+    }
+  ],
+  "zona_3_uji_pemahaman": [
+    {
+      "nomor_soal": 1,
+      "menguji_variasi_ke": [
+        1,
+        2
+      ],
+      "tipe_soal_utbk": "Standard MC (5 Opsi)",
+      "pertanyaan_markdown": "Merujuk jadwal DILOG-01 (berangkat Jakarta Senin pukul 06.30 WIB, terbang ke Makassar 2 jam 25 menit, lalu ke Jayapura 3 jam 10 menit), cuaca buruk di Makassar membuat jeda transit diperpanjang menjadi **2 jam 5 menit**. Tepat 15 menit setelah pesawat mendarat di Jayapura, laporan kedatangan dikirim ke kantor mitra di Frankfurt ($\\text{CET} = \\text{UTC}+1$; Jakarta $\\text{WIB} = \\text{UTC}+7$). Pukul berapa laporan tersebut diterima di Frankfurt?",
+      "opsi_jawaban": [
+        "A. Senin, pukul 07.35 CET",
+        "B. Senin, pukul 08.10 CET",
+        "C. Senin, pukul 08.25 CET",
+        "D. Senin, pukul 10.25 CET",
+        "E. Senin, pukul 20.25 CET"
+      ],
+      "kunci_jawaban": "C",
+      "bedah_cepat_markdown": "Trik tercepat: hitung semua durasi di zona $\\text{WIB}$ dulu supaya tidak bolak-balik ganti zona waktu.\n- Total durasi terbang dan transit baru: $2\\text{ j } 25\\text{ m} + 2\\text{ j } 5\\text{ m} + 3\\text{ j } 10\\text{ m} = 7\\text{ jam } 40\\text{ menit}$.\n- Jam mendarat dalam $\\text{WIB}$: $06.30 + 07.40 = 14.10\\text{ WIB}$.\n- Laporan dikirim $15\\text{ menit}$ setelah mendarat: $14.25\\text{ WIB}$ ($\\text{UTC}+7$).\n- Ubah ke Frankfurt ($\\text{CET} = \\text{UTC}+1$, selisih $1 - 7 = -6\\text{ jam}$): $14.25 - 06.00 = \\mathbf{08.25\\text{ CET}}$ hari Senin.\n\n*Cek jebakan opsi:* A masih memakai transit lama, B lupa menambah $15\\text{ menit}$ laporan, D salah memakai patokan WIT, dan E terbalik menambah $6\\text{ jam}$.",
+      "visual": null
+    },
+    {
+      "nomor_soal": 2,
+      "menguji_variasi_ke": [
+        3
+      ],
+      "tipe_soal_utbk": "Isian Singkat",
+      "pertanyaan_markdown": "Di terminal kargo CGK, pengiriman batch vaksin berangkat tiap **45 menit** sekali dan truk pendingin mitra tiba tiap **60 menit** sekali. Keduanya berlangsung bersamaan pertama kali pada pukul 06.00 WIB. Berapa kali total keduanya berlangsung bersamaan mulai pukul 06.00 WIB hingga tepat pukul 18.00 WIB pada hari yang sama? *(Tuliskan jawaban dalam bilangan bulat)*",
+      "opsi_jawaban": [],
+      "kunci_jawaban": "5",
+      "bedah_cepat_markdown": "Cari dulu jarak pertemuan keduanya memakai $\\text{KPK}(45, 60) = 180\\text{ menit} = 3\\text{ jam}$. Rentang waktu dari pukul $06.00$ sampai $18.00\\text{ WIB}$ adalah $12\\text{ jam}$.\n\nBanyaknya pertemuan dalam $12\\text{ jam}$ (termasuk start pukul $06.00$ dan akhir pukul $18.00$) adalah:\n$$\\frac{12}{3} + 1 = 4 + 1 = 5\\text{ kali}$$\nKalau dicek manual, ketemunya tepat pada pukul $06.00, 09.00, 12.00, 15.00,$ dan $18.00\\text{ WIB}$. Ingat, jangan lupa menambah $+1$ karena titik awal ikut dihitung!",
+      "visual": null
+    },
+    {
+      "nomor_soal": 3,
+      "menguji_variasi_ke": [
+        2,
+        4
+      ],
+      "tipe_soal_utbk": "Pernyataan 1-2-3-4",
+      "pertanyaan_markdown": "Sesuai jadwal normal, kurir darat berangkat dari Bandara (B) pukul 15.30 WIT untuk mengantar paket ke RS Harapan (H), RS Sentani (S), dan RS Abepura (A) lalu kembali ke Bandara (B) maksimal pukul 18.00 WIT. Mengacu pada tabel waktu tempuh teks utama (bongkar muat 10 menit per RS, RS Abepura tutup pukul 16.30 WIT), perhatikan pernyataan berikut:\n\n(1) Rute $B \\rightarrow S \\rightarrow A \\rightarrow H \\rightarrow B$ memenuhi semua batas jam operasional rumah sakit.\n(2) Waktu tiba paling cepat yang mungkin dicapai kurir kembali di Bandara (B) adalah pukul 17.45 WIT.\n(3) Rute $B \\rightarrow H \\rightarrow A \\rightarrow S \\rightarrow B$ lebih cepat 5 menit daripada rute $B \\rightarrow A \\rightarrow S \\rightarrow H \\rightarrow B$ dan memenuhi semua batas waktu.\n(4) Selisih total waktu tempuh antara dua rute yang memenuhi semua batas operasional adalah 10 menit.\n\nPernyataan yang benar ditunjukkan oleh nomor ....",
+      "opsi_jawaban": [
+        "A. (1), (2), dan (3) SAJA yang benar",
+        "B. (1) dan (3) SAJA yang benar",
+        "C. (2) dan (4) SAJA yang benar",
+        "D. HANYA (4) yang benar",
+        "E. SEMUA pernyataan benar"
+      ],
+      "kunci_jawaban": "C",
+      "bedah_cepat_markdown": "Ingat syarat paling ketat: kurir wajib tiba di RS Abepura (A) maksimal pukul $16.30\\text{ WIT}$ dan total bongkar muat 3 RS = $30\\text{ menit}$.\n- **(1) Salah:** Di rute $B \\rightarrow S \\rightarrow A \\rightarrow H \\rightarrow B$, kurir tiba di A pukul $15.30 + 20 + 10 + 35 = 16.35\\text{ WIT}$ (sudah lewat jam tutup $16.30\\text{ WIT}$).\n- **(2) Benar:** Rute $B \\rightarrow A \\rightarrow H \\rightarrow S \\rightarrow B$ tiba di A pukul $16.10\\text{ WIT}$ (aman). Total waktunya $(40 + 30 + 15 + 20) + 30 = 135\\text{ menit}$, sehingga kembali di B pukul **$17.45\\text{ WIT}$**.\n- **(3) Salah:** Rute $B \\rightarrow H \\rightarrow A \\rightarrow S \\rightarrow B$ memang butuh $140\\text{ menit}$ (lebih cepat $5\\text{ menit}$ dari $145\\text{ menit}$), tetapi tiba di A pukul $15.30 + 25 + 10 + 30 = 16.35\\text{ WIT}$ sehingga melanggar jam tutup.\n- **(4) Benar:** Hanya ada dua rute valid yang langsung ke A dulu, yaitu $B \\rightarrow A \\rightarrow H \\rightarrow S \\rightarrow B$ ($135\\text{ menit}$) dan $B \\rightarrow A \\rightarrow S \\rightarrow H \\rightarrow B$ ($145\\text{ menit}$). Selisihnya tepat $145 - 135 = 10\\text{ menit}$.\n\nJadi, pernyataan yang benar adalah **(2) dan (4) SAJA (C)**.",
+      "visual": null
+    }
+  ]
+}

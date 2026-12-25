@@ -1,0 +1,240 @@
+{
+  "kode_subbab": "pk-03-03",
+  "subtes": "Subtes 4: Pengetahuan Kuantitatif (PK)",
+  "bab": "Bab 3: Himpunan dan Kombinatorika",
+  "judul_subbab": "Peluang Kejadian Majemuk dan Bersyarat",
+  "klasifikasi_materi": "INTI",
+  "indikator_klasifikasi_web": "Inti (Prioritas Utama UTBK)",
+  "zona_1_peta_taktis": {
+    "estimasi_menit_baca": 7,
+    "frekuensi_utbk": "Tinggi",
+    "exam_hook": {
+      "pertanyaan_pemantik": "Sebuah koin adil dilempar 3 kali berturut-turut. Jika dua lemparan pertama selalu muncul Gambar, berapa peluang lemparan ketiga muncul Angka?",
+      "opsi_cepat": [
+        "1/8",
+        "1/2"
+      ],
+      "jawaban_benar_index": 1,
+      "penjelasan_kilat": "Koin tidak punya ingatan! Setiap lemparan saling bebas, jadi hasil sebelumnya sama sekali tidak mengubah peluang lemparan ketiga yang tetap 1/2."
+    },
+    "konsep_inti_markdown": "Peluang dasar kejadian $A$ adalah $P(A) = \\frac{n(A)}{n(S)}$ dengan nilai selalu di antara $0$ sampai $1$ ($0 \\le P(A) \\le 1$). Saat dua kejadian digabung, perhatikan kata hubungnya:\n- **Kata ATAU (Penjumlahan):** $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$. Jika keduanya tidak mungkin terjadi bersamaan (saling lepas), $P(A \\cap B) = 0$.\n- **Kata DAN (Perkalian):** $P(A \\cap B) = P(A) \\cdot P(B)$, berlaku jika kedua kejadian saling bebas.\n- **Peluang Bersyarat:** $P(A|B) = \\frac{P(A \\cap B)}{P(B)}$. Syarat $B$ membuat ruang sampel langsung menyempit ke kelompok $B$ saja.\n- **Komplemen & Frekuensi Harapan:** Peluang tidak terjadi adalah $P(A^c) = 1 - P(A)$, sedangkan harapan muncul dalam $n$ percobaan adalah $F_h = n \\cdot P(A)$.",
+    "radar_jebakan_utbk": [
+      "Langsung mengalikan peluang pada pengambilan tanpa pengembalian seolah-olah saling bebas, padahal sisa objek di wadah berkurang satu pada pengambilan berikutnya.",
+      "Lupa mengurangkan irisan $P(A \\cap B)$ saat melihat kata 'atau' pada dua kejadian yang bisa terjadi bersamaan (misalnya kartu As atau kartu Hati)."
+    ],
+    "stimulus_utama_bersama": null,
+    "visual": {
+      "tipe": "svg",
+      "kode": "<svg viewBox='0 0 420 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><text x='210' y='22' fill='#E2E8F0' font-family='system-ui, sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Diagram Venn: Peluang Majemuk &amp; Peluang Bersyarat</text><g transform='translate(15, 34)'><rect width='190' height='150' rx='8' fill='#0F172A' stroke='#334155' stroke-width='1.2'/><text x='15' y='22' fill='#94A3B8' font-family='sans-serif' font-size='12' font-weight='bold'>S</text><circle cx='75' cy='82' r='48' fill='#38BDF8' fill-opacity='0.25' stroke='#38BDF8' stroke-width='1.8'/><text x='48' y='86' fill='#38BDF8' font-family='sans-serif' font-size='11' font-weight='bold'>A</text><circle cx='118' cy='82' r='48' fill='#FBBF24' fill-opacity='0.25' stroke='#FBBF24' stroke-width='1.8'/><text x='142' y='86' fill='#FBBF24' font-family='sans-serif' font-size='11' font-weight='bold'>B</text><text x='96' y='82' fill='#FFFFFF' font-family='sans-serif' font-size='8.5' font-weight='bold' text-anchor='middle'>A ∩ B</text><text x='96' y='94' fill='#E2E8F0' font-family='sans-serif' font-size='7.5' text-anchor='middle'>Irisan</text><text x='95' y='142' fill='#94A3B8' font-family='sans-serif' font-size='8.5' text-anchor='middle'>Tidak Saling Lepas (A ∩ B ≠ ∅)</text></g><g transform='translate(215, 34)'><rect width='190' height='46' rx='6' fill='#0F172A' stroke='#38BDF8' stroke-width='1'/><text x='10' y='18' fill='#38BDF8' font-family='sans-serif' font-size='9.5' font-weight='bold'>1. Gabungan (Kata ATAU):</text><text x='10' y='32' fill='#E2E8F0' font-family='sans-serif' font-size='9'>P(A ∪ B) = P(A) + P(B) - P(A ∩ B)</text><text x='10' y='42' fill='#94A3B8' font-family='sans-serif' font-size='8'>• Saling Lepas: P(A ∩ B) = 0</text><rect y='52' width='190' height='48' rx='6' fill='#0F172A' stroke='#FBBF24' stroke-width='1'/><text x='10' y='70' fill='#FBBF24' font-family='sans-serif' font-size='9.5' font-weight='bold'>2. Peluang Bersyarat P(A|B):</text><text x='10' y='84' fill='#E2E8F0' font-family='sans-serif' font-size='9'>P(A|B) = P(A ∩ B) / P(B)</text><text x='10' y='95' fill='#94A3B8' font-family='sans-serif' font-size='8'>• Ruang sampel S menyempit jadi B</text><rect y='106' width='190' height='44' rx='6' fill='#0F172A' stroke='#34D399' stroke-width='1'/><text x='10' y='123' fill='#34D399' font-family='sans-serif' font-size='9.5' font-weight='bold'>3. Saling Bebas (Kata DAN):</text><text x='10' y='138' fill='#E2E8F0' font-family='sans-serif' font-size='9'>P(A ∩ B) = P(A) × P(B)</text></g><text x='210' y='215' fill='#CBD5E1' font-family='sans-serif' font-size='9' text-anchor='middle'>• Kunci UTBK: Pada peluang bersyarat, abaikan seluruh ruang sampel di luar himpunan syarat.</text></svg>",
+      "caption": "Diagram Venn perbandingan kejadian saling lepas, tidak saling lepas, serta penyempitan ruang sampel pada peluang bersyarat."
+    },
+    "detail_materi_lengkap": {
+      "judul_blok": "Katalog Lengkap Rumus & Sifat Peluang Kejadian Majemuk dan Bersyarat",
+      "subjudul_ringkas": "Peta cepat rumus peluang gabungan, saling bebas, komplemen, bersyarat, empiris, dan frekuensi harapan untuk UTBK-SNBT.",
+      "mode_tampilan": "katalog_rumus_sifat",
+      "label_kolom": {
+        "kolom_1": "Sifat / Rumus & Syarat",
+        "kolom_2": "Contoh Hitung Mini",
+        "kolom_3": "Jebakan / Trik Cepat"
+      },
+      "kelompok": [
+        {
+          "nama_kelompok": "Peluang Klasik & Aturan Penjumlahan (ATAU)",
+          "ringkasan_kelompok": "Mengambil objek sekaligus dengan kombinasi serta menghitung gabungan dua kejadian.",
+          "buka_default": true,
+          "butir": [
+            {
+              "judul_poin": "Peluang Pengambilan Sekaligus (Pakai Kombinasi)",
+              "penjelasan_singkat": "Saat mengambil $r$ objek sekaligus dari $n$ objek tanpa peduli urutan, hitung ruang sampelnya pakai kombinasi: $P(A) = \\frac{n(A)}{\\binom{n}{r}}$.",
+              "contoh_penerapan": "Ambil 2 bola sekaligus dari 3 merah dan 2 biru: **$P(\\text{2 merah}) = \\frac{\\binom{3}{2}}{\\binom{5}{2}} = \\frac{3}{10}$**.",
+              "jebakan_atau_catatan": "Jangan pakai permutasi jika objek diambil sekaligus, karena urutan terambil tidak berpengaruh.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Gabungan Kejadian Tidak Saling Lepas (Ada Irisan)",
+              "penjelasan_singkat": "Jika $A$ dan $B$ bisa terjadi bersamaan ($A \\cap B \\neq \\emptyset$), kurangkan irisannya: $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$.",
+              "contoh_penerapan": "Lempar satu dadu, peluang muncul genap atau prima adalah **$P(G \\cup P) = \\frac{3}{6} + \\frac{3}{6} - \\frac{1}{6} = \\frac{5}{6}$**.",
+              "jebakan_atau_catatan": "Banyak peserta lupa mengurangi angka $2$ (genap sekaligus prima), sehingga terhitung dua kali.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Gabungan Kejadian Saling Lepas (Tanpa Irisan)",
+              "penjelasan_singkat": "Jika $A$ dan $B$ mustahil terjadi bersamaan ($P(A \\cap B) = 0$), cukup jumlahkan langsung: $P(A \\cup B) = P(A) + P(B)$.",
+              "contoh_penerapan": "Ambil 1 kartu bridge, peluang kartu As atau King adalah **$P(\\text{As} \\cup \\text{King}) = \\frac{4}{52} + \\frac{4}{52} = \\frac{2}{13}$**.",
+              "jebakan_atau_catatan": "Jangan tertukar antara saling lepas ($P(A \\cap B)=0$) dan saling bebas ($P(A \\cap B)=P(A)\\cdot P(B)$).",
+              "visual": null
+            },
+            {
+              "judul_poin": "Batas Nilai Peluang & Kejadian Hanya $A$",
+              "penjelasan_singkat": "Nilai peluang selalu memenuhi $0 \\le P(A) \\le 1$. Peluang terjadinya **hanya $A$** (tanpa $B$) adalah $P(A - B) = P(A) - P(A \\cap B)$.",
+              "contoh_penerapan": "Jika $P(A)=0,6$ dan $P(A \\cap B)=0,2$, peluang hanya $A$ yang terjadi adalah **$P(A \\cap B^c) = 0,6 - 0,2 = 0,4$**.",
+              "jebakan_atau_catatan": "Kata 'hanya $A$' berarti $B$ tidak ikut terjadi, jadi kamu wajib membuang irisannya dari $P(A)$.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Aturan Perkalian (DAN) & Peluang Komplemen",
+          "ringkasan_kelompok": "Kejadian saling bebas, pengambilan dengan pengembalian, dan trik cepat untuk frasa 'minimal satu'.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Dua Kejadian Saling Bebas (Dengan Pengembalian)",
+              "penjelasan_singkat": "Kejadian $A$ tidak memengaruhi peluang $B$, sehingga peluang keduanya terjadi bersamaan adalah $P(A \\cap B) = P(A) \\times P(B)$.",
+              "contoh_penerapan": "Lempar 1 koin dan 1 dadu bersamaan: **$P(\\text{Angka dan } 6) = \\frac{1}{2} \\times \\frac{1}{6} = \\frac{1}{12}$**.",
+              "jebakan_atau_catatan": "Pengambilan dengan pengembalian selalu saling bebas karena jumlah total objek di wadah tidak berubah.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Peluang Kejadian Komplemen ($A^c$)",
+              "penjelasan_singkat": "Peluang kejadian $A$ tidak terjadi adalah kebalikannya: $P(A^c) = 1 - P(A)$ karena $P(A) + P(A^c) = 1$.",
+              "contoh_penerapan": "Jika peluang turun hujan adalah $0,35$, peluang tidak hujan adalah **$P(\\text{tidak hujan}) = 1 - 0,35 = 0,65$**.",
+              "jebakan_atau_catatan": "Pakai jalur komplemen kalau menghitung kasus langsungnya terlalu panjang dan memakan waktu.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Trik Cepat Kata Kunci 'Minimal Satu' ($\\ge 1$)",
+              "penjelasan_singkat": "Lawan dari 'minimal satu' adalah 'tidak ada sama sekali'. Rumusnya: $P(\\text{minimal } 1) = 1 - P(\\text{nol kejadian})$.",
+              "contoh_penerapan": "Lempar 3 koin seimbang, peluang muncul minimal 1 gambar adalah **$1 - P(\\text{3 angka}) = 1 - \\left(\\frac{1}{2}\\right)^3 = \\frac{7}{8}$**.",
+              "jebakan_atau_catatan": "Jangan hitung manual kasus tepat 1, tepat 2, lalu tepat 3. Pakai komplemen jauh lebih cepat dan minim salah hitung.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Peluang Bersyarat, Empiris, & Frekuensi Harapan",
+          "ringkasan_kelompok": "Penyempitan ruang sampel karena syarat tertentu, tabel dua arah, data percobaan nyata, dan frekuensi harapan.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Peluang Bersyarat (Berurutan Tanpa Pengembalian)",
+              "penjelasan_singkat": "Peluang $A$ setelah $B$ terjadi adalah $P(A|B) = \\frac{P(A \\cap B)}{P(B)}$ dengan $P(B) > 0$. Jumlah sisa objek berkurang setelah pengambilan pertama.",
+              "contoh_penerapan": "Kotak berisi 4 merah dan 6 putih diambil satu per satu tanpa pengembalian: **$P(M_2 | M_1) = \\frac{3}{9} = \\frac{1}{3}$**.",
+              "jebakan_atau_catatan": "Jika objek kedua sejenis dengan yang pertama, pembilang dan penyebut sama-sama berkurang 1.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Peluang Bersyarat pada Tabel Dua Arah",
+              "penjelasan_singkat": "Syarat $|B$ otomatis memangkas penyebut hanya menjadi total baris atau kolom $B$: $P(A|B) = \\frac{n(A \\cap B)}{n(B)}$.",
+              "contoh_penerapan": "Dari 40 siswa (25 IPA, 15 IPS), ada 10 siswa IPA berkacamata: **$P(\\text{kacamata}|\\text{IPA}) = \\frac{10}{25} = \\frac{2}{5}$**.",
+              "jebakan_atau_catatan": "Jangan membagi dengan total semua siswa ($40$). Kata 'jika diketahui' menentukan penyebut barumu.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Peluang Empiris (Berdasarkan Data Percobaan)",
+              "penjelasan_singkat": "Peluang dari hasil percobaan nyata dihitung dengan $P(A) = \\frac{f(A)}{n}$, yaitu frekuensi munculnya $A$ dibagi total percobaan $n$.",
+              "contoh_penerapan": "Koin dilempar 50 kali dan muncul angka 28 kali, maka **$P_{\\text{empiris}}(\\text{Angka}) = \\frac{28}{50} = 0,56$**.",
+              "jebakan_atau_catatan": "Gunakan data percobaan yang ada di soal, bukan peluang teoretis idealnya ($0,5$).",
+              "visual": null
+            },
+            {
+              "judul_poin": "Frekuensi Harapan ($F_h$) Percobaan Berulang",
+              "penjelasan_singkat": "Perkiraan berapa kali kejadian $A$ muncul dalam $N$ kali percobaan dihitung dengan $F_h(A) = N \\times P(A)$.",
+              "contoh_penerapan": "Dua dadu dilempar 180 kali, frekuensi harapan jumlah mata dadu 7 adalah **$F_h = 180 \\times \\frac{6}{36} = 30$ kali**.",
+              "jebakan_atau_catatan": "Berbeda dengan peluang yang maksimal $1$, frekuensi harapan menyatakan jumlah kemunculan sehingga boleh lebih dari $1$.",
+              "visual": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zona_2_variasi_inti": [
+    {
+      "nomor_variasi": 1,
+      "nama_variasi": "Peluang Pengambilan Sekaligus dengan Kombinasi",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Sebuah kotak berisi 5 bola merah dan 3 bola biru. Jika diambil 3 bola sekaligus secara acak, tentukan peluang terambilnya 2 bola merah dan 1 bola biru!",
+      "bedah_pola_markdown": "**1. Jalur Konsep Dasar**\nKarena 3 bola diambil **sekaligus**, urutan mana yang keluar duluan tidak penting. Jadi kita pakai kombinasi $C(n,r) = \\frac{n!}{r!(n-r)!}$.\n- Total bola ada $5 + 3 = 8$. Ruang sampel mengambil 3 dari 8 bola: $n(S) = C(8,3) = \\frac{8 \\times 7 \\times 6}{3 \\times 2 \\times 1} = 56$.\n- Kita butuh 2 merah (dari 5) **dan** 1 biru (dari 3): $n(A) = C(5,2) \\times C(3,1) = 10 \\times 3 = 30$.\n- Peluangnya tinggal dibagi: $P(A) = \\frac{30}{56} = \\frac{15}{28}$.\n\n**2. Jalur Taktis UTBK**\nJangan buang waktu menghitung faktorial penuh secara terpisah. Langsung tulis kombinasi dalam bentuk perkalian menurun lalu coret angka yang bisa disederhanakan sejak baris pertama:\n$$P(A) = \\frac{\\frac{5 \\times 4}{2 \\times 1} \\times 3}{\\frac{8 \\times 7 \\times 6}{3 \\times 2 \\times 1}} = \\frac{10 \\times 3}{8 \\times 7} = \\frac{30}{56} = \\frac{15}{28}$$\nPerhatikan $3 \\times 2 \\times 1 = 6$ langsung mencoret angka $6$ di penyebut—lebih bersih dan hemat waktu.",
+      "kunci_pembeda": "Gunakan kombinasi setiap kali soal menyebut pengambilan sekaligus atau urutan terambil tidak dipedulikan.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 2,
+      "nama_variasi": "Peluang Gabungan: Saling Lepas vs Tidak Saling Lepas",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Dari satu set kartu bridge standar (52 kartu tanpa joker), diambil satu kartu secara acak. Tentukan peluang terambilnya kartu King atau kartu berwarna merah!",
+      "bedah_pola_markdown": "**1. Jalur Konsep Dasar**\nAda kata hubung **'atau'**, jadi cek dulu: apakah kartu King ($A$) dan kartu merah ($B$) punya irisan? Ya, ada kartu King yang berwarna merah!\n- Banyak kartu King: $n(A) = 4 \\rightarrow P(A) = \\frac{4}{52}$.\n- Banyak kartu merah (Hati dan Wajik): $n(B) = 26 \\rightarrow P(B) = \\frac{26}{52}$.\n- Irisan (King Hati dan King Wajik): $n(A \\cap B) = 2 \\rightarrow P(A \\cap B) = \\frac{2}{52}$.\n- Karena tidak saling lepas, kurangkan irisannya agar tidak terhitung ganda: $P(A \\cup B) = \\frac{4}{52} + \\frac{26}{52} - \\frac{2}{52} = \\frac{28}{52} = \\frac{7}{13}$.\n\n**2. Jalur Taktis UTBK**\nTidak perlu menulis penyebut $52$ berulang kali. Hitung dulu jumlah kartunya saja:\n$$n(A \\cup B) = 4 + 26 - 2 = 28$$\nBaru di langkah terakhir bagi dengan total kartu: $P = \\frac{28}{52} = \\frac{7}{13}$. Kalau dua kejadian mustahil terjadi bersamaan, irisannya cukup diisi $0$.",
+      "kunci_pembeda": "Kata 'atau' selalu mewajibkanmu mengecek ada tidaknya irisan agar elemen yang sama tidak terhitung dua kali.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 3,
+      "nama_variasi": "Kejadian Saling Bebas dan Trik Komplemen 'Minimal Satu'",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Peluang Andi lulus tes wawancara adalah $0,6$, sedangkan peluang Budi lulus adalah $0,7$. Jika kelulusan keduanya tidak saling memengaruhi, tentukan peluang minimal satu dari mereka lulus!",
+      "bedah_pola_markdown": "**1. Jalur Konsep Dasar**\n'Minimal satu lulus' artinya ada tiga skenario yang memenuhi: Andi lulus sendiri, Budi lulus sendiri, atau keduanya lulus. Ini sama dengan gabungan $P(A \\cup B)$.\n- Karena saling bebas: $P(A \\cap B) = 0,6 \\times 0,7 = 0,42$.\n- Pakai rumus gabungan: $P(A \\cup B) = 0,6 + 0,7 - 0,42 = 0,88$.\n\n**2. Jalur Taktis UTBK**\nSetiap melihat kata kunci **'minimal satu'**, langsung balik logikanya pakai komplemen: $P(\\text{minimal satu lulus}) = 1 - P(\\text{keduanya gagal})$.\n- Peluang Andi gagal: $1 - 0,6 = 0,4$.\n- Peluang Budi gagal: $1 - 0,7 = 0,3$.\n- Peluang keduanya gagal: $0,4 \\times 0,3 = 0,12$.\n- Jadi, peluang minimal satu lulus: $1 - 0,12 = 0,88$. Cara ini makin terasa kecepatannya kalau orangnya ada 3 atau lebih!",
+      "kunci_pembeda": "Ketemu kata 'minimal satu' pada kejadian saling bebas? Langsung hitung $1 - P(\\text{semua gagal})$.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 4,
+      "nama_variasi": "Peluang Bersyarat pada Himpunan & Tabel Dua Arah",
+      "kategori_variasi": "Pengayaan",
+      "stimulus_mini": "Dalam sebuah kelas berisi 40 siswa, terdapat 24 siswa menyukai Matematika, 18 siswa menyukai Fisika, dan 10 siswa menyukai keduanya. Jika dipilih satu siswa yang diketahui menyukai Fisika, tentukan peluang ia juga menyukai Matematika!",
+      "bedah_pola_markdown": "**1. Jalur Konsep Dasar**\nMisalkan $M$ adalah kejadian suka Matematika dan $F$ adalah suka Fisika. Soal menanyakan peluang $M$ **dengan syarat** $F$ sudah terjadi:\n$$P(M|F) = \\frac{P(M \\cap F)}{P(F)}$$\n- Dari soal, $P(M \\cap F) = \\frac{10}{40}$ dan $P(F) = \\frac{18}{40}$.\n- Masukkan ke rumus: $P(M|F) = \\frac{10/40}{18/40} = \\frac{10}{18} = \\frac{5}{9}$.\n\n**2. Jalur Taktis UTBK**\nLupakan angka total $40$ siswa! Frasa **'diketahui menyukai Fisika'** langsung mempersempit dunia kita hanya ke 18 siswa yang suka Fisika saja.\n$$P(M|F) = \\frac{n(M \\cap F)}{n(F)} = \\frac{10}{18} = \\frac{5}{9}$$\nDari 18 orang itu, yang juga suka Matematika ada 10 orang. Selesai dalam satu baris.",
+      "kunci_pembeda": "Kelompok yang disebut setelah kata 'jika diketahui' langsung menjadi penyebut baru—abaikan total populasi awal.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 5,
+      "nama_variasi": "Peluang Empiris dan Frekuensi Harapan",
+      "kategori_variasi": "Pengayaan",
+      "stimulus_mini": "Dua buah dadu bermata enam dilempar bersama-sama sebanyak 180 kali. Tentukan frekuensi harapan munculnya mata dadu berjumlah 7 atau 10!",
+      "bedah_pola_markdown": "**1. Jalur Konsep Dasar**\nFrekuensi harapan ($F_h$) cukup mengalikan peluang kejadian dengan total lemparan ($N = 180$).\n- Ruang sampel dua dadu: $n(S) = 6 \\times 6 = 36$.\n- Pasangan berjumlah 7: $(1,6), (2,5), (3,4), (4,3), (5,2), (6,1) \\rightarrow 6$ pasang.\n- Pasangan berjumlah 10: $(4,6), (5,5), (6,4) \\rightarrow 3$ pasang.\n- Karena mustahil jumlah dadu sekaligus 7 dan 10 (saling lepas), peluangnya: $P(A) = \\frac{6+3}{36} = \\frac{9}{36} = \\frac{1}{4}$.\n- Frekuensi harapan: $F_h = 180 \\times \\frac{1}{4} = 45$ kali.\n\n**2. Jalur Taktis UTBK**\nHafalkan pola piramida jumlah dua dadu: jumlah **7** adalah puncaknya (**6 cara**). Setiap bergeser 1 angka menjauhi 7, banyak caranya berkurang 1 (jumlah 6 atau 8 ada 5 cara; jumlah 5 atau 9 ada 4 cara; jumlah 4 atau 10 ada **3 cara**). Langsung hitung $\\frac{6+3}{36} \\times 180 = 9 \\times 5 = 45$.",
+      "kunci_pembeda": "Frekuensi harapan selalu diperoleh dari $N \\times P(A)$ dan hasilnya menyatakan perkiraan banyak kemunculan.",
+      "visual": null
+    }
+  ],
+  "zona_3_uji_pemahaman": [
+    {
+      "nomor_soal": 1,
+      "menguji_variasi_ke": [
+        1,
+        2
+      ],
+      "tipe_soal_utbk": "Pernyataan 1-2-3-4",
+      "pertanyaan_markdown": "Sebuah kantong berisi 4 kelereng hijau dan 6 kelereng kuning. Dari kantong tersebut diambil 2 kelereng sekaligus secara acak. Berdasarkan informasi tersebut, manakah pernyataan berikut yang bernilai benar?\n\n(1) Banyaknya anggota ruang sampel pengambilan tersebut adalah 45.\n(2) Peluang terambilnya 2 kelereng hijau adalah $\\frac{2}{15}$.\n(3) Peluang terambilnya 2 kelereng berwarna sama adalah $\\frac{7}{15}$.\n(4) Peluang terambilnya 1 kelereng hijau dan 1 kelereng kuning adalah $\\frac{7}{15}$.",
+      "opsi_jawaban": [
+        "A. (1), (2), dan (3) SAJA yang benar.",
+        "B. (1) dan (3) SAJA yang benar.",
+        "C. (2) dan (4) SAJA yang benar.",
+        "D. HANYA (4) yang benar.",
+        "E. SEMUA pernyataan benar."
+      ],
+      "kunci_jawaban": "A",
+      "bedah_cepat_markdown": "Karena diambil 2 kelereng sekaligus dari total $4 + 6 = 10$ kelereng, semua dihitung pakai kombinasi:\n- **(1) Benar:** $n(S) = C(10,2) = \\frac{10 \\times 9}{2} = 45$.\n- **(2) Benar:** $P(2\\text{H}) = \\frac{C(4,2)}{45} = \\frac{6}{45} = \\frac{2}{15}$.\n- **(3) Benar:** Berwarna sama berarti 2 hijau **atau** 2 kuning (saling lepas): $P = \\frac{C(4,2) + C(6,2)}{45} = \\frac{6 + 15}{45} = \\frac{21}{45} = \\frac{7}{15}$.\n- **(4) Salah:** Lawan dari berwarna sama (pernyataan 3) adalah beda warna (1 hijau dan 1 kuning). Jadi langsung pakai komplemen: $1 - \\frac{7}{15} = \\frac{8}{15}$, bukan $\\frac{7}{15}$.\n\nPernyataan (1), (2), dan (3) saja yang benar, maka jawabannya **A**.",
+      "visual": null
+    },
+    {
+      "nomor_soal": 2,
+      "menguji_variasi_ke": [
+        4
+      ],
+      "tipe_soal_utbk": "Kuantitas P vs Q",
+      "pertanyaan_markdown": "Survei terhadap 50 peserta pelatihan kerja menunjukkan 30 orang menguasai perangkat lunak desain, 25 orang menguasai pengolahan data, dan 15 orang menguasai keduanya. Dipilih satu peserta secara acak. Berdasarkan informasi tersebut, manakah hubungan yang benar antara kuantitas $P$ dan $Q$ berikut?\n\n| $P$ | $Q$ |\n| :---: | :---: |\n| Peluang terpilih peserta yang menguasai perangkat lunak desain, jika diketahui ia menguasai pengolahan data | $\\frac{1}{2}$ |",
+      "opsi_jawaban": [
+        "A. $P > Q$",
+        "B. $Q > P$",
+        "C. $P = Q$",
+        "D. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas."
+      ],
+      "kunci_jawaban": "A",
+      "bedah_cepat_markdown": "Fokus ke kata kunci **'jika diketahui ia menguasai pengolahan data'**. Syarat ini langsung memangkas ruang sampel menjadi kelompok pengolahan data saja, yaitu $25$ orang (abaikan total $50$ orang).\n\nDari $25$ orang tersebut, yang juga menguasai desain ada $15$ orang:\n$$P = P(\\text{Desain}|\\text{Data}) = \\frac{15}{25} = \\frac{3}{5} = 0,6$$\n\nBandingkan dengan $Q = \\frac{1}{2} = 0,5$. Karena $0,6 > 0,5$, maka $P > Q$. Jebakan umum di sini adalah membagi $15$ dengan $50$ (dapat $0,3$, salah pilih B) atau membagi $15$ dengan $30$ (dapat $0,5$, salah pilih C). Jawaban tepat adalah **A**.",
+      "visual": null
+    },
+    {
+      "nomor_soal": 3,
+      "menguji_variasi_ke": [
+        3,
+        5
+      ],
+      "tipe_soal_utbk": "Isian Singkat",
+      "pertanyaan_markdown": "Dua pemanah, Raka dan Sena, membidik sasaran secara saling bebas. Peluang Raka mengenai sasaran adalah $\\frac{2}{3}$, sedangkan peluang Sena mengenai sasaran adalah $\\frac{3}{4}$. Jika mereka menembak bersamaan sebanyak 60 kali, berapakah frekuensi harapan **minimal satu** dari mereka mengenai sasaran pada setiap percobaan? *(Tuliskan jawaban akhir berupa bilangan bulat)*",
+      "opsi_jawaban": [],
+      "kunci_jawaban": "55",
+      "bedah_cepat_markdown": "Ketemu kata kunci **'minimal satu'** pada kejadian saling bebas, langsung pakai jalur komplemen (hitung peluang keduanya meleset dulu):\n- Peluang Raka meleset: $P(R^c) = 1 - \\frac{2}{3} = \\frac{1}{3}$.\n- Peluang Sena meleset: $P(S^c) = 1 - \\frac{3}{4} = \\frac{1}{4}$.\n- Peluang keduanya meleset bersamaan: $\\frac{1}{3} \\times \\frac{1}{4} = \\frac{1}{12}$.\n- Maka peluang minimal satu kena sasaran: $1 - \\frac{1}{12} = \\frac{11}{12}$.\n\nTerakhir, kalikan dengan total percobaan ($60$ kali):\n$$F_h = 60 \\times \\frac{11}{12} = 5 \\times 11 = 55$$\n(Hati-hati jebakan: mengalikan langsung $\\frac{2}{3} \\times \\frac{3}{4} \\times 60 = 30$ hanya menghitung peluang *keduanya* kena, bukan minimal satu).",
+      "visual": null
+    }
+  ]
+}

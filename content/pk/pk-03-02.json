@@ -1,0 +1,248 @@
+{
+  "kode_subbab": "pk-03-02",
+  "subtes": "Subtes 4: Pengetahuan Kuantitatif (PK)",
+  "bab": "Bab 3: Himpunan dan Kombinatorika",
+  "judul_subbab": "Kaidah Pencacahan, Permutasi, dan Kombinasi",
+  "klasifikasi_materi": "INTI",
+  "indikator_klasifikasi_web": "Inti (Prioritas Utama UTBK)",
+  "zona_1_peta_taktis": {
+    "estimasi_menit_baca": 7,
+    "frekuensi_utbk": "Sangat Tinggi",
+    "exam_hook": {
+      "pertanyaan_pemantik": "Dari angka $0, 1, 2, 3, 4$ akan dibuat bilangan ratusan ganjil tanpa angka berulang. Banyak siswa langsung menghitung $5 \\times 4 \\times 2 = 40$. Benarkah hasilnya segitu?",
+      "opsi_cepat": [
+        "Benar, hasilnya 40 bilangan",
+        "Salah, hasilnya 18 bilangan"
+      ],
+      "jawaban_benar_index": 1,
+      "penjelasan_kilat": "Angka $0$ tidak boleh berdiri di posisi ratusan! Isi satuan ganjil dulu ($1$ atau $3 \\rightarrow 2$ cara), lalu ratusan bukan nol ($3$ cara), dan terakhir puluhan ($3$ cara). Totalnya $3 \\times 3 \\times 2 = 18$."
+    },
+    "konsep_inti_markdown": "- **Aturan Perkalian:** Kejadian yang berlangsung berurutan langsung dikalikan ($n_1 \\times n_2 \\times \\dots$). Selalu isi kotak dengan syarat terketat lebih dulu.\n- **Permutasi ($P$):** Dipakai saat urutan berpengaruh. Rumus dasar $P(n,r) = \\frac{n!}{(n-r)!}$; unsur kembar $P = \\frac{n!}{k_1!k_2!\\dots}$; melingkar $P_{\\text{siklis}} = (n-1)!$.\n- **Kombinasi ($C$):** Dipakai saat urutan tidak penting (tim, panitia, titik geometri). Rumusnya $C(n,r) = \\frac{n!}{r!(n-r)!}$.",
+    "radar_jebakan_utbk": [
+      "Menaruh angka $0$ di digit paling depan, atau lupa memecah kasus saat syarat depan dan belakang punya angka irisan (misal: genap DAN lebih dari $300$).",
+      "Memakai permutasi untuk memilih panitia tanpa jabatan, atau lupa mengalikan dengan permutasi internal kelompok ($k!$) saat memakai metode ikat."
+    ],
+    "stimulus_utama_bersama": null,
+    "visual": {
+      "tipe": "svg",
+      "kode": "<svg viewBox='0 0 420 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><text x='210' y='22' fill='#E2E8F0' font-family='system-ui, sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Peta Logika: Aturan Perkalian, Permutasi &amp; Kombinasi</text><rect x='110' y='36' width='200' height='28' rx='6' fill='#1E293B' stroke='#475569' stroke-width='1'/><text x='210' y='54' fill='#FBBF24' font-family='sans-serif' font-size='10.5' font-weight='bold' text-anchor='middle'>Apakah Urutan Diperhatikan? (AB ≠ BA)</text><path d='M 160 64 L 160 85 L 105 85 L 105 100' fill='none' stroke='#38BDF8' stroke-width='1.5'/><text x='118' y='80' fill='#38BDF8' font-family='sans-serif' font-size='9' font-weight='bold'>YA (Urutan Penting)</text><path d='M 260 64 L 260 85 L 315 85 L 315 100' fill='none' stroke='#34D399' stroke-width='1.5'/><text x='302' y='80' fill='#34D399' font-family='sans-serif' font-size='9' font-weight='bold'>TIDAK (Bebas / Tim)</text><rect x='20' y='100' width='175' height='80' rx='8' fill='#0F172A' stroke='#38BDF8' stroke-width='1.2'/><text x='107' y='118' fill='#38BDF8' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>PERMUTASI (P)</text><text x='107' y='133' fill='#E2E8F0' font-family='sans-serif' font-size='9.5' text-anchor='middle'>Rumus: P(n, r) = n! / (n - r)!</text><text x='107' y='148' fill='#94A3B8' font-family='sans-serif' font-size='8.5' text-anchor='middle'>• Ada Jabatan (Ketua, Sekretaris)</text><text x='107' y='161' fill='#94A3B8' font-family='sans-serif' font-size='8.5' text-anchor='middle'>• Juara 1, 2, 3 | Barisan | Plat Nomor</text><text x='107' y='173' fill='#CBD5E1' font-family='sans-serif' font-size='8' text-anchor='middle'>Unsur Kembar: n! / (k₁! · k₂! ...)</text><rect x='225' y='100' width='175' height='80' rx='8' fill='#0F172A' stroke='#34D399' stroke-width='1.2'/><text x='312' y='118' fill='#34D399' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>KOMBINASI (C)</text><text x='312' y='133' fill='#E2E8F0' font-family='sans-serif' font-size='9.5' text-anchor='middle'>Rumus: C(n, r) = n! / [r!(n - r)!]</text><text x='312' y='148' fill='#94A3B8' font-family='sans-serif' font-size='8.5' text-anchor='middle'>• Memilih Anggota Tim / Delegasi</text><text x='312' y='161' fill='#94A3B8' font-family='sans-serif' font-size='8.5' text-anchor='middle'>• Jabat Tangan: C(n, 2)</text><text x='312' y='173' fill='#CBD5E1' font-family='sans-serif' font-size='8' text-anchor='middle'>• Ambil Bola Acak Sekaligus</text><rect x='20' y='190' width='380' height='38' rx='6' fill='#1E293B' fill-opacity='0.7' stroke='#64748B' stroke-width='1'/><text x='30' y='205' fill='#FBBF24' font-family='sans-serif' font-size='9' font-weight='bold'>Aturan Pengisian Tempat (Filling Slots):</text><text x='30' y='219' fill='#94A3B8' font-family='sans-serif' font-size='8.5'>Gunakan untuk menyusun bilangan/kode berurut dengan syarat khusus. Isi kotak dengan syarat terketat dulu!</text></svg>",
+      "caption": "Peta alur cepat membedakan Aturan Perkalian, Permutasi, dan Kombinasi berdasarkan pengaruh urutan serta syarat posisi pada soal UTBK."
+    },
+    "detail_materi_lengkap": {
+      "judul_blok": "Katalog Lengkap Rumus Kaidah Pencacahan, Permutasi, dan Kombinasi",
+      "subjudul_ringkas": "Panduan ringkas pengisian kotak, permutasi bersyarat, kombinasi tim, hingga kombinatorika geometri untuk UTBK.",
+      "mode_tampilan": "katalog_rumus_sifat",
+      "label_kolom": {
+        "kolom_1": "Sifat / Rumus & Syarat",
+        "kolom_2": "Contoh Hitung Mini",
+        "kolom_3": "Jebakan / Trik Cepat"
+      },
+      "kelompok": [
+        {
+          "nama_kelompok": "Aturan Perkalian & Pengisian Kotak (Filling Slots)",
+          "ringkasan_kelompok": "Menyusun angka atau kode dengan mengisi kotak dari syarat yang paling ketat.",
+          "buka_default": true,
+          "butir": [
+            {
+              "judul_poin": "Menyusun Angka Beda vs Boleh Berulang",
+              "penjelasan_singkat": "Isi kotak terketat dulu. Jika angka harus beda, kurangi pilihan sebanyak $1$ tiap pindah kotak; jika boleh berulang, pilihan tetap.",
+              "contoh_penerapan": "Dari $1,2,3,4,5$, bilangan $3$ digit beda ada **$5 \\times 4 \\times 3 = 60$**. Jika boleh berulang, ada **$5 \\times 5 \\times 5 = 125$**.",
+              "jebakan_atau_catatan": "Jangan mengisi dari kotak depan jika syarat ganjil atau genap ada di digit satuan.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Bilangan Genap yang Mengandung Angka Nol",
+              "penjelasan_singkat": "Pisah jadi dua kasus: satuan diisi angka $0$, dan satuan diisi angka genap selain $0$.",
+              "contoh_penerapan": "Bilangan $3$ digit genap beda dari $0,1,2,3$: akhir $0$ ada **$3 \\times 2 \\times 1 = 6$**, akhir $2$ ada **$2 \\times 2 \\times 1 = 4$**, total **$10$**.",
+              "jebakan_atau_catatan": "Jangan gabung $0$ dan angka genap lain dalam satu kotak, karena $0$ terlarang di posisi ratusan.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Bilangan Lebih Besar atau Kecil dari Batas $K$",
+              "penjelasan_singkat": "Hitung dulu kasus digit depan yang pasti lolos batas, lalu tambah kasus saat digit depan sama persis dengan batas.",
+              "contoh_penerapan": "Bilangan $3$ digit beda dari $1,2,3,4$ lebih dari $230$: awalan $3,4$ ada **$2 \\times 3 \\times 2 = 12$**, awalan $2$ (puluhan $3$ atau $4$) ada **$1 \\times 2 \\times 2 = 4$**, total **$16$**.",
+              "jebakan_atau_catatan": "Cek kata \"lebih dari\" (batas $K$ tidak ikut) vs \"paling kecil\" (batas $K$ ikut dihitung).",
+              "visual": null
+            },
+            {
+              "judul_poin": "Aturan Penjumlahan pada Kasus Terpisah",
+              "penjelasan_singkat": "Jumlahkan banyak cara ($n_1 + n_2$) jika dua pilihan tidak bisa terjadi secara bersamaan.",
+              "contoh_penerapan": "Memilih $1$ ketua kelas dari $4$ siswa pria atau $3$ siswa wanita menghasilkan **$4 + 3 = 7$** pilihan.",
+              "jebakan_atau_catatan": "Ingat kuncinya: kata \"dan\" berarti berurutan (dikali), sedangkan \"atau\" berarti pilihan alternatif (dijumlah).",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Variasi Permutasi Khusus",
+          "ringkasan_kelompok": "Mengatur susunan berurutan dengan syarat berdampingan, unsur kembar, dan duduk melingkar.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Objek Wajib Berdampingan (Metode Ikat)",
+              "penjelasan_singkat": "Ikat $k$ objek yang wajib berdampingan jadi $1$ paket. Kalikan susunan total paket dengan tukar posisi di dalam paket ($k!$).",
+              "contoh_penerapan": "Susunan $5$ orang dengan $2$ sahabat wajib berdampingan: **$4! \\times 2! = 24 \\times 2 = 48$** cara.",
+              "jebakan_atau_catatan": "Siswa sering lupa mengalikan dengan $k!$ untuk pertukaran posisi di dalam kelompok yang diikat.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Objek Tidak Boleh Berdampingan (Metode Sisip)",
+              "penjelasan_singkat": "Susun $m$ objek bebas dulu ($m!$), lalu sisipkan $k$ objek terlarang ke $m+1$ celah kosong yang terbentuk.",
+              "contoh_penerapan": "Susun $3$ pria dan $2$ wanita tanpa wanita berdampingan: susun pria **$3!$**, sisip wanita di $4$ celah **$P(4,2)$**, hasil **$6 \\times 12 = 72$** cara.",
+              "jebakan_atau_catatan": "Trik komplemen (total dikurangi berdampingan) hanya aman dipakai jika objek terlarang berjumlah tepat $2$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Permutasi dengan Unsur Kembar",
+              "penjelasan_singkat": "Bagi faktorial total unsur dengan faktorial tiap unsur yang kembar: $P = \\frac{n!}{k_1! \\cdot k_2! \\cdots}$.",
+              "contoh_penerapan": "Susunan huruf dari kata \"KATAK\" ($5$ huruf, $2$ K, $2$ A) adalah **$\\frac{5!}{2! \\cdot 2!} = \\frac{120}{4} = 30$** susunan.",
+              "jebakan_atau_catatan": "Rumus ini juga dipakai untuk menghitung rute terpendek pada peta grid (langkah kanan dan atas).",
+              "visual": null
+            },
+            {
+              "judul_poin": "Permutasi Melingkar (Siklis) & Metode Ikat",
+              "penjelasan_singkat": "Susunan melingkar $n$ objek adalah $(n-1)!$. Jika $k$ objek berdampingan, ikat jadi $1$ blok sehingga jadi $((n-k+1)-1)! \\times k!$.",
+              "contoh_penerapan": "Duduk melingkar $6$ orang dengan ketua-sekretaris berdampingan: jadi $5$ blok siklis, hasilnya **$(5-1)! \\times 2! = 48$** cara.",
+              "jebakan_atau_catatan": "Pengurangan $1$ hanya berlaku untuk jumlah blok di lingkaran, bukan untuk faktorial internal blok.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Kombinasi Terapan & Geometri",
+          "ringkasan_kelompok": "Memilih kelompok tanpa peduli urutan untuk panitia bersyarat dan bangun datar.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Memilih Tim dengan Syarat Kuota",
+              "penjelasan_singkat": "Hitung kombinasi tiap kategori secara terpisah, lalu kalikan hasilnya: $C(n_1, r_1) \\times C(n_2, r_2)$.",
+              "contoh_penerapan": "Memilih $2$ pria dari $5$ dan $2$ wanita dari $4$ menghasilkan **$C(5,2) \\times C(4,2) = 10 \\times 6 = 60$** tim.",
+              "jebakan_atau_catatan": "Jika ada jabatan spesifik (ketua, wakil), pakai permutasi atau kalikan kombinasi dengan faktorial jabatan.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Kombinasi Syarat Minimal atau Konflik",
+              "penjelasan_singkat": "Pakai trik komplemen: kurangi total kombinasi bebas dengan kombinasi kasus yang dilarang.",
+              "contoh_penerapan": "Pilih $3$ dari $6$ orang tanpa A dan B satu tim: **$C(6,3) - C(4,1) = 20 - 4 = 16$** tim.",
+              "jebakan_atau_catatan": "Saat menghitung kasus A dan B terpilih bersama, kuota sisa tim otomatis berkurang $2$ orang.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Membentuk Garis dan Segitiga dari Titik",
+              "penjelasan_singkat": "Dari $n$ titik dengan $k$ titik segaris: banyak garis $= C(n,2) - C(k,2) + 1$, banyak segitiga $= C(n,3) - C(k,3)$.",
+              "contoh_penerapan": "Dari $8$ titik dengan $3$ titik segaris, terbentuk **$C(8,3) - C(3,3) = 56 - 1 = 55$** segitiga.",
+              "jebakan_atau_catatan": "Khusus rumus garis, jangan lupa tambah $+1$ karena $k$ titik segaris tetap membentuk $1$ garis lurus.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Jajar Genjang dari Garis Sejajar & Diagonal",
+              "penjelasan_singkat": "Jajar genjang butuh $2$ garis dari arah pertama dan $2$ dari arah kedua: $C(m,2) \\times C(n,2)$. Diagonal segi-$n$: $C(n,2) - n$.",
+              "contoh_penerapan": "Perpotongan $4$ garis mendatar dan $5$ garis tegak membentuk **$C(4,2) \\times C(5,2) = 6 \\times 10 = 60$** jajar genjang.",
+              "jebakan_atau_catatan": "Nilai $C(n,2)$ pada segi-$n$ ikut menghitung sisi terluar, jadi wajib dikurangi $n$ untuk mendapat diagonal saja.",
+              "visual": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zona_2_variasi_inti": [
+    {
+      "nomor_variasi": 1,
+      "nama_variasi": "Aturan Perkalian (Filling Slots): Menyusun Angka/Kode Bersyarat Ganjil-Genap dan Batas Nilai",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Dari angka $0, 1, 2, 3, 4, 5$ akan disusun bilangan $3$ angka berbeda yang nilainya lebih dari $300$ dan genap. Berapa banyak bilangan yang bisa dibentuk?",
+      "bedah_pola_markdown": "**1. Cara Berpikir Dasar**\nPerhatikan dua syarat ketatnya: ratusan harus $\\ge 3$ ($3, 4, 5$) dan satuan harus genap ($0, 2, 4$). Ternyata angka $4$ muncul di kedua syarat tersebut! Karena angka tidak boleh berulang, kita tidak bisa menggabungkannya dalam satu perhitungan. Pecah jadi dua kasus terpisah: saat ratusan ganjil ($3$ atau $5$) dan saat ratusan genap ($4$).\n\n**2. Trik Cepat UTBK**\nGunakan metode pecah kasus dalam $20$ detik:\n- **Kasus A (Ratusan $3$ atau $5 \\rightarrow 2$ pilihan):** Satuan genap masih lengkap ($0, 2, 4 \\rightarrow 3$ pilihan), puluhan sisa $4$ angka. Total: $2 \\times 4 \\times 3 = 24$.\n- **Kasus B (Ratusan $4 \\rightarrow 1$ pilihan):** Angka $4$ sudah terpakai, jadi satuan genap tinggal $0$ atau $2$ ($2$ pilihan), puluhan sisa $4$ angka. Total: $1 \\times 4 \\times 2 = 8$.\nJumlahkan kedua kasus: $24 + 8 = 32$ bilangan.",
+      "kunci_pembeda": "Langsung pecah jadi dua kasus jika digit depan dan digit belakang sama-sama mengincar angka yang sama.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 2,
+      "nama_variasi": "Permutasi Bersyarat Posisi: Objek Wajib Berdampingan vs Tidak Boleh Berdampingan",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Lima siswa ($A, B, C, D, E$) duduk berjajar pada $5$ kursi. Tentukan banyak susunan duduk jika: (a) $A$ dan $B$ wajib berdampingan; (b) $A$ dan $B$ tidak boleh berdampingan.",
+      "bedah_pola_markdown": "**1. Cara Berpikir Dasar**\nSaat $A$ dan $B$ wajib berdampingan, anggap mereka diikat menjadi satu paket agar tidak terpisah. Susun paket tersebut bersama siswa lain, lalu jangan lupa kalikan dengan pertukaran posisi $A$ dan $B$ di dalam paket. Untuk syarat tidak berdampingan, cara paling aman adalah menyusun siswa yang bebas dulu, baru menyisipkan $A$ dan $B$ ke celah-celah kosong di antara mereka.\n\n**2. Trik Cepat UTBK**\nPakai jurus **Ikat & Sisip**:\n- **Berdampingan (Metode Ikat):** Ikat $(AB)$ jadi $1$ paket bersama $C, D, E$ (total $4$ objek) $\\rightarrow 4! = 24$. Tukar posisi $AB$ di dalam paket $\\rightarrow 2! = 2$. Hasil: $24 \\times 2 = 48$ cara.\n- **Tidak Berdampingan (Metode Sisip):** Susun $C, D, E$ dulu ($3! = 6$). Ada $4$ celah kosong (`_ C _ D _ E _`) untuk ditempati $A$ dan $B$: $P(4,2) = 4 \\times 3 = 12$. Hasil: $6 \\times 12 = 72$ cara.",
+      "kunci_pembeda": "Pakai Metode Ikat untuk syarat berdampingan, dan Metode Sisip di celah objek netral untuk syarat tidak boleh berdampingan.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 3,
+      "nama_variasi": "Permutasi Unsur Kembar dan Permutasi Melingkar (Siklis)",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Enam pengurus OSIS (ketua, wakil ketua, dan $4$ anggota) duduk melingkar. Jika ketua dan wakil ketua wajib duduk berdampingan, berapa banyak susunan duduk yang mungkin?",
+      "bedah_pola_markdown": "**1. Cara Berpikir Dasar**\nPada meja bundar tanpa nomor kursi, tidak ada posisi \"paling kiri\" atau \"paling kanan\". Kita perlu mengunci satu elemen sebagai patokan agar rotasi tidak terhitung ganda, sehingga rumusnya $(n-1)!$. Jika ada syarat berdampingan, gabungkan metode ikat dengan rumus melingkar tersebut.\n\n**2. Trik Cepat UTBK**\nGunakan **Aturan Jangkar Lingkaran**:\n- Ikat ketua dan wakil ketua menjadi $1$ blok, lalu gabungkan dengan $4$ anggota lain (total ada $5$ elemen di lingkaran).\n- Susun $5$ elemen secara melingkar: $(5 - 1)! = 4! = 24$ cara.\n- Kalikan dengan tukar posisi ketua dan wakil ketua di dalam blok: $2! = 2$ cara.\n- Total susunan: $24 \\times 2 = 48$ cara. (Untuk permutasi huruf kembar, cukup bagi faktorial total dengan faktorial huruf yang sama).",
+      "kunci_pembeda": "Kurangi jumlah elemen dengan $1$ sebelum difaktorialkan hanya saat susunannya melingkar tanpa nomor kursi tetap.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 4,
+      "nama_variasi": "Kombinasi Pemilihan Tim/Panitia dengan Syarat Kuota atau Konflik Anggota",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Dari $5$ pria dan $4$ wanita akan dipilih tim berisi $4$ orang dengan syarat minimal ada $2$ wanita. Berapa banyak susunan tim yang bisa dibentuk?",
+      "bedah_pola_markdown": "**1. Cara Berpikir Dasar**\nKarena semua anggota tim setara tanpa jabatan khusus, urutan tidak berpengaruh—langsung pakai kombinasi $C(n,r)$. Syarat \"minimal $2$ wanita\" artinya kita boleh memilih $2$, $3$, atau $4$ wanita. Daripada menghitung tiga kasus satu per satu, jauh lebih cepat jika kita menghitung total bebas lalu membuang kasus yang dilarang.\n\n**2. Trik Cepat UTBK**\nGunakan **Metode Komplemen**:\n- Total pilih $4$ orang bebas dari $9$ kandidat: $C(9,4) = \\frac{9 \\times 8 \\times 7 \\times 6}{24} = 126$.\n- Kasus terlarang ($0$ wanita atau $1$ wanita):\n  - $0$ wanita ($4$ pria): $C(4,0) \\times C(5,4) = 1 \\times 5 = 5$.\n  - $1$ wanita ($3$ pria): $C(4,1) \\times C(5,3) = 4 \\times 10 = 40$.\n- Kurangkan: $126 - (5 + 40) = 81$ tim.",
+      "kunci_pembeda": "Pakai kombinasi jika jabatan setara, dan gunakan komplemen saat kasus yang diminta lebih banyak daripada kasus yang dilarang.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 5,
+      "nama_variasi": "Kombinatorika Geometri: Menghitung Segitiga, Garis, atau Jajar Genjang",
+      "kategori_variasi": "Pengayaan",
+      "stimulus_mini": "Ada $8$ titik pada sebuah bidang datar dengan $4$ titik di antaranya segaris, dan tidak ada $3$ titik lain yang segaris. Berapa banyak segitiga yang bisa dibentuk?",
+      "bedah_pola_markdown": "**1. Cara Berpikir Dasar**\nUntuk membuat $1$ segitiga, kita butuh $3$ titik yang tidak terletak pada satu garis lurus. Jika kita mengambil $3$ titik sekaligus dari kumpulan titik yang segaris, hasilnya cuma garis datar—bukan segitiga. Jadi, hitung dulu semua kemungkinan $3$ titik dari total titik, lalu buang pilihan yang berasal dari titik-titik segaris.\n\n**2. Trik Cepat UTBK**\nPakai **Rumus Buang Kolinear** dalam satu baris:\n- **Banyak Segitiga:** $C(8,3) - C(4,3) = \\frac{8 \\times 7 \\times 6}{6} - 4 = 56 - 4 = 52$ segitiga.\n- **Banyak Garis:** $C(8,2) - C(4,2) + 1 = 28 - 6 + 1 = 23$ garis (wajib $+1$ karena $4$ titik segaris tetap membentuk $1$ garis lurus).\n- **Jajar Genjang:** Pilih $2$ garis sejajar arah pertama dan $2$ garis arah kedua: $C(m,2) \\times C(n,2)$.",
+      "kunci_pembeda": "Kurangi kombinasi total dengan kombinasi titik segaris, lalu tambahkan $+1$ khusus untuk soal mencari banyak garis lurus.",
+      "visual": null
+    }
+  ],
+  "zona_3_uji_pemahaman": [
+    {
+      "nomor_soal": 1,
+      "menguji_variasi_ke": [
+        1,
+        2
+      ],
+      "tipe_soal_utbk": "Kuantitas P vs Q",
+      "pertanyaan_markdown": "Dari angka $1, 2, 3, 4, 5$ akan disusun bilangan ratusan dengan semua digit berbeda.\n\n| $P$ | $Q$ |\n| :---: | :---: |\n| Banyak bilangan ratusan ganjil dengan angka $2$ dan $4$ tidak bersebelahan | $30$ |\n\nBerdasarkan informasi di atas, manakah hubungan yang benar antara kuantitas $P$ dan $Q$?",
+      "opsi_jawaban": [
+        "A. Kuantitas $P$ lebih besar daripada $Q$",
+        "B. Kuantitas $Q$ lebih besar daripada $P$",
+        "C. Kuantitas $P$ sama dengan $Q$",
+        "D. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas"
+      ],
+      "kunci_jawaban": "C",
+      "bedah_cepat_markdown": "Hitung dulu total bilangan ratusan ganjil dengan digit beda: isi satuan ganjil ($1, 3, 5 \\rightarrow 3$ cara), lalu ratusan ($4$ cara), dan puluhan ($3$ cara), hasilnya $4 \\times 3 \\times 3 = 36$ bilangan. Sekarang hitung kasus yang dilarang ($2$ dan $4$ bersebelahan). Karena satuan wajib ganjil, angka $2$ dan $4$ hanya bisa bersebelahan di depan (`24_` atau `42_` $\\rightarrow 2$ cara) dengan $3$ pilihan satuan ganjil, sehingga ada $2 \\times 3 = 6$ bilangan. Jadi, $P = 36 - 6 = 30$. Karena $Q = 30$, maka $P = Q$ (opsi A, B, dan D salah).",
+      "visual": null
+    },
+    {
+      "nomor_soal": 2,
+      "menguji_variasi_ke": [
+        3,
+        4
+      ],
+      "tipe_soal_utbk": "Pernyataan 1-2-3-4",
+      "pertanyaan_markdown": "Sebuah komunitas berisi $4$ pria dan $3$ wanita akan membentuk panitia inti beranggotakan $4$ orang untuk rapat di meja bundar.\n\n(1) Banyak cara memilih panitia jika jumlah pria dan wanita sama adalah $18$.\n(2) Banyak cara memilih panitia jika minimal ada $3$ pria adalah $13$.\n(3) Jika $4$ orang panitia yang sudah terpilih duduk melingkar dengan $2$ orang tertentu wajib berdampingan, ada $4$ susunan duduk.\n(4) Banyak susunan huruf berbeda dari kata `RAPAT` adalah $60$.\n\nManakah pernyataan di atas yang benar?",
+      "opsi_jawaban": [
+        "A. (1), (2), dan (3) SAJA yang benar",
+        "B. (1) dan (3) SAJA yang benar",
+        "C. (2) dan (4) SAJA yang benar",
+        "D. HANYA (4) yang benar",
+        "E. SEMUA pernyataan benar"
+      ],
+      "kunci_jawaban": "E",
+      "bedah_cepat_markdown": "- **(1) Benar:** Pilih $2$ pria dan $2$ wanita: $C(4,2) \\times C(3,2) = 6 \\times 3 = 18$.\n- **(2) Benar:** Minimal $3$ pria berarti ($3$P, $1$W) atau ($4$P, $0$W): $C(4,3)C(3,1) + C(4,4)C(3,0) = 12 + 1 = 13$.\n- **(3) Benar:** Ikat $2$ orang jadi $1$ blok sehingga tinggal $3$ elemen melingkar: $(3-1)! \\times 2! = 2 \\times 2 = 4$.\n- **(4) Benar:** Kata `RAPAT` punya $5$ huruf dengan $2$ huruf `A` kembar: $\\frac{5!}{2!} = 60$.\nSemua pernyataan benar (opsi A–D salah).",
+      "visual": null
+    },
+    {
+      "nomor_soal": 3,
+      "menguji_variasi_ke": [
+        4,
+        5
+      ],
+      "tipe_soal_utbk": "Isian Singkat",
+      "pertanyaan_markdown": "Pada sebuah bidang ada $9$ titik dengan $5$ titik terletak pada satu garis lurus, dan tidak ada $3$ titik lain yang segaris. Banyak segitiga berbeda yang bisa dibentuk dari titik-titik tersebut adalah .... *(Tuliskan jawaban dalam bentuk bilangan bulat)*",
+      "opsi_jawaban": [],
+      "kunci_jawaban": "74",
+      "bedah_cepat_markdown": "Segitiga terbentuk dari $3$ titik yang tidak segaris. Hitung semua kombinasi $3$ titik dari $9$ titik, lalu buang kombinasi $3$ titik yang seluruhnya diambil dari $5$ titik segaris:\n$$\\text{Banyak Segitiga} = C(9,3) - C(5,3) = \\frac{9 \\times 8 \\times 7}{3 \\times 2 \\times 1} - \\frac{5 \\times 4}{2 \\times 1} = 84 - 10 = 74$$",
+      "visual": null
+    }
+  ]
+}

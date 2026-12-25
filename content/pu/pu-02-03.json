@@ -1,0 +1,253 @@
+{
+  "kode_subbab": "pu-02-03",
+  "subtes": "Subtes 1: Penalaran Umum (PU)",
+  "bab": "Bab 2: Penalaran Deduktif",
+  "judul_subbab": "Penarikan Kesimpulan (Modus Ponens, Modus Tollens, Silogisme)",
+  "klasifikasi_materi": "INTI",
+  "indikator_klasifikasi_web": "Inti (Prioritas Utama UTBK)",
+  "zona_1_peta_taktis": {
+    "estimasi_menit_baca": 7,
+    "frekuensi_utbk": "Sangat Tinggi",
+    "exam_hook": {
+      "pertanyaan_pemantik": "Jika curah hujan di hulu tinggi, debit air sungai meningkat tajam. Hari ini debit air sungai tercatat meningkat tajam, sehingga simpulan yang pasti benar adalah...",
+      "opsi_cepat": [
+        "Curah hujan di hulu sedang tinggi.",
+        "Belum tentu curah hujan di hulu tinggi."
+      ],
+      "jawaban_benar_index": 1,
+      "penjelasan_kilat": "Banyak peserta memilih opsi pertama karena terbawa kebiasaan sehari-hari. Di logika UTBK, akibat ($q$) yang terjadi tidak menjamin sebab ($p$) pasti terjadi—debit sungai bisa naik karena pintu air dibuka."
+    },
+    "konsep_inti_markdown": "Penarikan kesimpulan menguji ketepatan alur logika dari premis yang diberikan, bukan menebak fakta dunia nyata.\n\n- **Modus Ponens**: Jika aturan $p \\rightarrow q$ berlaku dan syarat $p$ terjadi, maka akibat $q$ pasti terjadi.\n- **Modus Tollens**: Jika aturan $p \\rightarrow q$ berlaku dan akibat $q$ tidak terjadi ($\\sim q$), maka syarat $p$ pasti tidak terjadi ($\\sim p$).\n- **Silogisme**: Jika $p \\rightarrow q$ dan $q \\rightarrow r$, sambungkan ujung ke ujung menjadi $p \\rightarrow r$.\n- **Pilihan Wajib (Disjungtif)**: Pada syarat $p \\lor q$ (*atau*), jika satu pilihan gugur ($\\sim p$), pilihan lainnya ($q$) wajib terjadi.\n- **Aturan Kata Jumlah**: Jika salah satu premis memakai kata *sebagian*, kesimpulannya wajib memakai kata *sebagian*—tidak boleh *semua*.",
+    "radar_jebakan_utbk": [
+      "Membalik arah panah sebab-akibat ($q \\rightarrow p$) atau langsung menyangkal keduanya ($\\sim p \\rightarrow \\sim q$) dari aturan awal $p \\rightarrow q$.",
+      "Menarik kesimpulan **semua** padahal salah satu kalimat premis hanya menyebut **sebagian** atau **ada**."
+    ],
+    "stimulus_utama_bersama": null,
+    "visual": null,
+    "detail_materi_lengkap": {
+      "judul_blok": "Katalog Lengkap Kaidah Penarikan Kesimpulan Deduktif UTBK",
+      "subjudul_ringkas": "Panduan aturan penarikan kesimpulan yang sah, pola jebakan UTBK, serta gabungan kalimat syarat dan kata jumlah.",
+      "mode_tampilan": "katalog_kaidah",
+      "label_kolom": {
+        "kolom_1": "Aturan / Kaidah",
+        "kolom_2": "Contoh Benar (1 Kalimat)",
+        "kolom_3": "Bentuk Salah / Jebakan UTBK"
+      },
+      "kelompok": [
+        {
+          "nama_kelompok": "Aturan Penarikan Kesimpulan yang Sah",
+          "ringkasan_kelompok": "Empat pola dasar yang kesimpulannya selalu sah dan pasti benar di UTBK.",
+          "buka_default": true,
+          "butir": [
+            {
+              "judul_poin": "Modus Ponens ($p \\rightarrow q, p \\therefore q$)",
+              "penjelasan_singkat": "Jika aturan $p \\rightarrow q$ berlaku dan syarat awal ($p$) terpenuhi, akibat ($q$) pasti terjadi.",
+              "contoh_penerapan": "Jika inflasi naik, suku bunga dinaikkan; bulan ini inflasi naik, **maka suku bunga dinaikkan**.",
+              "jebakan_atau_catatan": "Salah jika menyimpulkan *suku bunga tetap* atau menambah informasi baru yang tidak ada di premis.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Modus Tollens ($p \\rightarrow q, \\sim q \\therefore \\sim p$)",
+              "penjelasan_singkat": "Jika aturan $p \\rightarrow q$ berlaku tetapi akibatnya tidak terjadi ($\\sim q$), syarat awal pasti tidak terjadi ($\\sim p$).",
+              "contoh_penerapan": "Jika vaksin efektif, angka rawat inap turun; nyatanya angka rawat inap tidak turun, **berarti vaksin tidak efektif**.",
+              "jebakan_atau_catatan": "Jebakan UTBK sering menghilangkan kata *tidak* pada kesimpulan sehingga kalimatnya berubah positif dan keliru.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Silogisme Berantai ($p \\rightarrow q, q \\rightarrow r, r \\rightarrow s$)",
+              "penjelasan_singkat": "Beberapa aturan bersyarat yang saling menyambung bisa diringkas langsung dari syarat pertama ke akibat terakhir ($p \\rightarrow s$).",
+              "contoh_penerapan": "Jika hutan gundul, serapan air berkurang; jika serapan berkurang, banjir terjadi; **jadi, jika hutan gundul, banjir terjadi**.",
+              "jebakan_atau_catatan": "Salah jika membalik arah panah menjadi *jika banjir terjadi, maka hutan gundul* ($s \\rightarrow p$).",
+              "visual": null
+            },
+            {
+              "judul_poin": "Pilihan Wajib / Silogisme Disjungtif ($p \\lor q, \\sim p \\therefore q$)",
+              "penjelasan_singkat": "Pada syarat pilihan **atau** ($\\lor$), jika satu pilihan tidak terjadi ($\\sim p$), pilihan lainnya ($q$) wajib terjadi.",
+              "contoh_penerapan": "Rapat digelar secara daring atau luring; panitia membatalkan agenda daring, **sehingga rapat digelar secara luring**.",
+              "jebakan_atau_catatan": "Dalam logika UTBK, kata *atau* berarti minimal satu pilihan terjadi—tidak otomatis menggugurkan pilihan kedua jika yang pertama sudah terjadi.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Pola Jebakan UTBK & Variasi Kalimat Syarat",
+          "ringkasan_kelompok": "Mengenali cara berpikir keliru yang sering dijadikan pengecoh serta variasi kalimat syarat di soal.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Jebakan 1: Membenarkan Akibat ($p \\rightarrow q, q \\therefore p$)",
+              "penjelasan_singkat": "Akibat ($q$) yang terjadi tidak menjamin sebab ($p$) pasti terjadi karena akibat bisa dipicu faktor lain.",
+              "contoh_penerapan": "Jika hujan turun, jalanan basah; sekarang jalanan basah, **maka tidak bisa disimpulkan bahwa hujan pasti turun**.",
+              "jebakan_atau_catatan": "Jebakan populer: langsung menyimpulkan *pasti hujan turun*, padahal jalanan basah bisa karena disiram air.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Jebakan 2: Menyangkal Sebab ($p \\rightarrow q, \\sim p \\therefore \\sim q$)",
+              "penjelasan_singkat": "Syarat awal yang tidak terjadi ($\\sim p$) tidak otomatis membatalkan akibat ($q$); kesimpulannya belum bisa dipastikan.",
+              "contoh_penerapan": "Jika lolos seleksi berkas, peserta ikut wawancara; Andi tidak lolos berkas, **namun nasib wawancaranya tidak bisa disimpulkan**.",
+              "jebakan_atau_catatan": "Jebakan populer: menyimpulkan *Andi pasti tidak ikut wawancara*, padahal premis tidak membahas jalur nonberkas.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Kalimat Setara / Kontraposisi ($p \\rightarrow q \\equiv \\sim q \\rightarrow \\sim p$)",
+              "penjelasan_singkat": "Kalimat *jika $p$ maka $q$* memiliki makna persis sama dengan *jika tidak $q$ maka tidak $p$* (dibalik lalu diberi kata *tidak*).",
+              "contoh_penerapan": "Pernyataan *jika rajin berlatih, tim menang* setara dengan **jika tim tidak menang, berarti tidak rajin berlatih**.",
+              "jebakan_atau_catatan": "Salah jika hanya membalik posisi tanpa kata *tidak* ($q \\rightarrow p$) atau menambah kata *tidak* tanpa membalik posisi ($\\sim p \\rightarrow \\sim q$).",
+              "visual": null
+            },
+            {
+              "judul_poin": "Variasi Kata Bersyarat: Hanya Jika dan Kecuali",
+              "penjelasan_singkat": "Pola *$p$ hanya jika $q$* berarti $p \\rightarrow q$, sedangkan pola *$p$ kecuali $q$* berarti $\\sim q \\rightarrow p$.",
+              "contoh_penerapan": "Kalimat *siswa lulus hanya jika nilai tuntas* bermakna **jika siswa lulus, maka nilainya pasti sudah tuntas**.",
+              "jebakan_atau_catatan": "Peserta sering tertukar mengubah *hanya jika* menjadi $q \\rightarrow p$, sehingga arah panah kesimpulannya terbalik.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Gabungan Kalimat Syarat dan Kata Jumlah (Semua / Sebagian)",
+          "ringkasan_kelompok": "Aturan penarikan kesimpulan yang memadukan kata *semua* atau *sebagian* dengan kalimat bersyarat.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Silogisme Kata Jumlah: Semua + Semua",
+              "penjelasan_singkat": "Dua premis yang sama-sama memakai kata *semua* atau *setiap* menghasilkan kesimpulan yang juga berlaku untuk *semua* anggota.",
+              "contoh_penerapan": "Semua mamalia bernapas dengan paru-paru; semua paus adalah mamalia; **jadi, semua paus bernapas dengan paru-paru**.",
+              "jebakan_atau_catatan": "Salah jika mengubah kesimpulan menjadi *sebagian paus* atau membalik subjek menjadi *semua yang berparu-paru adalah paus*.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Silogisme Kata Jumlah: Semua + Sebagian",
+              "penjelasan_singkat": "Jika salah satu premis memakai kata *sebagian*, *ada*, atau *beberapa*, kesimpulan yang sah wajib memakai kata *sebagian*.",
+              "contoh_penerapan": "Semua peneliti wajib menulis jurnal; sebagian dosen adalah peneliti; **maka sebagian dosen wajib menulis jurnal**.",
+              "jebakan_atau_catatan": "Jebakan paling sering: menarik kesimpulan *semua dosen wajib menulis jurnal* dari premis yang hanya menyebut *sebagian*.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Penerapan Aturan Umum ke Satu Orang / Objek",
+              "penjelasan_singkat": "Aturan umum *semua $P$ adalah $Q$* bekerja seperti panah syarat $P \\rightarrow Q$ saat diterapkan ke satu nama orang.",
+              "contoh_penerapan": "Semua peserta yang terlambat tidak boleh ujian; Budi datang terlambat, **sehingga Budi tidak boleh mengikuti ujian**.",
+              "jebakan_atau_catatan": "Jika diketahui *Budi boleh mengikuti ujian*, pakai Modus Tollens sehingga kesimpulannya *Budi tidak datang terlambat*.",
+              "visual": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zona_2_variasi_inti": [
+    {
+      "nomor_variasi": 1,
+      "nama_variasi": "Modus Ponens & Modus Tollens dalam Wacana Kebijakan",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Kementerian Lingkungan Hidup menetapkan bahwa kawasan industri yang membuang limbah tanpa instalasi pengolahan akan dicabut izin operasinya. Hasil inspeksi bulan ini menunjukkan PT Maju Jaya tidak mengalami pencabutan izin operasi.",
+      "bedah_pola_markdown": "Ubah dulu kalimat aturan menjadi panah sebab-akibat ($p \\rightarrow q$), lalu cocokkan fakta lapangan dengan syarat atau akibatnya.\n\n- **Pola Aturan**: Buang limbah tanpa pengolahan ($p$) $\\rightarrow$ Izin operasi dicabut ($q$).\n- **Fakta Lapangan ($\\sim q$)**: Izin PT Maju Jaya tidak dicabut.\n- **Kesimpulan Sah ($\\sim p$)**: PT Maju Jaya tidak membuang limbah tanpa instalasi pengolahan.\n\n| Cara Berpikir | Pola Premis | Hasil Kesimpulan |\n|---|---|---|\n| Intuisi Sehari-hari | Izin aman berarti pabrik pasti taat semua aturan | Sering melebar di luar konteks teks |\n| Logika UTBK | $p \\rightarrow q$ dan $\\sim q$ (Modus Tollens) | Wajib menyangkal syarat awal menjadi $\\sim p$ |\n\n**Langkah Eliminasi Opsi**:\n1. Coret opsi yang menambah informasi baru di luar teks.\n2. Coret opsi yang menyimpulkan akibat lain yang tidak dibahas.\n3. Pilih opsi yang setara dengan $\\sim p$ atau pola Modus Ponens ($p \\rightarrow q, p \\therefore q$).",
+      "kunci_pembeda": "Modus Ponens membenarkan syarat awal ($p \\therefore q$), sedangkan Modus Tollens menyangkal akibat akhir ($\\sim q \\therefore \\sim p$).",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 2,
+      "nama_variasi": "Silogisme Berantai Tiga Premis ($p \\rightarrow q, q \\rightarrow r, r \\rightarrow s$)",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Jika suhu permukaan laut meningkat, populasi fitoplankton menurun drastis. Penurunan populasi fitoplankton menyebabkan stok ikan pelagis berkurang. Jika stok ikan pelagis berkurang, pendapatan nelayan tradisional merosot.",
+      "bedah_pola_markdown": "Sambungkan seluruh premis menjadi satu jalur panah searah, lalu coret variabel penghubung yang muncul dua kali.\n\n- **Jalur Panah**: Suhu laut naik ($p$) $\\rightarrow$ Fitoplankton turun ($q$) $\\rightarrow$ Stok ikan berkurang ($r$) $\\rightarrow$ Pendapatan merosot ($s$).\n- **Kesimpulan Langsung**: $p \\rightarrow s$ (Jika suhu laut meningkat, pendapatan nelayan merosot).\n- **Bentuk Setara (Kontraposisi)**: $\\sim s \\rightarrow \\sim p$ (Jika pendapatan tidak merosot, suhu laut tidak meningkat).\n\n| Cara Berpikir | Cara Menghubungkan Premis | Hasil Penarikan |\n|---|---|---|\n| Intuisi Sehari-hari | Melompat balik dari akhir ke awal ($s \\rightarrow p$) | Arah panah terbalik dan salah |\n| Logika UTBK | Mengikuti panah searah dari $p$ ke $s$ | Sah pada $p \\rightarrow s$ atau $\\sim s \\rightarrow \\sim p$ |\n\n**Langkah Eliminasi Opsi**:\n1. Coret opsi yang membalik arah panah menjadi $s \\rightarrow p$.\n2. Coret opsi yang menyangkal searah menjadi $\\sim p \\rightarrow \\sim s$.\n3. Pilih kalimat syarat dari ujung awal ke ujung akhir ($p \\rightarrow s$) atau bentuk kontraposisinya ($\\sim s \\rightarrow \\sim p$).",
+      "kunci_pembeda": "Silogisme berantai hanya menghubungkan syarat paling awal ($p$) ke akibat paling akhir ($s$) secara searah tanpa membalik panah.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 3,
+      "nama_variasi": "Pilihan Wajib / Silogisme Disjungtif ($p \\lor q, \\sim p \\therefore q$)",
+      "kategori_variasi": "Pengayaan",
+      "stimulus_mini": "Setiap pengembang perumahan di zona hijau wajib membangun sumur resapan atau menyediakan taman retensi air. Laporan pengawasan mencatat bahwa PT Griya Asri tidak menyediakan taman retensi air.",
+      "bedah_pola_markdown": "Tandainya adalah kata hubung **atau** ($\\lor$) sebagai syarat wajib yang minimal salah satunya harus dipenuhi.\n\n- **Pola Pilihan**: Bangun sumur resapan ($p$) $\\lor$ Sediakan taman retensi ($q$).\n- **Fakta Penyangkalan ($\\sim q$)**: PT Griya Asri tidak menyediakan taman retensi air.\n- **Kesimpulan Wajib ($p$)**: PT Griya Asri wajib membangun sumur resapan.\n\n| Cara Berpikir | Pemaknaan Kata 'Atau' | Hasil saat Satu Pilihan Gugur |\n|---|---|---|\n| Intuisi Sehari-hari | Dianggap pilihan bebas tanpa konsekuensi | Mengira kewajiban gugur seluruhnya |\n| Logika UTBK | Pilihan wajib ($p \\lor q$) | Gugurnya satu pilihan memaksa pilihan lain berlaku |\n\n**Langkah Eliminasi Opsi**:\n1. Coret opsi yang menyimpulkan kedua syarat gugur sekaligus.\n2. Coret opsi yang menyatakan status kewajiban menjadi tidak pasti.\n3. Pilih opsi yang menegaskan berlakunya satu-satunya pilihan yang tersisa.",
+      "kunci_pembeda": "Ketika dua syarat dihubungkan kata 'atau' dan salah satunya tidak terpenuhi, syarat lainnya otomatis wajib berlaku.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 4,
+      "nama_variasi": "Jebakan Membenarkan Akibat ($p \\rightarrow q, q \\therefore p$)",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Semua atlet pelatnas yang lolos seleksi nasional wajib menjalani pemusatan latihan di Jakarta. Diketahui bahwa Raka saat ini sedang menjalani pemusatan latihan di Jakarta.",
+      "bedah_pola_markdown": "Waspadai jebakan klasik UTBK yang membenarkan akibat ($q$) lalu langsung menyimpulkan syarat ($p$) pasti terjadi.\n\n- **Pola Aturan**: Lolos seleksi nasional ($p$) $\\rightarrow$ Pemusatan latihan di Jakarta ($q$).\n- **Fakta Jebakan ($q$)**: Raka menjalani pemusatan latihan di Jakarta.\n- **Status Kesimpulan ($p$)**: **Tidak sah** (Raka bisa saja atlet daerah yang ikut latihan bersama).\n\n| Cara Berpikir | Fakta yang Muncul ($q$) | Status Kesimpulan ($p$) |\n|---|---|---|\n| Intuisi Sehari-hari | Mengira aturan berlaku bolak-balik ($p \\leftrightarrow q$) | Langsung menyimpulkan Raka lolos seleksi |\n| Logika UTBK | Panah hanya berlaku satu arah ($p \\rightarrow q$) | Status lolos seleksi **belum dapat dipastikan** |\n\n**Langkah Eliminasi Opsi**:\n1. Coret opsi yang memastikan Raka lolos seleksi nasional.\n2. Coret opsi yang memastikan Raka gagal seleksi.\n3. Pilih opsi yang menyatakan kesimpulan tidak dapat ditarik secara pasti.",
+      "kunci_pembeda": "Terjadinya akibat ($q$) tidak pernah membuktikan terjadinya sebab ($p$) karena akibat yang sama bisa muncul dari penyebab lain.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 5,
+      "nama_variasi": "Jebakan Menyangkal Sebab ($p \\rightarrow q, \\sim p \\therefore \\sim q$)",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Jika sebuah perusahaan rintisan memperoleh pendanaan seri A, perusahaan tersebut memperluas ekspansi pasar ke luar negeri. Laporan keuangan tahun ini menunjukkan PT Nusantara Digital tidak memperoleh pendanaan seri A.",
+      "bedah_pola_markdown": "Jangan langsung menyimpulkan akibat ikut batal ($\\sim q$) hanya karena syarat awalnya tidak terpenuhi ($\\sim p$).\n\n- **Pola Aturan**: Dapat pendanaan seri A ($p$) $\\rightarrow$ Ekspansi luar negeri ($q$).\n- **Fakta Jebakan ($\\sim p$)**: PT Nusantara Digital tidak mendapat pendanaan seri A.\n- **Status Kesimpulan ($\\sim q$)**: **Tidak sah** (perusahaan tetap bisa ekspansi memakai modal sendiri).\n\n| Cara Berpikir | Fakta yang Muncul ($\\sim p$) | Status Kesimpulan ($\\sim q$) |\n|---|---|---|\n| Intuisi Sehari-hari | Menganggap syarat awal sebagai satu-satunya jalan | Menyimpulkan ekspansi pasti batal |\n| Logika UTBK | Syarat cukup belum tentu syarat mutlak | Status ekspansi luar negeri **belum pasti** |\n\n**Langkah Eliminasi Opsi**:\n1. Coret opsi yang menyatakan perusahaan pasti tidak ekspansi.\n2. Coret opsi yang memastikan perusahaan tetap ekspansi.\n3. Pilih opsi bahwa tidak ada kesimpulan pasti yang bisa ditarik.",
+      "kunci_pembeda": "Menyangkal syarat awal ($\\sim p$) membuat status akibat ($q$) tetap terbuka dan tidak dapat dipastikan terjadi atau tidak.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 6,
+      "nama_variasi": "Gabungan Kalimat Syarat dan Kata Jumlah (Semua & Sebagian)",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Semua dosen tetap di Fakultas Teknik memiliki sertifikat pendidik profesional. Sebagian peneliti di pusat studi energi terbarukan adalah dosen tetap di Fakultas Teknik.",
+      "bedah_pola_markdown": "Bayangkan dua lingkaran himpunan yang beririsan, lalu ikuti prinsip irisan paling lemah: kata **sebagian** selalu mengalahkan **semua**.\n\n- **Peta Himpunan**: Sebagian peneliti energi ($A$) masuk ke lingkaran dosen tetap ($B$), sedangkan seluruh lingkaran $B$ berada di dalam kelompok pemilik sertifikat ($C$).\n- **Kesimpulan Sah**: Sebagian peneliti di pusat studi energi terbarukan memiliki sertifikat pendidik profesional.\n\n| Cara Berpikir | Gabungan Kata Jumlah | Kekuatan Kesimpulan |\n|---|---|---|\n| Intuisi Sehari-hari | Tergoda menyamaratakan seluruh kelompok peneliti | Mengklaim semua peneliti bersertifikat |\n| Logika UTBK | **Semua** + **Sebagian** | Wajib menghasilkan kesimpulan **sebagian** |\n\n**Langkah Eliminasi Opsi**:\n1. Coret opsi yang diawali kata **semua** atau **seluruh**.\n2. Coret opsi yang menyangkal kepemilikan sertifikat seluruh peneliti.\n3. Pilih opsi berawalan **sebagian** yang menghubungkan subjek awal dan akhir.",
+      "kunci_pembeda": "Jika salah satu premis memuat kata 'sebagian', kesimpulan sah tidak boleh pernah memakai kata 'semua'.",
+      "visual": null
+    }
+  ],
+  "zona_3_uji_pemahaman": [
+    {
+      "nomor_soal": 1,
+      "menguji_variasi_ke": [
+        1,
+        2
+      ],
+      "tipe_soal_utbk": "Standard MC (5 Opsi)",
+      "pertanyaan_markdown": "Apabila tingkat inflasi tahunan melampaui target bank sentral, suku bunga acuan akan dinaikkan. Kenaikan suku bunga acuan menyebabkan biaya pinjaman korporasi meningkat. Jika biaya pinjaman korporasi meningkat, ekspansi pabrik baru akan ditunda. Pada kuartal ini, tercatat bahwa perusahaan manufaktur tetap melanjutkan pembangunan pabrik baru tanpa penundaan.\n\nSimpulan yang paling tepat berdasarkan informasi tersebut adalah...",
+      "opsi_jawaban": [
+        "A. Tingkat inflasi tahunan tidak melampaui target bank sentral.",
+        "B. Suku bunga acuan mengalami kenaikan pada kuartal ini.",
+        "C. Biaya pinjaman korporasi meningkat meskipun inflasi terkendali.",
+        "D. Bank sentral menurunkan suku bunga acuan secara bertahap.",
+        "E. Perusahaan manufaktur menggunakan dana internal untuk membangun pabrik."
+      ],
+      "kunci_jawaban": "A",
+      "bedah_cepat_markdown": "Pertama, susun rantai panahnya dari depan ke belakang: inflasi melampaui target ($p$) $\\rightarrow$ bunga naik ($q$) $\\rightarrow$ biaya pinjaman naik ($r$) $\\rightarrow$ ekspansi ditunda ($s$), sehingga $p \\rightarrow s$.\n\nFakta di lapangan menyebut pembangunan pabrik tidak ditunda ($\\sim s$). Dengan aturan Modus Tollens, kita tarik mundur penyangkalannya: $\\sim s \\rightarrow \\sim r \\rightarrow \\sim q \\rightarrow \\sim p$. Jadi, tingkat inflasi tahunan pasti tidak melampaui target bank sentral (**A**).\n\nOpsi B dan C bertentangan dengan hasil penarikan mundur, opsi D keliru menyamakan 'tidak naik' dengan 'turun', sedangkan opsi E menambah asumsi baru di luar bacaan.",
+      "visual": null
+    },
+    {
+      "nomor_soal": 2,
+      "menguji_variasi_ke": [
+        4,
+        5
+      ],
+      "tipe_soal_utbk": "Standard MC (5 Opsi)",
+      "pertanyaan_markdown": "Semua mahasiswa penerima beasiswa prestasi wajib mempertahankan indeks prestasi kumulatif minimal 3,50 dan aktif dalam kegiatan penelitian dosen. Ardi adalah mahasiswa semester lima yang tercatat sangat aktif dalam kegiatan penelitian dosen, tetapi ia tidak menerima beasiswa prestasi.\n\nBerdasarkan informasi tersebut, manakah pernyataan yang pasti benar?",
+      "opsi_jawaban": [
+        "A. Indeks prestasi kumulatif Ardi berada di bawah 3,50.",
+        "B. Indeks prestasi kumulatif Ardi paling sedikit 3,50.",
+        "C. Ardi mengundurkan diri dari program beasiswa prestasi.",
+        "D. Sebagian mahasiswa yang aktif dalam penelitian dosen bukan penerima beasiswa prestasi.",
+        "E. Mahasiswa bukan penerima beasiswa prestasi dilarang mengikuti penelitian dosen."
+      ],
+      "kunci_jawaban": "D",
+      "bedah_cepat_markdown": "Petakan aturannya terlebih dahulu: penerima beasiswa ($p$) $\\rightarrow$ IPK minimal 3,50 ($q$) dan aktif penelitian ($r$). Fakta bahwa Ardi bukan penerima beasiswa ($\\sim p$) tidak bisa dipakai untuk menebak IPK-nya karena termasuk jebakan menyangkal sebab (*denying the antecedent*), sehingga opsi A dan B gugur.\n\nPerhatikan fakta utuh tentang Ardi: ia mahasiswa yang aktif penelitian sekaligus bukan penerima beasiswa. Keberadaan satu contoh nyata seperti Ardi sudah membuktikan bahwa **sebagian** mahasiswa yang aktif penelitian bukan penerima beasiswa (**D**). Opsi C menambah cerita di luar teks, sedangkan opsi E bertentangan dengan fakta Ardi.",
+      "visual": null
+    },
+    {
+      "nomor_soal": 3,
+      "menguji_variasi_ke": [
+        3,
+        6
+      ],
+      "tipe_soal_utbk": "5 Skala Kepastian",
+      "pertanyaan_markdown": "Setiap peserta konferensi internasional yang terverifikasi selalu mengunggah makalah lengkap atau menyerahkan poster ilmiah sebelum tenggat waktu. Sebagian delegasi dari Indonesia adalah peserta konferensi internasional terverifikasi yang tidak menyerahkan poster ilmiah hingga tenggat waktu berakhir.\n\n**Simpulan:** Sebagian delegasi dari Indonesia pasti mengunggah makalah lengkap sebelum tenggat waktu.\n\nManakah kualitas simpulan tersebut?",
+      "opsi_jawaban": [
+        "A. Pasti benar",
+        "B. Mungkin benar",
+        "C. Pasti salah",
+        "D. Mungkin salah",
+        "E. Tidak relevan dengan informasi yang diberikan"
+      ],
+      "kunci_jawaban": "A",
+      "bedah_cepat_markdown": "Premis pertama menetapkan fakta pilihan wajib bagi setiap peserta terverifikasi: mengunggah makalah lengkap ($p$) atau menyerahkan poster ilmiah ($q$) sebelum tenggat waktu. Premis kedua menyebut sebagian delegasi dari Indonesia adalah peserta terverifikasi yang tidak menyerahkan poster ilmiah ($\\sim q$).\n\nDengan menggabungkan kata jumlah *sebagian* dan aturan pilihan wajib ($p \\lor q, \\sim q \\therefore p$), kelompok delegasi tersebut dipastikan memenuhi satu-satunya pilihan tersisa, yaitu mengunggah makalah lengkap ($p$). Jadi, simpulan bernilai pasti benar (**A**).",
+      "visual": null
+    }
+  ]
+}

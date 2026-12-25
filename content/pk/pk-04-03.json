@@ -1,0 +1,234 @@
+{
+  "kode_subbab": "pk-04-03",
+  "subtes": "Subtes 4: Pengetahuan Kuantitatif (PK)",
+  "bab": "Bab 4: Statistika Dasar",
+  "judul_subbab": "Perubahan Data dan Gabungan Rata-Rata",
+  "klasifikasi_materi": "INTI",
+  "indikator_klasifikasi_web": "Inti (Prioritas Utama UTBK)",
+  "zona_1_peta_taktis": {
+    "estimasi_menit_baca": 7,
+    "frekuensi_utbk": "Sangat Tinggi",
+    "exam_hook": {
+      "pertanyaan_pemantik": "Semua nilai siswa di satu kelas dikali $2$ lalu dikurangi $10$. Hasilnya, rata-rata baru jadi $70$ dan jangkauan baru jadi $24$. Berapa jangkauan awalnya?",
+      "opsi_cepat": [
+        "17 (ditambah 10 lalu dibagi 2)",
+        "12 (langsung dibagi 2 saja)"
+      ],
+      "jawaban_benar_index": 1,
+      "penjelasan_kilat": "Pengurangan $10$ cuma menggeser semua nilai ke kiri tanpa mengubah jarak antarnilai. Jadi, jangkauan cuma terpengaruh perkalian $2$. Cukup bagi $24$ dengan $2$, hasilnya $12$."
+    },
+    "konsep_inti_markdown": "- **Rata-rata Gabungan:** $\\bar{x}_{\\text{gab}} = \\frac{n_1\\bar{x}_1 + n_2\\bar{x}_2 + n_3\\bar{x}_3}{n_1 + n_2 + n_3}$.\n- **Perubahan & Koreksi Data:** Total nilai berubah sebesar $\\Delta \\Sigma x = n \\cdot \\Delta \\bar{x}$, dengan $\\Sigma x_{\\text{baru}} = \\Sigma x_{\\text{lama}} - x_{\\text{salah/keluar}} + x_{\\text{benar/masuk}}$.\n- **Ubah Semua Data ($y_i = ax_i + b$):**\n  - **Ukuran Pemusatan** (mean, median, modus, kuartil) ikut semua operasi: $\\text{Baru} = a \\cdot \\text{Lama} + b$.\n  - **Ukuran Penyebaran** (jangkauan, simpangan) abaikan $+b$: $\\text{Baru} = |a| \\cdot \\text{Lama}$. Khusus **varians**, kalikan dengan $a^2$.",
+    "radar_jebakan_utbk": [
+      "Ikut memasukkan penjumlahan atau pengurangan ($+b$) saat menghitung jangkauan dan simpangan baru, atau lupa mengkuadratkan pengali ($a^2$) khusus untuk varians.",
+      "Langsung merata-ratakan dua kelompok pakai $\\frac{\\bar{x}_1 + \\bar{x}_2}{2}$ tanpa melihat jumlah anggota masing-masing ($n_1$ dan $n_2$)."
+    ],
+    "stimulus_utama_bersama": null,
+    "visual": null,
+    "detail_materi_lengkap": {
+      "judul_blok": "Katalog Rumus Perubahan Data dan Gabungan Rata-Rata",
+      "subjudul_ringkas": "Ringkasan praktis rumus rata-rata gabungan, koreksi data, dan perubahan semua data untuk persiapan UTBK.",
+      "mode_tampilan": "katalog_rumus_sifat",
+      "label_kolom": {
+        "kolom_1": "Rumus & Syarat Utama",
+        "kolom_2": "Contoh Hitung Mini",
+        "kolom_3": "Jebakan / Trik Cepat"
+      },
+      "kelompok": [
+        {
+          "nama_kelompok": "Rata-Rata Gabungan dan Perbandingan Anggota",
+          "ringkasan_kelompok": "Cara menghitung rata-rata dua sampai tiga kelompok serta trik cepat mencari perbandingan jumlah anggotanya.",
+          "buka_default": true,
+          "butir": [
+            {
+              "judul_poin": "Rata-Rata Gabungan Dua Kelompok",
+              "penjelasan_singkat": "Jumlahkan total nilai kedua kelompok lalu bagi total anggotanya: $\\bar{x}_{\\text{gab}} = \\frac{n_1\\bar{x}_1 + n_2\\bar{x}_2}{n_1 + n_2}$, syarat $n_1, n_2 > 0$.",
+              "contoh_penerapan": "Kelas A ($n=20$, $\\bar{x}=75$) digabung kelas B ($n=30$, $\\bar{x}=85$). Hasilnya **$\\bar{x}_{\\text{gab}} = \\frac{20(75)+30(85)}{50} = 81$**.",
+              "jebakan_atau_catatan": "Jangan langsung pakai $\\frac{75+85}{2} = 80$. Itu cuma boleh dipakai kalau jumlah siswa kedua kelas sama persis.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Rata-Rata Gabungan Tiga Kelompok",
+              "penjelasan_singkat": "Prinsipnya sama persis, tinggal tambah kelompok ketiga: $\\bar{x}_{\\text{gab}} = \\frac{n_1\\bar{x}_1 + n_2\\bar{x}_2 + n_3\\bar{x}_3}{n_1 + n_2 + n_3}$.",
+              "contoh_penerapan": "Tiga tim berisi $2, 3,$ dan $5$ orang dengan rata-rata $70, 80,$ dan $90$. Hasilnya **$\\bar{x}_{\\text{gab}} = \\frac{140+240+450}{10} = 83$**.",
+              "jebakan_atau_catatan": "Trik cepat: kalau soal cuma kasih perbandingan anggota $a:b:c$, langsung masukkan angka rasio itu sebagai $n_1, n_2, n_3$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Rasio Anggota Pakai Selisih Silang",
+              "penjelasan_singkat": "Perbandingan jumlah anggota berbanding terbalik dengan jarak rata-ratanya ke gabungan: $\\frac{n_1}{n_2} = \\frac{|\\bar{x}_2 - \\bar{x}_{\\text{gab}}|}{|\\bar{x}_1 - \\bar{x}_{\\text{gab}}|}$.",
+              "contoh_penerapan": "Rata-rata pria $72$, wanita $80$, dan gabungan $75$. Rasionya **$\\frac{n_{\\text{pria}}}{n_{\\text{wanita}}} = \\frac{|80-75|}{|72-75|} = \\frac{5}{3}$**.",
+              "jebakan_atau_catatan": "Awas terbalik! Rata-rata gabungan selalu lebih dekat ke kelompok yang anggotanya lebih banyak.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Rata-Rata Sisa Setelah Sebagian Keluar",
+              "penjelasan_singkat": "Kurangi total nilai awal dengan total nilai yang keluar, lalu bagi sisa anggota: $\\bar{x}_2 = \\frac{n_{\\text{tot}}\\bar{x}_{\\text{tot}} - n_1\\bar{x}_1}{n_{\\text{tot}} - n_1}$, syarat $n_{\\text{tot}} > n_1$.",
+              "contoh_penerapan": "Dari $10$ siswa ($\\bar{x}=80$), $4$ siswa berata-rata $86$ keluar. Rata-rata sisanya **$\\frac{800 - 344}{6} = 76$**.",
+              "jebakan_atau_catatan": "Kesalahan paling sering: lupa mengurangi penyebutnya ($10 - 4 = 6$) sehingga malah tetap membagi dengan $10$.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Perubahan Data dan Koreksi Salah Catat",
+          "ringkasan_kelompok": "Efek menambah, membuang, mengganti anggota, serta memperbaiki nilai yang salah tulis terhadap rata-rata.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Menambah Satu atau Dua Data Baru",
+              "penjelasan_singkat": "Menambah $k$ data menaikkan pembilang dan penyebut sekaligus: $\\bar{x}_{\\text{baru}} = \\frac{n\\bar{x}_{\\text{lama}} + \\Sigma x_{\\text{masuk}}}{n + k}$, dengan $k \\ge 1$.",
+              "contoh_penerapan": "Rata-rata $4$ ulangan adalah $80$. Setelah nilai kelima $95$ masuk, rata-ratanya jadi **$\\frac{320 + 95}{5} = 83$**.",
+              "jebakan_atau_catatan": "Trik cepat: bagi kelebihan nilai baru dengan total data baru, lalu tambahkan ke rata-rata lama ($80 + \\frac{95 - 80}{5} = 83$).",
+              "visual": null
+            },
+            {
+              "judul_poin": "Membuang Satu atau Beberapa Data",
+              "penjelasan_singkat": "Mengeluarkan $k$ data mengurangi total nilai sekaligus jumlah anggota: $\\bar{x}_{\\text{baru}} = \\frac{n\\bar{x}_{\\text{lama}} - \\Sigma x_{\\text{keluar}}}{n - k}$, syarat $n > k$.",
+              "contoh_penerapan": "Rata-rata $5$ bilangan adalah $12$. Jika bilangan $20$ dibuang, rata-rata sisanya jadi **$\\frac{60 - 20}{4} = 10$**.",
+              "jebakan_atau_catatan": "Kalau angka yang dibuang sama persis dengan rata-rata lama ($x_{\\text{keluar}} = \\bar{x}_{\\text{lama}}$), rata-rata tidak berubah sama sekali.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Mengganti Data (Jumlah Anggota Tetap)",
+              "penjelasan_singkat": "Karena $n$ tidak berubah, cukup bagi selisih data masuk dan keluar dengan $n$: $\\bar{x}_{\\text{baru}} = \\bar{x}_{\\text{lama}} + \\frac{x_{\\text{masuk}} - x_{\\text{keluar}}}{n}$.",
+              "contoh_penerapan": "Pemain umur $30$ diganti pemain umur $20$ di tim $10$ orang. Rata-rata umur berubah **$\\frac{20-30}{10} = -1$ tahun**.",
+              "jebakan_atau_catatan": "Jangan terbalik antara masuk dan keluar. Rumusnya selalu: **baru dikurangi lama** ($x_{\\text{masuk}} - x_{\\text{keluar}}$).",
+              "visual": null
+            },
+            {
+              "judul_poin": "Koreksi Nilai yang Salah Catat",
+              "penjelasan_singkat": "Memperbaiki salah tulis tidak mengubah jumlah anggota $n$: $\\bar{x}_{\\text{benar}} = \\bar{x}_{\\text{salah}} + \\frac{x_{\\text{benar}} - x_{\\text{salah}}}{n}$.",
+              "contoh_penerapan": "Rata-rata $20$ siswa tercatat $74$, padahal nilai $65$ tertulis $85$. Rata-rata aslinya **$74 + \\frac{65-85}{20} = 73$**.",
+              "jebakan_atau_catatan": "Cek teliti mana angka asli ($x_{\\text{benar}}$) dan mana angka yang terlanjur tertulis ($x_{\\text{salah}}$) agar tanda plus-minus tidak terbalik.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Efek Mengubah Semua Data Secara Seragam",
+          "ringkasan_kelompok": "Apa yang terjadi pada ukuran pemusatan dan penyebaran jika setiap data dikali $a$ lalu ditambah $b$.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Ukuran Pemusatan (Mean, Median, Modus, Kuartil)",
+              "penjelasan_singkat": "Jika semua data diubah menjadi $y_i = ax_i + b$, seluruh ukuran pemusatan ikut berubah utuh: $\\text{Baru} = a \\cdot \\text{Lama} + b$.",
+              "contoh_penerapan": "Data bermedian $15$ dikali $2$ lalu dikurangi $3$. Hasilnya **$\\text{Median}_{\\text{baru}} = 2(15) - 3 = 27$**.",
+              "jebakan_atau_catatan": "Berlaku juga untuk semua kuartil ($Q_1, Q_2, Q_3$) dan desil. Kamu tidak perlu tahu isi datanya satu per satu.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Jangkauan dan Simpangan Baku",
+              "penjelasan_singkat": "Pada $y_i = ax_i + b$, jangkauan ($R$), jangkauan antarkuartil ($H$), dan simpangan baku ($s$) hanya dikali $|a|$. Abaikan $+b$.",
+              "contoh_penerapan": "Data berjangkauan $12$ dan simpangan baku $3$ diubah jadi $y_i = -2x_i + 10$. Hasilnya **$R_{\\text{baru}} = |-2|(12) = 24$** dan **$s_{\\text{baru}} = |-2|(3) = 6$**.",
+              "jebakan_atau_catatan": "Jebakan klasik UTBK: ikut menambah $+b$ atau membiarkan hasil negatif saat $a < 0$. Ingat, jarak tidak pernah negatif.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Varians atau Ragam Data",
+              "penjelasan_singkat": "Varians ($s^2$) adalah kuadrat dari simpangan baku. Jadi, pada $y_i = ax_i + b$, varians baru menjadi $s_y^2 = a^2 \\cdot s_x^2$.",
+              "contoh_penerapan": "Varians awal $5$. Setelah semua data dikali $3$ dan ditambah $4$, varians barunya **$s_y^2 = 3^2 \\times 5 = 45$**.",
+              "jebakan_atau_catatan": "Banyak peserta lupa mengkuadratkan $a$ karena tertukar dengan aturan simpangan baku yang cuma dikali $|a|$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Mencari Nilai $a$ dan $b$ dari Dua Ukuran",
+              "penjelasan_singkat": "Untuk mencari $a$ dan $b$ pada $y_i = ax_i + b$, cari $|a|$ dulu dari jangkauan atau simpangan, baru cari $b$ dari rata-rata.",
+              "contoh_penerapan": "Mean $10 \\rightarrow 25$ dan jangkauan $4 \\rightarrow 12$ ($a>0$). Kita dapat **$a = \\frac{12}{4} = 3$**, lalu **$b = 25 - 3(10) = -5$**.",
+              "jebakan_atau_catatan": "Cek syarat soal apakah $a > 0$ atau $a < 0$. Persamaan $|a| = k$ punya dua kemungkinan nilai: positif dan negatif.",
+              "visual": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zona_2_variasi_inti": [
+    {
+      "nomor_variasi": 1,
+      "nama_variasi": "Rata-rata Gabungan Dua atau Tiga Kelompok dan Mencari Rasio Jumlah Anggota",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Rata-rata nilai ujian Matematika kelas A adalah $72$ dan kelas B adalah $80$. Jika rata-rata gabungan kedua kelas adalah $75$, tentukan perbandingan jumlah siswa kelas A dan kelas B.",
+      "bedah_pola_markdown": "**(1) Jalur Konsep Dasar**\nPrinsipnya sederhana: total nilai kelas A ditambah total nilai kelas B harus sama dengan total nilai gabungan. Tulis persamaannya: $n_A\\bar{x}_A + n_B\\bar{x}_B = (n_A + n_B)\\bar{x}_{\\text{gab}}$.\n\nMasukkan angka dari soal: $72n_A + 80n_B = 75(n_A + n_B)$. Jabarkan ruas kanan menjadi $72n_A + 80n_B = 75n_A + 75n_B$. Pindahkan suku sejenis sehingga $5n_B = 3n_A$. Dari sini langsung terlihat $n_A : n_B = 5 : 3$.\n\n**(2) Jalur Taktis UTBK**\nPakai metode **Jungkat-Jungkit (Selisih Silang)** biar selesai dalam 5 detik. Cari jarak rata-rata tiap kelas ke rata-rata gabungan ($75$):\n- Jarak kelas A ke gabungan: $75 - 72 = 3$.\n- Jarak kelas B ke gabungan: $80 - 75 = 5$.\n\nKarena rata-rata gabungan ($75$) lebih dekat ke kelas A ($72$), artinya siswa kelas A pasti lebih banyak. Tinggal tukar posisi kedua selisih tadi secara silang: $n_A : n_B = 5 : 3$.",
+      "kunci_pembeda": "Menggabungkan dua atau lebih kelompok dengan rata-rata berbeda tanpa mengubah nilai individu di dalam tiap kelompok.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 2,
+      "nama_variasi": "Perubahan Rata-rata Akibat Penambahan, Pengurangan, atau Penggantian Data",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Rata-rata nilai ulangan $9$ siswa adalah $78$. Setelah satu siswa susulan bergabung, rata-rata kelas naik menjadi $80$. Tentukan nilai siswa susulan tersebut.",
+      "bedah_pola_markdown": "**(1) Jalur Konsep Dasar**\nNilai siswa baru adalah selisih antara total nilai sesudah dan sebelum ia bergabung. Hitung total awal: $\\Sigma x_{\\text{awal}} = 9 \\times 78 = 702$.\n\nSetelah satu siswa masuk, jumlah siswa jadi $10$ orang dengan total nilai $\\Sigma x_{\\text{baru}} = 10 \\times 80 = 800$. Maka, nilai siswa susulan adalah $800 - 702 = 98$. Jika kasusnya penggantian anggota, $n$ tetap, cukup pakai $\\Sigma x_{\\text{baru}} = \\Sigma x_{\\text{awal}} - x_{\\text{keluar}} + x_{\\text{masuk}}$.\n\n**(2) Jalur Taktis UTBK**\nHindari perkalian angka besar dengan logika **Bagi Rata Surplus**. Supaya rata-rata kelas naik jadi $80$, siswa baru minimal harus membawa nilai $80$ untuk dirinya sendiri.\n\nSelain itu, ia juga harus menyumbang $+2$ poin (dari $78$ ke $80$) untuk masing-masing dari $9$ siswa lama. Jadi, nilainya adalah $80 + 9(2) = 80 + 18 = 98$. Jika rata-rata turun, cukup ganti tandanya menjadi pengurangan.",
+      "kunci_pembeda": "Ada anggota baru yang masuk, keluar, atau menggantikan anggota lama sehingga total nilai (dan mungkin $n$) berubah.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 3,
+      "nama_variasi": "Efek Perubahan Seragam (Transformasi Linear) pada Pemusatan vs Penyebaran",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Suatu kumpulan data memiliki rata-rata $24$, median $22$, dan simpangan baku $6$. Jika setiap data dikali $\\frac{1}{2}$ lalu ditambah $5$, tentukan rata-rata dan simpangan baku yang baru.",
+      "bedah_pola_markdown": "**(1) Jalur Konsep Dasar**\nSetiap data awal $x_i$ diubah menjadi $y_i = ax_i + b$ dengan $a = \\frac{1}{2}$ dan $b = 5$. **Ukuran pemusatan** (rata-rata, median, modus, kuartil) selalu ikut semua operasi: $\\bar{y} = \\frac{1}{2}(24) + 5 = 12 + 5 = 17$.\n\nSebaliknya, penambahan $+5$ hanya menggeser seluruh data ke kanan secara serentak tanpa mengubah jarak antardata. Karena itu, **ukuran penyebaran** (jangkauan, simpangan kuartil, simpangan baku) hanya dikali $|a|$: $s_y = \\frac{1}{2}(6) = 3$.\n\n**(2) Jalur Taktis UTBK**\nPegang mantra: **Pemusatan Ikut Semua, Penyebaran Coret Tambah/Kurang**. Saat mencari simpangan baku, langsung coret $+5$ di kepalamu dan hitung $6 \\times \\frac{1}{2} = 3$.\n\nIngat satu pengecualian wajib: kalau soal menanyakan **varians ($s^2$)**, kalikan dengan $a^2$. Di sini varians awal adalah $6^2 = 36$, maka varians barunya $(\\frac{1}{2})^2 \\times 36 = 9$.",
+      "kunci_pembeda": "Semua data dikenai operasi hitung seragam ($ax_i + b$) secara bersamaan tanpa menambah atau mengurangi jumlah data.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 4,
+      "nama_variasi": "Koreksi Rata-rata Akibat Salah Catat Nilai Data",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Rata-rata nilai ujian $20$ siswa tercatat $74$. Setelah dicek ulang, ada dua nilai salah tulis: nilai $65$ tertulis $56$, dan nilai $89$ tertulis $98$. Tentukan rata-rata nilai yang sebenarnya.",
+      "bedah_pola_markdown": "**(1) Jalur Konsep Dasar**\nSalah catat tidak mengubah jumlah siswa ($n = 20$), hanya menggeser total nilai. Total nilai yang tercatat adalah $\\Sigma x_{\\text{salah}} = 20 \\times 74 = 1.480$.\n\nSekarang buang dua angka yang salah, lalu masukkan dua angka yang benar: $\\Sigma x_{\\text{benar}} = 1.480 - (56 + 98) + (65 + 89) = 1.480 - 154 + 154 = 1.480$. Bagi kembali dengan $20$, hasilnya tetap $\\bar{x}_{\\text{benar}} = \\frac{1.480}{20} = 74$.\n\n**(2) Jalur Taktis UTBK**\nJangan hitung total $1.480$! Cukup cek **Selisih Bersih** per data pakai $\\bar{x}_{\\text{benar}} = \\bar{x}_{\\text{salah}} + \\frac{\\Sigma x_{\\text{benar}} - \\Sigma x_{\\text{salah}}}{n}$.\n\n- Data pertama: tertulis $56$, aslinya $65$ $\\rightarrow$ koreksi $+9$.\n- Data kedua: tertulis $98$, aslinya $89$ $\\rightarrow$ koreksi $-9$.\n\nTotal selisih bersihnya $+9 - 9 = 0$. Karena perubahan totalnya nol, rata-rata kelas tidak bergeser sedikit pun dan tetap $74$.",
+      "kunci_pembeda": "Jumlah anggota tetap, tetapi satu atau beberapa nilai diperbaiki dari kesalahan pencatatan sehingga total nilai bergeser sebesar selisihnya.",
+      "visual": null
+    }
+  ],
+  "zona_3_uji_pemahaman": [
+    {
+      "nomor_soal": 1,
+      "menguji_variasi_ke": [
+        1,
+        2
+      ],
+      "tipe_soal_utbk": "Standard MC (5 Opsi)",
+      "pertanyaan_markdown": "Rata-rata nilai kuis kelompok A yang terdiri atas $12$ siswa adalah $75$, sedangkan rata-rata nilai kelompok B yang terdiri atas $8$ siswa adalah $70$. Satu siswa dari kelompok A dipindahkan ke kelompok B sehingga rata-rata nilai kedua kelompok menjadi sama. Nilai siswa yang dipindahkan tersebut adalah ....",
+      "opsi_jawaban": [
+        "A. 85",
+        "B. 92",
+        "C. 95",
+        "D. 97",
+        "E. 99"
+      ],
+      "kunci_jawaban": "D",
+      "bedah_cepat_markdown": "Kunci logikanya di sini: kalau rata-rata kelompok A dan B akhirnya sama, berarti keduanya sama dengan **rata-rata gabungan seluruh $20$ siswa**. Yuk hitung dulu:\n$$\\bar{x}_{\\text{gab}} = \\frac{12(75) + 8(70)}{12 + 8} = \\frac{900 + 560}{20} = 73$$\n\nSekarang fokus ke kelompok A. Sebelum pindah, $12$ siswa punya rata-rata $75$. Setelah $1$ siswa keluar, $11$ siswa sisanya turun rata-ratanya menjadi $73$ (turun $2$ poin per orang). Artinya, siswa yang keluar itu membawa nilai rata-rata lama ($75$) ditambah defisit $11$ temannya: $x = 75 + 11(2) = 97$. Kamu juga bisa cek lewat total nilai: $900 - 11(73) = 900 - 803 = 97$.",
+      "visual": null
+    },
+    {
+      "nomor_soal": 2,
+      "menguji_variasi_ke": [
+        3
+      ],
+      "tipe_soal_utbk": "Pernyataan 1-2-3-4",
+      "pertanyaan_markdown": "Data hasil pengukuran tinggi kecambah memiliki rata-rata $16\\text{ cm}$, median $15\\text{ cm}$, jangkauan $10\\text{ cm}$, dan varians $9\\text{ cm}^2$. Jika setiap data dikalikan $2$ kemudian dikurangi $4$, perhatikan pernyataan-pernyataan berikut:\n\n(1) Rata-rata data baru menjadi $28\\text{ cm}$.\n(2) Median data baru menjadi $30\\text{ cm}$.\n(3) Jangkauan data baru menjadi $20\\text{ cm}$.\n(4) Varians data baru menjadi $18\\text{ cm}^2$.\n\nPernyataan yang bernilai benar adalah ....",
+      "opsi_jawaban": [
+        "A. (1), (2), dan (3) SAJA yang benar.",
+        "B. (1) dan (3) SAJA yang benar.",
+        "C. (2) dan (4) SAJA yang benar.",
+        "D. HANYA (4) yang benar.",
+        "E. SEMUA pilihan benar."
+      ],
+      "kunci_jawaban": "B",
+      "bedah_cepat_markdown": "Aturan transformasinya adalah $y_i = 2x_i - 4$. Kita cek satu per satu sesuai kategorinya:\n- **Ukuran pemusatan (ikut semua operasi):**\n  - Rata-rata baru $= 2(16) - 4 = 28\\text{ cm}$ $\\rightarrow$ **Pernyataan (1) benar**.\n  - Median baru $= 2(15) - 4 = 26\\text{ cm}$ $\\rightarrow$ **Pernyataan (2) salah** (lupa dikurangi $4$).\n- **Ukuran penyebaran (abaikan $-4$):**\n  - Jangkauan baru $= 2 \\times 10 = 20\\text{ cm}$ $\\rightarrow$ **Pernyataan (3) benar**.\n  - Varians baru harus dikali $2^2 = 4$, jadi $4 \\times 9 = 36\\text{ cm}^2$ $\\rightarrow$ **Pernyataan (4) salah** (hanya dikali $2$).\n\nJadi, pernyataan yang benar hanya **(1) dan (3)**.",
+      "visual": null
+    },
+    {
+      "nomor_soal": 3,
+      "menguji_variasi_ke": [
+        4
+      ],
+      "tipe_soal_utbk": "Isian Singkat",
+      "pertanyaan_markdown": "Rata-rata nilai ujian Ekonomi dari $15$ siswa adalah $76$. Setelah dilakukan pemeriksaan ulang lembar jawaban, diketahui terdapat satu nilai siswa yang seharusnya $92$ tetapi keliru tercatat sebagai $62$. Rata-rata nilai ujian Ekonomi yang sebenarnya setelah dikoreksi adalah .... (Tuliskan jawaban dalam bentuk bilangan bulat)",
+      "opsi_jawaban": [],
+      "kunci_jawaban": "78",
+      "bedah_cepat_markdown": "Tidak perlu menghitung total nilai awal. Langsung cari selisih nilai asli dikurangi nilai yang salah catat: $92 - 62 = +30$.\n\nKarena jumlah siswa tetap $n = 15$, bagikan kelebihan $+30$ tersebut secara merata ke seluruh siswa: $\\Delta \\bar{x} = \\frac{30}{15} = +2$. Maka, rata-rata sebenarnya naik $2$ poin menjadi $76 + 2 = 78$. Hati-hati, jangan membagi dengan $16$ karena tidak ada siswa baru yang masuk.",
+      "visual": null
+    }
+  ]
+}

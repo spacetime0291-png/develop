@@ -1,0 +1,251 @@
+{
+  "kode_subbab": "pk-02-02",
+  "subtes": "Subtes 4: Pengetahuan Kuantitatif (PK)",
+  "bab": "Bab 2: Fungsi dan Barisan",
+  "judul_subbab": "Fungsi Komposisi dan Invers",
+  "klasifikasi_materi": "INTI",
+  "indikator_klasifikasi_web": "Inti (Prioritas Utama UTBK)",
+  "zona_1_peta_taktis": {
+    "estimasi_menit_baca": 7,
+    "frekuensi_utbk": "Sangat Tinggi",
+    "exam_hook": {
+      "pertanyaan_pemantik": "Diketahui $f(x) = 2x + 1$ dan $g(x) = x - 3$. Banyak pejuang UTBK menghitung $(f \\circ g)^{-1}(5)$ dengan cara $(f^{-1} \\circ g^{-1})(5)$. Apakah langkah ini benar?",
+      "opsi_cepat": [
+        "Benar, urutan invers tinggal ikuti urutan komposisinya",
+        "Salah, urutan fungsi inversnya wajib dibalik"
+      ],
+      "jawaban_benar_index": 1,
+      "penjelasan_kilat": "Saat menginverskan komposisi, urutannya wajib dibalik: $(f \\circ g)^{-1}(x) = (g^{-1} \\circ f^{-1})(x)$. Bayangkan kamu memakai kaus kaki lalu sepatu—saat melepasnya, sepatu harus dilepas duluan baru kaus kaki."
+    },
+    "konsep_inti_markdown": "- **Komposisi Fungsi:** $(f \\circ g)(x) = f(g(x))$. Selalu kerjakan fungsi yang paling dalam ($g$) lebih dulu, lalu masukkan hasilnya ke fungsi luar ($f$).\n- **Definisi Invers:** $f(a) = b \\iff f^{-1}(b) = a$. Input dan output cukup bertukar tempat—daerah asal $f$ jadi daerah hasil $f^{-1}$, begitu pula sebaliknya.\n- **Invers Pecahan Linear:** Jika $f(x) = \\frac{ax+b}{cx+d}$, inversnya $f^{-1}(x) = \\frac{-dx+b}{cx-a}$ dengan syarat $x \\neq \\frac{a}{c}$.\n- **Invers Komposisi:** $(f \\circ g)^{-1}(x) = (g^{-1} \\circ f^{-1})(x)$. Ingat aturan sepatu-kaus kaki: balik urutannya.",
+    "radar_jebakan_utbk": [
+      "Lupa membalik urutan saat menginverskan komposisi: menulis $(f \\circ g)^{-1} = f^{-1} \\circ g^{-1}$ padahal seharusnya $g^{-1} \\circ f^{-1}$.",
+      "Asal pilih tanda akar ($+$ atau $-$) saat menginverskan fungsi kuadrat karena melewatkan syarat batas domain $x$ di soal."
+    ],
+    "stimulus_utama_bersama": null,
+    "visual": null,
+    "detail_materi_lengkap": {
+      "judul_blok": "Katalog Lengkap Sifat, Rumus, dan Pola Fungsi Komposisi & Invers",
+      "subjudul_ringkas": "Ringkasan rumus inti, batas domain, trik invers cepat, sampai pola komposisi berulang sesuai kisi-kisi PK UTBK.",
+      "mode_tampilan": "katalog_rumus_sifat",
+      "label_kolom": {
+        "kolom_1": "Sifat / Rumus & Syarat",
+        "kolom_2": "Contoh Hitung Mini",
+        "kolom_3": "Jebakan / Trik Cepat"
+      },
+      "kelompok": [
+        {
+          "nama_kelompok": "Operasi & Bongkar Pasang Fungsi Komposisi",
+          "ringkasan_kelompok": "Cara menghitung nilai komposisi, aturan urutan, dan teknik mencari fungsi yang hilang.",
+          "buka_default": true,
+          "butir": [
+            {
+              "judul_poin": "Hitung Bertahap $(f \\circ g)(a)$ dari Rumus, Tabel, atau Grafik",
+              "penjelasan_singkat": "Cari hasil fungsi dalam $g(a) = b$ lebih dulu, lalu masukkan $b$ ke fungsi luar $f(b)$. Pastikan hasil $g(a)$ masuk ke daerah asal $f$ ($R_g \\cap D_f \\neq \\emptyset$).",
+              "contoh_penerapan": "Jika $g(2) = 5$ dan $f(5) = 11$, maka $(f \\circ g)(2) = f(g(2)) = f(5) =$ **$11$**.",
+              "jebakan_atau_catatan": "Jangan hitung $f(2)$ duluan. Pada grafik, nilai sumbu-$y$ dari fungsi dalam langsung jadi titik sumbu-$x$ untuk fungsi luar.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Urutan Itu Penting (Tidak Komutatif, Asosiatif, & Identitas)",
+              "penjelasan_singkat": "Secara umum $(f \\circ g)(x) \\neq (g \\circ f)(x)$. Namun, tanda kurung boleh digeser: $(f \\circ g) \\circ h = f \\circ (g \\circ h)$, dan fungsi identitas $I(x) = x$ tidak mengubah hasil.",
+              "contoh_penerapan": "Untuk $f(x) = x+1$ dan $g(x) = 2x$, hasil $(f \\circ g)(3) =$ **$7$**, sedangkan $(g \\circ f)(3) =$ **$8$**.",
+              "jebakan_atau_catatan": "Komposisi cuma boleh dibalik pada kasus khusus (misal dua fungsi saling invers). Jangan pernah menukar posisi fungsi saat substitusi.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Mencari Fungsi Luar $f(x)$ dari $(f \\circ g)(x)$",
+              "penjelasan_singkat": "Misalkan $g(x) = u$, ubah sampai dapat $x$ dalam $u$ (sama saja dengan mencari $g^{-1}$), lalu masukkan ke persamaan $(f \\circ g)(x)$.",
+              "contoh_penerapan": "Jika $f(x-2) = 3x+1$, misalkan $u = x-2 \\Rightarrow x = u+2$. Maka $f(u) = 3(u+2)+1 \\Rightarrow f(x) =$ **$3x+7$**.",
+              "jebakan_atau_catatan": "Trik cepat UTBK: pakai $f(x) = ((f \\circ g) \\circ g^{-1})(x)$. Hati-hati tanda plus-minus saat memindah ruas persamaan $u$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Mencari Fungsi Dalam $g(x)$ dari $(f \\circ g)(x)$",
+              "penjelasan_singkat": "Langsung masukkan $g(x)$ untuk menggantikan $x$ di dalam rumus $f(x)$, lalu rapikan secara aljabar sampai $g(x)$ sendirian.",
+              "contoh_penerapan": "Jika $f(x) = 2x-3$ dan $(f \\circ g)(x) = 4x+5$, maka $2g(x)-3 = 4x+5 \\Rightarrow g(x) =$ **$2x+4$**.",
+              "jebakan_atau_catatan": "Jika $f(x)$ berbentuk kuadrat, $g(x)$ akan memunculkan $\\pm \\sqrt{\\dots}$. Cek batas domain atau range di soal untuk memilih tanda yang tepat.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Rumus Invers Linear, Pecahan, Kuadrat, & Akar",
+          "ringkasan_kelompok": "Langkah cepat mencari $f^{-1}(x)$ lengkap dengan syarat domain agar tidak kena jebakan.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Invers Fungsi Linear & Pertukaran Domain–Range",
+              "penjelasan_singkat": "Jika $f(x) = ax+b$ ($a \\neq 0$), inversnya $f^{-1}(x) = \\frac{x-b}{a}$. Ingat, domain $f^{-1}$ diambil dari range $f$, bukan dari domain $f$.",
+              "contoh_penerapan": "Fungsi $f(x) = 4x-8$ pada $x \\ge 2$ punya hasil $y \\ge 0$. Maka inversnya $f^{-1}(x) =$ **$\\frac{x+8}{4}$ untuk $x \\ge 0$**.",
+              "jebakan_atau_catatan": "Kesalahan klasik: langsung menyalin domain $f(x)$ ke $f^{-1}(x)$. Selalu cari dulu daerah hasil $f(x)$ sebelum menulis domain invers.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Invers Pecahan Linear & Syarat Penyebut",
+              "penjelasan_singkat": "Untuk $f(x) = \\frac{ax+b}{cx+d}$ ($x \\neq -\\frac{d}{c}$), tukar posisi $a$ dan $d$ lalu balik tandanya menjadi $f^{-1}(x) = \\frac{-dx+b}{cx-a}$ ($x \\neq \\frac{a}{c}$).",
+              "contoh_penerapan": "Invers dari $f(x) = \\frac{2x+5}{3x-4}$ adalah $f^{-1}(x) =$ **$\\frac{4x+5}{3x-2}$ dengan syarat $x \\neq \\frac{2}{3}$**.",
+              "jebakan_atau_catatan": "Pastikan suku yang ada $x$-nya ditaruh di depan (baik di atas maupun di bawah) sebelum menukar $a$ dan $d$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Invers Fungsi Kuadrat lewat Bentuk Puncak",
+              "penjelasan_singkat": "Ubah $y = ax^2+bx+c$ jadi kuadrat sempurna $y = a(x-h)^2+k$, lalu pisahkan $x$ sehingga didapat $f^{-1}(x) = h \\pm \\sqrt{\\frac{x-k}{a}}$.",
+              "contoh_penerapan": "Untuk $f(x) = x^2-4x+7$ ($x \\ge 2$), ubah jadi $y = (x-2)^2+3$, maka $f^{-1}(x) =$ **$2 + \\sqrt{x-3}$ ($x \\ge 3$)**.",
+              "jebakan_atau_catatan": "Pilih tanda $+$ jika domain asal di kanan puncak ($x \\ge h$), dan tanda $-$ jika domain asal di kiri puncak ($x \\le h$).",
+              "visual": null
+            },
+            {
+              "judul_poin": "Invers Fungsi Bentuk Akar Kuadrat",
+              "penjelasan_singkat": "Untuk $f(x) = \\sqrt{ax+b} + c$ ($ax+b \\ge 0$), pindahkan konstanta $c$ ke ruas kiri, lalu kuadratkan kedua ruas dengan syarat domain $x \\ge c$.",
+              "contoh_penerapan": "Jika $f(x) = \\sqrt{2x-1} + 3$, maka $(y-3)^2 = 2x-1 \\Rightarrow f^{-1}(x) =$ **$\\frac{(x-3)^2+1}{2}$ ($x \\ge 3$)**.",
+              "jebakan_atau_catatan": "Wajib tulis batas domain $x \\ge c$ (atau $x \\le c$ jika akarnya bertanda minus) agar inversnya tetap sah sebagai fungsi yang berpasangan tunggal.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Trik Invers Komposisi & Pola Berulang",
+          "ringkasan_kelompok": "Cara hitung cepat tanpa repot menurunkan rumus invers serta trik menebak pola komposisi berulang.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Cari Nilai Invers Tanpa Bongkar Rumusnya",
+              "penjelasan_singkat": "Gunakan sifat tukar tempat $f^{-1}(k) = a \\iff f(a) = k$, serta sifat saling meniadakan $(f \\circ f^{-1})(x) = x$ dan $(f^{-1})^{-1}(x) = f(x)$.",
+              "contoh_penerapan": "Jika $f(x) = x^3 + 2x + 1$, cari $f^{-1}(4)$ lewat $a^3 + 2a + 1 = 4$. Coba $a = 1$, cocok! Jadi $f^{-1}(4) =$ **$1$**.",
+              "jebakan_atau_catatan": "Jangan buang waktu mencari rumus $f^{-1}(x)$ kalau soal cuma tanya angka atau fungsinya berpangkat tinggi.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Sifat Invers Komposisi Dua atau Tiga Fungsi",
+              "penjelasan_singkat": "Tanda invers membalik urutan dari belakang ke depan: $(f \\circ g)^{-1}(x) = (g^{-1} \\circ f^{-1})(x)$ dan $(f \\circ g \\circ h)^{-1}(x) = (h^{-1} \\circ g^{-1} \\circ f^{-1})(x)$.",
+              "contoh_penerapan": "Untuk menghitung $(g \\circ f)^{-1}(5) = f^{-1}(g^{-1}(5))$, cari dulu $g^{-1}(5) = m$, baru hitung **$f^{-1}(m)$**.",
+              "jebakan_atau_catatan": "Jebakan paling sering di UTBK: menulis $(f \\circ g)^{-1}$ sebagai $f^{-1} \\circ g^{-1}$ tanpa membalik urutannya.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Mencari $f(x)$ dari Persamaan yang Memuat Invers",
+              "penjelasan_singkat": "Jika bertemu $f^{-1}(h(x)) = k(x)$, langsung tukar posisi isi kurung dan ruas kanan menjadi $f(k(x)) = h(x)$.",
+              "contoh_penerapan": "Dari $f^{-1}(2x-1) = x+3$, balik jadi $f(x+3) = 2x-1$. Misalkan $u = x+3$, maka $f(x) =$ **$2x-7$**.",
+              "jebakan_atau_catatan": "Menukar $f^{-1}(A) = B \\iff f(B) = A$ jauh lebih singkat daripada menginverskan kedua ruas secara manual.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Pola Berulang (Siklik) Komposisi $f^{(n)}(x)$",
+              "penjelasan_singkat": "Hitung $f^{(1)}(x), f^{(2)}(x), \\dots$ sampai nilainya kembali ke $x$ pada langkah ke-$p$. Setelah itu, nilai $f^{(n)}(x)$ tinggal ikuti sisa pembagian $n \\div p$.",
+              "contoh_penerapan": "Untuk $f(x) = \\frac{1}{1-x}$, didapat $f^{(2)}(x) = \\frac{x-1}{x}$ dan $f^{(3)}(x) = x$ (siklus $3$). Karena $100 \\div 3$ sisa $1$, maka $f^{(100)}(5) = f^{(1)}(5) =$ **$-\\frac{1}{4}$**.",
+              "jebakan_atau_catatan": "Jika $n$ habis dibagi siklus $p$ (sisa $0$), hasilnya kembali ke $x$ atau $f^{(p)}(x)$, bukan $f^{(1)}(x)$.",
+              "visual": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zona_2_variasi_inti": [
+    {
+      "nomor_variasi": 1,
+      "nama_variasi": "Hitung Nilai $(f \\circ g)(a)$ dan $(g \\circ f)^{-1}(a)$ dari Rumus, Tabel, atau Grafik",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Diketahui pasangan nilai fungsi berikut: $f(1)=3, f(2)=5, f(3)=4$ dan $g(2)=1, g(4)=2, g(5)=3$. Tentukan nilai dari $(f \\circ g)(4) + (g \\circ f)^{-1}(3)$.",
+      "bedah_pola_markdown": "**Jalur Konsep Dasar**\nUntuk $(f \\circ g)(4)$, kerjakan dari dalam ke luar. Mulai dari $g(4) = 2$, lalu masukkan ke $f$ sehingga $f(2) = 5$.\n\nSekarang kita cari $(g \\circ f)^{-1}(3)$. Misalkan hasilnya $k$, artinya $(g \\circ f)(k) = 3$ atau $g(f(k)) = 3$. Cek data $g$ yang hasilnya $3$: kita dapat $g(5) = 3$, berarti $f(k) = 5$. Lanjut cek data $f$ yang hasilnya $5$: ketemu $f(2) = 5$, jadi $k = 2$. Total keduanya adalah $5 + 2 = 7$.\n\n**Jalur Taktis UTBK**\nJangan pernah repot mencari rumus $f(x)$ atau $g(x)$ dari tabel maupun grafik! Untuk invers, cukup pakai alur panah mundur: mulai dari hasil akhir $3$ di $g$, tarik mundur ke inputnya ($5$), lalu tarik mundur lagi ke input $f$ ($2$). Cara baca langsung ini beres dalam 20 detik tanpa coretan panjang.",
+      "kunci_pembeda": "Komposisi biasa bergerak maju (dalam ke luar), sedangkan invers komposisi bergerak mundur dari hasil akhir ke input awal.",
+      "visual": {
+        "tipe": "svg",
+        "kode": "<svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><defs><marker id='c-arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#94A3B8'/></marker><marker id='trans-arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#FBBF24'/></marker></defs><text x='200' y='17' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Evaluasi (f ∘ g)(4) dan (g ∘ f)⁻¹(3)</text><line x1='35.0' y1='25' x2='35.0' y2='210' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='91.7' y1='25' x2='91.7' y2='210' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='148.3' y1='25' x2='148.3' y2='210' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='205.0' y1='25' x2='205.0' y2='210' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='261.7' y1='25' x2='261.7' y2='210' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='318.3' y1='25' x2='318.3' y2='210' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='375.0' y1='25' x2='375.0' y2='210' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='210.0' x2='375' y2='210.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='179.2' x2='375' y2='179.2' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='148.3' x2='375' y2='148.3' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='117.5' x2='375' y2='117.5' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='86.7' x2='375' y2='86.7' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='55.8' x2='375' y2='55.8' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='25.0' x2='375' y2='25.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='27' y1='210.0' x2='387' y2='210.0' stroke='#94A3B8' stroke-width='1.5' marker-end='url(#c-arrow)'/><text x='393' y='214.0' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold'>x</text><line x1='35.0' y1='218' x2='35.0' y2='13' stroke='#94A3B8' stroke-width='1.5' marker-end='url(#c-arrow)'/><text x='27' y='11' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold'>y</text><text x='91.7' y='224.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>1</text><text x='148.3' y='224.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>2</text><text x='205.0' y='224.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>3</text><text x='261.7' y='224.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>4</text><text x='318.3' y='224.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>5</text><text x='375.0' y='224.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>6</text><text x='30.0' y='182.2' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>1</text><text x='30.0' y='151.3' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>2</text><text x='30.0' y='120.5' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>3</text><text x='30.0' y='89.7' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>4</text><text x='30.0' y='58.8' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>5</text><text x='30.0' y='28.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>6</text><line x1='261.7' y1='148.3' x2='148.3' y2='55.8' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='4 3' marker-end='url(#trans-arrow)'/><text x='205.0' y='98.1' fill='#FBBF24' font-family='sans-serif' font-size='10'>Maju: g(4)=2 -&gt; f(2)=5</text><line x1='318.3' y1='117.5' x2='148.3' y2='55.8' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='4 3' marker-end='url(#trans-arrow)'/><text x='233.3' y='82.7' fill='#FBBF24' font-family='sans-serif' font-size='10'>Mundur: g(5)=3 &lt;- f(2)=5</text><circle cx='91.7' cy='117.5' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='97.7' y='111.5' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold'>f(1)=3</text><circle cx='148.3' cy='55.8' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='154.3' y='49.8' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold'>f(2)=5</text><circle cx='205.0' cy='86.7' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='211.0' y='80.7' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold'>f(3)=4</text><circle cx='148.3' cy='179.2' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='154.3' y='173.2' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold'>g(2)=1</text><circle cx='261.7' cy='148.3' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='267.7' y='142.3' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold'>g(4)=2</text><circle cx='318.3' cy='117.5' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='324.3' y='111.5' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold'>g(5)=3</text></svg>",
+        "caption": "Pemetaan pasangan titik fungsi f (biru) dan g (hijau) pada bidang Kartesius beserta alur evaluasi komposisi maju dan invers mundur."
+      }
+    },
+    {
+      "nomor_variasi": 2,
+      "nama_variasi": "Mencari Fungsi $f(x)$ jika Diketahui $(f \\circ g)(x)$ dan $g(x)$ (atau Sebaliknya)",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Diketahui $(f \\circ g)(x) = 4x^2 - 6x + 5$ dan $g(x) = 2x - 1$. Tentukan rumus fungsi $f(x)$.",
+      "bedah_pola_markdown": "**Jalur Konsep Dasar**\nKita punya $f(2x - 1) = 4x^2 - 6x + 5$. Agar isi kurung menjadi satu huruf, misalkan $u = 2x - 1$, sehingga $x = \\frac{u + 1}{2}$.\n\nMasukkan $x$ tersebut ke ruas kanan:\n$f(u) = 4\\left(\\frac{u + 1}{2}\\right)^2 - 6\\left(\\frac{u + 1}{2}\\right) + 5$\n$f(u) = (u^2 + 2u + 1) - (3u + 3) + 5 = u^2 - u + 3$.\n\nGanti kembali $u$ jadi $x$, ketemu $f(x) = x^2 - x + 3$. Sebaliknya, jika $f(x)$ yang diketahui dan $g(x)$ yang ditanya, cukup masukkan $g(x)$ langsung ke rumus $f$ lalu selesaikan secara aljabar.\n\n**Jalur Taktis UTBK**\nDi soal pilihan ganda, mengkuadratkan pecahan sering bikin salah tanda. Pakai trik uji angka gampang, misalnya $x = 1$. Hitung $g(1) = 2(1) - 1 = 1$, sehingga $f(g(1)) = f(1) = 4(1)^2 - 6(1) + 5 = 3$. Tinggal masukkan $x = 1$ ke opsi jawaban dan cari yang hasilnya $3$.",
+      "kunci_pembeda": "Jika fungsi luar $f$ ditanya, pakai permisalan $u = g(x)$ (invers fungsi dalam); jika fungsi dalam $g$ ditanya, langsung substitusi ke rumus $f$.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 3,
+      "nama_variasi": "Invers Pecahan Linear $f(x) = \\frac{ax+b}{cx+d}$ dan Fungsi Kuadrat",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Diketahui $f(x) = \\frac{3x - 4}{2x + 5}$ untuk $x \\neq -\\frac{5}{2}$ dan $g(x) = x^2 - 4x + 7$ untuk $x \\ge 2$. Tentukan $f^{-1}(x)$ dan $g^{-1}(x)$.",
+      "bedah_pola_markdown": "**Jalur Konsep Dasar**\nUntuk $y = \\frac{3x - 4}{2x + 5}$, kali silang menjadi $2xy + 5y = 3x - 4$. Kumpulkan suku yang memuat $x$ di kiri: $x(2y - 3) = -5y - 4$, sehingga $f^{-1}(x) = \\frac{-5x - 4}{2x - 3}$ dengan syarat $x \\neq \\frac{3}{2}$.\n\nUntuk fungsi kuadrat $y = x^2 - 4x + 7$, ubah jadi kuadrat sempurna: $y = (x - 2)^2 + 3$, maka $(x - 2)^2 = y - 3$. Karena syarat domain $x \\ge 2$ (artinya $x - 2 \\ge 0$), kita wajib ambil akar positif: $g^{-1}(x) = 2 + \\sqrt{x - 3}$ dengan syarat $x \\ge 3$.\n\n**Jalur Taktis UTBK**\nUntuk pecahan linear $f(x) = \\frac{ax+b}{cx+d}$, tukar posisi $a$ dan $d$ sambil membalik tandanya: langsung jadi $f^{-1}(x) = \\frac{-dx+b}{cx-a}$. Untuk fungsi kuadrat, langsung intip domainnya: jika $x \\ge x_{\\text{puncak}}$ pakai tanda $+$, jika $x \\le x_{\\text{puncak}}$ pakai tanda $-$ di depan akar.",
+      "kunci_pembeda": "Invers pecahan linear cukup tukar dan balik tanda diagonal utama ($a$ dan $d$), sedangkan invers kuadrat wajib mencocokkan tanda akar dengan batas domain $x$.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 4,
+      "nama_variasi": "Sifat Invers Komposisi $(f \\circ g)^{-1}(x) = (g^{-1} \\circ f^{-1})(x)$ dan $f(a) = b \\iff f^{-1}(b) = a$",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Diketahui $f(2x - 1) = \\frac{3x + 2}{x - 4}$ untuk $x \\neq 4$ dan $g(x) = x + 3$. Tentukan nilai dari $(f \\circ g)^{-1}(5)$.",
+      "bedah_pola_markdown": "**Jalur Konsep Dasar**\nUbah $f(2x - 1)$ jadi $f(x)$ dulu dengan misalkan $u = 2x - 1 \\implies x = \\frac{u+1}{2}$. Setelah disubstitusi, didapat $f(u) = \\frac{3(\\frac{u+1}{2}) + 2}{\\frac{u+1}{2} - 4} = \\frac{3u + 7}{u - 7}$.\n\nDari sini, cari invers keduanya: $f^{-1}(x) = \\frac{7x + 7}{x - 3}$ dan $g^{-1}(x) = x - 3$. Pakai sifat $(f \\circ g)^{-1}(5) = g^{-1}(f^{-1}(5))$. Hitung $f^{-1}(5) = \\frac{7(5) + 7}{5 - 3} = \\frac{42}{2} = 21$, lalu masukkan ke $g^{-1}(21) = 21 - 3 = 18$.\n\n**Jalur Taktis UTBK**\nJangan pernah bongkar rumus $f(x)$ maupun $f^{-1}(x)$ kalau yang ditanya cuma angka! Kita butuh $f^{-1}(5) = a$, artinya $f(a) = 5$. Langsung samakan ruas kanan soal dengan $5$: $\\frac{3x + 2}{x - 4} = 5 \\implies 3x + 2 = 5x - 20 \\implies x = 11$. Masukkan $x = 11$ ke dalam kurung $f$: didapat $a = 2(11) - 1 = 21$. Terakhir, hitung $g^{-1}(21) = 21 - 3 = 18$.",
+      "kunci_pembeda": "Jika soal hanya meminta nilai angka $f^{-1}(k)$, samakan langsung hasil fungsi dengan $k$ tanpa perlu mencari rumus inversnya.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 5,
+      "nama_variasi": "Komposisi Berulang $f^{(n)}(x) = (f \\circ f \\circ \\dots \\circ f)(x)$ yang Membentuk Siklus",
+      "kategori_variasi": "Pengayaan",
+      "stimulus_mini": "Diketahui $f(x) = \\frac{x - 1}{x + 1}$ untuk $x \\neq -1$. Jika $f^{(n)}(x)$ menyatakan komposisi fungsi $f$ sebanyak $n$ kali, tentukan nilai $f^{(2026)}(3)$.",
+      "bedah_pola_markdown": "**Jalur Konsep Dasar**\nHitung komposisi berantai satu per satu sampai kembali ke $x$. Diketahui $f^{(1)}(x) = \\frac{x - 1}{x + 1}$. Masukkan lagi ke $f$: $f^{(2)}(x) = \\frac{\\frac{x-1}{x+1} - 1}{\\frac{x-1}{x+1} + 1} = \\frac{-2}{2x} = -\\frac{1}{x}$.\n\nLanjutkan sekali lagi: $f^{(3)}(x) = f\\left(-\\frac{1}{x}\\right) = \\frac{-\\frac{1}{x} - 1}{-\\frac{1}{x} + 1} = \\frac{x + 1}{1 - x}$. Pada langkah keempat, $f^{(4)}(x) = f\\left(\\frac{x+1}{1-x}\\right) = x$. Artinya pola berulang setiap $4$ langkah.\n\n**Jalur Taktis UTBK**\nJangan pakai huruf $x$—langsung masukkan angka $3$ secara berantai agar hitungannya jauh lebih ringan:\n- $f^{(1)}(3) = \\frac{3-1}{3+1} = \\frac{1}{2}$\n- $f^{(2)}(3) = f\\left(\\frac{1}{2}\\right) = \\frac{-1/2}{3/2} = -\\frac{1}{3}$\n- $f^{(3)}(3) = f\\left(-\\frac{1}{3}\\right) = \\frac{-4/3}{2/3} = -2$\n- $f^{(4)}(3) = f(-2) = \\frac{-3}{-1} = 3$ (kembali ke awal, siklus $= 4$)\n\nBagi $2026$ dengan $4$, sisanya $2$. Maka $f^{(2026)}(3) = f^{(2)}(3) = -\\frac{1}{3}$.",
+      "kunci_pembeda": "Langsung masukkan angka awal secara berantai jauh lebih cepat menemukan siklus berulangnya daripada mengutak-atik variabel $x$.",
+      "visual": null
+    }
+  ],
+  "zona_3_uji_pemahaman": [
+    {
+      "nomor_soal": 1,
+      "menguji_variasi_ke": [
+        1,
+        4
+      ],
+      "tipe_soal_utbk": "Pernyataan 1-2-3-4",
+      "pertanyaan_markdown": "Diketahui fungsi $f(x) = \\frac{2x + 1}{x - 3}$ untuk $x \\neq 3$ dan $g(x) = 3x - 2$. Manakah di antara pernyataan berikut yang bernilai benar?\n\n(1) $(f \\circ g)(2) = 9$\n(2) $f^{-1}(4) = \\frac{13}{2}$\n(3) $(g \\circ f)^{-1}(7) = 10$\n(4) Daerah asal $(f \\circ g)(x)$ adalah $x \\neq 3$",
+      "opsi_jawaban": [
+        "A. (1), (2), dan (3) SAJA yang benar.",
+        "B. (1) dan (3) SAJA yang benar.",
+        "C. (2) dan (4) SAJA yang benar.",
+        "D. HANYA (4) yang benar.",
+        "E. SEMUA pilihan benar."
+      ],
+      "kunci_jawaban": "A",
+      "bedah_cepat_markdown": "- **Cek (1):** Hitung dari dalam: $g(2) = 3(2) - 2 = 4$, lalu $f(4) = \\frac{2(4)+1}{4-3} = 9$ (**Benar**).\n- **Cek (2):** Pakai $f(a) = 4$ tanpa cari rumus invers: $\\frac{2a+1}{a-3} = 4 \\implies 2a + 1 = 4a - 12 \\implies a = \\frac{13}{2}$ (**Benar**).\n- **Cek (3):** Misalkan hasilnya $k$, maka $(g \\circ f)(k) = 7 \\implies 3f(k) - 2 = 7 \\implies f(k) = 3$. Lanjutkan $\\frac{2k+1}{k-3} = 3 \\implies 2k + 1 = 3k - 9 \\implies k = 10$ (**Benar**).\n- **Cek (4):** Pada $(f \\circ g)(x) = f(g(x))$, penyebutnya adalah $g(x) - 3$. Syaratnya $g(x) - 3 \\neq 0 \\implies (3x - 2) - 3 \\neq 0 \\implies x \\neq \\frac{5}{3}$, bukan $x \\neq 3$ (**Salah**, opsi C, D, dan E langsung gugur).\n\nJadi, pernyataan (1), (2), dan (3) saja yang benar (**A**).",
+      "visual": {
+        "tipe": "svg",
+        "kode": "<svg viewBox='0 0 380 230' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><defs><marker id='c-arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#94A3B8'/></marker><marker id='trans-arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#FBBF24'/></marker></defs><text x='190' y='17' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Visualisasi Fungsi Linear g(x) = 3x - 2</text><line x1='35.0' y1='25' x2='35.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='80.7' y1='25' x2='80.7' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='126.4' y1='25' x2='126.4' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='172.1' y1='25' x2='172.1' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='217.9' y1='25' x2='217.9' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='263.6' y1='25' x2='263.6' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='309.3' y1='25' x2='309.3' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='355.0' y1='25' x2='355.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='200.0' x2='355' y2='200.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='178.1' x2='355' y2='178.1' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='156.2' x2='355' y2='156.2' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='134.4' x2='355' y2='134.4' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='112.5' x2='355' y2='112.5' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='90.6' x2='355' y2='90.6' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='68.8' x2='355' y2='68.8' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='46.9' x2='355' y2='46.9' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='25.0' x2='355' y2='25.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='27' y1='156.2' x2='367' y2='156.2' stroke='#94A3B8' stroke-width='1.5' marker-end='url(#c-arrow)'/><text x='373' y='160.2' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold'>x</text><line x1='80.7' y1='208' x2='80.7' y2='13' stroke='#94A3B8' stroke-width='1.5' marker-end='url(#c-arrow)'/><text x='72.71428571428571' y='11' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold'>y</text><text x='35.0' y='170.2' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>-2</text><text x='126.4' y='170.2' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>2</text><text x='172.1' y='170.2' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>4</text><text x='217.9' y='170.2' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>6</text><text x='263.6' y='170.2' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>8</text><text x='309.3' y='170.2' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>10</text><text x='355.0' y='170.2' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>12</text><text x='75.7' y='203.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>-4</text><text x='75.7' y='181.1' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>-2</text><text x='75.7' y='137.4' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>2</text><text x='75.7' y='115.5' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>4</text><text x='75.7' y='93.6' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>6</text><text x='75.7' y='71.8' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>8</text><text x='75.7' y='49.9' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>10</text><text x='75.7' y='28.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>12</text><line x1='35.0' y1='243.8' x2='355.0' y2='-215.6' stroke='#38BDF8' stroke-width='2' /><text x='332.1' y='-188.8' fill='#38BDF8' font-family='sans-serif' font-size='11' font-weight='bold'>g(x) = 3x - 2</text><circle cx='126.4' cy='112.5' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='132.4' y='106.5' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold'>(2, g(2))</text><circle cx='149.3' cy='79.7' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='155.3' y='73.7' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold'>(3, 7)</text></svg>",
+        "caption": "Grafik fungsi linear g(x) = 3x - 2 beserta titik-titik uji pernyataan tanpa menampilkan nilai penyelesaian."
+      }
+    },
+    {
+      "nomor_soal": 2,
+      "menguji_variasi_ke": [
+        2,
+        3
+      ],
+      "tipe_soal_utbk": "Kuantitas P vs Q",
+      "pertanyaan_markdown": "Diketahui fungsi kuadrat $f(x) = x^2 - 6x + 11$ dengan domain $x \\le 3$ serta fungsi linear $g(x) = 2x + 1$. Berdasarkan informasi tersebut, manakah hubungan yang benar antara kuantitas $P$ dan $Q$ berikut?\n\n| $P$ | $Q$ |\n| :---: | :---: |\n| Nilai $f^{-1}(6)$ | Nilai $h(2)$ jika $(h \\circ g)(x) = 4x^2 - 1$ |",
+      "opsi_jawaban": [
+        "A. Kuantitas $P$ lebih besar daripada $Q$",
+        "B. Kuantitas $Q$ lebih besar daripada $P$",
+        "C. Kuantitas $P$ sama dengan $Q$",
+        "D. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas"
+      ],
+      "kunci_jawaban": "A",
+      "bedah_cepat_markdown": "- **Hitung $P$:** Ubah $f(x)$ ke bentuk puncak menjadi $f(x) = (x - 3)^2 + 2$. Karena $f^{-1}(6) = a \\iff f(a) = 6$, maka $(a - 3)^2 + 2 = 6 \\implies (a - 3)^2 = 4$. Ada dua kemungkinan: $a = 5$ atau $a = 1$. Karena domain $f$ dibatasi $x \\le 3$, nilai yang sah hanyalah $P = 1$ (hati-hati jebakan $a = 5$).\n- **Hitung $Q$:** Tidak perlu mencari rumus $h(x)$! Kita ingin isi kurung $h(g(x))$ bernilai $2$, jadi samakan $g(x) = 2 \\implies 2x + 1 = 2 \\implies x = \\frac{1}{2}$. Masukkan $x = \\frac{1}{2}$ ke ruas kanan: $Q = h(2) = 4\\left(\\frac{1}{2}\\right)^2 - 1 = 1 - 1 = 0$.\n\nDidapat $P = 1$ dan $Q = 0$, sehingga $P$ lebih besar daripada $Q$ (**A**).",
+      "visual": null
+    },
+    {
+      "nomor_soal": 3,
+      "menguji_variasi_ke": [
+        5
+      ],
+      "tipe_soal_utbk": "Isian Singkat",
+      "pertanyaan_markdown": "Diketahui fungsi $f(x) = \\frac{x - 3}{x + 1}$ untuk $x \\neq -1$. Jika $f^{(n)}(x) = (f \\circ f \\circ \\dots \\circ f)(x)$ menyatakan komposisi fungsi $f$ sebanyak $n$ kali, tentukan nilai dari $f^{(2027)}(2)$.",
+      "opsi_jawaban": [],
+      "kunci_jawaban": "-5",
+      "bedah_cepat_markdown": "Langsung masukkan angka $x = 2$ secara berantai untuk mencari siklusnya:\n- $f^{(1)}(2) = \\frac{2 - 3}{2 + 1} = -\\frac{1}{3}$\n- $f^{(2)}(2) = f\\left(-\\frac{1}{3}\\right) = \\frac{-\\frac{1}{3} - 3}{-\\frac{1}{3} + 1} = \\frac{-\\frac{10}{3}}{\\frac{2}{3}} = -5$\n- $f^{(3)}(2) = f(-5) = \\frac{-5 - 3}{-5 + 1} = \\frac{-8}{-4} = 2$ (kembali ke awal)\n\nPolanya berulang setiap $3$ langkah. Bagi $2027$ dengan $3$: didapat $2027 = 3 \\times 675 + 2$ (sisa $2$). Jadi, $f^{(2027)}(2) = f^{(2)}(2) = -5$.",
+      "visual": null
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "kode_subbab": "pm-01-02",
+  "subtes": "Subtes 7: Penalaran Matematika (PM)",
+  "bab": "Bab 1: Aritmetika Sosial dan Keuangan",
+  "judul_subbab": "Bunga Tunggal, Bunga Majemuk, dan Cicilan",
+  "klasifikasi_materi": "INTI",
+  "indikator_klasifikasi_web": "Inti (Prioritas Utama UTBK)",
+  "zona_1_peta_taktis": {
+    "estimasi_menit_baca": 7,
+    "frekuensi_utbk": "Tinggi",
+    "exam_hook": {
+      "pertanyaan_pemantik": "Tabungan A memberi bunga tunggal 6% per tahun dengan pajak bunga 20%. Tabungan B memberi bunga majemuk 5% per tahun tanpa pajak. Jika kamu menabung Rp100.000.000,00 selama 2 tahun, mana yang saldo akhirnya lebih besar?",
+      "opsi_cepat": [
+        "Tabungan A (bunga tunggal 6%)",
+        "Tabungan B (bunga majemuk 5%)"
+      ],
+      "jawaban_benar_index": 1,
+      "penjelasan_kilat": "Pajak 20% memotong bunga bersih Tabungan A jadi 4,8% per tahun, sehingga saldo akhirnya Rp109.600.000,00. Angka ini kalah dari bunga majemuk 5% Tabungan B yang menghasilkan Rp110.250.000,00."
+    },
+    "konsep_inti_markdown": "- **Bunga Tunggal:** Bunganya selalu dihitung dari modal awal ($M_0$). Rumus saldo akhir: $M_t = M_0(1 + i \\cdot t)$, dengan $i$ adalah bunga bersih setelah pajak.\n- **Bunga Majemuk:** Bunga tiap periode digabung ke modal untuk dihitung lagi di periode berikutnya. Rumusnya: $M_t = M_0(1 + i)^t$.\n- **Cicilan Bunga Flat:** Cicilan per bulan selalu tetap, yaitu $\\frac{P}{n} + (i_{\\text{flat}} \\times P)$. Ingat, pokok utang $P$ adalah $\\text{Harga} - \\text{DP}$.\n- **Penyusutan Aset:** Nilai barang turun tiap tahun secara tetap $V_t = V_0 - D \\cdot t$ (garis lurus) atau berdasarkan persentase sisa nilai $V_t = V_0(1 - r)^t$ (saldo menurun).",
+    "radar_jebakan_utbk": [
+      "Menghitung bunga flat dari harga penuh barang, padahal bunga flat selalu dikalikan pokok utang setelah dikurangi uang muka (DP).",
+      "Lupa memotong pajak bunga sebelum menghitung saldo akhir, atau malah memotong pajak dari total tabungan—padahal pajak cuma memotong nominal bunganya."
+    ],
+    "stimulus_utama_bersama": "Awal tahun 2026, CV Karya Mandiri ingin membeli 1 mobil boks operasional seharga Rp200.000.000,00. Saat ini, perusahaan punya dana kas Rp100.000.000,00. Manajemen sedang menimbang pilihan simpanan kas, skema cicilan, dan penyusutan mobil berdasarkan data berikut:\n\n1. **Pilihan Simpanan Kas (Modal Rp100.000.000,00):**\n   - **Deposito Bank Nusantara:** Bunga tunggal $6\\%$ per tahun. Bunga cair tiap akhir tahun tanpa digabung ke pokok, dan kena pajak bunga sebesar $20\\%$.\n   - **Tabungan Berjangka:** Bunga majemuk $5\\%$ per tahun. Bunga otomatis digabung ke pokok tiap akhir tahun dan bebas pajak.\n\n2. **Pilihan Kredit Mobil Boks (Harga Rp200.000.000,00):**\n   - **Opsi Kredit A:** Uang muka (DP) $40\\%$ dari harga mobil. Sisa utang dicicil $24$ bulan dengan bunga flat $0,5\\%$ per bulan dari pokok utang awal. Jika telat bayar, kena denda $2\\%$ dari cicilan bulanan untuk setiap bulan keterlambatan.\n   - **Opsi Kredit B:** DP $20\\%$ dari harga mobil. Sisa utang dicicil $24$ bulan dengan cicilan tetap Rp7.400.000,00 per bulan (sudah termasuk bunga dan biaya admin).\n\n3. **Cara Hitung Penyusutan Mobil Boks (Nilai Awal Rp200.000.000,00):**\n   - **Metode Garis Lurus (Linear):** Nilai mobil turun tetap Rp25.000.000,00 setiap tahun.\n   - **Metode Saldo Menurun:** Nilai mobil turun $20\\%$ setiap tahun dari nilai buku tahun sebelumnya.",
+    "visual": null,
+    "detail_materi_lengkap": {
+      "judul_blok": "Katalog Rumus & Sifat: Bunga, Cicilan, dan Penyusutan Aset",
+      "subjudul_ringkas": "Ringkasan rumus inti bunga tabungan, cicilan flat, perbandingan nilai uang, dan penyusutan aset.",
+      "mode_tampilan": "katalog_rumus_sifat",
+      "label_kolom": {
+        "kolom_1": "Sifat / Rumus & Syarat",
+        "kolom_2": "Contoh Hitung Mini",
+        "kolom_3": "Jebakan / Trik Cepat"
+      },
+      "kelompok": [
+        {
+          "nama_kelompok": "Bunga Tunggal, Bunga Majemuk, dan Pajak Bunga",
+          "ringkasan_kelompok": "Cara menghitung pertumbuhan uang, bunga berlipat, dan potongan pajak.",
+          "buka_default": true,
+          "butir": [
+            {
+              "judul_poin": "Bunga Tunggal dan Saldo Akhir",
+              "penjelasan_singkat": "Bunga selalu dihitung dari modal awal ($B = M_0 \\cdot i \\cdot t$). Jadi, saldo akhirnya adalah $M_t = M_0(1 + i \\cdot t)$.",
+              "contoh_penerapan": "Modal $\\text{Rp2.000.000}$, bunga tunggal $6\\%$ per tahun selama $8$ bulan: bunga $= 2.000.000 \\times 6\\% \\times \\frac{8}{12} =$ **$\\text{Rp80.000}$**.",
+              "jebakan_atau_catatan": "Pastikan satuan waktu $t$ cocok dengan bunga $i$. Jika bunga tahunan tapi waktu dalam bulan, bagi $t$ dengan $12$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Bunga Majemuk (Per Tahun, Semester, atau Bulan)",
+              "penjelasan_singkat": "Jika bunga tahunan $r$ digabung $k$ kali setahun selama $t$ tahun, saldo akhirnya adalah $M_t = M_0\\left(1 + \\frac{r}{k}\\right)^{k \\cdot t}$.",
+              "contoh_penerapan": "Modal $\\text{Rp1.000.000}$, bunga $12\\%$ per tahun digabung tiap semester ($k=2$) selama $1$ tahun: $M_1 = 1.000.000(1 + 0,06)^2 =$ **$\\text{Rp1.123.600}$**.",
+              "jebakan_atau_catatan": "Jangan langsung kalikan $r$ dengan $t$. Bagi dulu $r$ dengan $k$, lalu pangkatkan dengan total periode $k \\cdot t$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Bunga Bersih Setelah Potong Pajak",
+              "penjelasan_singkat": "Pajak bunga $p\\%$ memangkas persentase bunga yang kamu terima menjadi $i_{\\text{bersih}} = i_{\\text{kotor}} \\times (1 - p\\%)$.",
+              "contoh_penerapan": "Deposito berbunga $5\\%$ kena pajak bunga $20\\%$: bunga bersihnya adalah $5\\% \\times (1 - 0,2) =$ **$4\\%$** per tahun.",
+              "jebakan_atau_catatan": "Pajak hanya memotong **uang bunganya**, tidak pernah memotong modal awal ($M_0$).",
+              "visual": null
+            },
+            {
+              "judul_poin": "Mencari Modal Awal atau Lama Menabung",
+              "penjelasan_singkat": "Modal awal dicari dengan $M_0 = \\frac{M_t}{(1+i)^t}$. Untuk mencari lama periode $t$ bunga majemuk, gunakan $t = \\frac{\\log(M_t/M_0)}{\\log(1+i)}$.",
+              "contoh_penerapan": "Agar $\\text{Rp1.000.000}$ jadi $\\text{Rp1.210.000}$ dengan bunga majemuk $10\\%$: $(1,1)^t = 1,21 \\Rightarrow t =$ **$2$ periode**.",
+              "jebakan_atau_catatan": "Hafalkan pangkat favorit UTBK seperti $(1,05)^2 = 1,1025$ dan $(1,1)^3 = 1,331$ biar tidak butuh kalkulator.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Cicilan Bunga Flat, DP, dan Denda",
+          "ringkasan_kelompok": "Cara menghitung pokok utang setelah DP, cicilan tetap per bulan, dan denda telat bayar.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Menentukan Pokok Utang Setelah DP",
+              "penjelasan_singkat": "Bunga cicilan hanya berlaku pada sisa harga yang belum dibayar: $P = \\text{Harga Tunai} - \\text{DP}$.",
+              "contoh_penerapan": "Motor $\\text{Rp20.000.000}$ dibeli dengan DP $15\\%$ ($\\text{Rp3.000.000}$). Pokok utang yang kena bunga adalah **$\\text{Rp17.000.000}$**.",
+              "jebakan_atau_catatan": "Jebakan paling sering: siswa menghitung bunga dari harga penuh sebelum dipotong DP.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Cicilan Bulanan Tetap (Bunga Flat)",
+              "penjelasan_singkat": "Cicilan bulanan flat selalu sama tiap bulan: $A = \\frac{P}{n} + (i_{\\text{flat}} \\times P)$ untuk lama cicilan $n$ bulan.",
+              "contoh_penerapan": "Pokok $P = \\text{Rp12.000.000}$, cicilan $12$ bulan, bunga flat $1\\%$ per bulan: $A = 1.000.000 + 120.000 =$ **$\\text{Rp1.120.000/bulan}$**.",
+              "jebakan_atau_catatan": "Jika soal menyebut bunga flat per **tahun**, bagi $12$ dulu supaya jadi bunga per bulan.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Total Uang Keluar dan Denda Telat Bayar",
+              "penjelasan_singkat": "Total biaya kredit adalah $\\text{DP} + (n \\times A) + \\text{Denda}$. Denda dihitung sesuai aturan harian atau bulanan di soal.",
+              "contoh_penerapan": "Cicilan $\\text{Rp1.000.000}$ telat $5$ hari dengan denda $0,5\\%$ per hari: denda $= 5 \\times 0,5\\% \\times 1.000.000 =$ **$\\text{Rp25.000}$**.",
+              "jebakan_atau_catatan": "Baca teliti pengali dendanya: apakah dikalikan **cicilan bulanan** atau **sisa pokok utang**.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Bandingkan Tawaran Keuangan dan Penyusutan Aset",
+          "ringkasan_kelompok": "Cara membandingkan dua tawaran beda waktu dan menghitung turunnya nilai barang.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Membandingkan Nilai Uang Sekarang (Present Value)",
+              "penjelasan_singkat": "Untuk membandingkan uang sekarang dan masa depan, tarik dulu nilai masa depan ke saat ini: $PV = \\frac{FV}{(1+i)^t}$.",
+              "contoh_penerapan": "Bayar tunai $\\text{Rp10.000.000}$ sekarang vs $\\text{Rp10.450.000}$ tahun depan (bunga $10\\%$): $PV = \\frac{10.450.000}{1,1} =$ **$\\text{Rp9.500.000}$** (bayar tahun depan lebih hemat).",
+              "jebakan_atau_catatan": "Uang di waktu yang berbeda tidak bisa langsung dibandingkan sebelum disamakan ke titik waktu yang sama.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Penyusutan Garis Lurus (Linear)",
+              "penjelasan_singkat": "Nilai barang turun dengan nominal rupiah yang selalu sama tiap tahun: $V_t = V_0 - D \\cdot t$, dengan $D = \\frac{V_0 - V_{\\text{sisa}}}{n}$.",
+              "contoh_penerapan": "Mesin $\\text{Rp50.000.000}$ menyusut tetap $\\text{Rp4.000.000}$ per tahun. Setelah $3$ tahun, nilainya $50.000.000 - 3(4.000.000) =$ **$\\text{Rp38.000.000}$**.",
+              "jebakan_atau_catatan": "Kalau penyusutan garis lurus ditulis dalam persen $r\\%$, potongannya tetap sama tiap tahun, yaitu $r\\% \\times V_0$ (harga awal).",
+              "visual": null
+            },
+            {
+              "judul_poin": "Penyusutan Persentase (Saldo Menurun)",
+              "penjelasan_singkat": "Nilai barang turun sebesar persentase tetap $r$ dari nilai tahun sebelumnya: $V_t = V_0(1 - r)^t$.",
+              "contoh_penerapan": "Mobil $\\text{Rp200.000.000}$ menyusut $10\\%$ per tahun dari nilai buku. Setelah $2$ tahun: $V_2 = 200.000.000(0,9)^2 =$ **$\\text{Rp162.000.000}$**.",
+              "jebakan_atau_catatan": "Turun $10\\%$ dua kali berturut-turut artinya nilainya berkurang **$19\\%$** ($1 - 0,9^2$), bukan $20\\%$.",
+              "visual": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zona_2_variasi_inti": [
+    {
+      "nomor_variasi": 1,
+      "nama_variasi": "Membandingkan Bunga Tunggal Berpajak vs Bunga Majemuk",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Merujuk stimulus utama: dana kas Rp100.000.000,00 disimpan selama 2 tahun di Deposito Bank Nusantara (bunga tunggal 6%/tahun, pajak 20%) atau Tabungan Berjangka (bunga majemuk 5%/tahun, bebas pajak).",
+      "bedah_pola_markdown": "**1. Pahami Ceritanya**\nKita punya modal awal $M_0 = 100.000.000$ yang disimpan selama $t = 2$ tahun. Pilihan pertama pakai bunga tunggal tapi kena pajak $20\\%$, sedangkan pilihan kedua pakai bunga majemuk tanpa pajak.\n\n**2. Susun Hitungannya**\nJangan langsung pakai angka $6\\%$ untuk deposito—potong dulu pajaknya. Karena pajak $20\\%$, kamu cuma terima $80\\%$ dari bunga: $i_{\\text{bersih}} = 6\\% \\times 0,8 = 4,8\\%$ per tahun. Setelah itu, bandingkan rumus bunga tunggal $M_0(1 + 0,048t)$ dengan bunga majemuk $M_0(1 + 0,05)^t$.\n\n**3. Hitung & Tarik Kesimpulan**\nSaldo Deposito: $100.000.000 \\times (1 + 2 \\times 0,048) = 100.000.000 \\times 1,096 = \\text{Rp}109.600.000,00$. Saldo Tabungan Berjangka: $100.000.000 \\times (1,05)^2 = 100.000.000 \\times 1,1025 = \\text{Rp}110.250.000,00$. Jadi, meski bunga deposito terlihat lebih besar di awal, potongan pajak membuatnya kalah Rp650.000,00 dari tabungan berjangka.",
+      "kunci_pembeda": "Selalu ubah bunga kotor jadi bunga bersih (setelah potong pajak) dulu sebelum membandingkan bunga tunggal dengan bunga majemuk.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 2,
+      "nama_variasi": "Menghitung Cicilan Bunga Flat, Uang Muka (DP), dan Denda",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Merujuk stimulus utama: beli mobil boks Rp200.000.000,00 pakai Opsi Kredit A (DP 40%, cicilan 24 bulan, bunga flat 0,5%/bulan, denda telat 2% dari cicilan bulanan).",
+      "bedah_pola_markdown": "**1. Pahami Ceritanya**\nMobil seharga Rp200.000.000,00 sudah dibayar sebagian lewat DP $40\\%$. Artinya, cicilan selama $24$ bulan dan bunga flat $0,5\\%$ per bulan hanya berlaku untuk sisa harganya.\n\n**2. Susun Hitungannya**\nCari dulu pokok utang $P = \\text{Harga} - \\text{DP}$. Cicilan bulanan terdiri dari dua bagian: cicilan pokok ($\\frac{P}{24}$) ditambah bunga bulanan tetap ($0,5\\% \\times P$). Kalau telat sebulan, tinggal tambahkan denda sebesar $2\\%$ dari cicilan bulanan tadi.\n\n**3. Hitung & Tarik Kesimpulan**\nDP-nya $40\\% \\times 200.000.000 = \\text{Rp}80.000.000,00$, jadi pokok utang $P = \\text{Rp}120.000.000,00$. Cicilan pokok per bulan $= \\frac{120.000.000}{24} = \\text{Rp}5.000.000,00$, dan bunganya $= 0,5\\% \\times 120.000.000 = \\text{Rp}600.000,00$. Cicilan normalnya jadi Rp5.600.000,00 per bulan. Jika telat 1 bulan, dendanya $2\\% \\times 5.600.000 = \\text{Rp}112.000,00$, sehingga tagihan bulan itu menjadi Rp5.712.000,00.",
+      "kunci_pembeda": "Kurangi harga barang dengan DP dulu untuk mendapat pokok utang, baru bagi dengan lama cicilan dan kalikan bunga flat.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 3,
+      "nama_variasi": "Membandingkan Total Biaya Dua Opsi Kredit",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Merujuk stimulus utama: membandingkan total uang keluar antara Opsi Kredit A (DP 40%, cicilan Rp5.600.000,00/bulan) dan Opsi Kredit B (DP 20%, cicilan Rp7.400.000,00/bulan) selama 24 bulan.",
+      "bedah_pola_markdown": "**1. Pahami Ceritanya**\nKedua opsi punya lama cicilan sama ($24$ bulan), tapi beda DP dan besar cicilan bulanannya. Tugas kita mencari mana yang total uang keluarnya paling kecil.\n\n**2. Susun Hitungannya**\nJangan cuma lihat cicilan bulanannya—DP juga uang keluar. Jadi, hitung total bayar masing-masing opsi dengan rumus $\\text{Total Bayar} = \\text{DP} + (24 \\times \\text{Cicilan Bulanan})$, lalu cari selisihnya.\n\n**3. Hitung & Tarik Kesimpulan**\nUntuk Opsi A: $\\text{Rp}80.000.000,00 + (24 \\times \\text{Rp}5.600.000,00) = 80.000.000 + 134.400.000 = \\text{Rp}214.400.000,00$. Untuk Opsi B, DP-nya $20\\% \\times 200.000.000 = \\text{Rp}40.000.000,00$, jadi total bayarnya $\\text{Rp}40.000.000,00 + (24 \\times \\text{Rp}7.400.000,00) = 40.000.000 + 177.600.000 = \\text{Rp}217.600.000,00$. Opsi A lebih hemat Rp3.200.000,00, tapi Opsi B membuat perusahaan masih memegang kas awal Rp40.000.000,00 lebih banyak.",
+      "kunci_pembeda": "Selalu jumlahkan DP dengan seluruh cicilan, lalu perhatikan juga apakah sisa kas awal bisa diputar lagi menjadi keuntungan.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 4,
+      "nama_variasi": "Menghitung Penyusutan Aset: Garis Lurus vs Saldo Menurun",
+      "kategori_variasi": "Pengayaan",
+      "stimulus_mini": "Merujuk stimulus utama: menghitung nilai buku mobil boks Rp200.000.000,00 setelah 3 tahun memakai Metode Garis Lurus (turun Rp25.000.000,00/tahun) vs Metode Saldo Menurun (turun 20%/tahun).",
+      "bedah_pola_markdown": "**1. Pahami Ceritanya**\nNilai awal mobil $V_0 = \\text{Rp}200.000.000,00$ akan kita hitung sisanya setelah $t = 3$ tahun. Metode pertama mengurangi nilai dengan angka tetap, sedangkan metode kedua mengurangi dengan persentase dari nilai sisa tahun sebelumnya.\n\n**2. Susun Hitungannya**\nGaris lurus itu pola pengurangan tetap (aritmetika): $V_t = V_0 - (D \\times t)$. Saldo menurun itu pola perkalian tetap (geometri): karena turun $20\\%$, nilai yang tersisa tiap tahun adalah $80\\%$ atau $0,8$, sehingga $V_t = V_0 \\times (0,8)^t$.\n\n**3. Hitung & Tarik Kesimpulan**\nSetelah 3 tahun, Metode Garis Lurus menyisakan $200.000.000 - (3 \\times 25.000.000) = \\text{Rp}125.000.000,00$. Metode Saldo Menurun menyisakan $200.000.000 \\times (0,8)^3 = 200.000.000 \\times 0,512 = \\text{Rp}102.400.000,00$. Terlihat jelas bahwa penyusutan persentase menjatuhkan nilai aset lebih cepat di tahun-tahun awal dengan selisih Rp22.600.000,00 pada tahun ke-3.",
+      "kunci_pembeda": "Garis lurus selalu dikurangi angka rupiah yang sama (aritmetika), sedangkan saldo menurun dikalikan $(1 - r)^t$ (geometri).",
+      "visual": null
+    }
+  ],
+  "zona_3_uji_pemahaman": [
+    {
+      "nomor_soal": 1,
+      "menguji_variasi_ke": [
+        1
+      ],
+      "tipe_soal_utbk": "Standard MC (5 Opsi)",
+      "pertanyaan_markdown": "CV Karya Mandiri membagi dana kas Rp100.000.000,00 menjadi dua bagian sama besar pada awal tahun 2026. Setengahnya masuk ke Deposito Bank Nusantara (bunga tunggal $6\\%$ per tahun, pajak bunga $20\\%$) dan setengahnya lagi masuk ke Tabungan Berjangka (bunga majemuk $5\\%$ per tahun, bebas pajak). Berapakah total saldo kas perusahaan dari kedua simpanan tersebut tepat setelah 2 tahun?",
+      "opsi_jawaban": [
+        "A. Rp109.600.000,00",
+        "B. Rp109.925.000,00",
+        "C. Rp110.250.000,00",
+        "D. Rp111.000.000,00",
+        "E. Rp111.125.000,00"
+      ],
+      "kunci_jawaban": "B",
+      "bedah_cepat_markdown": "Karena dibagi dua sama besar, masing-masing simpanan dapat modal Rp50.000.000,00. Pertama, hitung Deposito: pajak $20\\%$ memangkas bunga $6\\%$ menjadi bunga bersih $4,8\\%$ per tahun, sehingga dalam 2 tahun bunganya $9,6\\%$. Saldonya menjadi $\\text{Rp}50.000.000,00 \\times 1,096 = \\text{Rp}54.800.000,00$. Kedua, hitung Tabungan Berjangka: dengan bunga majemuk $5\\%$ selama 2 tahun, saldonya $\\text{Rp}50.000.000,00 \\times (1,05)^2 = \\text{Rp}50.000.000,00 \\times 1,1025 = \\text{Rp}55.125.000,00$. Jumlahkan keduanya: $\\text{Rp}54.800.000,00 + \\text{Rp}55.125.000,00 =$ **Rp109.925.000,00** (Opsi B). Opsi D dan E jebakan jika kamu lupa memotong pajak $20\\%$.",
+      "visual": null
+    },
+    {
+      "nomor_soal": 2,
+      "menguji_variasi_ke": [
+        1,
+        2,
+        3
+      ],
+      "tipe_soal_utbk": "Standard MC (5 Opsi)",
+      "pertanyaan_markdown": "Dengan dana kas awal Rp100.000.000,00, CV Karya Mandiri akan membeli mobil boks Rp200.000.000,00 lewat kredit 24 bulan:\n- **Opsi Kredit A:** DP $40\\%$ (Rp80.000.000,00) + cicilan Rp5.600.000,00/bulan.\n- **Opsi Kredit B:** DP $20\\%$ (Rp40.000.000,00) + cicilan Rp7.400.000,00/bulan.\n\nPada opsi mana pun yang dipilih, seluruh sisa kas setelah membayar DP langsung disimpan ke Tabungan Berjangka (bunga majemuk $5\\%$ per tahun, bebas pajak) selama 2 tahun. Manakah pernyataan yang paling tepat pada akhir tahun ke-2?",
+      "opsi_jawaban": [
+        "A. Opsi Kredit B lebih menguntungkan sebesar Rp900.000,00 dibanding Opsi Kredit A.",
+        "B. Opsi Kredit A lebih menguntungkan sebesar Rp900.000,00 dibanding Opsi Kredit B.",
+        "C. Opsi Kredit A lebih menguntungkan sebesar Rp3.200.000,00 dibanding Opsi Kredit B.",
+        "D. Opsi Kredit B lebih menguntungkan sebesar Rp4.100.000,00 dibanding Opsi Kredit A.",
+        "E. Kedua opsi menghasilkan posisi keuangan bersih yang sama persis pada akhir tahun ke-2."
+      ],
+      "kunci_jawaban": "A",
+      "bedah_cepat_markdown": "Bandingkan dua hal: selisih biaya kredit dan selisih bunga tabungan. Dari sisi kredit, total bayar Opsi A adalah $80.000.000 + (24 \\times 5.600.000) = \\text{Rp}214.400.000,00$, sedangkan Opsi B adalah $40.000.000 + (24 \\times 7.400.000) = \\text{Rp}217.600.000,00$. Jadi, kredit Opsi A lebih murah Rp3.200.000,00. Namun, cek sisa kasnya: Opsi B menyisakan Rp60.000.000,00 (bunga 2 tahun $= 60.000.000 \\times 0,1025 = \\text{Rp}6.150.000,00$), sedangkan Opsi A cuma menyisakan Rp20.000.000,00 (bunga 2 tahun $= 20.000.000 \\times 0,1025 = \\text{Rp}2.050.000,00$). Tambahan bunga Opsi B sebesar Rp4.100.000,00 sanggup menutup mahalnya cicilan sebesar Rp3.200.000,00. Hasil akhirnya, **Opsi Kredit B lebih untung Rp900.000,00** (Opsi A).",
+      "visual": null
+    },
+    {
+      "nomor_soal": 3,
+      "menguji_variasi_ke": [
+        4
+      ],
+      "tipe_soal_utbk": "Isian Singkat",
+      "pertanyaan_markdown": "Mobil boks seharga Rp200.000.000,00 disusutkan menggunakan dua pilihan metode: **Metode Garis Lurus** (turun tetap Rp25.000.000,00 per tahun) atau **Metode Saldo Menurun** (turun $20\\%$ per tahun dari nilai buku tahun sebelumnya). Tepat 2 tahun setelah pembelian, berapakah selisih nilai buku mobil antara kedua metode tersebut? (Dalam rupiah, tulis angkanya saja tanpa tanda titik maupun satuan).",
+      "opsi_jawaban": [],
+      "kunci_jawaban": "22000000",
+      "bedah_cepat_markdown": "Hitung nilai buku masing-masing pada tahun ke-2 ($t = 2$). Dengan Metode Garis Lurus, nilainya berkurang tetap dua kali: $\\text{Rp}200.000.000,00 - (2 \\times \\text{Rp}25.000.000,00) = \\text{Rp}150.000.000,00$. Dengan Metode Saldo Menurun $20\\%$ per tahun, tiap tahun nilainya tersisa $80\\%$ ($0,8$): $\\text{Rp}200.000.000,00 \\times (0,8)^2 = \\text{Rp}200.000.000,00 \\times 0,64 = \\text{Rp}128.000.000,00$. Selisihnya adalah $\\text{Rp}150.000.000,00 - \\text{Rp}128.000.000,00 = \\text{Rp}22.000.000,00$, jadi ditulis **22000000**.",
+      "visual": null
+    }
+  ]
+}

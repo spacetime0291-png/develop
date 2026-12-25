@@ -1,0 +1,255 @@
+{
+  "kode_subbab": "pk-02-05",
+  "subtes": "Subtes 4: Pengetahuan Kuantitatif (PK)",
+  "bab": "Bab 2: Fungsi dan Barisan",
+  "judul_subbab": "Algoritma Diagram Alir (Flowchart) Bilangan",
+  "klasifikasi_materi": "INTI",
+  "indikator_klasifikasi_web": "Inti (Prioritas Utama UTBK)",
+  "zona_1_peta_taktis": {
+    "estimasi_menit_baca": 7,
+    "frekuensi_utbk": "Sangat Tinggi",
+    "exam_hook": {
+      "pertanyaan_pemantik": "Sebuah diagram alir memproses bilangan bulat $x$: jika $x$ ganjil, hitung $3x + 1$; jika genap, hitung $\\frac{x}{2}$. Jika hasil akhirnya $10$, apakah hanya ada satu input $x$ yang memenuhi?",
+      "opsi_cepat": [
+        "Ya, hanya x = 20",
+        "Tidak, ada dua input: x = 3 dan x = 20"
+      ],
+      "jawaban_benar_index": 1,
+      "penjelasan_kilat": "Saat menelusuri mundur dari output, kamu wajib menguji semua cabang. Baik $x = 20$ (jalur genap: $20 \\div 2 = 10$) maupun $x = 3$ (jalur ganjil: $3(3) + 1 = 10$) sama-sama memenuhi syarat cabangnya."
+    },
+    "konsep_inti_markdown": "**Flowchart bilangan PK UTBK** adalah cara visual menyajikan hitungan berantai dan pola berulang yang bisa diselesaikan tanpa kalkulator.\n\n* **Alur Maju (*Forward*):** Masukkan input $x$, lalu ikuti panah dan cabang syarat (`Ya`/`Tidak`) langkah demi langkah.\n* **Alur Berulang (*Looping*):** Buat tabel kecil untuk mencatat perubahan nilai di tiap putaran sampai syarat berhenti terpenuhi.\n* **Alur Mundur (*Backtracking*):** Balikkan operasi hitung dari output ke input, lalu **wajib uji ulang** hasilnya ke syarat cabang awal.",
+    "radar_jebakan_utbk": [
+      "Lupa menguji ulang input hasil hitungan mundur (backtracking) ke syarat ganjil/genap di kotak keputusan awal.",
+      "Salah hitung jumlah putaran (looping) karena tidak teliti melihat posisi cek syarat berhenti—apakah sebelum atau sesudah operasi."
+    ],
+    "stimulus_utama_bersama": null,
+    "visual": {
+      "tipe": "mermaid",
+      "kode": "graph TD\n    A([\"Mulai: Input x\"]) --> B{\"x ganjil?\"}\n    B -->|Ya| C[\"Hitung 3x + 1\"]\n    B -->|Tidak / Genap| D[\"Hitung x / 2\"]\n    C --> E([\"Output = 10\"])\n    D --> E",
+      "caption": "Diagram alir percabangan ganjil-genap untuk ilustrasi penelusuran maju dan mundur (backtracking)"
+    },
+    "detail_materi_lengkap": {
+      "judul_blok": "Katalog Sifat & Pola Algoritma Diagram Alir (Flowchart) Bilangan",
+      "subjudul_ringkas": "Ringkasan pola hitungan maju, perulangan, dan teknik menelusuri mundur diagram alir bilangan untuk UTBK PK.",
+      "mode_tampilan": "katalog_rumus_sifat",
+      "label_kolom": {
+        "kolom_1": "Sifat / Rumus & Syarat",
+        "kolom_2": "Contoh Hitung Mini",
+        "kolom_3": "Jebakan / Trik Cepat"
+      },
+      "kelompok": [
+        {
+          "nama_kelompok": "Alur Lurus & Percabangan Bersyarat (Forward)",
+          "ringkasan_kelompok": "Menghitung output secara maju dengan mengikuti urutan kotak dan cabang keputusan.",
+          "buka_default": true,
+          "butir": [
+            {
+              "judul_poin": "Alur Lurus Tanpa Cabang (*Single-Pass*)",
+              "penjelasan_singkat": "Setiap kotak operasi dikerjakan berurutan dari atas ke bawah, persis seperti fungsi komposisi $f(g(x))$.",
+              "contoh_penerapan": "Input $x = 3$ masuk kotak $x \\leftarrow 2x + 1$ (jadi $7$), lalu $x \\leftarrow x^2$, hasilnya **$x = 49$**.",
+              "jebakan_atau_catatan": "Jangan pernah menukar urutan kotak. Hasil $(2x + 1)^2$ jelas berbeda dengan $2x^2 + 1$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Percabangan Ganjil vs Genap",
+              "penjelasan_singkat": "Kotak belah ketupat mengecek apakah $x$ habis dibagi 2 untuk menentukan jalur ganjil atau genap.",
+              "contoh_penerapan": "Input $x = 5$ (ganjil) masuk jalur Ya ($x + 3$), nilainya langsung berubah menjadi **$8$** (genap).",
+              "jebakan_atau_catatan": "Ingat, nilai $x$ terus diperbarui. Jika ada belah ketupat kedua, cek ganjil/genap dari nilai terbaru, bukan input awal.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Percabangan Tanda Perbandingan ($>, <, \\ge, \\le$)",
+              "penjelasan_singkat": "Syarat perbandingan menentukan arah panah berdasarkan besar-kecilnya nilai variabel saat itu.",
+              "contoh_penerapan": "Syarat $x \\ge 4$: jika $x = 4$, masuk jalur Ya ($x - 2$) jadi **$2$**; jika $x = 3$, masuk jalur Tidak.",
+              "jebakan_atau_catatan": "Cek teliti ada tidaknya tanda sama dengan ($\\ge$ vs $>$). Nilai pas di batas masuk cabang Ya hanya jika ada tanda sama dengan.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Percabangan Kelipatan & Bilangan Prima",
+              "penjelasan_singkat": "Kotak keputusan menguji sifat khusus bilangan—seperti kelipatan $3$ atau bilangan prima—sebelum lanjut ke operasi berikutnya.",
+              "contoh_penerapan": "Syarat kelipatan 3: input $x = 12$ masuk cabang Ya ($x \\div 3$), menghasilkan output akhir **$4$**.",
+              "jebakan_atau_catatan": "Ingat dua fakta klasik UTBK: angka $1$ **bukan** bilangan prima, sedangkan $0$ adalah bilangan genap.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Alur Berulang & Penyimpan Total (Looping)",
+          "ringkasan_kelompok": "Mencatat perubahan nilai di tiap putaran dengan tabel mini sampai syarat berhenti tercapai.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Penghitung Putaran (*Counter*) dan Batas Berhenti",
+              "penjelasan_singkat": "Variabel $n$ biasanya bertambah $1$ tiap putaran ($n \\leftarrow n + 1$) untuk membatasi berapa kali siklus berjalan.",
+              "contoh_penerapan": "Mulai $n = 1$, cek syarat $n > 3$ di akhir putaran: siklus berjalan tepat **3 kali** ($n = 1, 2, 3$).",
+              "jebakan_atau_catatan": "Hati-hati membedakan $n > 3$ (3 putaran) dengan $n \\ge 3$ (cuma 2 putaran jika mulai $n = 1$ dan dicek di akhir).",
+              "visual": null
+            },
+            {
+              "judul_poin": "Penyimpan Total (Akumulator)",
+              "penjelasan_singkat": "Variabel seperti $S \\leftarrow S + x$ atau $P \\leftarrow P \\times x$ bertugas menampung jumlah atau hasil kali di tiap putaran.",
+              "contoh_penerapan": "Awal $S = 0, x = 2$, aturan $S \\leftarrow S + x$: putaran 1 ($S = 2$), putaran 2 ($S = 4$), putaran 3 (**$S = 6$**).",
+              "jebakan_atau_catatan": "Selalu cek nilai awal di kotak paling atas. Biasanya $0$ untuk penjumlahan dan $1$ untuk perkalian berulang.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Pola Berulang (Rekursif) dalam Siklus",
+              "penjelasan_singkat": "Nilai baru dihitung langsung dari nilai putaran sebelumnya sampai target putaran atau batas nilai tercapai.",
+              "contoh_penerapan": "Awal $x = 2$, aturan $x \\leftarrow 2x - 1$: putaran 1 ($3$), putaran 2 (**$5$**), putaran 3 (**$9$**).",
+              "jebakan_atau_catatan": "Jangan nekat menghitung di kepala. Buat tabel coretan cepat agar tidak meleset satu putaran.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Penelusuran Mundur & Uji Validasi (Backtracking)",
+          "ringkasan_kelompok": "Membalikkan operasi hitung dari output ke input, lalu memastikan hasilnya cocok dengan syarat cabang.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Membalikkan Operasi Hitung Dasar",
+              "penjelasan_singkat": "Ikuti panah dari bawah ke atas, lalu balik setiap operasinya: $+$ jadi $-$, dan $\\times$ jadi $\\div$.",
+              "contoh_penerapan": "Output $17$ dari alur $x \\rightarrow 3x \\rightarrow +2$: balikkan dari belakang, $(17 - 2) \\div 3 =$ **$x = 5$**.",
+              "jebakan_atau_catatan": "Urutan membalik wajib dari operasi paling akhir ke paling awal, jangan sampai terbalik.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Cabang Mundur dan Uji Syarat Wajib",
+              "penjelasan_singkat": "Jika output bisa datang dari dua cabang, hitung kedua calon inputnya lalu uji kembali ke syarat awal.",
+              "contoh_penerapan": "Output $10$ dari cabang $x > 5$ ($x + 2$) atau $x \\le 5$ ($2x$): didapat **$x = 8$** dan **$x = 5$** (keduanya valid).",
+              "jebakan_atau_catatan": "Calon input yang melanggar syarat cabangnya saat diuji maju wajib langsung dicoret karena tidak memenuhi.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Membalikkan Operasi Kuadrat",
+              "penjelasan_singkat": "Saat membalik kotak kuadrat ($x^2 = k$), selalu muncul dua kemungkinan calon input: $+\\sqrt{k}$ dan $-\\sqrt{k}$.",
+              "contoh_penerapan": "Output $25$ dari proses $x \\leftarrow x^2$ menghasilkan dua calon: **$x = 5$** atau **$x = -5$** sebelum uji syarat.",
+              "jebakan_atau_catatan": "Jangan langsung melupakan nilai negatif, kecuali soal memang membatasi $x$ harus positif atau bilangan asli.",
+              "visual": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zona_2_variasi_inti": [
+    {
+      "nomor_variasi": 1,
+      "nama_variasi": "Alur Lurus (Single-Pass): Mencari Output dari Input x",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Sebuah diagram alir lurus menerima input bilangan bulat $x$, lalu menjalankan empat perintah berurutan: (1) kalikan $x$ dengan $3$, (2) kurangi hasilnya dengan $4$, (3) kuadratkan hasil tersebut, dan (4) bagi dengan $2$ untuk menghasilkan output $y$. Jika input $x = 4$, tentukan nilai output $y$.",
+      "bedah_pola_markdown": "**1. Jalur Konsep Dasar**\nKarena tidak ada cabang atau pengulangan, kamu cukup menjalankan perintahnya satu per satu dari atas ke bawah dengan $x = 4$:\n* Langkah 1: $3(4) = 12$\n* Langkah 2: $12 - 4 = 8$\n* Langkah 3: $8^2 = 64$\n* Langkah 4: $\\frac{64}{2} = 32$\nJadi, nilai output $y$ adalah **$32$**.\n\n**2. Jalur Taktis UTBK**\nBiar tidak salah salin angka antar-kotak, langsung gabungkan semua operasi jadi satu rumus: $y = \\frac{(3x - 4)^2}{2}$. Masukkan $x = 4$ sehingga didapat $\\frac{(12 - 4)^2}{2} = \\frac{8 \\times 8}{2}$. Coret $2$ dengan salah satu $8$ agar langsung ketemu $8 \\times 4 = 32$—tidak perlu repot menghitung $64$ dulu.",
+      "kunci_pembeda": "Semua kotak dikerjakan lurus dari atas ke bawah tanpa belah ketupat syarat atau panah balik.",
+      "visual": {
+        "tipe": "mermaid",
+        "kode": "graph TD\n    A([\"Mulai: Input x\"]) --> B[\"1. Kalikan x dengan 3\"]\n    B --> C[\"2. Kurangi hasil dengan 4\"]\n    C --> D[\"3. Kuadratkan hasil\"]\n    D --> E[\"4. Bagi hasil dengan 2\"]\n    E --> F([\"Selesai: Output y\"])",
+        "caption": "Diagram alir tunggal (single-pass) dengan empat instruksi aritmetika berurutan"
+      }
+    },
+    {
+      "nomor_variasi": 2,
+      "nama_variasi": "Alur Percabangan Bersyarat (If–Else Ganjil/Genap atau Perbandingan)",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Diberikan bilangan bulat $x = 7$. Alur pertama menguji apakah $x$ habis dibagi $3$: jika Ya, hitung $a = 2x + 1$; jika Tidak, hitung $a = x + 5$. Alur kedua menguji apakah $a > 10$: jika Ya, output $z = a - 4$; jika Tidak, output $z = 2a$. Tentukan nilai $z$.",
+      "bedah_pola_markdown": "**1. Jalur Konsep Dasar**\nDi tiap belah ketupat keputusan, kita cuma boleh memilih satu panah (`Ya` atau `Tidak`) sesuai nilai angka saat itu:\n* **Cek syarat 1 ($x = 7$):** Apakah $7$ habis dibagi $3$? **Tidak** (karena bersisa $1$). Ikuti jalur Tidak: $a = 7 + 5 = 12$.\n* **Cek syarat 2 ($a = 12$):** Apakah $12 > 10$? **Ya**. Ikuti jalur Ya: $z = 12 - 4 = 8$.\nJadi, nilai output akhir $z$ adalah **$8$**.\n\n**2. Jalur Taktis UTBK**\nJangan pernah melirik rumus di cabang yang tidak terpilih! Begitu jawaban syaratnya ketahuan, langsung abaikan jalur lawannya agar matamu tidak tertukar rumus. Selalu waspada juga pada tanda batas ($>$ vs $\\ge$).",
+      "kunci_pembeda": "Hanya satu jalur operasi (Ya atau Tidak) yang diambil pada setiap belah ketupat syarat.",
+      "visual": {
+        "tipe": "mermaid",
+        "kode": "graph TD\n    A([\"Mulai: Input x\"]) --> B{\"x habis dibagi 3?\"}\n    B -->|Ya| C[\"a = 2x + 1\"]\n    B -->|Tidak| D[\"a = x + 5\"]\n    C --> E{\"a > 10?\"}\n    D --> E\n    E -->|Ya| F[\"z = a - 4\"]\n    E -->|Tidak| G[\"z = 2a\"]\n    F --> H([\"Selesai: Output z\"])\n    G --> H",
+        "caption": "Diagram alir percabangan bersyarat bertingkat (if-else) dengan dua belah ketupat keputusan"
+      }
+    },
+    {
+      "nomor_variasi": 3,
+      "nama_variasi": "Alur Berulang (Looping Terbatas 3–5 Putaran)",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Perhatikan diagram alir berulang di samping dengan input awal $x = 2$ dan penghitung putaran $n = 1$. Di setiap putaran, nilai $x$ diubah menjadi $2x + 1$ dan $n$ bertambah $1$ sampai syarat $n > 3$ terpenuhi. Tentukan nilai akhir $x$ saat program berhenti.",
+      "bedah_pola_markdown": "**1. Jalur Konsep Dasar**\nAgar tidak bingung di tengah jalan, catat perubahan pasangan $(x, n)$ di setiap putaran sampai syarat $n > 3$ bernilai Ya:\n* **Awal:** $x = 2,\\ n = 1$\n* **Putaran 1:** $x = 2(2) + 1 = 5$, lalu $n = 1 + 1 = 2$. Cek $2 > 3$? **Tidak**, lanjut putaran berikutnya.\n* **Putaran 2:** $x = 2(5) + 1 = 11$, lalu $n = 2 + 1 = 3$. Cek $3 > 3$? **Tidak**, lanjut lagi.\n* **Putaran 3:** $x = 2(11) + 1 = 23$, lalu $n = 3 + 1 = 4$. Cek $4 > 3$? **Ya**, berhenti.\nJadi, nilai akhir $x$ adalah **$23$**.\n\n**2. Jalur Taktis UTBK**\nBiasakan bikin tabel mini tiga kolom `Putaran | x | n` di kertas buram. Kunci anti-salah di soal *looping* cuma satu: perhatikan tanda syarat berhenti (`n > 3` vs `n >= 3`) supaya tidak kelebihan atau kekurangan satu putaran.",
+      "kunci_pembeda": "Ada panah balik ke kotak sebelumnya yang terus berulang sampai syarat berhenti terpenuhi.",
+      "visual": {
+        "tipe": "mermaid",
+        "kode": "graph TD\n    A([\"Mulai\"]) --> B[/\"Input x = 2, n = 1\"/]\n    B --> C[\"x = 2x + 1<br/>n = n + 1\"]\n    C --> D{\"n > 3?\"}\n    D -->|\"Tidak\"| C\n    D -->|\"Ya\"| E[/\"Output x\"/]\n    E --> F([\"Selesai\"])",
+        "caption": "Diagram alir berulang (looping) dengan pencacah n hingga syarat n > 3 terpenuhi"
+      }
+    },
+    {
+      "nomor_variasi": 4,
+      "nama_variasi": "Penelusuran Mundur (Backtracking): Mencari Input dari Output",
+      "kategori_variasi": "Pengayaan",
+      "stimulus_mini": "Suatu algoritma menguji bilangan bulat $x$: jika $x$ genap, hitung $y = \\frac{x}{2} + 3$; jika $x$ ganjil, hitung $y = 2x - 1$. Diketahui output akhir algoritma adalah $y = 9$. Tentukan semua nilai input bilangan bulat $x$ yang memenuhi.",
+      "bedah_pola_markdown": "**1. Jalur Konsep Dasar**\nKarena kita tahu hasil akhirnya $y = 9$, kita cari calon $x$ dari kedua cabang, lalu uji kecocokannya dengan syarat awal:\n* **Cabang Genap:** $\\frac{x}{2} + 3 = 9 \\implies \\frac{x}{2} = 6 \\implies x = 12$. Cek syarat: apakah $12$ genap? **Ya (Valid)**.\n* **Cabang Ganjil:** $2x - 1 = 9 \\implies 2x = 10 \\implies x = 5$. Cek syarat: apakah $5$ ganjil? **Ya (Valid)**.\nJadi, input yang memenuhi adalah **$x = 5$ atau $x = 12$**.\n\n**2. Jalur Taktis UTBK**\nPegang rumus **Balikkan + Uji Ulang**. Setelah membalik operasi hitung, wajib masukkan lagi calon $x$ ke kotak syarat paling atas. Jika cabang genap malah menghasilkan angka ganjil atau pecahan, langsung coret kandidat itu!",
+      "kunci_pembeda": "Operasi dibalik dari output ke input, lalu setiap calon input wajib diuji ulang ke syarat cabangnya.",
+      "visual": {
+        "tipe": "mermaid",
+        "kode": "graph TD\n    A([\"Mulai\"]) --> B[/\"Input bilangan bulat x\"/]\n    B --> C{\"x genap?\"}\n    C -->|\"Ya\"| D[\"y = (x / 2) + 3\"]\n    C -->|\"Tidak\"| E[\"y = 2x - 1\"]\n    D --> F[/\"Output y = 9\"/]\n    E --> F\n    F --> G([\"Selesai\"])",
+        "caption": "Diagram alir percabangan paritas x untuk penelusuran mundur (backtracking) dari output y = 9"
+      }
+    }
+  ],
+  "zona_3_uji_pemahaman": [
+    {
+      "nomor_soal": 1,
+      "menguji_variasi_ke": [
+        1,
+        2,
+        4
+      ],
+      "tipe_soal_utbk": "Pernyataan 1-2-3-4",
+      "pertanyaan_markdown": "Perhatikan diagram alir bilangan bulat $x$ berikut!\n\nBerdasarkan diagram alir tersebut, manakah pernyataan berikut yang bernilai **BENAR**?\n(1) Jika input $x = 6$, maka output $z = 11$.\n(2) Jika input $x = -3$, maka output $z = -3$.\n(3) Jika output $z = 15$, maka satu-satunya input bilangan bulat $x$ yang memenuhi adalah $x = 14$.\n(4) Nilai output $z$ selalu merupakan bilangan ganjil untuk setiap input bilangan bulat $x$.",
+      "opsi_jawaban": [
+        "A. (1), (2), dan (3) SAJA yang benar",
+        "B. (1) dan (3) SAJA yang benar",
+        "C. (2) dan (4) SAJA yang benar",
+        "D. HANYA (4) yang benar",
+        "E. SEMUA pilihan benar"
+      ],
+      "kunci_jawaban": "B",
+      "bedah_cepat_markdown": "Mari uji satu per satu sesuai diagram alir:\n* **(1) Benar:** $x = 6$ (genap) masuk jalur `Tidak`, didapat $y = \\frac{6}{2} + 4 = 7$, lalu $z = 7 + 4 = 11$.\n* **(2) Salah:** $x = -3$ (ganjil) masuk jalur `Ya`, didapat $y = 2(-3) + 3 = -3$, lalu $z = -3 + 4 = 1$ (bukan $-3$).\n* **(3) Benar:** Telusuri mundur dari $z = 15 \\implies y = 11$. Di jalur ganjil, $2x + 3 = 11 \\implies x = 4$ (gugur karena genap). Di jalur genap, $\\frac{x}{2} + 4 = 11 \\implies x = 14$ (valid karena genap). Jadi, inputnya memang tunggal, $x = 14$.\n* **(4) Salah:** Cukup cari satu contoh penyangkal. Untuk $x = 4$ (genap), didapat $y = \\frac{4}{2} + 4 = 6$ dan $z = 6 + 4 = 10$ (genap).\n\nJadi, pernyataan yang benar adalah **(1) dan (3) SAJA** (**B**).",
+      "visual": {
+        "tipe": "mermaid",
+        "kode": "graph TD\n    A([\"Mulai\"]) --> B[/\"Input bilangan bulat x\"/]\n    B --> C{\"x genap?\"}\n    C -->|\"Ya\"| D[\"z = (x / 2) + 8\"]\n    C -->|\"Tidak\"| E[\"z = 2x + 3\"]\n    D --> F[/\"Output z\"/]\n    E --> F\n    F --> G([\"Selesai\"])",
+        "caption": "Diagram alir algoritma bilangan bulat x untuk menghasilkan output z"
+      }
+    },
+    {
+      "nomor_soal": 2,
+      "menguji_variasi_ke": [
+        2,
+        4
+      ],
+      "tipe_soal_utbk": "Kecukupan Data",
+      "pertanyaan_markdown": "Suatu algoritma memproses bilangan bulat positif $x$ dengan aturan: jika $x < k$, maka output $y = 3x - 2$; jika $x \\ge k$, maka output $y = x + 6$. Berapakah nilai output $y$?\n\nPutuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut.\n(1) Nilai batas $k = 5$.\n(2) Nilai input $x$ adalah bilangan prima terkecil.",
+      "opsi_jawaban": [
+        "A. Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",
+        "B. Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.",
+        "C. DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+        "D. Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.",
+        "E. Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."
+      ],
+      "kunci_jawaban": "C",
+      "bedah_cepat_markdown": "* **Cek (1) saja:** Kita cuma tahu batas $k = 5$, tapi nilai input $x$ tidak diketahui. Output $y$ bisa berubah-ubah (tidak cukup).\n* **Cek (2) saja:** Bilangan prima terkecil adalah $x = 2$. Namun, tanpa tahu nilai $k$, kita tidak tahu jalur mana yang dipakai. Jika $k = 3$, didapat $y = 3(2) - 2 = 4$; jika $k = 2$, didapat $y = 2 + 6 = 8$. Karena ada lebih dari satu kemungkinan, (2) saja tidak cukup.\n* **Gabungkan (1) dan (2):** Dengan $x = 2$ dan $k = 5$, syarat $2 < 5$ pasti terpenuhi. Maka $y = 3(2) - 2 = 4$ (tunggal).\n\nJadi, **dua pernyataan bersama-sama cukup**, tetapi satu pernyataan saja tidak cukup (**C**).",
+      "visual": {
+        "tipe": "mermaid",
+        "kode": "graph TD\n    A([Mulai]) --> B[/Input bilangan bulat positif x/]\n    B --> C{\"x < k?\"}\n    C -->|Ya| D[y = 3x - 2]\n    C -->|Tidak| E[y = x + 6]\n    D --> F[/Cetak y = ?/]\n    E --> F\n    F --> G([Selesai])",
+        "caption": "Diagram alir percabangan tunggal berdasarkan perbandingan nilai x dan batas k"
+      }
+    },
+    {
+      "nomor_soal": 3,
+      "menguji_variasi_ke": [
+        2,
+        3
+      ],
+      "tipe_soal_utbk": "Isian Singkat",
+      "pertanyaan_markdown": "Sebuah diagram alir berulang menerima input awal $x = 13$ dengan penghitung putaran $i = 1$. Pada setiap putaran: jika $x$ bilangan ganjil, ubah $x$ menjadi $x + 5$; jika $x$ bilangan genap, ubah $x$ menjadi $\\frac{x}{2}$. Setelah nilai $x$ diperbarui, nilai $i$ bertambah $1$. Pengulangan berhenti tepat setelah putaran ke-$4$ selesai ($i > 4$). Berapakah nilai akhir $x$ yang keluar dari algoritma tersebut? *(Tuliskan bilangan bulat saja)*",
+      "opsi_jawaban": [],
+      "kunci_jawaban": "7",
+      "bedah_cepat_markdown": "Lacak nilai $x$ di tiap putaran sampai $i > 4$:\n* **Putaran 1 ($i = 1$):** $13$ ganjil $\\implies x = 13 + 5 = 18$, lalu $i = 2$.\n* **Putaran 2 ($i = 2$):** $18$ genap $\\implies x = \\frac{18}{2} = 9$, lalu $i = 3$.\n* **Putaran 3 ($i = 3$):** $9$ ganjil $\\implies x = 9 + 5 = 14$, lalu $i = 4$.\n* **Putaran 4 ($i = 4$):** $14$ genap $\\implies x = \\frac{14}{2} = 7$, lalu $i = 5$.\n\nKarena $5 > 4$, perulangan berhenti dan output akhirnya adalah **7**.",
+      "visual": {
+        "tipe": "mermaid",
+        "kode": "graph TD\n    A([Mulai]) --> B[\"Inisialisasi: x = 13, i = 1\"]\n    B --> C{\"i > 4?\"}\n    C -->|Ya| H[/Cetak x = ?/]\n    C -->|Tidak| D{\"x ganjil?\"}\n    D -->|Ya| E[x = x + 5]\n    D -->|Tidak| F[x = x / 2]\n    E --> G[i = i + 1]\n    F --> G\n    G --> C\n    H --> I([Selesai])",
+        "caption": "Diagram alir perulangan bersyarat dengan pencacah putaran i hingga i > 4"
+      }
+    }
+  ]
+}

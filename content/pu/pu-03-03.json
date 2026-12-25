@@ -1,0 +1,256 @@
+{
+  "kode_subbab": "pu-03-03",
+  "subtes": "Subtes 1: Penalaran Umum (PU)",
+  "bab": "Bab 3: Penalaran Kuantitatif",
+  "judul_subbab": "Operasi Hitung dan Aritmetika Dasar",
+  "klasifikasi_materi": "INTI",
+  "indikator_klasifikasi_web": "Inti (Prioritas Utama UTBK)",
+  "zona_1_peta_taktis": {
+    "estimasi_menit_baca": 7,
+    "frekuensi_utbk": "Sangat Tinggi",
+    "exam_hook": {
+      "pertanyaan_pemantik": "Harga sebuah laptop naik $20\\%$, lalu bulan depannya didiskon $20\\%$ dari harga baru. Banyak siswa mengira harganya balik ke harga awal—benarkah?",
+      "opsi_cepat": [
+        "Benar, naik 20% dan turun 20% saling menghapus",
+        "Salah, harga akhirnya justru turun 4% dari harga awal"
+      ],
+      "jawaban_benar_index": 1,
+      "penjelasan_kilat": "Patokan persennya berubah. Kenaikan $20\\%$ dihitung dari harga awal ($100\\%$), sedangkan diskon $20\\%$ memotong harga yang sudah naik ($120\\%$). Hasilnya $1,2 \\times 0,8 = 0,96$, alias turun bersih $4\\%$."
+    },
+    "konsep_inti_markdown": "**Aritmetika PU UTBK** tidak menguji siapa yang paling rajin menghitung manual, melainkan siapa yang paling taktis menaksir angka tanpa kalkulator:\n\n* **Taksiran Pecahan Istimewa:** Ubah persen rumit ke pecahan sederhana ($33,3\\% \\approx \\frac{1}{3}$, $16,7\\% \\approx \\frac{1}{6}$).\n* **Banding Pecahan Cepat:** Pakai kali silang bawah-ke-atas atau cek selisih pembilang dan penyebutnya.\n* **Urutan Operasi & Aljabar:** Dahulukan kurung, lalu kali-bagi dari kiri; pecah kuadrat besar dengan $a^2 - b^2 = (a+b)(a-b)$.\n* **Persentase Bertingkat:** Kalikan faktor pengalinya berurutan, jangan langsung menjumlahkan persennya.",
+    "radar_jebakan_utbk": [
+      "Langsung menjumlahkan persen naik dan turun (misalnya $+25\\%$ lalu $-20\\%$ dianggap $+5\\%$), padahal patokan harga keduanya berbeda.",
+      "Memaksakan hitung desimal panjang sampai beberapa angka di belakang koma, padahal jarak antaropsi UTBK cukup lebar untuk ditaksir cepat."
+    ],
+    "stimulus_utama_bersama": null,
+    "visual": null,
+    "detail_materi_lengkap": {
+      "judul_blok": "Katalog Rumus & Trik Operasi Hitung Aritmetika Dasar",
+      "subjudul_ringkas": "Kumpulan trik taksiran pecahan, perbandingan cepat, aljabar praktis, dan persen bertingkat siap pakai untuk UTBK.",
+      "mode_tampilan": "katalog_rumus_sifat",
+      "label_kolom": {
+        "kolom_1": "Sifat / Rumus & Syarat",
+        "kolom_2": "Contoh Hitung Mini",
+        "kolom_3": "Jebakan / Trik Cepat"
+      },
+      "kelompok": [
+        {
+          "nama_kelompok": "Taksiran Persen & Perbandingan Pecahan",
+          "ringkasan_kelompok": "Cara menaksir persen desimal dan membandingkan pecahan besar tanpa bagi kurung manual.",
+          "buka_default": true,
+          "butir": [
+            {
+              "judul_poin": "Ubah Persen Desimal ke Pecahan Istimewa",
+              "penjelasan_singkat": "Ganti persen desimal berulang dengan pecahan sederhana seperti per-enam, per-tujuh, per-delapan, atau per-sembilan agar mudah dikali.",
+              "contoh_penerapan": "Hitung $16,67\\% \\times 420$ cukup ubah jadi **$\\frac{1}{6} \\times 420 = 70$**. Selesai dalam 3 detik tanpa coret-coretan panjang.",
+              "jebakan_atau_catatan": "Hindari membulatkan kasar $16,67\\%$ menjadi $17\\%$. Pakai $\\frac{1}{6}$ (atau $\\frac{1}{7}$ untuk $14,29\\%$) supaya hasilnya tetap akurat.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Tukar Posisi Persen (Komutatif)",
+              "penjelasan_singkat": "Kamu bebas menukar posisi angka persennya ($a\\% \\text{ dari } b = b\\% \\text{ dari } a$) jika angka kedua lebih ramah dibagi $100$.",
+              "contoh_penerapan": "Menghitung $32\\% \\text{ dari } 25$ terasa ribet? Balik saja jadi **$25\\% \\text{ dari } 32 = \\frac{1}{4} \\times 32 = 8$**.",
+              "jebakan_atau_catatan": "Trik ini khusus untuk perkalian murni. Jangan dipakai jika masih ada tanda tambah atau kurang di dalam operasinya.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Kali Silang Bawah-ke-Atas",
+              "penjelasan_singkat": "Untuk membandingkan $\\frac{a}{b}$ dan $\\frac{c}{d}$ ($b, d > 0$), cukup bandingkan hasil kali $a \\times d$ di kiri dengan $c \\times b$ di kanan.",
+              "contoh_penerapan": "Bandingkan $\\frac{7}{12}$ dan $\\frac{5}{8}$: kalikan ke atas, **$7 \\times 8 = 56 < 5 \\times 12 = 60$**. Jadi, $\\frac{7}{12} < \\frac{5}{8}$.",
+              "jebakan_atau_catatan": "Arah panahnya wajib dari penyebut ke pembilang seberang (bawah ke atas). Kalau terbalik, tanda besar-kecilnya ikut terbalik.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Aturan Selisih Pembilang-Penyebut Tetap",
+              "penjelasan_singkat": "Pada pecahan murni ($a < b$) yang punya selisih $b - a$ sama, makin besar angkanya maka makin besar nilai pecahannya.",
+              "contoh_penerapan": "Karena selisihnya sama-sama $2$, urutannya langsung ketahuan: **$\\frac{11}{13} < \\frac{23}{25} < \\frac{47}{49}$**.",
+              "jebakan_atau_catatan": "Hati-hati pada pecahan tidak murni ($a > b$): aturannya justru terbalik, makin besar angkanya nilainya makin kecil.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Urutan Operasi & Aljabar Cepat",
+          "ringkasan_kelompok": "Aturan prioritas hitung dan pemfaktoran sederhana untuk menyederhanakan angka besar.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Urutan Operasi Hitung (Kurung-Pangkat-Kali/Bagi)",
+              "penjelasan_singkat": "Kerjakan tanda kurung dulu, lalu pangkat atau akar, lanjut kali dan bagi setara dari kiri ke kanan, terakhir tambah dan kurang.",
+              "contoh_penerapan": "Pada $24 \\div 4 \\times 3 + 2$, kerjakan dari kiri: **$(24 \\div 4) \\times 3 + 2 = 6 \\times 3 + 2 = 20$**.",
+              "jebakan_atau_catatan": "Kali tidak lebih kuat dari bagi. Mengerjakan $4 \\times 3$ duluan lalu $24 \\div 12 = 2$ adalah jebakan paling sering muncul di UTBK.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Trik Selisih Dua Kuadrat",
+              "penjelasan_singkat": "Pecah pengurangan dua bilangan kuadrat menjadi perkalian jumlah dan selisihnya: $a^2 - b^2 = (a + b)(a - b)$.",
+              "contoh_penerapan": "Ubah $104^2 - 96^2$ menjadi **$(104 + 96)(104 - 96) = 200 \\times 8 = 1.600$** tanpa mengkuadratkan satu per satu.",
+              "jebakan_atau_catatan": "Cek dulu apakah $(a+b)$ atau $(a-b)$ membentuk angka bulat cantik seperti kelipatan $10$ atau $100$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Keluarkan Angka Kembar (Distributif)",
+              "penjelasan_singkat": "Tarik keluar faktor yang sama dengan sifat $a \\times b \\pm a \\times c = a(b \\pm c)$ supaya tidak menghitung dua kali.",
+              "contoh_penerapan": "Sederhanakan $37 \\times 84 + 37 \\times 16$ menjadi **$37 \\times (84 + 16) = 37 \\times 100 = 3.700$**.",
+              "jebakan_atau_catatan": "Pastikan tanda $+$ atau $-$ di dalam kurung tetap sama persis dengan tanda pemisah di soal aslinya.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Persentase Bertingkat",
+          "ringkasan_kelompok": "Cara menghitung persen naik-turun berurutan dan persen kenaikan untuk kembali ke harga awal.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Pengali Persentase Bertingkat",
+              "penjelasan_singkat": "Kalikan nilai awal dengan faktor $(1 + p_1)(1 - p_2)$ saat nilai naik sebesar $p_1$ lalu turun sebesar $p_2$.",
+              "contoh_penerapan": "Harga naik $20\\%$ lalu turun $20\\%$ menjadi **$1,2 \\times 0,8 = 0,96$**, artinya turun bersih **$4\\%$**.",
+              "jebakan_atau_catatan": "Naik $x\\%$ lalu turun $x\\%$ tidak pernah balik ke awal, melainkan selalu turun bersih sebesar $\\frac{x^2}{100}\\%$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Persen Kenaikan untuk Balik ke Harga Awal",
+              "penjelasan_singkat": "Jika nilai turun $p\\%$, persentase kenaikan yang dibutuhkan agar kembali ke semula adalah $\\frac{p}{100 - p} \\times 100\\%$.",
+              "contoh_penerapan": "Harga yang turun $20\\%$ harus dinaikkan **$\\frac{20}{100 - 20} \\times 100\\% = 25\\%$** supaya balik ke harga semula.",
+              "jebakan_atau_catatan": "Penyebutnya wajib memakai sisa persen setelah turun ($100 - p$), bukan dibagi $100$ lagi.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Aritmetika Soal Cerita Cepat",
+          "ringkasan_kelompok": "Trik praktis selisih umur yang selalu tetap, pembagian rasio, dan konversi satuan kecepatan.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Selisih Umur Selalu Tetap",
+              "penjelasan_singkat": "Beda usia dua orang tidak pernah berubah kapan pun waktunya ($U_1 - U_2 = \\text{tetap}$), meski rasionya berubah.",
+              "contoh_penerapan": "Selisih umur $12$ tahun dengan rasio $5 : 3$. Umur yang lebih tua adalah **$\\frac{5}{5 - 3} \\times 12 = 30$ tahun**.",
+              "jebakan_atau_catatan": "Jangan mencampur rasio masa lalu dan masa depan sebelum menambahkan selisih tahun ke umur masing-masing.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Pembagian Rasio & Bagi Hasil",
+              "penjelasan_singkat": "Hitung jatah tiap pihak dengan membagi angka rasionya terhadap total rasio, lalu kalikan dengan total nilai.",
+              "contoh_penerapan": "Laba Rp$450.000$ dibagi dengan rasio $2 : 3 : 4$. Bagian terbesarnya adalah **$\\frac{4}{2+3+4} \\times 450.000 = \\text{Rp}200.000$**.",
+              "jebakan_atau_catatan": "Baca teliti: apakah angka di soal adalah total keseluruhan atau hanya selisih dari dua pihak saja.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Konversi Cepat km/jam ke m/detik",
+              "penjelasan_singkat": "Ubah $\\text{km/jam}$ ke $\\text{m/detik}$ cukup kalikan $\\frac{5}{18}$. Sebaliknya, ubah $\\text{m/detik}$ ke $\\text{km/jam}$ kalikan $\\frac{18}{5}$.",
+              "contoh_penerapan": "Kecepatan $72\\text{ km/jam}$ langsung diubah menjadi **$72 \\times \\frac{5}{18} = 20\\text{ m/detik}$** dalam satu langkah.",
+              "jebakan_atau_catatan": "Samakan dulu semua satuan jarak dan waktu sebelum memasukkan angka ke rumus kecepatan.",
+              "visual": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zona_2_variasi_inti": [
+    {
+      "nomor_variasi": 1,
+      "nama_variasi": "Taksiran Cepat Pecahan, Desimal, dan Persen Rumit",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Tentukan nilai pendekatan paling akurat untuk operasi hitung berikut: $33,4\\% \\times 603 + 16,6\\% \\times 298$.",
+      "bedah_pola_markdown": "**Pola Kunci:** Ubah persen desimal tanggung menjadi pecahan istimewa terdekat, lalu bulatkan angka pengalinya ke kelipatan penyebut supaya bisa dihitung di luar kepala.\n\n**Langkah Hitung Cepat (<60 Detik):**\n1. **Ubah ke pecahan istimewa:** Jangan pernah mengalikan desimalnya secara bersusun. Langsung kenali bahwa $33,4\\% \\approx \\frac{1}{3}$ dan $16,6\\% \\approx \\frac{1}{6}$.\n2. **Bulatkan angka pengalinya agar habis dibagi:**\n   * Untuk suku pertama, $603$ kebetulan habis dibagi $3$: $\\frac{1}{3} \\times 603 = 201$. Karena $33,4\\%$ sedikit di atas $33,33\\%$, hasil aslinya pasti sedikit di atas $201$.\n   * Untuk suku kedua, bulatkan $298 \\rightarrow 300$, lalu hitung $\\frac{1}{6} \\times 300 = 50$. Karena $16,6\\%$ dan $298$ sedikit di bawah taksiran kita, hasil aslinya sedikit di bawah $50$ (kisaran $49,5$).\n3. **Jumlahkan dan saring opsi:** Gabungkan keduanya: sedikit di atas $201$ ditambah sedikit di bawah $50$ menghasilkan angka mepet di kisaran **$250,5\\text{–}251$**. Langsung pilih opsi yang paling dekat dengan $251$ dan coret opsi di bawah $245$ atau di atas $255$.",
+      "kunci_pembeda": "Mengganti persen desimal tanggung dengan pecahan berpenyebut kecil ($\\frac{1}{3}, \\frac{1}{6}, \\frac{1}{8}$) lalu mengecek arah pembulatannya.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 2,
+      "nama_variasi": "Perbandingan Pecahan Besar (Kali Silang & Selisih Tetap)",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Urutkan pecahan berikut dari yang terbesar hingga terkecil: $P = \\frac{17}{21}$, $Q = \\frac{23}{27}$, dan $R = \\frac{11}{15}$.",
+      "bedah_pola_markdown": "**Pola Kunci:** Sebelum buru-buru membagi ke desimal, cek dulu selisih penyebut dan pembilangnya. Jika selisihnya sama pada pecahan murni ($<1$), angka yang paling besar otomatis punya nilai paling tinggi.\n\n**Langkah Hitung Cepat (<60 Detik):**\n1. **Cek selisih penyebut dan pembilang tiap pecahan:**\n   * $P = \\frac{17}{21} \\rightarrow 21 - 17 = 4$\n   * $Q = \\frac{23}{27} \\rightarrow 27 - 23 = 4$\n   * $R = \\frac{11}{15} \\rightarrow 15 - 11 = 4$\n2. **Cek jaraknya ke angka $1$:** Setiap pecahan sebenarnya bernilai $1 - \\frac{4}{\\text{penyebut}}$. Makin besar penyebutnya, makin kecil pengurangnya, sehingga nilainya paling dekat dengan $1$. Jadi urutannya langsung ketahuan: $\\frac{23}{27} > \\frac{17}{21} > \\frac{11}{15}$ (**$Q > P > R$**).\n3. **Pakai kali silang jika selisihnya beda:** Kalau ketemu pecahan yang selisihnya tidak sama, cukup kalikan penyebut ke pembilang seberang (bawah ke atas) tanpa menyamakan penyebut.",
+      "kunci_pembeda": "Mengecek selisih tetap pembilang-penyebut atau memakai kali silang bawah-ke-atas tanpa mengubah ke desimal.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 3,
+      "nama_variasi": "Aritmetika Soal Cerita Cepat (Selisih Umur & Rasio)",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Perbandingan usia Rani dan Sinta saat ini adalah $3 : 5$. Jika selisih usia mereka $12$ tahun, tentukan perbandingan usia mereka $6$ tahun mendatang.",
+      "bedah_pola_markdown": "**Pola Kunci:** Selisih usia dua orang tidak pernah berubah sampai kapan pun. Jadikan selisih rasio sebagai patokan untuk mencari nilai $1$ bagian.\n\n**Langkah Hitung Cepat (<60 Detik):**\n1. **Cari nilai $1$ bagian rasio:** Selisih rasio mereka adalah $5 - 3 = 2$ bagian, yang mewakili $12$ tahun. Artinya, $1$ bagian bernilai $\\frac{12}{2} = 6$ tahun.\n2. **Tentukan usia sekarang:**\n   * Usia Rani $= 3 \\times 6 = 18$ tahun.\n   * Usia Sinta $= 5 \\times 6 = 30$ tahun.\n3. **Geser ke $6$ tahun mendatang:** Karena $6$ tahun pas dengan $1$ bagian, kamu bahkan bisa langsung menambah $+1$ ke angka rasionya: Rani jadi $18 + 6 = 24$ tahun ($4$ bagian) dan Sinta jadi $30 + 6 = 36$ tahun ($6$ bagian).\n4. **Sederhanakan rasio akhir:** Bagi keduanya dengan $12$ (atau bagi $4 : 6$ dengan $2$), sehingga rasio akhirnya adalah **$2 : 3$**.",
+      "kunci_pembeda": "Mengunci nilai $1$ bagian dari selisih umur yang selalu tetap sebelum menggeser waktu ke masa depan.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 4,
+      "nama_variasi": "Urutan Operasi Hitung & Trik Aljabar ($a^2 - b^2$)",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Hitunglah hasil cepat dari operasi bilangan berikut tanpa perkalian bersusun: $\\frac{2026^2 - 2024^2}{4} + 18 \\div 3 \\times 2$.",
+      "bedah_pola_markdown": "**Pola Kunci:** Begitu melihat dua angka ribuan dikuadratkan lalu dikurang, jangan pernah dihitung manual. Langsung pecah pakai $a^2 - b^2 = (a + b)(a - b)$, lalu jaga ketat urutan kali-bagi dari kiri ke kanan.\n\n**Langkah Hitung Cepat (<60 Detik):**\n1. **Pecah pembilang kuadratnya:** Ubah $2026^2 - 2024^2$ menjadi $(2026 + 2024)(2026 - 2024) = 4.050 \\times 2$.\n2. **Sederhanakan pecahannya:** Jangan buru-buru dikali dulu, langsung coret $2$ dengan penyebut $4$: $\\frac{4.050 \\times 2}{4} = \\frac{4.050}{2} = 2.025$.\n3. **Hati-hati pada suku kedua ($18 \\div 3 \\times 2$):** Bagi dan kali derajatnya setara, jadi wajib dikerjakan dari kiri: $(18 \\div 3) \\times 2 = 6 \\times 2 = 12$. Jangan sampai terkecoh menghitung $3 \\times 2$ duluan!\n4. **Jumlahkan kedua hasil:** Gabungkan menjadi $2.025 + 12 = 2.037$.",
+      "kunci_pembeda": "Memecah selisih kuadrat jadi $(a+b)(a-b)$ supaya bisa dicoret dengan penyebut, lalu disiplin mengerjakan kali-bagi dari kiri.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 5,
+      "nama_variasi": "Persentase Bertingkat (Naik Lalu Turun)",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Volume ekspor kopi sebuah daerah meningkat $25\\%$ pada kuartal I, lalu menurun $20\\%$ pada kuartal II akibat cuaca. Tentukan perubahan bersih volume ekspor dari kondisi awal.",
+      "bedah_pola_markdown": "**Pola Kunci:** Perubahan persen bertingkat tidak boleh dijumlahkan begitu saja ($+25\\% - 20\\%$ bukan $+5\\%$). Pakai angka pemisalan $100$ supaya kamu bisa melihat perubahan patokannya secara langsung.\n\n**Langkah Hitung Cepat (<60 Detik):**\n1. **Pasang angka awal $100$:** Misalkan volume ekspor awal adalah $100$ ton.\n2. **Tahap 1 (naik $25\\%$):** Volume bertambah $25$ ton menjadi $125$ ton.\n3. **Tahap 2 (turun $20\\%$ dari angka baru):** Penurunan $20\\%$ dihitung dari $125$, bukan dari $100$. Hitung $\\frac{1}{5} \\times 125 = 25$ ton, sehingga volume akhir menjadi $125 - 25 = 100$ ton.\n4. **Tarik kesimpulan:** Volume akhir balik pas ke $100$ ton, jadi perubahan bersihnya **$0\\%$ (tetap)**. Jika mau lebih cepat, pakai rumus $a + b + \\frac{a \\times b}{100} = 25 - 20 + \\frac{(25)(-20)}{100} = 5 - 5 = 0\\%$.",
+      "kunci_pembeda": "Memakai pemisalan basis $100$ atau faktor pengali berurutan karena persen kedua selalu memotong angka setelah perubahan pertama.",
+      "visual": null
+    }
+  ],
+  "zona_3_uji_pemahaman": [
+    {
+      "nomor_soal": 1,
+      "menguji_variasi_ke": [
+        1,
+        2
+      ],
+      "tipe_soal_utbk": "Standard MC (5 Opsi)",
+      "pertanyaan_markdown": "Dinas Pertanian mencatat capaian realisasi distribusi pupuk bersubsidi di lima kabupaten pada semester pertama sebagai berikut:\n\n* Kabupaten A: $\\frac{19}{24}$ dari target\n* Kabupaten B: $79,2\\%$ dari target\n* Kabupaten C: $\\frac{29}{34}$ dari target\n* Kabupaten D: $0,815$ dari target\n* Kabupaten E: $\\frac{24}{29}$ dari target\n\nKabupaten manakah yang memiliki persentase realisasi distribusi **PALING TINGGI**?",
+      "opsi_jawaban": [
+        "A. Kabupaten A",
+        "B. Kabupaten B",
+        "C. Kabupaten C",
+        "D. Kabupaten D",
+        "E. Kabupaten E"
+      ],
+      "kunci_jawaban": "C",
+      "bedah_cepat_markdown": "Jangan ubah semua pecahan ke desimal—itu buang waktu. Kita saring pelan-pelan:\n\n1. **Adu sesama pecahan (A, C, E):** Lihat polanya, $\\frac{19}{24}$, $\\frac{29}{34}$, dan $\\frac{24}{29}$ sama-sama punya selisih penyebut dan pembilang sebesar $5$. Karena semuanya pecahan murni, angka terbesar pasti menang. Langsung coret A dan E, tinggal **C** ($\\frac{29}{34}$).\n2. **Bandingkan C dengan B ($79,2\\%$) dan D ($81,5\\%$):** Cari patokan pecahan istimewa yang juga berselisih $5$, yaitu $\\frac{25}{30} = \\frac{5}{6} \\approx 83,3\\%$. Karena $29 > 25$, maka $\\frac{29}{34} > \\frac{25}{30} \\approx 83,3\\%$.\n\nArtinya, Kabupaten C otomatis lebih tinggi daripada D ($81,5\\%$) maupun B ($79,2\\%$). Jawaban yang benar adalah **C**.",
+      "visual": null
+    },
+    {
+      "nomor_soal": 2,
+      "menguji_variasi_ke": [
+        4
+      ],
+      "tipe_soal_utbk": "Kuantitas P vs Q",
+      "pertanyaan_markdown": "Diketahui dua kuantitas $P$ dan $Q$ yang didefinisikan sebagai hasil operasi bilangan berikut:\n\n| $P$ | $Q$ |\n| :---: | :---: |\n| $\\frac{105^2 - 95^2}{8} - 24 \\div 4 \\times 2$ | $238$ |\n\nManakah hubungan yang benar antara kuantitas $P$ dan $Q$ berdasarkan informasi yang diberikan?",
+      "opsi_jawaban": [
+        "A. Kuantitas $P$ lebih besar daripada $Q$",
+        "B. Kuantitas $Q$ lebih besar daripada $P$",
+        "C. Kuantitas $P$ sama dengan $Q$",
+        "D. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas"
+      ],
+      "kunci_jawaban": "C",
+      "bedah_cepat_markdown": "Kita bereskan $P$ menjadi dua bagian terpisah supaya tidak terjebak urutan operasi:\n\n1. **Suku pertama (selisih kuadrat):** Pecah $105^2 - 95^2$ menjadi $(105 + 95)(105 - 95) = 200 \\times 10 = 2.000$. Lalu bagi $8$: $\\frac{2.000}{8} = 250$.\n2. **Suku kedua (bagi-kali dari kiri):** Pada $24 \\div 4 \\times 2$, kerjakan pembagian dulu baru perkalian: $(24 \\div 4) \\times 2 = 6 \\times 2 = 12$. (Jebakan klasiknya adalah mengalikan $4 \\times 2$ dulu).\n\nGabungkan keduanya: $P = 250 - 12 = 238$. Karena $Q = 238$, maka hubungannya adalah **$P = Q$** (**C**).",
+      "visual": null
+    },
+    {
+      "nomor_soal": 3,
+      "menguji_variasi_ke": [
+        3,
+        5
+      ],
+      "tipe_soal_utbk": "Standard MC (5 Opsi)",
+      "pertanyaan_markdown": "Sebuah koperasi kopi membagi hasil panen biji kopi kering kepada mitra petani dan pengelola dengan rasio $5 : 3$. Pada panen raya bulan ini, total biji kopi yang terkumpul adalah $2,4$ ton. Namun, saat proses penyortiran, jatah bagian mitra petani mengalami penyusutan bobot sebesar $10\\%$, kemudian harga jual per kilogramnya naik $20\\%$ dari harga acuan awal Rp$50.000,00$/kg. Berapa total nilai jual bersih biji kopi milik mitra petani setelah penyortiran?",
+      "opsi_jawaban": [
+        "A. Rp$72.000.000,00$",
+        "B. Rp$75.000.000,00$",
+        "C. Rp$81.000.000,00$",
+        "D. Rp$82.500.000,00$",
+        "E. Rp$90.000.000,00$"
+      ],
+      "kunci_jawaban": "C",
+      "bedah_cepat_markdown": "Ubah satuannya ke kilogram dulu agar rapi: $2,4\\text{ ton} = 2.400\\text{ kg}$.\n\n1. **Hitung jatah awal mitra petani:** Dengan rasio $5 : 3$ (total $8$ bagian), jatah petani adalah $\\frac{5}{8} \\times 2.400 = 1.500\\text{ kg}$. Jika dijual dengan harga awal Rp$50.000$/kg, nilainya Rp$75.000.000,00$.\n2. **Kalikan efek persen bertingkat:** Bobot susut $10\\%$ (pengali $0,9$) dan harga naik $20\\%$ (pengali $1,2$). Pengali bersihnya adalah $0,9 \\times 1,2 = 1,08$, alias naik bersih $8\\%$ (hati-hati jebakan opsi **D** yang menjumlahkan $-10\\% + 20\\% = +10\\%$, atau **E** yang lupa menghitung susutnya).\n3. **Hitung nilai jual akhir:** $1,08 \\times \\text{Rp}75.000.000,00 = \\text{Rp}75.000.000,00 + \\text{Rp}6.000.000,00 = \\text{Rp}81.000.000,00$.\n\nJadi, total nilai jual bersihnya adalah **Rp$81.000.000,00$** (**C**).",
+      "visual": null
+    }
+  ]
+}

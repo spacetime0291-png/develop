@@ -1,0 +1,295 @@
+{
+  "kode_subbab": "pu-02-02",
+  "subtes": "PU",
+  "bab": "Bab 2: Penalaran Deduktif",
+  "judul_subbab": "Ekuivalensi & Negasi Pernyataan",
+  "klasifikasi_materi": "INTI",
+  "zona_1_peta_taktis": {
+    "estimasi_menit_baca": 11,
+    "frekuensi_utbk": "Sangat Tinggi",
+    "exam_hook": {
+      "pertanyaan_pemantik": "Toko daring menulis aturan: \"Jika pelanggan memesan sebelum pukul 14.00, paket dikirim hari yang sama.\"\n\nApakah kalimat \"Jika pelanggan tidak memesan sebelum pukul 14.00, paket tidak dikirim hari yang sama\" memiliki makna yang pasti setara?",
+      "opsi_cepat": [
+        "A. Ya, pasti setara",
+        "B. Tidak setara"
+      ],
+      "jawaban_benar_index": 1,
+      "penjelasan_kilat": "**B.** Memasang kata *tidak* tanpa membalik posisi (invers) tidak setara—toko tetap boleh mengirim hari yang sama meski pesanan lewat pukul 14.00. Kalimat yang pasti setara harus **dibalik sekaligus diingkari** (kontraposisi): *\"Jika paket tidak dikirim hari yang sama, pelanggan tidak memesan sebelum pukul 14.00.\"*"
+    },
+    "tabel_garis_besar": {
+      "judul": "Gambaran Garis Besar",
+      "catatan_atas_markdown": "Penanda singkat: `[P]` = syarat awal, `[Q]` = akibat, `¬` = tidak/ingkaran, `∧` = dan, `∨` = atau, `→` = jika ... maka, `↔` = jika dan hanya jika, `≡` = setara.",
+      "label_kolom": {
+        "kolom_1": "Pola & Contoh",
+        "kolom_2": "Cara Baca",
+        "kolom_3": "Jebakan / Salahnya"
+      },
+      "baris": [
+        {
+          "nama_pola": "Kontraposisi",
+          "simbol": "P → Q ≡ ¬Q → ¬P",
+          "contoh": "\"Jika hujan [P], jalan basah [Q]\" ≡ \"Jika jalan tidak basah [¬Q], tidak hujan [¬P].\"",
+          "cara_baca": "Balik posisi, lalu ingkari keduanya.",
+          "aturan_salah": "Hanya dibalik (konvers) atau hanya diingkari (invers).",
+          "contoh_salah": "\"Jika tidak hujan, jalan tidak basah.\""
+        },
+        {
+          "nama_pola": "Ubah Syarat ke \"Atau\"",
+          "simbol": "P → Q ≡ ¬P ∨ Q",
+          "contoh": "\"Jika hujan [P], jalan basah [Q]\" ≡ \"Tidak hujan [¬P] atau jalan basah [Q].\"",
+          "cara_baca": "Ingkari syarat depan, ganti panah jadi *atau*, belakang tetap.",
+          "aturan_salah": "Lupa mengingkari syarat depan atau memakai *dan*.",
+          "contoh_salah": "\"Hujan atau jalan basah.\""
+        },
+        {
+          "nama_pola": "Bantahan Syarat",
+          "simbol": "¬(P → Q) ≡ P ∧ ¬Q",
+          "contoh": "\"Jika hujan [P], jalan basah [Q]\" dibantah oleh \"Hujan [P], tetapi jalan tidak basah [¬Q].\"",
+          "cara_baca": "Syarat terjadi, akibat gagal (tanpa kata *jika*).",
+          "aturan_salah": "Masih memakai kata *jika* (bukan fakta kejadian).",
+          "contoh_salah": "\"Jika hujan, jalan tidak basah.\""
+        },
+        {
+          "nama_pola": "Ingkaran \"Dan\"",
+          "simbol": "¬(P ∧ Q) ≡ ¬P ∨ ¬Q",
+          "contoh": "Ingkaran \"Hadir [P] dan kumpul tugas [Q]\" → \"Tidak hadir [¬P] atau tidak kumpul tugas [¬Q].\"",
+          "cara_baca": "Ingkari keduanya, ubah *dan* jadi *atau*.",
+          "aturan_salah": "Membiarkan kata *dan* tetap utuh.",
+          "contoh_salah": "\"Tidak hadir dan tidak kumpul tugas.\""
+        },
+        {
+          "nama_pola": "Ingkaran \"Atau\"",
+          "simbol": "¬(P ∨ Q) ≡ ¬P ∧ ¬Q",
+          "contoh": "Ingkaran \"Bayar tunai [P] atau QRIS [Q]\" → \"Tidak bayar tunai [¬P] dan tidak pakai QRIS [¬Q].\"",
+          "cara_baca": "Ingkari keduanya, ubah *atau* jadi *dan*.",
+          "aturan_salah": "Membiarkan kata *atau* tetap utuh.",
+          "contoh_salah": "\"Tidak bayar tunai atau tidak pakai QRIS.\""
+        },
+        {
+          "nama_pola": "Bantahan Dua Arah",
+          "simbol": "¬(P ↔ Q) ≡ (P ∧ ¬Q) ∨ (¬P ∧ Q)",
+          "contoh": "Bantahan \"Aktif [P] jika dan hanya jika bayar [Q]\" → \"(Aktif tapi belum bayar) atau (nonaktif padahal sudah bayar).\"",
+          "cara_baca": "Kedua sisi tidak kompak (satu terjadi, satunya gagal).",
+          "aturan_salah": "Mengingkari kedua sisi sekaligus (itu justru setara).",
+          "contoh_salah": "\"Tidak aktif jika dan hanya jika belum bayar.\""
+        }
+      ],
+      "catatan_bawah_markdown": "**Batas Angka di Titik Negasi:**\n- Ingkaran **minimal 75 (`≥ 75`)** adalah **kurang dari 75 (`< 75`)** — angka 75 keluar.\n- Ingkaran **melampaui 75 (`> 75`)** adalah **tidak lebih dari 75 (`≤ 75`)** — angka 75 masuk."
+    },
+    "konsep_inti_markdown": "### Gambaran Garis Besar\n\n| Pola & Contoh | Cara Baca | Jebakan / Salahnya |\n| --- | --- | --- |\n| **Kontraposisi (`P → Q ≡ ¬Q → ¬P`)** — \"Jika hujan [P], jalan basah [Q]\" ≡ \"Jika jalan tidak basah [¬Q], tidak hujan [¬P].\" | Balik posisi, lalu ingkari keduanya. | Hanya dibalik atau hanya diingkari. Salah: \"Jika tidak hujan, jalan tidak basah.\" |\n| **Ubah Syarat ke \"Atau\" (`P → Q ≡ ¬P ∨ Q`)** — \"Jika hujan [P], jalan basah [Q]\" ≡ \"Tidak hujan [¬P] atau jalan basah [Q].\" | Ingkari syarat depan, ganti panah jadi *atau*, belakang tetap. | Lupa mengingkari syarat depan. Salah: \"Hujan atau jalan basah.\" |\n| **Bantahan Syarat (`¬(P → Q) ≡ P ∧ ¬Q`)** — \"Jika hujan [P], jalan basah [Q]\" dibantah oleh \"Hujan [P], tetapi jalan tidak basah [¬Q].\" | Syarat terjadi, akibat gagal (tanpa kata *jika*). | Masih memakai kata *jika*. Salah: \"Jika hujan, jalan tidak basah.\" |\n| **Ingkaran \"Dan\" (`¬(P ∧ Q) ≡ ¬P ∨ ¬Q`)** — Ingkaran \"Hadir [P] dan kumpul tugas [Q]\" → \"Tidak hadir [¬P] atau tidak kumpul tugas [¬Q].\" | Ingkari keduanya, ubah *dan* jadi *atau*. | Membiarkan kata *dan* utuh. Salah: \"Tidak hadir dan tidak kumpul tugas.\" |\n| **Ingkaran \"Atau\" (`¬(P ∨ Q) ≡ ¬P ∧ ¬Q`)** — Ingkaran \"Bayar tunai [P] atau QRIS [Q]\" → \"Tidak bayar tunai [¬P] dan tidak pakai QRIS [¬Q].\" | Ingkari keduanya, ubah *atau* jadi *dan*. | Membiarkan kata *atau* utuh. Salah: \"Tidak bayar tunai atau tidak pakai QRIS.\" |\n| **Bantahan Dua Arah (`¬(P ↔ Q) ≡ (P ∧ ¬Q) ∨ (¬P ∧ Q)`)** — Bantahan \"Aktif [P] jika dan hanya jika bayar [Q]\" → \"(Aktif tapi belum bayar) atau (nonaktif padahal sudah bayar).\" | Kedua sisi tidak kompak. | Mengingkari keduanya sekaligus. Salah: \"Tidak aktif jika dan hanya jika belum bayar.\" |",
+    "radar_jebakan_utbk": [
+      "Menukar **kontraposisi** (`¬Q → ¬P`) dengan **konvers** (`Q → P`) atau **invers** (`¬P → ¬Q`).",
+      "Lupa membalik kata hubung **`dan` ↔ `atau`** saat mengingkari kalimat majemuk atau salah menggeser titik batas angka (`≥` ↔ `<`, `>` ↔ `≤`)."
+    ]
+  },
+  "zona_2_variasi_inti": [
+    {
+      "nomor_variasi": 1,
+      "nama_variasi": "Kalimat Setara Dibalik & Diingkari (Kontraposisi)",
+      "kategori_variasi": "Bagian 1 • Umum",
+      "stimulus_mini": "Sebuah kajian lingkungan menyatakan: \"Jika kerapatan sabuk mangrove terjaga minimal 70%, laju abrasi pantai dapat ditekan di bawah 1 meter per tahun.\"\n\n**Pertanyaan:** Pernyataan manakah yang memiliki makna setara dengan kajian tersebut?",
+      "tebak_cepat": {
+        "opsi": [
+          "A. Jika abrasi ditekan di bawah 1 m/tahun, mangrove minimal 70%.",
+          "B. Jika mangrove kurang dari 70%, abrasi minimal 1 m/tahun.",
+          "C. Jika abrasi minimal 1 m/tahun, mangrove kurang dari 70%."
+        ],
+        "jawaban_benar_index": 2
+      },
+      "bedah_pola_markdown": "**Pembahasan:** *Jika laju abrasi pantai tidak dapat ditekan di bawah 1 meter per tahun (minimal 1 meter per tahun), kerapatan sabuk mangrove kurang dari 70%.* Balik letak sebab dan akibat, lalu ingkari keduanya—ingkaran dari minimal 70% (`≥ 70%`) adalah kurang dari 70% (`< 70%`).",
+      "kunci_pembeda": "**Jebakan:** Memilih konvers (\"jika abrasi ditekan, mangrove terjaga\") atau invers (\"jika mangrove kurang dari 70%, abrasi tidak dapat ditekan\")."
+    },
+    {
+      "nomor_variasi": 2,
+      "nama_variasi": "Ubah \"Jika–Maka\" Menjadi Kalimat \"Atau\"",
+      "kategori_variasi": "Bagian 1 • Umum",
+      "stimulus_mini": "Regulasi ekspor menetapkan: \"Jika koperasi ingin memasarkan kopi ke Uni Eropa, koperasi wajib menyertakan sertifikat geolokasi kebun.\"\n\n**Pertanyaan:** Bentuk pernyataan *atau* manakah yang memiliki nilai kebenaran sama dengan regulasi tersebut?",
+      "tebak_cepat": {
+        "opsi": [
+          "A. Koperasi ingin ekspor ke Uni Eropa atau wajib menyertakan sertifikat.",
+          "B. Koperasi tidak ingin ekspor ke Uni Eropa atau wajib menyertakan sertifikat.",
+          "C. Koperasi tidak ingin ekspor ke Uni Eropa dan tidak wajib menyertakan sertifikat."
+        ],
+        "jawaban_benar_index": 1
+      },
+      "bedah_pola_markdown": "**Pembahasan:** *Koperasi tidak ingin memasarkan kopi ke Uni Eropa, atau koperasi wajib menyertakan sertifikat geolokasi kebun.* Ingkari bagian depan (`¬P`), ubah panah menjadi **atau** (`∨`), dan biarkan bagian belakang (`Q`) tetap utuh. Arah baliknya juga berlaku: kalimat `A atau B` setara dengan `Jika tidak A, maka B`.",
+      "kunci_pembeda": "**Jebakan:** Mempertahankan bagian depan tanpa kata *tidak* (\"ingin memasarkan atau wajib sertifikat\"), atau mengganti *atau* menjadi *dan*."
+    },
+    {
+      "nomor_variasi": 3,
+      "nama_variasi": "Cara Membantah Kalimat \"Jika–Maka\"",
+      "kategori_variasi": "Bagian 1 • Umum",
+      "stimulus_mini": "Sebuah iklan menulis: \"Jika seseorang mengonsumsi suplemen X dua kali sehari selama sebulan, kadar kolesterolnya pasti turun.\"\n\n**Pertanyaan:** Temuan nyata manakah yang mematahkan klaim iklan tersebut?",
+      "tebak_cepat": {
+        "opsi": [
+          "A. Seseorang mengonsumsi rutin sebulan, tetapi kolesterolnya tidak turun.",
+          "B. Jika seseorang mengonsumsi rutin sebulan, kolesterolnya tidak turun.",
+          "C. Seseorang tidak mengonsumsi suplemen X, dan kolesterolnya tidak turun."
+        ],
+        "jawaban_benar_index": 0
+      },
+      "bedah_pola_markdown": "**Pembahasan:** *Seseorang mengonsumsi suplemen X dua kali sehari selama sebulan, tetapi kadar kolesterolnya tidak turun.* Kata *tetapi*, *meskipun*, atau *padahal* berfungsi sama seperti **dan** (`∧`). Syarat terpenuhi tetapi akibat gagal adalah satu-satunya bukti penyangkal aturan satu arah.",
+      "kunci_pembeda": "**Jebakan:** Memilih kondisi \"tidak mengonsumsi dan tidak turun\" (tidak membantah iklan), atau menambahkan kata *jika* lagi."
+    },
+    {
+      "nomor_variasi": 4,
+      "nama_variasi": "Ingkaran Kalimat \"Dan\" & Batas Angka",
+      "kategori_variasi": "Bagian 1 • Umum",
+      "stimulus_mini": "Suatu ruang laboratorium dinyatakan memenuhi standar keamanan jika teknisi mengenakan sarung tangan tahan kimia dan suhu ruang tidak lebih dari 25°C.\n\n**Pertanyaan:** Kondisi manakah yang merupakan ingkaran dari syarat standar keamanan tersebut?",
+      "tebak_cepat": {
+        "opsi": [
+          "A. Tidak memakai sarung tangan dan suhu ruang lebih dari 25°C.",
+          "B. Tidak memakai sarung tangan atau suhu ruang lebih dari 25°C.",
+          "C. Tidak memakai sarung tangan atau suhu ruang kurang dari 25°C."
+        ],
+        "jawaban_benar_index": 1
+      },
+      "bedah_pola_markdown": "**Pembahasan:** *Teknisi tidak mengenakan sarung tangan tahan kimia, atau suhu ruang lebih dari 25°C.* Saat mengingkari **dan**, kata hubung berubah menjadi **atau**—cukup satu syarat gagal, standar sudah tidak terpenuhi. Selain itu, ingkaran dari *tidak lebih dari 25°C* (`≤ 25`) adalah *lebih dari 25°C* (`> 25`); angka 25 tidak ikut masuk ke ingkarannya.",
+      "kunci_pembeda": "**Jebakan:** Membiarkan kata *dan* tetap utuh (seolah kedua kondisi harus salah bersamaan), atau mengubah `≤ 25` menjadi `< 25`."
+    },
+    {
+      "nomor_variasi": 5,
+      "nama_variasi": "Ingkaran Kalimat \"Atau\" & Ingkaran Ganda",
+      "kategori_variasi": "Bagian 1 • Umum",
+      "stimulus_mini": "Loket stasiun menerima pembayaran tiket apabila penumpang membawa kartu uang elektronik atau memiliki saldo dompet digital aktif.\n\n**Pertanyaan:** Dalam kondisi apa syarat pembayaran tersebut gagal total (ingkaran syarat)?",
+      "tebak_cepat": {
+        "opsi": [
+          "A. Tidak membawa kartu atau tidak memiliki saldo dompet digital.",
+          "B. Membawa kartu, tetapi tidak memiliki saldo dompet digital.",
+          "C. Tidak membawa kartu dan tidak memiliki saldo dompet digital."
+        ],
+        "jawaban_benar_index": 2
+      },
+      "bedah_pola_markdown": "**Pembahasan:** *Penumpang tidak membawa kartu uang elektronik dan tidak memiliki saldo dompet digital aktif.* Saat mengingkari **atau**, kedua bagian harus diingkari dan kata hubung berubah menjadi **dan**.\n\n*Catatan ingkaran ganda:* Bila muncul dua kata ingkaran sekaligus seperti \"tidak benar bahwa loket tidak buka\", keduanya saling meniadakan sehingga artinya menjadi \"loket buka\" (`¬(¬P) ≡ P`).",
+      "kunci_pembeda": "**Jebakan:** Membiarkan kata *atau* tetap utuh, padahal gagal pada satu opsi saja belum menggagalkan pilihan terbuka *atau*."
+    },
+    {
+      "nomor_variasi": 6,
+      "nama_variasi": "Kalimat Setara untuk \"Hanya Jika\" & \"Tanpa\"",
+      "kategori_variasi": "Bagian 2 • Sulit",
+      "stimulus_mini": "Aturan beasiswa menyatakan: \"Mahasiswa diterima magang riset hanya jika skor kemampuan bahasa Inggrisnya minimal 550\" (bentuk lain yang sama artinya: \"Tanpa skor bahasa Inggris minimal 550, mahasiswa tidak mungkin diterima magang riset\").\n\n**Pertanyaan:** Pernyataan *jika–maka* manakah yang setara dengan aturan tersebut?",
+      "tebak_cepat": {
+        "opsi": [
+          "A. Jika skor kurang dari 550, mahasiswa tidak diterima magang riset.",
+          "B. Jika skor minimal 550, mahasiswa pasti diterima magang riset.",
+          "C. Jika mahasiswa tidak diterima magang riset, skornya kurang dari 550."
+        ],
+        "jawaban_benar_index": 0
+      },
+      "bedah_pola_markdown": "**Pembahasan:** *Jika skor bahasa Inggris mahasiswa kurang dari 550, ia pasti tidak diterima magang riset.* Pola *P hanya jika Q* dan *tanpa Q, tidak mungkin P* sama-sama berarti `P → Q` (`Diterima → Skor ≥ 550`). Setelah dibalik dan diingkari (`¬Q → ¬P`), hasilnya menjadi: `Skor < 550 → Tidak diterima`.",
+      "kunci_pembeda": "**Jebakan:** Mengira *hanya jika* berarti \"jika skor ≥ 550, pasti diterima\", sehingga saat dibalik arahnya ikut keliru."
+    },
+    {
+      "nomor_variasi": 7,
+      "nama_variasi": "Kalimat Setara & Bantahan Pola \"Kecuali\"",
+      "kategori_variasi": "Bagian 2 • Sulit",
+      "stimulus_mini": "Peraturan perpustakaan berbunyi: \"Ruang koleksi langka dikunci, kecuali kepala pustakawan berada di tempat.\"\n\n**Pertanyaan:** Fakta manakah yang membuktikan peraturan tersebut dilanggar?",
+      "tebak_cepat": {
+        "opsi": [
+          "A. Kepala pustakawan di tempat, tetapi ruang tetap dikunci.",
+          "B. Kepala pustakawan tidak di tempat, tetapi ruang tidak dikunci.",
+          "C. Jika kepala pustakawan tidak di tempat, ruang tidak dikunci."
+        ],
+        "jawaban_benar_index": 1
+      },
+      "bedah_pola_markdown": "**Pembahasan:** Pola *Q, kecuali P* setara dengan `¬P → Q`: *\"Jika kepala pustakawan tidak berada di tempat, ruang koleksi langka dikunci.\"* Karena itu, peraturan dilanggar saat kepala pustakawan **tidak berada di tempat**, tetapi ruang koleksi langka **tidak dikunci (terbuka)** (`¬P ∧ ¬Q`).",
+      "kunci_pembeda": "**Jebakan:** Mengira peraturan dilanggar saat kepala pustakawan berada di tempat tetapi ruangan tetap dikunci (kondisi itu tetap sah)."
+    },
+    {
+      "nomor_variasi": 8,
+      "nama_variasi": "Kontraposisi untuk Syarat Ganda \"Dan\"",
+      "kategori_variasi": "Bagian 2 • Sulit",
+      "stimulus_mini": "Sebuah hipotesis astrobiologi menyatakan: \"Jika sebuah eksoplanet memiliki tekanan atmosfer memadai dan suhu rata-rata di atas titik beku, air cair dapat bertahan stabil di permukaannya.\"\n\n**Pertanyaan:** Jika pada suatu eksoplanet tidak ditemukan air cair stabil, apa simpulan yang pasti setara?",
+      "tebak_cepat": {
+        "opsi": [
+          "A. Tekanan tidak memadai atau suhu tidak di atas titik beku.",
+          "B. Tekanan tidak memadai dan suhu tidak di atas titik beku.",
+          "C. Tekanan memadai, tetapi suhu di bawah titik beku."
+        ],
+        "jawaban_benar_index": 0
+      },
+      "bedah_pola_markdown": "**Pembahasan:** *Eksoplanet tersebut tidak memiliki tekanan atmosfer memadai atau suhu rata-ratanya tidak di atas titik beku (kurang dari atau sama dengan titik beku).* Saat membalik `(A ∧ B) → C`, ingkaran pada sisi `(A ∧ B)` wajib diubah dari **dan** menjadi **atau** (`¬A ∨ ¬B`).",
+      "kunci_pembeda": "**Jebakan:** Membiarkan kata *dan* tetap utuh (`¬A ∧ ¬B`), seolah kedua syarat pasti gagal bersamaan."
+    },
+    {
+      "nomor_variasi": 9,
+      "nama_variasi": "Ingkaran Berlapis (\"Dan\" di Dalam \"Atau\")",
+      "kategori_variasi": "Bagian 2 • Sulit",
+      "stimulus_mini": "Izin masuk ruang tangki kimia diberikan hanya apabila (kadar oksigen aman dan ventilasi aktif) atau teknisi mengenakan alat bantu pernapasan.\n\n**Pertanyaan:** Dalam kondisi apa izin masuk pasti tidak diberikan?",
+      "tebak_cepat": {
+        "opsi": [
+          "A. (Oksigen tidak aman dan ventilasi mati) dan tanpa alat bantu.",
+          "B. (Oksigen tidak aman atau ventilasi mati) atau tanpa alat bantu.",
+          "C. (Oksigen tidak aman atau ventilasi mati) dan tanpa alat bantu."
+        ],
+        "jawaban_benar_index": 2
+      },
+      "bedah_pola_markdown": "**Pembahasan:** *(Kadar oksigen tidak aman atau ventilasi tidak aktif) dan teknisi tidak mengenakan alat bantu pernapasan.* Karena memakai syarat wajib *hanya apabila* (`Izin → ((O ∧ V) ∨ S)`), gagalnya seluruh syarat wajib memastikan izin tidak diberikan. Pecah ingkarannya dari luar ke dalam: **atau** utama berubah menjadi **dan**, sedangkan **dan** di dalam kurung berubah menjadi **atau**.",
+      "kunci_pembeda": "**Jebakan:** Mengubah semua kata hubung menjadi seragam (*dan* semua atau *atau* semua), atau menyamakan *hanya apabila* dengan *apabila* satu arah."
+    },
+    {
+      "nomor_variasi": 10,
+      "nama_variasi": "Cara Membantah Syarat Dua Arah (Jika dan Hanya Jika)",
+      "kategori_variasi": "Bagian 2 • Sulit",
+      "stimulus_mini": "Sistem gerbang parkir menetapkan: \"Palang pintu terbuka jika dan hanya jika tiket telah dipindai.\"\n\n**Pertanyaan:** Kondisi lengkap manakah yang membuktikan sistem gerbang parkir melanggar aturan?",
+      "tebak_cepat": {
+        "opsi": [
+          "A. Palang tertutup jika dan hanya jika tiket belum dipindai.",
+          "B. (Palang terbuka dan tiket belum dipindai) atau (palang tertutup dan tiket sudah dipindai).",
+          "C. Palang terbuka dan tiket belum dipindai saja."
+        ],
+        "jawaban_benar_index": 1
+      },
+      "bedah_pola_markdown": "**Pembahasan:** *(Palang pintu terbuka dan tiket belum dipindai) atau (palang pintu tertutup dan tiket telah dipindai).* Pelanggaran syarat dua arah terjadi kapan saja kedua sisi tidak kompak (`P ∧ ¬Q` atau `¬P ∧ Q`).",
+      "kunci_pembeda": "**Jebakan:** Hanya menyebut satu kasus pelanggaran (palang terbuka tanpa pindai) dan melupakan kebalikannya, atau mengingkari keduanya sekaligus (`¬P ↔ ¬Q`) yang justru setara."
+    }
+  ],
+  "ringkasan_kontras_cepat_markdown": "1. **Beda setara, bantahan, dan jebakan pada kalimat `\"Jika hujan, jalan basah\"`:**\n   - **Setara (Kontraposisi):** `\"Jika jalan tidak basah, tidak hujan\"` (dibalik + diingkari keduanya).\n   - **Setara (Bentuk `Atau`):** `\"Tidak hujan atau jalan basah\"` (ingkari syarat depan + ubah jadi `atau`).\n   - **Bantahan / Negasi:** `\"Hujan, tetapi jalan tidak basah\"` (syarat terjadi, akibat gagal — tanpa kata `jika`).\n   - **Jebakan Salah (Konvers / Invers):** `\"Jika jalan basah, hujan\"` atau `\"Jika tidak hujan, jalan tidak basah\"` → Keduanya **tidak setara**.\n\n2. **Beda ingkaran `\"Dan\"` vs. ingkaran `\"Atau\"` (kata hubung wajib dibalik):**\n   - **Ingkaran `\"Dan\"` (`A ∧ B`):** Jadi `\"Tidak A atau tidak B\"` (cukup satu gagal sudah mematahkan).\n   - **Ingkaran `\"Atau\"` (`A ∨ B`):** Jadi `\"Tidak A dan tidak B\"` (keduanya harus gagal bersamaan).\n\n3. **Ingkaran titik batas angka & syarat dua arah:**\n   - **Tanda sama dengan ikut berpindah:** Ingkaran `≥ 75` adalah `< 75` (75 keluar); ingkaran `> 75` adalah `≤ 75` (75 masuk).\n   - **Bantahan `\"Jika dan hanya jika\"`:** Terjadi saat kedua sisi tidak kompak (`P ∧ ¬Q` atau `¬P ∧ Q`); mengingkari keduanya sekaligus (`¬P ↔ ¬Q`) justru **setara**, bukan membantah.",
+  "zona_3_uji_pemahaman": [
+    {
+      "nomor_soal": 1,
+      "menguji_variasi_ke": [1, 4, 6, 7],
+      "tipe_soal_utbk": "PG 5 Opsi",
+      "pertanyaan_markdown": "Regulasi taman nasional menetapkan bahwa pendaki dilarang membuka tenda di zona puncak, kecuali memiliki izin khusus dari balai taman dan membawa perlengkapan keselamatan lengkap. Sementara itu, tim SAR menyatakan bahwa jalur evakuasi barat baru ditutup jika kecepatan angin melampaui 40 km/jam.\n\n**Manakah pernyataan berikut yang memiliki makna sama dengan kedua ketentuan di atas?**",
+      "opsi_jawaban": [
+        "A. Jika pendaki tidak memiliki izin khusus atau tidak membawa perlengkapan keselamatan lengkap, ia dilarang membuka tenda di zona puncak; selain itu, jika jalur evakuasi barat tidak ditutup, kecepatan angin tidak melebihi 40 km/jam.",
+        "B. Jika pendaki memiliki izin khusus dan membawa perlengkapan keselamatan lengkap, ia pasti diizinkan membuka tenda di zona puncak; selain itu, jika kecepatan angin kurang dari 40 km/jam, jalur evakuasi barat tidak ditutup.",
+        "C. Jika pendaki tidak memiliki izin khusus atau tidak membawa perlengkapan keselamatan lengkap, ia dilarang membuka tenda di zona puncak; selain itu, jika kecepatan angin tidak melebihi 40 km/jam, jalur evakuasi barat tidak ditutup.",
+        "D. Jika pendaki tidak memiliki izin khusus dan tidak membawa perlengkapan keselamatan lengkap, ia dilarang membuka tenda di zona puncak; selain itu, jika kecepatan angin kurang dari 40 km/jam, jalur evakuasi barat tidak ditutup.",
+        "E. Jika pendaki tidak memiliki izin khusus atau tidak membawa perlengkapan keselamatan lengkap, ia dilarang membuka tenda di zona puncak; selain itu, jika kecepatan angin melampaui 40 km/jam, jalur evakuasi barat pasti ditutup."
+      ],
+      "kunci_jawaban": "C",
+      "bedah_cepat_markdown": "**Pembahasan (*Kecuali* Larangan + Ingkaran *Dan* + Syarat Wajib *Baru ... Jika* + Kontraposisi + Batas Angka):**\nKalimat pertama berpola *Dilarang, kecuali* (`I ∧ L`), yang setara dengan `¬(I ∧ L) → Dilarang`. Dengan ingkaran *dan*, bentuknya menjadi `(¬I ∨ ¬L) → Dilarang` (\"tidak memiliki izin khusus atau tidak membawa perlengkapan keselamatan lengkap → dilarang\"). Kalimat kedua berpola syarat wajib `Tutup → Angin > 40`; kontraposisinya (`¬Q → ¬P`) adalah `Angin ≤ 40 → Tidak ditutup` (\"jika kecepatan angin tidak melebihi 40 km/jam, jalur evakuasi barat tidak ditutup\").\n\n- **Opsi A salah** karena kalimat keduanya merupakan invers (`¬P → ¬Q`: *Tidak ditutup → Angin ≤ 40*), bukan kontraposisi—jalur tidak ditutup tidak otomatis memastikan angin `≤ 40 km/jam`.\n- **Opsi B salah** karena lolos dari syarat *kecuali* belum tentu menjamin izin membuka tenda, serta mempersempit batas `≤ 40` menjadi `< 40` (melewatkan kondisi tepat 40 km/jam).\n- **Opsi D salah** karena gagal mengubah kata hubung *dan* menjadi *atau* saat mengingkari syarat pengecualian.\n- **Opsi E salah** karena membentuk konvers (`Angin > 40 → Ditutup`) yang tidak setara dengan syarat wajib `Ditutup → Angin > 40`."
+    },
+    {
+      "nomor_soal": 2,
+      "menguji_variasi_ke": [3],
+      "tipe_soal_utbk": "PG 5 Opsi",
+      "pertanyaan_markdown": "Sebuah perguruan tinggi memberlakukan aturan perpanjangan beasiswa lanjutan: \"Beasiswa penuh mahasiswa diperpanjang apabila ia meraih IPS minimal 3,50 serta menyelesaikan tidak kurang dari 20 SKS tanpa nilai D atau E.\"\n\nSeorang auditor akademik hendak membuktikan bahwa pihak kampus melanggar aturan tersebut dalam suatu kasus evaluasi beasiswa. **Temuan fakta manakah yang pasti mematahkan kepatuhan terhadap aturan tersebut?**",
+      "opsi_jawaban": [
+        "A. Mahasiswa meraih IPS 3,45 dan menyelesaikan 20 SKS tanpa nilai D atau E, dan beasiswanya tidak diperpanjang.",
+        "B. Mahasiswa meraih IPS 3,50 dan menyelesaikan 20 SKS dengan satu nilai D, tetapi beasiswanya tetap diperpanjang.",
+        "C. Mahasiswa meraih IPS 3,70 dan menyelesaikan 24 SKS tanpa nilai D atau E, dan beasiswanya diperpanjang.",
+        "D. Mahasiswa meraih IPS 3,50 dan menyelesaikan 20 SKS tanpa nilai D atau E, tetapi perpanjangan beasiswanya ditolak kampus.",
+        "E. Mahasiswa meraih IPS 3,20 dan menyelesaikan 20 SKS tanpa nilai D atau E, tetapi beasiswanya tetap diperpanjang lewat jalur khusus."
+      ],
+      "kunci_jawaban": "D",
+      "bedah_cepat_markdown": "**Pembahasan (Bantahan Implikasi `P ∧ ¬Q` + Syarat Cukup Terbalik *Apabila* + Batas Angka Tepat):**\nAturan di atas berpola syarat cukup terbalik: `(IPS ≥ 3,50 ∧ SKS ≥ 20 ∧ Tanpa D/E) → Diperpanjang`. Bukti pelanggaran aturan satu arah `P → Q` hanya satu: seluruh syarat `P` terpenuhi, tetapi akibat `Q` gagal (`P ∧ ¬Q`). Pada opsi D, IPS 3,50 memenuhi minimal 3,50 dan 20 SKS memenuhi tidak kurang dari 20, tanpa nilai D atau E—seluruh syarat `P` lengkap, namun perpanjangan beasiswanya ditolak kampus.\n\n- **Opsi A salah** karena syarat IPS gagal (`3,45 < 3,50`), sehingga tidak memperpanjang beasiswa tidak melanggar aturan.\n- **Opsi B salah** karena ada satu nilai D sehingga syarat `P` tidak terpenuhi; pada aturan satu arah *apabila*, tetap memperpanjang beasiswa saat syarat gagal tidak melanggar ketentuan.\n- **Opsi C salah** karena syarat dan akibat sama-sama terpenuhi, yang justru mematuhi aturan.\n- **Opsi E salah** karena syarat `P` gagal (IPS 3,20); pada aturan satu arah, memberi perpanjangan lewat jalur khusus tidak melanggar ketentuan tersebut."
+    },
+    {
+      "nomor_soal": 3,
+      "menguji_variasi_ke": [4, 5, 9, 10],
+      "tipe_soal_utbk": "PG 5 Opsi",
+      "pertanyaan_markdown": "Di sebuah fasilitas pengolahan air, alarm darurat berbunyi jika dan hanya jika (kekeruhan air melebihi 5 NTU dan kadar klorin kurang dari 0,5 mg/L) atau tekanan pipa utama turun di bawah 2 bar.\n\nTeknisi ingin mencatat kondisi lengkap ketika alarm darurat pasti tidak berbunyi sesuai ketentuan fasilitas tersebut. **Kondisi manakah yang pasti sesuai dengan keadaan alarm darurat tidak berbunyi?**",
+      "opsi_jawaban": [
+        "A. (Kekeruhan air tidak melebihi 5 NTU atau kadar klorin minimal 0,5 mg/L) dan tekanan pipa utama minimal 2 bar.",
+        "B. (Kekeruhan air kurang dari 5 NTU atau kadar klorin lebih dari 0,5 mg/L) dan tekanan pipa utama lebih dari 2 bar.",
+        "C. (Kekeruhan air tidak melebihi 5 NTU dan kadar klorin minimal 0,5 mg/L) dan tekanan pipa utama minimal 2 bar.",
+        "D. (Kekeruhan air tidak melebihi 5 NTU atau kadar klorin minimal 0,5 mg/L) atau tekanan pipa utama minimal 2 bar.",
+        "E. (Kekeruhan air melebihi 5 NTU atau kadar klorin minimal 0,5 mg/L) dan tekanan pipa utama minimal 2 bar."
+      ],
+      "kunci_jawaban": "A",
+      "bedah_cepat_markdown": "**Pembahasan (Syarat Dua Arah + Ingkaran Berlapis + Batas Angka Tepat):**\nKarena aturannya *jika dan hanya jika*, kondisi `¬Alarm` setara langsung dengan ingkaran sisi syarat: `¬[(Kekeruhan > 5 ∧ Klorin < 0,5) ∨ Tekanan < 2]`. Pecah secara bertahap dari luar ke dalam:\n1. Ubah **atau** utama menjadi **dan**: `¬(Kekeruhan > 5 ∧ Klorin < 0,5) ∧ ¬(Tekanan < 2)`.\n2. Ubah **dan** di dalam kurung menjadi **atau** serta balik tiap batas angkanya secara tepat: `(Kekeruhan ≤ 5 ∨ Klorin ≥ 0,5) ∧ Tekanan ≥ 2`.\n\nHasilnya: *(kekeruhan air tidak melebihi 5 NTU atau kadar klorin minimal 0,5 mg/L) dan tekanan pipa utama minimal 2 bar.*\n\n- **Opsi B salah** karena menggeser ketiga batas angka tepat (`≤ 5` menjadi `< 5`, `≥ 0,5` menjadi `> 0,5`, dan `≥ 2` menjadi `> 2`).\n- **Opsi C salah** karena gagal mengubah kata *dan* di dalam kurung menjadi *atau*.\n- **Opsi D salah** karena gagal mengubah kata *atau* utama menjadi *dan*.\n- **Opsi E salah** karena lupa mengingkari pernyataan pertama (kekeruhan air melebihi 5 NTU)."
+    }
+  ]
+}

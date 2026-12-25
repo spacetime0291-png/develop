@@ -1,0 +1,241 @@
+{
+  "kode_subbab": "pm-01-04",
+  "subtes": "Subtes 7: Penalaran Matematika (PM)",
+  "bab": "Bab 1: Aritmetika Sosial dan Keuangan",
+  "judul_subbab": "Optimasi Biaya dan Perencanaan Anggaran",
+  "klasifikasi_materi": "INTI",
+  "indikator_klasifikasi_web": "Inti (Prioritas Utama UTBK)",
+  "zona_1_peta_taktis": {
+    "estimasi_menit_baca": 7,
+    "frekuensi_utbk": "Sangat Tinggi",
+    "exam_hook": {
+      "pertanyaan_pemantik": "Panitia butuh 66 kursi dengan pilihan sewa Minibus A (12 kursi, Rp1,35 juta) dan Minibus B (18 kursi, Rp1,9 juta). Jika memilih 4 Minibus B karena tarif per kursinya lebih murah, apakah biayanya sudah paling hemat?",
+      "opsi_cepat": [
+        "Ya, karena tarif per kursi Minibus B paling murah",
+        "Belum tentu, campuran 3 Minibus B dan 1 Minibus A lebih murah"
+      ],
+      "jawaban_benar_index": 1,
+      "penjelasan_kilat": "Tarif satuan termurah sering menyisakan kursi kosong yang tetap harus dibayar. Campuran 3 Minibus B dan 1 Minibus A pas memuat 66 kursi seharga Rp7,05 juta, lebih hemat Rp550 ribu daripada 4 Minibus B (Rp7,6 juta)."
+    },
+    "konsep_inti_markdown": "Soal optimasi biaya di UTBK menguji cara mengambil keputusan paling hemat saat dibatasi kapasitas, aturan tarif, dan pagu dana:\n- **Campuran Paket:** Cari total biaya terkecil $\\sum (n_i \\times P_i)$ asalkan kapasitasnya cukup, yaitu $\\sum (n_i \\times K_i) \\ge K_{\\text{target}}$.\n- **Tarif Berjenjang (Progresif):** Hitung tagihan per lapisan pemakaian dari bawah ke atas, jangan langsung dikali tarif tertinggi.\n- **Batas Anggaran:** Untuk memaksimalkan satu pos fleksibel, tekan semua pos wajib lainnya ke batas minimum.\n- **Sewa vs Beli:** Bandingkan biaya sewa $C_{\\text{sewa}} = v_1 t$ dengan biaya beli bersih $C_{\\text{beli}} = (F - S) + v_2 t$.",
+    "radar_jebakan_utbk": [
+      "Mengalikan seluruh total pemakaian langsung dengan tarif lapisan tertinggi pada soal tarif berjenjang.",
+      "Lupa mengurangi harga beli dengan nilai jual kembali (resale value), atau mengabaikan kursi/kapasitas kosong yang ikut terbayar."
+    ],
+    "stimulus_utama_bersama": "Panitia Ekspedisi Riset & Bakti Sosial Mahasiswa Universitas Nusantara merancang kegiatan lapangan selama 4 hari untuk 66 peserta. Total pagu anggaran operasional yang tersedia adalah Rp30.000.000,00. Berikut rincian biaya dan aturan dari kampus:\n\n1. **Transportasi Rombongan (Paket 4 Hari):**\n   - Minibus Tipe A (kapasitas 12 penumpang): Rp1.350.000,00 per unit.\n   - Minibus Tipe B (kapasitas 18 penumpang): Rp1.900.000,00 per unit.\n\n2. **Tarif Air Bersih Posko (Berjenjang per Total Pemakaian Kegiatan):**\n   - Blok I ($0 - 50\\text{ m}^3$, maksimal $50\\text{ m}^3$ pertama): Rp4.000,00 per $\\text{m}^3$.\n   - Blok II ($51 - 120\\text{ m}^3$, maksimal $70\\text{ m}^3$ berikutnya): Rp6.500,00 per $\\text{m}^3$.\n   - Blok III (di atas $120\\text{ m}^3$): Rp9.000,00 per $\\text{m}^3$.\n   - Biaya beban tetap meteran: Rp50.000,00 (sekali bayar untuk seluruh kegiatan).\n\n3. **Aturan Pembagian Pagu Anggaran (Rp30.000.000,00):**\n   - Pos Konsumsi: minimal $35\\%$ dan maksimal $45\\%$ dari pagu.\n   - Pos Logistik & Kesehatan: minimal $20\\%$ dan maksimal $30\\%$ dari pagu.\n   - Pos Transportasi & Utilitas: sesuai tagihan riil, tetapi maksimal $30\\%$ dari pagu.\n   - Pos Dana Cadangan: minimal $10\\%$ dari pagu.\n\n4. **Pengadaan 1 Unit Drone Pemetaan Lapangan ($t$ Hari):**\n   - **Opsi Sewa:** Rp650.000,00 per hari (sudah termasuk baterai cadangan dan perawatan).\n   - **Opsi Beli:** Harga beli Rp4.200.000,00 ditambah biaya operasional dan asuransi Rp150.000,00 per hari. Setelah kegiatan selesai, drone bisa dijual kembali seharga Rp2.200.000,00.",
+    "visual": null,
+    "detail_materi_lengkap": {
+      "judul_blok": "Katalog Rumus & Strategi Optimasi Biaya dan Perencanaan Anggaran",
+      "subjudul_ringkas": "Ringkasan rumus praktis, contoh hitung cepat, dan jebakan yang paling sering muncul di UTBK-SNBT.",
+      "mode_tampilan": "katalog_rumus_sifat",
+      "label_kolom": {
+        "kolom_1": "Konsep / Rumus & Syarat",
+        "kolom_2": "Contoh Hitung Mini",
+        "kolom_3": "Jebakan / Trik Cepat"
+      },
+      "kelompok": [
+        {
+          "nama_kelompok": "Memilih Campuran Paket Paling Hemat",
+          "ringkasan_kelompok": "Menentukan kombinasi paket termurah agar kuota minimal terpenuhi tanpa banyak sisa terbuang.",
+          "buka_default": true,
+          "butir": [
+            {
+              "judul_poin": "Cek Harga per Satuan (Unit Cost)",
+              "penjelasan_singkat": "Bagi harga paket dengan kapasitasnya, $r_i = \\frac{P_i}{K_i}$, agar kamu tahu paket mana yang paling irit secara satuan.",
+              "contoh_penerapan": "Paket A (10 GB, Rp40.000) biayanya **Rp4.000/GB**, lebih hemat daripada Paket B (6 GB, Rp30.000) yang **Rp5.000/GB**.",
+              "jebakan_atau_catatan": "Paket dengan harga per satuan termurah belum tentu jadi pemenang jika menyisakan banyak kapasitas kosong.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Uji Campuran Paket Bilangan Bulat",
+              "penjelasan_singkat": "Cari jumlah paket $(n_1, n_2)$ berupa bilangan cacah yang meminimalkan $P_1 n_1 + P_2 n_2$ dengan syarat $K_1 n_1 + K_2 n_2 \\ge K_{\\text{target}}$.",
+              "contoh_penerapan": "Butuh 13 kursi; pilihan SUV 5 kursi (Rp200.000) dan sedan 4 kursi (Rp170.000) paling hemat di **1 SUV + 2 sedan = Rp540.000**.",
+              "jebakan_atau_catatan": "Siswa sering langsung ambil 3 SUV (15 kursi = Rp600.000) tanpa mengecek opsi campuran yang pas di 13 kursi.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Bandingkan Paket Besar Tunggal vs Campuran",
+              "penjelasan_singkat": "Bandingkan biaya membulatkan paket besar ke atas, $\\lceil \\frac{K_{\\text{target}}}{K_{\\text{besar}}} \\rceil \\times P_{\\text{besar}}$, dengan campuran paket besar ditambah paket kecil.",
+              "contoh_penerapan": "Butuh 22 porsi katering dengan Paket 10 porsi (Rp180.000) dan Paket 5 porsi (Rp120.000): 2 paket besar + 1 paket kecil (**Rp480.000**) lebih murah daripada 3 paket besar (**Rp540.000**).",
+              "jebakan_atau_catatan": "Jangan malas mengecek apakah menambah 1 paket kecil lebih murah daripada menambah 1 paket besar.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Menghitung Tarif Progresif & Berjenjang",
+          "ringkasan_kelompok": "Memecah pemakaian atau penghasilan ke tiap lapisan tarif secara bertahap.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Pecah Pemakaian per Lapisan (Blok Tarif)",
+              "penjelasan_singkat": "Bagi total pemakaian $Q$ ke tiap lapisan $\\Delta Q_i$, lalu jumlahkan hasilnya: $\\sum (\\Delta Q_i \\times T_i)$.",
+              "contoh_penerapan": "Pakai air $25\\text{ m}^3$: $10\\text{ m}^3$ pertama $\\times$ Rp2.000 + $10\\text{ m}^3$ kedua $\\times$ Rp3.000 + sisa $5\\text{ m}^3 \\times$ Rp5.000 = **Rp75.000**.",
+              "jebakan_atau_catatan": "Jebakan klasik: mengalikan seluruh $25\\text{ m}^3$ langsung dengan tarif tertinggi Rp5.000.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Tarif Parkir dengan Pembulatan Jam ke Atas",
+              "penjelasan_singkat": "Bulatkan total waktu parkir $t$ ke atas dalam satuan jam ($\\lceil t \\rceil$), lalu hitung tarif jam pertama ditambah sisa jam berikutnya.",
+              "contoh_penerapan": "Parkir 3 jam 15 menit dihitung **4 jam**; tarif Rp5.000 (jam pertama) + $3 \\times$ Rp3.000 = **Rp14.000**.",
+              "jebakan_atau_catatan": "Jangan hitung menit sisa secara pecahan; aturan parkir UTBK biasanya membulatkan kelebihan menit jadi 1 jam penuh.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Pajak Progresif Setelah Batas Bebas Pajak",
+              "penjelasan_singkat": "Kurangi dulu penghasilan kotor dengan batas bebas pajak ($\\text{PKP} = Y - \\text{PTKP}$) sebelum dikalikan persen pajak.",
+              "contoh_penerapan": "Penghasilan Rp70 juta, batas bebas pajak Rp54 juta; pajak $5\\%$ hanya dikenakan pada selisihnya, yaitu **Rp16 juta = Rp800.000**.",
+              "jebakan_atau_catatan": "Kesalahan paling sering adalah langsung mengalikan persen pajak dengan penghasilan Rp70 juta.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Mengatur Anggaran dengan Batas Pos",
+          "ringkasan_kelompok": "Membagi dana terbatas agar semua syarat minimum dan maksimum tiap pos terpenuhi.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Trik Kunci Pos Lain di Batas Minimum",
+              "penjelasan_singkat": "Agar dana untuk pos target $X$ maksimal, tekan semua pos wajib lain ke batas minimumnya: $X_{\\text{maks}} = B_{\\text{total}} - \\sum M_{\\text{min}, i}$.",
+              "contoh_penerapan": "Dana Rp10 juta, wajib konsumsi minimal Rp3 juta dan sewa minimal Rp2 juta; dana maksimal dekorasi adalah **Rp5 juta**.",
+              "jebakan_atau_catatan": "Jangan ambil nilai tengah di pos wajib saat soal meminta nilai maksimum untuk pos target.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Ubah Batas Persen ke Rupiah di Awal",
+              "penjelasan_singkat": "Konversi dulu semua syarat persen menjadi nominal rupiah ($p_{\\text{min}} \\cdot B \\le X_i \\le p_{\\text{maks}} \\cdot B$) supaya lebih mudah dikurangi.",
+              "contoh_penerapan": "Anggaran Rp20 juta dengan pos logistik $25\\% - 40\\%$ berarti dana logistik harus di rentang **Rp5 juta sampai Rp8 juta**.",
+              "jebakan_atau_catatan": "Hati-hati, persen tiap pos selalu mengacu ke total anggaran awal, bukan ke sisa dana.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Hitung Jumlah Barang Maksimal (Bulatkan ke Bawah)",
+              "penjelasan_singkat": "Bagi sisa dana maksimal dengan harga satu barang, lalu bulatkan ke bawah: $n_{\\text{maks}} = \\lfloor \\frac{X_{\\text{maks}}}{P_{\\text{unit}}} \\rfloor$.",
+              "contoh_penerapan": "Sisa dana suvenir Rp1.450.000 dengan harga Rp60.000/buah menghasilkan $\\lfloor 24,16 \\rfloor =$ **24 buah**.",
+              "jebakan_atau_catatan": "Membulatkan ke atas jadi 25 buah akan membuat anggaran jebol melewati pagu.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Membandingkan Sewa vs Beli (Biaya Tetap & Variabel)",
+          "ringkasan_kelompok": "Menghitung titik impas (BEP) dua opsi biaya linear untuk memilih yang paling untung.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Rumus Biaya Total Linear ($C(t)$)",
+              "penjelasan_singkat": "Susun total biaya dari biaya tetap $F$ ditambah biaya variabel $v$ dikali jumlah pemakaian $t$: $C(t) = F + v \\cdot t$.",
+              "contoh_penerapan": "Cetak buku butuh biaya desain tetap Rp500.000 plus Rp20.000/buku; untuk 100 buku totalnya **Rp2.500.000**.",
+              "jebakan_atau_catatan": "Jangan sampai tertukar antara angka yang cuma dibayar sekali ($F$) dan angka yang ikut bertambah ($v$).",
+              "visual": null
+            },
+            {
+              "judul_poin": "Cari Titik Impas (Break-Even Point)",
+              "penjelasan_singkat": "Samakan kedua fungsi biaya ($F_1 + v_1 t = F_2 + v_2 t$) untuk menemukan waktu impas: $t_{\\text{BEP}} = \\frac{F_2 - F_1}{v_1 - v_2}$.",
+              "contoh_penerapan": "Sewa Rp50.000/hari vs beli Rp600.000 plus rawat Rp10.000/hari impas pada $t = \\frac{600.000}{40.000} =$ **15 hari**.",
+              "jebakan_atau_catatan": "Jika $t_{\\text{BEP}}$ berupa pecahan, opsi dengan biaya harian lebih murah baru menang di bilangan bulat setelahnya.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Kurangi Harga Beli dengan Nilai Jual Kembali",
+              "penjelasan_singkat": "Jika barang dijual lagi seharga $S$ di akhir acara, biaya modal bersihnya tinggal $(F - S)$, jadi $C_{\\text{beli}} = (F - S) + v_2 t$.",
+              "contoh_penerapan": "Beli alat Rp5 juta lalu dijual lagi Rp3 juta setelah dipakai berarti biaya modal bersihnya cuma **Rp2 juta**.",
+              "jebakan_atau_catatan": "Lupa mengurangkan nilai jual kembali akan membuat opsi beli terlihat jauh lebih boros dari aslinya.",
+              "visual": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zona_2_variasi_inti": [
+    {
+      "nomor_variasi": 1,
+      "nama_variasi": "Kombinasi Paket Termurah untuk Target Kapasitas",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Merujuk pada poin 1 stimulus utama, panitia harus mengangkut 66 peserta memakai campuran Minibus Tipe A (12 kursi, Rp1.350.000,00) dan Tipe B (18 kursi, Rp1.900.000,00) dengan biaya sehemat mungkin.",
+      "bedah_pola_markdown": "**1. Tangkap Masalahnya**\nKita perlu menampung minimal 66 orang. Kalau dicek sekilas, Minibus B memang lebih murah per kursinya, tapi kita tidak boleh langsung pakai Minibus B semua tanpa cek sisa kursi kosongnya.\n\n**2. Susun Modelnya**\nMisalkan $x$ adalah jumlah Minibus A dan $y$ adalah jumlah Minibus B ($x, y$ bilangan cacah). Target kita adalah menekan biaya $Z = 1.350.000x + 1.900.000y$ dengan syarat kapasitas $12x + 18y \\ge 66$. Supaya gampang dihitung, bagi syarat itu dengan 6 menjadi $2x + 3y \\ge 11$.\n\n**3. Uji Kombinasi Terdekat**\nMulai dari paket yang tarif per kursinya paling murah (Minibus B), lalu turunkan satu per satu:\n- **Pakai 4 Tipe B ($y = 4, x = 0$):** Kapasitas 72 kursi, biaya $4 \\times \\text{Rp}1.900.000,00 = \\text{Rp}7.600.000,00$.\n- **Pakai 3 Tipe B + 1 Tipe A ($y = 3, x = 1$):** Kapasitas pas 66 kursi, biaya $3(\\text{Rp}1.900.000,00) + \\text{Rp}1.350.000,00 = \\text{Rp}7.050.000,00$.\n- **Pakai 2 Tipe B + 3 Tipe A ($y = 2, x = 3$):** Kapasitas 72 kursi, biaya $2(\\text{Rp}1.900.000,00) + 3(\\text{Rp}1.350.000,00) = \\text{Rp}7.850.000,00$.\n\nTerlihat jelas, kombinasi **1 Minibus A dan 3 Minibus B** paling hemat karena tidak membuang satu pun kursi kosong.",
+      "kunci_pembeda": "Selalu uji 2–3 kombinasi bilangan bulat di sekitar target kapasitas. Paket satuan termurah sering kalah gara-gara menyisakan kursi kosong.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 2,
+      "nama_variasi": "Menghitung Tagihan Tarif Berjenjang (Progresif)",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Merujuk pada poin 2 stimulus utama, total pemakaian air bersih posko selama 4 hari tercatat sebesar 140 meter kubik.",
+      "bedah_pola_markdown": "**1. Tangkap Masalahnya**\nTotal air yang terpakai adalah $140\\text{ m}^3$. Ingat aturan tarif berjenjang: kita harus memecah volume ini ke tiga blok tarif secara berurutan, lalu tambahkan biaya beban tetap Rp50.000,00 di akhir.\n\n**2. Pecah Volume per Blok**\nIsi penuh dulu blok terbawah sebelum naik ke blok berikutnya:\n- **Blok I ($0 - 50\\text{ m}^3$):** Terisi penuh $V_1 = 50\\text{ m}^3$.\n- **Blok II ($51 - 120\\text{ m}^3$):** Lebar bloknya $120 - 50 = 70\\text{ m}^3$, terisi penuh $V_2 = 70\\text{ m}^3$.\n- **Blok III (di atas $120\\text{ m}^3$):** Sisanya masuk ke sini, yaitu $V_3 = 140 - 120 = 20\\text{ m}^3$.\n\n**3. Hitung Total Tagihan**\nKalikan tiap lapisan dengan tarifnya masing-masing:\n- Blok I: $50 \\times \\text{Rp}4.000,00 = \\text{Rp}200.000,00$\n- Blok II: $70 \\times \\text{Rp}6.500,00 = \\text{Rp}455.000,00$\n- Blok III: $20 \\times \\text{Rp}9.000,00 = \\text{Rp}180.000,00$\n\nTambahkan biaya beban tetap: $\\text{Rp}50.000,00 + \\text{Rp}200.000,00 + \\text{Rp}455.000,00 + \\text{Rp}180.000,00 = \\text{Rp}885.000,00$.",
+      "kunci_pembeda": "Pecah pemakaian dari lapisan paling bawah sampai habis. Jangan pernah mengalikan langsung $140\\text{ m}^3$ dengan tarif tertinggi Rp9.000,00.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 3,
+      "nama_variasi": "Alokasi Anggaran dengan Batas Minimum dan Maksimum Pos",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Merujuk pada poin 3 stimulus utama, biaya riil Transportasi dan Utilitas Air terpakai Rp7.935.000,00 dari pagu Rp30.000.000,00. Panitia ingin memaksimalkan dana untuk pos Logistik dan Kesehatan.",
+      "bedah_pola_markdown": "**1. Tangkap Masalahnya**\nDari total dana Rp30.000.000,00, pos Transportasi & Utilitas sudah mengambil Rp7.935.000,00. Agar pos Logistik & Kesehatan ($L$) mendapat dana sebesar mungkin, semua pos lain yang tersisa harus kita tekan ke batas minimumnya.\n\n**2. Ubah Batas Persen ke Rupiah**\nHitung dulu sisa dana setelah dipotong Transportasi & Utilitas: $\\text{Rp}30.000.000,00 - \\text{Rp}7.935.000,00 = \\text{Rp}22.065.000,00$. Lalu kunci dua pos wajib lainnya di batas paling bawah:\n- **Konsumsi minimal ($35\\%$):** $0,35 \\times \\text{Rp}30.000.000,00 = \\text{Rp}10.500.000,00$.\n- **Dana Cadangan minimal ($10\\%$):** $0,10 \\times \\text{Rp}30.000.000,00 = \\text{Rp}3.000.000,00$.\n\n**3. Hitung Sisa & Cek Plafon Maksimum**\nSisa dana untuk pos Logistik menjadi $\\text{Rp}22.065.000,00 - \\text{Rp}10.500.000,00 - \\text{Rp}3.000.000,00 = \\text{Rp}8.565.000,00$. Jangan langsung berhenti! Cek dulu apakah angka ini menabrak batas atas Logistik ($30\\% = \\text{Rp}9.000.000,00$). Karena Rp8.565.000,00 masih di bawah Rp9.000.000,00, nilai tersebut sah sebagai anggaran maksimumnya.",
+      "kunci_pembeda": "Kunci semua pos lain di batas minimum, hitung sisanya, lalu wajib cek apakah hasil akhirnya melewati plafon maksimum pos target.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 4,
+      "nama_variasi": "Keputusan Sewa vs Beli dengan Nilai Jual Kembali",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Merujuk pada poin 4 stimulus utama, panitia membandingkan opsi sewa atau beli 1 unit drone pemetaan berdasarkan lama kegiatan t hari.",
+      "bedah_pola_markdown": "**1. Tangkap Masalahnya**\nKita membandingkan dua skema biaya untuk durasi $t$ hari: sewa Rp650.000,00/hari vs beli Rp4.200.000,00 plus operasional Rp150.000,00/hari. Kuncinya, drone yang dibeli bisa dijual lagi seharga Rp2.200.000,00 di akhir acara.\n\n**2. Susun Fungsi Biaya Keduanya**\n- **Opsi Sewa:** $C_{\\text{sewa}}(t) = 650.000t$.\n- **Opsi Beli Bersih:** Modal yang benar-benar hangus hanyalah selisih harga beli dan harga jual kembali, yaitu $\\text{Rp}4.200.000,00 - \\text{Rp}2.200.000,00 = \\text{Rp}2.000.000,00$. Jadi, $C_{\\text{beli}}(t) = 2.000.000 + 150.000t$.\n\n**3. Cari Titik Impasnya**\nSamakan kedua biaya untuk melihat kapan keduanya seimbang:\n$$650.000t = 2.000.000 + 150.000t \\Rightarrow 500.000t = 2.000.000 \\Rightarrow t = 4\\text{ hari}$$\nSaat kegiatan berlangsung 4 hari, kedua opsi sama persis (Rp2.600.000,00). Jika kegiatan diperpanjang jadi 5 hari atau lebih, **Opsi Beli** langsung lebih hemat karena biaya hariannya jauh lebih kecil.",
+      "kunci_pembeda": "Pada opsi beli, biaya tetap bersih adalah harga beli dikurangi nilai jual kembali, bukan harga beli utuhnya.",
+      "visual": null
+    }
+  ],
+  "zona_3_uji_pemahaman": [
+    {
+      "nomor_soal": 1,
+      "menguji_variasi_ke": [
+        1,
+        2
+      ],
+      "tipe_soal_utbk": "Standard MC (5 Opsi)",
+      "pertanyaan_markdown": "Merujuk pada rincian biaya transportasi (Minibus A: 12 kursi, Rp1.350.000,00; Minibus B: 18 kursi, Rp1.900.000,00) dan tarif air berjenjang di stimulus utama, pada hari keberangkatan peserta bertambah 4 orang menjadi total 70 peserta. Sementara itu, pemakaian air bersih posko selama 4 hari tercatat sebesar $135\\text{ m}^3$. Berapakah total biaya minimum gabungan untuk pos Transportasi dan Utilitas Air?",
+      "opsi_jawaban": [
+        "A. Rp7.890.000,00",
+        "B. Rp8.440.000,00",
+        "C. Rp8.690.000,00",
+        "D. Rp8.865.000,00",
+        "E. Rp9.240.000,00"
+      ],
+      "kunci_jawaban": "B",
+      "bedah_cepat_markdown": "Hitung satu per satu agar rapi:\n1. **Transportasi (70 peserta):** Campuran 3 Tipe B + 1 Tipe A (66 kursi) sudah tidak muat. Mari uji dua opsi terdekat: 4 Tipe B (72 kursi) seharga $4 \\times \\text{Rp}1.900.000,00 = \\text{Rp}7.600.000,00$, sedangkan 2 Tipe B + 3 Tipe A (72 kursi) seharga $\\text{Rp}3.800.000,00 + \\text{Rp}4.050.000,00 = \\text{Rp}7.850.000,00$. Jadi, termurah adalah **Rp7.600.000,00**.\n2. **Air Bersih ($135\\text{ m}^3$):** Pecah ke tiga blok ditambah beban tetap Rp50.000,00: $\\text{Rp}50.000,00 + (50 \\times \\text{Rp}4.000,00) + (70 \\times \\text{Rp}6.500,00) + (15 \\times \\text{Rp}9.000,00) = \\text{Rp}50.000,00 + \\text{Rp}200.000,00 + \\text{Rp}455.000,00 + \\text{Rp}135.000,00 = \\text{Rp}840.000,00$.\n\nTotal gabungan = $\\text{Rp}7.600.000,00 + \\text{Rp}840.000,00 =$ **Rp8.440.000,00** (Opsi B). Opsi D adalah jebakan jika seluruh $135\\text{ m}^3$ langsung dikali tarif tertinggi Rp9.000,00.",
+      "visual": null
+    },
+    {
+      "nomor_soal": 2,
+      "menguji_variasi_ke": [
+        3
+      ],
+      "tipe_soal_utbk": "Isian Singkat",
+      "pertanyaan_markdown": "Menggunakan realisasi biaya gabungan Transportasi dan Utilitas Air pada Soal 1 sebesar Rp8.440.000,00 (dari pagu anggaran Rp30.000.000,00), panitia menetapkan pos Konsumsi tepat sebesar $38\\%$ dari pagu. Dengan tetap mematuhi batas aturan pos di stimulus utama (Logistik $20\\% - 30\\%$, Dana Cadangan minimal $10\\%$, Transportasi & Utilitas maksimal $30\\%$), berapa rupiah anggaran maksimum yang masih bisa dialokasikan untuk pos Logistik & Kesehatan? *(Tuliskan angka bulat penuh tanpa titik dan tanpa simbol mata uang)*.",
+      "opsi_jawaban": [],
+      "kunci_jawaban": "7160000",
+      "bedah_cepat_markdown": "Cek dulu batas pos Transportasi & Utilitas: plafon $30\\%$ adalah Rp9.000.000,00, sehingga tagihan Rp8.440.000,00 masih aman. Selanjutnya, ubah semua pos lain ke rupiah:\n- **Konsumsi ($38\\%$):** $0,38 \\times \\text{Rp}30.000.000,00 = \\text{Rp}11.400.000,00$.\n- **Dana Cadangan (kunci di batas minimum $10\\%$):** $0,10 \\times \\text{Rp}30.000.000,00 = \\text{Rp}3.000.000,00$.\n\nSisa dana untuk Logistik & Kesehatan = $\\text{Rp}30.000.000,00 - (\\text{Rp}8.440.000,00 + \\text{Rp}11.400.000,00 + \\text{Rp}3.000.000,00) = \\text{Rp}30.000.000,00 - \\text{Rp}22.840.000,00 =$ **Rp7.160.000,00**. Angka ini valid karena berada di dalam rentang $20\\% - 30\\%$ (Rp6.000.000,00 hingga Rp9.000.000,00).",
+      "visual": null
+    },
+    {
+      "nomor_soal": 3,
+      "menguji_variasi_ke": [
+        4
+      ],
+      "tipe_soal_utbk": "Standard MC (5 Opsi)",
+      "pertanyaan_markdown": "Karena cuaca buruk, kegiatan lapangan diperpanjang dari 4 hari menjadi 6 hari. Pada pengadaan drone (tarif sewa normal Rp650.000,00/hari; beli Rp4.200.000,00 dengan operasional Rp150.000,00/hari dan nilai jual kembali awal Rp2.200.000,00), vendor sewa memberi diskon $10\\%$ khusus untuk hari ke-5 dan seterusnya. Sementara itu, nilai jual kembali pada Opsi Beli turun Rp200.000,00 karena pemakaian ekstra. Manakah pernyataan yang benar untuk biaya drone selama 6 hari?",
+      "opsi_jawaban": [
+        "A. Opsi Sewa lebih hemat Rp670.000,00 dibandingkan Opsi Beli.",
+        "B. Opsi Beli lebih hemat Rp670.000,00 dibandingkan Opsi Sewa.",
+        "C. Opsi Beli lebih hemat Rp800.000,00 dibandingkan Opsi Sewa.",
+        "D. Opsi Sewa lebih hemat Rp130.000,00 dibandingkan Opsi Beli.",
+        "E. Kedua opsi menghasilkan total biaya bersih yang sama besar."
+      ],
+      "kunci_jawaban": "B",
+      "bedah_cepat_markdown": "Bandingkan langsung total biaya bersih kedua opsi selama 6 hari:\n1. **Opsi Sewa:** 4 hari pertama bertarif normal ($4 \\times \\text{Rp}650.000,00 = \\text{Rp}2.600.000,00$). Untuk hari ke-5 dan ke-6, diskon $10\\%$ membuat tarif harian jadi $90\\% \\times \\text{Rp}650.000,00 = \\text{Rp}585.000,00$, sehingga 2 hari tambahannya $2 \\times \\text{Rp}585.000,00 = \\text{Rp}1.170.000,00$. Total Sewa = **Rp3.770.000,00**.\n2. **Opsi Beli:** Nilai jual kembali turun menjadi $\\text{Rp}2.200.000,00 - \\text{Rp}200.000,00 = \\text{Rp}2.000.000,00$. Biaya modal bersihnya $\\text{Rp}4.200.000,00 - \\text{Rp}2.000.000,00 = \\text{Rp}2.200.000,00$, lalu tambah operasional 6 hari ($6 \\times \\text{Rp}150.000,00 = \\text{Rp}900.000,00$). Total Beli = **Rp3.100.000,00**.\n\nSelisihnya $\\text{Rp}3.770.000,00 - \\text{Rp}3.100.000,00 = \\text{Rp}670.000,00$, jadi **Opsi Beli lebih hemat Rp670.000,00** (Opsi B). Opsi C adalah jebakan jika kamu lupa menghitung diskon $10\\%$ pada 2 hari terakhir.",
+      "visual": null
+    }
+  ]
+}

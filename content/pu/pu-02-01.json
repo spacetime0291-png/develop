@@ -1,0 +1,295 @@
+{
+  "kode_subbab": "pu-02-01",
+  "subtes": "PU",
+  "bab": "Bab 2: Penalaran Deduktif",
+  "judul_subbab": "Logika Proposisi & Struktur Kalimat Syarat",
+  "klasifikasi_materi": "INTI",
+  "zona_1_peta_taktis": {
+    "estimasi_menit_baca": 10,
+    "frekuensi_utbk": "Sangat Tinggi",
+    "exam_hook": {
+      "pertanyaan_pemantik": "Sebuah kedai kopi memasang promo: \"Jika pelanggan membawa gelas sendiri, harga minuman dipotong Rp10.000.\" Siang ini, Dini membeli kopi tanpa membawa gelas sendiri, tetapi kasir tetap memberinya potongan Rp10.000 karena promo ulang tahun kedai.\n\nApakah tindakan kasir melanggar ketentuan promo tersebut?",
+      "opsi_cepat": [
+        "A. Ya, karena Dini tidak membawa gelas sendiri.",
+        "B. Tidak, ketentuan promo tidak dilanggar."
+      ],
+      "jawaban_benar_index": 1,
+      "penjelasan_kilat": "Aturan satu arah (**jika P, maka Q**) hanya dilanggar bila syarat terpenuhi (membawa gelas sendiri), tetapi potongan ditolak. Ketika syarat tidak terpenuhi, tidak ada larangan bagi kasir untuk memberi potongan lewat jalur lain."
+    },
+    "tabel_garis_besar": {
+      "judul": "Gambaran Garis Besar",
+      "catatan_atas_markdown": null,
+      "label_kolom": {
+        "kolom_1": "Pola & Contoh",
+        "kolom_2": "Cara Baca",
+        "kolom_3": "Dilanggar Jika"
+      },
+      "baris": [
+        {
+          "nama_pola": "Dan",
+          "simbol": "P ∧ Q",
+          "contoh": "\"Siswa hadir [P] dan mengumpulkan tugas [Q].\"",
+          "cara_baca": "Keduanya wajib terjadi.",
+          "aturan_salah": "Salah satu tidak terjadi.",
+          "contoh_salah": "Siswa hadir, tetapi tidak mengumpulkan tugas."
+        },
+        {
+          "nama_pola": "Atau",
+          "simbol": "P ∨ Q",
+          "contoh": "\"Pembeli bayar tunai [P] atau pakai QRIS [Q].\"",
+          "cara_baca": "Minimal satu terjadi (keduanya boleh).",
+          "aturan_salah": "Keduanya tidak terjadi.",
+          "contoh_salah": "Tidak bayar tunai dan tidak pakai QRIS."
+        },
+        {
+          "nama_pola": "Jika P, maka Q",
+          "simbol": "P → Q",
+          "contoh": "\"Jika hujan turun [P], jalanan basah [Q].\"",
+          "cara_baca": "P terjadi, Q pasti ikut terjadi.",
+          "aturan_salah": "P terjadi, tetapi Q tidak.",
+          "contoh_salah": "Hujan turun, tetapi jalanan tetap kering."
+        },
+        {
+          "nama_pola": "P hanya jika Q",
+          "simbol": "P → Q",
+          "contoh": "\"Peserta lolos [P] hanya jika skor ≥ 80 [Q].\"",
+          "cara_baca": "Q adalah syarat wajib agar P bisa terjadi.",
+          "aturan_salah": "P terjadi, padahal Q gagal.",
+          "contoh_salah": "Peserta lolos, padahal skornya 75."
+        },
+        {
+          "nama_pola": "Q, kecuali P",
+          "simbol": "¬P → Q",
+          "contoh": "\"Toko buka jam 8 [Q], kecuali hari libur [P].\"",
+          "cara_baca": "Bila P tidak terjadi, Q pasti berjalan.",
+          "aturan_salah": "P tidak terjadi, tetapi Q batal.",
+          "contoh_salah": "Bukan hari libur, tetapi toko tutup jam 8."
+        },
+        {
+          "nama_pola": "P jika dan hanya jika Q",
+          "simbol": "P ↔ Q",
+          "contoh": "\"Kartu aktif [P] jika dan hanya jika iuran lunas [Q].\"",
+          "cara_baca": "Dua arah (keduanya harus kompak).",
+          "aturan_salah": "Satu terjadi, satunya tidak.",
+          "contoh_salah": "Kartu aktif, padahal iuran belum lunas."
+        }
+      ],
+      "catatan_bawah_markdown": null
+    },
+    "konsep_inti_markdown": "### Gambaran Garis Besar\n\n| Pola & Contoh | Cara Baca | Dilanggar Jika |\n| --- | --- | --- |\n| **Dan (`P ∧ Q`)** — \"Siswa hadir [P] dan mengumpulkan tugas [Q].\" | Keduanya wajib terjadi. | Salah satu tidak terjadi. Salah: Siswa hadir, tetapi tidak mengumpulkan tugas. |\n| **Atau (`P ∨ Q`)** — \"Pembeli bayar tunai [P] atau pakai QRIS [Q].\" | Minimal satu terjadi (keduanya boleh). | Keduanya tidak terjadi. Salah: Tidak bayar tunai dan tidak pakai QRIS. |\n| **Jika P, maka Q (`P → Q`)** — \"Jika hujan turun [P], jalanan basah [Q].\" | P terjadi, Q pasti ikut terjadi. | P terjadi, tetapi Q tidak. Salah: Hujan turun, tetapi jalanan tetap kering. |\n| **P hanya jika Q (`P → Q`)** — \"Peserta lolos [P] hanya jika skor ≥ 80 [Q].\" | Q adalah syarat wajib agar P bisa terjadi. | P terjadi, padahal Q gagal. Salah: Peserta lolos, padahal skornya 75. |\n| **Q, kecuali P (`¬P → Q`)** — \"Toko buka jam 8 [Q], kecuali hari libur [P].\" | Bila P tidak terjadi, Q pasti berjalan. | P tidak terjadi, tetapi Q batal. Salah: Bukan hari libur, tetapi toko tutup jam 8. |\n| **P jika dan hanya jika Q (`P ↔ Q`)** — \"Kartu aktif [P] jika dan hanya jika iuran lunas [Q].\" | Dua arah (keduanya harus kompak). | Satu terjadi, satunya tidak. Salah: Kartu aktif, padahal iuran belum lunas. |",
+    "radar_jebakan_utbk": [
+      "Menyamakan **\"hanya jika\"** dengan **\"jika\"**, sehingga membalik arah panah syarat wajib menjadi syarat cukup.",
+      "Mengira gagalnya syarat cukup (**apabila / jika**) otomatis memastikan akibatnya batal, atau mengabaikan fakta setelah kata kontras (**meskipun / tetapi / padahal**)."
+    ]
+  },
+  "zona_2_variasi_inti": [
+    {
+      "nomor_variasi": 1,
+      "nama_variasi": "Syarat \"Dan\" & Kata Kontras (Meskipun / Tetapi)",
+      "kategori_variasi": "Bagian 1 • Umum",
+      "stimulus_mini": "Perusahaan memberi tunjangan kinerja kepada karyawan yang mencapai target bulanan serta tidak pernah datang terlambat. Bulan ini, Fajar melampaui target bulanan, meskipun ia dua kali datang terlambat.\n\n**Pertanyaan:** Apakah Fajar berhak menerima tunjangan kinerja bulan ini?",
+      "tebak_cepat": {
+        "opsi": [
+          "A. Ya, karena target utamanya terlampaui.",
+          "B. Tidak, karena syarat bebas terlambat gagal.",
+          "C. Belum dapat dipastikan dari informasi."
+        ],
+        "jawaban_benar_index": 1
+      },
+      "bedah_pola_markdown": "**Pembahasan:** Tidak berhak. Kata kontras seperti *meskipun*, *tetapi*, atau *padahal* tidak menghapus fakta setelahnya—dua informasi tersebut tetap dihitung bersama seperti kata **dan** (`∧`). Karena salah satu syarat gagal (pernah terlambat), Fajar tidak memenuhi ketentuan.",
+      "kunci_pembeda": "**Jebakan:** Mengira kata *meskipun* atau *tetapi* membuat syarat yang gagal boleh diabaikan selama target utama tercapai."
+    },
+    {
+      "nomor_variasi": 2,
+      "nama_variasi": "\"Atau\" Boleh Keduanya vs. Pilih Salah Satu",
+      "kategori_variasi": "Bagian 1 • Umum",
+      "stimulus_mini": "Toko buku memberi potongan harga bagi pembeli yang memakai kartu anggota atau berbelanja minimal Rp150.000. Sebaliknya, bonus pembatas buku hanya diberikan bila pembeli memilih salah satu saja: mengikuti akun media sosial atau mengisi ulasan (tidak keduanya). Sinta memakai kartu anggota, berbelanja Rp200.000, sekaligus mengikuti akun dan mengisi ulasan.\n\n**Pertanyaan:** Bagaimana hak Sinta atas potongan harga dan bonus pembatas buku?",
+      "tebak_cepat": {
+        "opsi": [
+          "A. Dapat potongan harga, tidak dapat bonus.",
+          "B. Tidak dapat potongan harga, dapat bonus.",
+          "C. Dapat potongan harga sekaligus bonus."
+        ],
+        "jawaban_benar_index": 0
+      },
+      "bedah_pola_markdown": "**Pembahasan:** Berhak atas potongan harga, tetapi tidak berhak atas bonus pembatas buku. Dalam logika UTBK, kata **atau** (`∨`) secara bawaan bersifat **inklusif** (memenuhi keduanya sekaligus tetap sah). Kata **atau** baru bersifat **eksklusif** (melarang keduanya sekaligus) apabila teks mencantumkan pembatas tegas seperti *salah satu saja* atau *tidak keduanya*.",
+      "kunci_pembeda": "**Jebakan:** Membawa kebiasaan obrolan sehari-hari yang menganggap setiap kata *atau* wajib memilih satu saja, atau mengabaikan pembatas tegas *tidak keduanya*."
+    },
+    {
+      "nomor_variasi": 3,
+      "nama_variasi": "Posisi Syarat Dibalik (Apabila / Asalkan / Selama)",
+      "kategori_variasi": "Bagian 1 • Umum",
+      "stimulus_mini": "Maskapai menunda jadwal keberangkatan apabila jarak pandang di landasan kurang dari 500 meter. Pagi ini, jarak pandang di landasan tercatat 350 meter.\n\n**Pertanyaan:** Simpulan apa yang pasti benar mengenai jadwal keberangkatan pagi ini?",
+      "tebak_cepat": {
+        "opsi": [
+          "A. Jadwal pasti ditunda.",
+          "B. Jadwal belum tentu ditunda.",
+          "C. Jadwal tidak ditunda."
+        ],
+        "jawaban_benar_index": 0
+      },
+      "bedah_pola_markdown": "**Pembahasan:** Jadwal keberangkatan pasti ditunda. Pemicu syarat selalu menempel tepat setelah kata *apabila*, *asalkan*, atau *selama*, meskipun ditaruh di bagian belakang kalimat. Karena 350 meter kurang dari 500 meter (`350 < 500`), pemicu terpenuhi sehingga penundaan pasti terjadi.",
+      "kunci_pembeda": "**Jebakan:** Membaca arah panah secara kaku dari kiri ke kanan, padahal posisi sebab dan akibatnya dibalik."
+    },
+    {
+      "nomor_variasi": 4,
+      "nama_variasi": "Syarat Wajib (Hanya Jika / Tanpa / Baru Bisa ... Jika)",
+      "kategori_variasi": "Bagian 1 • Umum",
+      "stimulus_mini": "Tanpa skor bahasa Inggris minimal 550, mahasiswa tidak mungkin diterima pada program magang luar negeri. Diketahui skor bahasa Inggris Bima adalah 580, sedangkan Lala sudah dinyatakan diterima pada program tersebut.\n\n**Pertanyaan:** Bagaimana kepastian status penerimaan Bima dan skor bahasa Inggris Lala?",
+      "tebak_cepat": {
+        "opsi": [
+          "A. Bima pasti diterima; skor Lala ≥ 550.",
+          "B. Bima belum tentu diterima; skor Lala belum tentu ≥ 550.",
+          "C. Bima belum tentu diterima; skor Lala pasti ≥ 550."
+        ],
+        "jawaban_benar_index": 2
+      },
+      "bedah_pola_markdown": "**Pembahasan:** Bima belum tentu diterima, tetapi skor bahasa Inggris Lala pasti minimal 550 (`≥ 550`). Ketiga frasa *hanya jika*, *tanpa ... tidak mungkin*, dan *baru bisa ... jika* memiliki pola yang sama: menempatkan syarat di ujung panah sebagai syarat wajib (`Diterima → Skor ≥ 550`). Bima baru mengantongi syarat wajibnya (masih bisa gugur di tahap lain), sedangkan Lala yang sudah diterima pasti sudah memenuhi syarat wajib tersebut.",
+      "kunci_pembeda": "**Jebakan:** Menyamakan syarat wajib (*hanya jika / tanpa / baru bisa ... jika*) dengan syarat cukup (*jika*), lalu mengira skor ≥ 550 otomatis menjamin kelulusan."
+    },
+    {
+      "nomor_variasi": 5,
+      "nama_variasi": "Syarat Dua Arah (Jika dan Hanya Jika)",
+      "kategori_variasi": "Bagian 1 • Umum",
+      "stimulus_mini": "Kartu akses gedung berstatus aktif jika dan hanya jika karyawan telah memindai sidik jari. Hari ini, Nadia tidak memindai sidik jari tetapi kartunya aktif, sedangkan Dito tidak memindai sidik jari dan kartunya nonaktif.\n\n**Pertanyaan:** Kasus manakah yang melanggar ketentuan sistem akses gedung?",
+      "tebak_cepat": {
+        "opsi": [
+          "A. Kasus Dito saja.",
+          "B. Kasus Nadia saja.",
+          "C. Kasus Nadia dan Dito keduanya."
+        ],
+        "jawaban_benar_index": 1
+      },
+      "bedah_pola_markdown": "**Pembahasan:** Kasus Nadia melanggar ketentuan, sedangkan kasus Dito tidak melanggar. Frasa *jika dan hanya jika* (`↔`) mengunci kedua sisi secara bolak-balik agar selalu kompak (sama-sama terjadi atau sama-sama tidak). Kondisi Dito tetap sah karena kedua sisi sama-sama tidak terjadi, sedangkan kartu Nadia yang aktif tanpa sidik jari jelas melanggar.",
+      "kunci_pembeda": "**Jebakan:** Mengira kondisi sama-sama tidak terjadi (Dito) berarti melanggar aturan, atau membuka peluang jalur cadangan bagi Nadia padahal syarat dua arah menutup semua pintu tambahan."
+    },
+    {
+      "nomor_variasi": 6,
+      "nama_variasi": "Kalimat Larangan dengan \"Kecuali\"",
+      "kategori_variasi": "Bagian 2 • Sulit",
+      "stimulus_mini": "Pengunjung dilarang masuk ke ruang arsip langka, kecuali telah mendaftar minimal dua hari sebelumnya. Ardi baru mendaftar satu hari sebelumnya, sedangkan Mira sudah mendaftar tiga hari sebelumnya.\n\n**Pertanyaan:** Bagaimana kepastian izin masuk bagi Ardi dan Mira?",
+      "tebak_cepat": {
+        "opsi": [
+          "A. Ardi pasti dilarang; Mira belum tentu boleh masuk.",
+          "B. Ardi pasti dilarang; Mira pasti boleh masuk.",
+          "C. Ardi belum tentu dilarang; Mira pasti boleh masuk."
+        ],
+        "jawaban_benar_index": 0
+      },
+      "bedah_pola_markdown": "**Pembahasan:** Ardi pasti dilarang masuk, sedangkan Mira belum tentu diizinkan masuk. Selama syarat pengecualian gagal terpenuhi (Ardi), aturan larangan pasti berjalan (`¬P → Q`). Sebaliknya, lolos dari pengecualian (Mira) baru membuka peluang izin—ia tetap bisa tertahan jika ruangan penuh atau sedang tutup.",
+      "kunci_pembeda": "**Jebakan:** Terkecoh kata larangan lalu mengira lolos dari kata *kecuali* otomatis menjamin izin masuk."
+    },
+    {
+      "nomor_variasi": 7,
+      "nama_variasi": "Syarat Ganda \"Dan\" di Sebab vs. Akibat",
+      "kategori_variasi": "Bagian 2 • Sulit",
+      "stimulus_mini": "Jika alat ukur mendeteksi suhu di atas 80°C dan tekanan stabil, mesin otomatis menghentikan aliran uap dan menyalakan sirene. Pagi ini suhu mencapai 85°C dengan tekanan tidak stabil sehingga mesin tetap berjalan; siang ini suhu 85°C dan tekanan stabil, aliran uap berhenti, tetapi sirene tidak menyala.\n\n**Pertanyaan:** Pada waktu manakah mesin pasti mengalami pelanggaran kerja?",
+      "tebak_cepat": {
+        "opsi": [
+          "A. Pada pagi hari saja.",
+          "B. Pada siang hari saja.",
+          "C. Pada pagi dan siang hari."
+        ],
+        "jawaban_benar_index": 1
+      },
+      "bedah_pola_markdown": "**Pembahasan:** Pada siang hari. Di sisi sebab, kata **dan** (`∧`) menuntut kedua syarat terpenuhi bersamaan agar aturan aktif, sehingga pagi ini mesin belum wajib berhenti. Di sisi akibat, kata **dan** juga mewajibkan kedua tindakan terjadi sekaligus; karena siang ini pemicu lengkap tetapi sirene gagal menyala, mesin jelas melanggar ketentuan.",
+      "kunci_pembeda": "**Jebakan:** Langsung memastikan mesin harus aktif saat baru satu syarat sebab terpenuhi, atau menganggap cukup satu akibat saja yang terjadi agar aturan aman."
+    },
+    {
+      "nomor_variasi": 8,
+      "nama_variasi": "Syarat Ganda \"Atau\" & Menebak Pilihan Tersisa",
+      "kategori_variasi": "Bagian 2 • Sulit",
+      "stimulus_mini": "Apabila pesanan tiba terlambat atau kemasan luarnya rusak, pembeli menerima pengembalian ongkos kirim atau voucer belanja. Paket milik Tio tiba terlambat sekaligus kemasannya rusak, tetapi ia tidak menerima voucer belanja.\n\n**Pertanyaan:** Simpulan apa yang pasti benar mengenai hak yang diterima Tio?",
+      "tebak_cepat": {
+        "opsi": [
+          "A. Tio tidak menerima ganti rugi sama sekali.",
+          "B. Tio belum tentu menerima pengembalian ongkos kirim.",
+          "C. Tio pasti menerima pengembalian ongkos kirim."
+        ],
+        "jawaban_benar_index": 2
+      },
+      "bedah_pola_markdown": "**Pembahasan:** Tio pasti menerima pengembalian ongkos kirim. Di sisi sebab, dua kendala sekaligus tetap mengaktifkan aturan karena **atau** (`∨`) bersifat inklusif. Di sisi akibat, minimal satu ganti rugi wajib diberikan; karena voucer tidak diberikan, pilihan yang tersisa pasti ia terima.",
+      "kunci_pembeda": "**Jebakan:** Mengira dua kendala sekaligus menggugurkan syarat *atau*, atau menuntut Tio menerima kedua ganti rugi bersamaan."
+    },
+    {
+      "nomor_variasi": 9,
+      "nama_variasi": "Dua Aturan Berbeda dalam Satu Soal",
+      "kategori_variasi": "Bagian 2 • Sulit",
+      "stimulus_mini": "Proyek desa menerima dana dasar jika dan hanya jika proposalnya lolos verifikasi dinas. Sementara itu, proyek desa baru bisa menerima dana tambahan jika melibatkan minimal 30 warga lokal. Proyek Desa Maju lolos verifikasi dinas dan melibatkan 45 warga lokal.\n\n**Pertanyaan:** Bagaimana kepastian dana dasar dan dana tambahan bagi Proyek Desa Maju?",
+      "tebak_cepat": {
+        "opsi": [
+          "A. Keduanya pasti diterima.",
+          "B. Dana dasar pasti diterima; dana tambahan belum tentu.",
+          "C. Dana dasar belum tentu; dana tambahan pasti diterima."
+        ],
+        "jawaban_benar_index": 1
+      },
+      "bedah_pola_markdown": "**Pembahasan:** Pasti menerima dana dasar, tetapi belum tentu menerima dana tambahan. Kalimat pertama memakai syarat dua arah (*jika dan hanya jika*, `↔`), sehingga lolos verifikasi langsung memastikan dana dasar. Kalimat kedua (*baru bisa ... jika*) adalah syarat wajib satu arah (`→`), sehingga melibatkan 45 warga baru memenuhi syarat wajibnya tanpa menjamin dana tambahan pasti cair.",
+      "kunci_pembeda": "**Jebakan:** Menyamaratakan kesimpulan dua kalimat berbeda menjadi sama-sama pasti atau sama-sama belum tentu."
+    },
+    {
+      "nomor_variasi": 10,
+      "nama_variasi": "Batas Angka Tepat (Tidak Melebihi vs. Melampaui)",
+      "kategori_variasi": "Bagian 2 • Sulit",
+      "stimulus_mini": "Pintu air bendungan tetap ditutup apabila ketinggian air tidak melebihi 150 cm, dan sirene banjir berbunyi hanya jika ketinggian air melampaui 150 cm. Pukul 07.00, ketinggian air tercatat tepat 150 cm.\n\n**Pertanyaan:** Simpulan apa yang pasti benar pada pukul 07.00?",
+      "tebak_cepat": {
+        "opsi": [
+          "A. Pintu air ditutup dan sirene tidak berbunyi.",
+          "B. Pintu air dibuka dan sirene berbunyi.",
+          "C. Pintu air ditutup, tetapi sirene berbunyi."
+        ],
+        "jawaban_benar_index": 0
+      },
+      "bedah_pola_markdown": "**Pembahasan:** Pintu air pasti tetap ditutup dan sirene banjir pasti tidak berbunyi. Frasa *tidak melebihi 150 cm* berarti `≤ 150` (tepat 150 termasuk), sehingga pintu air pasti ditutup. Sebaliknya, *melampaui 150 cm* berarti `> 150` (tepat 150 belum masuk); karena syarat wajib sirene tidak terpenuhi, sirene mustahil berbunyi sesuai ketentuan.",
+      "kunci_pembeda": "**Jebakan:** Menganggap angka yang tepat menyentuh batas sudah memenuhi kata *melampaui* atau *lebih dari*, atau mengira *tidak melebihi* berarti harus kurang dari 150."
+    }
+  ],
+  "ringkasan_kontras_cepat_markdown": "1. **Beda 1 kata pada kalimat syarat (arah sebab–akibat):**\n   - **Syarat cukup (`jika`):** \"Lampu menyala **jika** sensor terpicu\" → Sensor terpicu pasti membuat lampu menyala; jika lampu menyala, belum tentu karena sensor.\n   - **Syarat wajib (`hanya jika`):** \"Lampu menyala **hanya jika** sensor terpicu\" → Lampu menyala pasti karena sensor terpicu; jika sensor terpicu, lampu belum tentu menyala.\n   - **Syarat dua arah (`jika dan hanya jika`):** \"Lampu menyala **jika dan hanya jika** sensor terpicu\" → Keduanya selalu kompak (sama-sama terjadi atau sama-sama tidak).\n\n2. **Beda makna kata `atau` (terbuka vs. pilih satu):**\n   - **`Atau` inklusif (bawaan UTBK):** \"Diskon bagi pengguna QRIS **atau** belanja minimal Rp100.000\" → Memenuhi keduanya (QRIS + Rp150.000) tetap sah dapat diskon.\n   - **`Atau` eksklusif (ada pembatas tegas):** \"Pilih **salah satu saja**: potongan ongkir **atau** potongan harga\" → Mengambil keduanya tidak sah.\n\n3. **Beda titik batas angka (angka batas masuk atau tidak):**\n   - **Batas termasuk (`≥` dan `≤`):** \"Minimal 80\" atau \"Tidak melebihi 80\" → Angka tepat **80 ikut masuk**.\n   - **Batas tidak termasuk (`>` dan `<`):** \"Melampaui 80\" atau \"Kurang dari 80\" → Angka tepat **80 tidak masuk**.",
+  "zona_3_uji_pemahaman": [
+    {
+      "nomor_soal": 1,
+      "menguji_variasi_ke": [1, 4, 10],
+      "tipe_soal_utbk": "PG 5 Opsi",
+      "pertanyaan_markdown": "Sebuah lembaga riset menetapkan bahwa peneliti tidak mungkin memperoleh hibah publikasi tanpa memiliki indeks sitasi lebih dari 12 dan tingkat plagiarisme tidak melebihi 15%. Sementara itu, makalah langsung masuk tahap peninjauan cepat apabila dikirim sebelum 10 Mei dan menyertakan data mentah.\n\nPada periode ini, makalah dr. Hadi telah memperoleh hibah publikasi. Selain itu, makalah tersebut dikirim pada 8 Mei, meskipun belum menyertakan data mentah.\n\n**Simpulan manakah yang pasti benar mengenai makalah dr. Hadi?**",
+      "opsi_jawaban": [
+        "A. Indeks sitasinya minimal 12, plagiarismenya maksimal 15%, dan makalahnya belum tentu masuk peninjauan cepat.",
+        "B. Indeks sitasinya di atas 12, plagiarismenya kurang dari 15%, dan makalahnya belum tentu masuk peninjauan cepat.",
+        "C. Indeks sitasinya di atas 12, plagiarismenya paling tinggi 15%, dan makalahnya belum tentu masuk peninjauan cepat.",
+        "D. Indeks sitasinya di atas 12, plagiarismenya paling tinggi 15%, dan makalahnya pasti ditolak dari peninjauan cepat.",
+        "E. Indeks sitasinya di atas 12, plagiarismenya paling tinggi 15%, dan makalahnya pasti masuk peninjauan cepat."
+      ],
+      "kunci_jawaban": "C",
+      "bedah_cepat_markdown": "**Pembahasan (Syarat Perlu *Tanpa* + Batas Angka + Syarat Majemuk *Dan* + Kata Kontras):**\nKarena makalah dr. Hadi telah memperoleh hibah publikasi, kedua syarat wajibnya pasti terpenuhi: indeks sitasi di atas 12 (`> 12`) dan tingkat plagiarisme paling tinggi 15% (`≤ 15%`). Pada aturan kedua, pengiriman 8 Mei tidak disertai data mentah (kata *meskipun* tetap berfungsi sebagai *dan*), sehingga syarat cukup belum lengkap dan status peninjauan cepatnya **belum tentu**.\n\n- **Opsi A salah** karena menggeser batas lebih dari 12 (`> 12`) menjadi minimal 12 (`≥ 12`).\n- **Opsi B salah** karena mempersempit batas tidak melebihi 15% (`≤ 15%`) menjadi kurang dari 15% (`< 15%`).\n- **Opsi D salah** karena mengira gagalnya syarat cukup (*apabila*) otomatis memblokir peninjauan cepat, padahal bisa saja ada jalur lain.\n- **Opsi E salah** karena mengabaikan fakta setelah kata *meskipun* pada syarat majemuk *dan*."
+    },
+    {
+      "nomor_soal": 2,
+      "menguji_variasi_ke": [2, 5, 6, 10],
+      "tipe_soal_utbk": "PG 5 Opsi",
+      "pertanyaan_markdown": "Di sebuah klinik rawat jalan, pasien dilarang menebus obat racikan di loket cepat, kecuali jumlah item resepnya kurang dari 4 jenis. Selain itu, pasien mendapatkan layanan antar gratis jika dan hanya jika termasuk kelompok lansia atau tinggal dalam radius maksimal 3 km dari klinik.\n\nPagi ini, Pak Arman membawa resep berisi tepat 4 jenis obat, berusia 68 tahun (kelompok lansia), dan tinggal berjarak 2 km dari klinik. Bu Ratna membawa resep berisi 2 jenis obat, bukan lansia, dan tinggal berjarak 5 km dari klinik.\n\n**Berdasarkan ketentuan klinik tersebut, simpulan manakah yang pasti benar?**",
+      "opsi_jawaban": [
+        "A. Pak Arman pasti dilarang di loket cepat dan gagal mendapat antar gratis, sedangkan Bu Ratna pasti tidak mendapat antar gratis.",
+        "B. Pak Arman belum tentu dilarang di loket cepat dan pasti mendapat antar gratis, sedangkan Bu Ratna belum tentu boleh di loket cepat.",
+        "C. Pak Arman pasti dilarang di loket cepat dan pasti mendapat antar gratis, sedangkan Bu Ratna pasti boleh di loket cepat.",
+        "D. Pak Arman pasti dilarang di loket cepat dan pasti mendapat antar gratis, sedangkan Bu Ratna belum tentu gagal mendapat antar gratis.",
+        "E. Pak Arman pasti dilarang di loket cepat dan pasti mendapat antar gratis, sedangkan Bu Ratna belum tentu boleh di loket cepat."
+      ],
+      "kunci_jawaban": "E",
+      "bedah_cepat_markdown": "**Pembahasan (*Kecuali* Larangan + Batas Angka + *Jika dan Hanya Jika* + *Atau* Inklusif):**\nResep Pak Arman berisi tepat 4 jenis (belum memenuhi *kurang dari 4*), sehingga ia **pasti dilarang** menebus di loket cepat. Ia juga memenuhi kedua syarat *atau* inklusif (lansia sekaligus berjarak 2 km `≤ 3 km`), sehingga pada aturan dua arah (*jika dan hanya jika*) ia **pasti mendapat antar gratis**. Sementara itu, resep Bu Ratna (2 jenis) memenuhi pengecualian *kecuali*, tetapi itu baru membuka peluang izin (**belum tentu boleh** di loket cepat), dan karena kedua syarat *atau* gagal, ia **pasti tidak mendapat** antar gratis.\n\n- **Opsi A salah** karena mengira kata *atau* bersifat eksklusif sehingga Pak Arman gugur saat memenuhi keduanya.\n- **Opsi B salah** karena menganggap tepat 4 jenis sudah memenuhi syarat kurang dari 4 jenis.\n- **Opsi C salah** karena mengira lolos dari kata *kecuali* pada kalimat larangan otomatis menjamin Bu Ratna pasti boleh di loket cepat.\n- **Opsi D salah** karena membuka peluang jalur cadangan bagi Bu Ratna, padahal aturan *jika dan hanya jika* mengunci kedua arah."
+    },
+    {
+      "nomor_soal": 3,
+      "menguji_variasi_ke": [3, 4, 5, 8],
+      "tipe_soal_utbk": "PG 5 Opsi",
+      "pertanyaan_markdown": "Sistem cadangan listrik gedung aktif apabila pasokan PLN padam atau tegangan turun di bawah 190 volt; saat sistem cadangan aktif, gedung menyalakan generator diesel atau baterai surya. Sementara itu, ruang server memutus pendingin utama hanya jika suhu ruang berada di bawah 16°C.\n\nSore ini, pasokan PLN normal dan tegangan stabil di 220 volt, namun sistem cadangan tetap diaktifkan teknisi untuk pengujian dengan menyalakan baterai surya saja (generator diesel mati). Di saat yang sama, suhu ruang server tercatat 18°C, tetapi sistem ruang server memutus pendingin utama.\n\n**Berdasarkan ketentuan sistem gedung tersebut, evaluasi manakah yang tepat mengenai kejadian sore ini?**",
+      "opsi_jawaban": [
+        "A. Aktivasi sistem cadangan tidak melanggar ketentuan gedung, sedangkan pemutusan pendingin ruang server jelas melanggar ketentuan.",
+        "B. Aktivasi sistem cadangan melanggar ketentuan karena pasokan normal, sedangkan pemutusan pendingin ruang server tidak melanggar ketentuan.",
+        "C. Baik aktivasi sistem cadangan maupun pemutusan pendingin ruang server sama-sama tidak melanggar ketentuan sistem gedung.",
+        "D. Baik aktivasi sistem cadangan maupun pemutusan pendingin ruang server sama-sama melanggar ketentuan karena generator mati.",
+        "E. Aktivasi sistem cadangan melanggar ketentuan karena generator mati, sedangkan pemutusan pendingin ruang server tidak melanggar ketentuan."
+      ],
+      "kunci_jawaban": "A",
+      "bedah_cepat_markdown": "**Pembahasan (Uji Pelanggaran Satu Arah + Akibat *Atau* Inklusif + Syarat Perlu *Hanya Jika*):**\nAturan aktivasi sistem cadangan bersifat satu arah (*apabila*), sehingga menyalakan sistem cadangan untuk pengujian saat pasokan normal **tidak melanggar** aturan. Saat sistem cadangan aktif, menyalakan baterai surya saja sudah memenuhi syarat akibat *atau* (cukup minimal satu). Sebaliknya, pada ruang server berlaku syarat perlu *hanya jika* (`memutus pendingin → suhu < 16°C`); karena pendingin diputus padahal suhu 18°C (tidak di bawah 16°C), kejadian itu **jelas melanggar** ketentuan.\n\n- **Opsi B salah** karena menyamakan *apabila* dengan syarat dua arah sekaligus membalik arah *hanya jika*.\n- **Opsi C salah** karena membalik arah *hanya jika* dan mengira pemutusan saat suhu 18°C tetap sah.\n- **Opsi D salah** karena mengubah kata *atau* pada sumber daya cadangan menjadi *dan* (menuntut generator dan baterai menyala bersamaan).\n- **Opsi E salah** karena menuntut generator ikut menyala pada pola *atau* sekaligus membalik arah *hanya jika*."
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "kode_subbab": "pu-03-01",
+  "subtes": "Subtes 1: Penalaran Umum (PU)",
+  "bab": "Bab 3: Penalaran Kuantitatif",
+  "judul_subbab": "Pola Bilangan dan Deret",
+  "klasifikasi_materi": "INTI",
+  "indikator_klasifikasi_web": "Inti (Prioritas Utama UTBK)",
+  "zona_1_peta_taktis": {
+    "estimasi_menit_baca": 7,
+    "frekuensi_utbk": "Sangat Tinggi",
+    "exam_hook": {
+      "pertanyaan_pemantik": "Lihat barisan ini: $2, 3, 5, 8, 13, \\dots$ Banyak peserta langsung menebak angka berikutnya $19$ karena mengira selisihnya naik $1, 2, 3, 5$. Apakah benar jawabannya $19$?",
+      "opsi_cepat": [
+        "Benar, karena selisihnya terus bertambah",
+        "Salah, polanya jumlah dua angka sebelumnya (21)"
+      ],
+      "jawaban_benar_index": 1,
+      "penjelasan_kilat": "Selisih $1, 2, 3, 5$ tidak teratur, jadi bukan pola selisih biasa. Ini adalah pola Fibonacci ($2+3=5$, $3+5=8$, $5+8=13$), sehingga angka berikutnya adalah $8 + 13 = 21$."
+    },
+    "konsep_inti_markdown": "**Pola bilangan di PU UTBK** tidak menuntut kamu menghafal banyak rumus, melainkan melatih kecepatan membaca aturan loncatan angka:\n\n* **Cek Selisih Bertingkat:** Jika selisih lapis pertama belum sama, langsung cek selisih lapis kedua.\n* **Cek Pola Selang-Seling:** Jika angka naik-turun tidak beraturan, pisahkan urutan ganjil dan genap.\n* **Cek Operasi Campuran & Fibonacci:** Uji kombinasi $\\times, +, -, \\div$ yang berulang, atau jumlahkan dua angka sebelumnya.\n* **Trik Eliminasi Cepat:** Cukup cek angka satuan atau ganjil-genap untuk mencoret opsi salah di bawah $60$ detik.",
+    "radar_jebakan_utbk": [
+      "Memaksa membaca barisan yang naik-turun tajam sebagai satu pola tunggal, padahal isinya dua pola selang-seling yang jalan sendiri-sendiri.",
+      "Sibuk menghitung angka besar atau pecahan rumit sampai tuntas, padahal cukup cek angka satuan atau samakan penyebutnya saja."
+    ],
+    "stimulus_utama_bersama": null,
+    "visual": null,
+    "detail_materi_lengkap": {
+      "judul_blok": "Katalog Pola Bilangan, Rumus Barisan, dan Trik Cepat UTBK",
+      "subjudul_ringkas": "Daftar lengkap jenis pola bilangan, contoh hitung singkat, dan trik eliminasi cepat tanpa kalkulator.",
+      "mode_tampilan": "katalog_rumus_sifat",
+      "label_kolom": {
+        "kolom_1": "Pola & Aturan Main",
+        "kolom_2": "Contoh Hitung Mini",
+        "kolom_3": "Jebakan / Trik Cepat"
+      },
+      "kelompok": [
+        {
+          "nama_kelompok": "Pola Selisih & Selang-Seling (Paling Sering Keluar)",
+          "ringkasan_kelompok": "Pola dasar selisih tetap, selisih bertingkat, perkalian tetap, dan dua pola yang diselipkan bergantian.",
+          "buka_default": true,
+          "butir": [
+            {
+              "judul_poin": "Barisan Aritmetika (Selisih Tetap)",
+              "penjelasan_singkat": "Selisih antar-angka bersebelahan selalu sama ($b = U_n - U_{n-1}$). Rumus umumnya $U_n = a + (n-1)b$.",
+              "contoh_penerapan": "Barisan $7, 11, 15, 19, \\dots$ selalu naik **$+4$**, jadi suku ke-$6$ adalah $19 + 4 + 4 = \\mathbf{27}$.",
+              "jebakan_atau_catatan": "Kalau suku yang ditanya dekat, tidak perlu pakai rumus $U_n$. Tambah manual saja, beres di bawah $15$ detik.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Barisan Bertingkat Dua",
+              "penjelasan_singkat": "Selisih lapis pertama belum tetap, tetapi selisih lapis keduanya selalu sama (konstan).",
+              "contoh_penerapan": "Pada $2, 5, 10, 17, \\dots$, selisih lapis pertamanya $+3, +5, +7$ (naik tetap **$+2$**). Maka suku berikutnya $17 + 9 = \\mathbf{26}$.",
+              "jebakan_atau_catatan": "Hati-hati mengira $+3, +5, +7$ sebagai bilangan prima lalu keliru menambah $+11$. Cek dulu pola bilangan ganjilnya ($+9$).",
+              "visual": null
+            },
+            {
+              "judul_poin": "Barisan Geometri (Pengali Tetap)",
+              "penjelasan_singkat": "Setiap suku dikali atau dibagi angka yang sama ($r = \\frac{U_n}{U_{n-1}}$, dengan $r \\neq 0$). Rumusnya $U_n = a \\cdot r^{n-1}$.",
+              "contoh_penerapan": "Barisan $81, 27, 9, 3, \\dots$ selalu dikali **$\\frac{1}{3}$** (dibagi $3$). Dua suku berikutnya adalah **$\\mathbf{1}$ dan $\\mathbf{\\frac{1}{3}}$**.",
+              "jebakan_atau_catatan": "Waspadai pengali negatif (tanda plus-minus bergantian) dan pengali pecahan yang membuat angkanya terus mengecil.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Pola Dua Larik (Selang-Seling)",
+              "penjelasan_singkat": "Satu barisan berisi dua pola berbeda yang disusun bergantian: posisi ganjil ($U_1, U_3, U_5$) dan genap ($U_2, U_4, U_6$).",
+              "contoh_penerapan": "Pada $4, 20, 7, 17, 10, 14, \\dots$, posisi ganjil naik **$+3$** dan genap turun **$-3$**. Hasilnya **$\\mathbf{13}$ dan $\\mathbf{11}$**.",
+              "jebakan_atau_catatan": "Tanda paling jelas dari pola ini adalah angkanya naik-turun tajam. Segera pisahkan suku ganjil dan genapnya.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Operasi Campuran & Fibonacci",
+          "ringkasan_kelompok": "Pola kombinasi kali-tambah berulang, penjumlahan suku sebelumnya, dan pola berpasangan.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Siklus Operasi Campuran Berulang",
+              "penjelasan_singkat": "Barisan menggabungkan dua atau tiga operasi secara bergiliran (misal $\\times a$, lalu $+b$, lalu $-c$) dan terus berulang.",
+              "contoh_penerapan": "Pola $3, 6, 8, 16, 18, \\dots$ memakai siklus **$\\times 2$, lalu $+2$** bergantian. Suku keenamnya adalah $18 \\times 2 = \\mathbf{36}$.",
+              "jebakan_atau_catatan": "Cek minimal dua siklus penuh ($4$–$5$ angka) agar urutan kali dan tambahnya tidak tertukar.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Barisan Fibonacci Standar & Modifikasi",
+              "penjelasan_singkat": "Suku baru didapat dengan menjumlahkan dua suku sebelumnya ($U_n = U_{n-1} + U_{n-2}$), kadang ditambah atau dikurangi angka tetap.",
+              "contoh_penerapan": "Pada $2, 3, 5, 8, 13, \\dots$, tiap angka adalah **jumlah dua angka sebelumnya**, jadi suku berikutnya $8 + 13 = \\mathbf{21}$.",
+              "jebakan_atau_catatan": "Jika ada dua angka kembar berurutan di awal (misal $4, 4, 8, 12$), hampir pasti itu pola Fibonacci.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Pola Berpasangan (Per Dua Angka)",
+              "penjelasan_singkat": "Angka dikelompokkan dua-dua, lalu setiap pasangan punya aturan khusus yang sama (misal selalu dikali atau dikurangi angka tertentu).",
+              "contoh_penerapan": "Pada $(2, 6), (5, 15), (9, \\dots)$, tiap pasangan selalu dikali **$3$**. Jadi pelengkap pasangan ketiga adalah $9 \\times 3 = \\mathbf{27}$.",
+              "jebakan_atau_catatan": "Jika total sukunya genap ($6$ atau $8$ angka) dan lompatan antarkelompok terasa acak, coba cek hubungan per dua angka.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Pecahan, Desimal, & Pangkat",
+          "ringkasan_kelompok": "Trik cepat menaklukkan barisan non-bulat serta pola bilangan kuadrat dan kubik.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Pola Pecahan Terpisah (Atas & Bawah)",
+              "penjelasan_singkat": "Angka pembilang (atas) dan penyebut (bawah) punya polanya masing-masing, jadi cek keduanya secara terpisah.",
+              "contoh_penerapan": "Pada $\\frac{1}{2}, \\frac{3}{5}, \\frac{5}{8}, \\frac{7}{11}, \\dots$, atas naik **$+2$** dan bawah naik **$+3$**. Suku kelimanya adalah **$\\mathbf{\\frac{9}{14}}$**.",
+              "jebakan_atau_catatan": "Kadang ada pecahan yang disederhanakan (misal $\\frac{2}{4}$ ditulis $\\frac{1}{2}$). Kembalikan ke bentuk aslinya agar polanya langsung terlihat.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Pola Desimal & Persentase",
+              "penjelasan_singkat": "Pola penjumlahan atau perkalian dalam bentuk koma dan persen. Ubah sementara ke pecahan atau bilangan bulat agar lebih enak dihitung.",
+              "contoh_penerapan": "Pada $0,25; 0,5; 1; 2; \\dots$, setiap suku dikali **$2$** (naik **$100\\%$**), jadi suku kelima adalah $2 \\times 2 = \\mathbf{4}$.",
+              "jebakan_atau_catatan": "Samakan jumlah angka di belakang koma (tulis $0,5$ sebagai $0,50$) supaya kamu tidak salah baca selisihnya.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Pola Bilangan Kuadrat & Kubik",
+              "penjelasan_singkat": "Suku barisan berasal dari bilangan pangkat ($n^2$ atau $n^3$) yang sering dimodifikasi dengan tambah atau kurang angka kecil ($n^2 \\pm k$).",
+              "contoh_penerapan": "Barisan $0, 3, 8, 15, 24, \\dots$ mengikuti pola **$n^2 - 1$**, sehingga suku keenam adalah $6^2 - 1 = \\mathbf{35}$.",
+              "jebakan_atau_catatan": "Biasakan hafal kuadrat ($1$–$20$) dan kubik ($1$–$10$) supaya langsung peka saat melihat angka seperti $26$ ($3^3-1$) atau $65$ ($4^3+1$).",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Soal Cerita & Trik Eliminasi Opsi",
+          "ringkasan_kelompok": "Cara mengubah soal cerita pertumbuhan menjadi barisan sederhana dan mencoret opsi tanpa hitung penuh.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Pertumbuhan Tetap (Produksi & Tabungan)",
+              "penjelasan_singkat": "Kenaikan dengan jumlah yang selalu sama tiap periode memakai pola aritmetika $U_n = U_1 + (n-1)b$.",
+              "contoh_penerapan": "Produksi bulan ke-$1$ adalah $120$ unit dan naik **$15$ unit/bulan**. Bulan ke-$5$ menjadi $120 + 4(15) = \\mathbf{180\\text{ unit}}$.",
+              "jebakan_atau_catatan": "Bedakan kalimat 'setelah $4$ bulan' dengan 'pada bulan ke-$4$'. Setelah $4$ bulan berjalan, artinya kamu mencari bulan ke-$5$ ($U_5$).",
+              "visual": null
+            },
+            {
+              "judul_poin": "Pertumbuhan Berlipat (Bakteri & Populasi)",
+              "penjelasan_singkat": "Jumlah yang berlipat ganda tiap selang waktu $T$ dihitung dengan $N_t = N_0 \\cdot r^{\\frac{t}{T}}$, dengan $r$ sebagai pengalinya.",
+              "contoh_penerapan": "Awalnya ada $50$ bakteri yang membelah **jadi $2$ kali lipat** tiap $20$ menit. Setelah $1$ jam ($3$ kali belah), jumlahnya $50 \\times 2^3 = \\mathbf{400}$.",
+              "jebakan_atau_catatan": "Jangan langsung dikali jumlah periodenya ($50 \\times 3$). Pengalinya harus dipangkatkan sesuai berapa kali ia membelah.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Eliminasi Pakai Angka Satuan & Ganjil-Genap",
+              "penjelasan_singkat": "Cek angka paling belakang (satuan) atau sifat ganjil-genap dari operasi terakhir untuk membuang opsi yang jelas salah.",
+              "contoh_penerapan": "Jika $137$ harus dikali **$4$** lalu ditambah **$3$**, cukup hitung satuannya: $(7 \\times 4) + 3 = 31$, jadi jawabannya pasti berakhiran **$1$**.",
+              "jebakan_atau_catatan": "Trik ini paling ampuh kalau angka belakang di pilihan ganda berbeda-beda. Kalau ada yang kembar, baru hitung penuh.",
+              "visual": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zona_2_variasi_inti": [
+    {
+      "nomor_variasi": 1,
+      "nama_variasi": "Barisan Bertingkat (Selisih Lapis 1 dan Lapis 2)",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Tentukan dua suku berikutnya dari barisan bilangan: $4, 7, 13, 22, 34, \\dots, \\dots$",
+      "bedah_pola_markdown": "**Pola Kunci:** Selisih lapis pertamanya belum sama, tetapi selisih lapis keduanya selalu naik tetap ($+3$).\n\n**Cara Berpikir Cepat (<60 Detik):**\n1. **Cek selisih lapis $1$:** Dari $4, 7, 13, 22, 34$, loncatannya adalah $+3, +6, +9, +12$.\n2. **Kunci pola lapis $2$:** Terlihat jelas setiap loncatan selalu bertambah $+3$. Kamu tidak perlu repot mencari rumus $U_n$.\n3. **Teruskan manual saja:**\n   * Loncatan berikutnya $12 + 3 = +15$, maka suku ke-$6$ adalah $34 + 15 = 49$.\n   * Loncatan selanjutnya $15 + 3 = +18$, maka suku ke-$7$ adalah $49 + 18 = 67$.\n4. **Trik Eliminasi:** Cek angka satuan suku ke-$6$ dulu ($4 + 5 = 9$), lalu langsung coret semua opsi yang angka depannya tidak berakhiran $9$.",
+      "kunci_pembeda": "Angkanya terus naik (atau terus turun) searah, dengan besar loncatan yang berubah secara teratur di lapis kedua.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 2,
+      "nama_variasi": "Barisan Dua Larik / Selang-Seling",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Tentukan dua suku berikutnya dari barisan berikut: $5, 40, 10, 36, 20, 32, 40, \\dots, \\dots$",
+      "bedah_pola_markdown": "**Pola Kunci:** Barisan panjang ($\\ge 7$ angka) yang angkanya naik-turun tajam hampir pasti berisi dua pola terpisah yang disusun selang-seling.\n\n**Cara Berpikir Cepat (<60 Detik):**\n1. **Ambil urutan ganjil (Larik $1$):** Lihat suku ke-$1, 3, 5, 7$, yaitu $5, 10, 20, 40$. Polanya jelas selalu dikali $2$ ($\\times 2$).\n2. **Ambil urutan genap (Larik $2$):** Lihat suku ke-$2, 4, 6$, yaitu $40, 36, 32$. Polanya jelas selalu dikurangi $4$ ($-4$).\n3. **Hitung sesuai giliran urutannya:**\n   * Suku ke-$8$ milik Larik $2$ (genap): $32 - 4 = 28$.\n   * Suku ke-$9$ milik Larik $1$ (ganjil): $40 \\times 2 = 80$.\n4. **Trik Eliminasi:** Kerjakan satu larik yang paling gampang dulu (misal $28$), lalu coret semua pilihan yang angka pertamanya bukan $28$.",
+      "kunci_pembeda": "Jumlah sukunya panjang (minimal tujuh angka) dan grafiknya naik-turun bergantian karena dua pola berjalan bersamaan.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 3,
+      "nama_variasi": "Pola Operasi Campuran Berulang ($\\times a, +b$) dan Fibonacci Modifikasi",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Tentukan suku berikutnya dari dua pola berikut: Pola A ($3, 6, 8, 16, 18, 36, \\dots$) dan Pola B ($2, 3, 6, 10, 17, \\dots$).",
+      "bedah_pola_markdown": "**Pola Kunci:** Ada pola yang mengulang siklus kali-tambah (Pola A), ada juga yang menjumlahkan dua angka sebelumnya lalu ditambah angka tetap (Pola B).\n\n**Cara Berpikir Cepat (<60 Detik):**\n1. **Lacak siklus Pola A:** Coba dari kiri: $3 \\xrightarrow{\\times 2} 6 \\xrightarrow{+2} 8 \\xrightarrow{\\times 2} 16 \\xrightarrow{+2} 18 \\xrightarrow{\\times 2} 36$. Karena polanya bergantian $(\\times 2, +2)$, giliran berikutnya adalah $36 + 2 = 38$.\n2. **Cek jumlah dua suku di Pola B:** Coba jumlahkan dua angka berdekatan: $2 + 3 = 5$ (kurang $1$ jadi $6$), $3 + 6 = 9$ (kurang $1$ jadi $10$), dan $6 + 10 = 16$ (kurang $1$ jadi $17$).\n3. **Lanjutkan Pola B:** Aturannya jelas jumlah dua angka sebelumnya ditambah $1$, jadi angka berikutnya $10 + 17 + 1 = 28$.\n4. **Trik Eliminasi:** Di Pola A, angka terakhir genap ditambah genap pasti tetap genap. Opsi ganjil bisa langsung kamu coret.",
+      "kunci_pembeda": "Loncatan angka tidak membentuk selisih tetap, melainkan kombinasi kali-tambah yang berulang atau penjumlahan dua angka sebelumnya.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 4,
+      "nama_variasi": "Pola Bilangan Pecahan, Desimal, dan Pangkat Sederhana",
+      "kategori_variasi": "Pengayaan",
+      "stimulus_mini": "Tentukan suku berikutnya dari barisan: $\\frac{1}{2}, \\frac{3}{4}, \\frac{5}{8}, \\frac{7}{16}, \\dots$ dan barisan desimal: $0,25; 0,5; 1; 1,75; 2,75; \\dots$",
+      "bedah_pola_markdown": "**Pola Kunci:** Untuk pecahan, pisahkan bagian atas dan bawah. Untuk desimal, ubah ke pecahan berpenyebut sama agar berubah jadi deret bilangan bulat biasa.\n\n**Cara Berpikir Cepat (<60 Detik):**\n1. **Pisahkan atas dan bawah (pecahan):** Pada $\\frac{1}{2}, \\frac{3}{4}, \\frac{5}{8}, \\frac{7}{16}$, bagian atas naik $+2$ ($1, 3, 5, 7 \\rightarrow 9$), sedangkan bagian bawah selalu dikali $2$ ($2, 4, 8, 16 \\rightarrow 32$). Jadi suku berikutnya $\\frac{9}{32}$.\n2. **Ubah desimal ke perempat:** Tulis ulang $0,25; 0,5; 1; 1,75; 2,75$ menjadi $\\frac{1}{4}, \\frac{2}{4}, \\frac{4}{4}, \\frac{7}{4}, \\frac{11}{4}$.\n3. **Baca pola pembilangnya saja:** Angka atasnya $1, 2, 4, 7, 11$ memiliki loncatan yang sangat rapi: $+1, +2, +3, +4$.\n4. **Hitung suku keenam:** Loncatan berikutnya pasti $+5$, sehingga pembilangnya $11 + 5 = 16$. Hasil akhirnya $\\frac{16}{4} = 4$.",
+      "kunci_pembeda": "Begitu penyebutnya disamakan atau atas-bawahnya dipisah, soal pecahan dan desimal langsung berubah menjadi pola bilangan bulat sederhana.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 5,
+      "nama_variasi": "Penerapan Soal Cerita (Prediksi Produksi/Populasi Periode ke-$n$)",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Data produksi panel surya sebuah pabrik pada triwulan I hingga IV berturut-turut adalah $120$, $150$, $190$, dan $240$ unit. Jika tren kenaikannya tetap konsisten, berapa prediksi produksi pada triwulan VI?",
+      "bedah_pola_markdown": "**Pola Kunci:** Ubah cerita pertumbuhan per periode menjadi barisan angka biasa, lalu lanjutkan polanya sampai periode yang diminta.\n\n**Cara Berpikir Cepat (<60 Detik):**\n1. **Tulis datanya berurutan:** Triwulan I $= 120$, II $= 150$, III $= 190$, IV $= 240$.\n2. **Cek selisih antar-triwulan:** Kenaikannya adalah $+30$, $+40$, dan $+50$ unit. Artinya, tiap triwulan kenaikannya selalu bertambah $+10$ unit.\n3. **Lanjutkan bertahap ke triwulan VI:**\n   * Triwulan V: $240 + (50 + 10) = 240 + 60 = 300$ unit.\n   * Triwulan VI: $300 + (60 + 10) = 300 + 70 = 370$ unit.\n4. **Trik Eliminasi:** Karena loncatannya terus membesar, hasil triwulan VI pasti lebih dari $240 + 50 + 50 = 340$ unit. Langsung coret opsi di bawah $340$.",
+      "kunci_pembeda": "Mengubah data tabel atau cerita produksi berkala menjadi barisan bertingkat untuk memprediksi angka beberapa periode ke depan.",
+      "visual": null
+    }
+  ],
+  "zona_3_uji_pemahaman": [
+    {
+      "nomor_soal": 1,
+      "menguji_variasi_ke": [
+        1,
+        2
+      ],
+      "tipe_soal_utbk": "Standard MC (5 Opsi)",
+      "pertanyaan_markdown": "Perhatikan barisan bilangan berikut:\n\n$$3, 50, 6, 48, 11, 44, 18, 38, x, y$$\n\nNilai yang tepat untuk menggantikan $x$ dan $y$ secara berturut-turut adalah ....",
+      "opsi_jawaban": [
+        "A. $25$ dan $30$",
+        "B. $27$ dan $30$",
+        "C. $27$ dan $32$",
+        "D. $29$ dan $30$",
+        "E. $29$ dan $32$"
+      ],
+      "kunci_jawaban": "B",
+      "bedah_cepat_markdown": "Karena angkanya naik-turun tajam, langsung pisahkan jadi dua larik. **Larik ganjil** ($3, 6, 11, 18, x$) punya selisih $+3, +5, +7$, jadi loncatan berikutnya $+9$. Artinya $x = 18 + 9 = 27$ (coret **A**, **D**, dan **E**). Lanjut ke **larik genap** ($50, 48, 44, 38, y$) yang turun $-2, -4, -6$, jadi berikutnya $-8$. Maka $y = 38 - 8 = 30$ (coret **C**). Jawaban yang tepat adalah **$27$ dan $30$** (**B**).",
+      "visual": null
+    },
+    {
+      "nomor_soal": 2,
+      "menguji_variasi_ke": [
+        3,
+        4
+      ],
+      "tipe_soal_utbk": "Kuantitas P vs Q",
+      "pertanyaan_markdown": "Diketahui barisan bilangan pecahan mengikuti pola operasi campuran berulang:\n\n$$\\frac{1}{4}, \\frac{1}{2}, \\frac{3}{4}, \\frac{3}{2}, \\frac{7}{4}, a, b$$\n\nBerdasarkan pola barisan tersebut, perhatikan kuantitas $P$ dan $Q$ berikut:\n\n| $P$ | $Q$ |\n| :---: | :---: |\n| Nilai $b - a$ | $\\frac{1}{4}$ |\n\nManakah hubungan yang benar antara kuantitas $P$ dan $Q$ berdasarkan informasi yang diberikan?",
+      "opsi_jawaban": [
+        "A. Kuantitas $P$ lebih besar daripada $Q$",
+        "B. Kuantitas $Q$ lebih besar daripada $P$",
+        "C. Kuantitas $P$ sama dengan $Q$",
+        "D. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas"
+      ],
+      "kunci_jawaban": "C",
+      "bedah_cepat_markdown": "Biar polanya langsung kelihatan, samakan dulu semua penyebutnya jadi perempat: $\\frac{1}{4}, \\frac{2}{4}, \\frac{3}{4}, \\frac{6}{4}, \\frac{7}{4}, a, b$. Lihat bagian atasnya: $1 \\xrightarrow{\\times 2} 2 \\xrightarrow{+1} 3 \\xrightarrow{\\times 2} 6 \\xrightarrow{+1} 7$. Polanya jelas berulang $(\\times 2, +1)$. Maka pembilang $a = 7 \\times 2 = 14$ ($a = \\frac{14}{4}$) dan pembilang $b = 14 + 1 = 15$ ($b = \\frac{15}{4}$). Jadi $P = b - a = \\frac{15}{4} - \\frac{14}{4} = \\frac{1}{4}$, artinya **$P = Q$** (**C**).",
+      "visual": null
+    },
+    {
+      "nomor_soal": 3,
+      "menguji_variasi_ke": [
+        1,
+        5
+      ],
+      "tipe_soal_utbk": "Standard MC (5 Opsi)",
+      "pertanyaan_markdown": "Dinas Perindustrian mencatat jumlah unit kendaraan listrik yang dirakit sebuah pabrik pada lima bulan pertama tahun berjalan sebagai berikut:\n\n| Bulan | Jan | Feb | Mar | Apr | Mei |\n| :---: | :---: | :---: | :---: | :---: | :---: |\n| **Produksi (unit)** | $210$ | $225$ | $245$ | $270$ | $300$ |\n\nApabila pola pertumbuhan produksi bulanan terus berlanjut secara konsisten, pernyataan manakah yang **PASTI BENAR**?",
+      "opsi_jawaban": [
+        "A. Produksi pada bulan Juni mencapai $330$ unit.",
+        "B. Kenaikan produksi pada bulan Juli dibandingkan bulan Juni adalah $35$ unit.",
+        "C. Produksi pada bulan Agustus melampaui $400$ unit.",
+        "D. Total produksi selama bulan Juni dan Juli adalah $700$ unit.",
+        "E. Produksi pada bulan Juli tepat dua kali lipat produksi bulan Januari."
+      ],
+      "kunci_jawaban": "C",
+      "bedah_cepat_markdown": "Cek dulu selisih produksi dari Januari sampai Mei: $+15, +20, +25, +30$ unit. Terlihat jelas kenaikannya selalu bertambah $+5$ unit tiap bulan. Lanjutkan hitungannya: **Juni** $= 300 + 35 = 335$ unit (**A** salah), **Juli** $= 335 + 40 = 375$ unit (kenaikannya $40$ bukan $35$ sehingga **B** salah, total Juni–Juli $= 710$ sehingga **D** salah, dan bukan $2 \\times 210 = 420$ sehingga **E** salah). Terakhir, **Agustus** $= 375 + 45 = 420$ unit. Karena $420 > 400$, pernyataan yang pasti benar adalah **C**.",
+      "visual": null
+    }
+  ]
+}

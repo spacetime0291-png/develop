@@ -1,0 +1,239 @@
+{
+  "kode_subbab": "pm-04-02",
+  "subtes": "Subtes 7: Penalaran Matematika (PM)",
+  "bab": "Bab 4: Analisis Data dan Probabilitas Terapan",
+  "judul_subbab": "Peluang Kejadian dan Pengambilan Keputusan Berbasis Data",
+  "klasifikasi_materi": "INTI",
+  "indikator_klasifikasi_web": "Inti (Prioritas Utama UTBK)",
+  "zona_1_peta_taktis": {
+    "estimasi_menit_baca": 7,
+    "frekuensi_utbk": "Sangat Tinggi",
+    "exam_hook": {
+      "pertanyaan_pemantik": "Di final futsal sistem Best-of-Three, Tim Garuda punya peluang menang $0,6$ di tiap gim. Apakah peluang mereka jadi juara tetap $0,6$, atau justru lebih besar?",
+      "opsi_cepat": [
+        "Tetap 0,6 karena peluang tiap gim tidak berubah",
+        "Lebih besar dari 0,6 (tepatnya 0,648)"
+      ],
+      "jawaban_benar_index": 1,
+      "penjelasan_kilat": "Sistem Best-of-Three memberi tim yang lebih kuat 'nyawa cadangan' berupa 1 kali kesempatan kalah. Jadi, peluang juara Tim Garuda naik menjadi $0,6^2 + 2(0,6^2)(0,4) = 0,648$ ($64,8\\%$)."
+    },
+    "konsep_inti_markdown": "- **Peluang Dasar:** $P(A) = \\frac{n(A)}{n(S)}$, nilainya selalu di antara $0$ sampai $1$. Peluang kejadian tidak terjadi (komplemen) adalah $P(A^c) = 1 - P(A)$.\n- **Peluang Bersyarat:** $P(A|B) = \\frac{n(A \\cap B)}{n(B)}$. Abaikan total seluruh tabel; fokus saja pada baris atau kolom syarat $B$ sebagai semesta baru.\n- **Kejadian Gabungan:** Pilihan alternatif ('ATAU') yang tidak bisa terjadi bersamaan dijumlahkan ($+$). Tahapan berurutan ('LALU') yang saling bebas dikalikan ($\\times$).\n- **Keputusan Berbasis Data:** Bandingkan rata-rata keuntungan jangka panjang memakai nilai harapan $E(X) = \\sum x_i \\cdot P(x_i)$, atau cek peluang mencapai target aman.",
+    "radar_jebakan_utbk": [
+      "Tetap memakai total seluruh populasi tabel sebagai penyebut pada peluang bersyarat $P(A|B)$. Padahal, penyebut wajib dipersempit menjadi total kategori syarat $n(B)$.",
+      "Lupa mengalikan jumlah variasi urutan menang-kalah (seperti G-R-G dan R-G-G) pada seri pertandingan yang selesai di gim penentu."
+    ],
+    "stimulus_utama_bersama": "Panitia Bazar & Turnamen Futsal Antar-SMA **Nusantara Cup** mencatat aturan dan data operasional berikut:\n\n1. **Aturan Roda Undian & Kupon:** Pengunjung yang belanja minimal Rp50.000 boleh memutar Roda Undian berisi 8 juring sama besar: 4 juring *Voucher Rp10.000*, 2 juring *Merchandise*, 1 juring *Jakpot Rp100.000*, dan 1 juring *Zonk*. Jika panah berhenti di *Zonk*, pengunjung mendapat 1 kesempatan mengambil 1 kupon dari kotak berisi 6 kupon merah (hadiah hiburan) dan 4 kupon putih (kosong).\n2. **Survei Kepuasan Pengunjung (200 Responden):**\n\n| Metode Pembayaran | Puas | Tidak Puas | Total |\n| :--- | :---: | :---: | :---: |\n| **QRIS** | 110 | 10 | 120 |\n| **Tunai** | 50 | 30 | 80 |\n| **Total** | **160** | **40** | **200** |\n\n3. **Final Futsal Best-of-Three:** **Tim Garuda** bertemu **Tim Rajawali** dalam format *Best-of-Three* (tim pertama yang meraih 2 kemenangan jadi juara, tanpa hasil seri). Dari rekor pertemuan, peluang Tim Garuda menang di tiap gim adalah $0,6$ dan Tim Rajawali $0,4$, serta hasil tiap gim saling bebas.\n4. **Strategi Stok Tenant Minuman:** Modal minuman Rp6.000/cup dan harga jual Rp15.000/cup. Artinya, tiap cup terjual untung Rp9.000, sedangkan tiap cup sisa dibuang sehingga rugi modal Rp6.000. Berdasarkan prakiraan cuaca, peluang hujan adalah $0,3$ dan peluang cerah $0,7$. Saat cuaca cerah, permintaan selalu tinggi sehingga stok berapa pun habis terjual. Saat hujan, permintaan turun dan hanya laku **60 cup**. Pemilik *tenant* membandingkan dua pilihan stok harian:\n   - **Strategi A (stok 100 cup):** Saat cerah laku 100 cup; saat hujan laku 60 cup (sisa 40 cup).\n   - **Strategi B (stok 80 cup):** Saat cerah laku 80 cup; saat hujan laku 60 cup (sisa 20 cup).",
+    "visual": null,
+    "detail_materi_lengkap": {
+      "judul_blok": "Katalog Rumus Peluang dan Keputusan Berbasis Data",
+      "subjudul_ringkas": "Panduan praktis menghitung peluang permainan, membaca tabel data dua arah, memprediksi turnamen, dan memilih strategi terbaik.",
+      "mode_tampilan": "katalog_rumus_sifat",
+      "label_kolom": {
+        "kolom_1": "Konsep / Rumus & Syarat",
+        "kolom_2": "Contoh Hitung Mini",
+        "kolom_3": "Jebakan / Trik Cepat"
+      },
+      "kelompok": [
+        {
+          "nama_kelompok": "Peluang Dasar, Komplemen, dan Permainan",
+          "ringkasan_kelompok": "Cara menghitung peluang pada dadu kustom, kupon undian, dan roda putar.",
+          "buka_default": true,
+          "butir": [
+            {
+              "judul_poin": "Peluang Dasar dan Dadu Kustom",
+              "penjelasan_singkat": "Pakai $P(A) = \\frac{n(A)}{n(S)}$ dengan $0 \\le P(A) \\le 1$ jika setiap hasil punya peluang muncul yang sama.",
+              "contoh_penerapan": "Dadu 6 sisi bertuliskan angka $\\{1, 2, 2, 3, 5, 5\\}$ punya peluang muncul angka 5 sebesar **$P(5) = \\frac{2}{6} = \\frac{1}{3}$**.",
+              "jebakan_atau_catatan": "Jangan otomatis menganggap sisi dadu selalu angka 1 sampai 6. Selalu hitung berapa banyak sisi yang angkanya sama.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Peluang Sudut pada Roda Putar",
+              "penjelasan_singkat": "Pada roda putar, peluang panah berhenti di juring $A$ bergantung pada besar sudut pusatnya: $P(A) = \\frac{\\theta_A}{360^\\circ}$.",
+              "contoh_penerapan": "Juring hadiah utama bersudut $45^\\circ$ memberi peluang menang sebesar **$P = \\frac{45^\\circ}{360^\\circ} = \\frac{1}{8}$**.",
+              "jebakan_atau_catatan": "Jika ukuran tiap juring tidak sama besar, jangan hitung jumlah juringnya. Fokus langsung pada perbandingan sudut atau luasnya.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Trik Komplemen untuk Kejadian 'Minimal Satu'",
+              "penjelasan_singkat": "Peluang muncul minimal satu keberhasilan jauh lebih cepat dihitung lewat lawannya (gagal semua): $P(A) = 1 - P(A^c)$.",
+              "contoh_penerapan": "Jika peluang gagal tiap tembakan $0,4$, peluang cetak minimal satu gol dalam dua tembakan adalah **$1 - (0,4)^2 = 0,84$**.",
+              "jebakan_atau_catatan": "Lawan dari 'minimal satu berhasil' adalah 'semua gagal', bukan 'semua berhasil'.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Frekuensi Harapan Percobaan Berulang",
+              "penjelasan_singkat": "Untuk menebak berapa kali kejadian $A$ muncul dari $N$ kali percobaan, kalikan langsung: $F_h(A) = N \\times P(A)$.",
+              "contoh_penerapan": "Dari $120$ kali putaran roda dengan peluang menang $\\frac{1}{8}$, rata-rata kemenangannya adalah **$120 \\times \\frac{1}{8} = 15$ kali**.",
+              "jebakan_atau_catatan": "Frekuensi harapan hanyalah perkiraan rata-rata secara teori, bukan jaminan hasil pasti di lapangan.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Peluang Bersyarat dan Kejadian Gabungan",
+          "ringkasan_kelompok": "Trik membaca tabel data dua arah serta menggabungkan beberapa tahap kejadian.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Peluang Bersyarat pada Tabel Data",
+              "penjelasan_singkat": "Rumus $P(A|B) = \\frac{n(A \\cap B)}{n(B)}$ langsung mempersempit ruang sampel hanya pada baris atau kolom syarat $B$.",
+              "contoh_penerapan": "Dari $80$ produk yang lolos uji, $60$ dibuat Mesin X. Jika diketahui produk lolos uji, peluang berasal dari Mesin X adalah **$\\frac{60}{80} = 0,75$**.",
+              "jebakan_atau_catatan": "Jangan bagi dengan total seluruh isi tabel. Penyebutnya wajib total kategori syarat yang muncul setelah kata 'jika' atau 'diketahui'.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Aturan Tambah untuk Kejadian Saling Lepas",
+              "penjelasan_singkat": "Jika dua kejadian mustahil terjadi bersamaan ($A \\cap B = \\emptyset$), langsung jumlahkan: $P(A \\cup B) = P(A) + P(B)$.",
+              "contoh_penerapan": "Kotak berisi $3$ kupon emas, $5$ perak, dan $12$ kosong. Peluang terambil emas atau perak adalah **$\\frac{3}{20} + \\frac{5}{20} = 0,4$**.",
+              "jebakan_atau_catatan": "Pakai penjumlahan hanya untuk pilihan alternatif ('atau') dalam satu kali ambil, bukan untuk langkah yang berurutan.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Kejadian yang Bisa Terjadi Bersamaan (Irisan)",
+              "penjelasan_singkat": "Jika dua kategori punya irisan di tabel survei, kurangi irisannya agar tidak terhitung dua kali: $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$.",
+              "contoh_penerapan": "Dari $100$ orang, $50$ suka kopi, $40$ suka teh, dan $15$ suka keduanya. Peluang suka kopi atau teh adalah **$\\frac{50+40-15}{100} = 0,75$**.",
+              "jebakan_atau_catatan": "Lupa mengurangi irisan bikin hitungan ganda. Akibatnya, total peluang bisa salah dan bahkan lewat dari $1$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Pengambilan Berurutan Tanpa Pengembalian",
+              "penjelasan_singkat": "Saat benda pertama tidak dikembalikan, sisa benda untuk tahap kedua ikut berkurang: $P(A \\cap B) = P(A) \\times P(B|A)$.",
+              "contoh_penerapan": "Ambil $2$ kupon menang berturut-turut tanpa dikembalikan dari $4$ menang dan $6$ zonk: peluangnya **$\\frac{4}{10} \\times \\frac{3}{9} = \\frac{2}{15}$**.",
+              "jebakan_atau_catatan": "Waspadai kata 'sekaligus' atau 'tanpa dikembalikan'. Pembilang dan penyebut pada pengambilan kedua wajib dikurangi satu.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Rangkaian Pertandingan dan Keputusan Strategis",
+          "ringkasan_kelompok": "Menghitung peluang juara turnamen serta memilih opsi paling untung dan aman.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Peluang Turnamen Sistem Gugur",
+              "penjelasan_singkat": "Untuk juara di sistem gugur, tim wajib menang di semua babak. Kalikan saja peluang menang tiap babaknya.",
+              "contoh_penerapan": "Jika peluang menang semifinal $0,7$ dan final $0,6$, peluang tim tersebut juara adalah **$0,7 \\times 0,6 = 0,42$**.",
+              "jebakan_atau_catatan": "Jangan menjumlahkan peluang antarbabak. Tim baru bisa main di final kalau sudah lolos dari semifinal.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Peluang Seri Best-of-Three",
+              "penjelasan_singkat": "Tim jadi juara jika menang langsung $2$-$0$ ($p^2$), atau menang $2$-$1$ lewat tiga gim ($2p^2(1-p)$).",
+              "contoh_penerapan": "Dengan peluang menang tiap gim $p = 0,6$, peluang menang seri adalah **$(0,6)^2 + 2(0,6)^2(0,4) = 0,648$**.",
+              "jebakan_atau_catatan": "Pada skor $2$-$1$, tim juara wajib menang di gim ketiga. Jadi cuma ada $2$ urutan yang mungkin: M-K-M dan K-M-M.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Nilai Harapan dan Pilihan Strategi Terbaik",
+              "penjelasan_singkat": "Hitung rata-rata hasil pakai nilai harapan $E(X) = \\sum x_i \\cdot P(x_i)$, lalu cek juga risiko gagalnya sesuai permintaan soal.",
+              "contoh_penerapan": "Opsi A untung Rp$100$ ribu (peluang $0,6$) atau Rp$0$ (peluang $0,4$), sehingga **$E = \\text{Rp}60$ ribu**—lebih tinggi dari Opsi B ($E = \\text{Rp}50$ ribu).",
+              "jebakan_atau_catatan": "Masukkan angka rugi sebagai bilangan negatif ke rumus $E(X)$. Cek juga apakah soal meminta untung terbesar atau risiko terkecil.",
+              "visual": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zona_2_variasi_inti": [
+    {
+      "nomor_variasi": 1,
+      "nama_variasi": "Peluang pada Mekanisme Permainan",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Lihat aturan Roda Undian (8 juring) dan Kotak Kupon (6 merah, 4 putih) di stimulus utama. Berapa peluang seorang pengunjung pulang membawa hadiah (bukan Zonk lalu dapat kupon putih)?",
+      "bedah_pola_markdown": "**1. Petakan Alur Cerita:** Ada dua jalur supaya pengunjung bisa membawa pulang hadiah. Pertama, panah langsung berhenti di salah satu dari 7 juring berhadiah. Kedua (ATAU), panah kena 1 juring Zonk, LALU ia mengambil kupon merah.\n\n**2. Susun Hitungannya:**\n- Jalur 1 (langsung berhadiah): $P(H_1) = \\frac{7}{8}$.\n- Jalur 2 (kena Zonk LALU dapat kupon merah): karena dua tahap berurutan dan saling bebas, kalikan peluangnya, $P(Z \\cap M) = \\frac{1}{8} \\times \\frac{6}{10}$.\n\n**3. Hitung Cepat & Cek Trik Pintas:** Gabungkan kedua jalur terpisah dengan penjumlahan:\n$$P(\\text{Hadiah}) = \\frac{7}{8} + \\left(\\frac{1}{8} \\times \\frac{3}{5}\\right) = \\frac{35}{40} + \\frac{3}{40} = \\frac{38}{40} = 0,95$$\nJadi, $95\\%$ pengunjung pasti dapat hadiah. Mau cara yang jauh lebih cepat? Pakai komplemen (lawannya). Satu-satunya cara pulang dengan tangan kosong adalah kena Zonk LALU dapat kupon putih: $1 - \\left(\\frac{1}{8} \\times \\frac{4}{10}\\right) = 1 - 0,05 = 0,95$.",
+      "kunci_pembeda": "Selalu ingat aturannya: jalur pilihan terpisah ('ATAU') dijumlahkan, sedangkan langkah berurutan ('LALU') dikalikan.",
+      "visual": {
+        "tipe": "svg",
+        "kode": "<svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><text x='200' y='24' fill='#E2E8F0' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'>Pohon Keputusan: Roda Undian &amp; Kotak Kupon</text><circle cx='50' cy='125' r='16' fill='#38BDF8' fill-opacity='0.18' stroke='#38BDF8' stroke-width='2'/><text x='50' y='129' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Start</text><path d='M 66 118 L 155 72' stroke='#34D399' stroke-width='2' fill='none'/><text x='104' y='84' fill='#34D399' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>7/8</text><rect x='155' y='52' width='108' height='38' rx='6' fill='#34D399' fill-opacity='0.18' stroke='#34D399' stroke-width='1.5'/><text x='209' y='69' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>7 Juring Hadiah</text><text x='209' y='83' fill='#34D399' font-family='sans-serif' font-size='12' text-anchor='middle'>Langsung Menang</text><path d='M 66 132 L 155 168' stroke='#FB7185' stroke-width='2' fill='none'/><text x='104' y='164' fill='#FB7185' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>1/8</text><rect x='155' y='150' width='82' height='36' rx='6' fill='#FB7185' fill-opacity='0.18' stroke='#FB7185' stroke-width='1.5'/><text x='196' y='166' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>1 Zonk</text><text x='196' y='180' fill='#94A3B8' font-family='sans-serif' font-size='12' text-anchor='middle'>Ambil Kupon</text><path d='M 237 160 L 292 132' stroke='#34D399' stroke-width='2' fill='none'/><text x='262' y='138' fill='#34D399' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>6/10</text><rect x='292' y='112' width='86' height='36' rx='6' fill='#34D399' fill-opacity='0.18' stroke='#34D399' stroke-width='1.5'/><text x='335' y='128' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>6 Merah</text><text x='335' y='142' fill='#34D399' font-family='sans-serif' font-size='12' text-anchor='middle'>Hadiah (3/40)</text><path d='M 237 176 L 292 198' stroke='#FB7185' stroke-width='1.5' stroke-dasharray='4 3' fill='none'/><text x='262' y='202' fill='#FB7185' font-family='sans-serif' font-size='12' text-anchor='middle'>4/10</text><rect x='292' y='182' width='86' height='36' rx='6' fill='#1E293B' stroke='#FB7185' stroke-width='1.5' stroke-dasharray='4 3'/><text x='335' y='198' fill='#94A3B8' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>4 Putih</text><text x='335' y='212' fill='#FB7185' font-family='sans-serif' font-size='12' text-anchor='middle'>Zonk (2/40)</text></svg>",
+        "caption": "Diagram pohon jalur peluang memperoleh hadiah pada roda undian dan kotak kupon"
+      }
+    },
+    {
+      "nomor_variasi": 2,
+      "nama_variasi": "Peluang Bersyarat dari Tabel Data Dua Arah",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Lihat tabel survei 200 pengunjung di stimulus utama. Jika satu pengunjung dipilih acak dan diketahui ia merasa Tidak Puas, berapa peluang ia membayar pakai Tunai?",
+      "bedah_pola_markdown": "**1. Tangkap Syaratnya:** Kalimat 'diketahui ia merasa Tidak Puas' adalah kunci utamanya. Artinya, lupakan 160 pengunjung yang Puas; dunia kita sekarang cuma berisi kelompok pengunjung yang Tidak Puas ($B$).\n\n**2. Pasang Rumus Peluang Bersyarat:** Kita cari proporsi pengguna Tunai ($A$) di dalam kolom Tidak Puas ($B$):\n$$P(\\text{Tunai} \\mid \\text{Tidak Puas}) = \\frac{n(\\text{Tunai} \\cap \\text{Tidak Puas})}{n(\\text{Tidak Puas})}$$\n\n**3. Eksekusi & Baca Makna Datanya:** Dari tabel, total pengunjung yang Tidak Puas adalah $10 + 30 = 40$ orang. Di antara 40 orang itu, pengguna Tunai ada $30$ orang. Langsung bagi saja:\n$$P(\\text{Tunai} \\mid \\text{Tidak Puas}) = \\frac{30}{40} = \\frac{3}{4} = 0,75$$\nArtinya, $75\\%$ keluhan berasal dari transaksi tunai. Secara praktis, panitia sebaiknya mendorong pembayaran QRIS agar antrean lebih lancar.",
+      "kunci_pembeda": "Rahasia peluang bersyarat ada di penyebutnya: ganti total seluruh tabel menjadi total baris atau kolom syarat yang disebutkan soal.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 3,
+      "nama_variasi": "Peluang Pertandingan Sistem Gugur atau Best-of-Three",
+      "kategori_variasi": "Pengayaan",
+      "stimulus_mini": "Lihat data final futsal Best-of-Three antara Tim Garuda (peluang menang 0,6) dan Tim Rajawali (0,4) di stimulus utama. Berapa peluang Tim Garuda keluar sebagai juara?",
+      "bedah_pola_markdown": "**1. Daftar Semua Skenario Juara:** Di format *Best-of-Three*, tim pertama yang menang 2 kali langsung juara. Jadi Tim Garuda bisa juara lewat 3 skenario:\n- Menang langsung 2-0 (`G-G`). Gim ke-3 tidak perlu dimainkan.\n- Menang 2-1 dengan urutan menang-kalah-menang (`G-R-G`).\n- Menang 2-1 dengan urutan kalah-menang-menang (`R-G-G`).\n\n**2. Susun Model Peluangnya:** Karena hasil tiap gim saling bebas dengan $P(G) = 0,6$ dan $P(R) = 0,4$, kita jumlahkan peluang ketiga skenario tersebut:\n$$P(\\text{Juara}) = P(G)^2 + 2 \\times P(G)^2 \\times P(R)$$\n\n**3. Hitung & Pahami Polanya:**\n$$P(\\text{Juara}) = (0,6)^2 + 2(0,6)^2(0,4) = 0,36 + 2(0,36)(0,4) = 0,36 + 0,288 = 0,648$$\nPeluang juara Tim Garuda ($64,8\\%$) naik dibandingkan peluang menang satu gim ($60\\%$). Semakin panjang seri pertandingan, semakin kecil pengaruh faktor keberuntungan sesaat.",
+      "kunci_pembeda": "Pada skor 2-1, gim terakhir wajib dimenangkan tim juara. Jadi, tukar-menukar urutan menang-kalah hanya terjadi di dua gim pertama.",
+      "visual": {
+        "tipe": "svg",
+        "kode": "<svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><text x='200' y='24' fill='#E2E8F0' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'>Jalur Kemenangan Best-of-Three (Tim Garuda)</text><text x='62' y='46' fill='#94A3B8' font-family='sans-serif' font-size='12' text-anchor='middle'>Gim 1</text><text x='166' y='46' fill='#94A3B8' font-family='sans-serif' font-size='12' text-anchor='middle'>Gim 2</text><text x='272' y='46' fill='#94A3B8' font-family='sans-serif' font-size='12' text-anchor='middle'>Gim 3</text><text x='352' y='46' fill='#94A3B8' font-family='sans-serif' font-size='12' text-anchor='middle'>Peluang</text><rect x='34' y='62' width='56' height='28' rx='6' fill='#38BDF8' fill-opacity='0.18' stroke='#38BDF8' stroke-width='1.5'/><text x='62' y='80' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>G (0,6)</text><line x1='90' y1='76' x2='138' y2='76' stroke='#34D399' stroke-width='2'/><rect x='138' y='62' width='56' height='28' rx='6' fill='#34D399' fill-opacity='0.22' stroke='#34D399' stroke-width='2'/><text x='166' y='80' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>G (0,6)</text><line x1='194' y1='76' x2='318' y2='76' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='5 4'/><text x='256' y='71' fill='#94A3B8' font-family='sans-serif' font-size='12' text-anchor='middle'>2-0 (Selesai)</text><text x='352' y='80' fill='#34D399' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>0,360</text><rect x='34' y='114' width='56' height='28' rx='6' fill='#38BDF8' fill-opacity='0.18' stroke='#38BDF8' stroke-width='1.5'/><text x='62' y='132' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>G (0,6)</text><line x1='90' y1='128' x2='138' y2='128' stroke='#FB7185' stroke-width='2'/><rect x='138' y='114' width='56' height='28' rx='6' fill='#FB7185' fill-opacity='0.18' stroke='#FB7185' stroke-width='1.5'/><text x='166' y='132' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>R (0,4)</text><line x1='194' y1='128' x2='244' y2='128' stroke='#34D399' stroke-width='2'/><rect x='244' y='114' width='56' height='28' rx='6' fill='#34D399' fill-opacity='0.22' stroke='#34D399' stroke-width='2'/><text x='272' y='132' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>G (0,6)</text><text x='352' y='132' fill='#34D399' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>0,144</text><rect x='34' y='166' width='56' height='28' rx='6' fill='#FB7185' fill-opacity='0.18' stroke='#FB7185' stroke-width='1.5'/><text x='62' y='184' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>R (0,4)</text><line x1='90' y1='180' x2='138' y2='180' stroke='#38BDF8' stroke-width='2'/><rect x='138' y='166' width='56' height='28' rx='6' fill='#38BDF8' fill-opacity='0.18' stroke='#38BDF8' stroke-width='1.5'/><text x='166' y='184' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>G (0,6)</text><line x1='194' y1='180' x2='244' y2='180' stroke='#34D399' stroke-width='2'/><rect x='244' y='166' width='56' height='28' rx='6' fill='#34D399' fill-opacity='0.22' stroke='#34D399' stroke-width='2'/><text x='272' y='184' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>G (0,6)</text><text x='352' y='184' fill='#34D399' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>0,144</text><line x1='34' y1='206' x2='376' y2='206' stroke='#1E293B' stroke-width='1.5'/><text x='200' y='224' fill='#FBBF24' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Total P(Garuda Juara) = 0,360 + 0,144 + 0,144 = 0,648</text></svg>",
+        "caption": "Bagan 3 skenario kemenangan Tim Garuda pada seri final Best-of-Three"
+      }
+    },
+    {
+      "nomor_variasi": 4,
+      "nama_variasi": "Membandingkan Strategi dan Memilih Risiko Terkecil",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Lihat data tenant minuman Strategi A (stok 100 cup) dan Strategi B (stok 80 cup) dengan peluang hujan 0,3 dan cerah 0,7 di stimulus utama. Strategi mana yang paling aman jika pemilik menargetkan laba minimal Rp400.000?",
+      "bedah_pola_markdown": "**1. Pahami Dua Kriteria Keputusan:** Tiap strategi menghasilkan dua angka laba sesuai cuaca. Untuk memilih strategi terbaik, kita cek dua hal: rata-rata laba jangka panjang $E(L)$ dan peluang tembus target aman minimal $\\text{Rp400.000}$.\n\n**2. Hitung Laba Tiap Kondisi:** Ingat, $\\text{Laba} = (\\text{Terjual} \\times 9.000) - (\\text{Sisa} \\times 6.000)$.\n- **Strategi A (100 cup):**\n  - Cerah (laku 100, sisa 0): $L_{\\text{cerah}} = 100 \\times 9.000 = \\text{Rp900.000}$.\n  - Hujan (laku 60, sisa 40): $L_{\\text{hujan}} = 540.000 - 240.000 = \\text{Rp300.000}$.\n  - Nilai harapan: $E(L_A) = 0,7(900.000) + 0,3(300.000) = 630.000 + 90.000 = \\text{Rp720.000}$.\n- **Strategi B (80 cup):**\n  - Cerah (laku 80, sisa 0): $L_{\\text{cerah}} = 80 \\times 9.000 = \\text{Rp720.000}$.\n  - Hujan (laku 60, sisa 20): $L_{\\text{hujan}} = 540.000 - 120.000 = \\text{Rp420.000}$.\n  - Nilai harapan: $E(L_B) = 0,7(720.000) + 0,3(420.000) = 504.000 + 126.000 = \\text{Rp630.000}$.\n\n**3. Ambil Keputusan Sesuai Target:** Meski rata-rata laba Strategi A lebih besar, saat hujan labanya jatuh ke $\\text{Rp300.000}$ (gagal target; peluang aman cuma $0,7$). Sebaliknya, Strategi B selalu tembus $\\ge \\text{Rp400.000}$ baik saat cerah maupun hujan (peluang aman $1,0$ atau $100\\%$). Jadi, **Strategi B** paling aman dengan risiko gagal terkecil.",
+      "kunci_pembeda": "Bedakan tujuan soal: jika diminta rata-rata untung tertinggi pilih $E(X)$ terbesar, tetapi jika diminta paling aman mencapai target pilih yang risiko gagalnya terkecil.",
+      "visual": null
+    }
+  ],
+  "zona_3_uji_pemahaman": [
+    {
+      "nomor_soal": 1,
+      "menguji_variasi_ke": [
+        1,
+        2
+      ],
+      "tipe_soal_utbk": "Standard MC (5 Opsi)",
+      "pertanyaan_markdown": "Pada Roda Undian Nusantara Cup yang berisi 8 juring sama besar (4 *Voucher Rp10.000*, 2 *Merchandise*, 1 *Jakpot Rp100.000*, dan 1 *Zonk*), diketahui seorang pengunjung **gagal mendapatkan Jakpot Rp100.000** saat memutar roda. Peluang pengunjung tersebut pulang membawa **Voucher Rp10.000** adalah ....",
+      "opsi_jawaban": [
+        "A. $\\frac{1}{2}$",
+        "B. $\\frac{4}{7}$",
+        "C. $\\frac{5}{8}$",
+        "D. $\\frac{3}{4}$",
+        "E. $\\frac{7}{8}$"
+      ],
+      "kunci_jawaban": "B",
+      "bedah_cepat_markdown": "Karena sudah pasti gagal dapat Jakpot ($1$ juring), coret juring tersebut dari pilihan. Ruang sampel kita langsung menyusut dari $8$ menjadi $7$ juring tersisa. Dari $7$ juring itu, ada $4$ juring Voucher Rp10.000 (juring Zonk tidak menghasilkan voucher, hanya kupon hiburan atau kosong). Jadi, $P(\\text{Voucher} \\mid \\text{Bukan Jakpot}) = \\frac{4}{7}$. Hati-hati dengan Opsi A yang masih memakai penyebut awal $8$ ($\\frac{4}{8}$).",
+      "visual": {
+        "tipe": "svg",
+        "kode": "<svg viewBox='0 0 380 230' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><text x='190' y='24' fill='#E2E8F0' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'>Roda Undian (8 Juring) - Ruang Sampel Tereduksi</text><g transform='translate(115, 125)'><path d='M 0 0 L 0 -76 A 76 76 0 0 1 53.7 -53.7 Z' fill='#1E293B' stroke='#FB7185' stroke-width='1.5' stroke-dasharray='4 3'/><path d='M 0 0 L 53.7 -53.7 A 76 76 0 0 1 76 0 Z' fill='#38BDF8' fill-opacity='0.18' stroke='#38BDF8' stroke-width='1.5'/><path d='M 0 0 L 76 0 A 76 76 0 0 1 53.7 53.7 Z' fill='#38BDF8' fill-opacity='0.18' stroke='#38BDF8' stroke-width='1.5'/><path d='M 0 0 L 53.7 53.7 A 76 76 0 0 1 0 76 Z' fill='#38BDF8' fill-opacity='0.18' stroke='#38BDF8' stroke-width='1.5'/><path d='M 0 0 L 0 76 A 76 76 0 0 1 -53.7 53.7 Z' fill='#38BDF8' fill-opacity='0.18' stroke='#38BDF8' stroke-width='1.5'/><path d='M 0 0 L -53.7 53.7 A 76 76 0 0 1 -76 0 Z' fill='#34D399' fill-opacity='0.18' stroke='#34D399' stroke-width='1.5'/><path d='M 0 0 L -76 0 A 76 76 0 0 1 -53.7 -53.7 Z' fill='#34D399' fill-opacity='0.18' stroke='#34D399' stroke-width='1.5'/><path d='M 0 0 L -53.7 -53.7 A 76 76 0 0 1 0 -76 Z' fill='#FBBF24' fill-opacity='0.18' stroke='#FBBF24' stroke-width='1.5'/><text x='19' y='-46' fill='#FB7185' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>JP</text><text x='46' y='-19' fill='#E2E8F0' font-family='sans-serif' font-size='12' text-anchor='middle'>10k</text><text x='46' y='24' fill='#E2E8F0' font-family='sans-serif' font-size='12' text-anchor='middle'>10k</text><text x='19' y='50' fill='#E2E8F0' font-family='sans-serif' font-size='12' text-anchor='middle'>10k</text><text x='-19' y='50' fill='#E2E8F0' font-family='sans-serif' font-size='12' text-anchor='middle'>10k</text><text x='-46' y='24' fill='#34D399' font-family='sans-serif' font-size='12' text-anchor='middle'>20k</text><text x='-46' y='-19' fill='#34D399' font-family='sans-serif' font-size='12' text-anchor='middle'>20k</text><text x='-22' y='-46' fill='#FBBF24' font-family='sans-serif' font-size='12' text-anchor='middle'>Zonk</text><circle cx='0' cy='0' r='10' fill='#0B1120' stroke='#E2E8F0' stroke-width='1.5'/></g><rect x='215' y='54' width='142' height='142' rx='8' fill='#1E293B' fill-opacity='0.45' stroke='#1E293B' stroke-width='1'/><text x='227' y='74' fill='#FB7185' font-family='sans-serif' font-size='12' font-weight='bold'>✕ 1 Jakpot (Bukan)</text><text x='227' y='96' fill='#38BDF8' font-family='sans-serif' font-size='12'>● 4 Voucher 10k</text><text x='227' y='118' fill='#34D399' font-family='sans-serif' font-size='12'>● 2 Voucher 20k</text><text x='227' y='140' fill='#FBBF24' font-family='sans-serif' font-size='12'>● 1 Zonk</text><line x1='227' y1='154' x2='345' y2='154' stroke='#94A3B8' stroke-width='1' stroke-dasharray='4 3'/><text x='286' y='178' fill='#FBBF24' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'>P(10k | Bukan JP) = ?</text></svg>",
+        "caption": "Visualisasi roda undian 8 juring dengan eliminasi juring Jakpot"
+      }
+    },
+    {
+      "nomor_soal": 2,
+      "menguji_variasi_ke": [
+        3
+      ],
+      "tipe_soal_utbk": "Standard MC (5 Opsi)",
+      "pertanyaan_markdown": "Pada final futsal *Best-of-Three* (juara butuh 2 kemenangan), peluang Tim Garuda menang di tiap gim adalah $0,6$ dan Tim Rajawali $0,4$ secara saling bebas. Jika **Tim Rajawali berhasil memenangkan gim pertama**, peluang Tim Garuda membalikkan keadaan dan menjadi juara adalah ....",
+      "opsi_jawaban": [
+        "A. $0,144$",
+        "B. $0,240$",
+        "C. $0,288$",
+        "D. $0,360$",
+        "E. $0,648$"
+      ],
+      "kunci_jawaban": "D",
+      "bedah_cepat_markdown": "Gim pertama sudah selesai dengan skor 0–1 untuk Rajawali, jadi peluang gim pertama tidak perlu dikalikan lagi. Agar bisa juara, Tim Garuda tidak boleh kalah lagi dan wajib menang di gim kedua LALU menang di gim ketiga. Karena tiap gim saling bebas, kalikan langsung peluangnya: $0,6 \\times 0,6 = 0,360$. Opsi A terjebak ikut mengalikan kekalahan gim pertama ($0,4 \\times 0,36$), sedangkan Opsi E adalah peluang juara sebelum laga dimulai.",
+      "visual": null
+    },
+    {
+      "nomor_soal": 3,
+      "menguji_variasi_ke": [
+        4
+      ],
+      "tipe_soal_utbk": "Isian Singkat",
+      "pertanyaan_markdown": "Pada *tenant* minuman bazar (laba Rp9.000/cup terjual dan rugi Rp6.000/cup sisa), stok selalu habis terjual saat cerah, tetapi hanya laku 60 cup saat hujan. Pemilik membandingkan **Strategi A (stok 100 cup)** dan **Strategi B (stok 80 cup)**. Jika prakiraan cuaca terbaru mengubah **peluang hujan menjadi $0,5$** (sehingga peluang cerah juga $0,5$), berapa rupiah selisih nilai harapan keuntungan kedua strategi tersebut? *(Tuliskan jawaban dalam bilangan bulat penuh tanpa titik maupun simbol Rp, contoh: 50000)*",
+      "opsi_jawaban": [],
+      "kunci_jawaban": "30000",
+      "bedah_cepat_markdown": "Hitung dulu laba tiap kondisi untuk kedua strategi:\n- **Strategi A (100 cup):** Cerah $= 100 \\times 9.000 = 900.000$; Hujan $= (60 \\times 9.000) - (40 \\times 6.000) = 540.000 - 240.000 = 300.000$. Nilai harapannya: $E(L_A) = 0,5(900.000) + 0,5(300.000) = 450.000 + 150.000 = 600.000$.\n- **Strategi B (80 cup):** Cerah $= 80 \\times 9.000 = 720.000$; Hujan $= (60 \\times 9.000) - (20 \\times 6.000) = 540.000 - 120.000 = 420.000$. Nilai harapannya: $E(L_B) = 0,5(720.000) + 0,5(420.000) = 360.000 + 210.000 = 570.000$.\n\nSelisih nilai harapan keuntungan keduanya adalah $600.000 - 570.000 = 30.000$ rupiah.",
+      "visual": null
+    }
+  ]
+}

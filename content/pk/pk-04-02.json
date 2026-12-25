@@ -1,0 +1,235 @@
+{
+  "kode_subbab": "pk-04-02",
+  "subtes": "Subtes 4: Pengetahuan Kuantitatif (PK)",
+  "bab": "Bab 4: Statistika Dasar",
+  "judul_subbab": "Ukuran Penyebaran (Jangkauan, Kuartil, Simpangan)",
+  "klasifikasi_materi": "PENGAYAAN",
+  "indikator_klasifikasi_web": "Pengayaan (Pendalaman Skor 700+)",
+  "zona_1_peta_taktis": {
+    "estimasi_menit_baca": 8,
+    "frekuensi_utbk": "Tinggi",
+    "exam_hook": {
+      "pertanyaan_pemantik": "Semua angka pada data $A = \\{2, 5, 8, 11\\}$ dikalikan $3$, lalu dikurangi $4$. Bagaimana nilai simpangan baku ($s$) yang baru?",
+      "opsi_cepat": [
+        "Berubah menjadi $3s - 4$",
+        "Berubah menjadi $3s$"
+      ],
+      "jawaban_benar_index": 1,
+      "penjelasan_kilat": "Simpangan baku hanya terpengaruh perkalian atau pembagian. Pengurangan $4$ cuma menggeser semua data secara seragam, jadi jarak antardata tidak berubah."
+    },
+    "konsep_inti_markdown": "- **Jangkauan ($R$):** Selisih data terbesar dan terkecil, $R = x_{\\max} - x_{\\min}$.\n- **Kuartil & Hamparan ($H$):** Urutkan data dulu. $Q_2$ adalah median, $Q_1$ median paruh bawah, $Q_3$ median paruh atas, dan $H = Q_3 - Q_1$.\n- **Simpangan Rata-rata ($SR$), Ragam ($s^2$), dan Simpangan Baku ($s$):**\n$$SR = \\frac{\\sum |x_i - \\bar{x}|}{n}, \\quad s^2 = \\frac{\\sum (x_i - \\bar{x})^2}{n}, \\quad s = \\sqrt{s^2}$$\n- **Efek Operasi $y = ax + b$:** Konstanta $b$ selalu diabaikan. Untuk $R, H, Q_d, SR,$ dan $s$, nilainya dikali $|a|$. Khusus **ragam ($s^2$)**, nilainya dikali $a^2$.",
+    "radar_jebakan_utbk": [
+      "Lupa mengurutkan data dari terkecil ke terbesar sebelum mencari kuartil ($Q_1, Q_2, Q_3$) dan median.",
+      "Ikut menambah atau mengurangi konstanta $b$ saat data diubah menjadi $ax + b$, atau lupa mengkuadratkan $a$ khusus untuk ragam ($s^2$)."
+    ],
+    "stimulus_utama_bersama": null,
+    "visual": null,
+    "detail_materi_lengkap": {
+      "judul_blok": "Katalog Rumus & Sifat Ukuran Penyebaran Data UTBK",
+      "subjudul_ringkas": "Ringkasan rumus jangkauan, kuartil, simpangan, efek kali-tambah data, serta trik bandingkan sebaran tanpa hitung manual.",
+      "mode_tampilan": "katalog_rumus_sifat",
+      "label_kolom": {
+        "kolom_1": "Sifat / Rumus & Syarat",
+        "kolom_2": "Contoh Hitung Mini",
+        "kolom_3": "Jebakan / Trik Cepat"
+      },
+      "kelompok": [
+        {
+          "nama_kelompok": "Jangkauan, Kuartil, dan Mencari Data yang Hilang",
+          "ringkasan_kelompok": "Menghitung sebaran letak data dan menebak nilai data yang belum diketahui.",
+          "buka_default": true,
+          "butir": [
+            {
+              "judul_poin": "Jangkauan Data Tunggal ($R$)",
+              "penjelasan_singkat": "Selisih nilai terbesar dan terkecil setelah data diurutkan: $R = x_{\\max} - x_{\\min}$, dengan syarat $R \\ge 0$.",
+              "contoh_penerapan": "Data terurut $4, 6, 7, 10, 15$ punya jangkauan **$R = 15 - 4 = 11$**.",
+              "jebakan_atau_catatan": "Urutkan data dulu agar tidak salah ambil ujung. Nilai $R = 0$ hanya terjadi jika semua angka sama persis.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Gabungan Jangkauan, Mean, dan Median",
+              "penjelasan_singkat": "Padukan tiga kunci: total data $\\sum x_i = n\\bar{x}$, selisih ujung $x_n - x_1 = R$, dan posisi tengah median.",
+              "contoh_penerapan": "Tiga bilangan berjangkauan $9$, median $6$, dan mean $7$ pasti berurutan **$3, 6, 12$**.",
+              "jebakan_atau_catatan": "Cek syarat tambahan di soal (seperti bilangan bulat positif atau modus tunggal) supaya hasilnya tunggal.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Menentukan Kuartil ($Q_1, Q_2, Q_3$) Data Tunggal",
+              "penjelasan_singkat": "Urutkan data lalu cari $Q_2$ (median). Setelah itu, cari median paruh bawah ($Q_1$) dan median paruh atas ($Q_3$).",
+              "contoh_penerapan": "Data $2, 4, 5, 7, 8, 10, 12$ punya $Q_2 = 7$, **$Q_1 = 4$**, dan **$Q_3 = 10$**.",
+              "jebakan_atau_catatan": "Jika jumlah data ($n$) ganjil, angka di posisi $Q_2$ jangan diikutkan lagi saat mencari $Q_1$ dan $Q_3$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Hamparan ($H$) dan Simpangan Kuartil ($Q_d$)",
+              "penjelasan_singkat": "Jangkauan antarkuartil (hamparan) adalah $H = Q_3 - Q_1$, sedangkan simpangan kuartilnya $Q_d = \\frac{1}{2}(Q_3 - Q_1)$.",
+              "contoh_penerapan": "Jika $Q_1 = 4$ dan $Q_3 = 10$, maka hamparan **$H = 6$** dan **$Q_d = 3$**.",
+              "jebakan_atau_catatan": "Ingat bahwa $H$ selalu dua kali $Q_d$. Keduanya kebal terhadap angka ekstrem (pencilan) di ujung data.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Simpangan Rata-Rata, Ragam, dan Simpangan Baku",
+          "ringkasan_kelompok": "Mengukur seberapa jauh rata-rata penyimpangan tiap angka dari nilai rata-ratanya (mean).",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Simpangan Rata-Rata ($SR$)",
+              "penjelasan_singkat": "Rata-rata jarak mutlak tiap data ke meannya: $SR = \\frac{\\sum |x_i - \\bar{x}|}{n}$ untuk $n \\ge 1$.",
+              "contoh_penerapan": "Data $2, 4, 6$ ($\\bar{x} = 4$) punya **$SR = \\frac{|2-4|+|4-4|+|6-4|}{3} = \\frac{4}{3}$**.",
+              "jebakan_atau_catatan": "Wajib pakai tanda mutlak! Tanpa mutlak, jumlah selisih $\\sum (x_i - \\bar{x})$ akan selalu jadi $0$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Ragam ($s^2$) dan Simpangan Baku ($s$)",
+              "penjelasan_singkat": "Ragam adalah rata-rata kuadrat selisih $s^2 = \\frac{\\sum (x_i - \\bar{x})^2}{n}$, lalu simpangan bakunya $s = \\sqrt{s^2}$.",
+              "contoh_penerapan": "Data $2, 4, 6$ ($\\bar{x} = 4$) punya ragam **$s^2 = \\frac{4+0+4}{3} = \\frac{8}{3}$** dan **$s = \\frac{2}{3}\\sqrt{6}$**.",
+              "jebakan_atau_catatan": "Di UTBK, selalu bagi dengan $n$ (bukan $n - 1$). Cek juga apakah soal menanyakan ragam ($s^2$) atau simpangan baku ($s$).",
+              "visual": null
+            },
+            {
+              "judul_poin": "Rumus Alternatif Ragam (Untuk Mean Pecahan)",
+              "penjelasan_singkat": "Pakai rumus $s^2 = \\frac{\\sum x_i^2}{n} - (\\bar{x})^2$ jika nilai meannya berupa pecahan agar tidak repot mengkuadratkan selisih pecahan.",
+              "contoh_penerapan": "Data $1, 2, 4$ punya $\\sum x_i^2 = 21$ dan $\\bar{x} = \\frac{7}{3}$, maka **$s^2 = \\frac{21}{3} - \\frac{49}{9} = \\frac{14}{9}$**.",
+              "jebakan_atau_catatan": "Jangan tertukar antara rata-rata kuadrat ($\\frac{\\sum x_i^2}{n}$) dengan kuadrat dari rata-rata ($(\\bar{x})^2$).",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Efek Ubah Data ($y = ax + b$) & Bandingkan Sebaran Cepat",
+          "ringkasan_kelompok": "Menghitung perubahan ukuran sebaran dan membandingkan simpangan baku tanpa hitungan panjang.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Efek $y = ax + b$ pada $R, H, Q_d, SR,$ dan $s$",
+              "penjelasan_singkat": "Semua ukuran sebaran non-kuadrat ($R, H, Q_d, SR, s$) cukup dikalikan $|a|$, sedangkan konstanta $b$ diabaikan.",
+              "contoh_penerapan": "Jika $s_x = 4$ dan data diubah jadi $y = -3x + 10$, maka **$s_y = |-3| \\times 4 = 12$**.",
+              "jebakan_atau_catatan": "Pengali negatif tetap menghasilkan simpangan positif karena ada tanda mutlak $|a|$. Angka $+10$ tidak berpengaruh.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Efek $y = ax + b$ pada Ragam ($s^2$)",
+              "penjelasan_singkat": "Karena ragam adalah hasil kuadrat, faktor pengalinya ikut dikuadratkan menjadi $s_y^2 = a^2 s_x^2$ (konstanta $b$ tetap diabaikan).",
+              "contoh_penerapan": "Jika $s_x^2 = 5$ dan $y = 2x - 7$, maka ragam barunya **$s_y^2 = 2^2 \\times 5 = 20$**.",
+              "jebakan_atau_catatan": "Jebakan klasik UTBK: mengalikan ragam dengan $|a|$ saja tanpa mengkuadratkannya menjadi $a^2$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Efek Tambah atau Kurang Konstanta (Data Bergeser)",
+              "penjelasan_singkat": "Menambah atau mengurangi semua data dengan angka tetap $k$ tidak mengubah nilai $R, H, SR, s^2,$ maupun $s$.",
+              "contoh_penerapan": "Simpangan baku dari $102, 105, 108$ **sama persis** dengan simpangan baku dari $2, 5, 8$.",
+              "jebakan_atau_catatan": "Trik cepat: jika bertemu angka ratusan, kurangi semua data dengan bilangan bulat terdekat agar hitungannya jauh lebih ringan.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Tebak Simpangan Baku Terkecil Tanpa Menghitung",
+              "penjelasan_singkat": "Simpangan baku bernilai nol ($s = 0$) jika semua data sama, dan makin kecil saat angka-angkanya rapat di dekat mean.",
+              "contoh_penerapan": "Antara $A = \\{4, 5, 6\\}$ dan $B = \\{1, 5, 9\\}$, simpangan baku terkecil milik **$A$ karena jaraknya lebih rapat**.",
+              "jebakan_atau_catatan": "Besar nominal angka tidak menentukan sebaran. Data $\\{99, 100, 101\\}$ jauh lebih rapat daripada $\\{1, 5, 9\\}$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Tebak Simpangan Baku Terbesar (Menumpuk di Ujung)",
+              "penjelasan_singkat": "Untuk banyak data dan jangkauan yang sama, simpangan baku terbesar muncul saat data menumpuk di dua ujung ekstrem.",
+              "contoh_penerapan": "Antara $P = \\{1, 5, 5, 9\\}$ dan $Q = \\{1, 1, 9, 9\\}$, simpangan baku terbesar milik **$Q$ karena menumpuk di ujung**.",
+              "jebakan_atau_catatan": "Jangan hanya melihat jangkauannya. Dua data berjangkauan sama bisa punya $s$ berbeda tergantung jarak tiap angka ke pusatnya.",
+              "visual": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zona_2_variasi_inti": [
+    {
+      "nomor_variasi": 1,
+      "nama_variasi": "Kombinasi Jangkauan ($R$), Mean, dan Median untuk Mencari Nilai Data",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Empat bilangan asli terurut $a \\le b \\le c \\le d$ memiliki mean $7,5$, median $7$, dan jangkauan $6$. Tentukan nilai $d$ jika modus data tersebut tunggal dan bernilai $7$.",
+      "bedah_pola_markdown": "**Langkah Berpikir (Konsep Dasar)**\nMulai dari bagian tengah karena informasi median dan modus paling cepat mengunci angka. Mediannya $7$, artinya $\\frac{b+c}{2} = 7 \\Rightarrow b+c = 14$. Karena modus tunggalnya $7$, angka $7$ harus muncul minimal dua kali. Supaya jumlah $b+c=14$ terpenuhi, mau tidak mau $b = 7$ dan $c = 7$.\n\nSekarang cari kedua ujungnya ($a$ dan $d$). Mean $7,5$ untuk $4$ data memberi total $4 \\times 7,5 = 30$. Karena $b + c = 14$, sisa jumlah ujungnya adalah $a + d = 30 - 14 = 16$. Gabungkan dengan syarat jangkauan $d - a = 6$. Jumlahkan kedua persamaan: $(a + d) + (d - a) = 16 + 6 \\Rightarrow 2d = 22$. Jadi, $d = 11$ dan $a = 5$ (urutannya $5, 7, 7, 11$).\n\n**Jalur Taktis UTBK**\nJika median sama dengan modus tunggal pada data genap, langsung kunci dua suku tengahnya sama ($b = c = 7$). Lalu hitung ujung terbesar secara instan: $d = \\frac{\\text{sisa jumlah} + R}{2} = \\frac{(30 - 14) + 6}{2} = 11$.",
+      "kunci_pembeda": "Kunci dulu bagian tengah memakai median dan modus, baru eliminasi dua ujungnya menggunakan total data dan jangkauan.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 2,
+      "nama_variasi": "Menentukan Kuartil ($Q_1, Q_2, Q_3$) dan Jangkauan Antarkuartil ($H$)",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Diketahui data skor kuis $7$ siswa adalah $14, 10, 18, 12, 20, 15, 11$. Tentukan nilai jangkauan antarkuartil ($H$) dari kumpulan data tersebut.",
+      "bedah_pola_markdown": "**Langkah Berpikir (Konsep Dasar)**\nAturan wajib sebelum mencari kuartil: urutkan datanya dulu dari kecil ke besar. Hasilnya: $10, 11, 12, 14, 15, 18, 20$.\n\nKarena ada $7$ data (ganjil), nilai tengah ($Q_2$) tepat berada di urutan ke-$4$, yaitu $14$. Sekarang coret angka $14$ tersebut agar data terbelah menjadi dua kelompok yang seimbang. Kelompok bawah berisi $10, 11, 12$, sehingga nilai tengahnya $Q_1 = 11$. Kelompok atas berisi $15, 18, 20$, sehingga nilai tengahnya $Q_3 = 18$. Terakhir, tinggal kurangkan: $H = Q_3 - Q_1 = 18 - 11 = 7$.\n\n**Jalur Taktis UTBK**\nUntuk $n = 7$, posisi kuartil selalu jatuh tepat di urutan ke-$2$, ke-$4$, dan ke-$6$ setelah diurutkan. Jadi, kamu tinggal hitung $H = x_6 - x_2 = 18 - 11 = 7$.",
+      "kunci_pembeda": "Selalu urutkan data terlebih dahulu; saat jumlah data ganjil, pisahkan $Q_2$ sebelum mencari $Q_1$ dan $Q_3$.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 3,
+      "nama_variasi": "Menghitung Simpangan Rata-rata, Ragam, dan Simpangan Baku Data Kecil",
+      "kategori_variasi": "Pengayaan",
+      "stimulus_mini": "Diberikan himpunan data $S = \\{4, 6, 8, 10, 12\\}$. Tentukan nilai simpangan rata-rata ($SR$), ragam ($s^2$), dan simpangan baku ($s$) dari himpunan tersebut.",
+      "bedah_pola_markdown": "**Langkah Berpikir (Konsep Dasar)**\nSemua ukuran simpangan butuh rata-rata ($\\bar{x}$) sebagai patokan. Karena datanya simetris dengan jarak sama, rata-ratanya langsung ketemu di tengah, yaitu $\\bar{x} = 8$. Hitung selisih tiap angka terhadap $8$: hasilnya $-4, -2, 0, 2, 4$.\n\nUntuk **simpangan rata-rata ($SR$)**, ambil nilai positif (mutlak) dari tiap selisih lalu bagi $5$: $SR = \\frac{4+2+0+2+4}{5} = \\frac{12}{5} = 2,4$. Untuk **ragam ($s^2$)**, kuadratkan tiap selisihnya dulu baru bagi $5$: $s^2 = \\frac{16+4+0+4+16}{5} = \\frac{40}{5} = 8$. Terakhir, tarik akar dari ragam untuk mendapat **simpangan baku**: $s = \\sqrt{8} = 2\\sqrt{2}$.\n\n**Jalur Taktis UTBK**\nData $4, 6, 8, 10, 12$ adalah barisan aritmetika $5$ suku dengan beda $b = 2$. Khusus pola $5$ suku berjarak sama, berlaku rumus instan $s^2 = 2b^2 = 2(2^2) = 8$, sehingga $s = 2\\sqrt{2}$ dan $SR = 1,2b = 2,4$.",
+      "kunci_pembeda": "Simpangan rata-rata memutlakkan selisih $|x_i - \\bar{x}|$, sedangkan ragam mengkuadratkannya sebelum ditarik akar menjadi simpangan baku.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 4,
+      "nama_variasi": "Menebak Simpangan Baku Terkecil dan Terbesar Tanpa Menghitung Penuh",
+      "kategori_variasi": "Pengayaan",
+      "stimulus_mini": "Manakah di antara keempat himpunan berikut yang memiliki simpangan baku terkecil: $P = \\{10, 10, 10, 10\\}$, $Q = \\{1, 5, 5, 9\\}$, $R = \\{1, 1, 9, 9\\}$, atau $S = \\{50, 51, 51, 52\\}$?",
+      "bedah_pola_markdown": "**Langkah Berpikir (Konsep Dasar)**\nJangan langsung menghitung rumus satu per satu. Ingat arti simpangan baku: seberapa jauh angka-angka menyebar dari rata-ratanya. Cek himpunan $P = \\{10, 10, 10, 10\\}$. Karena semua angkanya kembar, jarak tiap angka ke rata-ratanya adalah nol. Artinya $s_P = 0$, yang otomatis paling kecil (simpangan tidak pernah negatif).\n\nSebagai perbandingan, lihat $S = \\{50, 51, 51, 52\\}$. Meski angkanya puluhan, jaraknya ke rata-rata ($51$) cuma $-1, 0, 0, 1$, jadi sebarannya sangat rapat ($s_S^2 = 0,5$). Sementara itu, $Q$ dan $R$ menyebar jauh dari rata-rata $5$. Di antara keduanya, $R = \\{1, 1, 9, 9\\}$ punya simpangan baku terbesar karena seluruh angkanya menumpuk di dua ujung ekstrem.\n\n**Jalur Taktis UTBK**\nAbaikan besar kecilnya angka puluhan atau ratusan. Fokus saja pada seberapa rapat jarak antardatanya: data kembar semua pasti $s = 0$ (terkecil), sedangkan data yang menumpuk di dua ujung pasti paling besar.",
+      "kunci_pembeda": "Simpangan baku ditentukan oleh kerapatan jarak data ke rata-ratanya, bukan oleh besar kecilnya nominal angka.",
+      "visual": null
+    }
+  ],
+  "zona_3_uji_pemahaman": [
+    {
+      "nomor_soal": 1,
+      "menguji_variasi_ke": [
+        1,
+        2
+      ],
+      "tipe_soal_utbk": "Pernyataan 1-2-3-4",
+      "pertanyaan_markdown": "Data skor lima peserta seleksi yang telah diurutkan dari terkecil ke terbesar adalah $6, a, b, 12, c$ dengan semua nilai berupa bilangan bulat. Diketahui median data tersebut adalah $9$, jangkauan antarkuartilnya $6$, dan jangkauannya $8$.\n\nPerhatikan pernyataan berikut:\n(1) Nilai $c = 14$\n(2) Nilai $a = 8$\n(3) Rata-rata kelima data tersebut adalah $9,8$\n(4) Kuartil atas ($Q_3$) data tersebut adalah $12$\n\nManakah pernyataan di atas yang bernilai benar?",
+      "opsi_jawaban": [
+        "A. (1), (2), dan (3) SAJA yang benar.",
+        "B. (1) dan (3) SAJA yang benar.",
+        "C. (2) dan (4) SAJA yang benar.",
+        "D. HANYA (4) yang benar.",
+        "E. SEMUA pilihan benar."
+      ],
+      "kunci_jawaban": "A",
+      "bedah_cepat_markdown": "Data sudah urut: $6, a, b, 12, c$. Karena ada $5$ data, mediannya langsung mengunci $b = 9$. Dari jangkauan $c - 6 = 8$, kita dapat $c = 14$, jadi **(1) benar**.\n\nSekarang pisahkan median $b$ untuk mencari kuartil. Paruh atas berisi $12$ dan $14$, sehingga $Q_3 = \\frac{12+14}{2} = 13$. Artinya **(4) salah**. Selanjutnya, dari hamparan $Q_3 - Q_1 = 6$, kita dapat $Q_1 = 13 - 6 = 7$. Karena $Q_1$ adalah rata-rata paruh bawah ($6$ dan $a$), maka $\\frac{6+a}{2} = 7 \\Rightarrow a = 8$, jadi **(2) benar**. Terakhir, hitung rata-ratanya: $\\frac{6+8+9+12+14}{5} = \\frac{49}{5} = 9,8$, sehingga **(3) benar**.",
+      "visual": null
+    },
+    {
+      "nomor_soal": 2,
+      "menguji_variasi_ke": [
+        3,
+        4
+      ],
+      "tipe_soal_utbk": "Kuantitas P vs Q",
+      "pertanyaan_markdown": "Diberikan dua himpunan data hasil pengukuran berikut:\n$A = \\{12, 14, 16, 18, 20\\}$\n$B = \\{102, 102, 106, 110, 110\\}$\n\nBerdasarkan informasi di atas, manakah hubungan yang tepat antara kuantitas $P$ dan $Q$ berikut?\n\n| $P$ | $Q$ |\n| :---: | :---: |\n| Ragam (variansi) himpunan $A$ | Ragam (variansi) himpunan $B$ |",
+      "opsi_jawaban": [
+        "A. $P > Q$",
+        "B. $Q > P$",
+        "C. $P = Q$",
+        "D. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas."
+      ],
+      "kunci_jawaban": "B",
+      "bedah_cepat_markdown": "Jangan terkecoh dengan angka ratusan pada $B$ atau jangkauan keduanya yang sama-sama $8$. Cukup lihat jarak tiap data ke rata-ratanya. Pada $A$ ($\\bar{x}_A = 16$), jaraknya tersebar merata: $-4, -2, 0, 2, 4$, menghasilkan $P = \\frac{16+4+0+4+16}{5} = 8$. Pada $B$ ($\\bar{x}_B = 106$), angkanya menumpuk di dua ujung dengan jarak $-4, -4, 0, 4, 4$, menghasilkan $Q = \\frac{16+16+0+16+16}{5} = 12,8$. Jadi, $Q > P$ (opsi B).",
+      "visual": null
+    },
+    {
+      "nomor_soal": 3,
+      "menguji_variasi_ke": [
+        1,
+        3
+      ],
+      "tipe_soal_utbk": "Isian Singkat",
+      "pertanyaan_markdown": "Empat data bilangan bulat memiliki rata-rata $10$ dan simpangan rata-rata $3$. Jika setiap nilai pada data tersebut dikalikan $2$ kemudian dikurangi $5$, tentukan nilai simpangan rata-rata dari data yang baru!",
+      "opsi_jawaban": [],
+      "kunci_jawaban": "6",
+      "bedah_cepat_markdown": "Saat semua data diubah dengan pola $y = ax + b$, simpangan rata-rata hanya terpengaruh perkalian $|a|$, sedangkan pengurangan $5$ tidak mengubah jarak antardata. Jadi, kamu tidak perlu mencari keempat datanya—cukup kalikan $SR_{\\text{baru}} = |2| \\times 3 = 6$.",
+      "visual": null
+    }
+  ]
+}

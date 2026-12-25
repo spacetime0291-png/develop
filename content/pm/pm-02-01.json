@@ -1,0 +1,241 @@
+{
+  "kode_subbab": "pm-02-01",
+  "subtes": "Subtes 7: Penalaran Matematika (PM)",
+  "bab": "Bab 2: Pemodelan Aljabar dan Fungsi",
+  "judul_subbab": "Sistem Persamaan Linear Kontekstual (SPLDV & SPLTV)",
+  "klasifikasi_materi": "INTI",
+  "indikator_klasifikasi_web": "Inti (Prioritas Utama UTBK)",
+  "zona_1_peta_taktis": {
+    "estimasi_menit_baca": 7,
+    "frekuensi_utbk": "Sangat Tinggi",
+    "exam_hook": {
+      "pertanyaan_pemantik": "Harga 2 kopi dan 1 roti adalah Rp50.000, sedangkan 1 kopi dan 2 roti Rp40.000. Kalau kamu cuma mau beli 1 kopi dan 1 roti, haruskah cari harga satuannya dulu?",
+      "opsi_cepat": [
+        "Wajib eliminasi satu per satu",
+        "Tidak perlu, langsung jumlahkan keduanya lalu bagi 3"
+      ],
+      "jawaban_benar_index": 1,
+      "penjelasan_kilat": "Jumlahkan saja kedua persamaan: $3(\\text{kopi} + \\text{roti}) = \\text{Rp}90.000$. Bagi $3$, harga paket $(1\\text{ kopi} + 1\\text{ roti})$ langsung ketemu Rp30.000 dalam 5 detik."
+    },
+    "konsep_inti_markdown": "- **Terjemahkan ke Variabel (Formulating)**: Tentukan huruf untuk hal yang belum diketahui beserta satuannya (misalnya harga dalam ribuan rupiah).\n- **Olah dengan Cerdas (Employing)**: Ubah tiap info cerita jadi persamaan. Cek dulu apakah persamaan bisa langsung dijumlah atau dikurang sebelum eliminasi panjang.\n- **Cek Akal Sehat (Interpreting)**: Pastikan hasil akhir masuk akal di dunia nyata. Jumlah orang, tiket, atau mobil wajib bilangan bulat positif.",
+    "radar_jebakan_utbk": [
+      "Tertukar saat menulis variabel: harga satuan malah dijadikan koefisien, bukan jumlah barangnya.",
+      "Lupa syarat bilangan bulat untuk benda utuh (orang, kendaraan, tiket), lalu tetap memilih jawaban pecahan atau nol."
+    ],
+    "stimulus_utama_bersama": "Pengelola Taman Sains dan Edukasi **NusaTech Park** merilis rincian tarif layanan dan sistem penukaran poin tahun 2026 berikut ini:\n\n1. **Paket Tiket Wahana**: Ada tiga zona wahana, yaitu Robotika ($x$), Antariksa ($y$), dan Energi ($z$). Harga tiap paket adalah jumlah harga satuan tiket di dalamnya: **Paket Eksplorasi** (2 Robotika, 1 Antariksa) Rp110.000; **Paket Inovasi** (1 Robotika, 2 Energi) Rp125.000; dan **Paket Lengkap** (1 tiket tiap zona) Rp120.000.\n2. **Konversi Token Permainan**: Permainan simulasi memberi tiga jenis token. Nilai 1 Token Emas ($E$) sama dengan 2 Token Perak ($P$) ditambah 1 Token Perunggu ($G$). Selain itu, 3 Token Perak sama dengan 5 Token Perunggu, dengan 1 Token Perunggu bernilai 15 poin.\n3. **Sewa Fasilitas Rombongan**: Data sewa loker kecil ($a$), loker sedang ($b$), dan *audio-guide* ($c$) dari tiga sekolah tercatat sebagai berikut: Rombongan A (2 loker kecil, 3 loker sedang, 1 *audio-guide*) membayar Rp170.000; Rombongan B (3 loker kecil, 1 loker sedang, 2 *audio-guide*) Rp170.000; dan Rombongan C (1 loker kecil, 2 loker sedang, 3 *audio-guide*) Rp200.000.\n4. **Subsidi Armada Antar-Jemput**: Panitia menyiapkan dana subsidi tepat Rp540.000 untuk menyewa mobil listrik (kapasitas 4 penumpang, tarif Rp60.000/unit) dan minibus listrik (kapasitas 7 penumpang, tarif Rp90.000/unit). Panitia wajib menyewa minimal 1 unit dari setiap jenis armada.",
+    "visual": null,
+    "detail_materi_lengkap": {
+      "judul_blok": "Katalog Pemodelan dan Sifat SPLDV-SPLTV Kontekstual UTBK",
+      "subjudul_ringkas": "Panduan cepat mengubah soal cerita jadi persamaan, trik kombinasi langsung, dan syarat bilangan bulat di Penalaran Matematika.",
+      "mode_tampilan": "katalog_rumus_sifat",
+      "label_kolom": {
+        "kolom_1": "Konsep & Syarat",
+        "kolom_2": "Contoh Hitung Mini",
+        "kolom_3": "Jebakan / Trik Cepat"
+      },
+      "kelompok": [
+        {
+          "nama_kelompok": "Pemodelan Transaksi, Paket Bundling, dan Campuran",
+          "ringkasan_kelompok": "Cara cepat mengubah cerita belanja, paket tiket, dan kadar campuran jadi persamaan linear.",
+          "buka_default": true,
+          "butir": [
+            {
+              "judul_poin": "Tentukan Variabel & Samakan Satuan",
+              "penjelasan_singkat": "Beri nama variabel untuk nilai yang dicari. Samakan semua satuan (misalnya ribuan rupiah atau gram) sebelum menghitung.",
+              "contoh_penerapan": "Misal harga kopi $x$ ribu dan roti $y$ ribu. Belanja Rp25.000 untuk 2 kopi dan 1 roti ditulis **$2x + y = 25$**.",
+              "jebakan_atau_catatan": "Jangan campur satuan rupiah dan ribuan rupiah dalam satu persamaan. Salah satuan bikin hasil meleset seribu kali lipat.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Ubah Paket Bundling Jadi Persamaan",
+              "penjelasan_singkat": "Tiap paket belanja jadi satu persamaan $\\sum a_i x_i = C$, dengan $a_i$ adalah jumlah barang dan $x_i$ adalah harga satuannya.",
+              "contoh_penerapan": "Paket A (2 dewasa, 1 anak) Rp110 ribu dan Paket B (1 dewasa, 2 anak) Rp100 ribu ditulis **$2x + y = 110$** dan **$x + 2y = 100$**.",
+              "jebakan_atau_catatan": "Jangan tertukar menaruh harga di depan variabel. Angka di depan huruf selalu jumlah barang, sedangkan hurufnya adalah harga per unit.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Model Campuran & Kadar Persentase",
+              "penjelasan_singkat": "Buat dua persamaan terpisah: total berat ($x+y=M$) dan total isi zat aktif ($p_1x+p_2y=K$).",
+              "contoh_penerapan": "Campur $x$ gram larutan $10\\%$ dan $y$ gram larutan $30\\%$ jadi $200$ gram berkadar $18\\%$: **$x+y=200$** dan **$0,1x+0,3y=36$**.",
+              "jebakan_atau_catatan": "Jangan langsung menulis $0,1x+0,3y=18$. Kalikan dulu kadar akhir dengan total massa campuran: $0,18 \\times 200 = 36$.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Timbangan Setimbang, Logam Paduan, dan Konversi Poin",
+          "ringkasan_kelompok": "Menerapkan prinsip berat seimbang, rata-rata berbobot, dan sistem skor pertandingan ke bentuk linear.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Timbangan Setimbang (Kiri = Kanan)",
+              "penjelasan_singkat": "Saat timbangan sejajar, total massa di sisi kiri persis sama dengan sisi kanan: $\\sum m_{\\text{kiri}} = \\sum m_{\\text{kanan}}$.",
+              "contoh_penerapan": "Dua bola ($a$) dan satu kubus ($b$) setimbang dengan tiga silinder ($c$). Persamaannya: **$2a+b=3c$**.",
+              "jebakan_atau_catatan": "Berat wadah hanya boleh diabaikan jika wadah kiri dan kanan sama persis. Jika beda, ikutkan berat wadah ke dalam persamaan.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Model Skor Menang, Seri, dan Kalah",
+              "penjelasan_singkat": "Tulis total laga sebagai $m+s+k=N$ dan total poin sebagai $p_m m + p_s s - p_k k = S$.",
+              "contoh_penerapan": "Dari $10$ laga (menang $+3$, seri $+1$, kalah $-1$) diraih $18$ poin. Modelnya: **$m+s+k=10$** dan **$3m+s-k=18$**.",
+              "jebakan_atau_catatan": "Poin pengurangan (kalah) wajib bertanda minus ($-p_k k$). Pastikan juga nilai $m, s, k$ berupa bilangan bulat non-negatif.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Campuran Logam & Rata-Rata Berbobot",
+              "penjelasan_singkat": "Gabungan beberapa bahan berkadar beda memenuhi $\\sum w_i x_i = W_{\\text{total}}\\bar{x}$, dengan $w_i$ adalah massa tiap bahan.",
+              "contoh_penerapan": "Emas $18$ karat ($x$ gram) dan $24$ karat ($y$ gram) dilebur jadi $60$ gram emas $20$ karat: **$18x+24y=1200$**.",
+              "jebakan_atau_catatan": "Kadar campuran tidak bisa langsung dirata-rata jadi $\\frac{18+24}{2}$, kecuali berat kedua logam memang sama ($x=y$).",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Trik Kombinasi Langsung dan Kecukupan Data",
+          "ringkasan_kelompok": "Mencari nilai paket yang ditanyakan secara langsung tanpa repot mencari nilai tiap variabel.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Trik Jumlah Langsung untuk $x+y+z$",
+              "penjelasan_singkat": "Jika angka di depan $x, y, z$ berpola simetris, langsung jumlahkan semua persamaan lalu bagi dengan angka kembarnya.",
+              "contoh_penerapan": "Dari $2x+y+z=14$, $x+2y+z=15$, dan $x+y+2z=11$, jumlahkan semuanya: $4(x+y+z)=40$, jadi **$x+y+z=10$**.",
+              "jebakan_atau_catatan": "Mencari $x, y, z$ satu per satu hanya membuang waktu. Selalu intip bentuk yang ditanyakan sebelum mulai eliminasi.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Cari Paket Target Tanpa Cari Variabel Satu-Satu",
+              "penjelasan_singkat": "Cari pengali $k_1, k_2$ agar gabungan $k_1(\\text{Pers. 1}) + k_2(\\text{Pers. 2})$ pas membentuk ekspresi yang ditanyakan.",
+              "contoh_penerapan": "Diketahui $3x+2y+z=20$ dan $x+2y+3z=16$. Jumlahkan keduanya lalu bagi dua untuk dapat **$2x+2y+2z=18$**.",
+              "jebakan_atau_catatan": "Meski 3 variabel cuma punya 2 persamaan (nilai $x, y, z$ tidak bisa dicari sendiri-sendiri), nilai kombinasi tertentu tetap bisa ketemu.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Cek Solusi Tunggal di Soal Kecukupan Data",
+              "penjelasan_singkat": "SPLDV punya satu jawaban pasti jika dan hanya jika perbandingan koefisiennya tidak sama: $\\frac{a_1}{a_2} \\neq \\frac{b_1}{b_2}$.",
+              "contoh_penerapan": "Persamaan $2x+4y=10$ dan $x+2y=5$ saling berkelipatan ($\\frac{2}{1}=\\frac{4}{2}=\\frac{10}{5}$), jadi **tidak cukup untuk mencari $x$ maupun $y$**.",
+              "jebakan_atau_catatan": "Di soal Kecukupan Data UTBK, dua persamaan yang saling berkelipatan sebenarnya hanya terhitung satu informasi.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Syarat Bilangan Bulat Positif (Diophantine Kontekstual)",
+          "ringkasan_kelompok": "Menyelesaikan persamaan dengan jumlah variabel lebih banyak lewat syarat keterbagian dan batas bilangan bulat.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Cek Kelipatan FPB untuk Solusi Bulat",
+              "penjelasan_singkat": "Persamaan $ax+by=c$ hanya punya jawaban bilangan bulat jika $\\text{FPB}(a,b)$ habis membagi $c$.",
+              "contoh_penerapan": "Pada $6x+9y=40$, $\\text{FPB}(6,9)=3$ tidak habis membagi $40$. Artinya, **tidak ada kombinasi unit bulat yang memenuhi**.",
+              "jebakan_atau_catatan": "Jangan paksakan jawaban pecahan untuk jumlah orang, tiket, atau kemasan utuh. Cek dulu apakah konstantanya habis dibagi FPB.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Cacah Kombinasi Bulat Positif & Nol ($x,y \\ge 0$)",
+              "penjelasan_singkat": "Pilih variabel berkoefisien paling besar, lalu uji angka bulatnya dari $0$ sampai batas $\\lfloor \\frac{c}{a} \\rfloor$.",
+              "contoh_penerapan": "Untuk $5x+2y=24$ ($x,y \\in \\mathbb{Z}_{\\ge 0}$), uji $x \\in \\{0,2,4\\}$ memberi **tiga pasangan: $(0,12)$, $(2,7)$, dan $(4,2)$**.",
+              "jebakan_atau_catatan": "Baca syarat soal dengan teliti. Kalimat 'minimal beli satu' berarti $x,y \\ge 1$, jadi pasangan yang memuat nol seperti $(0,12)$ gugur.",
+              "visual": null
+            },
+            {
+              "judul_poin": "3 Variabel tapi Cuma 2 Persamaan",
+              "penjelasan_singkat": "Eliminasi satu variabel dulu agar sisa dua variabel, lalu uji nilai bilangan bulat yang masih masuk akal.",
+              "contoh_penerapan": "Dari $x+y+z=12$ dan $5x+2y+z=30$, eliminasi $z$ memberi **$4x+y=18$**. Jika $x,y,z \\ge 1$, hanya **$x=3$** ($y=6, z=3$) dan **$x=4$** ($y=2, z=6$) yang memenuhi.",
+              "jebakan_atau_catatan": "Jangan berhenti di $(x,y)$ saja! Masukkan balik ke persamaan awal untuk memastikan $z$ juga bulat positif ($x=1$ dan $x=2$ gugur karena $z \\le 0$).",
+              "visual": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zona_2_variasi_inti": [
+    {
+      "nomor_variasi": 1,
+      "nama_variasi": "Pemodelan Transaksi Tiket, Paket Bundling Produk, atau Komposisi Nutrisi ke dalam SPLDV/SPLTV",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Merujuk bagian (1) stimulus NusaTech Park, tentukan harga satuan tiket wahana Robotika ($x$), Antariksa ($y$), dan Energi ($z$).",
+      "bedah_pola_markdown": "**1. Terjemahkan Cerita (Formulating)**\nMisalkan $x, y, z$ adalah harga satuan tiket Robotika, Antariksa, dan Energi dalam ribuan rupiah agar angkanya ringkas.\n\n**2. Model Matematika (Employing)**\nDari rincian tiga paket di bagian (1), kita susun persamaannya:\n- Paket Eksplorasi: $2x + y = 110$\n- Paket Inovasi: $x + 2z = 125$\n- Paket Lengkap: $x + y + z = 120$\n\n**3. Hitung Taktis & Cek Konteks (Interpreting & Evaluating)**\nStrategi tercepat adalah mengubah $y$ dan $z$ ke dalam $x$. Dari persamaan pertama, $y = 110 - 2x$. Masukkan ke persamaan ketiga: $x + (110 - 2x) + z = 120$, kita dapat $z = x + 10$. Sekarang masukkan $z = x + 10$ ke persamaan kedua:\n$x + 2(x + 10) = 125 \\rightarrow 3x = 105 \\rightarrow x = 35$.\nDari sini langsung ketemu $z = 35 + 10 = 45$ dan $y = 110 - 2(35) = 40$. Jadi, harga satuan tiketnya adalah Rp35.000 (Robotika), Rp40.000 (Antariksa), dan Rp45.000 (Energi).",
+      "kunci_pembeda": "Tiap paket bundling diubah jadi satu persamaan linear dengan koefisien berupa jumlah item di dalam paket tersebut.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 2,
+      "nama_variasi": "Masalah Keseimbangan Timbangan, Campuran Logam, atau Konversi Poin Permainan",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Merujuk bagian (2) stimulus NusaTech Park, tentukan selisih nilai poin antara 1 Token Emas ($E$) dan 1 Token Perak ($P$).",
+      "bedah_pola_markdown": "**1. Terjemahkan Cerita (Formulating)**\nGunakan $E, P, G$ sebagai nilai poin untuk 1 keping Token Emas, Perak, dan Perunggu.\n\n**2. Model Matematika (Employing)**\nAturan tukar di bagian (2) membentuk rantai persamaan substitusi:\n- Kesetaraan 1: $E = 2P + G$\n- Kesetaraan 2: $3P = 5G$\n- Nilai dasar: $G = 15$\n\n**3. Hitung Taktis & Cek Konteks (Interpreting & Evaluating)**\nSelalu mulai dari variabel yang nilainya sudah pasti, yaitu $G = 15$. Masukkan ke persamaan kedua: $3P = 5(15) = 75$, jadi $P = 25$ poin. Lanjut ke persamaan pertama: $E = 2(25) + 15 = 65$ poin. Cek lagi yang ditanyakan soal, yaitu selisih 1 Token Emas dan 1 Token Perak: $E - P = 65 - 25 = 40$ poin.",
+      "kunci_pembeda": "Hubungan nilai tukar atau timbangan diselesaikan lewat substitusi berantai mulai dari satuan yang nilainya sudah diketahui.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 3,
+      "nama_variasi": "SPLTV Kontekstual yang Tidak Membutuhkan Solusi Tiap Variabel, Melainkan Kombinasi Langsung ($x + y + z$)",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Merujuk bagian (3) stimulus NusaTech Park, tentukan total biaya sewa untuk 1 loker kecil ($a$), 1 loker sedang ($b$), dan 1 audio-guide ($c$).",
+      "bedah_pola_markdown": "**1. Terjemahkan Cerita (Formulating)**\nMisalkan $a, b, c$ adalah tarif sewa satuan loker kecil, loker sedang, dan *audio-guide* dalam ribuan rupiah.\n\n**2. Model Matematika (Employing)**\nTransaksi tiga rombongan di bagian (3) membentuk sistem berikut:\n- Rombongan A: $2a + 3b + c = 170$\n- Rombongan B: $3a + b + 2c = 170$\n- Rombongan C: $a + 2b + 3c = 200$\n\n**3. Hitung Taktis & Cek Konteks (Interpreting & Evaluating)**\nTahan dulu, jangan eliminasi satu per satu! Lihat angka di depan $a, b,$ dan $c$: tiap variabel muncul dengan koefisien $1, 2,$ dan $3$. Jika ketiga persamaan langsung dijumlahkan, hasilnya seragam:\n$(2+3+1)a + (3+1+2)b + (1+2+3)c = 170 + 170 + 200$\n$6(a + b + c) = 540$\nBagi kedua ruas dengan $6$, langsung ketemu $a + b + c = 90$. Jadi, biaya sewa 1 unit tiap fasilitas adalah Rp90.000.",
+      "kunci_pembeda": "Jumlah koefisien tiap variabel sama persis, sehingga menjumlahkan semua persamaan langsung memberi paket target.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 4,
+      "nama_variasi": "Sistem Persamaan Linear dengan Kendala Bilangan Bulat Non-Negatif (Diophantine Kontekstual)",
+      "kategori_variasi": "Pengayaan",
+      "stimulus_mini": "Merujuk bagian (4) stimulus NusaTech Park, tentukan kapasitas penumpang maksimal yang dapat diangkut dengan dana subsidi Rp540.000.",
+      "bedah_pola_markdown": "**1. Terjemahkan Cerita (Formulating)**\nMisalkan $m$ adalah jumlah mobil listrik dan $n$ adalah jumlah minibus listrik yang disewa. Karena minimal 1 unit tiap jenis, maka $m, n \\ge 1$ dan wajib bilangan bulat.\n\n**2. Model Matematika (Employing)**\nSederhanakan persamaan anggaran dengan membagi kedua ruas oleh $30.000$ agar mudah dihitung:\n- Anggaran: $60.000m + 90.000n = 540.000 \\rightarrow 2m + 3n = 18$\n- Kapasitas penumpang: $K = 4m + 7n$\n\n**3. Hitung Taktis & Cek Konteks (Interpreting & Evaluating)**\nUbah ke bentuk $2m = 18 - 3n$. Karena $2m$ dan $18$ sama-sama genap, $3n$ wajib genap—artinya $n$ harus bilangan genap positif kurang dari $6$. Cuma ada dua kandidat:\n- Jika $n = 2$, maka $2m = 12 \\rightarrow m = 6$. Kapasitasnya $K = 4(6) + 7(2) = 38$ orang.\n- Jika $n = 4$, maka $2m = 6 \\rightarrow m = 3$. Kapasitasnya $K = 4(3) + 7(4) = 40$ orang.\nJadi, kapasitas maksimal yang bisa diangkut adalah $40$ penumpang.",
+      "kunci_pembeda": "Jumlah persamaan lebih sedikit dari variabel, sehingga solusinya disaring lewat syarat bilangan bulat positif dan pola ganjil-genap.",
+      "visual": null
+    }
+  ],
+  "zona_3_uji_pemahaman": [
+    {
+      "nomor_soal": 1,
+      "menguji_variasi_ke": [
+        1,
+        2
+      ],
+      "tipe_soal_utbk": "Standard MC (5 Opsi)",
+      "pertanyaan_markdown": "Merujuk data **NusaTech Park** (Paket Eksplorasi: 2 Robotika + 1 Antariksa = Rp110.000; Paket Inovasi: 1 Robotika + 2 Energi = Rp125.000; Paket Lengkap: 1 tiket tiap zona = Rp120.000; serta 1 Emas = 2 Perak + 1 Perunggu, 3 Perak = 5 Perunggu, 1 Perunggu = 15 poin), sebuah keluarga membeli 3 tiket Robotika, 2 tiket Antariksa, dan 1 tiket Energi secara satuan. Mereka menukarkan 4 Token Emas dan 2 Token Perak untuk diskon—dengan aturan tiap 10 poin bernilai diskon Rp1.000. Total biaya bersih yang harus dibayar adalah ....",
+      "opsi_jawaban": [
+        "A. Rp189.000",
+        "B. Rp199.000",
+        "C. Rp204.000",
+        "D. Rp209.000",
+        "E. Rp230.000"
+      ],
+      "kunci_jawaban": "B",
+      "bedah_cepat_markdown": "Langkah 1, hitung total harga tiket dari nilai satuan bagian (1): $x = \\text{Rp}35.000$, $y = \\text{Rp}40.000$, dan $z = \\text{Rp}45.000$. Harga awal tiketnya adalah $3(35.000) + 2(40.000) + 45.000 = \\text{Rp}230.000$. Langkah 2, hitung diskon dari bagian (2): $P = 25$ poin dan $E = 65$ poin, sehingga $4E + 2P = 260 + 50 = 310$ poin. Karena 10 poin bernilai Rp1.000, diskonnya Rp31.000. Jadi, biaya bersihnya adalah $\\text{Rp}230.000 - \\text{Rp}31.000 = \\text{Rp}199.000$. Opsi E salah karena lupa potong diskon, sedangkan opsi C keliru menghitung poin Emas.",
+      "visual": null
+    },
+    {
+      "nomor_soal": 2,
+      "menguji_variasi_ke": [
+        3
+      ],
+      "tipe_soal_utbk": "Kuantitas P vs Q",
+      "pertanyaan_markdown": "Merujuk data sewa fasilitas **NusaTech Park** (Rombongan A: $2a+3b+c=\\text{Rp}170.000$; Rombongan B: $3a+b+2c=\\text{Rp}170.000$; Rombongan C: $a+2b+3c=\\text{Rp}200.000$), Rombongan D berencana menyewa masing-masing 4 loker kecil ($a$), 4 loker sedang ($b$), dan 4 *audio-guide* ($c$).\n\n| Kuantitas $P$ | Kuantitas $Q$ |\n| :--- | :--- |\n| Total biaya sewa fasilitas Rombongan D | Rp350.000 |\n\nManakah hubungan yang benar antara kuantitas $P$ dan $Q$ berdasarkan informasi tersebut?",
+      "opsi_jawaban": [
+        "A. Kuantitas P lebih besar daripada Q",
+        "B. Kuantitas P lebih kecil daripada Q",
+        "C. Kuantitas P sama dengan Q",
+        "D. Kuantitas P sama dengan Q ditambah Rp20.000",
+        "E. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari pilihan di atas"
+      ],
+      "kunci_jawaban": "A",
+      "bedah_cepat_markdown": "Tidak perlu mencari harga $a, b, c$ satu per satu. Langsung jumlahkan ketiga persamaan: $6(a + b + c) = \\text{Rp}540.000$, sehingga $a + b + c = \\text{Rp}90.000$. Maka, biaya sewa Rombongan D adalah $P = 4(a + b + c) = 4 \\times \\text{Rp}90.000 = \\text{Rp}360.000$. Dibandingkan $Q = \\text{Rp}350.000$, jelas $P > Q$. Opsi D salah karena selisihnya Rp10.000 (bukan Rp20.000), dan opsi E salah karena nilai $P$ bisa dihitung pasti.",
+      "visual": null
+    },
+    {
+      "nomor_soal": 3,
+      "menguji_variasi_ke": [
+        4
+      ],
+      "tipe_soal_utbk": "Isian Singkat",
+      "pertanyaan_markdown": "Merujuk data subsidi armada **NusaTech Park** (dana tepat Rp540.000 habis terpakai; mobil listrik berkapasitas 4 orang seharga Rp60.000/unit; minibus listrik berkapasitas 7 orang seharga Rp90.000/unit; minimal sewa 1 unit tiap jenis), ada **39 peserta** yang wajib diangkut ke lokasi pameran. Berapa total unit kendaraan gabungan (mobil listrik dan minibus listrik) yang harus disewa panitia agar semua peserta terangkut? *(Tuliskan jawaban dalam bilangan bulat saja)*",
+      "opsi_jawaban": [],
+      "kunci_jawaban": "7",
+      "bedah_cepat_markdown": "Persamaan anggaran $60.000m + 90.000n = 540.000$ kita sederhanakan jadi $2m + 3n = 18$ dengan syarat $m, n \\ge 1$. Hanya ada dua pasangan bulat positif yang mungkin: $(m, n) = (6, 2)$ yang hanya muat $4(6) + 7(2) = 38$ orang (kurang 1 orang), dan $(m, n) = (3, 4)$ yang muat $4(3) + 7(4) = 40$ orang. Agar 39 peserta terangkut semua, panitia wajib pilih kombinasi $(3, 4)$ dengan total $3 + 4 = 7$ unit kendaraan.",
+      "visual": null
+    }
+  ]
+}

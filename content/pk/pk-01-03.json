@@ -1,0 +1,250 @@
+{
+  "kode_subbab": "pk-01-03",
+  "subtes": "Subtes 4: Pengetahuan Kuantitatif (PK)",
+  "bab": "Bab 1: Bilangan dan Operasi Aljabar",
+  "judul_subbab": "Operasi Aljabar dan Pemfaktoran",
+  "klasifikasi_materi": "INTI",
+  "indikator_klasifikasi_web": "Inti (Prioritas Utama UTBK)",
+  "zona_1_peta_taktis": {
+    "estimasi_menit_baca": 7,
+    "frekuensi_utbk": "Sangat Tinggi",
+    "exam_hook": {
+      "pertanyaan_pemantik": "Diketahui $x + y = 5$ dan $xy = 6$. Tanpa mencari nilai $x$ dan $y$ satu per satu, berapa nilai $x^2 + y^2$?",
+      "opsi_cepat": [
+        "25",
+        "13"
+      ],
+      "jawaban_benar_index": 1,
+      "penjelasan_kilat": "Banyak peserta langsung menguadratkan $5^2 = 25$ dan lupa membuang suku $2xy$. Ingat, $(x+y)^2 = x^2 + 2xy + y^2$, jadi $x^2 + y^2 = 25 - 2(6) = 13$."
+    },
+    "konsep_inti_markdown": "Soal aljabar UTBK jarang meminta kamu mencari nilai $x$ dan $y$ satu per satu. Kuncinya adalah mengubah bentuk yang ditanya agar cocok dengan modal yang diketahui.\n\n* **Pola Kuadrat:** $(x \\pm y)^2 = x^2 \\pm 2xy + y^2$ dan $x^2 - y^2 = (x+y)(x-y)$\n* **Pola Pangkat Tiga:** $x^3 + y^3 = (x+y)^3 - 3xy(x+y)$ dan $x^3 - y^3 = (x-y)^3 + 3xy(x-y)$\n* **Pola Kebalikan:** $x^2 + \\frac{1}{x^2} = \\left(x + \\frac{1}{x}\\right)^2 - 2$\n* **Kuadrat Sempurna:** $ax^2 + bx + c = a\\left(x + \\frac{b}{2a}\\right)^2 - \\frac{D}{4a}$",
+    "radar_jebakan_utbk": [
+      "Mengira $(x + y)^2 = x^2 + y^2$ sehingga suku tengah $2xy$ ikut lenyap saat dijabarkan.",
+      "Asal mencoret penyebut pecahan seperti $\\frac{x^2 - 4}{x - 2}$ tanpa mencatat syarat bahwa penyebut tidak boleh nol ($x \\neq 2$)."
+    ],
+    "stimulus_utama_bersama": null,
+    "visual": null,
+    "detail_materi_lengkap": {
+      "judul_blok": "Katalog Rumus, Pemfaktoran, dan Trik Manipulasi Aljabar",
+      "subjudul_ringkas": "Pegangan cepat pola kuadrat, pangkat tiga, bentuk kebalikan, pecahan aljabar, hingga nilai maksimum-minimum.",
+      "mode_tampilan": "katalog_rumus_sifat",
+      "label_kolom": {
+        "kolom_1": "Pola / Rumus & Syarat",
+        "kolom_2": "Contoh Hitung Mini",
+        "kolom_3": "Jebakan / Trik Cepat"
+      },
+      "kelompok": [
+        {
+          "nama_kelompok": "Pola Kuadrat, Pangkat Tiga, dan Pemfaktoran",
+          "ringkasan_kelompok": "Rumus dasar yang paling sering dipakai untuk memotong jalan hitung di UTBK.",
+          "buka_default": true,
+          "butir": [
+            {
+              "judul_poin": "Selisih Dua Kuadrat",
+              "penjelasan_singkat": "Selisih dua kuadrat selalu bisa dipecah menjadi perkalian jumlah dan selisihnya: $a^2 - b^2 = (a+b)(a-b)$.",
+              "contoh_penerapan": "Hitung $2026^2 - 2024^2 = (2026+2024)(2026-2024) = 4050 \\times 2 =$ **$8100$**.",
+              "jebakan_atau_catatan": "Hati-hati: $a^2 + b^2$ tidak bisa difaktorkan menjadi $(a+b)(a+b)$ pada bilangan real.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Jumlah Kuadrat dari Jumlah & Hasil Kali",
+              "penjelasan_singkat": "Ubah $x^2 + y^2$ menjadi $(x+y)^2 - 2xy$ atau $(x-y)^2 + 2xy$ sesuai data yang tersedia.",
+              "contoh_penerapan": "Jika $x+y=7$ dan $xy=10$, maka $x^2+y^2 = 7^2 - 2(10) =$ **$29$**.",
+              "jebakan_atau_catatan": "Jebakan klasik: menganggap $(x+y)^2 = x^2 + y^2$ dan melupakan suku tengah $2xy$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Jumlah dan Selisih Pangkat Tiga",
+              "penjelasan_singkat": "Gunakan $x^3 \\pm y^3 = (x \\pm y)(x^2 \\mp xy + y^2)$, atau versi cepatnya $(x+y)^3 - 3xy(x+y)$.",
+              "contoh_penerapan": "Jika $x+y=4$ dan $xy=3$, maka $x^3+y^3 = 4^3 - 3(3)(4) =$ **$28$**.",
+              "jebakan_atau_catatan": "Cek tanda pada faktor kuadratnya: $x^3 - y^3$ memakai $+xy$, bukan $-xy$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Pemfaktoran Kuadrat ($a \\neq 1$)",
+              "penjelasan_singkat": "Faktorkan $ax^2 + bx + c = \\frac{1}{a}(ax + p)(ax + q)$ dengan syarat $p+q=b$ dan $pq=ac$.",
+              "contoh_penerapan": "Untuk $2x^2 + 5x - 3$, cari $p=6$ dan $q=-1$, lalu bagi $2$: hasil **$(x+3)(2x-1)$**.",
+              "jebakan_atau_catatan": "Jangan lupa membagi salah satu kurung dengan $a$ jika koefisien $x^2$ bukan $1$.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Bentuk Kebalikan (Resiprokal)",
+          "ringkasan_kelompok": "Trik menaikkan pangkat bentuk $x \\pm \\frac{1}{x}$ tanpa perlu tahu nilai $x$.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Kuadrat Bentuk Kebalikan",
+              "penjelasan_singkat": "Untuk $x \\neq 0$, berlaku $x^2 + \\frac{1}{x^2} = \\left(x + \\frac{1}{x}\\right)^2 - 2 = \\left(x - \\frac{1}{x}\\right)^2 + 2$.",
+              "contoh_penerapan": "Jika $x + \\frac{1}{x} = 5$, maka $x^2 + \\frac{1}{x^2} = 5^2 - 2 =$ **$23$**.",
+              "jebakan_atau_catatan": "Hasil kali $x \\cdot \\frac{1}{x}$ selalu $1$, jadi suku tengahnya murni angka $2$ tanpa variabel.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Pangkat Tiga Bentuk Kebalikan",
+              "penjelasan_singkat": "Untuk $x \\neq 0$, pakai pola $x^3 + \\frac{1}{x^3} = \\left(x + \\frac{1}{x}\\right)^3 - 3\\left(x + \\frac{1}{x}\\right)$.",
+              "contoh_penerapan": "Jika $x + \\frac{1}{x} = 3$, maka $x^3 + \\frac{1}{x^3} = 3^3 - 3(3) =$ **$18$**.",
+              "jebakan_atau_catatan": "Untuk tanda kurang $x^3 - \\frac{1}{x^3}$, suku belakangnya menjadi $+3\\left(x - \\frac{1}{x}\\right)$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Tukar Tanda Plus-Minus Kebalikan",
+              "penjelasan_singkat": "Hubungkan bentuk tambah dan kurang lewat $\\left(x - \\frac{1}{x}\\right)^2 = \\left(x + \\frac{1}{x}\\right)^2 - 4$ ($x \\neq 0$).",
+              "contoh_penerapan": "Jika $x + \\frac{1}{x} = 4$ dan $x > 1$, maka $x - \\frac{1}{x} = \\sqrt{4^2 - 4} =$ **$2\\sqrt{3}$**.",
+              "jebakan_atau_catatan": "Selalu cek syarat soal ($x > 1$ atau $0 < x < 1$) untuk memastikan hasil akarnya positif atau negatif.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Pecahan Aljabar dan Sistem Non-Linear",
+          "ringkasan_kelompok": "Cara menyederhanakan pecahan rumit dan mengolah dua persamaan sekaligus.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Menyederhanakan Pecahan Aljabar",
+              "penjelasan_singkat": "Faktorkan bagian atas dan bawah dulu, baru coret faktor perkalian yang sama.",
+              "contoh_penerapan": "Bentuk $\\frac{x^2 - 9}{x^2 - 5x + 6} = \\frac{(x+3)(x-3)}{(x-2)(x-3)} =$ **$\\frac{x+3}{x-2}$**, dengan syarat $x \\neq 2, 3$.",
+              "jebakan_atau_catatan": "Dilarang mencoret suku yang masih dipisah tanda $+$ atau $-$; syarat penyebut $\\neq 0$ tetap berlaku.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Sisa Pembagian Polinomial Kuadrat",
+              "penjelasan_singkat": "Jika $P(x)$ dibagi $(x-a)(x-b)$, sisanya berbentuk $S(x) = mx + n$ dengan $P(a)=S(a)$ dan $P(b)=S(b)$.",
+              "contoh_penerapan": "Jika $P(1)=4$ dan $P(3)=10$, maka sisa pembagian $P(x)$ oleh $(x-1)(x-3)$ adalah **$3x+1$**.",
+              "jebakan_atau_catatan": "Pangkat tertinggi sisa selalu lebih kecil minimal satu tingkat dari pangkat pembaginya.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Mengolah Sistem Persamaan Non-Linear",
+              "penjelasan_singkat": "Samakan penyebut, jumlahkan, atau bagi antarpersamaan agar langsung membentuk target yang ditanya.",
+              "contoh_penerapan": "Jika $x+y=6$ dan $\\frac{1}{x}+\\frac{1}{y}=\\frac{2}{3}$, ubah jadi $\\frac{x+y}{xy}=\\frac{2}{3} \\Rightarrow xy =$ **$9$**.",
+              "jebakan_atau_catatan": "Hindari mencari $x$ dan $y$ satu per satu karena angkanya sering berbentuk akar rumit.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Nilai Maksimum & Minimum dengan Kuadrat Sempurna",
+          "ringkasan_kelompok": "Mencari nilai terbesar atau terkecil bentuk kuadrat tanpa memakai turunan.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Nilai Ekstrem Kuadrat Satu Variabel",
+              "penjelasan_singkat": "Ubah $ax^2 + bx + c$ menjadi $a\\left(x + \\frac{b}{2a}\\right)^2 + k$. Nilai ekstremnya adalah $k$ saat $x = -\\frac{b}{2a}$.",
+              "contoh_penerapan": "Bentuk $x^2 - 6x + 14 = (x-3)^2 + 5$ punya nilai minimum **$5$** saat $x=3$.",
+              "jebakan_atau_catatan": "Jika $a > 0$ grafiknya terbuka ke atas (nilai minimum); jika $a < 0$ terbuka ke bawah (nilai maksimum).",
+              "visual": null
+            },
+            {
+              "judul_poin": "Nilai Minimum Jumlah Dua Kuadrat",
+              "penjelasan_singkat": "Karena kuadrat bilangan real tidak pernah negatif ($u^2 \\ge 0$), nilai minimum $u^2 + v^2 + c$ adalah $c$.",
+              "contoh_penerapan": "Bentuk $(x-2)^2 + (y+1)^2 + 7$ mencapai nilai minimum **$7$** saat $x=2$ dan $y=-1$.",
+              "jebakan_atau_catatan": "Pastikan pembuat nol ($u=0, v=0$) masih masuk dalam batas nilai variabel yang diminta soal.",
+              "visual": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zona_2_variasi_inti": [
+    {
+      "nomor_variasi": 1,
+      "nama_variasi": "Pola Aljabar Kuadrat dan Pangkat Tiga",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Jika $a - b = 4$ dan $ab = 5$, tentukan nilai dari $a^3 - b^3$.",
+      "bedah_pola_markdown": "**1. Jalur Konsep Dasar**\nTarget kita adalah $a^3 - b^3$. Mulai dari pemfaktoran standarnya: $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$. Karena $a^2 + b^2$ belum diketahui, kita bongkar dulu $(a - b)^2 = a^2 - 2ab + b^2$. Masukkan angkanya: $4^2 = a^2 + b^2 - 2(5)$, sehingga $16 = a^2 + b^2 - 10$ dan didapat $a^2 + b^2 = 26$. Sekarang semua bahan sudah lengkap, tinggal masukkan ke rumus awal: $a^3 - b^3 = 4 \\times (26 + 5) = 4 \\times 31 = 124$.\n\n**2. Jalur Taktis UTBK**\nSupaya tidak kerja dua kali, langsung pakai versi instan: $a^3 - b^3 = (a - b)^3 + 3ab(a - b)$. Semua bahan sudah tersedia di soal! Tinggal substitusikan: $4^3 + 3(5)(4) = 64 + 60 = 124$. Cara ini selesai di bawah 25 detik dan jauh lebih aman dari salah tanda.",
+      "kunci_pembeda": "Soal hanya memberi info jumlah/selisih dan hasil kali dua variabel, lalu menanyakan bentuk pangkat dua atau tiga.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 2,
+      "nama_variasi": "Bentuk Kebalikan (Resiprokal)",
+      "kategori_variasi": "Pengayaan",
+      "stimulus_mini": "Diketahui $x + \\frac{1}{x} = 5$ untuk $x > 0$. Berapa nilai dari $x^3 + \\frac{1}{x^3}$?",
+      "bedah_pola_markdown": "**1. Jalur Konsep Dasar**\nKita cari bentuk kuadratnya dulu dengan menguadratkan kedua ruas: $\\left(x + \\frac{1}{x}\\right)^2 = 5^2$, yang menghasilkan $x^2 + 2(x)\\left(\\frac{1}{x}\\right) + \\frac{1}{x^2} = 25$. Karena $x \\cdot \\frac{1}{x} = 1$, kita langsung dapat $x^2 + \\frac{1}{x^2} = 25 - 2 = 23$. Selanjutnya, masukkan ke pola pangkat tiga: $x^3 + \\frac{1}{x^3} = \\left(x + \\frac{1}{x}\\right)\\left(x^2 - 1 + \\frac{1}{x^2}\\right) = 5 \\times (23 - 1) = 5 \\times 22 = 110$.\n\n**2. Jalur Taktis UTBK**\nHafalkan pola cepat bentuk kebalikan: jika $x + \\frac{1}{x} = k$, maka $x^3 + \\frac{1}{x^3} = k^3 - 3k$. Kenapa lebih pendek? Karena perkalian $x \\cdot \\frac{1}{x}$ selalu habis menjadi $1$. Langsung hitung $5^3 - 3(5) = 125 - 15 = 110$ dalam hitungan detik.",
+      "kunci_pembeda": "Ciri khasnya ada variabel dan kebalikannya ($x$ dengan $\\frac{1}{x}$) sehingga hasil kali keduanya selalu $1$.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 3,
+      "nama_variasi": "Menyederhanakan Pecahan Aljabar",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Sederhanakan bentuk $\\frac{2x^2 - 5x - 3}{x^2 - 9}$ untuk $x \\neq \\pm 3$.",
+      "bedah_pola_markdown": "**1. Jalur Konsep Dasar**\nKunci menyederhanakan pecahan adalah memfaktorkan bagian atas dan bawah secara terpisah. Untuk pembilang $2x^2 - 5x - 3$, cari dua angka yang dikali hasilnya $2 \\times (-3) = -6$ dan ditambah hasilnya $-5$, yaitu $-6$ dan $+1$. Pecah suku tengahnya: $2x^2 - 6x + x - 3 = 2x(x - 3) + 1(x - 3) = (2x + 1)(x - 3)$. Sementara itu, penyebut $x^2 - 9$ adalah selisih kuadrat yang langsung jadi $(x + 3)(x - 3)$. Karena $x \\neq 3$, kita boleh mencoret $(x - 3)$ sehingga tersisa $\\frac{2x + 1}{x + 3}$.\n\n**2. Jalur Taktis UTBK**\nJika menemui soal pilihan ganda dan lupa cara memfaktorkan, pakai trik substitusi angka aman seperti $x = 0$. Masukkan ke soal: $\\frac{-3}{-9} = \\frac{1}{3}$. Lalu uji opsi jawaban dengan $x = 0$; opsi $\\frac{2(0)+1}{0+3} = \\frac{1}{3}$ langsung cocok. Jika ada dua opsi yang hasilnya sama, cukup uji sekali lagi dengan $x = 1$.",
+      "kunci_pembeda": "Berbentuk pecahan kuadrat/polinomial yang diam-diam punya faktor sama di atas dan bawah untuk dicoret.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 4,
+      "nama_variasi": "Sistem Persamaan Non-Linear (Cari Pola, Bukan Akar)",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Diketahui $x + 2y = 10$ dan $x^2 - 4y^2 = 40$. Tentukan nilai dari $x - 2y$.",
+      "bedah_pola_markdown": "**1. Jalur Konsep Dasar**\nJangan buru-buru menyubstitusi $x = 10 - 2y$ ke persamaan kedua, karena itu jalan memutar yang boros waktu. Lihat bentuk $x^2 - 4y^2$: ini sebenarnya adalah selisih dua kuadrat, yaitu $x^2 - (2y)^2 = 40$. Pecah menjadi perkalian dua kurung: $(x + 2y)(x - 2y) = 40$. Karena kita sudah tahu $x + 2y = 10$, tinggal masukkan langsung: $10 \\times (x - 2y) = 40$. Bagi kedua ruas dengan $10$, didapat $x - 2y = 4$.\n\n**2. Jalur Taktis UTBK**\nKalau yang ditanya berupa kombinasi seperti $x - 2y$, jangan pernah mencari $x$ dan $y$ satu per satu. Begitu melihat pasangan kuadrat dan linear seperti ini, langsung bagi angkanya: $\\frac{x^2 - 4y^2}{x + 2y} = \\frac{40}{10} = 4$. Selesai dalam 10 detik.",
+      "kunci_pembeda": "Ada dua persamaan berbeda pangkat, dan persamaan pangkat tingginya bisa difaktorkan memuat persamaan linearnya.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 5,
+      "nama_variasi": "Mencari Nilai Maksimum & Minimum dengan Kuadrat Sempurna",
+      "kategori_variasi": "Pengayaan",
+      "stimulus_mini": "Tentukan nilai minimum dari bentuk aljabar $P = x^2 - 8x + 20$ untuk semua bilangan real $x$.",
+      "bedah_pola_markdown": "**1. Jalur Konsep Dasar**\nUbah $x^2 - 8x + 20$ ke bentuk kuadrat sempurna $(x - h)^2 + k$. Caranya mudah: ambil setengah dari koefisien $x$, yaitu $\\frac{-8}{2} = -4$, lalu kuadratkan menjadi $(-4)^2 = 16$. Pecah angka $20$ menjadi $16 + 4$, sehingga $P = (x^2 - 8x + 16) + 4 = (x - 4)^2 + 4$. Karena hasil kuadrat bilangan real tidak pernah negatif ($(x - 4)^2 \\ge 0$), nilai terkecilnya terjadi saat $(x - 4)^2 = 0$ (ketika $x = 4$). Jadi, nilai minimumnya adalah $0 + 4 = 4$.\n\n**2. Jalur Taktis UTBK**\nGunakan rumus sumbu simetri puncak parabola $x_p = -\\frac{b}{2a}$. Untuk $x^2 - 8x + 20$, kita dapat $x_p = -\\frac{-8}{2(1)} = 4$. Langsung masukkan $x = 4$ ke bentuk awal: $4^2 - 8(4) + 20 = 16 - 32 + 20 = 4$.",
+      "kunci_pembeda": "Menanyakan nilai terbesar atau terkecil dari satu bentuk kuadrat tanpa ada tanda sama dengan atau pertidaksamaan.",
+      "visual": null
+    }
+  ],
+  "zona_3_uji_pemahaman": [
+    {
+      "nomor_soal": 1,
+      "menguji_variasi_ke": [
+        1,
+        4
+      ],
+      "tipe_soal_utbk": "Kuantitas P vs Q",
+      "pertanyaan_markdown": "Diketahui bilangan real $p$ dan $q$ memenuhi persamaan $p + q = 8$ dan $p^2 - q^2 = 32$.\n\nBerdasarkan informasi yang diberikan, manakah hubungan antara kuantitas $P$ dan $Q$ berikut yang benar?\n\n| $P$ | $Q$ |\n| :---: | :---: |\n| $p^2 + q^2$ | $40$ |",
+      "opsi_jawaban": [
+        "A. Kuantitas P lebih besar daripada Q",
+        "B. Kuantitas P lebih kecil daripada Q",
+        "C. Kuantitas P sama dengan Q",
+        "D. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas"
+      ],
+      "kunci_jawaban": "C",
+      "bedah_cepat_markdown": "Langkah pertama, pecah selisih kuadrat $p^2 - q^2 = (p + q)(p - q) = 32$. Masukkan $p + q = 8$, maka $8(p - q) = 32$ sehingga $p - q = 4$. Dari $p + q = 8$ dan $p - q = 4$, kamu bisa langsung pakai pola $(p + q)^2 + (p - q)^2 = 2(p^2 + q^2)$: masukkan angkanya, $8^2 + 4^2 = 80 = 2(p^2 + q^2)$, sehingga $P = 40$. (Atau eliminasi biasa: $p = 6$ dan $q = 2$, maka $6^2 + 2^2 = 40$.) Karena $P = 40$ dan $Q = 40$, keduanya sama besar. Opsi A dan B salah hitung, sedangkan D salah karena datanya sudah lengkap.",
+      "visual": null
+    },
+    {
+      "nomor_soal": 2,
+      "menguji_variasi_ke": [
+        3,
+        5
+      ],
+      "tipe_soal_utbk": "Pernyataan 1-2-3-4",
+      "pertanyaan_markdown": "Diberikan fungsi rasional $f(x) = \\frac{x^3 - 4x}{x - 2}$ untuk $x \\neq 2$.\n\nManakah pernyataan berikut yang bernilai benar?\n1. Bentuk sederhana dari $f(x)$ adalah $x^2 + 2x$.\n2. Nilai minimum dari $f(x)$ tercapai saat $x = -1$.\n3. Nilai minimum dari $f(x)$ adalah $-1$.\n4. Grafik $y = f(x)$ memotong sumbu-$x$ di titik $(2, 0)$.",
+      "opsi_jawaban": [
+        "A. (1), (2), dan (3) SAJA yang benar",
+        "B. (1) dan (3) SAJA yang benar",
+        "C. (2) dan (4) SAJA yang benar",
+        "D. HANYA (4) yang benar",
+        "E. SEMUA pilihan benar"
+      ],
+      "kunci_jawaban": "A",
+      "bedah_cepat_markdown": "Faktorkan pembilang dulu: $x^3 - 4x = x(x^2 - 4) = x(x - 2)(x + 2)$. Karena $x \\neq 2$, coret $(x - 2)$ sehingga $f(x) = x^2 + 2x$, maka pernyataan (1) benar. Selanjutnya, ubah ke kuadrat sempurna: $x^2 + 2x = (x + 1)^2 - 1$. Nilai minimumnya adalah $-1$ dan tercapai saat $x = -1$ (aman karena $-1 \\neq 2$), jadi (2) dan (3) juga benar. Pernyataan (4) salah karena syarat $x \\neq 2$ membuat grafik berlubang di $x = 2$, dan titik potong sumbu-$x$ sebenarnya di $(0,0)$ serta $(-2,0)$. Jadi, jawaban yang tepat adalah A.",
+      "visual": null
+    },
+    {
+      "nomor_soal": 3,
+      "menguji_variasi_ke": [
+        2
+      ],
+      "tipe_soal_utbk": "Isian Singkat",
+      "pertanyaan_markdown": "Diketahui bilangan real $x > 0$ memenuhi persamaan $x^2 + \\frac{1}{x^2} = 14$.\n\nNilai dari $x^3 + \\frac{1}{x^3}$ adalah ....",
+      "opsi_jawaban": [],
+      "kunci_jawaban": "52",
+      "bedah_cepat_markdown": "Untuk mendapat $x^3 + \\frac{1}{x^3}$, kita butuh modal $x + \\frac{1}{x}$ terlebih dahulu. Gunakan pola kuadrat kebalikan: $\\left(x + \\frac{1}{x}\\right)^2 = x^2 + \\frac{1}{x^2} + 2 = 14 + 2 = 16$. Karena soal memberi syarat $x > 0$, kita ambil akar positifnya saja: $x + \\frac{1}{x} = 4$. Langkah terakhir, masukkan ke pola cepat pangkat tiga: $x^3 + \\frac{1}{x^3} = \\left(x + \\frac{1}{x}\\right)^3 - 3\\left(x + \\frac{1}{x}\\right) = 4^3 - 3(4) = 64 - 12 = 52$.",
+      "visual": null
+    }
+  ]
+}

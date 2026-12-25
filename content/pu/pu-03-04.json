@@ -1,0 +1,242 @@
+{
+  "kode_subbab": "pu-03-04",
+  "subtes": "Subtes 1: Penalaran Umum (PU)",
+  "bab": "Bab 3: Penalaran Kuantitatif",
+  "judul_subbab": "Perbandingan Senilai dan Berbalik Nilai",
+  "klasifikasi_materi": "INTI",
+  "indikator_klasifikasi_web": "Inti (Prioritas Utama UTBK)",
+  "zona_1_peta_taktis": {
+    "estimasi_menit_baca": 7,
+    "frekuensi_utbk": "Sangat Tinggi",
+    "exam_hook": {
+      "pertanyaan_pemantik": "Sebuah proyek selesai dalam $20$ hari oleh $15$ pekerja. Jika pekerja ditambah menjadi $25$ orang, banyak siswa menghitung waktunya jadi $\\frac{25}{15} \\times 20 = 33,3$ hari. Apakah hitungan ini benar?",
+      "opsi_cepat": [
+        "Benar, makin banyak pekerja makin lama waktunya",
+        "Salah, waktu justru lebih cepat menjadi 12 hari"
+      ],
+      "jawaban_benar_index": 1,
+      "penjelasan_kilat": "Makin banyak pekerja, proyek justru makin cepat selesai (berbalik nilai). Total beban kerja tetap sama ($15 \\times 20 = 300$ orang-hari), jadi waktu barunya $\\frac{300}{25} = 12$ hari."
+    },
+    "konsep_inti_markdown": "**Perbandingan di PU UTBK** menguji kecepatan logikamu membaca hubungan dua atau lebih besaran tanpa kalkulator:\n\n* **Senilai (Searah):** Satu naik, pasangannya ikut naik ($\\frac{a_1}{b_1} = \\frac{a_2}{b_2}$). Contoh: jarak tempuh dan bensin.\n* **Berbalik Nilai (Berlawanan):** Satu naik, pasangannya malah turun ($a_1 \\times b_1 = a_2 \\times b_2$). Contoh: jumlah pekerja dan lama hari.\n* **Proyek Terhenti:** Fokus ke sisa beban kerja saja ($\\text{pekerja} \\times \\text{sisa hari}$).\n* **Gabungan & Kerja Bareng:** Pakai kunci $\\frac{O_1 \\cdot t_1}{W_1} = \\frac{O_2 \\cdot t_2}{W_2}$ atau laju bersama $\\frac{1}{t_{\\text{total}}} = \\frac{1}{t_A} + \\frac{1}{t_B}$.",
+    "radar_jebakan_utbk": [
+      "Asal kali silang (pakai rumus senilai) untuk kasus pekerja-waktu atau kecepatan-waktu. Akibatnya, tambah pekerja malah bikin proyek makin lama.",
+      "Lupa mengurangi hari yang sudah berjalan sebelum proyek libur, lalu langsung membagi total hari awal dengan pekerja baru."
+    ],
+    "stimulus_utama_bersama": null,
+    "visual": null,
+    "detail_materi_lengkap": {
+      "judul_blok": "Katalog Lengkap Rumus & Sifat Perbandingan UTBK",
+      "subjudul_ringkas": "Panduan praktis perbandingan senilai, berbalik nilai, proyek terhenti, gabungan 3 variabel, hingga kerja bareng.",
+      "mode_tampilan": "katalog_rumus_sifat",
+      "label_kolom": {
+        "kolom_1": "Sifat / Rumus & Syarat",
+        "kolom_2": "Contoh Hitung Mini",
+        "kolom_3": "Jebakan / Trik Cepat"
+      },
+      "kelompok": [
+        {
+          "nama_kelompok": "Perbandingan Senilai & Aplikasi Skala",
+          "ringkasan_kelompok": "Aturan perbandingan yang naik-turun bareng, rasio berantai, bagi nilai dari rasio, dan skala peta.",
+          "buka_default": true,
+          "butir": [
+            {
+              "judul_poin": "Perbandingan Senilai Dasar",
+              "penjelasan_singkat": "Dua nilai berubah searah dengan kelipatan tetap: $\\frac{a_1}{b_1} = \\frac{a_2}{b_2}$ (untuk nilai positif $a, b > 0$).",
+              "contoh_penerapan": "Bensin $4\\text{ L}$ cukup untuk $60\\text{ km}$. Maka $10\\text{ L}$ menempuh $\\frac{10}{4} \\times 60 = \\mathbf{150\\text{ km}}$.",
+              "jebakan_atau_catatan": "Jangan pakai selisih ($+6\\text{ L}$ bukan berarti $+6\\text{ km}$). Selalu pakai pengali rasio atau kali silang.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Rasio Berantai (Gabung 3 Variabel)",
+              "penjelasan_singkat": "Gabungkan dua rasio terpisah ($A:B$ dan $B:C$) dengan menyamakan angka variabel tengah ($B$) pakai KPK.",
+              "contoh_penerapan": "Jika $A:B = 2:3$ dan $B:C = 4:5$, samakan $B = 12$ menjadi **$A:B:C = 8:12:15$**.",
+              "jebakan_atau_catatan": "Jangan langsung gabung jadi $2:3:5$. Angka $B$ wajib sama dulu sebelum digabung.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Membagi Nilai Berdasarkan Rasio",
+              "penjelasan_singkat": "Cari nilai bagian dengan rumus $\\text{Bagian}_A = \\frac{r_A}{r_{\\text{penentu}}} \\times \\text{Nilai Diketahui}$.",
+              "contoh_penerapan": "Rasio uang $3:5$ dengan selisih $\\text{Rp}40.000$. Uang terbesar adalah $\\frac{5}{5-3} \\times 40.000 = \\mathbf{\\text{Rp}100.000}$.",
+              "jebakan_atau_catatan": "Cek penyebutnya: pakai jumlah rasio ($r_A + r_B$) jika diketahui total, pakai selisih ($|r_A - r_B|$) jika diketahui selisih.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Skala Panjang, Luas, dan Volume",
+              "penjelasan_singkat": "Untuk skala panjang $1:k$, perbandingan jarak adalah $1:k$, luas menjadi $1:k^2$, dan volume menjadi $1:k^3$.",
+              "contoh_penerapan": "Denah skala $1:200$ dengan luas gambar $5\\text{ cm}^2$ punya luas asli $5 \\times 200^2 = \\mathbf{200.000\\text{ cm}^2}$ ($20\\text{ m}^2$).",
+              "jebakan_atau_catatan": "Jebakan klasik: luas gambar cuma dikali $k$ (bukan $k^2$), atau lupa ubah $\\text{cm}^2$ ke $\\text{m}^2$ (dibagi $10.000$).",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Perbandingan Berbalik Nilai & Proyek Terhenti",
+          "ringkasan_kelompok": "Aturan perbandingan yang saling berlawanan, plus cara hitung sisa beban kerja saat proyek sempat libur.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Perbandingan Berbalik Nilai Klasik",
+              "penjelasan_singkat": "Satu nilai naik membuat pasangannya turun, tapi hasil kalinya selalu tetap: $a_1 \\times b_1 = a_2 \\times b_2$ ($a, b > 0$).",
+              "contoh_penerapan": "Proyek selesai oleh $12$ pekerja dalam $20$ hari. Jika $15$ pekerja, selesai dalam $\\frac{12 \\times 20}{15} = \\mathbf{16\\text{ hari}}$.",
+              "jebakan_atau_catatan": "Jangan kali silang! Kalikan sejajar per baris ($\\text{pekerja}_1 \\times \\text{hari}_1 = \\text{pekerja}_2 \\times \\text{hari}_2$).",
+              "visual": null
+            },
+            {
+              "judul_poin": "Kecepatan dan Waktu pada Jarak Tetap",
+              "penjelasan_singkat": "Untuk jarak yang sama, makin cepat kendaraan, makin singkat waktunya: $v_1 \\times t_1 = v_2 \\times t_2$.",
+              "contoh_penerapan": "Kecepatan $60\\text{ km/jam}$ butuh $4\\text{ jam}$. Agar sampai dalam $3\\text{ jam}$, butuh $\\frac{60 \\times 4}{3} = \\mathbf{80\\text{ km/jam}}$.",
+              "jebakan_atau_catatan": "Samakan dulu satuan waktu (ubah menit ke jam). Cek juga apakah soal menanyakan *kecepatan baru* atau *tambahan kecepatan* ($80 - 60 = 20\\text{ km/jam}$).",
+              "visual": null
+            },
+            {
+              "judul_poin": "Proyek Berhenti di Tengah Jalan",
+              "penjelasan_singkat": "Bandingkan sisa beban kerja rencana dan aktual: $P_{\\text{awal}} \\times S_{\\text{rencana}} = P_{\\text{baru}} \\times S_{\\text{aktual}}$.",
+              "contoh_penerapan": "Target $30$ hari oleh $10$ orang. Kerja $6$ hari lalu libur $4$ hari, maka butuh $\\frac{10 \\times 24}{20} = \\mathbf{12\\text{ orang}}$ ($+2$ pekerja).",
+              "jebakan_atau_catatan": "Sisa rencana $= \\text{Total} - \\text{Sudah Kerja}$. Sisa aktual dikurangi lagi dengan lama libur.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Jumlah Pekerja Berubah Tanpa Libur",
+              "penjelasan_singkat": "Jika pekerja keluar atau masuk di tengah proyek tanpa henti, samakan sisa beban kerjanya: $P_1 \\times S_1 = P_2 \\times S_2$.",
+              "contoh_penerapan": "Target $20$ hari oleh $15$ orang. Setelah $8$ hari, $3$ orang mundur. Sisa selesai dalam $\\frac{15 \\times 12}{12} = \\mathbf{15\\text{ hari}}$.",
+              "jebakan_atau_catatan": "Total lama proyek adalah $\\text{hari sudah jalan} + \\text{sisa hari baru}$ ($8 + 15 = 23$ hari), bukan cuma $15$ hari.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Perbandingan Gabungan & Laju Kerja Bersama",
+          "ringkasan_kelompok": "Rumus 3 variabel (pekerja-waktu-hasil) dan trik cepat hitung waktu kerja bareng.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Perbandingan Gabungan 3 Variabel",
+              "penjelasan_singkat": "Satukan subjek ($O$), waktu ($t$), dan hasil kerja ($W$) dalam satu persamaan tetap: $\\frac{O_1 \\cdot t_1}{W_1} = \\frac{O_2 \\cdot t_2}{W_2}$.",
+              "contoh_penerapan": "$4$ mesin mencetak $200$ buku dalam $2$ jam. Maka $6$ mesin dalam $3$ jam mencetak $\\frac{6 \\times 3 \\times 200}{4 \\times 2} = \\mathbf{450\\text{ buku}}$.",
+              "jebakan_atau_catatan": "Hasil kerja ($W$) wajib di bawah (penyebut), sedangkan subjek ($O$) dan waktu ($t$) selalu dikali di atas (pembilang).",
+              "visual": null
+            },
+            {
+              "judul_poin": "Laju Kerja Bersama Dua Objek",
+              "penjelasan_singkat": "Jika $A$ selesai dalam $t_A$ dan $B$ dalam $t_B$, waktu kerja bareng memenuhi $\\frac{1}{t_{\\text{total}}} = \\frac{1}{t_A} + \\frac{1}{t_B}$.",
+              "contoh_penerapan": "$A$ mengecat selesai $6$ jam, $B$ selesai $3$ jam. Jika kerja bareng, selesai dalam $\\frac{6 \\times 3}{6 + 3} = \\mathbf{2\\text{ jam}}$.",
+              "jebakan_atau_catatan": "Jangan merata-ratakan waktu ($\\frac{6+3}{2} = 4,5$ jam itu salah). Pakai rumus cepat $\\frac{t_A \\times t_B}{t_A + t_B}$ untuk dua objek.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Kerja Bersama Secara Bertahap",
+              "penjelasan_singkat": "Anggap satu pekerjaan utuh bernilai $1$. Jumlahkan porsi kerja masing-masing: $\\frac{t_{\\text{aktif},A}}{t_A} + \\frac{t_{\\text{aktif},B}}{t_B} = 1$.",
+              "contoh_penerapan": "$A$ ($10$ hari) kerja sendiri $5$ hari, lalu dibantu $B$ ($15$ hari) selama $x$ hari: $\\frac{5+x}{10} + \\frac{x}{15} = 1 \\rightarrow \\mathbf{x = 3\\text{ hari}}$.",
+              "jebakan_atau_catatan": "Ingat, waktu aktif $A$ mencakup hari saat ia kerja sendiri ditambah hari saat ia kerja bareng $B$.",
+              "visual": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zona_2_variasi_inti": [
+    {
+      "nomor_variasi": 1,
+      "nama_variasi": "Perbandingan Senilai Multi-Tahap (Skala, Luas, dan Kebutuhan Bahan)",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Sebuah denah taman berskala $1 : 200$ menampilkan area rumput berbentuk persegi panjang berukuran $4\\text{ cm} \\times 3\\text{ cm}$. Jika pemupukan membutuhkan $150\\text{ gram}$ pupuk untuk setiap $6\\text{ m}^2$, berapa total pupuk yang dibutuhkan?",
+      "bedah_pola_markdown": "**Pola Kunci:** Ubah dulu ukuran denah ke ukuran asli (meter) satu per satu. Cara ini jauh lebih aman dan cepat daripada mengalikan luas denah dengan kuadrat skala.\n\n**Langkah Hitung Cepat (<60 Detik):**\n1. **Terjemahkan skala langsung ke meter:** Skala $1 : 200$ artinya $1\\text{ cm}$ di denah sama dengan $200\\text{ cm}$ atau $2\\text{ m}$ ukuran asli.\n2. **Hitung panjang, lebar, dan luas asli:**\n   * Panjang asli $= 4 \\times 2 = 8\\text{ m}$ dan lebar asli $= 3 \\times 2 = 6\\text{ m}$.\n   * Luas aslinya $= 8 \\times 6 = 48\\text{ m}^2$. (Hati-hati, jangan hitung $12\\text{ cm}^2 \\times 200$ karena skala luas itu dikuadratkan!)\n3. **Pakai kelipatan rasio senilai:** Karena $48\\text{ m}^2$ adalah tepat $8$ kali lipat dari $6\\text{ m}^2$, kebutuhan pupuk ikut naik $8$ kali lipat: $8 \\times 150 = 1.200\\text{ gram}$ atau $1,2\\text{ kg}$.\n4. **Trik Eliminasi:** Luasnya hampir $50\\text{ m}^2$ (sekitar $8$ kali $6\\text{ m}^2$), jadi langsung coret semua opsi di bawah $1.000\\text{ gram}$.",
+      "kunci_pembeda": "Semua variabel bergerak searah: makin luas tamannya, makin banyak pupuk yang dibutuhkan.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 2,
+      "nama_variasi": "Perbandingan Berbalik Nilai Klasik (Kecepatan vs Waktu, Pekerja vs Waktu)",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Sebuah truk logistik menempuh jarak antarkota dalam $4\\text{ jam}$ dengan kecepatan rata-rata $60\\text{ km/jam}$. Karena jadwal mendesak, sopir diminta tiba $1\\text{ jam}$ lebih cepat. Berapa kecepatan rata-rata yang harus dipakai?",
+      "bedah_pola_markdown": "**Pola Kunci:** Pada kasus berbalik nilai, hasil kali kedua angka selalu tetap ($a_1 \\times b_1 = a_2 \\times b_2$). Waktu turun artinya kecepatan wajib naik.\n\n**Langkah Hitung Cepat (<60 Detik):**\n1. **Kunci total jarak terlebih dahulu:** Kalikan pasangan kondisi awal: $60\\text{ km/jam} \\times 4\\text{ jam} = 240\\text{ km}$.\n2. **Cek target waktu baru dengan teliti:** Tiba $1\\text{ jam}$ lebih cepat artinya waktu tempuh menjadi $4 - 1 = 3\\text{ jam}$ (jangan sampai terkecoh memakai angka $1\\text{ jam}$).\n3. **Bagi total jarak dengan waktu baru:** Kecepatan yang dibutuhkan adalah $\\frac{240}{3} = 80\\text{ km/jam}$ (naik $20\\text{ km/jam}$ dari semula).\n4. **Trik Eliminasi Logis:** Karena waktu makin singkat, kecepatan pasti lebih tinggi dari $60\\text{ km/jam}$. Coret semua opsi $\\le 60\\text{ km/jam}$ sebelum mulai menghitung.",
+      "kunci_pembeda": "Hasil kali dua variabel selalu konstan, sehingga penurunan satu variabel memaksa variabel lain naik.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 3,
+      "nama_variasi": "Proyek Terhenti di Tengah Jalan (Interupsi & Tambahan Pekerja)",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Proyek perbaikan jalan dijadwalkan selesai dalam $30\\text{ hari}$ oleh $20\\text{ pekerja}$. Setelah berjalan $12\\text{ hari}$, proyek terpaksa libur $6\\text{ hari}$ karena cuaca ekstrem. Berapa tambahan pekerja yang dibutuhkan agar proyek tetap selesai tepat waktu?",
+      "bedah_pola_markdown": "**Pola Kunci:** Lupakan hari yang sudah selesai dikerjakan. Cukup adu **sisa hari normal** melawan **sisa hari efektif** setelah libur.\n\n**Langkah Hitung Cepat (<60 Detik):**\n1. **Cari sisa hari normal:** Dari target $30\\text{ hari}$, sudah jalan $12\\text{ hari}$. Jadi sisa pekerjaan setara $30 - 12 = 18\\text{ hari}$ untuk $20\\text{ pekerja}$.\n2. **Kurangi lagi dengan lama libur:** Karena terhenti $6\\text{ hari}$, waktu efektif yang tersisa tinggal $18 - 6 = 12\\text{ hari}$.\n3. **Samakan sisa beban kerja:** Pakai $P_{\\text{awal}} \\times S_{\\text{normal}} = P_{\\text{baru}} \\times S_{\\text{efektif}}$, yaitu $20 \\times 18 = P_{\\text{baru}} \\times 12$. Sederhanakan $\\frac{360}{12} = 30\\text{ pekerja}$.\n4. **Hitung tambahannya (Anti-Jebakan):** Soal menanyakan **tambahan** pekerja, bukan totalnya. Jadi jawabannya $30 - 20 = 10\\text{ pekerja}$.",
+      "kunci_pembeda": "Fokus hitungan hanya pada sisa pekerjaan yang belum beres setelah dipotong hari yang sudah berjalan.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 4,
+      "nama_variasi": "Perbandingan Gabungan 3 Variabel ($O_1 \\cdot t_1 / W_1 = O_2 \\cdot t_2 / W_2$)",
+      "kategori_variasi": "Pengayaan",
+      "stimulus_mini": "Sebanyak $6\\text{ mesin}$ cetak bisa memproduksi $1.200\\text{ brosur}$ dalam $4\\text{ jam}$. Jika pabrik menjalankan $9\\text{ mesin}$ sejenis selama $6\\text{ jam}$, berapa total brosur yang tercetak?",
+      "bedah_pola_markdown": "**Pola Kunci:** Letakkan pekerja/mesin ($O$) dan waktu ($t$) di atas, lalu taruh hasil kerja ($W$) di bawah: $\\frac{O_1 \\cdot t_1}{W_1} = \\frac{O_2 \\cdot t_2}{W_2}$.\n\n**Langkah Hitung Cepat (<60 Detik):**\n1. **Kelompokkan tiga variabelnya:** Mesin adalah subjek ($O$), jam adalah waktu ($t$), dan jumlah brosur adalah hasil ($W$).\n2. **Susun perbandingan lalu coret angka yang sama:**\n   $$\\frac{6 \\times 4}{1.200} = \\frac{9 \\times 6}{W_2}$$\n   Coret angka $6$ di kiri dan kanan. Lalu sederhanakan $\\frac{4}{1.200}$ menjadi $\\frac{1}{300}$.\n3. **Kali silang sisa angkanya:** Kita dapat $\\frac{1}{300} = \\frac{9}{W_2}$, jadi $W_2 = 9 \\times 300 = 2.700\\text{ brosur}$.\n4. **Trik Eliminasi:** Mesin dan waktu sama-sama naik $1,5$ kali lipat ($1,5 \\times 1,5 = 2,25$ kali). Jadi hasilnya pasti di atas dua kali lipat semula ($> 2.400\\text{ brosur}$).",
+      "kunci_pembeda": "Menyatukan tiga variabel sekaligus dengan menaruh hasil kerja di penyebut dan subjek-waktu di pembilang.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 5,
+      "nama_variasi": "Laju Kerja Bersama ($\\frac{1}{t_{\\text{total}}} = \\frac{1}{t_A} + \\frac{1}{t_B}$)",
+      "kategori_variasi": "Pengayaan",
+      "stimulus_mini": "Pompa A dapat mengisi penuh sebuah tangki dalam $6\\text{ jam}$, sedangkan pompa B butuh $12\\text{ jam}$ untuk tangki yang sama. Jika kedua pompa dinyalakan bersamaan, berapa jam tangki itu penuh?",
+      "bedah_pola_markdown": "**Pola Kunci:** Jangan pernah merata-ratakan waktu kerja! Ubah waktu menjadi kecepatan kerja per jam, atau pakai **trik KPK kapasitas** biar bebas pecahan.\n\n**Langkah Hitung Cepat (<60 Detik):**\n1. **Misalkan kapasitas tangki pakai KPK waktu:** KPK dari $6$ dan $12$ adalah $12$. Anggap saja kapasitas tangkinya $12\\text{ liter}$.\n2. **Hitung kecepatan tiap pompa per jam:**\n   * Pompa A mengisi $\\frac{12}{6} = 2\\text{ liter/jam}$.\n   * Pompa B mengisi $\\frac{12}{12} = 1\\text{ liter/jam}$.\n3. **Gabungkan kecepatannya lalu bagi kapasitas:** Laju bareng mereka adalah $2 + 1 = 3\\text{ liter/jam}$. Jadi waktu penuhnya $\\frac{12}{3} = 4\\text{ jam}$ (atau pakai rumus cepat $\\frac{6 \\times 12}{6 + 12} = \\frac{72}{18} = 4\\text{ jam}$).\n4. **Trik Eliminasi:** Kerja bareng pasti lebih cepat daripada pompa tercepat ($< 6\\text{ jam}$). Langsung coret semua opsi $\\ge 6\\text{ jam}$.",
+      "kunci_pembeda": "Menjumlahkan kecepatan per satuan waktu (pakai KPK) agar tidak terjebak merata-ratakan durasi.",
+      "visual": null
+    }
+  ],
+  "zona_3_uji_pemahaman": [
+    {
+      "nomor_soal": 1,
+      "menguji_variasi_ke": [
+        1,
+        2
+      ],
+      "tipe_soal_utbk": "Standard MC (5 Opsi)",
+      "pertanyaan_markdown": "Sebuah mobil menempuh perjalanan dari Kota P ke Kota Q berjarak $180\\text{ km}$ dalam $3\\text{ jam}$ dengan konsumsi bahan bakar $1\\text{ liter}$ per $12\\text{ km}$. Saat pulang lewat rute yang sama, sopir melaju dengan kecepatan rata-rata $90\\text{ km/jam}$, sehingga konsumsi bensin menjadi lebih boros, yakni $1\\text{ liter}$ per $10\\text{ km}$. Pernyataan manakah yang **PASTI BENAR** terkait perjalanan pulang tersebut?",
+      "opsi_jawaban": [
+        "A. Waktu tempuh perjalanan pulang berkurang $30\\text{ menit}$ dari saat berangkat.",
+        "B. Total bahan bakar untuk perjalanan pergi dan pulang adalah $30\\text{ liter}$.",
+        "C. Kebutuhan bahan bakar saat pulang bertambah $3\\text{ liter}$ dari saat berangkat.",
+        "D. Waktu tempuh perjalanan pulang menjadi $2,5\\text{ jam}$.",
+        "E. Konsumsi bahan bakar saat pulang turun menjadi $15\\text{ liter}$."
+      ],
+      "kunci_jawaban": "C",
+      "bedah_cepat_markdown": "Mari cek waktu pulang dan bensin secara terpisah. Untuk jarak $180\\text{ km}$ dengan kecepatan $90\\text{ km/jam}$, waktu pulangnya adalah $\\frac{180}{90} = 2\\text{ jam}$. Artinya waktu berkurang $1\\text{ jam}$ ($60\\text{ menit}$) dari $3\\text{ jam}$, sehingga opsi **A** dan **D** salah. Sekarang hitung bensinnya: saat berangkat butuh $\\frac{180}{12} = 15\\text{ liter}$, sedangkan saat pulang butuh $\\frac{180}{10} = 18\\text{ liter}$ (**E** salah). Total bensin pergi-pulang adalah $15 + 18 = 33\\text{ liter}$ (**B** salah). Jadi, bensin saat pulang bertambah $18 - 15 = 3\\text{ liter}$ (**C**).",
+      "visual": null
+    },
+    {
+      "nomor_soal": 2,
+      "menguji_variasi_ke": [
+        3
+      ],
+      "tipe_soal_utbk": "Kuantitas P vs Q",
+      "pertanyaan_markdown": "Renovasi sebuah gedung direncanakan selesai dalam $24\\text{ hari}$ oleh $15\\text{ pekerja}$. Setelah berjalan $8\\text{ hari}$, proyek terhenti $4\\text{ hari}$ karena pasokan material terlambat. Agar renovasi tetap selesai tepat waktu, perhatikan kuantitas $P$ dan $Q$ berikut:\n\n| $P$ | $Q$ |\n| :---: | :---: |\n| Jumlah tambahan pekerja yang dibutuhkan | $6$ |\n\nManakah hubungan yang benar antara kuantitas $P$ dan $Q$ berdasarkan informasi tersebut?",
+      "opsi_jawaban": [
+        "A. Kuantitas $P$ lebih besar daripada $Q$",
+        "B. Kuantitas $Q$ lebih besar daripada $P$",
+        "C. Kuantitas $P$ sama dengan $Q$",
+        "D. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas"
+      ],
+      "kunci_jawaban": "B",
+      "bedah_cepat_markdown": "Fokus langsung ke sisa pekerjaan. Setelah jalan $8\\text{ hari}$ dari target $24\\text{ hari}$, sisa waktu normalnya tinggal $24 - 8 = 16\\text{ hari}$ dengan beban kerja $15 \\times 16 = 240\\text{ orang-hari}$. Karena libur $4\\text{ hari}$, sisa waktu efektif menyusut menjadi $16 - 4 = 12\\text{ hari}$. Jumlah pekerja yang dibutuhkan sekarang adalah $\\frac{240}{12} = 20\\text{ orang}$. Hati-hati, $P$ adalah **tambahan** pekerja, jadi $P = 20 - 15 = 5\\text{ orang}$. Karena $Q = 6$, maka **$Q > P$** (**B**).",
+      "visual": null
+    },
+    {
+      "nomor_soal": 3,
+      "menguji_variasi_ke": [
+        4,
+        5
+      ],
+      "tipe_soal_utbk": "Standard MC (5 Opsi)",
+      "pertanyaan_markdown": "Di sebuah percetakan, $4\\text{ mesin}$ tipe X mampu mencetak $800\\text{ halaman}$ dalam $10\\text{ menit}$, sedangkan $3\\text{ mesin}$ tipe Y mampu mencetak $900\\text{ halaman}$ dalam $10\\text{ menit}$. Jika $1\\text{ mesin}$ tipe X dan $1\\text{ mesin}$ tipe Y dinyalakan bersamaan, berapa menit waktu yang dibutuhkan untuk mencetak $1.200\\text{ halaman}$?",
+      "opsi_jawaban": [
+        "A. $15\\text{ menit}$",
+        "B. $18\\text{ menit}$",
+        "C. $20\\text{ menit}$",
+        "D. $24\\text{ menit}$",
+        "E. $30\\text{ menit}$"
+      ],
+      "kunci_jawaban": "D",
+      "bedah_cepat_markdown": "Cari dulu kecepatan cetak $1\\text{ mesin}$ per menit agar gampang dijumlahkan. Untuk tipe X, $4\\text{ mesin}$ selama $10\\text{ menit}$ menghasilkan $800\\text{ halaman}$, jadi laju $1\\text{ mesin}$ X adalah $\\frac{800}{4 \\times 10} = 20\\text{ halaman/menit}$. Dengan cara yang sama, laju $1\\text{ mesin}$ Y adalah $\\frac{900}{3 \\times 10} = 30\\text{ halaman/menit}$. Saat keduanya jalan bareng, kecepatan gabungannya menjadi $20 + 30 = 50\\text{ halaman/menit}$. Maka untuk mencetak $1.200\\text{ halaman}$, waktu yang dibutuhkan adalah $\\frac{1.200}{50} = 24\\text{ menit}$ (**D**).",
+      "visual": null
+    }
+  ]
+}

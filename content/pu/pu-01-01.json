@@ -1,0 +1,241 @@
+{
+  "kode_subbab": "pu-01-01",
+  "subtes": "Subtes 1: Penalaran Umum (PU)",
+  "bab": "Bab 1: Penalaran Induktif",
+  "judul_subbab": "Generalisasi",
+  "klasifikasi_materi": "INTI",
+  "indikator_klasifikasi_web": "Inti (Prioritas Utama UTBK)",
+  "zona_1_peta_taktis": {
+    "estimasi_menit_baca": 6,
+    "frekuensi_utbk": "Sangat Tinggi",
+    "exam_hook": {
+      "pertanyaan_pemantik": "Survei terhadap 60 mahasiswa di Kantin Fakultas Teknik menunjukkan $90\\%$ menyukai kopi hitam tanpa gula. Apakah kesimpulan 'Mayoritas mahasiswa di universitas tersebut menyukai kopi hitam tanpa gula' bernilai Pasti Benar?",
+      "opsi_cepat": [
+        "Pasti Benar",
+        "Mungkin Benar (Belum Tentu)"
+      ],
+      "jawaban_benar_index": 1,
+      "penjelasan_kilat": "Sampel dari Kantin Fakultas Teknik belum tentu mewakili mahasiswa fakultas lain di seluruh universitas. Dalam generalisasi UTBK, lompatan dari sampel terbatas ke populasi luas hanya menghasilkan peluang (**Mungkin Benar**), bukan kepastian $100\\%$."
+    },
+    "konsep_inti_markdown": "**Generalisasi** adalah cara menarik kesimpulan umum dari beberapa fakta atau sampel khusus. Karena datanya tidak mencakup seluruh populasi, kebenarannya bersifat **peluang**.\n\n* **Alur Logika:** $\\text{Fakta Khusus } (S_1, S_2, \\dots, S_n) \\rightarrow \\text{Anggapan Mewakili} \\rightarrow \\text{Kesimpulan Umum}$\n* **Syarat Sah:** Jumlah sampel cukup, dipilih secara acak (tidak berat sebelah), dan tidak ada bukti penyangkal.\n* **Skala Kepastian:** Karena cuma berdasarkan sampel, kesimpulan generalisasi yang sah maksimal berstatus **Mungkin Benar**—tidak pernah **Pasti Benar**.",
+    "radar_jebakan_utbk": [
+      "Menganggap kesimpulan generalisasi dari sampel terbatas berstatus Pasti Benar pada soal 5 Skala Kepastian.",
+      "Melompatkan batas jumlah atau wilayah dari 'sebagian sampel di lokasi X' menjadi 'semua populasi di seluruh wilayah'."
+    ],
+    "stimulus_utama_bersama": null,
+    "visual": {
+      "tipe": "svg",
+      "kode": "<svg viewBox='0 0 540 180' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#FFFFFF' rx='10'/><rect x='15' y='30' width='140' height='100' rx='8' fill='#EFF6FF' stroke='#3B82F6' stroke-width='2'/><text x='85' y='55' text-anchor='middle' font-family='sans-serif' font-size='12' font-weight='bold' fill='#1E3A8A'>FAKTA KHUSUS</text><text x='85' y='75' text-anchor='middle' font-family='sans-serif' font-size='11' fill='#1E40AF'>Sampel Terbatas</text><text x='85' y='95' text-anchor='middle' font-family='sans-serif' font-size='11' font-family='monospace' fill='#2563EB'>(S₁, S₂, ..., Sₙ)</text><text x='85' y='115' text-anchor='middle' font-family='sans-serif' font-size='10' fill='#64748B'>Kantin: 90% Kopi</text><line x1='155' y1='80' x2='195' y2='80' stroke='#3B82F6' stroke-width='2.5'/><polygon points='195,76 202,80 195,84' fill='#3B82F6'/><rect x='200' y='30' width='140' height='100' rx='8' fill='#FEF3C7' stroke='#F59E0B' stroke-width='2'/><text x='270' y='55' text-anchor='middle' font-family='sans-serif' font-size='12' font-weight='bold' fill='#78350F'>UJI INDUKSI</text><text x='270' y='75' text-anchor='middle' font-family='sans-serif' font-size='11' fill='#92400E'>Asumsi Representatif</text><text x='270' y='95' text-anchor='middle' font-family='sans-serif' font-size='10' fill='#B45309'>• Ukuran Cukup</text><text x='270' y='112' text-anchor='middle' font-family='sans-serif' font-size='10' fill='#B45309'>• Bebas Bias / Acak</text><line x1='340' y1='80' x2='380' y2='80' stroke='#10B981' stroke-width='2.5'/><polygon points='380,76 387,80 380,84' fill='#10B981'/><rect x='385' y='30' width='140' height='100' rx='8' fill='#ECFDF5' stroke='#10B981' stroke-width='2'/><text x='455' y='55' text-anchor='middle' font-family='sans-serif' font-size='12' font-weight='bold' fill='#064E3B'>SIMPULAN UMUM</text><text x='455' y='75' text-anchor='middle' font-family='sans-serif' font-size='11' font-weight='bold' fill='#059669'>Mungkin Benar</text><text x='455' y='95' text-anchor='middle' font-family='sans-serif' font-size='10' fill='#047857'>Sifat Probabilistik</text><text x='455' y='115' text-anchor='middle' font-family='sans-serif' font-size='10' font-weight='bold' fill='#DC2626'>✕ BUKAN Pasti Benar</text><text x='270' y='155' text-anchor='middle' font-family='sans-serif' font-size='11' font-weight='bold' fill='#475569'>Alur Generalisasi Induktif: Melompat dari Sampel ke Populasi</text></svg>",
+      "caption": "Diagram Alur Generalisasi: Karena premis bersumber dari sampel terbatas, status simpulan maksimal adalah Mungkin Benar (Probabilistik), bukan Pasti Benar."
+    },
+    "detail_materi_lengkap": {
+      "judul_blok": "Katalog Sinyal Pola & Jebakan Generalisasi UTBK",
+      "subjudul_ringkas": "Panduan membaca kata penanda jumlah, sinyal tren, dan ciri cacat logika agar tidak terkecoh opsi jawaban.",
+      "mode_tampilan": "katalog_sinyal_pola",
+      "label_kolom": {
+        "kolom_1": "Kategori / Penanda Teks",
+        "kolom_2": "Contoh Kalimat / Sinyal",
+        "kolom_3": "Cara Bedakan / Jebakan"
+      },
+      "kelompok": [
+        {
+          "nama_kelompok": "Kata Penanda Jumlah & Proporsi Sampel",
+          "ringkasan_kelompok": "Mencocokkan besar kecilnya data sampel dengan kata jumlah yang tepat pada kesimpulan.",
+          "buka_default": true,
+          "butir": [
+            {
+              "judul_poin": "Kata Penanda Jumlah Sebagian (Sebagian vs Mayoritas)",
+              "penjelasan_singkat": "Gunakan kata *sebagian*, *mayoritas*, atau *umumnya* jika data cuma menunjukkan persentase di bawah $100\\%$.",
+              "contoh_penerapan": "Survei pada $500$ mahasiswa mencatat **$78\\%$ mengalami mata lelah**; kesimpulan: **Mayoritas** mahasiswa mengalami mata lelah.",
+              "jebakan_atau_catatan": "Opsi memakai kata mutlak *semua*, *seluruh*, atau *setiap* padahal angkanya tidak mencapai $100\\%$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Memperluas Persentase ke Kelompok Serupa",
+              "penjelasan_singkat": "Terapkan persentase sampel ke kelompok lain hanya dengan kata peluang seperti *cenderung* atau *berpotensi*.",
+              "contoh_penerapan": "Sebanyak **$65\\%$ responden** di kota A memilih ojek daring; warga kota serupa **cenderung memilih** ojek daring.",
+              "jebakan_atau_catatan": "Mengubah perkiraan persentase menjadi angka pasti di kota lain tanpa kata peluang (misal: *pasti tepat $65\\%$*).",
+              "visual": null
+            },
+            {
+              "judul_poin": "Kata Penanda 'Semua' yang Dibatasi Syarat",
+              "penjelasan_singkat": "Kata *semua* boleh dipakai jika dibatasi ketat hanya untuk kelompok kecil yang seluruh anggotanya sudah diamati.",
+              "contoh_penerapan": "Ketiga cabang toko X mengalami kenaikan omzet; kesimpulan: **Semua cabang toko X yang diaudit** mengalami kenaikan omzet.",
+              "jebakan_atau_catatan": "Menghapus syarat pembatas sehingga maknanya melebar menjadi *semua toko ritel di seluruh kota*.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Kata Penanda Pengecualian (Tidak Semua)",
+              "penjelasan_singkat": "Satu saja bukti penyangkal di dalam data langsung menggugurkan kata *semua* dan mengubahnya menjadi *tidak semua*.",
+              "contoh_penerapan": "Empat jenis padi tahan hama, tetapi **jenis kelima gagal panen**; kesimpulan: **Tidak semua** jenis padi tahan hama.",
+              "jebakan_atau_catatan": "Menyimpulkan *semua jenis padi rentan hama* hanya karena ada satu kasus yang gagal.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Sinyal Tren & Prediksi Kemungkinan",
+          "ringkasan_kelompok": "Menangkap pola berulang dari waktu ke waktu untuk menebak peluang kejadian berikutnya.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Sinyal Tren Konsisten Lintas Waktu",
+              "penjelasan_singkat": "Tangkap kata perubahan berulang (*meningkat*, *menurun*) dalam beberapa tahun untuk memprediksi arah berikutnya.",
+              "contoh_penerapan": "Penjualan buku digital **naik berturut-turut pada $2022$–$2024$**; kesimpulan: Minat baca digital **diprediksi terus meningkat**.",
+              "jebakan_atau_catatan": "Menebak tren tiba-tiba berbalik turun atau melonjak dengan angka spesifik (misal: *naik $50\\%$*) tanpa dasar di teks.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Sinyal Kesamaan Pola Lintas Kelompok",
+              "penjelasan_singkat": "Tarik kesimpulan umum jika beberapa kelompok berbeda menunjukkan hasil yang sama terhadap perlakuan serupa.",
+              "contoh_penerapan": "Pekerja kreatif, teknologi, dan perbankan **lebih produktif saat kerja hibrida**; pekerja kantoran **umumnya cocok** dengan kerja hibrida.",
+              "jebakan_atau_catatan": "Menyamakan hasilnya ke pekerja lapangan (misal: buruh pabrik) yang cara kerjanya jauh berbeda dari sampel.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Kata Peluang untuk Prediksi (Paling Mungkin Benar)",
+              "penjelasan_singkat": "Pilih opsi dengan kata peluang lunak (*mungkin*, *berpeluang*, *berpotensi*) pada soal prediksi kejadian baru.",
+              "contoh_penerapan": "Pasien A, B, dan C pulih cepat setelah terapi tidur; pasien D **berpotensi pulih cepat** dengan terapi serupa.",
+              "jebakan_atau_catatan": "Terkecoh opsi dengan kata kepastian mutlak (*pasti*, *niscaya*, *mutlak*) yang melampaui logika peluang.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Ciri Cacat Generalisasi Terburu-buru",
+          "ringkasan_kelompok": "Mendeteksi bukti terlalu sedikit atau berat sebelah yang membuat kesimpulan umum menjadi tidak sah.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Sinyal Sampel Tunggal atau Cerita Pribadi",
+              "penjelasan_singkat": "Waspadai klaim umum yang cuma mengandalkan pengalaman pribadi, satu kasus viral, atau frasa *salah seorang*.",
+              "contoh_penerapan": "**Dua teman sekelasku** sukses tanpa kuliah; jadi, **pendidikan tinggi tidak lagi berguna** bagi anak muda.",
+              "jebakan_atau_catatan": "Menganggap argumen sah karena kisahnya nyata, padahal sampel ($n = 2$) terlalu kecil mewakili jutaan anak muda.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Sinyal Sampel Berat Sebelah (Tidak Acak)",
+              "penjelasan_singkat": "Kesimpulan cacat jika survei populasi luas diambil dari lokasi atau kelompok yang sudah tersaring sejak awal.",
+              "contoh_penerapan": "Survei **di depan kedai kopi mahal** menyimpulkan **$90\\%$ warga kota** sanggup membeli kopi mahal setiap hari.",
+              "jebakan_atau_catatan": "Silau oleh tingginya persentase ($90\\%$) dan lupa mengecek lokasi pengambilan survei yang sudah bias.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Mengabaikan Bukti Penyangkal di Teks",
+              "penjelasan_singkat": "Cacat terjadi saat kesimpulan memakai kata mutlak sambil mengabaikan data kegagalan yang tertulis jelas di teks.",
+              "contoh_penerapan": "Meski **empat dari sepuluh peserta gagal**, pelatih menyimpulkan **metode latihannya selalu berhasil** mencetak juara.",
+              "jebakan_atau_catatan": "Membenarkan kesimpulan dengan alasan *mayoritas ($60\\%$) berhasil*, padahal kata *selalu* gugur oleh satu kegagalan saja.",
+              "visual": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zona_2_variasi_inti": [
+    {
+      "nomor_variasi": 1,
+      "nama_variasi": "Memperluas Proporsi Sampel ke Populasi (Generalisasi Statistik)",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Berdasarkan survei Dinas Perhubungan terhadap 400 pengguna kereta komuter di Stasiun Sudirman, sebanyak $78\\%$ responden memilih kereta karena waktu tempuh lebih pasti dibandingkan kendaraan pribadi. Peneliti menyimpulkan bahwa sebagian besar komuter di wilayah Jabodetabek menggunakan kereta demi kepastian waktu tempuh.",
+      "bedah_pola_markdown": "**Cara Berpikir:**\n1. **Cek Fakta:** Sebanyak $78\\%$ dari 400 pengguna kereta di Stasiun Sudirman mengutamakan kepastian waktu tempuh.\n2. **Cek Lompatan:** Peneliti menganggap 400 orang di satu stasiun sudah cukup mewakili seluruh komuter se-Jabodetabek.\n3. **Tentukan Status:** Angka $78\\%$ sudah tepat diterjemahkan menjadi *sebagian besar* ($>50\\%$), dan objeknya masih sama (komuter kereta).\n\n| Fakta di Teks | Lompatan Berlebih (Salah) |\n| :--- | :--- |\n| $78\\%$ dari 400 sampel memilih kepastian waktu | **Semua** komuter Jabodetabek mengutamakan ketepatan waktu |\n| Pengamatan khusus pada pengguna kereta | Pengguna bus dan ojek daring memiliki alasan serupa |\n\n**Kesimpulan Uji:** Karena sampel cuma diambil dari satu stasiun tanpa jaminan mewakili seluruh Jabodetabek, kesimpulan peneliti berstatus **Mungkin Benar**. Sebaliknya, jika ada opsi yang menyebut *semua* komuter atau pengguna kendaraan lain, statusnya otomatis melampaui bukti (**Mungkin Salah** atau **Tidak Relevan**).",
+      "kunci_pembeda": "Memproyeksikan persentase dari kelompok sampel terbatas menuju populasi target yang sejenis.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 2,
+      "nama_variasi": "Generalisasi Tren Kualitatif Lintas Waktu atau Kelompok",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Selama empat kuartal berturut-turut, perusahaan rintisan X, Y, dan Z menerapkan sistem kerja empat hari seminggu dan mencatat penurunan tingkat pengunduran diri karyawan serta peningkatan kepuasan kerja. Analis ketenagakerjaan menyimpulkan bahwa skema kerja empat hari seminggu efektif menjaga retensi talenta di sektor perusahaan rintisan.",
+      "bedah_pola_markdown": "**Cara Berpikir:**\n1. **Cek Fakta:** Tiga perusahaan rintisan (X, Y, dan Z) mencatat karyawan lebih betah dan puas selama empat kuartal berturut-turut.\n2. **Cek Lompatan:** Analis menganggap pola sukses di tiga perusahaan ini juga berlaku pada perusahaan rintisan lainnya.\n3. **Tentukan Status:** Polanya konsisten lintas waktu (4 kuartal) dan lintas kelompok (3 perusahaan) pada bidang yang sama.\n\n| Fakta di Teks | Lompatan Berlebih (Salah) |\n| :--- | :--- |\n| Teramati pada 3 perusahaan selama 4 kuartal | Berlaku permanen bagi seluruh perusahaan di semua bidang |\n| Pengunduran diri turun dan kepuasan naik | Keuntungan bersih dan omzet perusahaan pasti meningkat |\n\n**Kesimpulan Uji:** Kesimpulan bahwa sistem ini efektif menahan karyawan di sektor perusahaan rintisan berstatus **Mungkin Benar**. Sebaliknya, klaim bahwa kebijakan ini pasti menaikkan laba perusahaan bernilai **Tidak Relevan** karena soal keuangan tidak dibahas sama sekali di teks.",
+      "kunci_pembeda": "Menarik aturan umum dari pola perubahan yang konsisten pada beberapa kelompok atau periode waktu.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 3,
+      "nama_variasi": "Mendeteksi Cacat Generalisasi Terburu-buru",
+      "kategori_variasi": "Pengayaan",
+      "stimulus_mini": "Seorang pembeli memesan tiga kotak buah mangga dari penjual daring K dan menemukan dua buah di antaranya memar pada lapisan paling atas. Pembeli tersebut langsung memberikan ulasan bahwa seluruh buah mangga yang dijual toko K berkualitas buruk dan tidak layak konsumsi.",
+      "bedah_pola_markdown": "**Cara Berpikir:**\n1. **Cek Fakta:** Pembeli cuma menemukan 2 buah mangga memar di lapisan teratas dari pesanan 3 kotak.\n2. **Cek Lompatan:** Pembeli menyamaratakan kondisi 2 buah teratas tersebut sebagai kondisi *seluruh* stok mangga toko K.\n3. **Tentukan Status:** Ukuran sampel sangat kecil ($n = 2$) dan posisinya bias (lapisan paling atas paling rawan terbentur saat pengiriman).\n\n| Fakta di Teks | Lompatan Berlebih (Salah) |\n| :--- | :--- |\n| Hanya 2 buah memar di bagian atas kemasan | **Seluruh** stok mangga penjual K rusak total |\n| Buah mengalami memar kulit luar | Semua buah busuk dan tidak layak dimakan |\n\n**Kesimpulan Uji:** Penarikan kesimpulan mutlak dari bukti mikro seperti ini disebut cacat generalisasi terburu-buru. Klaim *seluruh buah berkualitas buruk* berstatus **Mungkin Salah**, dan langsung berubah menjadi **Pasti Salah** jika terbukti ada satu buah saja yang segar.",
+      "kunci_pembeda": "Menemukan kesesatan logika akibat menarik kesimpulan mutlak dari sampel yang terlalu sedikit atau berat sebelah.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 4,
+      "nama_variasi": "Prediksi Kejadian (Paling Mungkin Benar) dari Pola Berulang",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Catatan Badan Meteorologi menunjukkan bahwa setiap kali suhu permukaan laut di perairan selatan meningkat lebih dari $2^{\\circ}\\text{C}$ disertai angin baratan kencang, wilayah pesisir selalu dilanda gelombang tinggi dalam dua hari berikutnya. Hari ini terpantau kenaikan suhu laut $2,5^{\\circ}\\text{C}$ dan angin baratan bertiup kencang.",
+      "bedah_pola_markdown": "**Cara Berpikir:**\n1. **Pola Masa Lalu:** Suhu laut naik $>2^{\\circ}\\text{C}$ + angin baratan kencang $\\rightarrow$ gelombang tinggi dalam 2 hari.\n2. **Kondisi Hari Ini:** Suhu naik $2,5^{\\circ}\\text{C}$ ($>2^{\\circ}\\text{C}$) + angin baratan kencang. Kedua syarat terpenuhi persis.\n3. **Tentukan Status:** Karena alam bisa berubah, prediksi masa depan tidak pernah pasti $100\\%$, melainkan berstatus **Mungkin Benar** (*Paling Mungkin Benar*).\n\n| Fakta di Teks | Lompatan Berlebih (Salah) |\n| :--- | :--- |\n| Suhu naik $2,5^{\\circ}\\text{C}$ dan angin baratan kencang | Gelombang tinggi **pasti** menenggelamkan pelabuhan |\n| Pola lama memicu gelombang tinggi dalam 2 hari | Tinggi gelombang dipastikan melampaui 5 meter |\n\n**Kesimpulan Uji:** Buang semua opsi yang memakai kata pasti atau menambahkan dampak ekstrem baru (seperti pelabuhan tenggelam atau tinggi 5 meter). Pilih opsi yang mengulang akibat aslinya (*gelombang tinggi dalam dua hari ke depan*) dengan kata peluang.",
+      "kunci_pembeda": "Memprediksi kejadian mendatang berdasarkan berulangnya syarat yang identik di masa lampau.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 5,
+      "nama_variasi": "Menjaga Batas Kata Jumlah (Sebagian vs Semua)",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Laporan evaluasi Dinas Pendidikan terhadap 50 sekolah menengah di Kabupaten M mencatat bahwa 38 sekolah telah menerapkan laboratorium virtual berbasis daring, sedangkan 12 sekolah lainnya masih memakai modul cetak. Seluruh sekolah yang menerapkan laboratorium virtual terbukti mengalami peningkatan nilai rata-rata praktikum.",
+      "bedah_pola_markdown": "**Cara Berpikir:**\n1. **Pilah Data:** Total ada 50 sekolah. Sebanyak 38 sekolah memakai lab virtual (semuanya naik nilai), dan 12 sekolah memakai modul cetak (hasil nilainya tidak diceritakan).\n2. **Batasi Kata Jumlah:** Karena yang terbukti naik nilainya cuma 38 dari 50 sekolah, kesimpulan untuk Kabupaten M hanya boleh memakai kata **sebagian**.\n3. **Cek Sisa Kelompok:** Nasib nilai 12 sekolah bermodul cetak belum diketahui dari teks.\n\n| Fakta di Teks | Lompatan Berlebih (Salah) |\n| :--- | :--- |\n| 38 sekolah virtual naik nilai praktikumnya | **Semua** sekolah di Kabupaten M naik nilai praktikumnya |\n| 12 sekolah masih menggunakan modul cetak | Sekolah bermodul cetak **pasti turun** nilai praktikumnya |\n\n**Kesimpulan Uji:** Pernyataan *'Sebagian sekolah di Kabupaten M mengalami kenaikan nilai praktikum'* bernilai **Pasti Benar** karena merangkum fakta 38 dari 50 sekolah. Sebaliknya, klaim *'Sekolah modul cetak gagal meningkat'* bernilai **Mungkin Benar** karena datanya belum diuji di teks.",
+      "kunci_pembeda": "Menjaga ketepatan kata jumlah agar kesimpulan tidak melebar dari 'sebagian' menjadi 'semua'.",
+      "visual": null
+    }
+  ],
+  "zona_3_uji_pemahaman": [
+    {
+      "nomor_soal": 1,
+      "menguji_variasi_ke": [
+        1,
+        5
+      ],
+      "tipe_soal_utbk": "Standard MC (5 Opsi)",
+      "pertanyaan_markdown": "Berdasarkan survei lembaga riset transportasi terhadap 600 pekerja komuter di Jakarta Pusat, sebanyak $84\\%$ responden menyatakan beralih menggunakan kereta rel listrik karena tarif perjalanan lebih terjangkau, sedangkan sisanya memilih kereta karena menghindari kemacetan jalan raya. Manakah simpulan generalisasi yang PALING MUNGKIN BENAR berdasarkan data tersebut?",
+      "opsi_jawaban": [
+        "A. Seluruh pekerja komuter di wilayah Jakarta Pusat beralih menggunakan kereta rel listrik karena tarif murah.",
+        "B. Sebagian besar pekerja komuter di Jakarta Pusat yang menggunakan kereta rel listrik mempertimbangkan keterjangkauan tarif.",
+        "C. Pekerja komuter di seluruh kota besar Indonesia memilih kereta rel listrik terutama karena faktor biaya perjalanan.",
+        "D. Pekerja yang memilih kereta karena menghindari kemacetan pasti tidak mempermasalahkan mahalnya tarif perjalanan.",
+        "E. Penurunan tarif kereta rel listrik akan membuat seluruh pengguna kendaraan pribadi di Jakarta Pusat beralih ke kereta."
+      ],
+      "kunci_jawaban": "B",
+      "bedah_cepat_markdown": "Mari kita cek satu per satu batas angka dan wilayah di teks:\n* **B Benar:** Angka $84\\%$ ($>50\\%$) pada sampel pekerja komuter Jakarta Pusat diterjemahkan secara pas menjadi **sebagian besar** pada kelompok dan wilayah yang sama.\n* **A & E Salah:** Memakai kata mutlak *seluruh*, padahal angkanya hanya $84\\%$ dan tidak membahas pengguna kendaraan pribadi.\n* **C Salah:** Melompatkan wilayah terlalu jauh dari *Jakarta Pusat* menjadi *seluruh kota besar Indonesia*.\n* **D Salah:** Mengarang asumsi baru bahwa yang menghindari macet pasti tidak peduli tarif.",
+      "visual": null
+    },
+    {
+      "nomor_soal": 2,
+      "menguji_variasi_ke": [
+        2,
+        4
+      ],
+      "tipe_soal_utbk": "Standard MC (5 Opsi)",
+      "pertanyaan_markdown": "Data Dinas Pertanian selama lima tahun terakhir menunjukkan bahwa setiap kali curah hujan bulanan di Kecamatan Sukatani melampaui $350\\text{ mm}$ disertai kelembapan udara di atas $85\\%$, tanaman cabai di wilayah tersebut selalu terserang jamur antraknosa dalam kurun waktu sepuluh hari. Pada awal bulan ini, curah hujan tercatat mencapai $380\\text{ mm}$ dengan kelembapan udara $88\\%$. Berdasarkan pola generalisasi tersebut, kejadian yang PALING MUNGKIN terjadi adalah ....",
+      "opsi_jawaban": [
+        "A. seluruh hasil panen cabai di Kecamatan Sukatani dipastikan gagal total pada bulan ini",
+        "B. tanaman cabai di seluruh kabupaten akan terserang jamur antraknosa dalam waktu sepuluh hari",
+        "C. tanaman cabai di Kecamatan Sukatani berpeluang tinggi terserang jamur antraknosa dalam sepuluh hari ke depan",
+        "D. petani cabai di Kecamatan Sukatani pasti mengalami kerugian finansial lebih besar dibandingkan tahun lalu",
+        "E. serangan jamur antraknosa pada tanaman cabai di Kecamatan Sukatani tidak akan terjadi jika suhu udara tetap hangat"
+      ],
+      "kunci_jawaban": "C",
+      "bedah_cepat_markdown": "Cocokkan syarat pola lama dengan kondisi awal bulan ini:\n* **Cek Syarat:** Curah hujan $380\\text{ mm}$ ($>350\\text{ mm}$) dan kelembapan $88\\%$ ($>85\\%$). Kedua syarat di Kecamatan Sukatani terpenuhi.\n* **C Benar:** Mempertahankan wilayah (*Kecamatan Sukatani*) dan akibat yang sama (*terserang jamur antraknosa dalam sepuluh hari*) dengan kata peluang (*berpeluang tinggi*).\n* **A & D Salah:** Menggunakan kata mutlak (*dipastikan*, *pasti*) dan menambah klaim baru (gagal panen total / rugi dibanding tahun lalu).\n* **B & E Salah:** Opsi B memperluas wilayah ke *seluruh kabupaten*, sedangkan opsi E memasukkan variabel *suhu udara* yang tidak ada di teks.",
+      "visual": null
+    },
+    {
+      "nomor_soal": 3,
+      "menguji_variasi_ke": [
+        3,
+        5
+      ],
+      "tipe_soal_utbk": "5 Skala Kepastian",
+      "pertanyaan_markdown": "Laporan audit kualitas terhadap 40 gerai kopi waralaba Z mencatat bahwa 36 gerai memenuhi seluruh standar kebersihan alat seduh, sedangkan 4 gerai lainnya mendapat catatan perbaikan karena keterlambatan sanitasi harian. Berdasarkan informasi tersebut, pernyataan: *'Seluruh gerai kopi waralaba Z telah memenuhi standar kebersihan alat seduh tanpa pengecualian'* bernilai ....",
+      "opsi_jawaban": [
+        "A. Pasti Benar",
+        "B. Mungkin Benar",
+        "C. Pasti Salah",
+        "D. Mungkin Salah",
+        "E. Tidak Relevan"
+      ],
+      "kunci_jawaban": "C",
+      "bedah_cepat_markdown": "Perhatikan bukti penyangkal yang tertulis jelas di teks:\n* Dari 40 gerai yang diperiksa, tercatat ada **4 gerai yang mendapat catatan perbaikan** karena terlambat melakukan sanitasi harian.\n* Pernyataan pada soal memakai kata mutlak *'Seluruh gerai... tanpa pengecualian'* yang bertentangan langsung dengan fakta 4 gerai tersebut.\n* Karena terbukti salah oleh data di teks, pernyataan ini berstatus **Pasti Salah** (**Opsi C**).",
+      "visual": null
+    }
+  ]
+}

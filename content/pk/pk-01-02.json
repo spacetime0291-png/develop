@@ -1,0 +1,229 @@
+{
+  "kode_subbab": "pk-01-02",
+  "subtes": "Subtes 4: Pengetahuan Kuantitatif (PK)",
+  "bab": "Bab 1: Bilangan dan Operasi Aljabar",
+  "judul_subbab": "Eksponen dan Bentuk Akar",
+  "klasifikasi_materi": "INTI",
+  "indikator_klasifikasi_web": "Inti (Prioritas Utama UTBK)",
+  "zona_1_peta_taktis": {
+    "estimasi_menit_baca": 7,
+    "frekuensi_utbk": "Sangat Tinggi",
+    "exam_hook": {
+      "pertanyaan_pemantik": "Jika diketahui $x^2 = 9$, apakah hasil $\\sqrt{x^2}$ selalu sama dengan $x$? Hati-hati, banyak peserta UTBK langsung menjawab Ya tanpa mengecek tanda bilangannya.",
+      "opsi_cepat": [
+        "Ya, selalu sama dengan x",
+        "Tidak, hasilnya adalah |x|"
+      ],
+      "jawaban_benar_index": 1,
+      "penjelasan_kilat": "Hasil akar kuadrat ($\\sqrt{a}$) tidak pernah negatif. Jadi saat $x = -3$, nilai $\\sqrt{(-3)^2} = \\sqrt{9} = 3 = |-3|$. Lupa memasang tanda mutlak adalah jebakan paling klasik di PK UTBK."
+    },
+    "konsep_inti_markdown": "- **Sifat Eksponen:** $a^m \\cdot a^n = a^{m+n}$, $\\frac{a^m}{a^n} = a^{m-n}$, $(a^m)^n = a^{mn}$, $a^{-n} = \\frac{1}{a^n}$, dan $a^0 = 1$ (untuk $a \\neq 0$).\n- **Sifat Akar:** $a^{\\frac{m}{n}} = \\sqrt[n]{a^m}$ dan selalu ingat $\\sqrt{x^2} = |x|$.\n- **Akar Bersusun:** $\\sqrt{(a+b) \\pm 2\\sqrt{ab}} = \\sqrt{a} \\pm \\sqrt{b}$ dengan syarat $a > b > 0$.\n- **Strategi PK:** Samakan basis atau pangkatnya, keluarkan pangkat terkecil saat bertemu penjumlahan, lalu pakai pemisalan variabel untuk bentuk kuadrat.",
+    "radar_jebakan_utbk": [
+      "Langsung mencoret akar dan kuadrat sehingga menulis $\\sqrt{x^2} = x$. Padahal jika $x$ negatif, hasilnya wajib positif: $\\sqrt{x^2} = |x|$.",
+      "Menjumlahkan pangkat pada penjumlahan basis sama, misal mengubah $2^{x+2} + 2^x$ menjadi $2^{2x+2}$. Cara benarnya adalah mengeluarkan pangkat terkecil: $2^x(2^2 + 1) = 5 \\cdot 2^x$."
+    ],
+    "stimulus_utama_bersama": null,
+    "visual": null,
+    "detail_materi_lengkap": {
+      "judul_blok": "Katalog Sifat, Rumus, dan Pola Eksponen serta Bentuk Akar",
+      "subjudul_ringkas": "Ringkasan aturan pangkat, trik bentuk akar, cara membandingkan pangkat raksasa, hingga persamaan eksponen kuadrat yang sering keluar di UTBK.",
+      "mode_tampilan": "katalog_rumus_sifat",
+      "label_kolom": {
+        "kolom_1": "Sifat / Rumus & Syarat",
+        "kolom_2": "Contoh Hitung Mini",
+        "kolom_3": "Jebakan / Trik Cepat"
+      },
+      "kelompok": [
+        {
+          "nama_kelompok": "Sifat Dasar & Manipulasi Eksponen",
+          "ringkasan_kelompok": "Aturan hitung pangkat, teknik mengeluarkan faktor terkecil, dan cara cepat membandingkan pangkat besar.",
+          "buka_default": true,
+          "butir": [
+            {
+              "judul_poin": "Perkalian, Pembagian, dan Pangkat Berpangkat",
+              "penjelasan_singkat": "Saat basisnya sama ($a \\neq 0$), berlaku $a^m \\cdot a^n = a^{m+n}$, $\\frac{a^m}{a^n} = a^{m-n}$, dan $(a^m)^n = a^{mn}$.",
+              "contoh_penerapan": "Hitung $\\frac{(2^3)^4 \\cdot 2^{-2}}{2^5} = \\frac{2^{12} \\cdot 2^{-2}}{2^5} = 2^{12-2-5} =$ **$2^5 = 32$**.",
+              "jebakan_atau_catatan": "Hati-hati: $(a^2)^3 = a^6$, bukan $a^5$. Pangkat di luar kurung dikali dengan pangkat di dalam, bukan ditambah.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Pangkat Nol, Pangkat Negatif, dan Pangkat Pecahan",
+              "penjelasan_singkat": "Aturan pangkat khusus: $a^0 = 1$ ($a \\neq 0$), $a^{-n} = \\frac{1}{a^n}$, dan $a^{\\frac{m}{n}} = \\sqrt[n]{a^m}$.",
+              "contoh_penerapan": "Hitung $8^{-\\frac{2}{3}} = \\frac{1}{(\\sqrt[3]{8})^2} = \\frac{1}{2^2} =$ **$\\frac{1}{4}$**.",
+              "jebakan_atau_catatan": "Pangkat negatif cuma membalik posisi ke bawah jadi pecahan. Tandanya tidak berubah jadi bilangan negatif.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Memfaktorkan Penjumlahan dan Pengurangan Eksponen",
+              "penjelasan_singkat": "Keluarkan suku dengan pangkat paling kecil untuk menyederhanakan: $a^{x+k} \\pm a^x = a^x(a^k \\pm 1)$.",
+              "contoh_penerapan": "Jika $3^{x+2} - 3^x = 72$, keluarkan $3^x$: $3^x(3^2 - 1) = 72 \\rightarrow 8 \\cdot 3^x = 72 \\rightarrow$ **$3^x = 9 \\Rightarrow x = 2$**.",
+              "jebakan_atau_catatan": "Jangan pernah menjumlahkan pangkat pada operasi tambah ($2^x + 2^x \\neq 2^{2x}$). Hasil benarnya adalah $2 \\cdot 2^x = 2^{x+1}$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Membandingkan Bilangan Berpangkat Besar",
+              "penjelasan_singkat": "Samakan pangkat luarnya memakai FPB kedua eksponen: ubah $a^{mk}$ dan $b^{nk}$ menjadi $(a^m)^k$ dan $(b^n)^k$.",
+              "contoh_penerapan": "Bandingkan $2^{300}$ dan $3^{200}$: ubah jadi $(2^3)^{100} = 8^{100}$ dan $(3^2)^{100} = 9^{100}$, jelas **$2^{300} < 3^{200}$**.",
+              "jebakan_atau_catatan": "Khusus basis pecahan positif ($0 < a < 1$), makin besar pangkatnya justru makin kecil nilainya.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Bentuk Akar, Rasionalisasi, & Akar Bersusun",
+          "ringkasan_kelompok": "Aturan nilai mutlak akar, cara merasionalkan penyebut, dan penyederhanaan akar bertingkat.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Aturan Nilai Mutlak pada Akar Kuadrat",
+              "penjelasan_singkat": "Hasil akar kuadrat selalu tak negatif: $\\sqrt{x^2} = |x|$. Nilainya $x$ jika $x \\ge 0$, dan $-x$ jika $x < 0$.",
+              "contoh_penerapan": "Jika $x < 2$, maka $x - 2$ bernilai negatif, sehingga $\\sqrt{(x - 2)^2} = |x - 2| =$ **$2 - x$**.",
+              "jebakan_atau_catatan": "Jebakan klasik: $\\sqrt{(-5)^2} = 5$, bukan $-5$. Biasakan selalu menulis tanda mutlak saat membuka akar kuadrat variabel.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Merasionalkan Penyebut dengan Akar Sekawan",
+              "penjelasan_singkat": "Kalikan atas dan bawah dengan akar sekawannya: $\\frac{c}{\\sqrt{a} \\pm \\sqrt{b}} \\times \\frac{\\sqrt{a} \\mp \\sqrt{b}}{\\sqrt{a} \\mp \\sqrt{b}} = \\frac{c(\\sqrt{a} \\mp \\sqrt{b})}{a - b}$.",
+              "contoh_penerapan": "Rasionalkan $\\frac{6}{\\sqrt{5} - \\sqrt{2}} \\times \\frac{\\sqrt{5} + \\sqrt{2}}{\\sqrt{5} + \\sqrt{2}} = \\frac{6(\\sqrt{5} + \\sqrt{2})}{5 - 2} =$ **$2(\\sqrt{5} + \\sqrt{2})$**.",
+              "jebakan_atau_catatan": "Pastikan tanda pada sekawan berlawanan dari penyebutnya supaya langsung jadi selisih kuadrat $(a - b)$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Menyederhanakan Bentuk Akar Bersusun",
+              "penjelasan_singkat": "Bentuk $\\sqrt{(a+b) \\pm 2\\sqrt{ab}}$ bisa langsung dipecah jadi $\\sqrt{a} \\pm \\sqrt{b}$ dengan syarat wajib $a > b > 0$.",
+              "contoh_penerapan": "Sederhanakan $\\sqrt{8 - \\sqrt{60}} = \\sqrt{8 - 2\\sqrt{15}} = \\sqrt{(5+3) - 2\\sqrt{5 \\cdot 3}} =$ **$\\sqrt{5} - \\sqrt{3}$**.",
+              "jebakan_atau_catatan": "Angka tepat di depan akar bagian dalam wajib bernilai $2$. Jika belum $2$, ubah dulu sebelum mencari pasangan angkanya.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Menghitung Akar Bersarang Tak Hingga",
+              "penjelasan_singkat": "Misalkan $x = \\sqrt{a + \\sqrt{a + \\dots}}$ ($a > 0$), lalu kuadratkan kedua ruas hingga terbentuk $x^2 - x - a = 0$.",
+              "contoh_penerapan": "Untuk $x = \\sqrt{6 + \\sqrt{6 + \\dots}}$, didapat $x^2 = 6 + x \\rightarrow (x-3)(x+2) = 0$. Ambil yang positif: **$x = 3$**.",
+              "jebakan_atau_catatan": "Trik cepat: jika $a = n(n+1)$, tanda tambah ($+$) ambil faktor besar ($n+1$), tanda kurang ($-$) ambil faktor kecil ($n$).",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Persamaan Eksponen & Bentuk Kuadrat",
+          "ringkasan_kelompok": "Cara menyelesaikan persamaan eksponen dasar hingga yang harus diubah ke persamaan kuadrat.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Persamaan Eksponen Basis Sama dan Basis Berbeda",
+              "penjelasan_singkat": "Jika $a^{f(x)} = a^{g(x)}$ ($a > 0, a \\neq 1$), samakan pangkatnya: $f(x) = g(x)$. Jika $a^{f(x)} = b^{f(x)}$ ($a, b > 0, a \\neq b$), maka $f(x) = 0$.",
+              "contoh_penerapan": "Selesaikan $5^{2x-6} = 7^{2x-6}$. Karena basis beda tapi pangkat sama, pangkatnya pasti nol: $2x - 6 = 0 \\rightarrow$ **$x = 3$**.",
+              "jebakan_atau_catatan": "Jika basisnya mengandung variabel $h(x)^{f(x)} = h(x)^{g(x)}$, jangan lupa uji kasus khusus $h(x) = 1$, $h(x) = 0$, dan $h(x) = -1$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Persamaan Eksponen Bentuk Kuadrat",
+              "penjelasan_singkat": "Ubah $p \\cdot a^{2x} + q \\cdot a^x + r = 0$ jadi persamaan kuadrat dengan memisalkan $y = a^x$ (syarat wajib $y > 0$).",
+              "contoh_penerapan": "Selesaikan $2^{2x} - 6 \\cdot 2^x + 8 = 0$. Misal $y = 2^x$, didapat $(y-2)(y-4)=0 \\rightarrow y=2$ atau $4$, maka **$x = 1$ atau $x = 2$**.",
+              "jebakan_atau_catatan": "Ingat, nilai $y = a^x$ selalu positif ($y > 0$). Jika nanti ketemu akar $y$ yang negatif atau nol, langsung buang.",
+              "visual": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zona_2_variasi_inti": [
+    {
+      "nomor_variasi": 1,
+      "nama_variasi": "Membandingkan Nilai Bilangan Berpangkat Besar",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Urutkan bilangan $A = 2^{300}$, $B = 3^{200}$, dan $C = 5^{100}$ dari yang terkecil hingga yang terbesar.",
+      "bedah_pola_markdown": "**1. Jalur Konsep Dasar**\nKamu tentu tidak mungkin menghitung $2^{300}$ secara manual. Kuncinya adalah menyamakan basis atau pangkatnya memakai sifat $(a^m)^n = a^{mn}$. Karena basis $2$, $3$, dan $5$ adalah bilangan prima yang tidak bisa disamakan, kita samakan saja pangkat luarnya.\n\nCari FPB dari $300$, $200$, dan $100$, yaitu $100$. Ubah semua bilangan agar punya pangkat luar $100$: $A = (2^3)^{100} = 8^{100}$, $B = (3^2)^{100} = 9^{100}$, dan $C = (5^1)^{100} = 5^{100}$. Karena pangkatnya sudah kembar, tinggal bandingkan angka basisnya saja.\n\n**2. Jalur Taktis UTBK**\nLangsung coret dua angka nol di belakang tiap pangkat (alias bagi semua pangkat dengan $100$). Kamu tinggal menghitung angka kecil di luar kepala: $2^3 = 8$, $3^2 = 9$, dan $5^1 = 5$. Karena $5 < 8 < 9$, urutannya pasti $C < A < B$. Selesai dalam hitungan detik.",
+      "kunci_pembeda": "Bagi semua pangkat dengan FPB-nya supaya berubah jadi angka kecil yang bisa langsung kamu bandingkan.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 2,
+      "nama_variasi": "Manipulasi Penjumlahan dan Pengurangan Eksponen Berbasis Sama",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Diketahui $3^{x+2} - 3^x = 72$. Tentukan nilai dari $2x + 1$.",
+      "bedah_pola_markdown": "**1. Jalur Konsep Dasar**\nJangan terjebak mengurangkan pangkatnya! Operasi tambah atau kurang pada eksponen tidak punya rumus penggabungan pangkat. Langkah aman yang harus kamu lakukan adalah memecah $3^{x+2}$ menjadi $3^x \\cdot 3^2$.\n\nSekarang kedua suku sama-sama punya $3^x$, jadi keluarkan pangkat terkecilnya: $3^x(3^2 - 1) = 72$. Hitung bagian dalam kurung menjadi $3^x(9 - 1) = 72$, lalu $8 \\cdot 3^x = 72$. Bagi kedua ruas dengan $8$ agar dapat $3^x = 9 = 3^2$. Ketemu $x = 2$, sehingga nilai $2x + 1 = 2(2) + 1 = 5$.\n\n**2. Jalur Taktis UTBK**\nLihat selisih pangkatnya: $(x+2)$ dan $x$ berselisih $2$, jadi pengali di depan $3^x$ langsung $(3^2 - 1) = 8$. Bagi angka kanan dengan pengali itu ($72 : 8 = 9$). Karena $3^2 = 9$, kamu langsung tahu $x = 2$ dan $2x + 1 = 5$.",
+      "kunci_pembeda": "Selalu keluarkan suku berpangkat paling kecil saat bertemu penjumlahan atau pengurangan eksponen.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 3,
+      "nama_variasi": "Merasionalkan Penyebut dan Menyederhanakan Akar Bersusun",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Sederhanakan bentuk $\\frac{4}{\\sqrt{7 + 2\\sqrt{10}} - \\sqrt{2}}$ ke dalam bentuk paling sederhana.",
+      "bedah_pola_markdown": "**1. Jalur Konsep Dasar**\nJangan buru-buru merasionalkan penyebut sebelum bentuk akar bersusunnya beres. Fokus dulu ke $\\sqrt{7 + 2\\sqrt{10}}$ dan pakai pola $\\sqrt{(a+b) + 2\\sqrt{ab}} = \\sqrt{a} + \\sqrt{b}$. Cari dua bilangan yang kalau ditambah hasilnya $7$ dan kalau dikali hasilnya $10$. Pasangannya adalah $5$ dan $2$, jadi $\\sqrt{7 + 2\\sqrt{10}} = \\sqrt{5} + \\sqrt{2}$.\n\nMasukkan kembali ke penyebut awal: $(\\sqrt{5} + \\sqrt{2}) - \\sqrt{2} = \\sqrt{5}$. Nah, bentuknya jadi jauh lebih ramah, tinggal $\\frac{4}{\\sqrt{5}}$. Terakhir, rasionalkan dengan mengalikan $\\frac{\\sqrt{5}}{\\sqrt{5}}$ sehingga hasilnya $\\frac{4}{5}\\sqrt{5}$.\n\n**2. Jalur Taktis UTBK**\nCek dulu angka di depan akar dalam—di sini sudah pas angka $2$. Langsung cari dua faktor dari $10$ yang berjumlah $7$ ($5$ dan $2$). Begitu ditulis $\\sqrt{5} + \\sqrt{2}$, langsung coret $+\\sqrt{2}$ dengan $-\\sqrt{2}$ di penyebut supaya kamu tidak perlu capek-capek mengalikan akar sekawan.",
+      "kunci_pembeda": "Pastikan koefisien di depan akar bagian dalam sudah bernilai $2$, lalu pecah jadi dua angka dengan pola jumlah dan kali.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 4,
+      "nama_variasi": "Persamaan Eksponen yang Diubah ke Bentuk Kuadrat",
+      "kategori_variasi": "Pengayaan",
+      "stimulus_mini": "Jika $x_1$ dan $x_2$ adalah akar-akar persamaan $2^{2x+1} - 9 \\cdot 2^x + 4 = 0$, tentukan nilai $x_1 + x_2$.",
+      "bedah_pola_markdown": "**1. Jalur Konsep Dasar**\nPecah dulu suku pertama agar bentuk $2^x$ terlihat jelas: $2^{2x+1} = 2^1 \\cdot (2^x)^2 = 2(2^x)^2$. Sekarang buat pemisalan $y = 2^x$ dengan syarat wajib $y > 0$ (karena pangkat dari bilangan positif tidak mungkin negatif atau nol).\n\nPersamaannya berubah rapi menjadi $2y^2 - 9y + 4 = 0$. Faktorkan jadi $(2y - 1)(y - 4) = 0$, sehingga $y_1 = \\frac{1}{2}$ dan $y_2 = 4$ (keduanya positif, jadi aman). Kembalikan ke $2^x$: $2^{x_1} = 2^{-1} \\Rightarrow x_1 = -1$ dan $2^{x_2} = 2^2 \\Rightarrow x_2 = 2$. Jadi, $x_1 + x_2 = -1 + 2 = 1$.\n\n**2. Jalur Taktis UTBK**\nKalau soal cuma menanyakan $x_1 + x_2$, kamu tidak wajib memfaktorkan. Pakai rumus hasil kali akar $y_1 \\cdot y_2 = \\frac{c}{a}$ (pastikan dulu kedua akar $y$ real dan positif). Karena $y_1 \\cdot y_2 = 2^{x_1} \\cdot 2^{x_2} = 2^{x_1 + x_2}$, langsung tulis $2^{x_1 + x_2} = \\frac{4}{2} = 2^1$, otomatis $x_1 + x_2 = 1$.",
+      "kunci_pembeda": "Gunakan rumus $y_1 \\cdot y_2 = a^{x_1 + x_2} = \\frac{c}{a}$ untuk mencari $x_1 + x_2$ secara instan (syarat: kedua akar $y$ positif).",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 5,
+      "nama_variasi": "Menghitung Bentuk Akar Bersarang Tak Hingga",
+      "kategori_variasi": "Pengayaan",
+      "stimulus_mini": "Tentukan nilai bilangan real positif $x$ yang memenuhi persamaan $x = \\sqrt{12 + \\sqrt{12 + \\sqrt{12 + \\dots}}}$.",
+      "bedah_pola_markdown": "**1. Jalur Konsep Dasar**\nKarena akar ini berulang terus tanpa ujung, seluruh bagian di belakang tanda tambah pertama sebenarnya sama persis dengan $x$ itu sendiri. Jadi kita bisa meringkasnya menjadi persamaan sederhana: $x = \\sqrt{12 + x}$.\n\nKuadratkan kedua ruas untuk membuang akar menjadi $x^2 = 12 + x$, lalu kumpulkan di ruas kiri: $x^2 - x - 12 = 0$. Faktorkan jadi $(x - 4)(x + 3) = 0$, sehingga $x = 4$ atau $x = -3$. Karena hasil akar kuadrat tidak pernah negatif, jawaban yang sah adalah $x = 4$.\n\n**2. Jalur Taktis UTBK**\nPecah angka $12$ menjadi perkalian dua angka berurutan: $12 = 4 \\times 3$. Kalau tandanya tambah ($+$), langsung ambil angka yang lebih besar ($4$). Kalau tandanya kurang ($-$), ambil angka yang lebih kecil ($3$).",
+      "kunci_pembeda": "Pecah angka di dalam akar jadi perkalian dua bilangan bulat berurutan, lalu pilih faktor terbesar untuk operasi tambah.",
+      "visual": null
+    }
+  ],
+  "zona_3_uji_pemahaman": [
+    {
+      "nomor_soal": 1,
+      "menguji_variasi_ke": [
+        1,
+        2
+      ],
+      "tipe_soal_utbk": "Kuantitas P vs Q",
+      "pertanyaan_markdown": "Diketahui $x$ memenuhi persamaan $4^{x+1} - 4^x = 192$.\n\nBerdasarkan informasi di atas, tentukan hubungan yang tepat antara kuantitas $P$ dan $Q$ berikut:\n\n| $P$ | $Q$ |\n| :---: | :---: |\n| $x^{200}$ | $2^{300}$ |",
+      "opsi_jawaban": [
+        "A. Kuantitas P lebih besar daripada Q",
+        "B. Kuantitas P lebih kecil daripada Q",
+        "C. Kuantitas P sama dengan Q",
+        "D. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas"
+      ],
+      "kunci_jawaban": "A",
+      "bedah_cepat_markdown": "Mulai dengan mencari nilai $x$ lewat pemfaktoran pangkat terkecil: $4^x(4^1 - 1) = 192 \\Rightarrow 3 \\cdot 4^x = 192$. Bagi kedua ruas dengan $3$, didapat $4^x = 64 = 4^3$, sehingga $x = 3$.\n\nMasukkan $x = 3$ ke kuantitas $P$ sehingga kita membandingkan $P = 3^{200}$ dan $Q = 2^{300}$. Coret dua nol di belakang pangkat (bagi dengan FPB $= 100$): $P = (3^2)^{100} = 9^{100}$ dan $Q = (2^3)^{100} = 8^{100}$. Karena $9^{100} > 8^{100}$, jelas $P > Q$ (**Opsi A**). Opsi B dan C salah karena membandingkan basis tanpa menyamakan pangkat, sedangkan opsi D salah karena nilai $x$ tunggal dan pasti.",
+      "visual": null
+    },
+    {
+      "nomor_soal": 2,
+      "menguji_variasi_ke": [
+        3
+      ],
+      "tipe_soal_utbk": "Kecukupan Data",
+      "pertanyaan_markdown": "Diketahui $a$ dan $b$ adalah bilangan bulat positif. Berapakah nilai dari $\\sqrt{(a+b) - 2\\sqrt{ab}}$?\n\nPutuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut.\n(1) $a \\cdot b = 20$ dan $a + b = 9$\n(2) $a - b = 1$ dan $a > b$",
+      "opsi_jawaban": [
+        "A. Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",
+        "B. Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.",
+        "C. DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+        "D. Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.",
+        "E. Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."
+      ],
+      "kunci_jawaban": "A",
+      "bedah_cepat_markdown": "Perhatikan bentuk yang ditanya: $\\sqrt{(a+b) - 2\\sqrt{ab}}$. Nilainya otomatis ketemu selama kita tahu nilai $(a+b)$ dan $(a \\cdot b)$, tanpa perlu tahu mana yang lebih besar antara $a$ atau $b$ (karena hasil akar kuadrat selalu positif).\n\n- **Uji Pernyataan (1):** Substitusi $a+b = 9$ dan $ab = 20$ langsung memberi $\\sqrt{9 - 2\\sqrt{20}} = \\sqrt{(5+4) - 2\\sqrt{5 \\cdot 4}} = \\sqrt{5} - \\sqrt{4} = \\sqrt{5} - 2$. Hasilnya tunggal dan pasti, jadi **(1) SAJA cukup**.\n- **Uji Pernyataan (2):** Pasangan bulat positif dengan $a - b = 1$ ada banyak sekali. Jika $(a, b) = (2, 1)$, hasilnya $\\sqrt{2} - 1$; jika $(a, b) = (5, 4)$, hasilnya $\\sqrt{5} - 2$. Karena hasilnya berubah-ubah, **(2) SAJA tidak cukup**.\n\nJadi, jawaban yang tepat adalah **A**.",
+      "visual": null
+    },
+    {
+      "nomor_soal": 3,
+      "menguji_variasi_ke": [
+        4,
+        5
+      ],
+      "tipe_soal_utbk": "Isian Singkat",
+      "pertanyaan_markdown": "Diketahui $k = \\sqrt{6 + \\sqrt{6 + \\sqrt{6 + \\dots}}}$. Jika $x_1$ dan $x_2$ adalah akar-akar persamaan eksponen $k^{2x} - 10 \\cdot k^x + 9 = 0$, tentukan nilai dari $x_1 + x_2$.",
+      "opsi_jawaban": [],
+      "kunci_jawaban": "2",
+      "bedah_cepat_markdown": "Selesaikan dulu akar tak hingganya: pecah $6 = 3 \\times 2$. Karena tandanya tambah ($+$), ambil faktor yang lebih besar sehingga $k = 3$.\n\nMasukkan $k = 3$ ke persamaan eksponen menjadi $3^{2x} - 10 \\cdot 3^x + 9 = 0$. Misalkan $y = 3^x$ ($y > 0$), sehingga $y^2 - 10y + 9 = 0$. Jika difaktorkan menjadi $(y - 9)(y - 1) = 0$, kedua akarnya positif ($y_1 = 9$ dan $y_2 = 1$). Pakai trik hasil kali akar: $y_1 \\cdot y_2 = 3^{x_1 + x_2} = \\frac{9}{1} = 3^2$, sehingga langsung didapat $x_1 + x_2 = 2$.",
+      "visual": null
+    }
+  ]
+}

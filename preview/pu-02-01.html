@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Logika Proposisi &amp; Struktur Kalimat Syarat — Preview UTBK</title>
+  <style>
+  :root {
+    --font-scale: 1;
+    --bg: #0B1120;
+    --surface: #111827;
+    --surface-2: #0F172A;
+    --border: #1E293B;
+    --border-strong: #334155;
+    --text: #E2E8F0;
+    --text-muted: #94A3B8;
+    --text-strong: #F8FAFC;
+    --accent: #38BDF8;
+    --accent-soft: #7DD3FC;
+    --ok: #22C55E;
+    --ok-text: #4ADE80;
+    --warn-text: #FCD34D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 12px 10px 48px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .container {
+    width: 100%;
+    max-width: 460px;
+    min-width: 300px;
+    margin: 0 auto;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(11, 17, 32, 0.94);
+    backdrop-filter: blur(8px);
+    padding: 8px 2px;
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .font-ctrl {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 2px 4px;
+  }
+  .font-ctrl button {
+    background: transparent;
+    border: none;
+    color: var(--text-strong);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .font-ctrl button:hover { background: #1E293B; }
+  .font-ctrl .font-pct {
+    font-size: 11px;
+    color: var(--accent-soft);
+    min-width: 34px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Seluruh teks isi materi diskalakan via --font-scale */
+  #content-root {
+    font-size: calc(15px * var(--font-scale));
+    line-height: 1.6;
+  }
+  #content-root h1 {
+    margin: 0 0 8px;
+    font-size: 1.32em;
+    line-height: 1.3;
+    color: var(--text-strong);
+  }
+  #content-root h2 {
+    margin: 0 0 8px;
+    font-size: 1.04em;
+    color: var(--accent-soft);
+  }
+  #content-root h3 {
+    margin: 12px 0 6px;
+    font-size: 0.96em;
+    color: var(--text-strong);
+  }
+  #content-root p { margin: 0 0 8px; font-size: 1em; }
+  #content-root p:last-child { margin-bottom: 0; }
+  #content-root ul, #content-root ol { margin: 6px 0 10px 18px; padding: 0; font-size: 1em; }
+  #content-root li { margin-bottom: 5px; }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    color: var(--accent-soft);
+    font-size: 0.74em;
+    font-weight: 600;
+  }
+  .badge-freq {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: var(--warn-text);
+    font-size: 0.75em;
+    font-weight: 600;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .card-soft {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 11px 12px;
+    margin-top: 10px;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88em;
+    background: #1E293B;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #FDE68A;
+  }
+  pre {
+    background: #020617;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    font-size: 0.82em;
+    line-height: 1.5;
+  }
+  .svg-wrap {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px;
+    margin: 10px 0;
+    overflow-x: auto;
+    text-align: center;
+  }
+  .svg-wrap svg {
+    max-width: 100%;
+    height: auto;
+    display: inline-block;
+  }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85em;
+    line-height: 1.42;
+  }
+  th, td {
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    padding: 8px 7px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th:last-child, td:last-child { border-right: none; }
+  tr:last-child td { border-bottom: none; }
+  th {
+    background: #1E293B;
+    color: var(--text-strong);
+    font-weight: 700;
+    font-size: 0.92em;
+  }
+  .cell-top {
+    font-weight: 700;
+    color: var(--text-strong);
+    margin-bottom: 3px;
+  }
+  .cell-sub {
+    color: var(--text-muted);
+    font-size: 0.93em;
+  }
+  .cell-err-top {
+    font-weight: 600;
+    color: #FCA5A5;
+    margin-bottom: 3px;
+  }
+  .cell-simbol {
+    display: inline-block;
+    margin-left: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88em;
+    color: var(--accent-soft);
+    background: #1E293B;
+    padding: 0 5px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  /* Navigasi variasi 2 baris ringkas */
+  .var-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 10px 0 12px;
+  }
+  .var-nav-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+  .var-nav-label {
+    font-size: 0.74em;
+    font-weight: 700;
+    color: var(--text-muted);
+    white-space: nowrap;
+    min-width: 96px;
+    flex-shrink: 0;
+  }
+  .var-pills {
+    display: flex;
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+  .var-pill {
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-size: 0.78em;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    min-width: 34px;
+    text-align: center;
+  }
+  .var-pill.active {
+    background: #0284C7;
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+  .var-panel { display: none; }
+  .var-panel.active { display: block; }
+  .opsi-item {
+    display: flex;
+    gap: 8px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 0.94em;
+  }
+  .opsi-item.benar {
+    border-color: var(--ok);
+    background: rgba(20, 83, 45, 0.35);
+  }
+  .opsi-label {
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 18px;
+  }
+  .opsi-item.benar .opsi-label { color: var(--ok-text); }
+  .btn-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    margin-top: 8px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: #1E293B;
+    color: var(--accent-soft);
+    font-size: 0.88em;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-toggle:hover { border-color: var(--accent); }
+  .reveal-box {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-strong);
+  }
+  .reveal-box.open { display: block; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+  .index-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+  }
+  .index-link:hover { border-color: var(--accent); }
+  .index-title { font-weight: 600; color: var(--text-strong); margin-bottom: 2px; font-size: 0.96em; }
+  .index-meta { font-size: 0.78em; color: var(--text-muted); }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+  .filter-chip {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.76em;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-chip.active {
+    background: #0284C7;
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .footer {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 11px;
+    color: #64748B;
+  }
+</style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+
+</head>
+<body>
+  <main class="container">
+    <div class="topbar">
+      <a href="index.html">&larr; Daftar</a>
+      <div class="font-ctrl" aria-label="Ukuran teks"><button type="button" id="font-dec">A-</button><span class="font-pct" id="font-pct">100%</span><button type="button" id="font-reset">100%</button><button type="button" id="font-inc">A+</button></div>
+    </div>
+    <div id="content-root">
+      <div class="card"><div class="meta-row"><span class="badge">PU</span><span class="badge">INTI</span><span class="badge-freq">🔥 Frekuensi UTBK: Sangat Tinggi</span></div><h1>Logika Proposisi &amp; Struktur Kalimat Syarat</h1><div class="cell-sub">Bab 2: Penalaran Deduktif</div></div>
+<div class="card"><h2>Pemantik Cepat</h2><p>Sebuah kedai kopi memasang promo: &quot;Jika pelanggan membawa gelas sendiri, harga minuman dipotong Rp10.000.&quot; Siang ini, Dini membeli kopi tanpa membawa gelas sendiri, tetapi kasir tetap memberinya potongan Rp10.000 karena promo ulang tahun kedai.</p><p>Apakah tindakan kasir melanggar ketentuan promo tersebut?</p><div style="margin-top:8px;"><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item"><div>A. Ya, karena Dini tidak membawa gelas sendiri.</div></div><div class="opsi-item benar"><div>B. Tidak, ketentuan promo tidak dilanggar.</div></div><p>Aturan satu arah (<strong>jika P, maka Q</strong>) hanya dilanggar bila syarat terpenuhi (membawa gelas sendiri), tetapi potongan ditolak. Ketika syarat tidak terpenuhi, tidak ada larangan bagi kasir untuk memberi potongan lewat jalur lain.</p></div></div></div>
+<div class="card"><h2>Gambaran Garis Besar</h2><div class="table-wrap"><table><thead><tr><th>Pola &amp; Contoh</th><th>Cara Baca</th><th>Dilanggar Jika</th></tr></thead><tbody><tr><td><div class="cell-top">Dan<span class="cell-simbol">P ∧ Q</span></div><div class="cell-sub">&quot;Siswa hadir [P] dan mengumpulkan tugas [Q].&quot;</div></td><td>Keduanya wajib terjadi.</td><td><div class="cell-err-top">Salah satu tidak terjadi.</div><div class="cell-sub">Siswa hadir, tetapi tidak mengumpulkan tugas.</div></td></tr><tr><td><div class="cell-top">Atau<span class="cell-simbol">P ∨ Q</span></div><div class="cell-sub">&quot;Pembeli bayar tunai [P] atau pakai QRIS [Q].&quot;</div></td><td>Minimal satu terjadi (keduanya boleh).</td><td><div class="cell-err-top">Keduanya tidak terjadi.</div><div class="cell-sub">Tidak bayar tunai dan tidak pakai QRIS.</div></td></tr><tr><td><div class="cell-top">Jika P, maka Q<span class="cell-simbol">P → Q</span></div><div class="cell-sub">&quot;Jika hujan turun [P], jalanan basah [Q].&quot;</div></td><td>P terjadi, Q pasti ikut terjadi.</td><td><div class="cell-err-top">P terjadi, tetapi Q tidak.</div><div class="cell-sub">Hujan turun, tetapi jalanan tetap kering.</div></td></tr><tr><td><div class="cell-top">P hanya jika Q<span class="cell-simbol">P → Q</span></div><div class="cell-sub">&quot;Peserta lolos [P] hanya jika skor ≥ 80 [Q].&quot;</div></td><td>Q adalah syarat wajib agar P bisa terjadi.</td><td><div class="cell-err-top">P terjadi, padahal Q gagal.</div><div class="cell-sub">Peserta lolos, padahal skornya 75.</div></td></tr><tr><td><div class="cell-top">Q, kecuali P<span class="cell-simbol">¬P → Q</span></div><div class="cell-sub">&quot;Toko buka jam 8 [Q], kecuali hari libur [P].&quot;</div></td><td>Bila P tidak terjadi, Q pasti berjalan.</td><td><div class="cell-err-top">P tidak terjadi, tetapi Q batal.</div><div class="cell-sub">Bukan hari libur, tetapi toko tutup jam 8.</div></td></tr><tr><td><div class="cell-top">P jika dan hanya jika Q<span class="cell-simbol">P ↔ Q</span></div><div class="cell-sub">&quot;Kartu aktif [P] jika dan hanya jika iuran lunas [Q].&quot;</div></td><td>Dua arah (keduanya harus kompak).</td><td><div class="cell-err-top">Satu terjadi, satunya tidak.</div><div class="cell-sub">Kartu aktif, padahal iuran belum lunas.</div></td></tr></tbody></table></div></div>
+<div class="card"><h2>Yang Sering Bikin Terkecoh</h2><ul><li>Menyamakan <strong>&quot;hanya jika&quot;</strong> dengan <strong>&quot;jika&quot;</strong>, sehingga membalik arah panah syarat wajib menjadi syarat cukup.</li><li>Mengira gagalnya syarat cukup (<strong>apabila / jika</strong>) otomatis memastikan akibatnya batal, atau mengabaikan fakta setelah kata kontras (<strong>meskipun / tetapi / padahal</strong>).</li></ul></div>
+<div class="card"><h2>Variasi Soal</h2><div class="var-nav"><div class="var-nav-row"><span class="var-nav-label">Bagian 1 / Umum</span><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button><button type="button" class="var-pill" data-target="var-5">V5</button></div></div><div class="var-nav-row"><span class="var-nav-label">Bagian 2 / Sulit</span><div class="var-pills"><button type="button" class="var-pill" data-target="var-6">V6</button><button type="button" class="var-pill" data-target="var-7">V7</button><button type="button" class="var-pill" data-target="var-8">V8</button><button type="button" class="var-pill" data-target="var-9">V9</button><button type="button" class="var-pill" data-target="var-10">V10</button></div></div></div><div class="var-panel active" id="var-1"><h3>V1. Syarat &quot;Dan&quot; &amp; Kata Kontras (Meskipun / Tetapi)</h3><p>Perusahaan memberi tunjangan kinerja kepada karyawan yang mencapai target bulanan serta tidak pernah datang terlambat. Bulan ini, Fajar melampaui target bulanan, meskipun ia dua kali datang terlambat.</p><p><strong>Pertanyaan:</strong> Apakah Fajar berhak menerima tunjangan kinerja bulan ini?</p><div class="opsi-item"><div>A. Ya, karena target utamanya terlampaui.</div></div><div class="opsi-item"><div>B. Tidak, karena syarat bebas terlambat gagal.</div></div><div class="opsi-item"><div>C. Belum dapat dipastikan dari informasi.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-1" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><div class="opsi-item"><div>A. Ya, karena target utamanya terlampaui.</div></div><div class="opsi-item benar"><div>B. Tidak, karena syarat bebas terlambat gagal.</div></div><div class="opsi-item"><div>C. Belum dapat dipastikan dari informasi.</div></div><p><strong>Pembahasan:</strong> Tidak berhak. Kata kontras seperti <em>meskipun</em>, <em>tetapi</em>, atau <em>padahal</em> tidak menghapus fakta setelahnya—dua informasi tersebut tetap dihitung bersama seperti kata <strong>dan</strong> (<code>∧</code>). Karena salah satu syarat gagal (pernah terlambat), Fajar tidak memenuhi ketentuan.</p><div class="card-soft"><p><strong>Jebakan:</strong> Mengira kata <em>meskipun</em> atau <em>tetapi</em> membuat syarat yang gagal boleh diabaikan selama target utama tercapai.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. &quot;Atau&quot; Boleh Keduanya vs. Pilih Salah Satu</h3><p>Toko buku memberi potongan harga bagi pembeli yang memakai kartu anggota atau berbelanja minimal Rp150.000. Sebaliknya, bonus pembatas buku hanya diberikan bila pembeli memilih salah satu saja: mengikuti akun media sosial atau mengisi ulasan (tidak keduanya). Sinta memakai kartu anggota, berbelanja Rp200.000, sekaligus mengikuti akun dan mengisi ulasan.</p><p><strong>Pertanyaan:</strong> Bagaimana hak Sinta atas potongan harga dan bonus pembatas buku?</p><div class="opsi-item"><div>A. Dapat potongan harga, tidak dapat bonus.</div></div><div class="opsi-item"><div>B. Tidak dapat potongan harga, dapat bonus.</div></div><div class="opsi-item"><div>C. Dapat potongan harga sekaligus bonus.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-2" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><div class="opsi-item benar"><div>A. Dapat potongan harga, tidak dapat bonus.</div></div><div class="opsi-item"><div>B. Tidak dapat potongan harga, dapat bonus.</div></div><div class="opsi-item"><div>C. Dapat potongan harga sekaligus bonus.</div></div><p><strong>Pembahasan:</strong> Berhak atas potongan harga, tetapi tidak berhak atas bonus pembatas buku. Dalam logika UTBK, kata <strong>atau</strong> (<code>∨</code>) secara bawaan bersifat <strong>inklusif</strong> (memenuhi keduanya sekaligus tetap sah). Kata <strong>atau</strong> baru bersifat <strong>eksklusif</strong> (melarang keduanya sekaligus) apabila teks mencantumkan pembatas tegas seperti <em>salah satu saja</em> atau <em>tidak keduanya</em>.</p><div class="card-soft"><p><strong>Jebakan:</strong> Membawa kebiasaan obrolan sehari-hari yang menganggap setiap kata <em>atau</em> wajib memilih satu saja, atau mengabaikan pembatas tegas <em>tidak keduanya</em>.</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Posisi Syarat Dibalik (Apabila / Asalkan / Selama)</h3><p>Maskapai menunda jadwal keberangkatan apabila jarak pandang di landasan kurang dari 500 meter. Pagi ini, jarak pandang di landasan tercatat 350 meter.</p><p><strong>Pertanyaan:</strong> Simpulan apa yang pasti benar mengenai jadwal keberangkatan pagi ini?</p><div class="opsi-item"><div>A. Jadwal pasti ditunda.</div></div><div class="opsi-item"><div>B. Jadwal belum tentu ditunda.</div></div><div class="opsi-item"><div>C. Jadwal tidak ditunda.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-3" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><div class="opsi-item benar"><div>A. Jadwal pasti ditunda.</div></div><div class="opsi-item"><div>B. Jadwal belum tentu ditunda.</div></div><div class="opsi-item"><div>C. Jadwal tidak ditunda.</div></div><p><strong>Pembahasan:</strong> Jadwal keberangkatan pasti ditunda. Pemicu syarat selalu menempel tepat setelah kata <em>apabila</em>, <em>asalkan</em>, atau <em>selama</em>, meskipun ditaruh di bagian belakang kalimat. Karena 350 meter kurang dari 500 meter (<code>350 &lt; 500</code>), pemicu terpenuhi sehingga penundaan pasti terjadi.</p><div class="card-soft"><p><strong>Jebakan:</strong> Membaca arah panah secara kaku dari kiri ke kanan, padahal posisi sebab dan akibatnya dibalik.</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Syarat Wajib (Hanya Jika / Tanpa / Baru Bisa ... Jika)</h3><p>Tanpa skor bahasa Inggris minimal 550, mahasiswa tidak mungkin diterima pada program magang luar negeri. Diketahui skor bahasa Inggris Bima adalah 580, sedangkan Lala sudah dinyatakan diterima pada program tersebut.</p><p><strong>Pertanyaan:</strong> Bagaimana kepastian status penerimaan Bima dan skor bahasa Inggris Lala?</p><div class="opsi-item"><div>A. Bima pasti diterima; skor Lala ≥ 550.</div></div><div class="opsi-item"><div>B. Bima belum tentu diterima; skor Lala belum tentu ≥ 550.</div></div><div class="opsi-item"><div>C. Bima belum tentu diterima; skor Lala pasti ≥ 550.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-4" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><div class="opsi-item"><div>A. Bima pasti diterima; skor Lala ≥ 550.</div></div><div class="opsi-item"><div>B. Bima belum tentu diterima; skor Lala belum tentu ≥ 550.</div></div><div class="opsi-item benar"><div>C. Bima belum tentu diterima; skor Lala pasti ≥ 550.</div></div><p><strong>Pembahasan:</strong> Bima belum tentu diterima, tetapi skor bahasa Inggris Lala pasti minimal 550 (<code>≥ 550</code>). Ketiga frasa <em>hanya jika</em>, <em>tanpa ... tidak mungkin</em>, dan <em>baru bisa ... jika</em> memiliki pola yang sama: menempatkan syarat di ujung panah sebagai syarat wajib (<code>Diterima → Skor ≥ 550</code>). Bima baru mengantongi syarat wajibnya (masih bisa gugur di tahap lain), sedangkan Lala yang sudah diterima pasti sudah memenuhi syarat wajib tersebut.</p><div class="card-soft"><p><strong>Jebakan:</strong> Menyamakan syarat wajib (<em>hanya jika / tanpa / baru bisa ... jika</em>) dengan syarat cukup (<em>jika</em>), lalu mengira skor ≥ 550 otomatis menjamin kelulusan.</p></div></div></div><div class="var-panel" id="var-5"><h3>V5. Syarat Dua Arah (Jika dan Hanya Jika)</h3><p>Kartu akses gedung berstatus aktif jika dan hanya jika karyawan telah memindai sidik jari. Hari ini, Nadia tidak memindai sidik jari tetapi kartunya aktif, sedangkan Dito tidak memindai sidik jari dan kartunya nonaktif.</p><p><strong>Pertanyaan:</strong> Kasus manakah yang melanggar ketentuan sistem akses gedung?</p><div class="opsi-item"><div>A. Kasus Dito saja.</div></div><div class="opsi-item"><div>B. Kasus Nadia saja.</div></div><div class="opsi-item"><div>C. Kasus Nadia dan Dito keduanya.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-5" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-5"><div class="opsi-item"><div>A. Kasus Dito saja.</div></div><div class="opsi-item benar"><div>B. Kasus Nadia saja.</div></div><div class="opsi-item"><div>C. Kasus Nadia dan Dito keduanya.</div></div><p><strong>Pembahasan:</strong> Kasus Nadia melanggar ketentuan, sedangkan kasus Dito tidak melanggar. Frasa <em>jika dan hanya jika</em> (<code>↔</code>) mengunci kedua sisi secara bolak-balik agar selalu kompak (sama-sama terjadi atau sama-sama tidak). Kondisi Dito tetap sah karena kedua sisi sama-sama tidak terjadi, sedangkan kartu Nadia yang aktif tanpa sidik jari jelas melanggar.</p><div class="card-soft"><p><strong>Jebakan:</strong> Mengira kondisi sama-sama tidak terjadi (Dito) berarti melanggar aturan, atau membuka peluang jalur cadangan bagi Nadia padahal syarat dua arah menutup semua pintu tambahan.</p></div></div></div><div class="var-panel" id="var-6"><h3>V6. Kalimat Larangan dengan &quot;Kecuali&quot;</h3><p>Pengunjung dilarang masuk ke ruang arsip langka, kecuali telah mendaftar minimal dua hari sebelumnya. Ardi baru mendaftar satu hari sebelumnya, sedangkan Mira sudah mendaftar tiga hari sebelumnya.</p><p><strong>Pertanyaan:</strong> Bagaimana kepastian izin masuk bagi Ardi dan Mira?</p><div class="opsi-item"><div>A. Ardi pasti dilarang; Mira belum tentu boleh masuk.</div></div><div class="opsi-item"><div>B. Ardi pasti dilarang; Mira pasti boleh masuk.</div></div><div class="opsi-item"><div>C. Ardi belum tentu dilarang; Mira pasti boleh masuk.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-6" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-6"><div class="opsi-item benar"><div>A. Ardi pasti dilarang; Mira belum tentu boleh masuk.</div></div><div class="opsi-item"><div>B. Ardi pasti dilarang; Mira pasti boleh masuk.</div></div><div class="opsi-item"><div>C. Ardi belum tentu dilarang; Mira pasti boleh masuk.</div></div><p><strong>Pembahasan:</strong> Ardi pasti dilarang masuk, sedangkan Mira belum tentu diizinkan masuk. Selama syarat pengecualian gagal terpenuhi (Ardi), aturan larangan pasti berjalan (<code>¬P → Q</code>). Sebaliknya, lolos dari pengecualian (Mira) baru membuka peluang izin—ia tetap bisa tertahan jika ruangan penuh atau sedang tutup.</p><div class="card-soft"><p><strong>Jebakan:</strong> Terkecoh kata larangan lalu mengira lolos dari kata <em>kecuali</em> otomatis menjamin izin masuk.</p></div></div></div><div class="var-panel" id="var-7"><h3>V7. Syarat Ganda &quot;Dan&quot; di Sebab vs. Akibat</h3><p>Jika alat ukur mendeteksi suhu di atas 80°C dan tekanan stabil, mesin otomatis menghentikan aliran uap dan menyalakan sirene. Pagi ini suhu mencapai 85°C dengan tekanan tidak stabil sehingga mesin tetap berjalan; siang ini suhu 85°C dan tekanan stabil, aliran uap berhenti, tetapi sirene tidak menyala.</p><p><strong>Pertanyaan:</strong> Pada waktu manakah mesin pasti mengalami pelanggaran kerja?</p><div class="opsi-item"><div>A. Pada pagi hari saja.</div></div><div class="opsi-item"><div>B. Pada siang hari saja.</div></div><div class="opsi-item"><div>C. Pada pagi dan siang hari.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-7" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-7"><div class="opsi-item"><div>A. Pada pagi hari saja.</div></div><div class="opsi-item benar"><div>B. Pada siang hari saja.</div></div><div class="opsi-item"><div>C. Pada pagi dan siang hari.</div></div><p><strong>Pembahasan:</strong> Pada siang hari. Di sisi sebab, kata <strong>dan</strong> (<code>∧</code>) menuntut kedua syarat terpenuhi bersamaan agar aturan aktif, sehingga pagi ini mesin belum wajib berhenti. Di sisi akibat, kata <strong>dan</strong> juga mewajibkan kedua tindakan terjadi sekaligus; karena siang ini pemicu lengkap tetapi sirene gagal menyala, mesin jelas melanggar ketentuan.</p><div class="card-soft"><p><strong>Jebakan:</strong> Langsung memastikan mesin harus aktif saat baru satu syarat sebab terpenuhi, atau menganggap cukup satu akibat saja yang terjadi agar aturan aman.</p></div></div></div><div class="var-panel" id="var-8"><h3>V8. Syarat Ganda &quot;Atau&quot; &amp; Menebak Pilihan Tersisa</h3><p>Apabila pesanan tiba terlambat atau kemasan luarnya rusak, pembeli menerima pengembalian ongkos kirim atau voucer belanja. Paket milik Tio tiba terlambat sekaligus kemasannya rusak, tetapi ia tidak menerima voucer belanja.</p><p><strong>Pertanyaan:</strong> Simpulan apa yang pasti benar mengenai hak yang diterima Tio?</p><div class="opsi-item"><div>A. Tio tidak menerima ganti rugi sama sekali.</div></div><div class="opsi-item"><div>B. Tio belum tentu menerima pengembalian ongkos kirim.</div></div><div class="opsi-item"><div>C. Tio pasti menerima pengembalian ongkos kirim.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-8" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-8"><div class="opsi-item"><div>A. Tio tidak menerima ganti rugi sama sekali.</div></div><div class="opsi-item"><div>B. Tio belum tentu menerima pengembalian ongkos kirim.</div></div><div class="opsi-item benar"><div>C. Tio pasti menerima pengembalian ongkos kirim.</div></div><p><strong>Pembahasan:</strong> Tio pasti menerima pengembalian ongkos kirim. Di sisi sebab, dua kendala sekaligus tetap mengaktifkan aturan karena <strong>atau</strong> (<code>∨</code>) bersifat inklusif. Di sisi akibat, minimal satu ganti rugi wajib diberikan; karena voucer tidak diberikan, pilihan yang tersisa pasti ia terima.</p><div class="card-soft"><p><strong>Jebakan:</strong> Mengira dua kendala sekaligus menggugurkan syarat <em>atau</em>, atau menuntut Tio menerima kedua ganti rugi bersamaan.</p></div></div></div><div class="var-panel" id="var-9"><h3>V9. Dua Aturan Berbeda dalam Satu Soal</h3><p>Proyek desa menerima dana dasar jika dan hanya jika proposalnya lolos verifikasi dinas. Sementara itu, proyek desa baru bisa menerima dana tambahan jika melibatkan minimal 30 warga lokal. Proyek Desa Maju lolos verifikasi dinas dan melibatkan 45 warga lokal.</p><p><strong>Pertanyaan:</strong> Bagaimana kepastian dana dasar dan dana tambahan bagi Proyek Desa Maju?</p><div class="opsi-item"><div>A. Keduanya pasti diterima.</div></div><div class="opsi-item"><div>B. Dana dasar pasti diterima; dana tambahan belum tentu.</div></div><div class="opsi-item"><div>C. Dana dasar belum tentu; dana tambahan pasti diterima.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-9" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-9"><div class="opsi-item"><div>A. Keduanya pasti diterima.</div></div><div class="opsi-item benar"><div>B. Dana dasar pasti diterima; dana tambahan belum tentu.</div></div><div class="opsi-item"><div>C. Dana dasar belum tentu; dana tambahan pasti diterima.</div></div><p><strong>Pembahasan:</strong> Pasti menerima dana dasar, tetapi belum tentu menerima dana tambahan. Kalimat pertama memakai syarat dua arah (<em>jika dan hanya jika</em>, <code>↔</code>), sehingga lolos verifikasi langsung memastikan dana dasar. Kalimat kedua (<em>baru bisa ... jika</em>) adalah syarat wajib satu arah (<code>→</code>), sehingga melibatkan 45 warga baru memenuhi syarat wajibnya tanpa menjamin dana tambahan pasti cair.</p><div class="card-soft"><p><strong>Jebakan:</strong> Menyamaratakan kesimpulan dua kalimat berbeda menjadi sama-sama pasti atau sama-sama belum tentu.</p></div></div></div><div class="var-panel" id="var-10"><h3>V10. Batas Angka Tepat (Tidak Melebihi vs. Melampaui)</h3><p>Pintu air bendungan tetap ditutup apabila ketinggian air tidak melebihi 150 cm, dan sirene banjir berbunyi hanya jika ketinggian air melampaui 150 cm. Pukul 07.00, ketinggian air tercatat tepat 150 cm.</p><p><strong>Pertanyaan:</strong> Simpulan apa yang pasti benar pada pukul 07.00?</p><div class="opsi-item"><div>A. Pintu air ditutup dan sirene tidak berbunyi.</div></div><div class="opsi-item"><div>B. Pintu air dibuka dan sirene berbunyi.</div></div><div class="opsi-item"><div>C. Pintu air ditutup, tetapi sirene berbunyi.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-10" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-10"><div class="opsi-item benar"><div>A. Pintu air ditutup dan sirene tidak berbunyi.</div></div><div class="opsi-item"><div>B. Pintu air dibuka dan sirene berbunyi.</div></div><div class="opsi-item"><div>C. Pintu air ditutup, tetapi sirene berbunyi.</div></div><p><strong>Pembahasan:</strong> Pintu air pasti tetap ditutup dan sirene banjir pasti tidak berbunyi. Frasa <em>tidak melebihi 150 cm</em> berarti <code>≤ 150</code> (tepat 150 termasuk), sehingga pintu air pasti ditutup. Sebaliknya, <em>melampaui 150 cm</em> berarti <code>&gt; 150</code> (tepat 150 belum masuk); karena syarat wajib sirene tidak terpenuhi, sirene mustahil berbunyi sesuai ketentuan.</p><div class="card-soft"><p><strong>Jebakan:</strong> Menganggap angka yang tepat menyentuh batas sudah memenuhi kata <em>melampaui</em> atau <em>lebih dari</em>, atau mengira <em>tidak melebihi</em> berarti harus kurang dari 150.</p></div></div></div></div>
+<div class="card"><h2>Ringkasan Kontras Cepat</h2><p>1. <strong>Beda 1 kata pada kalimat syarat (arah sebab–akibat):</strong></p><ul><li><strong>Syarat cukup (<code>jika</code>):</strong> &quot;Lampu menyala <strong>jika</strong> sensor terpicu&quot; → Sensor terpicu pasti membuat lampu menyala; jika lampu menyala, belum tentu karena sensor.</li><li><strong>Syarat wajib (<code>hanya jika</code>):</strong> &quot;Lampu menyala <strong>hanya jika</strong> sensor terpicu&quot; → Lampu menyala pasti karena sensor terpicu; jika sensor terpicu, lampu belum tentu menyala.</li><li><strong>Syarat dua arah (<code>jika dan hanya jika</code>):</strong> &quot;Lampu menyala <strong>jika dan hanya jika</strong> sensor terpicu&quot; → Keduanya selalu kompak (sama-sama terjadi atau sama-sama tidak).</li></ul><p>2. <strong>Beda makna kata <code>atau</code> (terbuka vs. pilih satu):</strong></p><ul><li><strong><code>Atau</code> inklusif (bawaan UTBK):</strong> &quot;Diskon bagi pengguna QRIS <strong>atau</strong> belanja minimal Rp100.000&quot; → Memenuhi keduanya (QRIS + Rp150.000) tetap sah dapat diskon.</li><li><strong><code>Atau</code> eksklusif (ada pembatas tegas):</strong> &quot;Pilih <strong>salah satu saja</strong>: potongan ongkir <strong>atau</strong> potongan harga&quot; → Mengambil keduanya tidak sah.</li></ul><p>3. <strong>Beda titik batas angka (angka batas masuk atau tidak):</strong></p><ul><li><strong>Batas termasuk (<code>≥</code> dan <code>≤</code>):</strong> &quot;Minimal 80&quot; atau &quot;Tidak melebihi 80&quot; → Angka tepat <strong>80 ikut masuk</strong>.</li><li><strong>Batas tidak termasuk (<code>&gt;</code> dan <code>&lt;</code>):</strong> &quot;Melampaui 80&quot; atau &quot;Kurang dari 80&quot; → Angka tepat <strong>80 tidak masuk</strong>.</li></ul></div>
+<h3>Uji Pemahaman (3 Soal)</h3><div class="card"><h3>Soal 1</h3><p>Sebuah lembaga riset menetapkan bahwa peneliti tidak mungkin memperoleh hibah publikasi tanpa memiliki indeks sitasi lebih dari 12 dan tingkat plagiarisme tidak melebihi 15%. Sementara itu, makalah langsung masuk tahap peninjauan cepat apabila dikirim sebelum 10 Mei dan menyertakan data mentah.</p><p>Pada periode ini, makalah dr. Hadi telah memperoleh hibah publikasi. Selain itu, makalah tersebut dikirim pada 8 Mei, meskipun belum menyertakan data mentah.</p><p><strong>Simpulan manakah yang pasti benar mengenai makalah dr. Hadi?</strong></p><div class="opsi-item"><div>A. Indeks sitasinya minimal 12, plagiarismenya maksimal 15%, dan makalahnya belum tentu masuk peninjauan cepat.</div></div><div class="opsi-item"><div>B. Indeks sitasinya di atas 12, plagiarismenya kurang dari 15%, dan makalahnya belum tentu masuk peninjauan cepat.</div></div><div class="opsi-item"><div>C. Indeks sitasinya di atas 12, plagiarismenya paling tinggi 15%, dan makalahnya belum tentu masuk peninjauan cepat.</div></div><div class="opsi-item"><div>D. Indeks sitasinya di atas 12, plagiarismenya paling tinggi 15%, dan makalahnya pasti ditolak dari peninjauan cepat.</div></div><div class="opsi-item"><div>E. Indeks sitasinya di atas 12, plagiarismenya paling tinggi 15%, dan makalahnya pasti masuk peninjauan cepat.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: C</strong></p><p>**Pembahasan (Syarat Perlu <em>Tanpa</em> + Batas Angka + Syarat Majemuk <em>Dan</em> + Kata Kontras):**</p><p>Karena makalah dr. Hadi telah memperoleh hibah publikasi, kedua syarat wajibnya pasti terpenuhi: indeks sitasi di atas 12 (<code>&gt; 12</code>) dan tingkat plagiarisme paling tinggi 15% (<code>≤ 15%</code>). Pada aturan kedua, pengiriman 8 Mei tidak disertai data mentah (kata <em>meskipun</em> tetap berfungsi sebagai <em>dan</em>), sehingga syarat cukup belum lengkap dan status peninjauan cepatnya <strong>belum tentu</strong>.</p><ul><li><strong>Opsi A salah</strong> karena menggeser batas lebih dari 12 (<code>&gt; 12</code>) menjadi minimal 12 (<code>≥ 12</code>).</li><li><strong>Opsi B salah</strong> karena mempersempit batas tidak melebihi 15% (<code>≤ 15%</code>) menjadi kurang dari 15% (<code>&lt; 15%</code>).</li><li><strong>Opsi D salah</strong> karena mengira gagalnya syarat cukup (<em>apabila</em>) otomatis memblokir peninjauan cepat, padahal bisa saja ada jalur lain.</li><li><strong>Opsi E salah</strong> karena mengabaikan fakta setelah kata <em>meskipun</em> pada syarat majemuk <em>dan</em>.</li></ul></div></div><div class="card"><h3>Soal 2</h3><p>Di sebuah klinik rawat jalan, pasien dilarang menebus obat racikan di loket cepat, kecuali jumlah item resepnya kurang dari 4 jenis. Selain itu, pasien mendapatkan layanan antar gratis jika dan hanya jika termasuk kelompok lansia atau tinggal dalam radius maksimal 3 km dari klinik.</p><p>Pagi ini, Pak Arman membawa resep berisi tepat 4 jenis obat, berusia 68 tahun (kelompok lansia), dan tinggal berjarak 2 km dari klinik. Bu Ratna membawa resep berisi 2 jenis obat, bukan lansia, dan tinggal berjarak 5 km dari klinik.</p><p><strong>Berdasarkan ketentuan klinik tersebut, simpulan manakah yang pasti benar?</strong></p><div class="opsi-item"><div>A. Pak Arman pasti dilarang di loket cepat dan gagal mendapat antar gratis, sedangkan Bu Ratna pasti tidak mendapat antar gratis.</div></div><div class="opsi-item"><div>B. Pak Arman belum tentu dilarang di loket cepat dan pasti mendapat antar gratis, sedangkan Bu Ratna belum tentu boleh di loket cepat.</div></div><div class="opsi-item"><div>C. Pak Arman pasti dilarang di loket cepat dan pasti mendapat antar gratis, sedangkan Bu Ratna pasti boleh di loket cepat.</div></div><div class="opsi-item"><div>D. Pak Arman pasti dilarang di loket cepat dan pasti mendapat antar gratis, sedangkan Bu Ratna belum tentu gagal mendapat antar gratis.</div></div><div class="opsi-item"><div>E. Pak Arman pasti dilarang di loket cepat dan pasti mendapat antar gratis, sedangkan Bu Ratna belum tentu boleh di loket cepat.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: E</strong></p><p>**Pembahasan (<em>Kecuali</em> Larangan + Batas Angka + <em>Jika dan Hanya Jika</em> + <em>Atau</em> Inklusif):**</p><p>Resep Pak Arman berisi tepat 4 jenis (belum memenuhi <em>kurang dari 4</em>), sehingga ia <strong>pasti dilarang</strong> menebus di loket cepat. Ia juga memenuhi kedua syarat <em>atau</em> inklusif (lansia sekaligus berjarak 2 km <code>≤ 3 km</code>), sehingga pada aturan dua arah (<em>jika dan hanya jika</em>) ia <strong>pasti mendapat antar gratis</strong>. Sementara itu, resep Bu Ratna (2 jenis) memenuhi pengecualian <em>kecuali</em>, tetapi itu baru membuka peluang izin (<strong>belum tentu boleh</strong> di loket cepat), dan karena kedua syarat <em>atau</em> gagal, ia <strong>pasti tidak mendapat</strong> antar gratis.</p><ul><li><strong>Opsi A salah</strong> karena mengira kata <em>atau</em> bersifat eksklusif sehingga Pak Arman gugur saat memenuhi keduanya.</li><li><strong>Opsi B salah</strong> karena menganggap tepat 4 jenis sudah memenuhi syarat kurang dari 4 jenis.</li><li><strong>Opsi C salah</strong> karena mengira lolos dari kata <em>kecuali</em> pada kalimat larangan otomatis menjamin Bu Ratna pasti boleh di loket cepat.</li><li><strong>Opsi D salah</strong> karena membuka peluang jalur cadangan bagi Bu Ratna, padahal aturan <em>jika dan hanya jika</em> mengunci kedua arah.</li></ul></div></div><div class="card"><h3>Soal 3</h3><p>Sistem cadangan listrik gedung aktif apabila pasokan PLN padam atau tegangan turun di bawah 190 volt; saat sistem cadangan aktif, gedung menyalakan generator diesel atau baterai surya. Sementara itu, ruang server memutus pendingin utama hanya jika suhu ruang berada di bawah 16°C.</p><p>Sore ini, pasokan PLN normal dan tegangan stabil di 220 volt, namun sistem cadangan tetap diaktifkan teknisi untuk pengujian dengan menyalakan baterai surya saja (generator diesel mati). Di saat yang sama, suhu ruang server tercatat 18°C, tetapi sistem ruang server memutus pendingin utama.</p><p><strong>Berdasarkan ketentuan sistem gedung tersebut, evaluasi manakah yang tepat mengenai kejadian sore ini?</strong></p><div class="opsi-item"><div>A. Aktivasi sistem cadangan tidak melanggar ketentuan gedung, sedangkan pemutusan pendingin ruang server jelas melanggar ketentuan.</div></div><div class="opsi-item"><div>B. Aktivasi sistem cadangan melanggar ketentuan karena pasokan normal, sedangkan pemutusan pendingin ruang server tidak melanggar ketentuan.</div></div><div class="opsi-item"><div>C. Baik aktivasi sistem cadangan maupun pemutusan pendingin ruang server sama-sama tidak melanggar ketentuan sistem gedung.</div></div><div class="opsi-item"><div>D. Baik aktivasi sistem cadangan maupun pemutusan pendingin ruang server sama-sama melanggar ketentuan karena generator mati.</div></div><div class="opsi-item"><div>E. Aktivasi sistem cadangan melanggar ketentuan karena generator mati, sedangkan pemutusan pendingin ruang server tidak melanggar ketentuan.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: A</strong></p><p>**Pembahasan (Uji Pelanggaran Satu Arah + Akibat <em>Atau</em> Inklusif + Syarat Perlu <em>Hanya Jika</em>):**</p><p>Aturan aktivasi sistem cadangan bersifat satu arah (<em>apabila</em>), sehingga menyalakan sistem cadangan untuk pengujian saat pasokan normal <strong>tidak melanggar</strong> aturan. Saat sistem cadangan aktif, menyalakan baterai surya saja sudah memenuhi syarat akibat <em>atau</em> (cukup minimal satu). Sebaliknya, pada ruang server berlaku syarat perlu <em>hanya jika</em> (<code>memutus pendingin → suhu &lt; 16°C</code>); karena pendingin diputus padahal suhu 18°C (tidak di bawah 16°C), kejadian itu <strong>jelas melanggar</strong> ketentuan.</p><ul><li><strong>Opsi B salah</strong> karena menyamakan <em>apabila</em> dengan syarat dua arah sekaligus membalik arah <em>hanya jika</em>.</li><li><strong>Opsi C salah</strong> karena membalik arah <em>hanya jika</em> dan mengira pemutusan saat suhu 18°C tetap sah.</li><li><strong>Opsi D salah</strong> karena mengubah kata <em>atau</em> pada sumber daya cadangan menjadi <em>dan</em> (menuntut generator dan baterai menyala bersamaan).</li><li><strong>Opsi E salah</strong> karena menuntut generator ikut menyala pada pola <em>atau</em> sekaligus membalik arah <em>hanya jika</em>.</li></ul></div></div>
+    </div>
+    <div class="footer">content/pu/pu-02-01.json &middot; 2026-12-25 10:05 WIB</div>
+  </main>
+  
+<script>
+  (function () {
+    const scales = [0.85, 0.92, 1, 1.1, 1.2, 1.32];
+    let idx = 2;
+    const root = document.documentElement;
+    const pct = document.getElementById('font-pct');
+    function applyScale() {
+      const s = scales[idx];
+      root.style.setProperty('--font-scale', String(s));
+      if (pct) pct.textContent = Math.round(s * 100) + '%';
+    }
+    const btnDec = document.getElementById('font-dec');
+    const btnReset = document.getElementById('font-reset');
+    const btnInc = document.getElementById('font-inc');
+    if (btnDec) btnDec.addEventListener('click', () => { if (idx > 0) { idx--; applyScale(); } });
+    if (btnReset) btnReset.addEventListener('click', () => { idx = 2; applyScale(); });
+    if (btnInc) btnInc.addEventListener('click', () => { if (idx < scales.length - 1) { idx++; applyScale(); } });
+
+    // Tab variasi
+    const pills = document.querySelectorAll('.var-pill[data-target]');
+    const panels = document.querySelectorAll('.var-panel');
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const target = pill.getAttribute('data-target');
+        pills.forEach((p) => p.classList.toggle('active', p === pill));
+        panels.forEach((pn) => pn.classList.toggle('active', pn.id === target));
+      });
+    });
+
+    // Toggle pembahasan tersembunyi default
+    document.querySelectorAll('.btn-toggle[data-reveal]').forEach((btn) => {
+      const labelClosed = btn.getAttribute('data-label-closed') || 'Lihat Jawaban & Bedah Pola';
+      const labelOpen = btn.getAttribute('data-label-open') || 'Sembunyikan Pembahasan';
+      btn.addEventListener('click', () => {
+        const box = document.getElementById(btn.getAttribute('data-reveal'));
+        if (!box) return;
+        const isOpen = box.classList.toggle('open');
+        btn.textContent = isOpen ? labelOpen : labelClosed;
+      });
+    });
+
+    // Filter index
+    document.querySelectorAll('.filter-chip[data-subtes]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const sub = chip.getAttribute('data-subtes');
+        document.querySelectorAll('.filter-chip').forEach((c) => c.classList.toggle('active', c === chip));
+        document.querySelectorAll('.index-link[data-subtes]').forEach((link) => {
+          link.style.display = (sub === 'ALL' || link.getAttribute('data-subtes') === sub) ? 'block' : 'none';
+        });
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

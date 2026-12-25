@@ -1,0 +1,244 @@
+{
+  "kode_subbab": "pm-01-01",
+  "subtes": "Subtes 7: Penalaran Matematika (PM)",
+  "bab": "Bab 1: Aritmetika Sosial dan Keuangan",
+  "judul_subbab": "Untung, Rugi, Diskon, dan Pajak",
+  "klasifikasi_materi": "INTI",
+  "zona_1_peta_taktis": {
+    "estimasi_menit_baca": 8,
+    "frekuensi_utbk": "Sangat Tinggi",
+    "exam_hook": {
+      "pertanyaan_pemantik": "Sebuah kafe memberi diskon bertingkat $20\\% + 10\\%$, lalu mengenakan *service charge* $5\\%$ dan PB1 $10\\%$. Apakah pelanggan mendapat potongan bersih $15\\%$ dari harga awal?",
+      "opsi_cepat": [
+        "Ya, karena (20% + 10%) - (5% + 10%) = 15%",
+        "Tidak, setiap persen dihitung dari basis harga yang berbeda"
+      ],
+      "jawaban_benar_index": 1,
+      "penjelasan_kilat": "Diskon dan pajak tidak boleh langsung dijumlah atau dikurangkan karena basis hitungnya berubah di tiap tahap. Diskon $20\\% + 10\\%$ artinya kamu bayar $0,8 \\times 0,9 = 0,72$ (diskon efektif $28\\%$). Setelah itu, baru dikalikan faktor layanan dan pajak: $1,05 \\times 1,10 = 1,155$."
+    },
+    "konsep_inti_markdown": "Di UTBK, soal aritmetika sosial jarang berhenti di satu langkah. Biasanya kamu harus menghitung perubahan harga secara berantai pakai **faktor pengali desimal**.\n\n* **Untung & Rugi:** $\\text{Untung} = H_J - H_B$ (persentase selalu dihitung dari modal $H_B$).\n* **Titik Impas (BEP):** $\\text{BEP (unit)} = \\frac{\\text{Biaya Tetap}}{H_J - \\text{Biaya Variabel/unit}}$.\n* **Diskon & Pajak Berantai:** Harga akhir $= H_0 \\times (1 - d_1)(1 - d_2) \\times (1 + p_1)(1 + p_2)$.\n* **Berat Logistik:** $\\text{Bruto} = \\text{Neto} + \\text{Tara}$ (persen tara selalu dihitung dari **bruto**).",
+    "radar_jebakan_utbk": [
+      "Langsung menjumlahkan diskon bertingkat ($20\\% + 10\\% \\neq 30\\%$) atau menghitung PB1 dari harga sebelum ditambah *service charge*.",
+      "Membagi modal produksi dengan berat bruto, padahal seharusnya memakai berat neto yang sudah dikurangi tara dan barang rusak."
+    ],
+    "stimulus_utama_bersama": "Kafe & Roastery **Kopi Nusantara** menyusun anggaran bulanan untuk penjualan minuman dan biji kopi kemasan dengan rincian berikut:\n\n1. **Pembelian Bahan Baku:** Biji kopi sangrai dikemas dalam karung dengan berat kotor (**bruto**) **$25\\text{ kg}$** dan **tara $4\\%$** dari bruto. Harga dasar biji kopi adalah **Rp95.000,00 per kg neto**. Ada dua pilihan pemasok:\n   * **Pemasok A:** Promo **Beli 4 Karung Gratis 1 Karung** (berlaku kelipatan) ditambah **diskon bertingkat $25\\% + 20\\%$** untuk karung yang dibayar.\n   * **Pemasok B:** **Diskon tunggal $30\\%$** untuk semua karung yang dibeli, ditambah ***cashback* $10\\%$** dari total harga setelah diskon (batas maksimal *cashback* **Rp750.000,00** per transaksi).\n2. **Produksi & Penyusutan:** Saat digiling, **$5\\%$ dari total berat neto** biji kopi menyusut/rusak. Setiap **$20\\text{ gram}$** kopi layak pakai menghasilkan **1 cup kopi susu**. Biaya tetap operasional sebesar **Rp12.000.000,00/bulan**, biaya kemasan dan bahan tambahan **Rp6.040,00/cup**, dan harga jual dasar **Rp20.000,00/cup**.\n3. **Aturan Pajak & Layanan:** Pembelian *dine-in* dikenakan **biaya layanan (*service charge*) $5\\%$** dari harga dasar, lalu **PB1 $10\\%$** dari total tagihan setelah *service charge*. Sementara itu, biji kopi ritel $250\\text{ gram}$ seharga **Rp60.000,00** dikenakan **PPN $12\\%$**.",
+    "detail_materi_lengkap": {
+      "judul_blok": "Katalog Rumus & Trik Cepat Aritmetika Sosial",
+      "subjudul_ringkas": "Panduan praktis menghitung diskon berantai, laba usaha, pajak berlapis, dan berat logistik tanpa terjebak.",
+      "mode_tampilan": "katalog_rumus_sifat",
+      "label_kolom": {
+        "kolom_1": "Konsep & Cara Hitung",
+        "kolom_2": "Contoh Hitung Mini",
+        "kolom_3": "Jebakan / Trik Cepat"
+      },
+      "kelompok": [
+        {
+          "nama_kelompok": "Diskon, Cashback, dan Perbandingan Promo",
+          "ringkasan_kelompok": "Cara cepat menghitung potongan harga berantai, promo gratisan, dan memilih toko termurah.",
+          "buka_default": true,
+          "butir": [
+            {
+              "judul_poin": "Pengali Diskon Tunggal",
+              "penjelasan_singkat": "Daripada menghitung potongan lalu mengurangkannya, langsung kalikan harga awal ($H_0$) dengan sisa persen yang kamu bayar: $H_{\\text{bayar}} = H_0 \\times (1 - d\\%)$.",
+              "contoh_penerapan": "Jaket Rp300.000 diskon $25\\%$. Kamu cukup bayar $75\\%$-nya: $\\text{Rp300.000} \\times 0,75 =$ **Rp225.000**.",
+              "jebakan_atau_catatan": "Langsung pakai pengali $(1 - d\\%)$ memangkas satu langkah hitung sehingga peluang salah kurang jadi jauh lebih kecil.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Diskon Bertingkat ($a\\% + b\\%$)",
+              "penjelasan_singkat": "Diskon kedua selalu memotong harga sisa setelah diskon pertama. Rumusnya: $H_{\\text{akhir}} = H_0(1 - a\\%)(1 - b\\%)$.",
+              "contoh_penerapan": "Tas Rp200.000 diskon $50\\% + 20\\%$. Harga bayarnya $\\text{Rp200.000} \\times 0,5 \\times 0,8 =$ **Rp80.000**.",
+              "jebakan_atau_catatan": "Diskon $50\\% + 20\\%$ bukan berarti diskon $70\\%$. Karena kamu bayar $0,5 \\times 0,8 = 40\\%$, diskon totalnya adalah $60\\%$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Cashback dengan Batas Maksimum",
+              "penjelasan_singkat": "Hitung dulu $c\\%$ dari total belanja. Jika hasilnya melebihi batas maksimal, potongan yang kamu dapat mentok di angka batas tersebut: $\\min(c\\% \\times H_{\\text{bayar}}, \\text{Maks})$.",
+              "contoh_penerapan": "Belanja Rp150.000 dapat *cashback* $20\\%$ maks Rp20.000. Karena $20\\% \\times 150.000 = \\text{Rp30.000}$ (melebihi batas), kamu hanya dapat **Rp20.000**.",
+              "jebakan_atau_catatan": "Ingat, *cashback* tidak memotong uang yang kamu serahkan di kasir, tetapi dihitung sebagai pengurang biaya bersih.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Promo Beli $M$ Gratis $N$",
+              "penjelasan_singkat": "Diskon efektifnya adalah perbandingan jumlah barang gratis terhadap **total seluruh barang yang kamu bawa pulang**: $d_{\\text{efektif}} = \\frac{N}{M+N} \\times 100\\%$.",
+              "contoh_penerapan": "Promo beli 3 gratis 1 berarti kamu bawa 4 barang, tapi cuma bayar 3. Diskon efektifnya $\\frac{1}{3+1} \\times 100\\% =$ **$25\\%$**.",
+              "jebakan_atau_catatan": "Jebakan klasik: menganggap beli 3 gratis 1 sama dengan diskon $\\frac{1}{3}$ ($33,3\\%$). Penyebut wajib total barang yang diterima.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Membandingkan Promo Antar-Vendor",
+              "penjelasan_singkat": "Hitung **biaya bersih per unit** setelah semua diskon, batas *cashback*, dan ongkir masuk hitungan, lalu bandingkan antar-toko.",
+              "contoh_penerapan": "Beli 10 unit @Rp50.000: Toko A diskon $15\\%$ (**Rp425.000**), Toko B gratis 2 unit (**Rp400.000**). Pilih Toko B.",
+              "jebakan_atau_catatan": "Selalu cek syarat minimal pembelian. Promo grosir memang lebih murah per unit, tapi tidak berlaku jika belanjamu kurang dari kuota.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Untung, Penyusutan Barang, dan Titik Impas (BEP)",
+          "ringkasan_kelompok": "Menghitung modal awal, harga jual saat ada barang rusak, serta target penjualan agar balik modal.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Mencari Modal Awal dari Harga Jual",
+              "penjelasan_singkat": "Karena persen untung/rugi ($p\\%$) selalu mengacu pada modal, cara balik mencari modal adalah membagi harga jual: $H_B = \\frac{H_J}{1 \\pm p\\%}$.",
+              "contoh_penerapan": "Sepatu laku Rp240.000 dengan untung $20\\%$. Modal awalnya adalah $\\frac{\\text{Rp240.000}}{1,2} =$ **Rp200.000**.",
+              "jebakan_atau_catatan": "Jangan pernah mengalikan harga jual dengan $(1 - 20\\%)$ untuk mencari modal. Posisi $100\\%$ selalu milik modal ($H_B$).",
+              "visual": null
+            },
+            {
+              "judul_poin": "Harga Jual saat Ada Barang Rusak",
+              "penjelasan_singkat": "Hitung dulu total target uang yang harus masuk (modal + target untung), lalu bagi dengan jumlah barang yang **layak jual** saja ($Q_{\\text{awal}} - Q_{\\text{rusak}}$).",
+              "contoh_penerapan": "Modal Rp400.000 untuk 50 mangga, 10 busuk, ingin untung $20\\%$ (target masuk Rp480.000). Harga per mangga: $\\frac{\\text{Rp480.000}}{40} =$ **Rp12.000**.",
+              "jebakan_atau_catatan": "Target untung tetap dihitung dari seluruh modal awal yang kamu keluarkan, bukan hanya dari modal barang yang bagus.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Titik Impas (BEP) dalam Unit & Rupiah",
+              "penjelasan_singkat": "Titik impas terjadi saat total untung kotor dari tiap barang pas menutup biaya tetap: $\\text{BEP}_{\\text{unit}} = \\frac{\\text{Biaya Tetap}}{H_J - \\text{Biaya Variabel/unit}}$.",
+              "contoh_penerapan": "Biaya tetap Rp2.000.000, biaya variabel Rp15.000/unit, harga jual Rp25.000/unit. Impas pada $\\frac{2.000.000}{25.000 - 15.000} =$ **200 unit**.",
+              "jebakan_atau_catatan": "Pembaginya adalah **margin per unit** ($H_J - \\text{Biaya Variabel}$), bukan harga jual utuh. Jika hasil BEP desimal, selalu bulatkan ke atas.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Target Penjualan untuk Laba Tertentu",
+              "penjelasan_singkat": "Cukup tambahkan target laba ($\\pi$) ke biaya tetap di bagian atas pecahan: $Q_{\\text{target}} = \\frac{\\text{Biaya Tetap} + \\pi}{H_J - \\text{Biaya Variabel/unit}}$.",
+              "contoh_penerapan": "Biaya tetap Rp1.500.000, margin Rp10.000/unit, target laba Rp1.000.000. Kamu harus jual $\\frac{1.500.000 + 1.000.000}{10.000} =$ **250 unit**.",
+              "jebakan_atau_catatan": "Pastikan satuan waktunya sama. Jangan gabungkan biaya tetap bulanan dengan target laba tahunan tanpa dikonversi dulu.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Pajak Berlapis, Biaya Layanan, dan Berat Logistik",
+          "ringkasan_kelompok": "Urutan hitung PB1 setelah service charge, serta membedakan bruto, neto, dan tara.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "PPN dan Pajak Restoran (PB1)",
+              "penjelasan_singkat": "Pajak selalu dihitung dari harga setelah dipotong semua diskon: $H_{\\text{bayar}} = H_{\\text{diskon}} \\times (1 + p\\%)$.",
+              "contoh_penerapan": "Barang Rp500.000 diskon $20\\%$ lalu kena PPN $11\\%$. Total bayar: $\\text{Rp500.000} \\times 0,8 \\times 1,11 =$ **Rp444.000**.",
+              "jebakan_atau_catatan": "Meski urutan perkaliannya bisa dibalik, nominal pajak dalam rupiah selalu dihitung dari harga setelah diskon.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Service Charge lalu PB1 (Pajak Berlapis)",
+              "penjelasan_singkat": "Tambahkan biaya layanan ($s\\%$) dulu ke harga menu. Setelah itu, PB1 ($p\\%$) dikenakan atas gabungan harga menu dan biaya layanan tersebut.",
+              "contoh_penerapan": "Subtotal Rp200.000, layanan $5\\%$, PB1 $10\\%$. Total tagihan: $\\text{Rp200.000} \\times 1,05 \\times 1,10 =$ **Rp231.000**.",
+              "jebakan_atau_catatan": "Jangan jumlahkan $5\\% + 10\\% = 15\\%$. Karena PB1 ikut memajaki *service charge*, pengali aslinya adalah $1,155$ (naik $15,5\\%$).",
+              "visual": null
+            },
+            {
+              "judul_poin": "Bruto, Neto, dan Persentase Tara",
+              "penjelasan_singkat": "Berat kotor adalah isi ditambah kemasan ($\\text{Bruto} = \\text{Neto} + \\text{Tara}$). Berat kemasan selalu dihitung dari bruto: $\\text{Tara} = t\\% \\times \\text{Bruto}$.",
+              "contoh_penerapan": "Karung beras bruto $50\\text{ kg}$ dengan tara $2\\%$. Berat bersih isinya adalah $50 \\times (1 - 0,02) =$ **$49\\text{ kg}$**.",
+              "jebakan_atau_catatan": "Persen tara tidak pernah dikalikan ke neto. Jika yang diketahui hanya neto, cari bruto dengan $\\text{Bruto} = \\frac{\\text{Neto}}{1 - t\\%}$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Harga Modal per Kilogram Neto",
+              "penjelasan_singkat": "Untuk mencari harga beli per kg bersih, bagi total uang yang kamu bayar dengan **total berat neto** seluruh karung.",
+              "contoh_penerapan": "Beli 2 karung (bruto $25\\text{ kg}$/karung, tara $4\\%$, jadi neto $24\\text{ kg}$/karung) seharga Rp480.000. Modal per kg neto: $\\frac{\\text{Rp480.000}}{48} =$ **Rp10.000**.",
+              "jebakan_atau_catatan": "Kesalahan paling sering di soal logistik: lupa mengalikan berat neto per karung dengan jumlah karung yang dibeli.",
+              "visual": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zona_2_variasi_inti": [
+    {
+      "nomor_variasi": 1,
+      "nama_variasi": "Diskon Bertingkat ($a\\% + b\\%$), Cashback Maksimum, dan Promo \"Beli $M$ Gratis $N$\"",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Gunakan data **Pembelian Bahan Baku** (Pemasok A dan Pemasok B) pada stimulus Kopi Nusantara untuk pembelian **5 karung** biji kopi.",
+      "bedah_pola_markdown": "**1. Pahami Skenario**\nKita mau membeli 5 karung biji kopi. Di Pemasok A, kamu cukup bayar 4 karung (karena promo Beli 4 Gratis 1) dan dapat diskon bertingkat $25\\% + 20\\%$. Di Pemasok B, semua 5 karung dibayar dengan diskon tunggal $30\\%$, lalu dapat *cashback* $10\\%$ (mentok di Rp750.000,00).\n\n**2. Susun Strategi Hitung**\nCari dulu harga 1 karung dari berat netonya ($24\\text{ kg} \\times \\text{Rp95.000} = \\text{Rp2.280.000,00}$).\n* **Pemasok A:** $4 \\times H_{\\text{karung}} \\times (1 - 25\\%)(1 - 20\\%)$\n* **Pemasok B:** $5 \\times H_{\\text{karung}} \\times (1 - 30\\%)$, lalu cek apakah $10\\%$-nya melebihi batas Rp750.000,00.\n\n**3. Hitung Cepat & Cek Realita**\nDi **Pemasok A**, faktor bayarnya adalah $0,75 \\times 0,80 = 0,60$ (diskon efektif $40\\%$, bukan $45\\%$). Jadi, kamu bayar $4 \\times 2.280.000 \\times 0,60 = \\mathbf{\\text{Rp5.472.000,00}}$.\nDi **Pemasok B**, harga setelah diskon $30\\%$ adalah $5 \\times 2.280.000 \\times 0,70 = \\text{Rp7.980.000,00}$. Seharusnya *cashback* $10\\%$ bernilai Rp798.000,00, tapi karena ada batas maksimal, kamu cuma dapat **Rp750.000,00**. Biaya bersihnya jadi $\\text{Rp7.980.000} - \\text{Rp750.000} = \\mathbf{\\text{Rp7.230.000,00}}$.",
+      "kunci_pembeda": "Diskon bertingkat dikalikan berantai pada sisa harga, sedangkan cashback harus selalu dicek terhadap batas maksimalnya."
+    },
+    {
+      "nomor_variasi": 2,
+      "nama_variasi": "Harga Jual, Margin Keuntungan, dan Titik Impas (BEP) dengan Barang Rusak",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Gunakan data **Produksi & Penyusutan** pada stimulus Kopi Nusantara dengan asumsi kafe membeli 5 karung dari Pemasok A (total Rp5.472.000,00).",
+      "bedah_pola_markdown": "**1. Pahami Skenario**\nTotal berat neto 5 karung adalah $5 \\times 24\\text{ kg} = 120\\text{ kg}$ ($120.000\\text{ gram}$). Karena $5\\%$ rusak saat digiling, hanya $95\\%$ yang bisa diseduh menjadi kopi susu ($20\\text{ gram/cup}$). Kita ingin tahu berapa cup yang harus terjual agar balik modal (BEP).\n\n**2. Susun Strategi Hitung**\n* Cari jumlah cup layak jual: $\\text{Cup} = \\frac{95\\% \\times 120.000\\text{ gram}}{20\\text{ gram}}$.\n* Bagi total modal kopi dengan jumlah cup untuk dapat biaya kopi per cup, lalu tambahkan biaya kemasan (Rp6.040,00).\n* Hitung BEP: $\\text{BEP} = \\frac{\\text{Biaya Tetap}}{H_J - \\text{Biaya Variabel/cup}}$.\n\n**3. Hitung Cepat & Cek Realita**\nKopi layak pakai $= 0,95 \\times 120.000 = 114.000\\text{ gram}$, menghasilkan $114.000 \\div 20 = 5.700\\text{ cup}$. Biaya kopi per cup $= \\text{Rp5.472.000} \\div 5.700 = \\text{Rp960,00}$. Ditambah kemasan Rp6.040,00, total biaya variabel jadi angka bersih **Rp7.000,00/cup**.\nKarena harga jual Rp20.000,00, tiap cup menyumbang margin **Rp13.000,00**. Maka $\\text{BEP} = 12.000.000 \\div 13.000 \\approx 923,08$. Karena kamu tidak mungkin menjual $0,08$ cup (dan jual 923 cup masih rugi sedikit), bulatkan ke atas menjadi **924 cup**.",
+      "kunci_pembeda": "Modal bahan baku wajib dibagi jumlah produk yang benar-benar layak jual, dan hasil BEP berbentuk desimal selalu dibulatkan ke atas."
+    },
+    {
+      "nomor_variasi": 3,
+      "nama_variasi": "Harga Akhir dengan PPN, Pajak Restoran (PB1), dan Service Charge",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Gunakan data **Aturan Pajak & Layanan** pada stimulus Kopi Nusantara untuk pembelian *dine-in* 1 cup kopi susu (Rp20.000,00) dan 1 bungkus biji kopi ritel (Rp60.000,00).",
+      "bedah_pola_markdown": "**1. Pahami Skenario**\nMenu *dine-in* kena dua lapis tambahan: *service charge* $5\\%$ dulu, baru PB1 $10\\%$ dari subtotal tersebut. Sementara itu, biji kopi ritel cuma kena satu lapis pajak, yaitu PPN $12\\%$ langsung dari harga jual.\n\n**2. Susun Strategi Hitung**\n* **Dine-in:** $H_{\\text{bayar}} = H_0 \\times 1,05 \\times 1,10$\n* **Ritel:** $H_{\\text{bayar}} = H_0 \\times 1,12$\n\n**3. Hitung Cepat & Cek Realita**\nUntuk 1 cup *dine-in* Rp20.000,00, *service charge* $5\\%$ menambah Rp1.000,00 sehingga subtotal jadi Rp21.000,00. Baru setelah itu PB1 $10\\%$ dihitung dari Rp21.000,00 (yaitu Rp2.100,00). Total tagihan akhirnya adalah **Rp23.100,00**—naik $15,5\\%$, bukan $15\\%$.\nUntuk biji kopi ritel Rp60.000,00, tambahan PPN $12\\%$ sebesar Rp7.200,00 membuat harganya jadi **Rp67.200,00**. Dalam aturan pajak, makanan restoran memang hanya kena PB1 daerah dan tidak kena PPN ganda.",
+      "kunci_pembeda": "PB1 selalu dihitung dari harga yang sudah ditambah service charge, bukan langsung dijumlahkan persennya."
+    },
+    {
+      "nomor_variasi": 4,
+      "nama_variasi": "Memilih Vendor Paling Hemat pada Volume Pesanan Berbeda",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Gunakan data **Pembelian Bahan Baku** pada stimulus Kopi Nusantara untuk membandingkan vendor termurah saat beli **3 karung** vs **5 karung**.",
+      "bedah_pola_markdown": "**1. Pahami Skenario**\nVendor termurah bisa berubah tergantung seberapa banyak kamu beli. Di Pemasok A, promo Beli 4 Gratis 1 baru aktif kalau kamu beli minimal 5 karung. Kalau cuma beli 3 karung, kamu hanya dapat diskon bertingkat $25\\% + 20\\%$.\n\n**2. Susun Strategi Hitung**\nHitung total biaya bersih (setelah diskon dan *cashback*) di kedua pemasok untuk masing-masing skenario volume, lalu bandingkan selisihnya.\n\n**3. Hitung Cepat & Cek Realita**\n* **Beli 5 Karung:** Pemasok A butuh Rp5.472.000,00 (Rp1.094.400,00/karung), jauh lebih murah dibanding Pemasok B sebesar Rp7.230.000,00 (Rp1.446.000,00/karung).\n* **Beli 3 Karung:** Tanpa bonus gratis karung, Pemasok A jadi $3 \\times 2.280.000 \\times 0,60 = \\text{Rp4.104.000,00}$. Di Pemasok B, harga setelah diskon $30\\%$ adalah $3 \\times 2.280.000 \\times 0,70 = \\text{Rp4.788.000,00}$. Karena *cashback* $10\\%$-nya (Rp478.800,00) masih di bawah batas maksimal, biaya bersihnya Rp4.309.200,00. Pemasok A tetap menang Rp205.200,00, tapi jarak hematnya menyempit drastis.",
+      "kunci_pembeda": "Selalu cek apakah jumlah pesanan sudah memenuhi syarat minimal promo sebelum membandingkan harga antar-vendor."
+    },
+    {
+      "nomor_variasi": 5,
+      "nama_variasi": "Bruto, Neto, dan Tara dalam Pengiriman Logistik",
+      "kategori_variasi": "Pengayaan",
+      "stimulus_mini": "Gunakan data spesifikasi karung biji kopi (**bruto $25\\text{ kg}$**, **tara $4\\%$**) untuk menghitung daya angkut mobil pikap berkapasitas maksimal $500\\text{ kg}$.",
+      "bedah_pola_markdown": "**1. Pahami Skenario**\nSaat mengirim barang, mobil pikap menanggung beban karung sekaligus isinya (**bruto**). Namun, saat membayar ke pemasok atau menghitung hasil seduhan kopi, kamu hanya menghitung berat bersih isinya (**neto**).\n\n**2. Susun Strategi Hitung**\n* $\\text{Tara} = 4\\% \\times 25\\text{ kg} = 1\\text{ kg}$, sehingga $\\text{Neto} = 24\\text{ kg/karung}$.\n* $\\text{Kapasitas Angkut} = \\frac{\\text{Batas Beban Pikap}}{\\text{Bruto per Karung}}$ (bulatkan ke bawah jika desimal).\n\n**3. Hitung Cepat & Cek Realita**\nUntuk 5 karung, beban yang ditanggung mobil pikap adalah $5 \\times 25 = 125\\text{ kg}$ (bruto), meski kopi yang kamu bayar cuma $5 \\times 24 = 120\\text{ kg}$ (neto).\nJika kapasitas maksimal pikap adalah $500\\text{ kg}$, jumlah karung maksimal yang boleh diangkut adalah $500 \\div 25 = \\mathbf{20\\text{ karung}}$ (berisi $480\\text{ kg}$ neto)—bukan $500 \\div 24$ karena karungnya ikut membebani kendaraan.",
+      "kunci_pembeda": "Kapasitas angkut kendaraan selalu dibagi berat bruto (bulatkan ke bawah), sedangkan harga barang selalu dikali berat neto."
+    }
+  ],
+  "zona_3_uji_pemahaman": [
+    {
+      "nomor_soal": 1,
+      "menguji_variasi_ke": [
+        1,
+        4,
+        5
+      ],
+      "tipe_soal_utbk": "Standard MC (5 Opsi)",
+      "pertanyaan_markdown": "Merujuk data **Kopi Nusantara** (bruto $25\\text{ kg}$/karung, tara $4\\%$, harga dasar Rp95.000,00/kg neto), manajemen ingin membeli **10 karung** biji kopi untuk stok dua bulan. Pemasok A menawarkan promo **Beli 4 Gratis 1** dan **diskon bertingkat $25\\% + 20\\%$** untuk karung yang dibayar, sedangkan Pemasok B memberi **diskon $30\\%$** ditambah ***cashback* $10\\%$** (maksimal Rp750.000,00). Berapa selisih biaya bersih yang bisa dihemat jika memilih pemasok termurah?",
+      "opsi_jawaban": [
+        "A. Rp2.898.000,00",
+        "B. Rp3.420.000,00",
+        "C. Rp4.266.000,00",
+        "D. Rp4.443.750,00",
+        "E. Rp5.178.000,00"
+      ],
+      "kunci_jawaban": "C",
+      "bedah_cepat_markdown": "**Langkah 1: Hitung harga 1 karung.**\nNeto 1 karung $= 25 - (4\\% \\times 25) = 24\\text{ kg}$. Harga dasarnya $= 24 \\times \\text{Rp95.000} = \\text{Rp2.280.000,00}$.\n\n**Langkah 2: Hitung biaya di Pemasok A.**\nUntuk dapat 10 karung (promo Beli 4 Gratis 1), kamu cukup bayar 8 karung. Faktor diskon $25\\% + 20\\%$ adalah $0,75 \\times 0,80 = 0,60$.\nTotal A $= 8 \\times 2.280.000 \\times 0,60 = \\text{Rp10.944.000,00}$.\n\n**Langkah 3: Hitung biaya di Pemasok B.**\nSetelah diskon $30\\%$, tagihan 10 karung $= 10 \\times 2.280.000 \\times 0,70 = \\text{Rp15.960.000,00}$. Seharusnya *cashback* $10\\%$ sebesar Rp1.596.000,00, tapi mentok di batas Rp750.000,00.\nBiaya bersih B $= 15.960.000 - 750.000 = \\text{Rp15.210.000,00}$.\n\n**Langkah 4: Cari selisihnya.**\n$\\text{Rp15.210.000} - \\text{Rp10.944.000} = \\mathbf{\\text{Rp4.266.000,00}}$ (**C**). Opsi B salah karena lupa membatasi *cashback*, sedangkan opsi E salah menjumlahkan diskon menjadi $45\\%$."
+    },
+    {
+      "nomor_soal": 2,
+      "menguji_variasi_ke": [
+        2,
+        5
+      ],
+      "tipe_soal_utbk": "Isian Singkat",
+      "pertanyaan_markdown": "Misalkan dalam satu bulan, kafe **Kopi Nusantara** membeli dan mengolah habis **10 karung** biji kopi dari **Pemasok A** (neto $24\\text{ kg}$/karung, total harga beli bersih Rp10.944.000,00). Saat digiling, $5\\%$ kopi menyusut, lalu sisanya diseduh dengan takaran $20\\text{ gram/cup}$. Jika seluruh kopi susu laku terjual seharga **Rp20.000,00/cup**, biaya kemasan dan bahan tambahan **Rp6.040,00/cup**, serta biaya tetap **Rp12.000.000,00/bulan**, berapa rupiah keuntungan bersih maksimum kafe bulan itu (sebelum pajak penghasilan)? *(Tulis angka bulat saja tanpa titik atau Rp)*",
+      "opsi_jawaban": [],
+      "kunci_jawaban": "136200000",
+      "bedah_cepat_markdown": "**Langkah 1: Hitung jumlah cup yang dihasilkan.**\nTotal neto 10 karung $= 10 \\times 24\\text{ kg} = 240.000\\text{ gram}$. Setelah susut $5\\%$, tersisa $95\\% \\times 240.000 = 228.000\\text{ gram}$.\nJumlah cup $= 228.000 \\div 20 = 11.400\\text{ cup}$.\n\n**Langkah 2: Pakai trik margin per cup biar cepat.**\nBiaya kopi per cup $= \\text{Rp10.944.000} \\div 11.400 = \\text{Rp960,00}$.\nTotal biaya variabel per cup $= 960 + 6.040 = \\text{Rp7.000,00}$.\nArtinya, tiap cup memberi margin kotor $20.000 - 7.000 = \\text{Rp13.000,00}$.\n\n**Langkah 3: Hitung untung bersih.**\nTotal margin $= 11.400 \\times 13.000 = \\text{Rp148.200.000,00}$.\nKurangi biaya tetap Rp12.000.000,00, maka keuntungan bersihnya adalah $\\mathbf{136200000}$."
+    },
+    {
+      "nomor_soal": 3,
+      "menguji_variasi_ke": [
+        1,
+        3
+      ],
+      "tipe_soal_utbk": "Standard MC (5 Opsi)",
+      "pertanyaan_markdown": "Di akhir pekan, **Kopi Nusantara** mengadakan promo *dine-in* **Beli 2 Gratis 1** untuk kopi susu (harga dasar Rp20.000,00/cup; *service charge* $5\\%$ dan PB1 $10\\%$ berlaku bertahap hanya pada cup yang dibayar) serta **diskon $15\\%$** untuk biji kopi ritel (harga dasar Rp60.000,00/kemasan) sebelum dikenakan PPN $12\\%$. Jika seorang pelanggan memesan **3 cup kopi susu *dine-in*** dan **2 kemasan biji kopi ritel** dalam satu nota, total tagihan yang harus dibayar adalah ....",
+      "opsi_jawaban": [
+        "A. Rp160.240,00",
+        "B. Rp160.440,00",
+        "C. Rp162.400,00",
+        "D. Rp162.600,00",
+        "E. Rp183.540,00"
+      ],
+      "kunci_jawaban": "B",
+      "bedah_cepat_markdown": "**Langkah 1: Hitung tagihan 3 cup kopi susu *dine-in*.**\nKarena promo Beli 2 Gratis 1, pelanggan hanya bayar 2 cup $= \\text{Rp40.000,00}$.\nTambah *service charge* $5\\%$ (Rp2.000,00) menjadi Rp42.000,00. Lalu tambah PB1 $10\\%$ dari Rp42.000,00 (Rp4.200,00), sehingga subtotal minuman $= \\text{Rp46.200,00}$.\n\n**Langkah 2: Hitung tagihan 2 kemasan biji kopi ritel.**\nHarga awal $= 2 \\times \\text{Rp60.000} = \\text{Rp120.000,00}$.\nSetelah diskon $15\\%$, harganya jadi $0,85 \\times 120.000 = \\text{Rp102.000,00}$.\nTambah PPN $12\\%$ (Rp12.240,00), sehingga subtotal ritel $= \\text{Rp114.240,00}$.\n\n**Langkah 3: Jumlahkan keduanya.**\nTotal tagihan $= 46.200 + 114.240 = \\mathbf{\\text{Rp160.440,00}}$ (**B**). Opsi A keliru menghitung PB1 sebelum *service charge*, sedangkan opsi D langsung mengurangkan $15\\% - 12\\% = 3\\%$."
+    }
+  ],
+  "indikator_klasifikasi_web": "Inti (Prioritas Utama UTBK)"
+}

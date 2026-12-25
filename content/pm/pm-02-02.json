@@ -1,0 +1,251 @@
+{
+  "kode_subbab": "pm-02-02",
+  "subtes": "Subtes 7: Penalaran Matematika (PM)",
+  "bab": "Bab 2: Pemodelan Aljabar dan Fungsi",
+  "judul_subbab": "Pemodelan Fungsi Linear dan Kuadrat",
+  "klasifikasi_materi": "INTI",
+  "indikator_klasifikasi_web": "Inti (Prioritas Utama UTBK)",
+  "zona_1_peta_taktis": {
+    "estimasi_menit_baca": 7,
+    "frekuensi_utbk": "Sangat Tinggi",
+    "exam_hook": {
+      "pertanyaan_pemantik": "Harga tiket awal Rp20.000 dengan 400 pembeli. Jika tiap kenaikan Rp2.500 mengurangi 25 pembeli, apakah kenaikan Rp15.000 menghasilkan pendapatan tertinggi?",
+      "opsi_cepat": [
+        "Ya, karena harga jual per tiket jauh lebih mahal",
+        "Tidak, pendapatan justru turun dari puncak optimalnya"
+      ],
+      "jawaban_benar_index": 1,
+      "penjelasan_kilat": "Pendapatan mengikuti kurva parabola $R(n) = (20.000 + 2.500n)(400 - 25n)$. Puncaknya tercapai saat $n = 4$ (kenaikan Rp10.000). Jika dinaikkan Rp15.000 ($n = 6$), jumlah pembeli anjlok dan pendapatan malah turun."
+    },
+    "konsep_inti_markdown": "- **Fungsi Linear** $f(x) = mx + c$: Memodelkan perubahan tetap ($m > 0$ naik, $m < 0$ menyusut). Titik potong $f(x) = g(x)$ dipakai untuk mencari titik impas biaya atau harga keseimbangan pasar.\n- **Fungsi Kuadrat** $f(x) = ax^2 + bx + c$: Memodelkan lintasan melengkung (parabola), luas lahan maksimal, dan pendapatan tertinggi.\n- **Titik Puncak**: Jika kurva terbuka ke bawah ($a < 0$), nilai maksimal terjadi di $x_p = -\\frac{b}{2a}$ atau tepat di tengah dua akarnya, $x_p = \\frac{x_1 + x_2}{2}$.",
+    "radar_jebakan_utbk": [
+      "Berhenti menghitung di nilai $x_p$ atau banyaknya kenaikan $n$. Padahal, soal sering menanyakan harga tiket, luas total, atau pendapatan maksimalnya—jadi wajib substitusi balik.",
+      "Menghitung keempat sisi pagar pada lahan yang menempel tembok. Ingat, sisi yang menempel tembok tidak perlu dipagari lagi."
+    ],
+    "stimulus_utama_bersama": "Pengelola Kawasan Agrowisata Lembah Hijau merancang pengembangan fasilitas terpadu dengan rincian data berikut:\n1. **Wahana Air Mancur**: Nosel di tepi kolam pada titik $(0,0)$ menyemprotkan air membentuk lintasan parabola. Air mencapai tinggi maksimal $3,2\\text{ meter}$ pada jarak mendatar $4\\text{ meter}$, lalu jatuh ke permukaan kolam di jarak $8\\text{ meter}$.\n2. **Tarif Tiket Masuk**: Harga normal $\\text{Rp}20.000,00$ menarik rata-rata $400$ pengunjung per hari. Dari hasil survei, setiap kenaikan harga $\\text{Rp}2.500,00$ mengurangi pengunjung sebanyak $25$ orang per hari.\n3. **Area Kebun Bibit**: Tersedia kawat pagar sepanjang $60\\text{ meter}$ untuk memagari kebun berbentuk persegi panjang. Salah satu sisinya menempel langsung pada tembok kawasan sehingga tidak perlu dipagari.\n4. **Kios Madu Hutan**: Permintaan harian mengikuti $Q_d = 120 - 2P$ dan penawaran mengikuti $Q_s = 3P - 30$. Di sini, $P$ adalah harga per botol (dalam ribuan rupiah) dan $Q$ adalah jumlah botol.\n5. **Operasional Mesin & Listrik**: Mesin pompa dibeli seharga $\\text{Rp}15.000.000,00$ dan nilainya menyusut tetap sebesar $\\text{Rp}1.500.000,00$ per tahun. Untuk listrik bulanan, **Skema A** mematok biaya tetap $\\text{Rp}400.000,00$ plus $\\text{Rp}1.500,00/\\text{kWh}$, sedangkan **Skema B** mematok tarif murni $\\text{Rp}2.500,00/\\text{kWh}$ tanpa biaya tetap.",
+    "visual": null,
+    "detail_materi_lengkap": {
+      "judul_blok": "Katalog Rumus dan Pemodelan Fungsi Linear serta Kuadrat UTBK",
+      "subjudul_ringkas": "Panduan praktis memodelkan lintasan parabola, optimasi luas dan pendapatan, penyusutan nilai, hingga titik impas.",
+      "mode_tampilan": "katalog_rumus_sifat",
+      "label_kolom": {
+        "kolom_1": "Sifat / Rumus & Syarat",
+        "kolom_2": "Contoh Hitung Mini",
+        "kolom_3": "Jebakan / Trik Cepat"
+      },
+      "kelompok": [
+        {
+          "nama_kelompok": "Optimasi Fungsi Kuadrat (Pendapatan dan Luas)",
+          "ringkasan_kelompok": "Mencari keuntungan terbesar dan luas lahan maksimal dari sumber daya yang terbatas.",
+          "buka_default": true,
+          "butir": [
+            {
+              "judul_poin": "Cari Pendapatan Maksimal Saat Harga Berubah",
+              "penjelasan_singkat": "Saat kenaikan harga $px$ mengurangi pembeli sebanyak $qx$, pendapatan $R(x) = (H_0 + px)(Q_0 - qx)$ mencapai puncak tepat di rata-rata kedua akarnya.",
+              "contoh_penerapan": "Harga Rp$20.000$ ($100$ pembeli), tiap naik Rp$2.000$ pembeli turun $5$: $R(x) = (20+2x)(100-5x)$ maksimal saat **$x = \\frac{-10 + 20}{2} = 5$** (harga Rp$30.000$).",
+              "jebakan_atau_catatan": "Jangan capek-capek mengalikan kurungnya. Langsung cari pembuat nol tiap kurung, lalu jumlahkan dan bagi dua untuk mendapat $x_p$ secara instan.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Cari Laba Maksimal dari Pendapatan dan Biaya",
+              "penjelasan_singkat": "Kurangi dulu pendapatan dengan total biaya, $L(x) = R(x) - C(x)$, baru cari titik puncaknya dengan $x_p = -\\frac{b}{2a}$.",
+              "contoh_penerapan": "Pendapatan $R(x) = 50x - x^2$ dan biaya $C(x) = 10x + 100$ memberi laba $L(x) = -x^2 + 40x - 100$, maksimal di **$x = 20$**.",
+              "jebakan_atau_catatan": "Siswa sering langsung mencari puncak pendapatan $R(x)$ dan lupa memotongnya dengan biaya produksi per unit.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Luas Lahan Maksimal yang Menempel Satu Tembok",
+              "penjelasan_singkat": "Pagar sepanjang $K$ yang menempel satu tembok memenuhi $K = 2l + p$. Luas maksimal selalu terjadi saat $p = 2l$.",
+              "contoh_penerapan": "Pagar $40\\text{ m}$ menempel tembok: luas maksimal tercapai saat lebar $l = 10\\text{ m}$ dan panjang sejajar tembok **$p = 20\\text{ m}$**.",
+              "jebakan_atau_catatan": "Bentuk paling luas di sini bukan persegi ($p = l$), melainkan persegi panjang dengan sisi sejajar tembok tepat setengah total pagar ($p = \\frac{K}{2}$).",
+              "visual": null
+            },
+            {
+              "judul_poin": "Luas Lahan Maksimal dengan Sekat Pembagi",
+              "penjelasan_singkat": "Jika ada $n$ sekat tambahan sejajar lebar, panjang pagar menjadi $K = (n+2)l + p$. Luas maksimal tercapai saat $p = (n+2)l$.",
+              "contoh_penerapan": "Pagar $60\\text{ m}$ untuk lahan bersekat satu ($n=1$): $3l + p = 60$, luas maksimal saat $3l = p = 30\\text{ m}$ (**$L = 300\\text{ m}^2$**).",
+              "jebakan_atau_catatan": "Hitung semua ruas pagar tegak lurus tembok termasuk sekat dalamnya. Trik cepat: bagi dua total pagar—setengah untuk sisi panjang, setengah untuk total ruas lebar.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Pemodelan Lintasan Parabola dan Kurva",
+          "ringkasan_kelompok": "Menyusun rumus parabola dari titik puncak atau titik potong untuk menghitung ketinggian di posisi tertentu.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Menyusun Rumus Parabola dari Titik Puncak",
+              "penjelasan_singkat": "Jika titik puncak $(x_p, y_p)$ diketahui, pakai $f(x) = a(x - x_p)^2 + y_p$, lalu masukkan satu titik lain untuk mencari $a$.",
+              "contoh_penerapan": "Puncak pancuran di $(3, 9)$ dan lewat $(0, 0)$: $0 = a(0 - 3)^2 + 9 \\rightarrow a = -1$, sehingga **$f(x) = -(x - 3)^2 + 9$**.",
+              "jebakan_atau_catatan": "Hati-hati dengan tanda minus di dalam $(x - x_p)^2$, bukan plus. Pastikan juga $a < 0$ untuk lintasan yang melengkung ke bawah.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Menyusun Rumus Parabola dari Dua Titik Potong Sumbu-X",
+              "penjelasan_singkat": "Jika titik jatuh dan titik awal di sumbu-$X$ diketahui, pakai $f(x) = a(x - x_1)(x - x_2)$ ditambah satu titik lain untuk mencari $a$.",
+              "contoh_penerapan": "Bola ditendang dari $(0,0)$, jatuh di $(20,0)$, lewat $(2; 3,6)$: $3,6 = a(2)(-18) \\rightarrow a = -0,1$, tinggi puncak **$y_p = f(10) = 10\\text{ m}$**.",
+              "jebakan_atau_catatan": "Selalu pasang titik asal $(0,0)$ di posisi awal benda agar akar pertama $x_1 = 0$ dan hitungan jadi jauh lebih ringkas.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Memanfaatkan Simetri pada Kabel Jembatan Gantung",
+              "penjelasan_singkat": "Taruh titik terendah kabel tepat di sumbu-$Y$ ($x_p = 0$) agar rumusnya langsung menyusut jadi $f(x) = ax^2 + y_p$.",
+              "contoh_penerapan": "Dua menara berjarak $100\\text{ m}$ ($x = \\pm 50$) setinggi $30\\text{ m}$ dan titik terendah $5\\text{ m}$: $30 = a(50)^2 + 5 \\rightarrow$ **$a = 0,01$**.",
+              "jebakan_atau_catatan": "Jarak antarmenara harus dibagi dua menjadi $x = -\\frac{L}{2}$ dan $x = +\\frac{L}{2}$. Jangan masukkan panjang penuh jembatan ke $x$.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Menghitung Waktu Saat Benda di Ketinggian Tertentu",
+              "penjelasan_singkat": "Untuk tahu kapan benda $h(t) = -at^2 + v_0t + h_0$ berada di tinggi $k$, selesaikan persamaan $h(t) = k$ dengan syarat $t \\ge 0$.",
+              "contoh_penerapan": "Roket $h(t) = -5t^2 + 30t + 2$ mencapai $27\\text{ m}$ saat $-5t^2 + 30t + 2 = 27 \\rightarrow (t-1)(t-5)=0$, yaitu **$t = 1\\text{ s}$ dan $t = 5\\text{ s}$**.",
+              "jebakan_atau_catatan": "Dua jawaban positif artinya benda melewati tinggi tersebut dua kali (saat naik dan saat turun). Baca teliti mana yang ditanyakan soal.",
+              "visual": null
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Fungsi Linear, Penyusutan, dan Keseimbangan Pasar",
+          "ringkasan_kelompok": "Menghitung penurunan nilai tetap, membandingkan dua skema tarif, dan mencari harga keseimbangan pasar.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Penyusutan Nilai Aset dan Pertumbuhan Tetap",
+              "penjelasan_singkat": "Nilai yang berubah tetap sebesar $m$ tiap satuan waktu ditulis $V(t) = V_0 + mt$. Gunakan $m < 0$ jika nilainya menyusut.",
+              "contoh_penerapan": "Mesin Rp$80$ juta menyusut Rp$6$ juta/tahun bernilai sisa Rp$20$ juta saat $80 - 6t = 20$, yakni pada **$t = 10\\text{ tahun}$**.",
+              "jebakan_atau_catatan": "Cek satuan waktu laju $m$ dan durasi $t$. Jangan mencampur penyusutan per tahun dengan hitungan bulan tanpa konversi dulu.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Titik Impas (Break-Even Point) Dua Skema Tarif",
+              "penjelasan_singkat": "Dua pilihan tarif $C_1(x) = m_1x + c_1$ dan $C_2(x) = m_2x + c_2$ menghasilkan tagihan sama persis saat $C_1(x) = C_2(x)$.",
+              "contoh_penerapan": "Tarif A ($50.000 + 2.000x$) sama dengan Tarif B ($20.000 + 5.000x$) saat $30.000 = 3.000x$, yaitu di pemakaian **$x = 10\\text{ unit}$**.",
+              "jebakan_atau_catatan": "Jika pemakaian melebihi titik impas, pilih skema dengan tarif per unit ($m$) lebih kecil walau biaya tetap awalnya lebih mahal.",
+              "visual": null
+            },
+            {
+              "judul_poin": "Keseimbangan Permintaan dan Penawaran Pasar",
+              "penjelasan_singkat": "Pasar mencapai titik seimbang (ekuilibrium) ketika kurva permintaan ($P_d = a - bQ$) bertemu penawaran ($P_s = c + dQ$), yaitu saat $P_d = P_s$ dengan $Q > 0$.",
+              "contoh_penerapan": "Permintaan $P = 100 - 2Q$ dan penawaran $P = 20 + 3Q$ seimbang saat $100 - 2Q = 20 + 3Q \\rightarrow$ **$Q_e = 16\\text{ unit}$, $P_e = 68$**.",
+              "jebakan_atau_catatan": "Pastikan kedua rumus punya subjek variabel yang sama (sama-sama $P = \\dots$ atau sama-sama $Q = \\dots$) sebelum kamu samakan.",
+              "visual": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zona_2_variasi_inti": [
+    {
+      "nomor_variasi": 1,
+      "nama_variasi": "Memodelkan Lintasan Parabola dan Mencari Ketinggian Air",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Merujuk poin 1 stimulus utama: nosel air mancur di titik $(0,0)$ mencapai puncak $(4; 3,2)$ dan jatuh di $(8,0)$. Berapa tinggi pancuran air pada jarak mendatar $6\\text{ meter}$ dari nosel?",
+      "bedah_pola_markdown": "**1. Pahami Situasinya**\nAir mancur melengkung membentuk parabola terbuka ke bawah dengan puncak $(4; 3,2)$ dan menyentuh kolam di $(0,0)$ serta $(8,0)$. Kita misalkan $x$ sebagai jarak mendatar dan $y$ sebagai tinggi air (keduanya dalam meter).\n\n**2. Susun Model Matematikanya**\nKarena titik puncaknya sudah jelas, langsung pakai rumus bentuk puncak $y = a(x - x_p)^2 + y_p$, menjadi $y = a(x - 4)^2 + 3,2$. Masukkan titik awal $(0,0)$ untuk mencari $a$: $0 = a(0 - 4)^2 + 3,2 \\implies 16a = -3,2 \\implies a = -0,2$. Rumus lintasannya adalah $y = -0,2(x - 4)^2 + 3,2$.\n\n**3. Hitung & Cek Konteks**\nTinggal masukkan $x = 6$ ke rumus: $y = -0,2(6 - 4)^2 + 3,2 = -0,2(4) + 3,2 = 2,4\\text{ meter}$. Hasilnya positif dan masuk akal karena jarak $6\\text{ meter}$ masih berada sebelum titik jatuh di $8\\text{ meter}$.",
+      "kunci_pembeda": "Pakai $y = a(x - x_p)^2 + y_p$ kalau titik puncak diketahui, atau $y = a(x - x_1)(x - x_2)$ kalau dua titik potong sumbu mendatar yang diketahui.",
+      "visual": {
+        "tipe": "svg",
+        "kode": "<svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><defs><marker id='c-arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#94A3B8'/></marker><marker id='trans-arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#FBBF24'/></marker></defs><text x='200' y='17' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Lintasan Pancuran Air Mancur (meter)</text><line x1='35.0' y1='25' x2='35.0' y2='210' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='69.0' y1='25' x2='69.0' y2='210' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='103.0' y1='25' x2='103.0' y2='210' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='137.0' y1='25' x2='137.0' y2='210' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='171.0' y1='25' x2='171.0' y2='210' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='205.0' y1='25' x2='205.0' y2='210' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='239.0' y1='25' x2='239.0' y2='210' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='273.0' y1='25' x2='273.0' y2='210' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='307.0' y1='25' x2='307.0' y2='210' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='341.0' y1='25' x2='341.0' y2='210' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='375.0' y1='25' x2='375.0' y2='210' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='189.4' x2='375' y2='189.4' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='148.3' x2='375' y2='148.3' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='107.2' x2='375' y2='107.2' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='66.1' x2='375' y2='66.1' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='25.0' x2='375' y2='25.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='27' y1='189.4' x2='387' y2='189.4' stroke='#94A3B8' stroke-width='1.5' marker-end='url(#c-arrow)'/><text x='393' y='193.4' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold'>x</text><line x1='69.0' y1='218' x2='69.0' y2='13' stroke='#94A3B8' stroke-width='1.5' marker-end='url(#c-arrow)'/><text x='61.0' y='11' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold'>y</text><text x='35.0' y='203.4' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>-1</text><text x='103.0' y='203.4' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>1</text><text x='137.0' y='203.4' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>2</text><text x='171.0' y='203.4' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>3</text><text x='205.0' y='203.4' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>4</text><text x='239.0' y='203.4' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>5</text><text x='273.0' y='203.4' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>6</text><text x='307.0' y='203.4' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>7</text><text x='341.0' y='203.4' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>8</text><text x='375.0' y='203.4' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>9</text><text x='64.0' y='151.3' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>1</text><text x='64.0' y='110.2' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>2</text><text x='64.0' y='69.1' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>3</text><text x='64.0' y='28.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>4</text><polyline points='35.0,263.4 39.2,253.3 43.5,243.4 47.8,233.8 52.0,224.4 56.2,215.3 60.5,206.4 64.8,197.8 69.0,189.4 73.2,181.4 77.5,173.5 81.8,165.9 86.0,158.6 90.2,151.5 94.5,144.7 98.8,138.2 103.0,131.9 107.2,125.9 111.5,120.1 115.8,114.5 120.0,109.3 124.2,104.3 128.5,99.5 132.8,95.0 137.0,90.8 141.2,86.8 145.5,83.1 149.8,79.6 154.0,76.4 158.2,73.4 162.5,70.7 166.8,68.3 171.0,66.1 175.2,64.2 179.5,62.5 183.8,61.1 188.0,59.9 192.2,59.0 196.5,58.4 200.8,58.0 205.0,57.9 209.2,58.0 213.5,58.4 217.8,59.0 222.0,59.9 226.2,61.1 230.5,62.5 234.8,64.2 239.0,66.1 243.3,68.3 247.5,70.7 251.7,73.4 256.0,76.4 260.2,79.6 264.5,83.1 268.8,86.8 273.0,90.8 277.2,95.0 281.5,99.5 285.8,104.3 290.0,109.3 294.2,114.5 298.5,120.1 302.8,125.9 307.0,131.9 311.2,138.2 315.5,144.7 319.8,151.5 324.0,158.6 328.2,165.9 332.5,173.5 336.8,181.4 341.0,189.4 345.2,197.8 349.5,206.4 353.8,215.3 358.0,224.4 362.2,233.8 366.5,243.4 370.8,253.3 375.0,263.4' fill='none' stroke='#38BDF8' stroke-width='2.5'/><circle cx='205.0' cy='57.9' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='213.0' y='61.9' fill='#FBBF24' font-family='sans-serif' font-size='10' font-weight='bold'>P(4, 3.2)</text><line x1='205.0' y1='210.0' x2='205.0' y2='25.0' stroke='#94A3B8' stroke-dasharray='4 4' stroke-width='1.2'/><circle cx='69.0' cy='189.4' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='75.0' y='183.4' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold'>Nosel (0, 0)</text><circle cx='205.0' cy='57.9' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='211.0' y='51.9' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold'>Puncak (4; 3,2)</text><circle cx='273.0' cy='90.8' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='279.0' y='84.8' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold'>(6; 2,4)</text><circle cx='341.0' cy='189.4' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='347.0' y='183.4' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold'>Jatuh (8, 0)</text></svg>",
+        "caption": "Grafik lintasan parabola pancuran air y = -0,2(x - 4)² + 3,2 dengan puncak di (4; 3,2) dan ketinggian 2,4 m pada jarak horizontal 6 m."
+      }
+    },
+    {
+      "nomor_variasi": 2,
+      "nama_variasi": "Mencari Harga Tiket untuk Pendapatan Harian Maksimal",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Merujuk poin 2 stimulus utama: tiket normal Rp20.000,00 menarik 400 pengunjung, dan tiap kenaikan Rp2.500,00 mengurangi 25 pengunjung. Tentukan harga tiket agar pendapatan harian maksimal.",
+      "bedah_pola_markdown": "**1. Pahami Situasinya**\nMisalkan $n$ adalah banyaknya langkah kenaikan harga sebesar $\\text{Rp}2.500,00$. Maka harga baru menjadi $P(n) = 20.000 + 2.500n$, sedangkan jumlah pengunjung turun menjadi $Q(n) = 400 - 25n$.\n\n**2. Susun Model Matematikanya**\nPendapatan harian adalah harga dikali jumlah pengunjung: $R(n) = (20.000 + 2.500n)(400 - 25n)$. Jangan dikalikan satu per satu—cukup keluarkan faktor angka besarnya agar mudah dilihat: $R(n) = 62.500(8 + n)(16 - n)$. Pembuat nolnya langsung terbaca: $n_1 = -8$ dan $n_2 = 16$.\n\n**3. Hitung & Cek Konteks**\nPuncak parabola selalu berada tepat di tengah dua akarnya: $n_p = \\frac{-8 + 16}{2} = 4$. Ingat, yang ditanya adalah **harga tiket**, jadi masukkan $n = 4$ ke $P(n)$: $P(4) = 20.000 + 2.500(4) = \\text{Rp}30.000,00$. Pada harga ini, pengunjung ada $300$ orang dengan pendapatan puncak $\\text{Rp}9.000.000,00$.",
+      "kunci_pembeda": "Langsung cari titik tengah akar $n_p = \\frac{n_1 + n_2}{2}$ dari bentuk perkalian kurung tanpa perlu menjabarkannya ke bentuk kuadrat umum.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 3,
+      "nama_variasi": "Menghitung Luas Maksimal Kebun yang Menempel Tembok",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Merujuk poin 3 stimulus utama: kawat pagar sepanjang 60 meter dipakai memagari kebun bibit persegi panjang dengan satu sisi menempel tembok. Hitung luas maksimal kebun tersebut.",
+      "bedah_pola_markdown": "**1. Pahami Situasinya**\nMisalkan sisi yang tegak lurus tembok adalah lebar $x$ meter, dan sisi sejajar tembok adalah panjang $p$ meter. Karena satu sisi sudah tertutup tembok, kawat $60\\text{ meter}$ hanya dipakai untuk dua sisi lebar dan satu sisi panjang.\n\n**2. Susun Model Matematikanya**\nHubungan panjang kawatnya adalah $2x + p = 60$, sehingga $p = 60 - 2x$. Sekarang susun rumus luasnya dalam satu variabel: $L(x) = x \\cdot p = x(60 - 2x) = 60x - 2x^2$. Di sini, $a = -2$ dan $b = 60$.\n\n**3. Hitung & Cek Konteks**\nLuas maksimal terjadi di $x_p = -\\frac{b}{2a} = -\\frac{60}{2(-2)} = 15\\text{ meter}$. Maka panjang sisi sejajar temboknya $p = 60 - 2(15) = 30\\text{ meter}$. Luas maksimal kebun adalah $L = 15 \\times 30 = 450\\text{ m}^2$.",
+      "kunci_pembeda": "Pada pemagaran persegi panjang yang menempel satu tembok, sisi sejajar tembok untuk luas maksimal selalu tepat setengah total kawat ($p = \\frac{K}{2}$).",
+      "visual": {
+        "tipe": "svg",
+        "kode": "<svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><defs><marker id='c-arrow-2' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#94A3B8'/></marker></defs><text x='200' y='17' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Kurva Optimasi Luas Lahan L(x) = 60x - 2x²</text><line x1='105' y1='25' x2='105' y2='208' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='105' y='219' fill='#94A3B8' font-family='sans-serif' font-size='9.5' text-anchor='middle'>5</text><line x1='155' y1='25' x2='155' y2='208' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='155' y='219' fill='#94A3B8' font-family='sans-serif' font-size='9.5' text-anchor='middle'>10</text><line x1='205' y1='25' x2='205' y2='208' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='205' y='219' fill='#94A3B8' font-family='sans-serif' font-size='9.5' text-anchor='middle'>15</text><line x1='255' y1='25' x2='255' y2='208' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='255' y='219' fill='#94A3B8' font-family='sans-serif' font-size='9.5' text-anchor='middle'>20</text><line x1='305' y1='25' x2='305' y2='208' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='305' y='219' fill='#94A3B8' font-family='sans-serif' font-size='9.5' text-anchor='middle'>25</text><line x1='355' y1='25' x2='355' y2='208' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='355' y='219' fill='#94A3B8' font-family='sans-serif' font-size='9.5' text-anchor='middle'>30</text><line x1='55' y1='159.6' x2='375' y2='159.6' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='49' y='162.6' fill='#94A3B8' font-family='sans-serif' font-size='9.5' text-anchor='end'>100</text><line x1='55' y1='125.9' x2='375' y2='125.9' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='49' y='128.9' fill='#94A3B8' font-family='sans-serif' font-size='9.5' text-anchor='end'>200</text><line x1='55' y1='92.3' x2='375' y2='92.3' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='49' y='95.3' fill='#94A3B8' font-family='sans-serif' font-size='9.5' text-anchor='end'>300</text><line x1='55' y1='58.6' x2='375' y2='58.6' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='49' y='61.6' fill='#94A3B8' font-family='sans-serif' font-size='9.5' text-anchor='end'>400</text><line x1='55' y1='41.8' x2='375' y2='41.8' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='49' y='44.8' fill='#94A3B8' font-family='sans-serif' font-size='9.5' text-anchor='end'>450</text><line x1='35' y1='193.2' x2='384' y2='193.2' stroke='#94A3B8' stroke-width='1.5' marker-end='url(#c-arrow-2)'/><text x='390' y='197' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold'>x</text><line x1='55' y1='216' x2='55' y2='14' stroke='#94A3B8' stroke-width='1.5' marker-end='url(#c-arrow-2)'/><text x='46' y='15' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold'>y</text><polyline points='47.8,208.2 52.0,199.3 56.2,190.7 60.5,182.3 64.8,174.1 69.0,166.2 73.2,158.6 77.5,151.2 81.8,144.0 86.0,137.1 90.2,130.4 94.5,124.0 98.8,117.8 103.0,111.8 107.2,106.1 111.5,100.6 115.8,95.4 120.0,90.4 124.2,85.7 128.5,81.2 132.8,76.9 137.0,72.9 141.2,69.2 145.5,65.6 149.8,62.4 154.0,59.3 158.2,56.5 162.5,54.0 166.7,51.7 171.0,49.6 175.2,47.8 179.5,46.2 183.8,44.9 188.0,43.8 192.2,42.9 196.5,42.3 200.8,41.9 205.0,41.8 209.3,41.9 213.5,42.3 217.8,42.9 222.0,43.8 226.2,44.9 230.5,46.2 234.7,47.8 239.0,49.6 243.2,51.7 247.5,54.0 251.8,56.5 256.0,59.3 260.2,62.4 264.5,65.6 268.8,69.2 273.0,72.9 277.2,76.9 281.5,81.2 285.8,85.7 290.0,90.4 294.2,95.4 298.5,100.6 302.8,106.1 307.0,111.8 311.2,117.8 315.5,124.0 319.7,130.4 324.0,137.1 328.2,144.0 332.5,151.2 336.8,158.6 341.0,166.2 345.2,174.1 349.5,182.3 353.8,190.7 358.0,199.3 362.2,208.2' fill='none' stroke='#34D399' stroke-width='2.5'/><line x1='205.0' y1='193.2' x2='205.0' y2='41.8' stroke='#94A3B8' stroke-dasharray='4 4' stroke-width='1.2'/><circle cx='55.0' cy='193.2' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='62' y='186' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold'>(0, 0)</text><circle cx='205.0' cy='41.8' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='205' y='33' fill='#FBBF24' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>Maksimum (15, 450)</text><circle cx='355.0' cy='193.2' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='351' y='184' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='end'>(30, 0)</text></svg>",
+        "caption": "Kurva fungsi luas kebun L(x) = 60x - 2x² yang mencapai luas maksimum 450 m² saat lebar x = 15 m dan panjang sejajar tembok p = 30 m."
+      }
+    },
+    {
+      "nomor_variasi": 4,
+      "nama_variasi": "Menentukan Harga dan Jumlah Keseimbangan Pasar",
+      "kategori_variasi": "Pengayaan",
+      "stimulus_mini": "Merujuk poin 4 stimulus utama: permintaan madu harian $Q_d = 120 - 2P$ dan penawaran $Q_s = 3P - 30$ ($P$ dalam ribuan rupiah). Tentukan harga dan jumlah keseimbangan pasar.",
+      "bedah_pola_markdown": "**1. Pahami Situasinya**\nSaat harga naik, pembeli berkurang (gradien $Q_d$ negatif), sedangkan penjual makin semangat menawarkan barang (gradien $Q_s$ positif). Pasar seimbang tepat ketika jumlah yang diminta sama dengan jumlah yang ditawarkan.\n\n**2. Susun Model Matematikanya**\nSamakan kedua fungsinya: $Q_d = Q_s$. Kita peroleh persamaan linear sederhana $120 - 2P = 3P - 30$. Pindahkan suku sejenis agar rapi: $120 + 30 = 3P + 2P \\implies 5P = 150$.\n\n**3. Hitung & Cek Konteks**\nDari $5P = 150$, didapat $P = 30$. Karena satuan $P$ dalam ribuan rupiah, harga keseimbangannya adalah $\\text{Rp}30.000,00$ per botol. Masukkan $P = 30$ ke salah satu rumus: $Q = 120 - 2(30) = 60\\text{ botol}$ per hari.",
+      "kunci_pembeda": "Samakan kedua fungsi ($Q_d = Q_s$ atau $P_d = P_s$), lalu selalu cek satuan skalanya (misal ribuan atau jutaan) sebelum menulis jawaban akhir.",
+      "visual": null
+    },
+    {
+      "nomor_variasi": 5,
+      "nama_variasi": "Memodelkan Penyusutan Linear dan Titik Impas Dua Tarif Listrik",
+      "kategori_variasi": "Inti",
+      "stimulus_mini": "Merujuk poin 5 stimulus utama: mesin pompa Rp15.000.000,00 menyusut Rp1.500.000,00/tahun, sedangkan Skema Listrik A dan B punya struktur tarif berbeda. Pada pemakaian berapa kWh biaya kedua skema listrik sama?",
+      "bedah_pola_markdown": "**1. Pahami Situasinya**\nNilai mesin berkurang tetap sebesar $\\text{Rp}1.500.000,00$ setiap tahun. Sementara itu, biaya listrik bulanan untuk pemakaian $x\\text{ kWh}$ punya dua pilihan: Skema A mahal di biaya tetap tapi murah per kWh, sedangkan Skema B tanpa biaya tetap tapi mahal per kWh.\n\n**2. Susun Model Matematikanya**\nPenyusutan mesin mengikuti $V(t) = 15.000.000 - 1.500.000t$. Untuk listrik, Skema A ditulis $C_A(x) = 400.000 + 1.500x$ dan Skema B ditulis $C_B(x) = 2.500x$. Titik impas terjadi saat biaya keduanya sama: $400.000 + 1.500x = 2.500x$.\n\n**3. Hitung & Cek Konteks**\nKurangi kedua ruas dengan $1.500x$, hasilnya $1.000x = 400.000 \\implies x = 400\\text{ kWh}$ dengan tagihan sama-sama $\\text{Rp}1.000.000,00$. Artinya, kalau pemakaian bulanan di atas $400\\text{ kWh}$, Skema A jauh lebih hemat karena tarif per $\\text{kWh}$-nya lebih murah.",
+      "kunci_pembeda": "Titik potong $C_1(x) = C_2(x)$ adalah batas penentu: untuk pemakaian di atas titik potong, pilih skema dengan tarif satuan (gradien) terkecil.",
+      "visual": {
+        "tipe": "svg",
+        "kode": "<svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><defs><marker id='c-arrow-4' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#94A3B8'/></marker></defs><text x='200' y='17' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Titik Potong Biaya Listrik (Ribu Rupiah vs kWh)</text><line x1='91.7' y1='25' x2='91.7' y2='210' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='91.7' y='223' fill='#94A3B8' font-family='sans-serif' font-size='9.5' text-anchor='middle'>100</text><line x1='148.3' y1='25' x2='148.3' y2='210' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='148.3' y='223' fill='#94A3B8' font-family='sans-serif' font-size='9.5' text-anchor='middle'>200</text><line x1='205' y1='25' x2='205' y2='210' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='205' y='223' fill='#94A3B8' font-family='sans-serif' font-size='9.5' text-anchor='middle'>300</text><line x1='261.7' y1='25' x2='261.7' y2='210' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='261.7' y='223' fill='#94A3B8' font-family='sans-serif' font-size='9.5' text-anchor='middle'>400</text><line x1='318.3' y1='25' x2='318.3' y2='210' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='318.3' y='223' fill='#94A3B8' font-family='sans-serif' font-size='9.5' text-anchor='middle'>500</text><line x1='375' y1='25' x2='375' y2='210' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='375' y='223' fill='#94A3B8' font-family='sans-serif' font-size='9.5' text-anchor='middle'>600</text><line x1='35' y1='173' x2='375' y2='173' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='30' y='176.0' fill='#94A3B8' font-family='sans-serif' font-size='9.5' text-anchor='end'>300</text><line x1='35' y1='136' x2='375' y2='136' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='30' y='139.0' fill='#94A3B8' font-family='sans-serif' font-size='9.5' text-anchor='end'>600</text><line x1='35' y1='99' x2='375' y2='99' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='30' y='102.0' fill='#94A3B8' font-family='sans-serif' font-size='9.5' text-anchor='end'>900</text><line x1='35' y1='62' x2='375' y2='62' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='30' y='65.0' fill='#94A3B8' font-family='sans-serif' font-size='9.5' text-anchor='end'>1200</text><line x1='35' y1='25' x2='375' y2='25' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='30' y='28.0' fill='#94A3B8' font-family='sans-serif' font-size='9.5' text-anchor='end'>1500</text><line x1='27' y1='210.0' x2='386' y2='210.0' stroke='#94A3B8' stroke-width='1.5' marker-end='url(#c-arrow-4)'/><text x='392' y='214' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold'>x</text><line x1='35.0' y1='218' x2='35.0' y2='14' stroke='#94A3B8' stroke-width='1.5' marker-end='url(#c-arrow-4)'/><text x='25' y='15' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold'>y</text><line x1='261.7' y1='210.0' x2='261.7' y2='86.7' stroke='#64748B' stroke-dasharray='4 4' stroke-width='1.1'/><line x1='35.0' y1='86.7' x2='261.7' y2='86.7' stroke='#64748B' stroke-dasharray='4 4' stroke-width='1.1'/><line x1='35.0' y1='160.7' x2='375.0' y2='49.7' stroke='#38BDF8' stroke-width='2.2'/><text x='372' y='66' fill='#38BDF8' font-family='sans-serif' font-size='10.5' font-weight='bold' text-anchor='end'>Skema A: C_A(x) = 400 + 1,5x</text><line x1='35.0' y1='210.0' x2='375.0' y2='25.0' stroke='#FBBF24' stroke-width='2.2'/><text x='372' y='34' fill='#FBBF24' font-family='sans-serif' font-size='10.5' font-weight='bold' text-anchor='end'>Skema B: C_B(x) = 2,5x</text><circle cx='35.0' cy='160.7' r='4' fill='#38BDF8' stroke='#0B1120' stroke-width='1.5'/><text x='42' y='155' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold'>(0, 400)</text><circle cx='261.7' cy='86.7' r='4.5' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='254' y='78' fill='#FBBF24' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='end'>Titik Impas (400 kWh; Rp1.000 rb)</text></svg>",
+        "caption": "Perbandingan fungsi biaya listrik Skema A dan Skema B dalam satuan ribu rupiah terhadap pemakaian x (kWh) dengan titik impas pada (400, 1.000)."
+      }
+    }
+  ],
+  "zona_3_uji_pemahaman": [
+    {
+      "nomor_soal": 1,
+      "menguji_variasi_ke": [
+        3
+      ],
+      "tipe_soal_utbk": "Standard MC (5 Opsi)",
+      "pertanyaan_markdown": "Pengelola menggunakan seluruh kawat pagar sepanjang $60\\text{ meter}$ (poin 3 stimulus utama) untuk memagari area kebun bibit persegi panjang yang salah satu sisinya menempel tembok kawasan (tidak dipagari). Kali ini, kebun dibagi menjadi **dua petak berdampingan** dengan menambahkan satu sekat kawat lurus yang tegak lurus terhadap tembok. Luas maksimal total kedua petak kebun tersebut adalah ....",
+      "opsi_jawaban": [
+        "A. $225\\text{ m}^2$",
+        "B. $300\\text{ m}^2$",
+        "C. $337,5\\text{ m}^2$",
+        "D. $400\\text{ m}^2$",
+        "E. $450\\text{ m}^2$"
+      ],
+      "kunci_jawaban": "B",
+      "bedah_cepat_markdown": "Karena ada satu sekat tambahan di tengah, sekarang ada $3$ ruas kawat tegak lurus tembok ($x$) dan $1$ ruas sejajar tembok ($p$). Persamaan kawatnya: $3x + p = 60 \\implies p = 60 - 3x$.\n\nRumus luasnya menjadi $L(x) = x(60 - 3x) = 60x - 3x^2$. Nilai maksimal tercapai saat $x_p = -\\frac{60}{2(-3)} = 10\\text{ meter}$, sehingga $p = 60 - 3(10) = 30\\text{ meter}$. Luas maksimalnya $L = 10 \\times 30 = 300\\text{ m}^2$.\n\n**Trik cepat:** Bagi dua total kawat ($30\\text{ m}$ untuk $p$, dan $30\\text{ m}$ dibagi $3$ ruas untuk $x = 10\\text{ m}$). Opsi E salah karena lupa menghitung kawat sekat tengah.",
+      "visual": {
+        "tipe": "svg",
+        "kode": "<svg viewBox='0 0 380 230' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><defs><marker id='c-arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#94A3B8'/></marker><marker id='trans-arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#FBBF24'/></marker></defs><text x='190' y='17' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Sketsa Denah Kebun Bersekat (Total Kawat = 60 m)</text><line x1='43.0' y1='25' x2='43.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='59.0' y1='25' x2='59.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='75.0' y1='25' x2='75.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='91.0' y1='25' x2='91.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='107.0' y1='25' x2='107.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='123.0' y1='25' x2='123.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='139.0' y1='25' x2='139.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='155.0' y1='25' x2='155.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='171.0' y1='25' x2='171.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='187.0' y1='25' x2='187.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='203.0' y1='25' x2='203.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='219.0' y1='25' x2='219.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='235.0' y1='25' x2='235.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='251.0' y1='25' x2='251.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='267.0' y1='25' x2='267.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='283.0' y1='25' x2='283.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='299.0' y1='25' x2='299.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='315.0' y1='25' x2='315.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='331.0' y1='25' x2='331.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='347.0' y1='25' x2='347.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='193.5' x2='355' y2='193.5' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='180.6' x2='355' y2='180.6' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='167.6' x2='355' y2='167.6' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='154.6' x2='355' y2='154.6' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='141.7' x2='355' y2='141.7' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='128.7' x2='355' y2='128.7' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='115.7' x2='355' y2='115.7' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='102.8' x2='355' y2='102.8' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='89.8' x2='355' y2='89.8' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='76.9' x2='355' y2='76.9' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='63.9' x2='355' y2='63.9' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='50.9' x2='355' y2='50.9' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='38.0' x2='355' y2='38.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='25.0' x2='355' y2='25.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='27' y1='167.6' x2='367' y2='167.6' stroke='#94A3B8' stroke-width='1.5' marker-end='url(#c-arrow)'/><text x='373' y='171.6' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold'>x</text><line x1='75.0' y1='208' x2='75.0' y2='13' stroke='#94A3B8' stroke-width='1.5' marker-end='url(#c-arrow)'/><text x='67.0' y='11' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold'>y</text><text x='43.0' y='181.6' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>-4</text><text x='59.0' y='181.6' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>-2</text><text x='91.0' y='181.6' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>2</text><text x='107.0' y='181.6' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>4</text><text x='123.0' y='181.6' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>6</text><text x='139.0' y='181.6' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>8</text><text x='155.0' y='181.6' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>10</text><text x='171.0' y='181.6' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>12</text><text x='187.0' y='181.6' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>14</text><text x='203.0' y='181.6' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>16</text><text x='219.0' y='181.6' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>18</text><text x='235.0' y='181.6' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>20</text><text x='251.0' y='181.6' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>22</text><text x='267.0' y='181.6' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>24</text><text x='283.0' y='181.6' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>26</text><text x='299.0' y='181.6' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>28</text><text x='315.0' y='181.6' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>30</text><text x='331.0' y='181.6' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>32</text><text x='347.0' y='181.6' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>34</text><text x='70.0' y='196.5' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>-4</text><text x='70.0' y='183.6' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>-2</text><text x='70.0' y='157.6' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>2</text><text x='70.0' y='144.7' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>4</text><text x='70.0' y='131.7' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>6</text><text x='70.0' y='118.7' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>8</text><text x='70.0' y='105.8' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>10</text><text x='70.0' y='92.8' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>12</text><text x='70.0' y='79.9' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>14</text><text x='70.0' y='66.9' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>16</text><text x='70.0' y='53.9' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>18</text><text x='70.0' y='41.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>20</text><text x='70.0' y='28.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>22</text><polygon points='75.0,167.6 195.0,167.6 195.0,70.4 75.0,70.4' fill='#38BDF8' fill-opacity='0.25' stroke='#38BDF8' stroke-width='2' /><circle cx='75.0' cy='167.6' r='3' fill='#38BDF8'/><circle cx='195.0' cy='167.6' r='3' fill='#38BDF8'/><circle cx='195.0' cy='70.4' r='3' fill='#38BDF8'/><circle cx='75.0' cy='70.4' r='3' fill='#38BDF8'/><polygon points='195.0,167.6 315.0,167.6 315.0,70.4 195.0,70.4' fill='#38BDF8' fill-opacity='0.25' stroke='#38BDF8' stroke-width='2' /><circle cx='195.0' cy='167.6' r='3' fill='#38BDF8'/><circle cx='315.0' cy='167.6' r='3' fill='#38BDF8'/><circle cx='315.0' cy='70.4' r='3' fill='#38BDF8'/><circle cx='195.0' cy='70.4' r='3' fill='#38BDF8'/><line x1='35.0' y1='70.4' x2='355.0' y2='70.4' stroke='#F87171' stroke-width='2' /><text x='347.0' y='64.4' fill='#F87171' font-family='sans-serif' font-size='11' font-weight='bold'>Sisi Tembok Kawasan</text><circle cx='75.0' cy='119.0' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='81.0' y='113.0' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold'>x</text><circle cx='195.0' cy='119.0' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='201.0' y='113.0' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold'>Sekat (x)</text><circle cx='315.0' cy='119.0' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='321.0' y='113.0' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold'>x</text><circle cx='195.0' cy='167.6' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='201.0' y='161.6' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold'>p = 60 - 3x</text></svg>",
+        "caption": "Ilustrasi denah awal kebun persegi panjang yang menempel tembok dengan satu sekat kawat tambahan tegak lurus tembok (panjang kawat total 60 m)."
+      }
+    },
+    {
+      "nomor_soal": 2,
+      "menguji_variasi_ke": [
+        5
+      ],
+      "tipe_soal_utbk": "Kuantitas P vs Q",
+      "pertanyaan_markdown": "Merujuk data operasional pada poin 5 stimulus utama, diketahui Skema Listrik A mematok biaya tetap $\\text{Rp}400.000,00$ ditambah $\\text{Rp}1.500,00/\\text{kWh}$, sedangkan mesin pompa mengalami penyusutan tetap sebesar $\\text{Rp}1.500.000,00$ per tahun. Perhatikan dua kuantitas berikut:\n- **Kuantitas $P$**: Total biaya listrik bulanan menggunakan Skema A pada pemakaian $600\\text{ kWh}$.\n- **Kuantitas $Q$**: Total akumulasi penyusutan nilai mesin pompa selama $10\\text{ bulan}$ pertama pemakaian.\n\nHubungan yang tepat antara kuantitas $P$ dan $Q$ adalah ....",
+      "opsi_jawaban": [
+        "A. Kuantitas $P$ lebih besar daripada $Q$",
+        "B. Kuantitas $Q$ lebih besar daripada $P$",
+        "C. Kuantitas $P$ sama dengan $Q$",
+        "D. Informasi yang diberikan tidak cukup untuk menentukan hubungan $P$ dan $Q$"
+      ],
+      "kunci_jawaban": "A",
+      "bedah_cepat_markdown": "Hitung dulu kuantitas $P$ dengan memasukkan $x = 600$ ke tarif Skema A: $P = 400.000 + 1.500(600) = 400.000 + 900.000 = \\text{Rp}1.300.000,00$.\n\nSelanjutnya, ubah penyusutan tahunan ke bulanan untuk menghitung $Q$: $\\frac{1.500.000}{12} = \\text{Rp}125.000,00$ per bulan. Selama $10\\text{ bulan}$, penyusutannya adalah $Q = 10 \\times 125.000 = \\text{Rp}1.250.000,00$.\n\nKarena $1.300.000 > 1.250.000$, jelas bahwa $P > Q$ (Opsi A). Jebakan di soal ini adalah lupa mengubah laju penyusutan dari per tahun menjadi per bulan.",
+      "visual": null
+    },
+    {
+      "nomor_soal": 3,
+      "menguji_variasi_ke": [
+        1,
+        4
+      ],
+      "tipe_soal_utbk": "Isian Singkat",
+      "pertanyaan_markdown": "Diketahui fungsi permintaan madu hutan $Q_d = 120 - 2P$ dan penawaran $Q_s = 3P - 30$ (poin 4 stimulus utama). Misalkan nilai $P$ pada titik keseimbangan pasar tersebut dibagi $10$, lalu hasilnya digunakan sebagai jarak mendatar $x$ (dalam meter) dari nosel air mancur (poin 1 stimulus utama: nosel di $(0,0)$, puncak di $(4; 3,2)$, jatuh di $(8,0)$). Ketinggian pancuran air mancur tepat pada jarak tersebut adalah ... meter. *(Tuliskan jawaban dalam bentuk bilangan bulat saja)*",
+      "opsi_jawaban": [],
+      "kunci_jawaban": "3",
+      "bedah_cepat_markdown": "Langkah pertama, cari dulu nilai $P$ keseimbangan pasar madu dengan menyamakan $Q_d = Q_s$: $120 - 2P = 3P - 30 \\implies 5P = 150 \\implies P = 30$. Maka jarak mendatar yang diminta adalah $x = \\frac{30}{10} = 3\\text{ meter}$.\n\nLangkah kedua, susun rumus parabola air mancur dari puncak $(4; 3,2)$ dan titik $(0,0)$: $y = a(x - 4)^2 + 3,2 \\implies 0 = 16a + 3,2 \\implies a = -0,2$. Masukkan $x = 3$ ke persamaan $y = -0,2(x - 4)^2 + 3,2$, hasilnya $y = -0,2(3 - 4)^2 + 3,2 = -0,2 + 3,2 = 3\\text{ meter}$.",
+      "visual": null
+    }
+  ]
+}
