@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Penulisan Kata Serapan dan Kata Baku — Preview UTBK</title>
+  <style>
+  :root {
+    --font-scale: 1;
+    --bg: #0B1120;
+    --surface: #111827;
+    --surface-2: #0F172A;
+    --border: #1E293B;
+    --border-strong: #334155;
+    --text: #E2E8F0;
+    --text-muted: #94A3B8;
+    --text-strong: #F8FAFC;
+    --accent: #38BDF8;
+    --accent-soft: #7DD3FC;
+    --ok: #22C55E;
+    --ok-text: #4ADE80;
+    --warn-text: #FCD34D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 12px 10px 48px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .container {
+    width: 100%;
+    max-width: 460px;
+    min-width: 300px;
+    margin: 0 auto;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(11, 17, 32, 0.94);
+    backdrop-filter: blur(8px);
+    padding: 8px 2px;
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .font-ctrl {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 2px 4px;
+  }
+  .font-ctrl button {
+    background: transparent;
+    border: none;
+    color: var(--text-strong);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .font-ctrl button:hover { background: #1E293B; }
+  .font-ctrl .font-pct {
+    font-size: 11px;
+    color: var(--accent-soft);
+    min-width: 34px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Seluruh teks isi materi diskalakan via --font-scale */
+  #content-root {
+    font-size: calc(15px * var(--font-scale));
+    line-height: 1.6;
+  }
+  #content-root h1 {
+    margin: 0 0 8px;
+    font-size: 1.32em;
+    line-height: 1.3;
+    color: var(--text-strong);
+  }
+  #content-root h2 {
+    margin: 0 0 8px;
+    font-size: 1.04em;
+    color: var(--accent-soft);
+  }
+  #content-root h3 {
+    margin: 12px 0 6px;
+    font-size: 0.96em;
+    color: var(--text-strong);
+  }
+  #content-root p { margin: 0 0 8px; font-size: 1em; }
+  #content-root p:last-child { margin-bottom: 0; }
+  #content-root ul, #content-root ol { margin: 6px 0 10px 18px; padding: 0; font-size: 1em; }
+  #content-root li { margin-bottom: 5px; }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    color: var(--accent-soft);
+    font-size: 0.74em;
+    font-weight: 600;
+  }
+  .badge-freq {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: var(--warn-text);
+    font-size: 0.75em;
+    font-weight: 600;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .card-soft {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 11px 12px;
+    margin-top: 10px;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88em;
+    background: #1E293B;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #FDE68A;
+  }
+  pre {
+    background: #020617;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    font-size: 0.82em;
+    line-height: 1.5;
+  }
+  .svg-wrap {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px;
+    margin: 10px 0;
+    overflow-x: auto;
+    text-align: center;
+  }
+  .svg-wrap svg {
+    max-width: 100%;
+    height: auto;
+    display: inline-block;
+  }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85em;
+    line-height: 1.42;
+  }
+  th, td {
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    padding: 8px 7px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th:last-child, td:last-child { border-right: none; }
+  tr:last-child td { border-bottom: none; }
+  th {
+    background: #1E293B;
+    color: var(--text-strong);
+    font-weight: 700;
+    font-size: 0.92em;
+  }
+  .cell-top {
+    font-weight: 700;
+    color: var(--text-strong);
+    margin-bottom: 3px;
+  }
+  .cell-sub {
+    color: var(--text-muted);
+    font-size: 0.93em;
+  }
+  .cell-err-top {
+    font-weight: 600;
+    color: #FCA5A5;
+    margin-bottom: 3px;
+  }
+  .cell-simbol {
+    display: inline-block;
+    margin-left: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88em;
+    color: var(--accent-soft);
+    background: #1E293B;
+    padding: 0 5px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  /* Navigasi variasi 2 baris ringkas */
+  .var-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 10px 0 12px;
+  }
+  .var-nav-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+  .var-nav-label {
+    font-size: 0.74em;
+    font-weight: 700;
+    color: var(--text-muted);
+    white-space: nowrap;
+    min-width: 96px;
+    flex-shrink: 0;
+  }
+  .var-pills {
+    display: flex;
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+  .var-nav-single {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+  .var-nav-single .var-pills {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .var-pill {
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-size: 0.78em;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    min-width: 34px;
+    text-align: center;
+  }
+  .var-pill.active {
+    background: #0284C7;
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+  .var-panel { display: none; }
+  .var-panel.active { display: block; }
+  .opsi-item {
+    display: flex;
+    gap: 8px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 0.94em;
+  }
+  .opsi-item.benar {
+    border-color: var(--ok);
+    background: rgba(20, 83, 45, 0.35);
+  }
+  .opsi-label {
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 18px;
+  }
+  .opsi-item.benar .opsi-label { color: var(--ok-text); }
+  .btn-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    margin-top: 8px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: #1E293B;
+    color: var(--accent-soft);
+    font-size: 0.88em;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-toggle:hover { border-color: var(--accent); }
+  .reveal-box {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-strong);
+  }
+  .reveal-box.open { display: block; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+  .index-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+  }
+  .index-link:hover { border-color: var(--accent); }
+  .index-title { font-weight: 600; color: var(--text-strong); margin-bottom: 2px; font-size: 0.96em; }
+  .index-meta { font-size: 0.78em; color: var(--text-muted); }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+  .filter-chip {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.76em;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-chip.active {
+    background: #0284C7;
+    border-color: var(--accent);
+    color: #fff;
+  }
+  /* Laci referensi detail_materi_lengkap (TABEL_LACI) */
+  details.drawer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  details.drawer-card > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 13px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.96em;
+    color: var(--accent-soft);
+    background: var(--surface);
+  }
+  details.drawer-card > summary::-webkit-details-marker { display: none; }
+  details.drawer-card > summary::after {
+    content: "▸";
+    color: var(--accent);
+    font-size: 1em;
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+  }
+  details.drawer-card[open] > summary::after { transform: rotate(90deg); }
+  .drawer-body {
+    padding: 0 12px 12px;
+    border-top: 1px solid var(--border);
+  }
+  details.drawer-group {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    margin-top: 10px;
+    overflow: hidden;
+  }
+  details.drawer-group > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 9px 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.89em;
+    color: var(--text-strong);
+  }
+  details.drawer-group > summary::-webkit-details-marker { display: none; }
+  details.drawer-group > summary::after {
+    content: "+";
+    color: var(--accent-soft);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  details.drawer-group[open] > summary::after { content: "−"; }
+  .drawer-group-body {
+    padding: 0 10px 10px;
+    border-top: 1px solid var(--border);
+  }
+  .drawer-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 10px;
+    margin-top: 8px;
+    font-size: 0.88em;
+    line-height: 1.48;
+  }
+  .drawer-item-title {
+    font-weight: 700;
+    color: var(--text-strong);
+    margin-bottom: 4px;
+  }
+  .drawer-field {
+    margin-top: 5px;
+    color: var(--text);
+  }
+  .drawer-field-label {
+    font-size: 0.82em;
+    font-weight: 700;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 1px;
+  }
+  .drawer-field-trap .drawer-field-label { color: #FCA5A5; }
+  /* Kotak bacaan stimulus_utama_bersama (ramah HP 360px) */
+  .passage-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 12px 13px;
+    max-height: 360px;
+    overflow-y: auto;
+    font-size: 0.94em;
+    line-height: 1.65;
+    -webkit-overflow-scrolling: touch;
+  }
+  .passage-hint {
+    font-size: 0.74em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  /* Format Isian Singkat di Zona 3 */
+  .short-answer-box {
+    background: var(--surface-2);
+    border: 1px dashed var(--border-strong);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 8px 0 6px;
+  }
+  .short-answer-label {
+    font-size: 0.76em;
+    font-weight: 700;
+    color: var(--accent-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  .short-answer-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    color: var(--text-strong);
+    padding: 8px 10px;
+    font-size: 0.92em;
+    font-family: inherit;
+  }
+  .short-answer-input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .soal-meta-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    font-size: 0.72em;
+    font-weight: 600;
+    vertical-align: middle;
+  }
+  .footer {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 11px;
+    color: #64748B;
+  }
+</style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+
+</head>
+<body>
+  <main class="container">
+    <div class="topbar">
+      <a href="index.html">&larr; Daftar</a>
+      <div class="font-ctrl" aria-label="Ukuran teks"><button type="button" id="font-dec">A-</button><span class="font-pct" id="font-pct">100%</span><button type="button" id="font-reset">100%</button><button type="button" id="font-inc">A+</button></div>
+    </div>
+    <div id="content-root">
+      <div class="card"><div class="meta-row"><span class="badge">Subtes 3: Pemahaman Bacaan dan Menulis (PBM)</span><span class="badge">INTI</span><span class="badge-freq">🔥 Frekuensi UTBK: Sangat Tinggi</span></div><h1>Penulisan Kata Serapan dan Kata Baku</h1><div class="cell-sub">Bab 1: Ejaan (EYD V)</div></div>
+<div class="card"><h2>Pemantik Cepat</h2><p>Dalam rapat evaluasi proyek, manajer meminta tim <em>meminimalisir resiko</em> yang <em>mempengaruhi</em> jadwal rilis. Perbaikan frasa bercetak miring yang seluruhnya baku sesuai KBBI VI adalah ....</p><div style="margin-top:8px;"><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item"><div>meminimalisir risiko; memengaruhi</div></div><div class="opsi-item benar"><div>meminimalkan risiko; memengaruhi</div></div><div class="opsi-item"><div>meminimalkan resiko; mempengaruhi</div></div><p>Akhiran Belanda <em>-ir</em> diserap menjadi <em>-kan</em> (<em>meminimalkan</em>), huruf <em>i</em> pada <em>risiko</em> dipertahankan, dan konsonan tunggal <em>p</em> pada <em>pengaruh</em> luluh saat bertemu <em>me-</em> (<em>memengaruhi</em>).</p></div></div></div>
+<div class="card"><h2>Gambaran Garis Besar</h2><div class="table-wrap"><table><thead><tr><th>Prinsip Uji &amp; Contoh Baku</th><th>Cara Cek Cepat</th><th>Aturan Salah &amp; Contoh Jebakan</th></tr></thead><tbody><tr><td><div class="cell-top"></div></td><td></td><td><div class="cell-err-top"></div></td></tr><tr><td><div class="cell-top"></div></td><td></td><td><div class="cell-err-top"></div></td></tr><tr><td><div class="cell-top"></div></td><td></td><td><div class="cell-err-top"></div></td></tr><tr><td><div class="cell-top"></div></td><td></td><td><div class="cell-err-top"></div></td></tr><tr><td><div class="cell-top"></div></td><td></td><td><div class="cell-err-top"></div></td></tr></tbody></table></div></div>
+<details class="drawer-card"><summary>Katalog Lengkap Kaidah Kata Serapan, Kata Baku, dan Peluluhan K-T-S-P (EYD V)</summary><div class="drawer-body"><div class="cell-sub" style="margin-top:8px;">Referensi lengkap aturan vokal-konsonan serapan, akhiran asing, peluluhan K-T-S-P beserta pengecualiannya, dan istilah bidang ilmu.</div><details class="drawer-group"><summary>1. Penyesuaian Vokal &amp; Konsonan (Jebakan Fonologis)</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Menjaga huruf vokal dan konsonan asli serapan dari geseran bunyi lisan.</div><div class="drawer-item"><div class="drawer-item-title">Menjaga Vokal /i/ dan /a/ Asli</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Huruf vokal bahasa asal dipertahankan utuh meski pelafalan sehari-hari sering bergeser ke <em>e</em> atau <em>o</em>.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Keputusan investasi itu memiliki <strong>risiko</strong> besar sehingga <strong>hakikat</strong> laporan keuangan wajib dipahami sebelum memberi <strong>nasihat</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Tidak baku: <em>resiko</em>, <em>hakekat</em>, <em>nasehat</em>, <em>sistim</em> (baku: <em>sistem</em>), <em>apotik</em> (baku: <em>apotek</em>).</div></div><div class="drawer-item"><div class="drawer-item-title">Menulis Vokal Tanpa Sisipan /w/ atau /h/</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Vokal tunggal dan gugus <em>ui</em> atau <em>ua</em> ditulis tanpa menyisipkan konsonan <em>w</em> atau mengubah <em>a</em> menjadi <em>e</em>.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Peserta <strong>praktik</strong> laboratorium wajib menyerahkan <strong>kuitansi</strong> pembayaran yang bukan <strong>sekadar</strong> catatan sementara.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Tidak baku: <em>praktek</em>, <em>kwitansi</em>, <em>sekedar</em>, <em>kwalitas</em> (baku: <em>kualitas</em>), <em>kaedah</em> (baku: <em>kaidah</em>).</div></div><div class="drawer-item"><div class="drawer-item-title">Menjaga Vokal Rangkap /ie/ dan Konsonan Akhir</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Vokal rangkap <em>ie</em> serta gugus konsonan akhir <em>ks</em> dipertahankan sesuai ejaan asalnya.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Pembaruan <strong>hierarki</strong> organisasi membantu jenjang <strong>karier</strong> pegawai agar sistem kerja tidak terlalu <strong>kompleks</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Tidak baku: <em>hirarki</em>, <em>karir</em>, <em>komplek</em>, serta <em>standarisasi</em> (baku: <em>standardisasi</em> dari <em>standard</em>).</div></div><div class="drawer-item"><div class="drawer-item-title">Konsistensi Konsonan Serapan /f/, /z/, dan /s/</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Konsonan serapan <em>f</em>, <em>z</em>, dan <em>s</em> dipertahankan kecuali pada serapan lama yang sudah mapan di KBBI VI.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Dokter menetapkan <strong>diagnosis</strong> awal berdasarkan <strong>asas</strong> kehati-hatian setelah memperoleh <strong>izin</strong> tindakan medis.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Tidak baku: <em>diagnosa</em>, <em>azas</em>, <em>ijin</em>. Pengecualian serapan lama: <em>napas</em> (bukan <em>nafas</em>) dan <em>paham</em> (bukan <em>faham</em>).</div></div></div></details><details class="drawer-group"><summary>2. Kaidah Penyerapan Akhiran Asing (EYD V)</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Pola baku perubahan akhiran serapan bahasa Inggris dan Belanda.</div><div class="drawer-item"><div class="drawer-item-title">Akhiran -ic → -ik dan -ical → -is</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Akhiran <em>-ic</em> menjadi <em>-ik</em>, sedangkan <em>-ical</em> pembentuk kata sifat menjadi <em>-is</em> tanpa mengubah huruf sebelumnya.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Kajian <strong>teoretis</strong> yang <strong>logis</strong> diperlukan untuk membenahi jalur <strong>logistik</strong> di wilayah kepulauan.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Tidak baku: <em>teoritis</em>, <em>logistis</em>, <em>sistimatis</em> (baku: <em>sistematis</em>), <em>analisa</em> (baku: <em>analisis</em>), <em>hipotesa</em> (baku: <em>hipotesis</em>).</div></div><div class="drawer-item"><div class="drawer-item-title">Akhiran -ity → -itas dan -ive → -if</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Kata sifat berakhiran <em>-ive</em> diserap menjadi <em>-if</em> (pakai <em>f</em>), sedangkan kata benda <em>-ity</em> menjadi <em>-itas</em> (pakai <em>v</em>).</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Tim yang <strong>produktif</strong> dan <strong>objektif</strong> mampu menjaga <strong>produktivitas</strong> serta <strong>aktivitas</strong> riset secara konsisten.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Tidak baku: <em>produktifitas</em>, <em>aktifitas</em>, <em>efektifitas</em>, <em>kreatifitas</em>, <em>obyektif</em>, <em>subyektif</em>.</div></div><div class="drawer-item"><div class="drawer-item-title">Akhiran -ization → -isasi dan Pengganti -ir</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Akhiran <em>-ization</em> diserap utuh menjadi <em>-isasi</em>, sedangkan akhiran Belanda <em>-ir</em> diganti menjadi <em>-kan</em> atau <em>-isasi</em>.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Langkah <strong>modernisasi</strong> gudang bertujuan <strong>meminimalkan</strong> kerusakan barang dan <strong>melegalisasi</strong> standar mutu baru.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Tidak baku: <em>meminimalisir</em>, <em>melegalisir</em>, <em>mendramatisir</em> (baku: <em>mendramatisasi</em>), <em>swastanisasi</em> (baku: <em>penswastaan</em>).</div></div></div></details><details class="drawer-group"><summary>3. Kaidah Peluluhan K-T-S-P &amp; Pengecualiannya</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Aturan lengkap peluluhan huruf awal kata dasar saat bertemu awalan me- dan pe-.</div><div class="drawer-item"><div class="drawer-item-title">Peluluhan Konsonan Tunggal K, T, S, P (+ Vokal)</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Huruf awal <em>k, t, s, p</em> yang diikuti langsung oleh vokal wajib luluh saat diberi awalan <em>me-</em> atau <em>pe-</em>.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Kebijakan baru itu <strong>memengaruhi</strong> minat publik, <strong>mengonsumsi</strong> anggaran besar, dan <strong>menyukseskan</strong> target daerah.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Tidak baku: <em>mempengaruhi</em>, <em>mengkonsumsi</em>, <em>mensukseskan</em>, <em>menterjemahkan</em> (baku: <em>menerjemahkan</em>), <em>mempesona</em> (baku: <em>memesona</em>), <em>mengkoordinasikan</em> (baku: <em>mengoordinasikan</em>).</div></div><div class="drawer-item"><div class="drawer-item-title">Klaster Konsonan K-T-S-P Tidak Luluh</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Huruf awal <em>k, t, s, p</em> yang diikuti konsonan kedua (gugus konsonan) tidak luluh saat bertemu <em>me-</em>.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Pabrik lokal mulai <strong>memproduksi</strong> komponen baterai, <strong>mengkritik</strong> tarif impor, dan <strong>menstabilkan</strong> pasokan pasar.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Tidak baku: <em>memroduksi</em>, <em>mengritik</em>, <em>menyetabilkan</em>, <em>memroses</em> (baku: <em>memproses</em>), <em>meneransfer</em> (baku: <em>mentransfer</em>).</div></div><div class="drawer-item"><div class="drawer-item-title">Pengecualian Khusus: Pembeda Makna, Awalan memper-, dan 1 Suku Kata</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Beberapa bentuk tidak meluluh demi menjaga makna (<em>mengkaji</em> vs. <em>mengaji</em>), struktur <em>memper-</em> (<em>memperhatikan</em>), kata <em>punya</em> (<em>mempunyai</em>), dan kata 1 suku kata (<em>menge-</em>).</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Peneliti <strong>mengkaji</strong> ulang data lama sambil <strong>memperhatikan</strong> masukan warga dan <strong>mengecek</strong> keakuratan instrumen.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Tidak baku: <em>memerhatikan</em> (kata dasar <em>hati</em> + <em>memper-</em>), <em>memertahankan</em> (baku: <em>mempertahankan</em>), <em>mencek</em> (baku: <em>mengecek</em>), <em>mentik</em> (baku: <em>mengetik</em>).</div></div><div class="drawer-item"><div class="drawer-item-title">Kata Dasar Vokal &amp; Pasangan Mirip</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Kata dasar berawalan vokal mendapat <em>meng-</em> (bukan <em>me-</em> + <em>r</em>), sedangkan <em>pe-</em> pada <em>rajin</em> menjadi <em>perajin</em>.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Inovasi digital telah <strong>mengubah</strong> pola belanja sehingga para <strong>perajin</strong> lokal perlu <strong>mencontek</strong> strategi pemasaran modern.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Tidak baku: <em>merubah</em> (bermakna menjadi rubah), <em>perobahan</em> (baku: <em>perubahan</em>), <em>pengrajin</em> (baku: <em>perajin</em>), <em>menyontek</em> (baku: <em>mencontek</em>).</div></div></div></details><details class="drawer-group"><summary>4. Ejaan Serapan Bidang Sains, Ekonomi, dan Teknologi</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Penyesuaian gugus huruf asing pada istilah keilmuan sesuai KBBI VI.</div><div class="drawer-item"><div class="drawer-item-title">Istilah Sains (ph → f, ch → k, th → t)</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Gabungan konsonan asing disederhanakan tanpa menyisakan huruf <em>h</em> atau mengubah akhiran <em>-is</em> menjadi <em>-a</em>.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Reaksi <strong>fotosintesis</strong> melibatkan <strong>klorofil</strong> dan gas karbon dioksida di lapisan <strong>atmosfer</strong> bumi.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Tidak baku: <em>photosintesis</em>, <em>khlorofil</em>, <em>atmosfir</em>, <em>metoda</em> (baku: <em>metode</em>), <em>sintesa</em> (baku: <em>sintesis</em>).</div></div><div class="drawer-item"><div class="drawer-item-title">Istilah Ekonomi &amp; Keuangan</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Istilah ekonomi serapan ditulis tegak mengikuti kaidah bunyi dan penghilangan konsonan akhir tertentu.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Tim <strong>manajemen</strong> mencatat transaksi <strong>debit</strong> secara rinci guna menekan <strong>utang</strong> dan menjaga neraca <strong>ekspor</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Tidak baku: <em>managemen</em>, <em>debet</em>, <em>hutang</em>, <em>eksport</em>, <em>import</em> (baku: <em>impor</em>), <em>akountan</em> (baku: <em>akuntan</em>).</div></div><div class="drawer-item"><div class="drawer-item-title">Istilah Teknologi &amp; Digital</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Istilah teknologi membuang <em>h</em> setelah <em>k</em>, mengubah <em>qu</em> menjadi <em>ku</em>, dan memakai padanan serapan baku.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Pengembangan <strong>teknologi</strong> radar menuntut <strong>sinkronisasi</strong> <strong>frekuensi</strong> tinggi demi keamanan ruang <strong>siber</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Tidak baku: <em>tekhnologi</em>, <em>singkronisasi</em>, <em>frekwensi</em>, <em>batere</em> (baku: <em>baterai</em>), serta menulis <em>cyber</em> tegak tanpa miring.</div></div></div></details></div></details>
+<div class="card"><h2>Yang Sering Bikin Terkecoh</h2><ul><li>Terkecoh kata yang terdengar wajar di percakapan, seperti <em>teoritis</em> (baku: <em>teoretis</em>), <em>standarisasi</em> (baku: <em>standardisasi</em>), dan <em>sekedar</em> (baku: <em>sekadar</em>).</li><li>Salah menerapkan K-T-S-P pada kasus tepi: meluluhkan awalan <em>memper-</em> (<em>memerhatikan</em> seharusnya <em>memperhatikan</em>) atau meluluhkan <em>mengkaji</em> (menelaah) menjadi <em>mengaji</em> (membaca Al-Qur&#x27;an).</li><li>Mencampur bentuk baku kata dasar berawalan vokal: menulis <em>merubah</em> (berarti menjadi rubah) padahal bentuk bakunya <em>mengubah</em>.</li></ul></div>
+<div class="card"><h2>Variasi Soal</h2><div class="var-nav"><div class="var-nav-row var-nav-single"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button></div></div></div><div class="var-panel active" id="var-1"><h3>V1. Jebakan Fonologis Vokal dan Konsonan Kata Baku</h3><p>Pada <em>hakekatnya</em>, penyusunan <em>hirarki</em> kerja bertujuan menekan <em>resiko</em> dalam <em>praktek</em> pelayanan publik.</p><div class="opsi-item"><div>nasehat, apotik, kuitansi</div></div><div class="opsi-item"><div>sekedar, kaidah, sistem</div></div><div class="opsi-item"><div>hakikat, karier, kompleks</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-1" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><div class="opsi-item"><div>nasehat, apotik, kuitansi</div></div><div class="opsi-item"><div>sekedar, kaidah, sistem</div></div><div class="opsi-item benar"><div>hakikat, karier, kompleks</div></div><p>Kesalahan paling sering di UTBK berasal dari perubahan 1 huruf vokal atau hilangnya 1 huruf karena kebiasaan pengucapan lisan.</p><p><strong>Pasangan Kontras (Ubah 1 Unsur: Salah → Benar):</strong></p><ul><li><em>hakekatnya</em> → <strong>hakikatnya</strong> (huruf <em>e</em> kembali ke <strong>i</strong>, dari <em>haqīqah</em>)</li><li><em>hirarki</em> → <strong>hierarki</strong> (sisipkan vokal <strong>e</strong> pada gugus <em>ie</em>, dari <em>hierarchy</em>)</li><li><em>resiko</em> → <strong>risiko</strong> (huruf <em>e</em> kembali ke <strong>i</strong>, dari <em>risico</em>)</li><li><em>praktek</em> → <strong>praktik</strong> (huruf <em>e</em> kembali ke <strong>i</strong>, dari <em>practice</em>)</li></ul><p><strong>Cara Cek Cepat:</strong> Saat ragu antara <em>i</em> dan <em>e</em> (<em>risiko/resiko</em>, <em>praktik/praktek</em>, <em>hakikat/hakekat</em>, <em>nasihat/nasehat</em>), cek ejaan bahasa asalnya—umumnya bentuk baku mempertahankan <strong>i</strong> (pengecualian populer: <em>sistem</em> dan <em>apotek</em> justru memakai <strong>e</strong>).</p><div class="card-soft"><p>Fokus pada perubahan 1 huruf di dalam kata dasar akibat geseran pelafalan lisan, belum melibatkan imbuhan atau akhiran serapan.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Penyerapan Akhiran Asing (-ik, -is, -itas, -isasi, -if)</h3><p>Program <em>standarisasi</em> mutu mendorong <em>aktifitas</em> riset yang <em>teoritis</em> agar <em>produktifitas</em> lembaga tetap <em>obyektif</em>.</p><div class="opsi-item"><div>teoretis; efektivitas</div></div><div class="opsi-item"><div>teoritis; efektivitas</div></div><div class="opsi-item"><div>teoretis; efektifitas</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-2" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><div class="opsi-item benar"><div>teoretis; efektivitas</div></div><div class="opsi-item"><div>teoritis; efektivitas</div></div><div class="opsi-item"><div>teoretis; efektifitas</div></div><p>Akhiran asing di EYD V berubah secara konsisten mengikuti kelas kata (sifat vs. benda) dan bentuk kata dasar asalnya.</p><p><strong>Pasangan Kontras (Ubah 1 Unsur: Salah → Benar):</strong></p><ul><li><em>standarisasi</em> → <strong>standardisasi</strong> (kata dasar <em>standard</em> berakhiran <strong>d</strong>, bukan <em>standar</em>)</li><li><em>aktifitas</em> → <strong>aktivitas</strong> (kata benda <em>-itas</em> memakai <strong>v</strong>, sedangkan kata sifat <em>aktif</em> memakai <strong>f</strong>)</li><li><em>teoritis</em> → <strong>teoretis</strong> (huruf <em>i</em> kedua kembali ke <strong>e</strong>, selaras dengan <em>teori</em> + <em>-etis</em>)</li><li><em>produktifitas</em> → <strong>produktivitas</strong> (pola sama dengan <em>efektivitas</em>, <em>kreativitas</em>, <em>sportivitas</em>)</li><li><em>obyektif</em> → <strong>objektif</strong> (gugus <em>j</em> pada <em>objective</em> tidak berubah menjadi <em>y</em>)</li></ul><p><strong>Catatan Akhiran -ir:</strong> Hindari akhiran Belanda <em>-ir</em> pada kata kerja. Ubah <em>meminimalisir</em> → <strong>meminimalkan</strong>, <em>melegalisir</em> → <strong>melegalisasi</strong>, dan <em>menganalisa</em> → <strong>menganalisis</strong>.</p><div class="card-soft"><p>Menguji ketepatan huruf tepat sebelum akhiran asing (<em>v</em> vs. <em>f</em>, <em>d</em> pada <em>standardisasi</em>, <em>e</em> pada <em>teoretis</em>) serta konversi akhiran <em>-ir</em>.</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Peluluhan K-T-S-P dan Pasangan Kata Berimbuhan Mirip</h3><p>Kebijakan baru itu <em>merubah</em> pola belanja, <em>mempengaruhi</em> minat warga, <em>memerhatikan</em> keluhan petani, serta <em>mengritik</em> pihak yang <em>mengkonsumsi</em> subsidi secara tidak tepat.</p><div class="opsi-item"><div>mensukseskan, memproses, memerhatikan</div></div><div class="opsi-item"><div>menyukseskan, memproduksi, mengkaji</div></div><div class="opsi-item"><div>mengkonsumsi, mengritik, memengaruhi</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-3" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><div class="opsi-item"><div>mensukseskan, memproses, memerhatikan</div></div><div class="opsi-item benar"><div>menyukseskan, memproduksi, mengkaji</div></div><div class="opsi-item"><div>mengkonsumsi, mengritik, memengaruhi</div></div><p>Aturan K-T-S-P di UTBK selalu menguji 3 lapis: <strong>konsonan tunggal luluh</strong>, <strong>klaster konsonan tetap</strong>, dan <strong>pengecualian struktur/makna</strong>.</p><p><strong>Pasangan Kontras (Ubah 1 Unsur: Salah → Benar):</strong></p><ul><li><em>merubah</em> → <strong>mengubah</strong> (kata dasar <em>ubah</em> berawalan vokal, bukan <em>rubah</em>)</li><li><em>mempengaruhi</em> → <strong>memengaruhi</strong> (konsonan tunggal <em>p</em> + vokal <em>e</em> wajib luluh)</li><li><em>mengkonsumsi</em> → <strong>mengonsumsi</strong> (konsonan tunggal <em>k</em> + vokal <em>o</em> wajib luluh)</li><li><em>mengritik</em> → <strong>mengkritik</strong> (klaster <em>kr</em> pada <em>kritik</em> tidak boleh luluh)</li><li><em>memerhatikan</em> → <strong>memperhatikan</strong> (dibentuk dari awalan <em>memper-</em> + <em>hati</em>, bukan <em>me-</em> + <em>perhati</em>)</li></ul><p><strong>4 Pengecualian K-T-S-P Wajib Hafal:</strong></p><p>1. <strong>Pembeda makna:</strong> <em>mengkaji</em> (menelaah) ≠ <em>mengaji</em> (membaca Al-Qur&#x27;an).</p><p>2. <strong>Kata 1 suku kata:</strong> memakai <em>menge-</em> → <em>mengecek</em>, <em>mengetik</em>, <em>mengebom</em>.</p><p>3. <strong>Kata punya:</strong> tetap <em>mempunyai</em> (tidak menjadi <em>memunyai</em>).</p><p>4. <strong>Awalan pe- khusus:</strong> <em>perajin</em> (baku, bukan <em>pengrajin</em>).</p><div class="card-soft"><p>Fokus pada interaksi awalan <em>me-</em>, <em>pe-</em>, dan <em>memper-</em> terhadap huruf awal kata dasar (vokal, K-T-S-P tunggal, atau klaster konsonan).</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Koreksi Kata Serapan Sains, Ekonomi, dan Teknologi dalam Wacana</h3><p>Tim <em>managemen</em> memeriksa hasil <em>analisa</em> kadar <em>khlorofil</em> di <em>atmosfir</em> sambil menata <em>frekwensi</em> sensor dan laporan <em>eksport</em>.</p><div class="opsi-item"><div>atmosfir, teknologi, debit</div></div><div class="opsi-item"><div>fotosintesis, singkronisasi, ekspor</div></div><div class="opsi-item"><div>klorofil, manajemen, frekuensi</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-4" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><div class="opsi-item"><div>atmosfir, teknologi, debit</div></div><div class="opsi-item"><div>fotosintesis, singkronisasi, ekspor</div></div><div class="opsi-item benar"><div>klorofil, manajemen, frekuensi</div></div><p>Dalam paragraf ilmiah atau ekonomi UTBK, kata serapan sering diselipkan berdekatan sehingga mata mudah melewatkan 1 huruf yang melenceng.</p><p><strong>Pasangan Kontras (Ubah 1 Unsur: Salah → Benar):</strong></p><ul><li><em>managemen</em> → <strong>manajemen</strong> (bunyi <em>ge</em> diserap menjadi <strong>je</strong>)</li><li><em>analisa</em> → <strong>analisis</strong> (akhiran <em>-is</em> dipertahankan, bukan <em>-a</em>)</li><li><em>khlorofil</em> → <strong>klorofil</strong> (gugus <em>ch</em> menjadi <strong>k</strong> tanpa <em>h</em>, sama dengan <em>teknologi</em> bukan <em>tekhnologi</em>)</li><li><em>atmosfir</em> → <strong>atmosfer</strong> (akhiran <em>-sphere</em> menjadi <strong>-fer</strong>, bukan <em>-fir</em>)</li><li><em>frekwensi</em> → <strong>frekuensi</strong> (gugus <em>qu</em> diserap menjadi <strong>ku</strong>, bukan <em>kw</em>)</li><li><em>eksport</em> → <strong>ekspor</strong> (konsonan akhir <em>t</em> pada <em>-port</em> dilesapkan, sama dengan <em>impor</em>)</li></ul><p><strong>Pola Cepat Wacana:</strong> Pindai istilah bidang ilmu yang mengandung huruf <strong>h</strong> berlebih (<em>tekhnologi</em>, <em>khlorofil</em>), <strong>w</strong> sisipan (<em>frekwensi</em>, <em>kwitansi</em>), <strong>g</strong> sebelum <em>k</em> (<em>singkronisasi</em> → <strong>sinkronisasi</strong>), atau <strong>t</strong> di ujung (<em>eksport</em>, <em>import</em>).</p><div class="card-soft"><p>Menguji pemindaian beberapa kata serapan lintas bidang (sains, ekonomi, teknologi) sekaligus di dalam satu kalimat atau paragraf utuh.</p></div></div></div></div>
+<div class="card"><h2>Ringkasan Kontras Cepat</h2><ul><li><strong>Kontras 1 — Vokal Lisan vs. Ejaan Asal:</strong> <em>resiko / hakekat / praktek / hirarki</em> (Salah) ↔ <strong>risiko / hakikat / praktik / hierarki</strong> (Benar).</li><li><strong>Kontras 2 — Kata Sifat (-if) vs. Kata Benda (-ivitas):</strong> <em>produktifitas / aktifitas / efektifitas</em> (Salah) ↔ <strong>produktivitas / aktivitas / efektivitas</strong> (Benar, tetapi kata sifatnya tetap <strong>produktif / aktif / efektif</strong>).</li><li><strong>Kontras 3 — K-T-S-P Tunggal vs. Klaster Konsonan:</strong> <em>mempengaruhi / mengkonsumsi / mengritik / memroduksi</em> (Salah) ↔ <strong>memengaruhi / mengonsumsi / mengkritik / memproduksi</strong> (Benar).</li></ul></div>
+<h3>Uji Pemahaman (3 Soal)</h3><div class="card"><h3>Soal 1</h3><p>Perhatikan kalimat berikut!</p><p>&gt; Dalam rapat evaluasi, Raka menegaskan bahwa (1) <em>hakekat</em> peningkatan (2) <em>produktifitas</em> layanan bukan sekadar (3) <em>standarisasi</em> prosedur, melainkan juga pengelolaan krisis secara (4) <em>teoretis</em> demi menekan (5) <em>resiko</em> kerugian.</p><p>Kata bernomor yang penulisannya <strong>sudah baku</strong> sesuai EYD V dan KBBI VI adalah ....</p><div class="opsi-item"><div>A. (1) <em>hakekat</em></div></div><div class="opsi-item"><div>B. (2) <em>produktifitas</em></div></div><div class="opsi-item"><div>C. (3) <em>standarisasi</em></div></div><div class="opsi-item"><div>D. (4) <em>teoretis</em></div></div><div class="opsi-item"><div>E. (5) <em>resiko</em></div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: D</strong></p><p><strong>Jawaban: D</strong></p><p>Kata <strong>teoretis</strong> (4) merupakan bentuk baku di KBBI VI karena mempertahankan huruf <em>e</em> dari penyerapan akhiran <em>-ical</em> (bukan <em>teoritis</em>).</p><p><strong>Bedah 4 Pengecoh:</strong></p><ul><li><strong>A salah:</strong> <em>hakekat</em> tidak baku; bentuk bakunya <strong>hakikat</strong> (mempertahankan vokal <em>i</em>).</li><li><strong>B salah:</strong> <em>produktifitas</em> tidak baku; kata benda berakhiran <em>-itas</em> wajib memakai huruf <em>v</em> menjadi <strong>produktivitas</strong>.</li><li><strong>C salah:</strong> <em>standarisasi</em> tidak baku; kata dasarnya <em>standard</em> sehingga bentuk bakunya <strong>standardisasi</strong>.</li><li><strong>E salah:</strong> <em>resiko</em> tidak baku; bentuk bakunya <strong>risiko</strong> (mempertahankan vokal <em>i</em>).</li></ul></div></div><div class="card"><h3>Soal 2</h3><p>Manakah kalimat berikut yang seluruh kata berimbuhannya mengikuti kaidah peluluhan K-T-S-P dan bentuk baku KBBI VI?</p><div class="opsi-item"><div>A. Tim Nadya sedang mengaji ulang dampak kebijakan subsidi yang dinilai mempengaruhi daya beli masyarakat daerah.</div></div><div class="opsi-item"><div>B. Nadya mengoordinasikan tim peneliti untuk mengkaji data lapangan serta memproduksi laporan yang memengaruhi arah kebijakan.</div></div><div class="opsi-item"><div>C. Untuk mensukseskan program literasi, Nadya mengritik pola distribusi buku lama dan berencana merubah alur pengirimannya.</div></div><div class="opsi-item"><div>D. Nadya memerhatikan masukan warga sebelum menterjemahkan panduan teknis yang akan disosialisasikan pekan depan.</div></div><div class="opsi-item"><div>E. Sejak awal tahun, lembaga yang dipimpin Nadya konsisten mengkonsumsi data primer dan menyetabilkan mutu publikasi ilmiah.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: B</strong></p><p><strong>Jawaban: B</strong></p><p>Seluruh kata berimbuhan pada opsi B tepat: <strong>mengoordinasikan</strong> (<em>k+o</em> tunggal luluh), <strong>mengkaji</strong> (pengecualian pembeda makna dari <em>mengaji</em>), <strong>memproduksi</strong> (klaster <em>pr</em> tidak luluh), dan <strong>memengaruhi</strong> (<em>p+e</em> tunggal luluh).</p><p><strong>Bedah 4 Pengecoh:</strong></p><ul><li><strong>A salah:</strong> <em>mengaji</em> berarti membaca Al-Qur&#x27;an (seharusnya <strong>mengkaji</strong> untuk menelaah) dan <em>mempengaruhi</em> tidak meluluhkan <em>p</em> tunggal (seharusnya <strong>memengaruhi</strong>).</li><li><strong>C salah:</strong> <em>mensukseskan</em> (seharusnya <strong>menyukseskan</strong>), <em>mengritik</em> meluluhkan klaster <em>kr</em> (seharusnya <strong>mengkritik</strong>), dan <em>merubah</em> (seharusnya <strong>mengubah</strong>).</li><li><strong>D salah:</strong> <em>memerhatikan</em> keliru meluluhkan awalan <em>memper-</em> (seharusnya <strong>memperhatikan</strong>) dan <em>menterjemahkan</em> tidak meluluhkan <em>t</em> tunggal (seharusnya <strong>menerjemahkan</strong>).</li><li><strong>E salah:</strong> <em>mengkonsumsi</em> tidak meluluhkan <em>k</em> tunggal (seharusnya <strong>mengonsumsi</strong>) dan <em>menyetabilkan</em> keliru meluluhkan klaster <em>st</em> (seharusnya <strong>menstabilkan</strong>).</li></ul></div></div><div class="card"><h3>Soal 3</h3><p>Perhatikan paragraf berikut!</p><p>&gt; (1) Perusahaan rintisan milik Bagas mengembangkan panel surya berbahan <strong>klorofil</strong> buatan yang mampu meniru proses <strong>fotosintesis</strong> alami. (2) Meski membutuhkan <strong>analisa</strong> mendalam terhadap lapisan <strong>atmosfir</strong>, inovasi ini dinilai sanggup menekan biaya <strong>eksport</strong> komponen energi. (3) Pada tahap uji coba, tim teknis mengatur <strong>frekwensi</strong> sensor serta melakukan <strong>singkronisasi</strong> data melalui jaringan <strong>siber</strong>. (4) Dari sisi keuangan, bagian <strong>managemen</strong> telah menyusun laporan <strong>debet</strong> proyek secara transparan. (5) Seluruh langkah tersebut bertujuan menjaga <strong>kualitas</strong> produk sekaligus memastikan <strong>efektivitas</strong> investasi jangka panjang.</p><p>Kalimat dalam paragraf tersebut yang seluruh kata serapannya <strong>sudah baku</strong> sesuai EYD V dan KBBI VI adalah ....</p><div class="opsi-item"><div>A. kalimat (1) dan (2)</div></div><div class="opsi-item"><div>B. kalimat (2) dan (3)</div></div><div class="opsi-item"><div>C. kalimat (3) dan (4)</div></div><div class="opsi-item"><div>D. kalimat (4) dan (5)</div></div><div class="opsi-item"><div>E. kalimat (1) dan (5)</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: E</strong></p><p><strong>Jawaban: E</strong></p><p>Pada kalimat (1), <strong>klorofil</strong> dan <strong>fotosintesis</strong> sudah baku. Pada kalimat (5), <strong>kualitas</strong> dan <strong>efektivitas</strong> juga sudah baku.</p><p><strong>Bedah 4 Pengecoh:</strong></p><ul><li><strong>A salah:</strong> kalimat (2) memuat 3 kata tidak baku: <em>analisa</em> (baku: <strong>analisis</strong>), <em>atmosfir</em> (baku: <strong>atmosfer</strong>), dan <em>eksport</em> (baku: <strong>ekspor</strong>).</li><li><strong>B salah:</strong> baik kalimat (2) maupun kalimat (3) masih memuat bentuk tidak baku; pada kalimat (3) terdapat <em>frekwensi</em> (baku: <strong>frekuensi</strong>) dan <em>singkronisasi</em> (baku: <strong>sinkronisasi</strong>), meski <em>siber</em> sudah baku.</li><li><strong>C salah:</strong> kalimat (3) salah pada <em>frekwensi</em> dan <em>singkronisasi</em>, sedangkan kalimat (4) salah pada <em>managemen</em> (baku: <strong>manajemen</strong>) dan <em>debet</em> (baku: <strong>debit</strong>).</li><li><strong>D salah:</strong> kalimat (5) sudah baku, tetapi kalimat (4) masih memuat <em>managemen</em> dan <em>debet</em>.</li></ul></div></div>
+    </div>
+    <div class="footer">content/pbm/pbm-01-03.json &middot; 2026-12-26 20:48 WIB</div>
+  </main>
+  
+<script>
+  (function () {
+    const scales = [0.85, 0.92, 1, 1.1, 1.2, 1.32];
+    let idx = 2;
+    const root = document.documentElement;
+    const pct = document.getElementById('font-pct');
+    function applyScale() {
+      const s = scales[idx];
+      root.style.setProperty('--font-scale', String(s));
+      if (pct) pct.textContent = Math.round(s * 100) + '%';
+    }
+    const btnDec = document.getElementById('font-dec');
+    const btnReset = document.getElementById('font-reset');
+    const btnInc = document.getElementById('font-inc');
+    if (btnDec) btnDec.addEventListener('click', () => { if (idx > 0) { idx--; applyScale(); } });
+    if (btnReset) btnReset.addEventListener('click', () => { idx = 2; applyScale(); });
+    if (btnInc) btnInc.addEventListener('click', () => { if (idx < scales.length - 1) { idx++; applyScale(); } });
+
+    // Tab variasi
+    const pills = document.querySelectorAll('.var-pill[data-target]');
+    const panels = document.querySelectorAll('.var-panel');
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const target = pill.getAttribute('data-target');
+        pills.forEach((p) => p.classList.toggle('active', p === pill));
+        panels.forEach((pn) => pn.classList.toggle('active', pn.id === target));
+      });
+    });
+
+    // Toggle pembahasan tersembunyi default
+    document.querySelectorAll('.btn-toggle[data-reveal]').forEach((btn) => {
+      const labelClosed = btn.getAttribute('data-label-closed') || 'Lihat Jawaban & Bedah Pola';
+      const labelOpen = btn.getAttribute('data-label-open') || 'Sembunyikan Pembahasan';
+      btn.addEventListener('click', () => {
+        const box = document.getElementById(btn.getAttribute('data-reveal'));
+        if (!box) return;
+        const isOpen = box.classList.toggle('open');
+        btn.textContent = isOpen ? labelOpen : labelClosed;
+      });
+    });
+
+    // Filter index
+    document.querySelectorAll('.filter-chip[data-subtes]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const sub = chip.getAttribute('data-subtes');
+        document.querySelectorAll('.filter-chip').forEach((c) => c.classList.toggle('active', c === chip));
+        document.querySelectorAll('.index-link[data-subtes]').forEach((link) => {
+          link.style.display = (sub === 'ALL' || link.getAttribute('data-subtes') === sub) ? 'block' : 'none';
+        });
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
