@@ -1,0 +1,157 @@
+{
+  "episode_id": "pu-02-02-p2",
+  "sub_format": "V1A",
+  "modifiers": [],
+  "judul": "Negasi Tricky: Implikasi, De Morgan & Batas",
+  "total_duration_sec": 377.4,
+  "blocks": [
+    {
+      "id": "s01_opener", "start_sec": 0.0, "end_sec": 14.8, "component": "DirectOpener",
+      "chapter_label": "Opener • Jebakan", "sfx": "sfx_whoosh", "reveal_steps": [0.0, 7.2, 9.6],
+      "props": {
+        "mode": "trap_statement",
+        "badge": "JEBAKAN INTUISI",
+        "headline": "Membantah Jangan Pakai Kata \"Jika\"",
+        "subline": "Bantahan $P \\to Q$ bukan $P \\to \\neg Q$.",
+        "hint": "Fakta nyata: P ∧ ¬Q"
+      }
+    },
+    {
+      "id": "s02_anchor", "start_sec": 14.8, "end_sec": 35.2, "component": "LogicArrowVenn",
+      "chapter_label": "Peta 4 Negasi Tricky", "sfx": "sfx_pop", "reveal_steps": [14.8, 21.2, 31.6],
+      "props": {
+        "mode": "relation",
+        "title": "Fokus: Patahkan Tepat 1 Titik",
+        "nodes": [{"label": "1. ¬(P → Q)", "sub": "tanpa kata jika", "tone": "accent"}, {"label": "2. De Morgan", "sub": "dan ↔ atau", "tone": "amber"}, {"label": "3. ¬(P ↔ Q)", "sub": "tidak kompak", "tone": "wrong"}, {"label": "4. Batas", "sub": "≥ ↔ <", "tone": "correct"}]
+      }
+    },
+    {
+      "id": "s03_ch1", "start_sec": 35.2, "end_sec": 42.0, "component": "ChapterHeader",
+      "chapter_label": "Sub-Pola 1/4 • Bantahan Implikasi", "sfx": "sfx_pop", "reveal_steps": [35.2, 38.4],
+      "props": {
+        "pill": "Sub-Pola 1/4 • Implikasi",
+        "title": "Bantahan Aturan Satu Arah",
+        "subtitle": "¬(P → Q) ≡ P ∧ ¬Q"
+      }
+    },
+    {
+      "id": "s04_p1_diff", "start_sec": 42.0, "end_sec": 114.4, "component": "RuleContrastDiff",
+      "chapter_label": "Sub-Pola 1/4 • Bantahan Implikasi", "sfx": "sfx_cross", "reveal_steps": [42.0, 51.6, 53.2, 79.6, 87.6],
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "Konsumsi Rutin → Kolesterol Turun",
+        "left_label": "SALAH",
+        "right_label": "BENAR",
+        "left_text": "Jika rutin, kolesterol tidak turun",
+        "right_text": "Rutin, tetapi kolesterol tidak turun",
+        "diff_note": "Ganti jika jadi fakta tetapi"
+      }
+    },
+    {
+      "id": "s05_ch2", "start_sec": 114.4, "end_sec": 122.0, "component": "ChapterHeader",
+      "chapter_label": "Sub-Pola 2/4 • Hukum De Morgan", "sfx": "sfx_pop", "reveal_steps": [114.4, 117.6],
+      "props": {
+        "pill": "Sub-Pola 2/4 • De Morgan",
+        "title": "Balik Kata Hubung Majemuk",
+        "subtitle": "dan ↔ atau"
+      }
+    },
+    {
+      "id": "s06_p2_and", "start_sec": 122.0, "end_sec": 165.6, "component": "RuleContrastDiff",
+      "chapter_label": "Sub-Pola 2/4 • Ingkaran Dan", "sfx": "sfx_swipe", "reveal_steps": [122.0, 136.0, 156.4],
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "Ingkaran \"Dan\": ¬(P ∧ Q)",
+        "left_label": "SALAH",
+        "right_label": "BENAR",
+        "left_text": "$\\neg P \\land \\neg Q$",
+        "right_text": "$\\neg P \\lor \\neg Q$",
+        "diff_note": "Cukup 1 syarat gagal"
+      }
+    },
+    {
+      "id": "s07_p2_or", "start_sec": 165.6, "end_sec": 204.4, "component": "RuleContrastDiff",
+      "chapter_label": "Sub-Pola 2/4 • Ingkaran Atau", "sfx": "sfx_swipe", "reveal_steps": [165.6, 173.17, 180.8, 188.3],
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "Ingkaran \"Atau\" + Ganda: ¬(¬P ∨ Q)",
+        "left_label": "SALAH",
+        "right_label": "BENAR",
+        "left_text": "Tidak denda ∨ tanpa izin",
+        "right_text": "Ada denda ∧ tanpa izin",
+        "diff_note": "¬(¬P) ≡ P; atau jadi dan"
+      }
+    },
+    {
+      "id": "s08_ch3", "start_sec": 204.4, "end_sec": 211.6, "component": "ChapterHeader",
+      "chapter_label": "Sub-Pola 3/4 • Biimplikasi", "sfx": "sfx_pop", "reveal_steps": [204.4, 207.2],
+      "props": {
+        "pill": "Sub-Pola 3/4 • Biimplikasi",
+        "title": "Bantahan Syarat Dua Arah",
+        "subtitle": "¬(P ↔ Q)"
+      }
+    },
+    {
+      "id": "s09_p3_biimp", "start_sec": 211.6, "end_sec": 262.8, "component": "RuleContrastDiff",
+      "chapter_label": "Sub-Pola 3/4 • Tidak Kompak", "sfx": "sfx_cross", "reveal_steps": [211.6, 230.8, 259.2, 259.55],
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "Bantahan P ↔ Q",
+        "left_label": "SETARA (JEBAKAN)",
+        "right_label": "BANTAHAN",
+        "left_text": "$\\neg P \\leftrightarrow \\neg Q$",
+        "right_text": "$(P \\land \\neg Q) \\lor (\\neg P \\land Q)$",
+        "diff_note": "Satu terjadi, satunya gagal"
+      }
+    },
+    {
+      "id": "s10_ch4", "start_sec": 262.8, "end_sec": 270.0, "component": "ChapterHeader",
+      "chapter_label": "Sub-Pola 4/4 • Batas Angka", "sfx": "sfx_pop", "reveal_steps": [262.8, 264.0],
+      "props": {
+        "pill": "Sub-Pola 4/4 • Batas Angka",
+        "title": "Pergeseran Tanda Sama Dengan",
+        "subtitle": "Ingkaran ≥ vs >"
+      }
+    },
+    {
+      "id": "s11_p4_matrix", "start_sec": 270.0, "end_sec": 338.0, "component": "RuleContrastDiff",
+      "chapter_label": "Sub-Pola 4/4 • Tabel Batas", "sfx": "sfx_swipe", "reveal_steps": [270.0, 280.4, 290.8, 304.8, 321.6],
+      "props": {
+        "mode": "mini_matrix",
+        "title": "Negasi Batas Angka Tepat",
+        "columns": ["Pernyataan Awal", "Jebakan Salah", "Ingkaran Benar"],
+        "rows": [{"label": "Minimal 75 (≥ 75)", "left": "≤ 75 (75 dobel)", "right": "< 75 (75 keluar)", "highlight": true}, {"label": "Lebih dari 75 (> 75)", "left": "< 75 (75 hilang)", "right": "≤ 75 (75 masuk)"}, {"label": "Maksimal 25 (≤ 25)", "left": "< 25 (25 hilang)", "right": "> 25 (25 keluar)"}, {"label": "Kurang dari 25 (< 25)", "left": "> 25 (25 hilang)", "right": "≥ 25 (25 masuk)"}]
+      }
+    },
+    {
+      "id": "s12_recap", "start_sec": 338.0, "end_sec": 351.6, "component": "RuleContrastDiff",
+      "chapter_label": "Rekap 1 Layar", "sfx": "sfx_pop", "reveal_steps": [338.0, 343.6, 346.4],
+      "props": {
+        "mode": "mini_matrix",
+        "title": "Rekap 4 Negasi Tricky",
+        "columns": ["Bentuk Awal", "Bukan Ini", "Bentuk Tepat"],
+        "rows": [{"label": "P → Q", "left": "P → ¬Q", "right": "P ∧ ¬Q"}, {"label": "P ∧ Q / P ∨ Q", "left": "hubung tetap", "right": "dan ↔ atau"}, {"label": "P ↔ Q", "left": "¬P ↔ ¬Q", "right": "tidak kompak"}, {"label": "≥ 75 / > 75", "left": "≤ 75 / < 75", "right": "< 75 / ≤ 75"}]
+      }
+    },
+    {
+      "id": "s13_quiz", "start_sec": 351.6, "end_sec": 375.4, "component": "QuickCheckBar",
+      "chapter_label": "Cek Cepat • 5 Detik", "reveal_steps": [351.6, 362.0],
+      "props": {
+        "kind": "verbal",
+        "countdown_sec": 5.0,
+        "pause_text": "Pause dulu jika butuh waktu",
+        "question": "Ingkaran: \"Nilai ≥ 75 dan hadir penuh\"?",
+        "answer": "Nilai < 75 atau tidak hadir penuh",
+        "auto_sfx": true
+      }
+    },
+    {
+      "id": "endcard", "start_sec": 375.4, "end_sec": 377.4, "component": "EndCard",
+      "chapter_label": "", "reveal_steps": [375.4],
+      "props": {
+        "domain": "skolace.my.id",
+        "tagline": "Belajar singkat, tajam, siap UTBK"
+      }
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "episode_id": "showcase-v41",
+  "sub_format": "V1A",
+  "modifiers": ["VISUAL_FIRST", "BILINGUAL_EN", "MINI_MATRIKS"],
+  "judul": "Showcase 12 Komponen SkolAce v4.1",
+  "total_duration_sec": 36.5,
+  "blocks": [
+    {
+      "id": "b01",
+      "start_sec": 0.0,
+      "end_sec": 3.0,
+      "chapter_label": "Opener • Jebakan",
+      "component": "DirectOpener",
+      "sfx": "sfx_whoosh",
+      "reveal_steps": [0.0, 0.5, 1.1],
+      "props": {
+        "mode": "trap_statement",
+        "headline": "Jangan Terkecoh Rata-Rata Gabungan!",
+        "subline": "Akar $(x+2)^2$ bukan selalu $x+2$, cek tanda $|x+2|$ dulu.",
+        "hint": "12 komponen modular • 720p 30 fps"
+      }
+    },
+    {
+      "id": "b02",
+      "start_sec": 3.0,
+      "end_sec": 5.5,
+      "chapter_label": "Sub-Pola 1/3 • Inti Konsep",
+      "component": "ChapterHeader",
+      "sfx": "sfx_pop",
+      "reveal_steps": [3.0],
+      "props": {
+        "pill": "Sub-Pola 1/3 • Aturan & Kontras",
+        "title": "Fokus Satu Titik Ubah",
+        "subtitle": "Pisahkan bentuk salah vs benar secara cepat."
+      }
+    },
+    {
+      "id": "b03",
+      "start_sec": 5.5,
+      "end_sec": 8.5,
+      "chapter_label": "Sub-Pola 1/3 • Kontras",
+      "component": "RuleContrastDiff",
+      "sfx": "sfx_cross",
+      "reveal_steps": [5.5, 6.2, 7.0],
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "Bentuk Baku Aljabar",
+        "left_text": "$(a+b)^2 = a^2 + b^2$",
+        "right_text": "$(a+b)^2 = a^2 + 2ab + b^2$",
+        "diff_note": "Wajib sertakan suku tengah $2ab$"
+      }
+    },
+    {
+      "id": "b04",
+      "start_sec": 8.5,
+      "end_sec": 11.5,
+      "chapter_label": "Sub-Pola 1/3 • Logika",
+      "component": "LogicArrowVenn",
+      "sfx": "sfx_pop",
+      "reveal_steps": [8.5, 9.2, 9.9],
+      "props": {
+        "mode": "venn",
+        "title": "Irisan Dua Himpunan",
+        "sets": ["Siswa A", "Siswa B"],
+        "center_label": "A ∩ B",
+        "note": "Cek irisan sebelum menjumlah total"
+      }
+    },
+    {
+      "id": "b05",
+      "start_sec": 11.5,
+      "end_sec": 15.0,
+      "chapter_label": "Sub-Pola 2/3 • Hitung KaTeX",
+      "component": "StepMathBoard",
+      "sfx": "sfx_swipe",
+      "reveal_steps": [11.5, 12.2, 12.9, 13.6],
+      "props": {
+        "title": "Papan Langkah Vertikal",
+        "boundary_badge": "Cek x ≠ 0",
+        "steps": [
+          {"latex": "2x + 4 = 10", "reason": "Persamaan awal"},
+          {"latex": "2x = 6", "reason": "Kurangi 4"},
+          {"latex": "x = 3", "reason": "Bagi 2", "highlight": true}
+        ]
+      }
+    },
+    {
+      "id": "b06",
+      "start_sec": 15.0,
+      "end_sec": 17.5,
+      "chapter_label": "Sub-Pola 2/3 • Grafik",
+      "component": "GeoGraphCanvas",
+      "sfx": "sfx_swipe",
+      "reveal_steps": [15.0],
+      "props": {
+        "preset": "cartesian_parabola",
+        "title": "Kurva Parabola",
+        "vertex_label": "Puncak (0, -1,5)",
+        "caption": "Terbuka ke atas saat $a > 0$."
+      }
+    },
+    {
+      "id": "b07",
+      "start_sec": 17.5,
+      "end_sec": 20.0,
+      "chapter_label": "Sub-Pola 2/3 • Geometri",
+      "component": "GeoGraphCanvas",
+      "sfx": "sfx_pop",
+      "reveal_steps": [17.5],
+      "props": {
+        "preset": "triangle_geo",
+        "title": "Segitiga Siku-Siku",
+        "side_a": "a = 3",
+        "side_b": "b = 4",
+        "side_c": "c = 5",
+        "caption": "Triple Pythagoras klasik 3-4-5."
+      }
+    },
+    {
+      "id": "b08",
+      "start_sec": 20.0,
+      "end_sec": 23.0,
+      "chapter_label": "Sub-Pola 2/3 • Bahasa Panda",
+      "component": "LiveTraceTable",
+      "sfx": "sfx_pop",
+      "reveal_steps": [20.0, 20.6, 21.2, 21.8],
+      "props": {
+        "mode": "morfem_align",
+        "title": "Pola Bahasa Panda (Morfem)",
+        "pairs": [
+          {"source": "zaka", "gloss": "buku"},
+          {"source": "milo", "gloss": "baru", "highlight": true},
+          {"source": "to", "gloss": "saya"}
+        ],
+        "note": "Sifat mengikuti benda (D-M)"
+      }
+    },
+    {
+      "id": "b09",
+      "start_sec": 23.0,
+      "end_sec": 25.5,
+      "chapter_label": "Sub-Pola 3/3 • Saring Data",
+      "component": "DataFilterCard",
+      "sfx": "sfx_cross",
+      "reveal_steps": [23.0, 23.4, 23.9, 24.4],
+      "props": {
+        "title": "Buang Noise Cerita",
+        "noise": ["warna mobil merah", "jam istirahat"],
+        "key_data": [
+          {"label": "Jarak", "value": "120", "unit": "km"},
+          {"label": "Waktu", "value": "2", "unit": "jam"},
+          {"label": "Target", "value": "v = ?", "unit": "km/jam"}
+        ]
+      }
+    },
+    {
+      "id": "b10",
+      "start_sec": 25.5,
+      "end_sec": 28.5,
+      "chapter_label": "Sub-Pola 3/3 • Model",
+      "component": "ThreeStageModel",
+      "sfx": "sfx_whoosh",
+      "reveal_steps": [25.5, 26.1, 26.7, 27.3],
+      "props": {
+        "title": "Alur 4 Tahap Aman",
+        "stages": [
+          {"label": "Data Kunci", "content": "s = 120 km, t = 2 jam"},
+          {"label": "Model", "content": "$v = s / t$"},
+          {"label": "Hitung", "content": "$v = 120 / 2 = 60$"},
+          {"label": "Cek Satuan", "content": "60 km/jam ✓ masuk akal"}
+        ]
+      }
+    },
+    {
+      "id": "b11",
+      "start_sec": 28.5,
+      "end_sec": 31.5,
+      "chapter_label": "Sub-Pola 3/3 • X-Ray EN",
+      "component": "XRaySnippetBox",
+      "sfx": "sfx_swipe",
+      "reveal_steps": [28.5, 29.3, 30.1],
+      "props": {
+        "lang": "EN",
+        "title": "X-Ray Evidence",
+        "snippet": "Despite low funds, output doubled.",
+        "highlight": "Despite low funds",
+        "gloss": "Dana terbatas → hasil berlipat.",
+        "distractors": [
+          {"label": "A", "text": "Funds grew fast", "reason": "Kontradiksi"},
+          {"label": "C", "text": "Project stopped", "reason": "Distorsi"}
+        ]
+      }
+    },
+    {
+      "id": "b12",
+      "start_sec": 31.5,
+      "end_sec": 34.5,
+      "chapter_label": "Cek Cepat",
+      "component": "QuickCheckBar",
+      "reveal_steps": [31.5, 33.4],
+      "props": {
+        "kind": "verbal",
+        "countdown_sec": 1.8,
+        "question": "Jika $x^2 = 9$, nilai $x$ yang benar?",
+        "answer": "$x = 3$ atau $x = -3$ (jangan lupa tanda negatif).",
+        "auto_sfx": true
+      }
+    },
+    {
+      "id": "b13",
+      "start_sec": 34.5,
+      "end_sec": 36.5,
+      "chapter_label": "",
+      "component": "EndCard",
+      "reveal_steps": [34.5],
+      "props": {
+        "domain": "skolace.my.id",
+        "tagline": "Belajar singkat, tajam, siap UTBK"
+      }
+    }
+  ]
+}
