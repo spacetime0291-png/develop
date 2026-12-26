@@ -114,13 +114,136 @@ def check_text_rules(text: str, location: str, errors: list[str], warnings: list
             warnings.append(f"[{location}] Frasa terlarang/internal: '{phrase}'")
 
 
-def check_editorial_rules(parsed: object, warnings: list[str]) -> None:
+TRACKER_PATH = REPO_ROOT / "data" / "tracker_revisi.json"
+STRICT_STATUSES = {"revisi_gemini", "validasi_ag", "cek_hp", "final"}
+P_VS_Q_RE = re.compile(r"(?:\bp\s*vs\.?\s*q\b|kuantitas\s+p|hubungan.*kuantitas|hubungan\s+antara\s+p\s+dan\s+q)", re.IGNORECASE)
+ISIAN_SINGKAT_RE = re.compile(r"(?:isian\s+singkat|short[_\s-]*answer|jawaban\s+singkat)", re.IGNORECASE)
+
+
+def load_tracker_index() -> dict[str, dict]:
+    if not TRACKER_PATH.exists():
+        return {}
+    try:
+        raw = json.loads(TRACKER_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    modules = raw.get("modules") if isinstance(raw, dict) else None
+    if not isinstance(modules, list):
+        return {}
+    index: dict[str, dict] = {}
+    for item in modules:
+        if isinstance(item, dict) and item.get("kode"):
+            index[str(item["kode"]).lower()] = item
+    return index
+
+
+def count_valid_svgs(parsed: object) -> int:
+    count = 0
+    for _, value in iter_strings(parsed):
+        for svg_match in SVG_BLOCK_RE.finditer(value):
+            try:
+                root = ET.fromstring(svg_match.group(0))
+            except ET.ParseError:
+                continue
+            attrs_lower = {k.lower(): v for k, v in root.attrib.items()}
+            if "viewbox" in attrs_lower and attrs_lower["viewbox"].strip():
+                count += 1
+    return count
+
+
+def check_pattern_rules(
+    parsed: object,
+    meta: dict | None,
+    errors: list[str],
+    warnings: list[str],
+) -> None:
+    if not isinstance(parsed, dict) or not meta:
+        return
+    status = str(meta.get("status") or "todo").lower()
+    is_strict = status in STRICT_STATUSES
+    target = errors if is_strict else warnings
+    modifiers = set(str(m) for m in (meta.get("modifiers") or []))
+    pola = str(meta.get("pola") or "")
+
+    if pola == "MERGED":
+        return
+
+    # 1. TABEL_LACI: wajib detail_materi_lengkap ada & seluruh kelompok buka_default: false
+    if "TABEL_LACI" in modifiers:
+        z1 = parsed.get("zona_1_peta_taktis")
+        dml = z1.get("detail_materi_lengkap") if isinstance(z1, dict) else None
+        if not isinstance(dml, dict):
+            target.append(f"[TABEL_LACI/{status}] Modifier TABEL_LACI wajib memiliki zona_1_peta_taktis.detail_materi_lengkap.")
+        else:
+            kelompok = dml.get("kelompok")
+            if not isinstance(kelompok, list) or len(kelompok) == 0:
+                target.append(f"[TABEL_LACI/{status}] detail_materi_lengkap.kelompok kosong atau tidak valid.")
+            else:
+                open_groups = [
+                    str(k.get("nama_kelompok") or f"#{idx}")
+                    for idx, k in enumerate(kelompok, start=1)
+                    if not isinstance(k, dict) or k.get("buka_default") is not False
+                ]
+                if open_groups:
+                    sample = ", ".join(open_groups[:3])
+                    target.append(
+                        f"[TABEL_LACI/{status}] Seluruh kelompok detail_materi_lengkap wajib buka_default: false (masih terbuka/tidak false: {sample})."
+                    )
+
+    # 2. VISUAL_BERAT: minimal ada 1 <svg> valid (XML valid + viewBox)
+    if "VISUAL_BERAT" in modifiers:
+        if count_valid_svgs(parsed) < 1:
+            target.append(f"[VISUAL_BERAT/{status}] Modifier VISUAL_BERAT wajib memiliki minimal 1 <svg> valid dengan viewBox.")
+
+
+def check_editorial_rules(
+    parsed: object,
+    meta: dict | None,
+    errors: list[str],
+    warnings: list[str],
+) -> None:
     if not isinstance(parsed, dict):
         return
-    # Zona 3 jumlah soal ideal = 3 (non-fatal warning)
+    status = str((meta or {}).get("status") or "todo").lower()
+    is_strict = status in STRICT_STATUSES
+
+    # Zona 3 jumlah soal ideal = 3 (non-fatal warning) & validasi opsi adaptif
     z3 = parsed.get("zona_3_uji_pemahaman")
-    if isinstance(z3, list) and len(z3) != 3:
-        warnings.append(f"[zona_3] Jumlah soal {len(z3)} (standar revisi: tepat 3 soal sulit).")
+    if isinstance(z3, list):
+        if len(z3) != 3:
+            warnings.append(f"[zona_3] Jumlah soal {len(z3)} (standar revisi: tepat 3 soal sulit).")
+        for idx, soal in enumerate(z3, start=1):
+            if not isinstance(soal, dict):
+                continue
+            opsi = soal.get("opsi_jawaban")
+            if not isinstance(opsi, list):
+                continue
+            n_opsi = len(opsi)
+            tipe = str(soal.get("tipe_soal_utbk") or "")
+            pertanyaan = str(soal.get("pertanyaan_markdown") or "")
+            is_pvq = bool(P_VS_Q_RE.search(tipe) or P_VS_Q_RE.search(pertanyaan))
+            is_isian = bool(ISIAN_SINGKAT_RE.search(tipe) or ISIAN_SINGKAT_RE.search(pertanyaan))
+
+            if n_opsi == 5:
+                continue
+            if n_opsi == 4:
+                if is_pvq:
+                    continue
+                warnings.append(
+                    f"[zona_3[{idx}]] Jumlah opsi 4 (diizinkan tanpa warning jika tipe Kuantitas P vs Q; tipe='{tipe}')."
+                )
+            elif n_opsi == 0:
+                if is_isian:
+                    continue
+                warnings.append(
+                    f"[zona_3[{idx}]] opsi_jawaban kosong [] (diizinkan tanpa warning jika tipe Isian Singkat; tipe='{tipe}')."
+                )
+            else:
+                msg = f"[zona_3[{idx}]] Jumlah opsi tidak standar: {n_opsi} (harapkan 5, 4 untuk P vs Q, atau 0 untuk Isian Singkat)."
+                if is_strict:
+                    errors.append(msg)
+                else:
+                    warnings.append(msg)
 
     # Cek judul variasi tanpa rumus/simbol ganda
     z2 = parsed.get("zona_2_variasi_inti")
@@ -135,7 +258,10 @@ def check_editorial_rules(parsed: object, warnings: list[str]) -> None:
                 warnings.append(f"[zona_2[{idx}]] Tag internal di judul variasi: '{nama}'")
 
 
-def validate_file(path: Path) -> tuple[bool, list[str], list[str]]:
+def validate_file(
+    path: Path,
+    tracker_index: dict[str, dict] | None = None,
+) -> tuple[bool, list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
 
@@ -158,7 +284,18 @@ def validate_file(path: Path) -> tuple[bool, list[str], list[str]]:
 
         for loc, value in iter_strings(parsed):
             check_text_rules(value, loc, errors, warnings)
-        check_editorial_rules(parsed, warnings)
+
+        meta = None
+        if tracker_index:
+            kode_key = ""
+            if isinstance(parsed, dict) and parsed.get("kode_subbab"):
+                kode_key = str(parsed["kode_subbab"]).lower()
+            else:
+                kode_key = path.stem.lower()
+            meta = tracker_index.get(kode_key)
+
+        check_editorial_rules(parsed, meta, errors, warnings)
+        check_pattern_rules(parsed, meta, errors, warnings)
     else:
         check_text_rules(content, "text", errors, warnings)
 
@@ -235,6 +372,7 @@ def main(argv: list[str] | None = None) -> int:
         print("INFO: Tidak ada file yang cocok untuk divalidasi.")
         return 0 if args.changed else 1
 
+    tracker_index = load_tracker_index()
     failed = 0
     warn_files = 0
     total_warnings = 0
@@ -250,7 +388,7 @@ def main(argv: list[str] | None = None) -> int:
             failed += 1
             continue
 
-        ok, errors, warnings = validate_file(path)
+        ok, errors, warnings = validate_file(path, tracker_index)
         if warnings:
             warn_files += 1
             total_warnings += len(warnings)

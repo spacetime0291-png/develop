@@ -371,6 +371,157 @@
     border-color: var(--accent);
     color: #fff;
   }
+  /* Laci referensi detail_materi_lengkap (TABEL_LACI) */
+  details.drawer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  details.drawer-card > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 13px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.96em;
+    color: var(--accent-soft);
+    background: var(--surface);
+  }
+  details.drawer-card > summary::-webkit-details-marker { display: none; }
+  details.drawer-card > summary::after {
+    content: "▸";
+    color: var(--accent);
+    font-size: 1em;
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+  }
+  details.drawer-card[open] > summary::after { transform: rotate(90deg); }
+  .drawer-body {
+    padding: 0 12px 12px;
+    border-top: 1px solid var(--border);
+  }
+  details.drawer-group {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    margin-top: 10px;
+    overflow: hidden;
+  }
+  details.drawer-group > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 9px 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.89em;
+    color: var(--text-strong);
+  }
+  details.drawer-group > summary::-webkit-details-marker { display: none; }
+  details.drawer-group > summary::after {
+    content: "+";
+    color: var(--accent-soft);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  details.drawer-group[open] > summary::after { content: "−"; }
+  .drawer-group-body {
+    padding: 0 10px 10px;
+    border-top: 1px solid var(--border);
+  }
+  .drawer-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 10px;
+    margin-top: 8px;
+    font-size: 0.88em;
+    line-height: 1.48;
+  }
+  .drawer-item-title {
+    font-weight: 700;
+    color: var(--text-strong);
+    margin-bottom: 4px;
+  }
+  .drawer-field {
+    margin-top: 5px;
+    color: var(--text);
+  }
+  .drawer-field-label {
+    font-size: 0.82em;
+    font-weight: 700;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 1px;
+  }
+  .drawer-field-trap .drawer-field-label { color: #FCA5A5; }
+  /* Kotak bacaan stimulus_utama_bersama (ramah HP 360px) */
+  .passage-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 12px 13px;
+    max-height: 360px;
+    overflow-y: auto;
+    font-size: 0.94em;
+    line-height: 1.65;
+    -webkit-overflow-scrolling: touch;
+  }
+  .passage-hint {
+    font-size: 0.74em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  /* Format Isian Singkat di Zona 3 */
+  .short-answer-box {
+    background: var(--surface-2);
+    border: 1px dashed var(--border-strong);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 8px 0 6px;
+  }
+  .short-answer-label {
+    font-size: 0.76em;
+    font-weight: 700;
+    color: var(--accent-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  .short-answer-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    color: var(--text-strong);
+    padding: 8px 10px;
+    font-size: 0.92em;
+    font-family: inherit;
+  }
+  .short-answer-input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .soal-meta-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    font-size: 0.72em;
+    font-weight: 600;
+    vertical-align: middle;
+  }
   .footer {
     margin-top: 20px;
     text-align: center;
@@ -400,7 +551,7 @@
 <div class="card"><h2>Ringkasan Kontras Cepat</h2><p>1. <strong>Beda diksi jarak pada urutan &amp; jadwal (<code>sebelum</code> vs. <code>tepat</code> vs. <code>jeda</code>):</strong></p><ul><li><strong><code>A sebelum B</code>:</strong> Boleh disisipi unsur lain (<code>A ... B</code>).</li><li><strong><code>A tepat sebelum B</code>:</strong> Menempel searah (<code>[A - B]</code>), sedangkan <strong><code>A bersebelahan dengan B</code></strong> boleh <code>[A - B]</code> maupun <code>[B - A]</code>.</li><li><strong><code>Terdapat 2 hari di antara A dan B</code>:</strong> Ada 2 slot penuh di tengah (<code>A - _ - _ - B</code>), sehingga dari Senin jatuh pada <strong>Kamis</strong> (bukan Rabu).</li></ul><p>2. <strong>Beda sudut pandang meja bundar &amp; syarat kepastian cabang:</strong></p><ul><li><strong>Kiri–kanan meja bundar:</strong> Selalu diukur dari tokoh yang <strong>menghadap ke tengah meja</strong> (di jam 12, kanan adalah <strong>jam 10</strong>, bukan jam 2).</li><li><strong>Pernyataan <em>pasti benar</em>:</strong> Wajib berlaku di <strong>seluruh cabang susunan sah</strong> — jika hanya cocok di Cabang 1 dan gugur di Cabang 2, statusnya sekadar <em>mungkin benar</em>.</li></ul><p>3. <strong>Beda dua syarat pemilihan tim (<code>A → B</code> vs. <code>C → ¬D</code>):</strong></p><ul><li><strong>Wajib ikut (<code>Jika A terpilih, B ikut</code>):</strong> Jika <code>B</code> gugur, <code>A</code> otomatis gugur (<code>¬B → ¬A</code>), tetapi <code>B</code> tetap <strong>boleh masuk tanpa <code>A</code></strong>.</li><li><strong>Saling menolak (<code>C dan D tidak boleh bersama</code>):</strong> Maksimal 1 yang terpilih — <strong>boleh juga keduanya sama-sama tidak terpilih</strong>.</li></ul></div>
 <h3>Uji Pemahaman (3 Soal)</h3><div class="card"><h3>Soal 1</h3><p>Enam mata pelajaran (Biologi, Ekonomi, Fisika, Geografi, Kimia, Sejarah) dijadwalkan untuk sesi bedah modul satu per hari dari Senin hingga Sabtu dengan aturan berikut:</p><ul><li>Ekonomi dilaksanakan pada hari Selasa.</li><li>Fisika dilaksanakan tepat sehari sebelum Geografi.</li><li>Terdapat tepat dua hari di antara jadwal Biologi dan Kimia, dengan Biologi dilaksanakan lebih awal daripada Kimia.</li></ul><p><strong>Berdasarkan seluruh ketentuan tersebut, pernyataan manakah yang pasti benar?</strong></p><div class="opsi-item"><div>A. Jadwal Sejarah pasti dilaksanakan pada hari Senin, sedangkan jadwal Biologi dilaksanakan pada hari Rabu.</div></div><div class="opsi-item"><div>B. Jadwal Kimia pasti dilaksanakan tepat sehari sebelum jadwal Fisika pada pekan tersebut.</div></div><div class="opsi-item"><div>C. Jadwal Sejarah pasti dilaksanakan lebih awal daripada jadwal Kimia maupun jadwal Fisika.</div></div><div class="opsi-item"><div>D. Jadwal Geografi pasti dilaksanakan pada hari Sabtu sebagai penutup rangkaian bedah modul.</div></div><div class="opsi-item"><div>E. Jadwal Biologi pasti dilaksanakan lebih awal daripada jadwal Ekonomi di awal pekan.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: C</strong></p><p><strong>Pembahasan (Penjadwalan Jeda Hari + Blok Menempel + Uji Dua Cabang):</strong></p><p>Kunci slot tetap <strong><code>Selasa (2) = Ekonomi</code></strong>. Syarat tepat 2 hari di antara Biologi dan Kimia (<code>Bio &lt; Kim</code>, selisih nomor hari = 3) menyisakan dua pasangan sah, karena <code>(Selasa, Jumat)</code> terhalang Ekonomi:</p><ul><li><strong>Cabang 1 (<code>Bio = Senin</code>, <code>Kim = Kamis</code>):</strong> Sisa slot adalah Rabu, Jumat, dan Sabtu. Agar blok menempel <code>[Fisika - Geografi]</code> muat, posisinya wajib di <strong>Jumat–Sabtu</strong>, menyisakan <strong>Rabu = Sejarah</strong>.</li></ul><p>Susunan 1: <code>Sen: Biologi | Sel: Ekonomi | Rab: Sejarah | Kam: Kimia | Jum: Fisika | Sab: Geografi</code>.</p><ul><li><strong>Cabang 2 (<code>Bio = Rabu</code>, <code>Kim = Sabtu</code>):</strong> Sisa slot adalah Senin, Kamis, dan Jumat. Blok <code>[Fisika - Geografi]</code> wajib di <strong>Kamis–Jumat</strong>, menyisakan <strong>Senin = Sejarah</strong>.</li></ul><p>Susunan 2: <code>Sen: Sejarah | Sel: Ekonomi | Rab: Biologi | Kam: Fisika | Jum: Geografi | Sab: Kimia</code>.</p><p>Pada kedua cabang, Sejarah (Rabu atau Senin) selalu jatuh lebih awal daripada Kimia (Kamis atau Sabtu) maupun Fisika (Jumat atau Kamis). Jadi, jawabannya adalah <strong>C</strong>.</p><ul><li><strong>Opsi A salah</strong> karena hanya cocok di Cabang 2; pada Cabang 1 posisinya terbalik (Biologi Senin, Sejarah Rabu).</li><li><strong>Opsi B salah</strong> karena hanya cocok di Cabang 1; pada Cabang 2 Kimia justru berada di hari Sabtu setelah Fisika dan Geografi.</li><li><strong>Opsi D salah</strong> karena hanya cocok di Cabang 1; pada Cabang 2 hari Sabtu ditempati Kimia sementara Geografi di hari Jumat.</li><li><strong>Opsi E salah</strong> karena hanya cocok di Cabang 1; pada Cabang 2 Biologi dilaksanakan hari Rabu setelah Ekonomi.</li></ul></div></div><div class="card"><h3>Soal 2</h3><p>Enam peserta seminar dengan profesi berbeda (Bagas, Farah, Hendra, Kartika, Lukman, Wulan) duduk mengelilingi meja bundar dengan jarak sama menghadap ke tengah meja. Diketahui aturan posisi duduk berikut:</p><ul><li>Bagas duduk tepat berhadapan dengan Kartika.</li><li>Peserta berprofesi notaris duduk tepat di sebelah kiri Bagas, sedangkan Hendra duduk tepat berhadapan dengan notaris tersebut.</li><li>Lukman duduk bersebelahan dengan Kartika.</li><li>Wulan berprofesi sebagai arsitek.</li></ul><p><strong>Berdasarkan seluruh informasi tersebut, pernyataan manakah yang pasti benar?</strong></p><div class="opsi-item"><div>A. Wulan duduk tepat di sebelah kiri Bagas dan berhadapan dengan Hendra.</div></div><div class="opsi-item"><div>B. Lukman duduk tepat di sebelah kiri Kartika dan bersebelahan dengan Wulan.</div></div><div class="opsi-item"><div>C. Farah duduk tepat di sebelah kanan Bagas dan berhadapan dengan Lukman.</div></div><div class="opsi-item"><div>D. Hendra duduk tepat di sebelah kanan Kartika dan berprofesi sebagai notaris.</div></div><div class="opsi-item"><div>E. Wulan duduk tepat di sebelah kanan Bagas dan berhadapan dengan Lukman.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: E</strong></p><p><strong>Pembahasan (Meja Bundar 6 Kursi + Jembatan Atribut Profesi):</strong></p><p>Gunakan peta jam 6 kursi (12, 2, 4, 6, 8, 10) dengan semua tokoh menghadap ke pusat meja:</p><p>1. Taruh poros berhadapan: <strong><code>Bagas = jam 12</code></strong> dan <strong><code>Kartika = jam 6</code></strong>.</p><p>2. Dari jam 12 menghadap ke tengah, sebelah kiri Bagas adalah <strong>jam 2</strong> → <strong><code>Notaris = jam 2</code></strong>. Berhadapan dengan jam 2 adalah <strong>jam 8</strong> → <strong><code>Hendra = jam 8</code></strong>.</p><p>3. Kursi yang bersebelahan dengan Kartika (jam 6) adalah jam 4 dan jam 8. Karena jam 8 sudah diisi Hendra, maka <strong><code>Lukman = jam 4</code></strong> (sebelah kanan Kartika).</p><p>4. Sisa kursi adalah <strong>jam 2 (Notaris)</strong> dan <strong>jam 10</strong> untuk Farah dan Wulan. Karena profesi keenam peserta berbeda dan Wulan adalah arsitek, Wulan tidak mungkin menempati kursi notaris → <strong><code>Wulan = jam 10</code></strong> dan <strong><code>Farah = jam 2 (Notaris)</code></strong>.</p><p>Peta searah jarum jam: <code>12: Bagas — 2: Farah (Notaris) — 4: Lukman — 6: Kartika — 8: Hendra — 10: Wulan (Arsitek)</code>. Jadi, <strong>Wulan duduk tepat di sebelah kanan Bagas dan berhadapan dengan Lukman</strong> (<strong>E</strong>).</p><ul><li><strong>Opsi A salah</strong> karena kursi di sebelah kiri Bagas (jam 2) yang berhadapan dengan Hendra ditempati Farah (notaris), bukan Wulan.</li><li><strong>Opsi B salah</strong> karena Lukman (jam 4) berada di sebelah kanan Kartika dan justru berhadapan dengan Wulan (jam 10), bukan bersebelahan.</li><li><strong>Opsi C salah</strong> karena terjebak membalik kiri–kanan Bagas dari sudut pandang layar; Farah berada di sebelah kiri Bagas dan berhadapan dengan Hendra.</li><li><strong>Opsi D salah</strong> karena Hendra (jam 8) duduk di sebelah kiri Kartika dan berhadapan dengan notaris, bukan berprofesi sebagai notaris.</li></ul></div></div><div class="card"><h3>Soal 3</h3><p>Panitia inti festival film beranggotakan 4 orang dipilih dari tiga sutradara (Rama, Siska, Teguh) dan tiga kritikus (Umar, Vina, Yoga) dengan ketentuan berikut:</p><ul><li>Jika Rama terpilih, maka Umar wajib terpilih.</li><li>Teguh dan Vina tidak boleh terpilih secara bersamaan.</li><li>Siska dan Umar tidak boleh terpilih secara bersamaan.</li></ul><p><strong>Manakah pernyataan yang pasti benar mengenai susunan panitia inti tersebut?</strong></p><div class="opsi-item"><div>A. Siska dan Teguh pasti terpilih bersama Vina dan Yoga tanpa mengikutsertakan Rama maupun Umar.</div></div><div class="opsi-item"><div>B. Rama, Umar, dan Yoga pasti terpilih, sedangkan Siska dipastikan tidak masuk panitia inti.</div></div><div class="opsi-item"><div>C. Rama, Umar, dan Teguh pasti terpilih, sedangkan Vina dipastikan tidak masuk panitia inti.</div></div><div class="opsi-item"><div>D. Jumlah sutradara dan kritikus yang terpilih pasti sama banyak, yaitu masing-masing dua orang.</div></div><div class="opsi-item"><div>E. Umar dan Yoga pasti terpilih, tetapi Rama belum tentu masuk karena bisa digantikan oleh Vina.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: B</strong></p><p><strong>Pembahasan (Pemilihan Tim Berlapis + Kontraposisi &amp; Uji Cabang):</strong></p><p>Uji dua cabang dari <strong>Umar</strong> karena ia terhubung pada aturan pertama dan ketiga:</p><p>1. <strong>Jika Umar tidak terpilih:</strong> Aturan <code>Rama → Umar</code> langsung menggugurkan <strong>Rama</strong> (<code>¬Umar → ¬Rama</code>). Kandidat tersisa tinggal 4 orang (<code>{Siska, Teguh, Vina, Yoga}</code>), sehingga keempatnya harus diambil semua. Padahal, <strong>Teguh dan Vina</strong> tidak boleh masuk bersamaan → <strong>mustahil</strong>.</p><p>2. <strong>Jika Umar terpilih:</strong> <strong>Siska</strong> otomatis gugur (<code>Siska ↔ ¬Umar</code>). Dari 4 kandidat sisa (<code>{Rama, Teguh, Vina, Yoga}</code>), kita masih butuh 3 orang lagi. Karena Teguh dan Vina maksimal hanya boleh masuk 1 orang, maka <strong>Rama dan Yoga wajib terpilih</strong> bersama tepat salah satu dari Teguh atau Vina.</p><p>Susunan panitia yang sah hanya <strong><code>{Rama, Umar, Yoga, Teguh}</code></strong> (2 sutradara, 2 kritikus) atau <strong><code>{Rama, Umar, Yoga, Vina}</code></strong> (1 sutradara, 3 kritikus). Jadi, <strong>Rama, Umar, dan Yoga pasti terpilih, sedangkan Siska dipastikan tidak masuk</strong> (<strong>B</strong>).</p><ul><li><strong>Opsi A salah</strong> karena menggabungkan Teguh dan Vina dalam satu tim sekaligus, melanggar aturan kedua.</li><li><strong>Opsi C salah</strong> karena hanya berlaku di susunan pertama; susunan <code>{Rama, Umar, Yoga, Vina}</code> tetap sah sehingga Teguh belum pasti terpilih dan Vina belum pasti gugur.</li><li><strong>Opsi D salah</strong> karena komposisi 2 sutradara dan 2 kritikus hanya terjadi jika Teguh terpilih; jika Vina terpilih, komposisinya menjadi 1 sutradara dan 3 kritikus.</li><li><strong>Opsi E salah</strong> karena jika Rama tidak masuk sementara Siska sudah gugur, mengambil 3 orang dari sisa <code>{Teguh, Vina, Yoga}</code> tetap memaksa Teguh dan Vina masuk bersamaan.</li></ul></div></div>
     </div>
-    <div class="footer">content/pu/pu-02-05.json &middot; 2026-12-26 08:57 WIB</div>
+    <div class="footer">content/pu/pu-02-05.json &middot; 2026-12-26 10:21 WIB</div>
   </main>
   
 <script>

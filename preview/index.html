@@ -371,6 +371,157 @@
     border-color: var(--accent);
     color: #fff;
   }
+  /* Laci referensi detail_materi_lengkap (TABEL_LACI) */
+  details.drawer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  details.drawer-card > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 13px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.96em;
+    color: var(--accent-soft);
+    background: var(--surface);
+  }
+  details.drawer-card > summary::-webkit-details-marker { display: none; }
+  details.drawer-card > summary::after {
+    content: "▸";
+    color: var(--accent);
+    font-size: 1em;
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+  }
+  details.drawer-card[open] > summary::after { transform: rotate(90deg); }
+  .drawer-body {
+    padding: 0 12px 12px;
+    border-top: 1px solid var(--border);
+  }
+  details.drawer-group {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    margin-top: 10px;
+    overflow: hidden;
+  }
+  details.drawer-group > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 9px 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.89em;
+    color: var(--text-strong);
+  }
+  details.drawer-group > summary::-webkit-details-marker { display: none; }
+  details.drawer-group > summary::after {
+    content: "+";
+    color: var(--accent-soft);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  details.drawer-group[open] > summary::after { content: "−"; }
+  .drawer-group-body {
+    padding: 0 10px 10px;
+    border-top: 1px solid var(--border);
+  }
+  .drawer-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 10px;
+    margin-top: 8px;
+    font-size: 0.88em;
+    line-height: 1.48;
+  }
+  .drawer-item-title {
+    font-weight: 700;
+    color: var(--text-strong);
+    margin-bottom: 4px;
+  }
+  .drawer-field {
+    margin-top: 5px;
+    color: var(--text);
+  }
+  .drawer-field-label {
+    font-size: 0.82em;
+    font-weight: 700;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 1px;
+  }
+  .drawer-field-trap .drawer-field-label { color: #FCA5A5; }
+  /* Kotak bacaan stimulus_utama_bersama (ramah HP 360px) */
+  .passage-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 12px 13px;
+    max-height: 360px;
+    overflow-y: auto;
+    font-size: 0.94em;
+    line-height: 1.65;
+    -webkit-overflow-scrolling: touch;
+  }
+  .passage-hint {
+    font-size: 0.74em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  /* Format Isian Singkat di Zona 3 */
+  .short-answer-box {
+    background: var(--surface-2);
+    border: 1px dashed var(--border-strong);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 8px 0 6px;
+  }
+  .short-answer-label {
+    font-size: 0.76em;
+    font-weight: 700;
+    color: var(--accent-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  .short-answer-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    color: var(--text-strong);
+    padding: 8px 10px;
+    font-size: 0.92em;
+    font-family: inherit;
+  }
+  .short-answer-input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .soal-meta-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    font-size: 0.72em;
+    font-weight: 600;
+    vertical-align: middle;
+  }
   .footer {
     margin-top: 20px;
     text-align: center;
@@ -393,7 +544,7 @@
     <div id="content-root">
       <div class="card"><h1>Preview Materi UTBK</h1><p>Total 5 modul siap pratinjau di layar HP 360px (Dark Mode).</p></div><div class="filter-bar"><button type="button" class="filter-chip active" data-subtes="ALL">Semua</button><button type="button" class="filter-chip" data-subtes="PU">PU</button></div><a class="index-link" data-subtes="PU" href="pu-02-01.html"><div class="index-title">pu-02-01</div><div class="index-meta">PU &middot; preview/pu-02-01.html</div></a><a class="index-link" data-subtes="PU" href="pu-02-02.html"><div class="index-title">pu-02-02</div><div class="index-meta">PU &middot; preview/pu-02-02.html</div></a><a class="index-link" data-subtes="PU" href="pu-02-03.html"><div class="index-title">pu-02-03</div><div class="index-meta">PU &middot; preview/pu-02-03.html</div></a><a class="index-link" data-subtes="PU" href="pu-02-04.html"><div class="index-title">pu-02-04</div><div class="index-meta">PU &middot; preview/pu-02-04.html</div></a><a class="index-link" data-subtes="PU" href="pu-02-05.html"><div class="index-title">Penalaran Analitik (Urutan dan Kombinasi Posisi)</div><div class="index-meta">PU &middot; content/pu/pu-02-05.json</div></a>
     </div>
-    <div class="footer">preview/index.html &middot; 2026-12-26 08:57 WIB</div>
+    <div class="footer">preview/index.html &middot; 2026-12-26 10:21 WIB</div>
   </main>
   
 <script>

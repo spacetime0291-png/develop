@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Generator preview HTML mandiri (Dark Mode #0B1120, ramah HP 360px-480px) — 100% Python stdlib.
 
-Menerapkan 5 standar UI hasil review manual (pu-02-01 & pu-02-02):
+Menerapkan standar UI hasil review manual (pu-02-01..05) + 6 Pola Inti & 3 Modifier:
   (a) Tombol A- / 100% / A+ benar-benar menskalakan seluruh teks isi materi.
   (b) Tanpa badge 'Preview Layout Utama', tanpa '(2-3 soal/paket)', tanpa label ganda 'Zona 2'.
-  (c) Sel 2 baris di tabel Gambaran Garis Besar (pola+simbol / contoh kalimat; aturan / contoh salah).
-  (d) Navigasi variasi 2 baris ringkas (Bagian 1 • Umum sejajar V1-V5; Bagian 2 • Sulit sejajar V6-V10, adaptif).
-  (e) Pembahasan variasi tersembunyi default (buka lewat tombol 'Lihat Jawaban & Bedah Pola').
+  (c) Sel 2 baris di tabel Gambaran Garis Besar + laci <details> tertutup default untuk detail_materi_lengkap (TABEL_LACI).
+  (d) Navigasi variasi 1 deret progresif (kategori_variasi: 'Variasi'; tetap kompatibel dengan file lama multi-kelompok).
+  (e) Pembahasan variasi tersembunyi default (buka lewat tombol 'Lihat Jawaban & Bedah Pola'), kotak bacaan scrollable untuk stimulus_utama_bersama, serta dukungan Zona 3 untuk 4 opsi (P vs Q) & [] (Isian Singkat).
 
 Penggunaan:
   python3 scripts/build_preview.py --all
@@ -399,6 +399,157 @@ BASE_CSS = """
     border-color: var(--accent);
     color: #fff;
   }
+  /* Laci referensi detail_materi_lengkap (TABEL_LACI) */
+  details.drawer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  details.drawer-card > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 13px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.96em;
+    color: var(--accent-soft);
+    background: var(--surface);
+  }
+  details.drawer-card > summary::-webkit-details-marker { display: none; }
+  details.drawer-card > summary::after {
+    content: "▸";
+    color: var(--accent);
+    font-size: 1em;
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+  }
+  details.drawer-card[open] > summary::after { transform: rotate(90deg); }
+  .drawer-body {
+    padding: 0 12px 12px;
+    border-top: 1px solid var(--border);
+  }
+  details.drawer-group {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    margin-top: 10px;
+    overflow: hidden;
+  }
+  details.drawer-group > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 9px 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.89em;
+    color: var(--text-strong);
+  }
+  details.drawer-group > summary::-webkit-details-marker { display: none; }
+  details.drawer-group > summary::after {
+    content: "+";
+    color: var(--accent-soft);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  details.drawer-group[open] > summary::after { content: "−"; }
+  .drawer-group-body {
+    padding: 0 10px 10px;
+    border-top: 1px solid var(--border);
+  }
+  .drawer-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 10px;
+    margin-top: 8px;
+    font-size: 0.88em;
+    line-height: 1.48;
+  }
+  .drawer-item-title {
+    font-weight: 700;
+    color: var(--text-strong);
+    margin-bottom: 4px;
+  }
+  .drawer-field {
+    margin-top: 5px;
+    color: var(--text);
+  }
+  .drawer-field-label {
+    font-size: 0.82em;
+    font-weight: 700;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 1px;
+  }
+  .drawer-field-trap .drawer-field-label { color: #FCA5A5; }
+  /* Kotak bacaan stimulus_utama_bersama (ramah HP 360px) */
+  .passage-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 12px 13px;
+    max-height: 360px;
+    overflow-y: auto;
+    font-size: 0.94em;
+    line-height: 1.65;
+    -webkit-overflow-scrolling: touch;
+  }
+  .passage-hint {
+    font-size: 0.74em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  /* Format Isian Singkat di Zona 3 */
+  .short-answer-box {
+    background: var(--surface-2);
+    border: 1px dashed var(--border-strong);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 8px 0 6px;
+  }
+  .short-answer-label {
+    font-size: 0.76em;
+    font-weight: 700;
+    color: var(--accent-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  .short-answer-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    color: var(--text-strong);
+    padding: 8px 10px;
+    font-size: 0.92em;
+    font-family: inherit;
+  }
+  .short-answer-input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .soal-meta-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    font-size: 0.72em;
+    font-weight: 600;
+    vertical-align: middle;
+  }
   .footer {
     margin-top: 20px;
     text-align: center;
@@ -615,6 +766,93 @@ def render_tabel_garis_besar(tabel: dict) -> str:
     return f'<div class="card">{"".join(parts)}</div>'
 
 
+def render_detail_materi_laci(dml: dict, force_closed: bool = False) -> str:
+    """Render detail_materi_lengkap sebagai laci <details> ramah HP 360px (tertutup default)."""
+    kelompok = dml.get("kelompok") or []
+    if not isinstance(kelompok, list) or not kelompok:
+        return ""
+    judul_blok = str(dml.get("judul_blok") or "Laci Referensi Lengkap")
+    subjudul = str(dml.get("subjudul_ringkas") or "").strip()
+    labels = dml.get("label_kolom") or {}
+    l1 = str(labels.get("kolom_1") or "Aturan / Poin")
+    l2 = str(labels.get("kolom_2") or "Contoh Penerapan")
+    l3 = str(labels.get("kolom_3") or "Jebakan / Catatan")
+
+    groups_html: list[str] = []
+    any_open = False
+    for k in kelompok:
+        if not isinstance(k, dict):
+            continue
+        nama_k = html.escape(str(k.get("nama_kelompok") or "Kelompok"))
+        ringkasan_k = str(k.get("ringkasan_kelompok") or "").strip()
+        is_open = False if force_closed else bool(k.get("buka_default"))
+        if is_open:
+            any_open = True
+        open_attr = " open" if is_open else ""
+
+        items_html: list[str] = []
+        for b in k.get("butir") or []:
+            if not isinstance(b, dict):
+                continue
+            judul_p = html.escape(str(b.get("judul_poin") or ""))
+            penjelasan = str(b.get("penjelasan_singkat") or "").strip()
+            contoh = str(b.get("contoh_penerapan") or "").strip()
+            jebakan = str(b.get("jebakan_atau_catatan") or "").strip()
+
+            parts = []
+            if judul_p:
+                parts.append(f'<div class="drawer-item-title">{judul_p}</div>')
+            if penjelasan:
+                parts.append(
+                    f'<div class="drawer-field"><span class="drawer-field-label">{html.escape(l1)}</span>'
+                    f'{render_inline_md(penjelasan)}</div>'
+                )
+            if contoh:
+                parts.append(
+                    f'<div class="drawer-field"><span class="drawer-field-label">{html.escape(l2)}</span>'
+                    f'{render_inline_md(contoh)}</div>'
+                )
+            if jebakan:
+                parts.append(
+                    f'<div class="drawer-field drawer-field-trap"><span class="drawer-field-label">{html.escape(l3)}</span>'
+                    f'{render_inline_md(jebakan)}</div>'
+                )
+            if b.get("visual"):
+                parts.append(render_visual(b["visual"]))
+            items_html.append(f'<div class="drawer-item">{"".join(parts)}</div>')
+
+        ringkasan_html = f'<div class="cell-sub" style="margin-top:6px;">{render_inline_md(ringkasan_k)}</div>' if ringkasan_k else ""
+        groups_html.append(
+            f'<details class="drawer-group"{open_attr}>'
+            f"<summary>{nama_k}</summary>"
+            f'<div class="drawer-group-body">{ringkasan_html}{"".join(items_html)}</div>'
+            "</details>"
+        )
+
+    if not groups_html:
+        return ""
+    outer_open_attr = " open" if (any_open and not force_closed) else ""
+    sub_html = f'<div class="cell-sub" style="margin-top:8px;">{render_inline_md(subjudul)}</div>' if subjudul else ""
+    return (
+        f'<details class="drawer-card"{outer_open_attr}>'
+        f"<summary>{html.escape(judul_blok)}</summary>"
+        f'<div class="drawer-body">{sub_html}{"".join(groups_html)}</div>'
+        "</details>"
+    )
+
+
+def render_stimulus_utama_bersama(stimulus: str) -> str:
+    """Render stimulus_utama_bersama dalam kotak bacaan scrollable ramah HP 360px."""
+    cleaned = stimulus.strip()
+    if not cleaned:
+        return ""
+    return (
+        '<div class="card"><h2>Wacana Utama</h2>'
+        '<div class="passage-hint">Geser di dalam kotak untuk membaca seluruh teks.</div>'
+        f'<div class="passage-box">{render_block_md(cleaned)}</div></div>'
+    )
+
+
 def render_three_zone_page(data: dict) -> tuple[str, str]:
     kode = str(data.get("kode_subbab") or "")
     subtes = str(data.get("subtes") or "")
@@ -660,14 +898,21 @@ def render_three_zone_page(data: dict) -> tuple[str, str]:
             "</div></div>"
         )
 
-    # Tabel Gambaran Garis Besar (format 2 baris per sel)
+    # Tabel Gambaran Garis Besar (terbuka) + Laci detail_materi_lengkap (tertutup default)
     tabel = z1.get("tabel_garis_besar")
-    if isinstance(tabel, dict) and tabel.get("baris"):
+    dml = z1.get("detail_materi_lengkap")
+    has_tabel = isinstance(tabel, dict) and bool(tabel.get("baris"))
+    has_dml = isinstance(dml, dict) and bool(dml.get("kelompok"))
+
+    if has_tabel:
         body.append(render_tabel_garis_besar(tabel))
     elif z1.get("konsep_inti_markdown"):
         body.append(
             f'<div class="card"><h2>Gambaran Garis Besar</h2>{render_block_md(str(z1["konsep_inti_markdown"]))}</div>'
         )
+
+    if has_dml:
+        body.append(render_detail_materi_laci(dml, force_closed=has_tabel))
 
     if z1.get("visual"):
         body.append(f'<div class="card">{render_visual(z1["visual"])}</div>')
@@ -678,7 +923,12 @@ def render_three_zone_page(data: dict) -> tuple[str, str]:
         li = "".join(f"<li>{render_inline_md(str(j))}</li>" for j in jebakan)
         body.append(f'<div class="card"><h2>Yang Sering Bikin Terkecoh</h2><ul>{li}</ul></div>')
 
-    # Zona 2 — Variasi Inti (tanpa label ganda 'Zona 2', nav 2 baris ringkas, pembahasan tersembunyi default)
+    # Wacana Utama Bersama (stimulus_utama_bersama, mis. T4 LIP/LBE)
+    stimulus_bersama = z1.get("stimulus_utama_bersama")
+    if isinstance(stimulus_bersama, str) and stimulus_bersama.strip():
+        body.append(render_stimulus_utama_bersama(stimulus_bersama))
+
+    # Zona 2 — Variasi Inti (tanpa label ganda 'Zona 2', nav ringkas, pembahasan tersembunyi default)
     variasi_list = data.get("zona_2_variasi_inti") or []
     if isinstance(variasi_list, list) and variasi_list:
         groups: dict[str, list[dict]] = {}
@@ -686,7 +936,7 @@ def render_three_zone_page(data: dict) -> tuple[str, str]:
             if not isinstance(v, dict):
                 continue
             cat = str(v.get("kategori_variasi") or "Umum").strip()
-            # Pendekkan label supaya sejajar rapi 2 baris di 360px
+            # Pendekkan label supaya sejajar rapi di 360px
             cat_short = cat.replace("Sangat Sulit & Tricky", "Sulit").replace(" • ", " / ")
             groups.setdefault(cat_short, []).append(v)
 
@@ -763,7 +1013,7 @@ def render_three_zone_page(data: dict) -> tuple[str, str]:
     if kontras:
         body.append(f'<div class="card"><h2>Ringkasan Kontras Cepat</h2>{render_block_md(str(kontras))}</div>')
 
-    # Zona 3 — Uji Pemahaman (pembahasan tersembunyi default)
+    # Zona 3 — Uji Pemahaman (mendukung 5 opsi, 4 opsi P vs Q, dan [] Isian Singkat)
     soal_list = data.get("zona_3_uji_pemahaman") or []
     if isinstance(soal_list, list) and soal_list:
         soal_cards = []
@@ -772,23 +1022,41 @@ def render_three_zone_page(data: dict) -> tuple[str, str]:
                 continue
             no = s.get("nomor_soal") or (len(soal_cards) + 1)
             pertanyaan = str(s.get("pertanyaan_markdown") or "")
-            opsi = s.get("opsi_jawaban") or []
-            kunci = str(s.get("kunci_jawaban") or "").strip().upper()
+            opsi = s.get("opsi_jawaban")
+            if not isinstance(opsi, list):
+                opsi = []
+            kunci = str(s.get("kunci_jawaban") or "").strip()
+            kunci_display = kunci if len(opsi) == 0 else kunci.upper()
             bedah = str(s.get("bedah_cepat_markdown") or "")
             rev_id = f"rev-soal-{no}"
 
-            opsi_plain = "".join(f'<div class="opsi-item"><div>{render_inline_md(str(o))}</div></div>' for o in opsi)
+            tipe_badge = ""
+            if len(opsi) == 0:
+                tipe_badge = '<span class="soal-meta-badge">Isian Singkat</span>'
+                opsi_block = (
+                    '<div class="short-answer-box">'
+                    '<div class="short-answer-label">Jawaban Isian Singkat</div>'
+                    f'<input type="text" class="short-answer-input" placeholder="Tulis jawaban angka/kata singkat..." aria-label="Jawaban isian singkat soal {html.escape(str(no))}" />'
+                    "</div>"
+                )
+            else:
+                if len(opsi) == 4:
+                    tipe_badge = '<span class="soal-meta-badge">P vs Q (A–D)</span>'
+                opsi_block = "".join(
+                    f'<div class="opsi-item"><div>{render_inline_md(str(o))}</div></div>' for o in opsi
+                )
+
             soal_cards.append(
                 '<div class="card">'
-                f"<h3>Soal {html.escape(str(no))}</h3>"
+                f"<h3>Soal {html.escape(str(no))}{tipe_badge}</h3>"
                 f"{render_visual(s.get('visual'))}"
                 f"{render_block_md(pertanyaan)}"
-                f"{opsi_plain}"
+                f"{opsi_block}"
                 f'<button type="button" class="btn-toggle" data-reveal="{rev_id}" '
                 'data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">'
                 "Lihat Kunci &amp; Pembahasan</button>"
                 f'<div class="reveal-box" id="{rev_id}">'
-                f'<p><strong>Kunci Jawaban: {html.escape(kunci)}</strong></p>'
+                f'<p><strong>Kunci Jawaban: {html.escape(kunci_display)}</strong></p>'
                 f"{render_block_md(bedah)}"
                 "</div></div>"
             )

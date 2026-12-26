@@ -15,10 +15,9 @@
 ## Workflow Simpel (Tanpa Laptop)
 
 1. **Gemini App HP (`@Utbk-Mcp`)**
-   - Baca `docs/KONTEKS_FINAL.md` + materi target di `content/{subtes}/{kode}.json`.
-   - Poles kalimat/alur secara parsial sesuai standar `pu-02-01` & `pu-02-02`.
-   - Panggil `patch_json` / `patch_text` dengan `dry_run: true` dulu.
-   - Setelah sesuai, commit dan ubah status di `data/tracker_revisi.json` ke `revisi_gemini`.
+   - Baca `docs/KONTEKS_FINAL.md` + entri modul di `data/tracker_revisi.json` (`pola`, `modifiers`, `catatan_tambalan`) + silabus terkait di `docs/final_silabus_106.md` + 1 file patokan terdekat (`pu-02-01..05` atau sampel pola sejenis).
+   - Tampilkan ringkasan rancangan singkat jika diminta konfirmasi, atau langsung tulis JSON valid / patch terarah (`dry_run: true` dulu untuk revisi parsial).
+   - Perbarui status di `data/tracker_revisi.json` ke `revisi_gemini` (`last_editor: "gemini-mcp"`).
 
 2. **Antigravity Cloud HP**
    - Jalankan `git pull --rebase`.

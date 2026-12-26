@@ -371,6 +371,157 @@
     border-color: var(--accent);
     color: #fff;
   }
+  /* Laci referensi detail_materi_lengkap (TABEL_LACI) */
+  details.drawer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  details.drawer-card > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 13px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.96em;
+    color: var(--accent-soft);
+    background: var(--surface);
+  }
+  details.drawer-card > summary::-webkit-details-marker { display: none; }
+  details.drawer-card > summary::after {
+    content: "▸";
+    color: var(--accent);
+    font-size: 1em;
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+  }
+  details.drawer-card[open] > summary::after { transform: rotate(90deg); }
+  .drawer-body {
+    padding: 0 12px 12px;
+    border-top: 1px solid var(--border);
+  }
+  details.drawer-group {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    margin-top: 10px;
+    overflow: hidden;
+  }
+  details.drawer-group > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 9px 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.89em;
+    color: var(--text-strong);
+  }
+  details.drawer-group > summary::-webkit-details-marker { display: none; }
+  details.drawer-group > summary::after {
+    content: "+";
+    color: var(--accent-soft);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  details.drawer-group[open] > summary::after { content: "−"; }
+  .drawer-group-body {
+    padding: 0 10px 10px;
+    border-top: 1px solid var(--border);
+  }
+  .drawer-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 10px;
+    margin-top: 8px;
+    font-size: 0.88em;
+    line-height: 1.48;
+  }
+  .drawer-item-title {
+    font-weight: 700;
+    color: var(--text-strong);
+    margin-bottom: 4px;
+  }
+  .drawer-field {
+    margin-top: 5px;
+    color: var(--text);
+  }
+  .drawer-field-label {
+    font-size: 0.82em;
+    font-weight: 700;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 1px;
+  }
+  .drawer-field-trap .drawer-field-label { color: #FCA5A5; }
+  /* Kotak bacaan stimulus_utama_bersama (ramah HP 360px) */
+  .passage-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 12px 13px;
+    max-height: 360px;
+    overflow-y: auto;
+    font-size: 0.94em;
+    line-height: 1.65;
+    -webkit-overflow-scrolling: touch;
+  }
+  .passage-hint {
+    font-size: 0.74em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  /* Format Isian Singkat di Zona 3 */
+  .short-answer-box {
+    background: var(--surface-2);
+    border: 1px dashed var(--border-strong);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 8px 0 6px;
+  }
+  .short-answer-label {
+    font-size: 0.76em;
+    font-weight: 700;
+    color: var(--accent-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  .short-answer-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    color: var(--text-strong);
+    padding: 8px 10px;
+    font-size: 0.92em;
+    font-family: inherit;
+  }
+  .short-answer-input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .soal-meta-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    font-size: 0.72em;
+    font-weight: 600;
+    vertical-align: middle;
+  }
   .footer {
     margin-top: 20px;
     text-align: center;
@@ -399,7 +550,7 @@
 <div class="card"><h2>Ringkasan Kontras Cepat</h2><p>1. <strong>Empat fakta berbeda pada satu aturan <code>&quot;Jika hujan, latihan dibatalkan&quot;</code> (<code>P → Q</code>):</strong></p><ul><li><strong>Sah (Modus Ponens):</strong> <code>&quot;Hari ini hujan&quot;</code> (<code>P</code>) → <strong>Latihan pasti dibatalkan</strong> (<code>Q</code>).</li><li><strong>Sah (Modus Tollens):</strong> <code>&quot;Latihan tidak dibatalkan&quot;</code> (<code>¬Q</code>) → <strong>Pasti tidak hujan</strong> (<code>¬P</code>).</li><li><strong>Jalan Buntu (Membenarkan Akibat):</strong> <code>&quot;Latihan dibatalkan&quot;</code> (<code>Q</code>) → <strong>Belum tentu hujan</strong> (bisa batal karena alasan lain).</li><li><strong>Jalan Buntu (Menyangkal Sebab):</strong> <code>&quot;Tidak hujan&quot;</code> (<code>¬P</code>) → <strong>Latihan belum tentu berjalan</strong> (hujan bukan satu-satunya penyebab batal).</li></ul><p>2. <strong>Beda fakta gugur vs. terpenuhi pada pilihan wajib <code>&quot;Bayar tunai atau QRIS&quot;</code> (<code>P ∨ Q</code>):</strong></p><ul><li><strong>Satu pilihan gugur (<code>¬P</code>):</strong> <code>&quot;Tidak bayar tunai&quot;</code> → <strong>Wajib pakai QRIS</strong> (<code>Q</code>).</li><li><strong>Satu pilihan terpenuhi (<code>P</code>):</strong> <code>&quot;Sudah bayar tunai&quot;</code> → <strong>Belum tentu tidak pakai QRIS</strong> (kata <em>atau</em> bersifat inklusif).</li></ul><p>3. <strong>Beda tarik mundur (Tollens) pada syarat majemuk <code>&quot;Dan&quot;</code> vs. <code>&quot;Atau&quot;</code>:</strong></p><ul><li><strong>Syarat <code>&quot;Dan&quot;</code> (<code>(A ∧ B) → C</code>, fakta <code>¬C</code>):</strong> Hasilnya <strong><code>atau</code></strong> (<code>¬A ∨ ¬B</code>) — cukup salah satu syarat gagal.</li><li><strong>Syarat <code>&quot;Atau&quot;</code> (<code>(A ∨ B) → C</code>, fakta <code>¬C</code>):</strong> Hasilnya <strong><code>dan</code></strong> (<code>¬A ∧ ¬B</code>) — kedua syarat pasti gagal bersamaan.</li></ul></div>
 <h3>Uji Pemahaman (3 Soal)</h3><div class="card"><h3>Soal 1</h3><p>Prosedur kepelabuhanan menetapkan bahwa jika kedalaman alur pasang minimal 12 meter dan kecepatan angin dermaga tidak melebihi 25 knot, kapal kargo diizinkan langsung bersandar di dermaga utama. Selain itu, bongkar muat derek otomatis dilakukan hanya jika pengiriman peti kemas ke gudang berikat dimulai pada shift yang sama. Sementara itu, apabila kapal kargo diizinkan langsung bersandar di dermaga utama, bongkar muat derek otomatis langsung dilakukan.</p><p>Pada pemantauan sore ini, pengiriman peti kemas KM Samudra 07 ke gudang berikat belum dimulai pada shift yang sama. <strong>Manakah simpulan yang pasti benar mengenai kondisi KM Samudra 07 sore ini?</strong></p><div class="opsi-item"><div>A. Kedalaman alur pasang kurang dari 12 meter dan kecepatan angin dermaga melebihi 25 knot sehingga kapal gagal bersandar.</div></div><div class="opsi-item"><div>B. Kedalaman alur pasang kurang dari 12 meter atau kecepatan angin dermaga melebihi 25 knot pada sore hari tersebut.</div></div><div class="opsi-item"><div>C. Kedalaman alur pasang tidak melebihi 12 meter atau kecepatan angin dermaga minimal 25 knot pada sore hari tersebut.</div></div><div class="opsi-item"><div>D. Bongkar muat derek otomatis tetap dilakukan meskipun pengiriman peti kemas ke gudang berikat belum dimulai.</div></div><div class="opsi-item"><div>E. Kapal kargo tidak diizinkan bersandar, sedangkan kedalaman alur pasang dan kecepatan angin dermaga belum dapat dipastikan.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: B</strong></p><p><strong>Pembahasan (Rantai Syarat + Hanya Jika + Tarik Mundur Syarat Majemuk Dan + Batas Angka):</strong></p><p>Petakan ketiga aturan menjadi satu rantai searah:</p><p>1. <code>(Pasang ≥ 12 ∧ Angin ≤ 25) → Bersandar</code></p><p>2. <code>Bersandar → Derek otomatis</code></p><p>3. Pola <em>hanya jika</em>: <code>Derek otomatis → Pengiriman dimulai</code></p><p>Rantai utuhnya adalah <code>(Pasang ≥ 12 ∧ Angin ≤ 25) → Bersandar → Derek otomatis → Pengiriman dimulai</code>. Karena faktanya pengiriman belum dimulai (<code>¬Pengiriman</code>), tarik mundur berantai lewat Modus Tollens: derek otomatis tidak dilakukan (<code>¬Derek</code>), kapal tidak diizinkan bersandar (<code>¬Bersandar</code>), hingga mengingkari syarat majemuk di pangkal: <code>¬(Pasang ≥ 12 ∧ Angin ≤ 25)</code> yang berubah menjadi <code>Pasang &lt; 12 ∨ Angin &gt; 25</code> (<em>kedalaman alur pasang kurang dari 12 meter atau kecepatan angin dermaga melebihi 25 knot</em>).</p><ul><li><strong>Opsi A salah</strong> karena lupa mengubah kata hubung <em>dan</em> menjadi <em>atau</em> saat mengingkari syarat majemuk, seolah kedua kondisi alam pasti gagal bersamaan.</li><li><strong>Opsi C salah</strong> karena salah menggeser titik batas angka (<code>&lt; 12</code> diubah menjadi <code>≤ 12</code> dan <code>&gt; 25</code> diubah menjadi <code>≥ 25</code>, padahal tepat 12 meter dan tepat 25 knot justru memenuhi syarat).</li><li><strong>Opsi D salah</strong> karena bertentangan langsung dengan aturan <em>hanya jika</em> (<code>Derek → Pengiriman</code>): saat pengiriman belum dimulai, derek otomatis mustahil dilakukan.</li><li><strong>Opsi E salah</strong> karena berhenti di tengah rantai dan mengira kegagalan izin bersandar tidak bisa ditarik mundur ke syarat kedalaman alur dan kecepatan angin.</li></ul></div></div><div class="card"><h3>Soal 2</h3><p>Sistem pendingin pusat data Menara Cakra dialihkan ke generator cadangan, kecuali pasokan listrik gardu induk stabil. Setiap kali sistem pendingin dialihkan ke generator cadangan, ruang server wajib mengaktifkan mode hemat daya atau membuka katup ventilasi darurat. Apabila katup ventilasi darurat dibuka, lampu indikator merah di ruang kendali menyala. Di sisi lain, jika suhu ruang server melampaui 28°C, ruang server mengaktifkan mode hemat daya.</p><p>Malam ini, pasokan listrik gardu induk tidak stabil, sementara lampu indikator merah di ruang kendali terpantau padam. <strong>Manakah simpulan yang pasti benar mengenai kondisi pusat data Menara Cakra malam ini?</strong></p><div class="opsi-item"><div>A. Ruang server mengaktifkan mode hemat daya dan suhu ruang server dipastikan melampaui 28°C.</div></div><div class="opsi-item"><div>B. Sistem pendingin tidak dialihkan ke generator cadangan karena lampu indikator merah tetap padam.</div></div><div class="opsi-item"><div>C. Katup ventilasi darurat tetap dibuka agar sistem pendingin generator cadangan bekerja normal.</div></div><div class="opsi-item"><div>D. Ruang server tidak mengaktifkan mode hemat daya karena suhu ruang server belum tentu melampaui 28°C.</div></div><div class="opsi-item"><div>E. Ruang server mengaktifkan mode hemat daya, sedangkan kondisi suhu ruang server melampaui 28°C belum dapat dipastikan.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: E</strong></p><p><strong>Pembahasan (Pola Kecuali + Rantai Pilihan Wajib 2 Langkah + Jalan Buntu Membenarkan Akibat):</strong></p><p>Susun seluruh aturan ke bentuk panah terlebih dahulu:</p><p>1. Pola <em>kecuali</em>: <code>¬Stabil → Generator</code></p><p>2. <code>Generator → (Hemat daya ∨ Ventilasi darurat)</code></p><p>3. <code>Ventilasi darurat → Lampu merah</code></p><p>4. <code>Suhu &gt; 28°C → Hemat daya</code></p><p>Tarik kesimpulan secara bertahap dari fakta <code>¬Stabil</code> dan <code>¬Lampu merah</code>:</p><ul><li>Dari (1) dan <code>¬Stabil</code> (Modus Ponens) → sistem dialihkan ke <strong>generator cadangan</strong>.</li><li>Dari (2) dan <code>Generator</code> (Modus Ponens) → berlaku kewajiban <code>Hemat daya ∨ Ventilasi darurat</code>.</li><li>Dari (3) dan <code>¬Lampu merah</code> (Modus Tollens) → katup <strong>ventilasi darurat tidak dibuka</strong> (<code>¬Ventilasi</code>).</li><li>Dengan Pilihan Wajib, gugurnya ventilasi memaksa <strong>ruang server mengaktifkan mode hemat daya</strong>.</li><li>Terakhir, pada aturan (4) <code>Suhu &gt; 28°C → Hemat daya</code>, fakta mode hemat daya aktif (<code>Q</code>) adalah jalan buntu <strong>membenarkan akibat</strong>, sehingga suhu melampaui 28°C <strong>belum dapat dipastikan</strong>.</li></ul><ul><li><strong>Opsi A salah</strong> karena terjebak membenarkan akibat pada aturan keempat—mode hemat daya aktif malam ini dipicu oleh pengalihan generator dan tertutupnya ventilasi, bukan otomatis membuktikan suhu di atas 28°C.</li><li><strong>Opsi B salah</strong> karena mencampur jalur aturan pertama dan ketiga; ketidakstabilan gardu induk sudah langsung memastikan pengalihan ke generator cadangan.</li><li><strong>Opsi C salah</strong> karena menyalahi Modus Tollens pada aturan ketiga—lampu merah yang padam membuktikan katup ventilasi darurat tidak dibuka.</li><li><strong>Opsi D salah</strong> karena mengabaikan kewajiban <em>atau</em> dari pengalihan generator yang sudah memaksa mode hemat daya aktif, meski status suhu tidak diketahui.</li></ul></div></div><div class="card"><h3>Soal 3</h3><p>Setiap peserta sertifikasi auditor lingkungan yang tidak menyerahkan laporan studi kasus lapangan akan dinyatakan gugur pada tahap verifikasi berkas. Selain itu, setiap peserta yang lolos tahap verifikasi berkas wajib mengikuti ujian praktik pemetaan risiko atau wawancara panel ahli. Pada gelombang tahun ini, sebagian peserta asal Kalimantan lolos tahap verifikasi berkas, tetapi tidak mengikuti wawancara panel ahli.</p><p><strong>Manakah simpulan yang pasti benar mengenai peserta sertifikasi pada gelombang tahun ini?</strong></p><div class="opsi-item"><div>A. Semua peserta asal Kalimantan telah menyerahkan laporan studi kasus lapangan serta mengikuti ujian praktik pemetaan risiko.</div></div><div class="opsi-item"><div>B. Sebagian peserta asal Kalimantan tidak menyerahkan laporan studi kasus lapangan, tetapi wajib mengikuti ujian praktik pemetaan risiko.</div></div><div class="opsi-item"><div>C. Sebagian peserta asal Kalimantan menyerahkan laporan studi kasus lapangan dan wajib mengikuti ujian praktik pemetaan risiko.</div></div><div class="opsi-item"><div>D. Sebagian peserta asal Kalimantan menyerahkan laporan studi kasus lapangan, tetapi kewajiban ujian praktik pemetaan risikonya belum pasti.</div></div><div class="opsi-item"><div>E. Semua peserta sertifikasi yang mengikuti ujian praktik pemetaan risiko dipastikan berasal dari Kalimantan dan tidak mengikuti wawancara.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: C</strong></p><p><strong>Pembahasan (Tollens Klausa Negatif + Pilihan Wajib Atau + Batas Kuantor Sebagian):</strong></p><p>Petakan kedua aturan umum yang berlaku bagi setiap peserta:</p><p>1. <code>Tidak serah laporan (¬L) → Gugur (G)</code></p><p>2. <code>Lolos / tidak gugur (¬G) → (Ujian praktik ∨ Wawancara panel)</code></p><p>Fakta membahas subkelompok <em>sebagian peserta asal Kalimantan</em> yang lolos (<code>¬G</code>) sekaligus tidak mengikuti wawancara (<code>¬Wawancara</code>).</p><ul><li>Terapkan Modus Tollens pada (1) untuk subkelompok tersebut: karena lolos (<code>¬G</code>), ingkaran dari <code>¬L</code> saling meniadakan sehingga mereka pasti <strong>menyerahkan laporan studi kasus lapangan</strong> (<code>L</code>).</li><li>Terapkan Modus Ponens pada (2): karena lolos, mereka wajib <code>Ujian praktik ∨ Wawancara panel</code>. Karena tidak mengikuti wawancara (<code>¬Wawancara</code>), Pilihan Wajib memaksa mereka <strong>wajib mengikuti ujian praktik pemetaan risiko</strong>.</li><li>Karena fakta hanya mencakup sebagian peserta asal Kalimantan, simpulan tetap dibatasi dengan kata <strong>sebagian</strong>.</li></ul><ul><li><strong>Opsi A salah</strong> karena melompat dari premis <em>sebagian</em> menjadi kesimpulan <em>semua</em> peserta asal Kalimantan.</li><li><strong>Opsi B salah</strong> karena lupa melepas kata <em>tidak</em> pada klausa negatif saat menerapkan Modus Tollens dari fakta lolos verifikasi berkas.</li><li><strong>Opsi D salah</strong> karena gagal menerapkan aturan pilihan wajib (<code>atau</code>) setelah salah satu jalur (wawancara panel) tidak diikuti.</li><li><strong>Opsi E salah</strong> karena membalik arah hubungan kelompok dan menyamaratakan seluruh peserta ujian praktik berasal dari Kalimantan.</li></ul></div></div>
     </div>
-    <div class="footer">content/pu/pu-02-03.json &middot; 2026-12-26 08:57 WIB</div>
+    <div class="footer">content/pu/pu-02-03.json &middot; 2026-12-26 10:21 WIB</div>
   </main>
   
 <script>

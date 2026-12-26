@@ -371,6 +371,157 @@
     border-color: var(--accent);
     color: #fff;
   }
+  /* Laci referensi detail_materi_lengkap (TABEL_LACI) */
+  details.drawer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  details.drawer-card > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 13px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.96em;
+    color: var(--accent-soft);
+    background: var(--surface);
+  }
+  details.drawer-card > summary::-webkit-details-marker { display: none; }
+  details.drawer-card > summary::after {
+    content: "▸";
+    color: var(--accent);
+    font-size: 1em;
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+  }
+  details.drawer-card[open] > summary::after { transform: rotate(90deg); }
+  .drawer-body {
+    padding: 0 12px 12px;
+    border-top: 1px solid var(--border);
+  }
+  details.drawer-group {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    margin-top: 10px;
+    overflow: hidden;
+  }
+  details.drawer-group > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 9px 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.89em;
+    color: var(--text-strong);
+  }
+  details.drawer-group > summary::-webkit-details-marker { display: none; }
+  details.drawer-group > summary::after {
+    content: "+";
+    color: var(--accent-soft);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  details.drawer-group[open] > summary::after { content: "−"; }
+  .drawer-group-body {
+    padding: 0 10px 10px;
+    border-top: 1px solid var(--border);
+  }
+  .drawer-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 10px;
+    margin-top: 8px;
+    font-size: 0.88em;
+    line-height: 1.48;
+  }
+  .drawer-item-title {
+    font-weight: 700;
+    color: var(--text-strong);
+    margin-bottom: 4px;
+  }
+  .drawer-field {
+    margin-top: 5px;
+    color: var(--text);
+  }
+  .drawer-field-label {
+    font-size: 0.82em;
+    font-weight: 700;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 1px;
+  }
+  .drawer-field-trap .drawer-field-label { color: #FCA5A5; }
+  /* Kotak bacaan stimulus_utama_bersama (ramah HP 360px) */
+  .passage-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 12px 13px;
+    max-height: 360px;
+    overflow-y: auto;
+    font-size: 0.94em;
+    line-height: 1.65;
+    -webkit-overflow-scrolling: touch;
+  }
+  .passage-hint {
+    font-size: 0.74em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  /* Format Isian Singkat di Zona 3 */
+  .short-answer-box {
+    background: var(--surface-2);
+    border: 1px dashed var(--border-strong);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 8px 0 6px;
+  }
+  .short-answer-label {
+    font-size: 0.76em;
+    font-weight: 700;
+    color: var(--accent-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  .short-answer-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    color: var(--text-strong);
+    padding: 8px 10px;
+    font-size: 0.92em;
+    font-family: inherit;
+  }
+  .short-answer-input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .soal-meta-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    font-size: 0.72em;
+    font-weight: 600;
+    vertical-align: middle;
+  }
   .footer {
     margin-top: 20px;
     text-align: center;
@@ -399,7 +550,7 @@
 <div class="card"><h2>Ringkasan Kontras Cepat</h2><p>1. <strong>Beda 1 kata pada kalimat syarat (arah sebab–akibat):</strong></p><ul><li><strong>Syarat cukup (<code>jika</code>):</strong> &quot;Lampu menyala <strong>jika</strong> sensor terpicu&quot; → Sensor terpicu pasti membuat lampu menyala; jika lampu menyala, belum tentu karena sensor.</li><li><strong>Syarat wajib (<code>hanya jika</code>):</strong> &quot;Lampu menyala <strong>hanya jika</strong> sensor terpicu&quot; → Lampu menyala pasti karena sensor terpicu; jika sensor terpicu, lampu belum tentu menyala.</li><li><strong>Syarat dua arah (<code>jika dan hanya jika</code>):</strong> &quot;Lampu menyala <strong>jika dan hanya jika</strong> sensor terpicu&quot; → Keduanya selalu kompak (sama-sama terjadi atau sama-sama tidak).</li></ul><p>2. <strong>Beda makna kata <code>atau</code> (terbuka vs. pilih satu):</strong></p><ul><li><strong><code>Atau</code> inklusif (bawaan UTBK):</strong> &quot;Diskon bagi pengguna QRIS <strong>atau</strong> belanja minimal Rp100.000&quot; → Memenuhi keduanya (QRIS + Rp150.000) tetap sah dapat diskon.</li><li><strong><code>Atau</code> eksklusif (ada pembatas tegas):</strong> &quot;Pilih <strong>salah satu saja</strong>: potongan ongkir <strong>atau</strong> potongan harga&quot; → Mengambil keduanya tidak sah.</li></ul><p>3. <strong>Beda titik batas angka (angka batas masuk atau tidak):</strong></p><ul><li><strong>Batas termasuk (<code>≥</code> dan <code>≤</code>):</strong> &quot;Minimal 80&quot; atau &quot;Tidak melebihi 80&quot; → Angka tepat <strong>80 ikut masuk</strong>.</li><li><strong>Batas tidak termasuk (<code>&gt;</code> dan <code>&lt;</code>):</strong> &quot;Melampaui 80&quot; atau &quot;Kurang dari 80&quot; → Angka tepat <strong>80 tidak masuk</strong>.</li></ul></div>
 <h3>Uji Pemahaman (3 Soal)</h3><div class="card"><h3>Soal 1</h3><p>Sebuah lembaga riset menetapkan bahwa peneliti tidak mungkin memperoleh hibah publikasi tanpa memiliki indeks sitasi lebih dari 12 dan tingkat plagiarisme tidak melebihi 15%. Sementara itu, makalah langsung masuk tahap peninjauan cepat apabila dikirim sebelum 10 Mei dan menyertakan data mentah.</p><p>Pada periode ini, makalah dr. Hadi telah memperoleh hibah publikasi. Selain itu, makalah tersebut dikirim pada 8 Mei, meskipun belum menyertakan data mentah.</p><p><strong>Simpulan manakah yang pasti benar mengenai makalah dr. Hadi?</strong></p><div class="opsi-item"><div>A. Indeks sitasinya minimal 12, plagiarismenya maksimal 15%, dan makalahnya belum tentu masuk peninjauan cepat.</div></div><div class="opsi-item"><div>B. Indeks sitasinya di atas 12, plagiarismenya kurang dari 15%, dan makalahnya belum tentu masuk peninjauan cepat.</div></div><div class="opsi-item"><div>C. Indeks sitasinya di atas 12, plagiarismenya paling tinggi 15%, dan makalahnya belum tentu masuk peninjauan cepat.</div></div><div class="opsi-item"><div>D. Indeks sitasinya di atas 12, plagiarismenya paling tinggi 15%, dan makalahnya pasti ditolak dari peninjauan cepat.</div></div><div class="opsi-item"><div>E. Indeks sitasinya di atas 12, plagiarismenya paling tinggi 15%, dan makalahnya pasti masuk peninjauan cepat.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: C</strong></p><p><strong>Pembahasan (Syarat Perlu Tanpa + Batas Angka + Syarat Majemuk Dan + Kata Kontras):</strong></p><p>Karena makalah dr. Hadi telah memperoleh hibah publikasi, kedua syarat wajibnya pasti terpenuhi: indeks sitasi di atas 12 (<code>&gt; 12</code>) dan tingkat plagiarisme paling tinggi 15% (<code>≤ 15%</code>). Pada aturan kedua, pengiriman 8 Mei tidak disertai data mentah (kata <em>meskipun</em> tetap berfungsi sebagai <em>dan</em>), sehingga syarat cukup belum lengkap dan status peninjauan cepatnya <strong>belum tentu</strong>.</p><ul><li><strong>Opsi A salah</strong> karena menggeser batas lebih dari 12 (<code>&gt; 12</code>) menjadi minimal 12 (<code>≥ 12</code>).</li><li><strong>Opsi B salah</strong> karena mempersempit batas tidak melebihi 15% (<code>≤ 15%</code>) menjadi kurang dari 15% (<code>&lt; 15%</code>).</li><li><strong>Opsi D salah</strong> karena mengira gagalnya syarat cukup (<em>apabila</em>) otomatis memblokir peninjauan cepat, padahal bisa saja ada jalur lain.</li><li><strong>Opsi E salah</strong> karena mengabaikan fakta setelah kata <em>meskipun</em> pada syarat majemuk <em>dan</em>.</li></ul></div></div><div class="card"><h3>Soal 2</h3><p>Di sebuah klinik rawat jalan, pasien dilarang menebus obat racikan di loket cepat, kecuali jumlah item resepnya kurang dari 4 jenis. Selain itu, pasien mendapatkan layanan antar gratis jika dan hanya jika termasuk kelompok lansia atau tinggal dalam radius maksimal 3 km dari klinik.</p><p>Pagi ini, Pak Arman membawa resep berisi tepat 4 jenis obat, berusia 68 tahun (kelompok lansia), dan tinggal berjarak 2 km dari klinik. Bu Ratna membawa resep berisi 2 jenis obat, bukan lansia, dan tinggal berjarak 5 km dari klinik.</p><p><strong>Berdasarkan ketentuan klinik tersebut, simpulan manakah yang pasti benar?</strong></p><div class="opsi-item"><div>A. Pak Arman pasti dilarang di loket cepat dan gagal mendapat antar gratis, sedangkan Bu Ratna pasti tidak mendapat antar gratis.</div></div><div class="opsi-item"><div>B. Pak Arman belum tentu dilarang di loket cepat dan pasti mendapat antar gratis, sedangkan Bu Ratna belum tentu boleh di loket cepat.</div></div><div class="opsi-item"><div>C. Pak Arman pasti dilarang di loket cepat dan pasti mendapat antar gratis, sedangkan Bu Ratna pasti boleh di loket cepat.</div></div><div class="opsi-item"><div>D. Pak Arman pasti dilarang di loket cepat dan pasti mendapat antar gratis, sedangkan Bu Ratna belum tentu gagal mendapat antar gratis.</div></div><div class="opsi-item"><div>E. Pak Arman pasti dilarang di loket cepat dan pasti mendapat antar gratis, sedangkan Bu Ratna belum tentu boleh di loket cepat.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: E</strong></p><p><strong>Pembahasan (Kecuali Larangan + Batas Angka + Jika dan Hanya Jika + Atau Inklusif):</strong></p><p>Resep Pak Arman berisi tepat 4 jenis (belum memenuhi <em>kurang dari 4</em>), sehingga ia <strong>pasti dilarang</strong> menebus di loket cepat. Ia juga memenuhi kedua syarat <em>atau</em> inklusif (lansia sekaligus berjarak 2 km <code>≤ 3 km</code>), sehingga pada aturan dua arah (<em>jika dan hanya jika</em>) ia <strong>pasti mendapat antar gratis</strong>. Sementara itu, resep Bu Ratna (2 jenis) memenuhi pengecualian <em>kecuali</em>, tetapi itu baru membuka peluang izin (<strong>belum tentu boleh</strong> di loket cepat), dan karena kedua syarat <em>atau</em> gagal, ia <strong>pasti tidak mendapat</strong> antar gratis.</p><ul><li><strong>Opsi A salah</strong> karena mengira kata <em>atau</em> bersifat eksklusif sehingga Pak Arman gugur saat memenuhi keduanya.</li><li><strong>Opsi B salah</strong> karena menganggap tepat 4 jenis sudah memenuhi syarat kurang dari 4 jenis.</li><li><strong>Opsi C salah</strong> karena mengira lolos dari kata <em>kecuali</em> pada kalimat larangan otomatis menjamin Bu Ratna pasti boleh di loket cepat.</li><li><strong>Opsi D salah</strong> karena membuka peluang jalur cadangan bagi Bu Ratna, padahal aturan <em>jika dan hanya jika</em> mengunci kedua arah.</li></ul></div></div><div class="card"><h3>Soal 3</h3><p>Sistem cadangan listrik gedung aktif apabila pasokan PLN padam atau tegangan turun di bawah 190 volt; saat sistem cadangan aktif, gedung menyalakan generator diesel atau baterai surya. Sementara itu, ruang server memutus pendingin utama hanya jika suhu ruang berada di bawah 16°C.</p><p>Sore ini, pasokan PLN normal dan tegangan stabil di 220 volt, namun sistem cadangan tetap diaktifkan teknisi untuk pengujian dengan menyalakan baterai surya saja (generator diesel mati). Di saat yang sama, suhu ruang server tercatat 18°C, tetapi sistem ruang server memutus pendingin utama.</p><p><strong>Berdasarkan ketentuan sistem gedung tersebut, evaluasi manakah yang tepat mengenai kejadian sore ini?</strong></p><div class="opsi-item"><div>A. Aktivasi sistem cadangan tidak melanggar ketentuan gedung, sedangkan pemutusan pendingin ruang server jelas melanggar ketentuan.</div></div><div class="opsi-item"><div>B. Aktivasi sistem cadangan melanggar ketentuan karena pasokan normal, sedangkan pemutusan pendingin ruang server tidak melanggar ketentuan.</div></div><div class="opsi-item"><div>C. Baik aktivasi sistem cadangan maupun pemutusan pendingin ruang server sama-sama tidak melanggar ketentuan sistem gedung.</div></div><div class="opsi-item"><div>D. Baik aktivasi sistem cadangan maupun pemutusan pendingin ruang server sama-sama melanggar ketentuan karena generator mati.</div></div><div class="opsi-item"><div>E. Aktivasi sistem cadangan melanggar ketentuan karena generator mati, sedangkan pemutusan pendingin ruang server tidak melanggar ketentuan.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: A</strong></p><p><strong>Pembahasan (Uji Pelanggaran Satu Arah + Akibat Atau Inklusif + Syarat Perlu Hanya Jika):</strong></p><p>Aturan aktivasi sistem cadangan bersifat satu arah (<em>apabila</em>), sehingga menyalakan sistem cadangan untuk pengujian saat pasokan normal <strong>tidak melanggar</strong> aturan. Saat sistem cadangan aktif, menyalakan baterai surya saja sudah memenuhi syarat akibat <em>atau</em> (cukup minimal satu). Sebaliknya, pada ruang server berlaku syarat perlu <em>hanya jika</em> (<code>memutus pendingin → suhu &lt; 16°C</code>); karena pendingin diputus padahal suhu 18°C (tidak di bawah 16°C), kejadian itu <strong>jelas melanggar</strong> ketentuan.</p><ul><li><strong>Opsi B salah</strong> karena menyamakan <em>apabila</em> dengan syarat dua arah sekaligus membalik arah <em>hanya jika</em>.</li><li><strong>Opsi C salah</strong> karena membalik arah <em>hanya jika</em> dan mengira pemutusan saat suhu 18°C tetap sah.</li><li><strong>Opsi D salah</strong> karena mengubah kata <em>atau</em> pada sumber daya cadangan menjadi <em>dan</em> (menuntut generator dan baterai menyala bersamaan).</li><li><strong>Opsi E salah</strong> karena menuntut generator ikut menyala pada pola <em>atau</em> sekaligus membalik arah <em>hanya jika</em>.</li></ul></div></div>
     </div>
-    <div class="footer">content/pu/pu-02-01.json &middot; 2026-12-25 21:26 WIB</div>
+    <div class="footer">content/pu/pu-02-01.json &middot; 2026-12-26 10:21 WIB</div>
   </main>
   
 <script>

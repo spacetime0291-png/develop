@@ -371,6 +371,157 @@
     border-color: var(--accent);
     color: #fff;
   }
+  /* Laci referensi detail_materi_lengkap (TABEL_LACI) */
+  details.drawer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  details.drawer-card > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 13px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.96em;
+    color: var(--accent-soft);
+    background: var(--surface);
+  }
+  details.drawer-card > summary::-webkit-details-marker { display: none; }
+  details.drawer-card > summary::after {
+    content: "▸";
+    color: var(--accent);
+    font-size: 1em;
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+  }
+  details.drawer-card[open] > summary::after { transform: rotate(90deg); }
+  .drawer-body {
+    padding: 0 12px 12px;
+    border-top: 1px solid var(--border);
+  }
+  details.drawer-group {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    margin-top: 10px;
+    overflow: hidden;
+  }
+  details.drawer-group > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 9px 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.89em;
+    color: var(--text-strong);
+  }
+  details.drawer-group > summary::-webkit-details-marker { display: none; }
+  details.drawer-group > summary::after {
+    content: "+";
+    color: var(--accent-soft);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  details.drawer-group[open] > summary::after { content: "−"; }
+  .drawer-group-body {
+    padding: 0 10px 10px;
+    border-top: 1px solid var(--border);
+  }
+  .drawer-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 10px;
+    margin-top: 8px;
+    font-size: 0.88em;
+    line-height: 1.48;
+  }
+  .drawer-item-title {
+    font-weight: 700;
+    color: var(--text-strong);
+    margin-bottom: 4px;
+  }
+  .drawer-field {
+    margin-top: 5px;
+    color: var(--text);
+  }
+  .drawer-field-label {
+    font-size: 0.82em;
+    font-weight: 700;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 1px;
+  }
+  .drawer-field-trap .drawer-field-label { color: #FCA5A5; }
+  /* Kotak bacaan stimulus_utama_bersama (ramah HP 360px) */
+  .passage-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 12px 13px;
+    max-height: 360px;
+    overflow-y: auto;
+    font-size: 0.94em;
+    line-height: 1.65;
+    -webkit-overflow-scrolling: touch;
+  }
+  .passage-hint {
+    font-size: 0.74em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  /* Format Isian Singkat di Zona 3 */
+  .short-answer-box {
+    background: var(--surface-2);
+    border: 1px dashed var(--border-strong);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 8px 0 6px;
+  }
+  .short-answer-label {
+    font-size: 0.76em;
+    font-weight: 700;
+    color: var(--accent-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  .short-answer-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    color: var(--text-strong);
+    padding: 8px 10px;
+    font-size: 0.92em;
+    font-family: inherit;
+  }
+  .short-answer-input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .soal-meta-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    font-size: 0.72em;
+    font-weight: 600;
+    vertical-align: middle;
+  }
   .footer {
     margin-top: 20px;
     text-align: center;
@@ -399,7 +550,7 @@
 <div class="card"><h2>Ringkasan Kontras Cepat</h2><p>1. <strong>Beda setara, bantahan, dan jebakan pada kalimat <code>&quot;Jika hujan, jalan basah&quot;</code>:</strong></p><ul><li><strong>Setara (Kontraposisi):</strong> <code>&quot;Jika jalan tidak basah, tidak hujan&quot;</code> (dibalik + diingkari keduanya).</li><li><strong>Setara (Bentuk <code>Atau</code>):</strong> <code>&quot;Tidak hujan atau jalan basah&quot;</code> (ingkari syarat depan + ubah jadi <code>atau</code>).</li><li><strong>Bantahan / Negasi:</strong> <code>&quot;Hujan, tetapi jalan tidak basah&quot;</code> (syarat terjadi, akibat gagal — tanpa kata <code>jika</code>).</li><li><strong>Jebakan Salah (Konvers / Invers):</strong> <code>&quot;Jika jalan basah, hujan&quot;</code> atau <code>&quot;Jika tidak hujan, jalan tidak basah&quot;</code> → Keduanya <strong>tidak setara</strong>.</li></ul><p>2. <strong>Beda ingkaran <code>&quot;Dan&quot;</code> vs. ingkaran <code>&quot;Atau&quot;</code> (kata hubung wajib dibalik):</strong></p><ul><li><strong>Ingkaran <code>&quot;Dan&quot;</code> (<code>A ∧ B</code>):</strong> Jadi <code>&quot;Tidak A atau tidak B&quot;</code> (cukup satu gagal sudah mematahkan).</li><li><strong>Ingkaran <code>&quot;Atau&quot;</code> (<code>A ∨ B</code>):</strong> Jadi <code>&quot;Tidak A dan tidak B&quot;</code> (keduanya harus gagal bersamaan).</li></ul><p>3. <strong>Ingkaran titik batas angka &amp; syarat dua arah:</strong></p><ul><li><strong>Tanda sama dengan ikut berpindah:</strong> Ingkaran <code>≥ 75</code> adalah <code>&lt; 75</code> (75 keluar); ingkaran <code>&gt; 75</code> adalah <code>≤ 75</code> (75 masuk).</li><li><strong>Bantahan <code>&quot;Jika dan hanya jika&quot;</code>:</strong> Terjadi saat kedua sisi tidak kompak (<code>P ∧ ¬Q</code> atau <code>¬P ∧ Q</code>); mengingkari keduanya sekaligus (<code>¬P ↔ ¬Q</code>) justru <strong>setara</strong>, bukan membantah.</li></ul></div>
 <h3>Uji Pemahaman (3 Soal)</h3><div class="card"><h3>Soal 1</h3><p>Regulasi taman nasional menetapkan bahwa pendaki dilarang membuka tenda di zona puncak, kecuali memiliki izin khusus dari balai taman dan membawa perlengkapan keselamatan lengkap. Sementara itu, tim SAR menyatakan bahwa jalur evakuasi barat baru ditutup jika kecepatan angin melampaui 40 km/jam.</p><p><strong>Manakah pernyataan berikut yang memiliki makna sama dengan kedua ketentuan di atas?</strong></p><div class="opsi-item"><div>A. Jika pendaki tidak memiliki izin khusus atau tidak membawa perlengkapan keselamatan lengkap, ia dilarang membuka tenda di zona puncak; selain itu, jika jalur evakuasi barat tidak ditutup, kecepatan angin tidak melebihi 40 km/jam.</div></div><div class="opsi-item"><div>B. Jika pendaki memiliki izin khusus dan membawa perlengkapan keselamatan lengkap, ia pasti diizinkan membuka tenda di zona puncak; selain itu, jika kecepatan angin kurang dari 40 km/jam, jalur evakuasi barat tidak ditutup.</div></div><div class="opsi-item"><div>C. Jika pendaki tidak memiliki izin khusus atau tidak membawa perlengkapan keselamatan lengkap, ia dilarang membuka tenda di zona puncak; selain itu, jika kecepatan angin tidak melebihi 40 km/jam, jalur evakuasi barat tidak ditutup.</div></div><div class="opsi-item"><div>D. Jika pendaki tidak memiliki izin khusus dan tidak membawa perlengkapan keselamatan lengkap, ia dilarang membuka tenda di zona puncak; selain itu, jika kecepatan angin kurang dari 40 km/jam, jalur evakuasi barat tidak ditutup.</div></div><div class="opsi-item"><div>E. Jika pendaki tidak memiliki izin khusus atau tidak membawa perlengkapan keselamatan lengkap, ia dilarang membuka tenda di zona puncak; selain itu, jika kecepatan angin melampaui 40 km/jam, jalur evakuasi barat pasti ditutup.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: C</strong></p><p><strong>Pembahasan (Kecuali Larangan + Ingkaran Dan + Syarat Wajib Baru ... Jika + Kontraposisi + Batas Angka):</strong></p><p>Kalimat pertama berpola <em>Dilarang, kecuali</em> (<code>I ∧ L</code>), yang setara dengan <code>¬(I ∧ L) → Dilarang</code>. Dengan ingkaran <em>dan</em>, bentuknya menjadi <code>(¬I ∨ ¬L) → Dilarang</code> (&quot;tidak memiliki izin khusus atau tidak membawa perlengkapan keselamatan lengkap → dilarang&quot;). Kalimat kedua berpola syarat wajib <code>Tutup → Angin &gt; 40</code>; kontraposisinya (<code>¬Q → ¬P</code>) adalah <code>Angin ≤ 40 → Tidak ditutup</code> (&quot;jika kecepatan angin tidak melebihi 40 km/jam, jalur evakuasi barat tidak ditutup&quot;).</p><ul><li><strong>Opsi A salah</strong> karena kalimat keduanya merupakan invers (<code>¬P → ¬Q</code>: <em>Tidak ditutup → Angin ≤ 40</em>), bukan kontraposisi—jalur tidak ditutup tidak otomatis memastikan angin <code>≤ 40 km/jam</code>.</li><li><strong>Opsi B salah</strong> karena lolos dari syarat <em>kecuali</em> belum tentu menjamin izin membuka tenda, serta mempersempit batas <code>≤ 40</code> menjadi <code>&lt; 40</code> (melewatkan kondisi tepat 40 km/jam).</li><li><strong>Opsi D salah</strong> karena gagal mengubah kata hubung <em>dan</em> menjadi <em>atau</em> saat mengingkari syarat pengecualian.</li><li><strong>Opsi E salah</strong> karena membentuk konvers (<code>Angin &gt; 40 → Ditutup</code>) yang tidak setara dengan syarat wajib <code>Ditutup → Angin &gt; 40</code>.</li></ul></div></div><div class="card"><h3>Soal 2</h3><p>Sebuah perguruan tinggi memberlakukan aturan perpanjangan beasiswa lanjutan: &quot;Beasiswa penuh mahasiswa diperpanjang apabila ia meraih IPS minimal 3,50 serta menyelesaikan tidak kurang dari 20 SKS tanpa nilai D atau E.&quot;</p><p>Seorang auditor akademik hendak membuktikan bahwa pihak kampus melanggar aturan tersebut dalam suatu kasus evaluasi beasiswa. <strong>Temuan fakta manakah yang pasti mematahkan kepatuhan terhadap aturan tersebut?</strong></p><div class="opsi-item"><div>A. Mahasiswa meraih IPS 3,45 dan menyelesaikan 20 SKS tanpa nilai D atau E, dan beasiswanya tidak diperpanjang.</div></div><div class="opsi-item"><div>B. Mahasiswa meraih IPS 3,50 dan menyelesaikan 20 SKS dengan satu nilai D, tetapi beasiswanya tetap diperpanjang.</div></div><div class="opsi-item"><div>C. Mahasiswa meraih IPS 3,70 dan menyelesaikan 24 SKS tanpa nilai D atau E, dan beasiswanya diperpanjang.</div></div><div class="opsi-item"><div>D. Mahasiswa meraih IPS 3,50 dan menyelesaikan 20 SKS tanpa nilai D atau E, tetapi perpanjangan beasiswanya ditolak kampus.</div></div><div class="opsi-item"><div>E. Mahasiswa meraih IPS 3,20 dan menyelesaikan 20 SKS tanpa nilai D atau E, tetapi beasiswanya tetap diperpanjang lewat jalur khusus.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: D</strong></p><p><strong>Pembahasan (Bantahan Implikasi + Syarat Cukup Terbalik Apabila + Batas Angka Tepat):</strong></p><p>Aturan di atas berpola syarat cukup terbalik: <code>(IPS ≥ 3,50 ∧ SKS ≥ 20 ∧ Tanpa D/E) → Diperpanjang</code>. Bukti pelanggaran aturan satu arah <code>P → Q</code> hanya satu: seluruh syarat <code>P</code> terpenuhi, tetapi akibat <code>Q</code> gagal (<code>P ∧ ¬Q</code>). Pada opsi D, IPS 3,50 memenuhi minimal 3,50 dan 20 SKS memenuhi tidak kurang dari 20, tanpa nilai D atau E—seluruh syarat <code>P</code> lengkap, namun perpanjangan beasiswanya ditolak kampus.</p><ul><li><strong>Opsi A salah</strong> karena syarat IPS gagal (<code>3,45 &lt; 3,50</code>), sehingga tidak memperpanjang beasiswa tidak melanggar aturan.</li><li><strong>Opsi B salah</strong> karena ada satu nilai D sehingga syarat <code>P</code> tidak terpenuhi; pada aturan satu arah <em>apabila</em>, tetap memperpanjang beasiswa saat syarat gagal tidak melanggar ketentuan.</li><li><strong>Opsi C salah</strong> karena syarat dan akibat sama-sama terpenuhi, yang justru mematuhi aturan.</li><li><strong>Opsi E salah</strong> karena syarat <code>P</code> gagal (IPS 3,20); pada aturan satu arah, memberi perpanjangan lewat jalur khusus tidak melanggar ketentuan tersebut.</li></ul></div></div><div class="card"><h3>Soal 3</h3><p>Di sebuah fasilitas pengolahan air, alarm darurat berbunyi jika dan hanya jika (kekeruhan air melebihi 5 NTU dan kadar klorin kurang dari 0,5 mg/L) atau tekanan pipa utama turun di bawah 2 bar.</p><p>Teknisi ingin mencatat kondisi lengkap ketika alarm darurat pasti tidak berbunyi sesuai ketentuan fasilitas tersebut. <strong>Kondisi manakah yang pasti sesuai dengan keadaan alarm darurat tidak berbunyi?</strong></p><div class="opsi-item"><div>A. (Kekeruhan air tidak melebihi 5 NTU atau kadar klorin minimal 0,5 mg/L) dan tekanan pipa utama minimal 2 bar.</div></div><div class="opsi-item"><div>B. (Kekeruhan air kurang dari 5 NTU atau kadar klorin lebih dari 0,5 mg/L) dan tekanan pipa utama lebih dari 2 bar.</div></div><div class="opsi-item"><div>C. (Kekeruhan air tidak melebihi 5 NTU dan kadar klorin minimal 0,5 mg/L) dan tekanan pipa utama minimal 2 bar.</div></div><div class="opsi-item"><div>D. (Kekeruhan air tidak melebihi 5 NTU atau kadar klorin minimal 0,5 mg/L) atau tekanan pipa utama minimal 2 bar.</div></div><div class="opsi-item"><div>E. (Kekeruhan air melebihi 5 NTU atau kadar klorin minimal 0,5 mg/L) dan tekanan pipa utama minimal 2 bar.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: A</strong></p><p><strong>Pembahasan (Syarat Dua Arah + Ingkaran Berlapis + Batas Angka Tepat):</strong></p><p>Karena aturannya <em>jika dan hanya jika</em>, kondisi <code>¬Alarm</code> setara langsung dengan ingkaran sisi syarat: <code>¬[(Kekeruhan &gt; 5 ∧ Klorin &lt; 0,5) ∨ Tekanan &lt; 2]</code>. Pecah secara bertahap dari luar ke dalam:</p><p>1. Ubah <strong>atau</strong> utama menjadi <strong>dan</strong>: <code>¬(Kekeruhan &gt; 5 ∧ Klorin &lt; 0,5) ∧ ¬(Tekanan &lt; 2)</code>.</p><p>2. Ubah <strong>dan</strong> di dalam kurung menjadi <strong>atau</strong> serta balik tiap batas angkanya secara tepat: <code>(Kekeruhan ≤ 5 ∨ Klorin ≥ 0,5) ∧ Tekanan ≥ 2</code>.</p><p>Hasilnya: <em>(kekeruhan air tidak melebihi 5 NTU atau kadar klorin minimal 0,5 mg/L) dan tekanan pipa utama minimal 2 bar.</em></p><ul><li><strong>Opsi B salah</strong> karena menggeser ketiga batas angka tepat (<code>≤ 5</code> menjadi <code>&lt; 5</code>, <code>≥ 0,5</code> menjadi <code>&gt; 0,5</code>, dan <code>≥ 2</code> menjadi <code>&gt; 2</code>).</li><li><strong>Opsi C salah</strong> karena gagal mengubah kata <em>dan</em> di dalam kurung menjadi <em>atau</em>.</li><li><strong>Opsi D salah</strong> karena gagal mengubah kata <em>atau</em> utama menjadi <em>dan</em>.</li><li><strong>Opsi E salah</strong> karena lupa mengingkari pernyataan pertama (kekeruhan air melebihi 5 NTU).</li></ul></div></div>
     </div>
-    <div class="footer">content/pu/pu-02-02.json &middot; 2026-12-25 21:26 WIB</div>
+    <div class="footer">content/pu/pu-02-02.json &middot; 2026-12-26 10:21 WIB</div>
   </main>
   
 <script>

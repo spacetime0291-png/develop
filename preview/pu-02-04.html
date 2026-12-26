@@ -371,6 +371,157 @@
     border-color: var(--accent);
     color: #fff;
   }
+  /* Laci referensi detail_materi_lengkap (TABEL_LACI) */
+  details.drawer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  details.drawer-card > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 13px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.96em;
+    color: var(--accent-soft);
+    background: var(--surface);
+  }
+  details.drawer-card > summary::-webkit-details-marker { display: none; }
+  details.drawer-card > summary::after {
+    content: "▸";
+    color: var(--accent);
+    font-size: 1em;
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+  }
+  details.drawer-card[open] > summary::after { transform: rotate(90deg); }
+  .drawer-body {
+    padding: 0 12px 12px;
+    border-top: 1px solid var(--border);
+  }
+  details.drawer-group {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    margin-top: 10px;
+    overflow: hidden;
+  }
+  details.drawer-group > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 9px 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.89em;
+    color: var(--text-strong);
+  }
+  details.drawer-group > summary::-webkit-details-marker { display: none; }
+  details.drawer-group > summary::after {
+    content: "+";
+    color: var(--accent-soft);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  details.drawer-group[open] > summary::after { content: "−"; }
+  .drawer-group-body {
+    padding: 0 10px 10px;
+    border-top: 1px solid var(--border);
+  }
+  .drawer-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 10px;
+    margin-top: 8px;
+    font-size: 0.88em;
+    line-height: 1.48;
+  }
+  .drawer-item-title {
+    font-weight: 700;
+    color: var(--text-strong);
+    margin-bottom: 4px;
+  }
+  .drawer-field {
+    margin-top: 5px;
+    color: var(--text);
+  }
+  .drawer-field-label {
+    font-size: 0.82em;
+    font-weight: 700;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 1px;
+  }
+  .drawer-field-trap .drawer-field-label { color: #FCA5A5; }
+  /* Kotak bacaan stimulus_utama_bersama (ramah HP 360px) */
+  .passage-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 12px 13px;
+    max-height: 360px;
+    overflow-y: auto;
+    font-size: 0.94em;
+    line-height: 1.65;
+    -webkit-overflow-scrolling: touch;
+  }
+  .passage-hint {
+    font-size: 0.74em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  /* Format Isian Singkat di Zona 3 */
+  .short-answer-box {
+    background: var(--surface-2);
+    border: 1px dashed var(--border-strong);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 8px 0 6px;
+  }
+  .short-answer-label {
+    font-size: 0.76em;
+    font-weight: 700;
+    color: var(--accent-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  .short-answer-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    color: var(--text-strong);
+    padding: 8px 10px;
+    font-size: 0.92em;
+    font-family: inherit;
+  }
+  .short-answer-input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .soal-meta-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    font-size: 0.72em;
+    font-weight: 600;
+    vertical-align: middle;
+  }
   .footer {
     margin-top: 20px;
     text-align: center;
@@ -400,7 +551,7 @@
 <div class="card"><h2>Ringkasan Kontras Cepat</h2><p>1. <strong>Beda posisi kata <code>sebagian</code> pada 3 himpunan (Sah vs. Jalan Buntu):</strong></p><ul><li><strong><code>Semua A adalah B</code> + <code>Sebagian A adalah C</code>:</strong> Penghubung <code>A</code> penuh → <strong>Sah:</strong> <code>Sebagian C adalah B</code>.</li><li><strong><code>Semua A adalah B</code> + <code>Sebagian B adalah C</code>:</strong> Penghubung <code>B</code> tidak penuh → <strong>Belum pasti</strong> (<code>C</code> bisa memotong <code>B</code> di luar <code>A</code>).</li><li><strong><code>Sebagian A adalah B</code> + <code>Sebagian B adalah C</code>:</strong> Keduanya <em>sebagian</em> → <strong>Belum pasti</strong> (irisan tidak dijamin bertemu).</li></ul><p>2. <strong>Beda makna vs. ingkaran pada kata jumlah:</strong></p><ul><li><strong>Makna <code>Sebagian A adalah B</code>:</strong> Minimal satu <code>A</code> adalah <code>B</code> (bisa semuanya — <strong>tidak</strong> otomatis menyisakan <code>A</code> yang bukan <code>B</code>).</li><li><strong>Ingkaran <code>Semua A adalah B</code>:</strong> <code>Ada/sebagian A bukan B</code> (bukan <code>Tidak ada A yang B</code>).</li><li><strong>Ingkaran <code>Sebagian A adalah B</code>:</strong> <code>Tidak ada A yang B</code> (bukan <code>Sebagian A bukan B</code>).</li></ul><p>3. <strong>Beda total persentase dalam satu semesta (<code>&gt; 100%</code> vs. <code>≤ 100%</code>):</strong></p><ul><li><strong>Total <code>&gt; 100%</code></strong> (mis. <code>75% + 60%</code> atau dua <em>mayoritas</em> <code>&gt; 50% + &gt; 50%</code>) → <strong>Pasti ada irisan</strong>, minimal <code>A + B − 100%</code>.</li><li><strong>Total <code>≤ 100%</code></strong> (mis. <code>60% + 40%</code>) → <strong>Belum pasti ada irisan</strong> (masih mungkin terpisah total <code>0%</code>).</li></ul></div>
 <h3>Uji Pemahaman (3 Soal)</h3><div class="card"><h3>Soal 1</h3><p>Semua peneliti senior balai konservasi memiliki sertifikasi pemetaan satelit. Tidak ada pemegang sertifikasi pemetaan satelit yang ditugaskan di divisi administrasi anggaran. Sebagian pegiat lapangan di wilayah Sumatra adalah peneliti senior balai konservasi. Sementara itu, sebagian pemegang sertifikasi pemetaan satelit mahir mengoperasikan drone termal.</p><p><strong>Manakah simpulan yang pasti benar berdasarkan informasi tersebut?</strong></p><div class="opsi-item"><div>A. Sebagian peneliti senior balai konservasi dipastikan mahir mengoperasikan drone termal di lapangan.</div></div><div class="opsi-item"><div>B. Tidak ada pegiat lapangan di wilayah Sumatra yang ditugaskan di divisi administrasi anggaran balai konservasi.</div></div><div class="opsi-item"><div>C. Semua pemegang sertifikasi pemetaan satelit yang tidak bertugas di administrasi anggaran adalah peneliti senior.</div></div><div class="opsi-item"><div>D. Sebagian pegiat lapangan di wilayah Sumatra tidak ditugaskan di divisi administrasi anggaran balai konservasi.</div></div><div class="opsi-item"><div>E. Sebagian pegiat lapangan di wilayah Sumatra pasti bukan peneliti senior dan tidak memiliki sertifikasi pemetaan satelit.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: D</strong></p><p><strong>Pembahasan (Irisan Semua-Sebagian + Eksklusi Himpunan + Jebakan Penghubung Tengah):</strong></p><p>Susun relasi keempat himpunannya:</p><p>1. <code>Peneliti senior ⊂ Pemegang sertifikat satelit</code></p><p>2. <code>Pemegang sertifikat satelit ∩ Divisi administrasi = ∅</code> → otomatis <code>Peneliti senior ∩ Divisi administrasi = ∅</code>.</p><p>3. <code>Sebagian pegiat Sumatra</code> masuk ke lingkaran <code>Peneliti senior</code>, sehingga irisan tersebut ikut masuk ke <code>Pemegang sertifikat satelit</code> dan otomatis terpisah dari <code>Divisi administrasi</code>. Jadi, <strong>sebagian pegiat lapangan di wilayah Sumatra tidak ditugaskan di divisi administrasi anggaran</strong>.</p><ul><li><strong>Opsi A salah</strong> karena terjebak penghubung tengah tidak penuh: hanya <em>sebagian</em> pemegang sertifikat satelit yang mahir drone termal, sehingga kelompok itu bisa saja berada di luar lingkaran peneliti senior.</li><li><strong>Opsi B salah</strong> karena memperluas eksklusi menjadi <em>tidak ada</em> untuk seluruh pegiat Sumatra, padahal premis hanya menyebut <em>sebagian</em> pegiat Sumatra yang menjadi peneliti senior.</li><li><strong>Opsi C salah</strong> karena membalik arah himpunan bagian (<code>Senior ⊂ Satelit</code> tidak berarti semua pemegang sertifikat satelit adalah peneliti senior).</li><li><strong>Opsi E salah</strong> karena mengira kata <em>sebagian</em> otomatis menyisakan kelompok pegiat Sumatra yang bukan peneliti senior.</li></ul></div></div><div class="card"><h3>Soal 2</h3><p>Dalam sebuah forum transportasi perkotaan, diketahui bahwa sebagian delegasi dinas perhubungan merupakan insinyur tata kota, dan sebagian insinyur tata kota menjadi panelis diskusi transportasi listrik. Selain itu, hasil verifikasi panitia memastikan bahwa pernyataan &quot;Semua panelis diskusi transportasi listrik berasal dari lembaga pemerintah&quot; bernilai <strong>salah</strong>, dan pernyataan &quot;Sebagian delegasi dinas perhubungan menolak skema tarif terpadu&quot; juga bernilai <strong>salah</strong>.</p><p><strong>Manakah simpulan yang pasti benar berdasarkan seluruh informasi tersebut?</strong></p><div class="opsi-item"><div>A. Ada panelis diskusi transportasi listrik yang tidak berasal dari lembaga pemerintah, dan tidak ada delegasi dinas perhubungan yang menolak skema tarif terpadu.</div></div><div class="opsi-item"><div>B. Tidak ada panelis diskusi transportasi listrik yang berasal dari lembaga pemerintah, dan tidak ada delegasi dinas perhubungan yang menolak skema tarif terpadu.</div></div><div class="opsi-item"><div>C. Sebagian delegasi dinas perhubungan menjadi panelis diskusi transportasi listrik yang tidak berasal dari lembaga pemerintah.</div></div><div class="opsi-item"><div>D. Ada panelis diskusi transportasi listrik yang tidak berasal dari lembaga pemerintah, dan tidak ada insinyur tata kota yang menolak skema tarif terpadu.</div></div><div class="opsi-item"><div>E. Tidak ada delegasi dinas perhubungan yang menolak skema tarif terpadu, tetapi pasti ada delegasi dinas perhubungan yang bukan insinyur tata kota.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: A</strong></p><p><strong>Pembahasan (Ingkaran Semua + Ingkaran Sebagian + Dua Premis Sebagian):</strong></p><p>Pecah dua jalur informasi secara terpisah:</p><ul><li>Dua premis awal sama-sama memakai kata <em>sebagian</em> pada penghubung tengah (<em>insinyur tata kota</em>), sehingga tidak ada simpulan pasti antara delegasi dinas perhubungan dan panelis diskusi.</li><li>Karena klaim &quot;Semua panelis berasal dari lembaga pemerintah&quot; bernilai salah, ingkarannya pasti benar: <strong>ada panelis diskusi transportasi listrik yang tidak berasal dari lembaga pemerintah</strong>.</li><li>Karena klaim &quot;Sebagian delegasi menolak skema tarif terpadu&quot; bernilai salah, ingkarannya menghapus seluruh irisan menjadi: <strong>tidak ada delegasi dinas perhubungan yang menolak skema tarif terpadu</strong>.</li></ul><ul><li><strong>Opsi B salah</strong> karena mengubah ingkaran <em>semua</em> menjadi lawan ekstrem <em>tidak ada</em> (padahal cukup satu panelis nonpemerintah sudah membuat klaim <em>semua</em> salah).</li><li><strong>Opsi C salah</strong> karena memaksakan rantai irisan dari dua premis <em>sebagian</em> yang penghubung tengahnya tidak penuh.</li><li><strong>Opsi D salah</strong> karena memperluas fakta <em>tidak menolak tarif terpadu</em> dari delegasi dinas perhubungan ke seluruh insinyur tata kota.</li><li><strong>Opsi E salah</strong> karena mengira premis <em>sebagian delegasi adalah insinyur</em> otomatis memastikan ada delegasi yang bukan insinyur.</li></ul></div></div><div class="card"><h3>Soal 3</h3><p>Data kepegawaian Rumah Sakit Harapan mencatat bahwa 72% perawat tetap memiliki sertifikat penanganan gawat darurat dan 64% perawat tetap telah mengikuti pelatihan rekam medis elektronik. Selain itu, hampir seluruh perawat tetap yang memiliki sertifikat penanganan gawat darurat bertugas di ruang instalasi gawat darurat, dan tidak satu pun perawat magang tercatat sebagai perawat tetap Rumah Sakit Harapan.</p><p><strong>Manakah simpulan yang pasti benar berdasarkan laporan kepegawaian tersebut?</strong></p><div class="opsi-item"><div>A. Tepat 36% perawat tetap Rumah Sakit Harapan memiliki sertifikat penanganan gawat darurat sekaligus pelatihan rekam medis elektronik.</div></div><div class="opsi-item"><div>B. Semua perawat tetap yang memiliki sertifikat penanganan gawat darurat dipastikan bertugas di ruang instalasi gawat darurat.</div></div><div class="opsi-item"><div>C. Sebagian perawat tetap Rumah Sakit Harapan dipastikan tidak memiliki sertifikat penanganan gawat darurat maupun pelatihan rekam medis elektronik.</div></div><div class="opsi-item"><div>D. Sebagian perawat magang Rumah Sakit Harapan termasuk dalam kelompok pemilik sertifikat gawat darurat pada data perawat tetap.</div></div><div class="opsi-item"><div>E. Minimal 36% perawat tetap Rumah Sakit Harapan memiliki sertifikat penanganan gawat darurat sekaligus pelatihan rekam medis elektronik.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: E</strong></p><p><strong>Pembahasan (Tumpukan Persentase Melebihi 100% + Kuantor Hampir Seluruh &amp; Tidak Satu Pun):</strong></p><p>Fokuskan hitungan pada satu semesta utuh, yaitu 100% perawat tetap Rumah Sakit Harapan:</p><ul><li>Jumlah kedua persentase adalah <code>72% + 64% = 136%</code>.</li><li>Karena kapasitas populasi hanya 100%, kedua kelompok wajib bertumpuk minimal sebesar <code>136% − 100% = 36%</code> (dan maksimal 64%).</li><li>Jadi, <strong>minimal 36% perawat tetap memiliki sertifikat penanganan gawat darurat sekaligus pelatihan rekam medis elektronik</strong>.</li></ul><ul><li><strong>Opsi A salah</strong> karena mengunci angka irisan pada <em>tepat 36%</em>, padahal 36% hanyalah batas minimum (irisannya bisa lebih besar hingga 64%).</li><li><strong>Opsi B salah</strong> karena menyamakan kata <em>hampir seluruh</em> dengan <em>semua</em>, padahal <em>hampir seluruh</em> tetap menyisakan peluang pengecualian.</li><li><strong>Opsi C salah</strong> karena saat irisannya tepat 36%, gabungan kedua kelompok mencakup tepat 100% (<code>36% + 28% + 36%</code>) sehingga bisa saja 0% perawat tetap yang tidak memiliki keduanya.</li><li><strong>Opsi D salah</strong> karena bertentangan langsung dengan eksklusi <em>tidak satu pun</em> perawat magang tercatat sebagai perawat tetap.</li></ul></div></div>
     </div>
-    <div class="footer">content/pu/pu-02-04.json &middot; 2026-12-26 08:57 WIB</div>
+    <div class="footer">content/pu/pu-02-04.json &middot; 2026-12-26 10:21 WIB</div>
   </main>
   
 <script>

@@ -47,11 +47,37 @@ export interface DetailMateriLengkap {
   kelompok: KelompokDetailMateri[];
 }
 
+export interface LabelKolomTabelGarisBesar {
+  kolom_1: string;
+  kolom_2: string;
+  kolom_3: string;
+}
+
+export interface BarisTabelGarisBesar {
+  nama_pola: string;
+  simbol?: string;
+  contoh: string;
+  cara_baca: string;
+  aturan_salah: string;
+  contoh_salah: string;
+}
+
+export interface TabelGarisBesar {
+  judul: string;
+  catatan_atas_markdown?: string | null;
+  label_kolom: LabelKolomTabelGarisBesar;
+  baris: BarisTabelGarisBesar[];
+  catatan_bawah_markdown?: string | null;
+}
+
 export interface Zona1PetaTaktis {
   estimasi_menit_baca: number;
   frekuensi_utbk: string;
   exam_hook?: ExamHook | null;
+  tabel_garis_besar?: TabelGarisBesar | null;
   konsep_inti_markdown: string;
+  // Khusus digunakan sebagai laci referensi (seluruh kelompok wajib buka_default: false)
+  // untuk modul yang memiliki modifier TABEL_LACI di data/tracker_revisi.json.
   detail_materi_lengkap?: DetailMateriLengkap | null;
   radar_jebakan_utbk: string[];
   stimulus_utama_bersama?: string | null;
@@ -66,7 +92,8 @@ export interface VariasiTebakCepat {
 export interface VariasiInti {
   nomor_variasi: number;
   nama_variasi: string;
-  kategori_variasi: string;
+  // Wajib bernilai "Variasi" dalam 1 deret progresif (V1 fondasi rawan salah -> Vn paling tricky).
+  kategori_variasi: 'Variasi' | string;
   stimulus_mini: string;
   tebak_cepat?: VariasiTebakCepat | null;
   bedah_pola_markdown: string;
@@ -79,9 +106,12 @@ export interface SoalUjiPemahaman {
   menguji_variasi_ke: number[];
   tipe_soal_utbk: string;
   pertanyaan_markdown: string;
+  // Berisi 5 item (PG_5 / Kecukupan Data / Pernyataan 1-2-3-4),
+  // 4 item tanpa Opsi E (Kuantitas P vs Q), atau [] kosong (Isian Singkat).
   opsi_jawaban: string[];
   kunci_jawaban: string;
   bedah_cepat_markdown: string;
+  // Aturan Anti-Spoiler (VISUAL_BERAT): SVG di Zona 3 hanya menampilkan data yang diketahui soal.
   visual?: VisualData | null;
 }
 
@@ -94,6 +124,7 @@ export interface ThreeZoneMaterial {
   indikator_klasifikasi_web?: string;
   zona_1_peta_taktis: Zona1PetaTaktis;
   zona_2_variasi_inti: VariasiInti[];
+  ringkasan_kontras_cepat_markdown?: string;
   zona_3_uji_pemahaman: SoalUjiPemahaman[];
 }
 

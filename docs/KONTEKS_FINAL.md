@@ -34,9 +34,9 @@ Sumber dasar: [final_silabus_106.md](final_silabus_106.md) (7 subtes, 106 sub-ba
    - Tambahkan **Hedging/Inversion** & **Passage-Thread Hybrid** di LBE.
    - Tambahkan **Piecewise Sequence** & **Roda Berputar** di PM.
 
-## 3. Standar Konten (Patokan Revisi `pu-02-01` & `pu-02-02`)
+## 3. Standar Konten (Patokan Revisi `pu-02-01..05`)
 
-Referensi struktur JSON aktif: [schema_materi_reference.txt](schema_materi_reference.txt) dan contoh aktual `content/pu/pu-02-01.json` serta `content/pu/pu-02-02.json`.
+Referensi struktur JSON aktif: [schema_materi_reference.txt](schema_materi_reference.txt) dan contoh aktual `content/pu/pu-02-01.json` s.d. `content/pu/pu-02-05.json`.
 
 ### Struktur 3 Zona
 1. **Zona 1 — Pemantik & Gambaran Garis Besar**
@@ -46,16 +46,16 @@ Referensi struktur JSON aktif: [schema_materi_reference.txt](schema_materi_refer
      - Kolom 2: cara baca singkat.
      - Kolom 3 (`Dilanggar Jika`): sel 2 baris (baris 1: aturan salah; baris 2: contoh salah singkat).
    - *Radar Jebakan UTBK*: poin ringkas jebakan paling sering muncul.
+   - Laci referensi opsional (`detail_materi_lengkap` dengan `buka_default: false` pada semua kelompok) khusus bila modul memakai modifier `TABEL_LACI`.
 2. **Zona 2 — Variasi Inti**
-   - Navigasi tab variasi ringkas **2 baris**:
-     - `Bagian 1 • Umum` (mis. `V1–V5`)
-     - `Bagian 2 • Sulit` (hanya jika relevan, mis. `V6–V10`).
-   - Jumlah variasi fleksibel mengikuti silabus (jangan dipaksa harus 10).
+   - Seluruh item `zona_2_variasi_inti` wajib memakai `"kategori_variasi": "Variasi"` dalam **1 deret progresif** (V1 fondasi rawan salah → V terakhir paling tricky).
+   - Jumlah variasi objektif sesuai kebutuhan UTBK (**nol padding**, **anti-repetisi**, jangan dipaksa harus 10).
    - Pembahasan variasi **disembunyikan secara default** di tampilan preview (tampilkan stimulus + pertanyaan dulu, lalu buka lewat tombol *"Lihat Jawaban & Bedah Pola"*).
    - Tutup dengan **Ringkasan Kontras Cepat**: 3 pasang kontras minimal berlabel jelas (`ringkasan_kontras_cepat_markdown`).
 3. **Zona 3 — Uji Pemahaman**
-   - Tepat **3 Soal Sulit** (5 opsi A–E, kunci acak, panjang opsi seimbang, qualifier seimbang).
-   - Pembahasan wajib mengulas seluruh **4 pengecoh** satu per satu.
+   - Tepat **3 Soal Sulit** (kunci acak, panjang opsi seimbang, qualifier seimbang).
+   - Format `opsi_jawaban` mengikuti tipe soal: **5 opsi A–E** (`PG_5`, `Kecukupan Data`, `Pernyataan 1-2-3-4`), **4 opsi A–D** tanpa Opsi E (`Kuantitas P vs Q`), atau **`[]` kosong** (`Isian Singkat`).
+   - Pembahasan wajib mengulas seluruh **4 pengecoh** satu per satu (atau alasan jawaban unik untuk `Isian Singkat` beserta jebakan hitung paling umum).
 
 ### Standar Bahasa & Penyajian
 - Bahasa alami seperti tutor SMA, bebas basa-basi & label AI.
@@ -68,22 +68,34 @@ Referensi struktur JSON aktif: [schema_materi_reference.txt](schema_materi_refer
 - Blok `<svg>...</svg>` wajib XML valid dan memiliki `viewBox`. Jangan pernah meninggalkan placeholder `[SVG_STRIPPED:` atau `[SVG_TERLAMPIR:`.
 - Hindari menempatkan format miring (`*...*`) di dalam cetak tebal (`**...**`) pada markdown agar parser HTML tidak menampilkan tanda `**` mentah.
 
-### Adaptasi Lintas Subtes
-- **PU & PPU (non-wacana)**: pakai format `pu-02-01` / `pu-02-02` secara langsung.
-- **PBM / PK**: sesuaikan tabel, langkah hitungan vertikal, dan format soal.
-- **PK Visual / PM**: gunakan alur *Cerita → Model → Hitung → Cek Kewajaran*.
-- **LIP / LBE**: wajib **~80% bedah wacana & pengecoh**; teori maksimal 1 kotak 3–4 baris (kecuali modul mekanika bahasa).
+### Sistem 6 Pola Inti + 3 Modifier Lintas Subtes
 
-## 4. Alur Kerja HP (Gemini App + Antigravity Cloud)
+Pemetaan eksak `pola`, `modifiers`, dan `sampel_prioritas` untuk seluruh 106 modul dikunci di `data/tracker_revisi.json`.
 
-1. **Gemini App HP (`@Utbk-Mcp`)**:
-   - Baca `docs/KONTEKS_FINAL.md` + file materi target di `content/{subtes}/{kode}.json`.
-   - Poles kalimat/alur secara parsial.
-   - Terapkan `patch_json` / `patch_text` dengan `dry_run: true` dulu untuk memeriksa diff.
-   - Jika aman, commit perubahan dan ubah status di `data/tracker_revisi.json` ke `revisi_gemini`.
-2. **Antigravity Cloud HP**:
+#### 6 Pola Inti
+- **T1A (Logika & Sintaksis Mekanis):** Patokan `pu-02-01..04`. `tabel_garis_besar` 3 kolom (sel 2 baris), `tebak_cepat` (3 opsi, kunci acak), `ringkasan_kontras_cepat_markdown` (3 pasang kontras).
+- **T1B (Kaidah & Katalog Padat):** `tabel_garis_besar` ringkas 4–5 prinsip uji fatal + pasangan kontras *Salah → Benar* (ubah 1 unsur) di Zona 2 + katalog aturan lengkap masuk ke laci `detail_materi_lengkap` (`buka_default: false`).
+- **T2A (Algoritmik & Kuantitatif):** Hitungan vertikal **1 baris = 1 langkah** dengan alasan singkat, Jalur Taktis hanya jika sah untuk semua kasus tepi, dan Zona 3 wajib merotasi format soal PK (PG 5 opsi, `Kuantitas P vs Q` tepat 4 opsi A–D tanpa Opsi E, `Kecukupan Data` 5 opsi baku, `Pernyataan 1-2-3-4`, atau `Isian Singkat`).
+- **T2B (Simulasi, Grid, & Dekoding):** Patokan `pu-02-05`. Tanpa teori panjang; langsung aturan main + *Trace Table / Slot Grid / Algoritma Dekoding 3 Langkah* + 1 jebakan *backtracking*.
+- **T3 (Pemodelan Cerita & Data):** `tabel_garis_besar` sebagai Peta Translasi (Frasa → Model → Jebakan Satuan). Zona 2: **1 variasi = 1 kasus nyata mandiri** dengan alur 4 langkah (*Data Kunci → Model → Hitung Vertikal → Cek Kewajaran & Pembulatan Praktis*). Zona 3 wajib menyertakan minimal 1 soal `Isian Singkat`.
+- **T4 (Playbook Wacana & Pengecoh):** Teori maks 1 kotak 3–4 baris + `tabel_garis_besar` 3–4 pola pengecoh; **~80% isi** berupa bedah bukti teks langsung (`stimulus_utama_bersama`) dan autopsi 4 pengecoh.
+
+#### 3 Modifier Lintas Pola
+- **`TABEL_LACI`:** Wajib mengisi `detail_materi_lengkap` dengan `"buka_default": false` di semua kelompok (katalog imbuhan/EYD V/K-T-S-P/rumus/Glosarium Mikro 8–10 istilah).
+- **`VISUAL_BERAT`:** Wajib `<svg>` valid (XML 1 baris, kutip tunggal `'`, `viewBox` 360px, palet dark mode `#0B1120`) di Zona 1 dan variasi visual Zona 2. **Aturan Anti-Spoiler Zona 3:** SVG di Zona 3 HANYA menampilkan data yang diketahui soal (dilarang menampilkan garis bantu, arsiran jawaban, atau angka hasil hitung).
+- **`BILINGUAL_EN`:** Stimulus, pertanyaan, dan opsi berbahasa Inggris autentik UTBK; `tabel_garis_besar`, `bedah_pola_markdown`, dan autopsi pengecoh berbahasa Indonesia ringkas.
+
+## 4. Protokol Kerja Baku `@Utbk-Mcp` & Alur HP
+
+### Protokol Kerja Baku `@Utbk-Mcp` (Produksi / Revisi Materi)
+1. **Baca acuan wajib:** `docs/KONTEKS_FINAL.md` + entri modul di `data/tracker_revisi.json` (ambil `pola`, `modifiers`, dan `catatan_tambalan`) + silabus terkait di `docs/final_silabus_106.md` + 1 file patokan terdekat di `content/`.
+2. **Rancang singkat / eksekusi langsung:** tampilkan ringkasan rancangan singkat (struktur Zona 1, daftar V1–Vn, rencana laci/SVG, 3 format soal Zona 3) jika user meminta konfirmasi, atau langsung tulis bila user meminta eksekusi langsung.
+3. **Tulis & perbarui status:** tulis JSON valid ke `content/{subtes}/{kode}.json` (atau patch terarah dengan `dry_run: true` dulu untuk revisi parsial) → perbarui status di `data/tracker_revisi.json` menjadi `revisi_gemini` (`last_editor: "gemini-mcp"`).
+
+### Alur Lanjutan di Antigravity Cloud HP
+1. **Validasi & Preview 360px:**
    - `git pull --rebase`
    - Validasi: `python3 scripts/validate_content.py --all` (atau `--changed` / `--file`).
    - Build preview 360px: `python3 scripts/build_preview.py --file <path>` (atau `--all`).
    - Cek tampilan di layar HP -> ubah status ke `cek_hp` lalu `final`.
-3. **Rilis ke web utama**: hanya manual/terkontrol untuk file berstatus `final`.
+2. **Rilis ke web utama**: hanya manual/terkontrol untuk file berstatus `final`.
