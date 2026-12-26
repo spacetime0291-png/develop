@@ -489,7 +489,7 @@ def render_inline_md(text: str) -> str:
         else:
             escaped = html.escape(part)
             escaped = re.sub(r"`([^`]+)`", r"<code>\1</code>", escaped)
-            escaped = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", escaped)
+            escaped = re.sub(r"\*\*((?:(?!\*\*)[^\n])+?)\*\*", r"<strong>\1</strong>", escaped)
             escaped = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"<em>\1</em>", escaped)
             escaped = escaped.replace("\n", "<br />")
             out.append(escaped)

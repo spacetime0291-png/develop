@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Penarikan Kesimpulan (Modus Ponens, Modus Tollens, Silogisme) — Preview UTBK</title>
+  <style>
+  :root {
+    --font-scale: 1;
+    --bg: #0B1120;
+    --surface: #111827;
+    --surface-2: #0F172A;
+    --border: #1E293B;
+    --border-strong: #334155;
+    --text: #E2E8F0;
+    --text-muted: #94A3B8;
+    --text-strong: #F8FAFC;
+    --accent: #38BDF8;
+    --accent-soft: #7DD3FC;
+    --ok: #22C55E;
+    --ok-text: #4ADE80;
+    --warn-text: #FCD34D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 12px 10px 48px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .container {
+    width: 100%;
+    max-width: 460px;
+    min-width: 300px;
+    margin: 0 auto;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(11, 17, 32, 0.94);
+    backdrop-filter: blur(8px);
+    padding: 8px 2px;
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .font-ctrl {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 2px 4px;
+  }
+  .font-ctrl button {
+    background: transparent;
+    border: none;
+    color: var(--text-strong);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .font-ctrl button:hover { background: #1E293B; }
+  .font-ctrl .font-pct {
+    font-size: 11px;
+    color: var(--accent-soft);
+    min-width: 34px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Seluruh teks isi materi diskalakan via --font-scale */
+  #content-root {
+    font-size: calc(15px * var(--font-scale));
+    line-height: 1.6;
+  }
+  #content-root h1 {
+    margin: 0 0 8px;
+    font-size: 1.32em;
+    line-height: 1.3;
+    color: var(--text-strong);
+  }
+  #content-root h2 {
+    margin: 0 0 8px;
+    font-size: 1.04em;
+    color: var(--accent-soft);
+  }
+  #content-root h3 {
+    margin: 12px 0 6px;
+    font-size: 0.96em;
+    color: var(--text-strong);
+  }
+  #content-root p { margin: 0 0 8px; font-size: 1em; }
+  #content-root p:last-child { margin-bottom: 0; }
+  #content-root ul, #content-root ol { margin: 6px 0 10px 18px; padding: 0; font-size: 1em; }
+  #content-root li { margin-bottom: 5px; }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    color: var(--accent-soft);
+    font-size: 0.74em;
+    font-weight: 600;
+  }
+  .badge-freq {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: var(--warn-text);
+    font-size: 0.75em;
+    font-weight: 600;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .card-soft {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 11px 12px;
+    margin-top: 10px;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88em;
+    background: #1E293B;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #FDE68A;
+  }
+  pre {
+    background: #020617;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    font-size: 0.82em;
+    line-height: 1.5;
+  }
+  .svg-wrap {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px;
+    margin: 10px 0;
+    overflow-x: auto;
+    text-align: center;
+  }
+  .svg-wrap svg {
+    max-width: 100%;
+    height: auto;
+    display: inline-block;
+  }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85em;
+    line-height: 1.42;
+  }
+  th, td {
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    padding: 8px 7px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th:last-child, td:last-child { border-right: none; }
+  tr:last-child td { border-bottom: none; }
+  th {
+    background: #1E293B;
+    color: var(--text-strong);
+    font-weight: 700;
+    font-size: 0.92em;
+  }
+  .cell-top {
+    font-weight: 700;
+    color: var(--text-strong);
+    margin-bottom: 3px;
+  }
+  .cell-sub {
+    color: var(--text-muted);
+    font-size: 0.93em;
+  }
+  .cell-err-top {
+    font-weight: 600;
+    color: #FCA5A5;
+    margin-bottom: 3px;
+  }
+  .cell-simbol {
+    display: inline-block;
+    margin-left: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88em;
+    color: var(--accent-soft);
+    background: #1E293B;
+    padding: 0 5px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  /* Navigasi variasi 2 baris ringkas */
+  .var-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 10px 0 12px;
+  }
+  .var-nav-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+  .var-nav-label {
+    font-size: 0.74em;
+    font-weight: 700;
+    color: var(--text-muted);
+    white-space: nowrap;
+    min-width: 96px;
+    flex-shrink: 0;
+  }
+  .var-pills {
+    display: flex;
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+  .var-nav-single {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+  .var-nav-single .var-pills {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .var-pill {
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-size: 0.78em;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    min-width: 34px;
+    text-align: center;
+  }
+  .var-pill.active {
+    background: #0284C7;
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+  .var-panel { display: none; }
+  .var-panel.active { display: block; }
+  .opsi-item {
+    display: flex;
+    gap: 8px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 0.94em;
+  }
+  .opsi-item.benar {
+    border-color: var(--ok);
+    background: rgba(20, 83, 45, 0.35);
+  }
+  .opsi-label {
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 18px;
+  }
+  .opsi-item.benar .opsi-label { color: var(--ok-text); }
+  .btn-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    margin-top: 8px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: #1E293B;
+    color: var(--accent-soft);
+    font-size: 0.88em;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-toggle:hover { border-color: var(--accent); }
+  .reveal-box {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-strong);
+  }
+  .reveal-box.open { display: block; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+  .index-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+  }
+  .index-link:hover { border-color: var(--accent); }
+  .index-title { font-weight: 600; color: var(--text-strong); margin-bottom: 2px; font-size: 0.96em; }
+  .index-meta { font-size: 0.78em; color: var(--text-muted); }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+  .filter-chip {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.76em;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-chip.active {
+    background: #0284C7;
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .footer {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 11px;
+    color: #64748B;
+  }
+</style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+
+</head>
+<body>
+  <main class="container">
+    <div class="topbar">
+      <a href="index.html">&larr; Daftar</a>
+      <div class="font-ctrl" aria-label="Ukuran teks"><button type="button" id="font-dec">A-</button><span class="font-pct" id="font-pct">100%</span><button type="button" id="font-reset">100%</button><button type="button" id="font-inc">A+</button></div>
+    </div>
+    <div id="content-root">
+      <div class="card"><div class="meta-row"><span class="badge">PU</span><span class="badge">INTI</span><span class="badge-freq">🔥 Frekuensi UTBK: Sangat Tinggi</span></div><h1>Penarikan Kesimpulan (Modus Ponens, Modus Tollens, Silogisme)</h1><div class="cell-sub">Bab 2: Penalaran Deduktif</div></div>
+<div class="card"><h2>Pemantik Cepat</h2><p>Aturan gedung perkantoran berbunyi: &quot;Jika pintu darurat terbuka, sirene lantai dua berbunyi.&quot;</p><p>Siang ini sirene lantai dua terdengar berbunyi. Apakah pintu darurat pasti dalam keadaan terbuka?</p><div style="margin-top:8px;"><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item"><div>A. Ya, pintu darurat pasti terbuka</div></div><div class="opsi-item benar"><div>B. Belum tentu pintu darurat terbuka</div></div><p><strong>B.</strong> Terjadinya akibat (sirene berbunyi) tidak menjamin sebab (pintu darurat terbuka) pasti terjadi. Aturan <em>jika–maka</em> hanya bekerja satu arah—sirene bisa saja berbunyi karena sensor asap aktif atau uji berkala teknisi.</p></div></div></div>
+<div class="card"><h2>Gambaran Garis Besar</h2><p>Penanda singkat: <code>[P]</code> = syarat awal, <code>[Q]</code>/<code>[R]</code> = akibat, <code>¬</code> = tidak/ingkaran, <code>∧</code> = dan, <code>∨</code> = atau, <code>→</code> = jika ... maka, <code>∴</code> = maka/simpulan.</p><div class="table-wrap"><table><thead><tr><th>Pola &amp; Contoh</th><th>Cara Baca</th><th>Jebakan / Salahnya</th></tr></thead><tbody><tr><td><div class="cell-top">Modus Ponens<span class="cell-simbol">P → Q, P ∴ Q</span></div><div class="cell-sub">&quot;Jika hujan [P], latihan batal [Q].&quot; Fakta: hujan [P] ∴ latihan batal [Q].</div></td><td>Syarat depan terjadi, akibat pasti ikut terjadi.</td><td><div class="cell-err-top">Menyangkal akibat padahal syarat depan terpenuhi.</div><div class="cell-sub">&quot;Hari ini hujan, latihan tetap berjalan.&quot;</div></td></tr><tr><td><div class="cell-top">Modus Tollens<span class="cell-simbol">P → Q, ¬Q ∴ ¬P</span></div><div class="cell-sub">&quot;Jika hujan [P], latihan batal [Q].&quot; Fakta: latihan berjalan [¬Q] ∴ tidak hujan [¬P].</div></td><td>Akibat tidak terjadi, syarat depan pasti tidak terjadi.</td><td><div class="cell-err-top">Lupa mengingkari syarat depan saat menarik mundur.</div><div class="cell-sub">&quot;Latihan tidak batal, berarti hari ini hujan.&quot;</div></td></tr><tr><td><div class="cell-top">Silogisme Berantai<span class="cell-simbol">P → Q, Q → R ∴ P → R</span></div><div class="cell-sub">&quot;Jika hujan [P], jalan licin [Q]; jika licin [Q], macet [R]&quot; ∴ &quot;Jika hujan [P], macet [R].&quot;</div></td><td>Sambungkan panah searah dari pangkal ke ujung akhir.</td><td><div class="cell-err-top">Membalik arah panah dari ujung akhir ke pangkal.</div><div class="cell-sub">&quot;Jika jalan macet, berarti hari ini hujan.&quot;</div></td></tr><tr><td><div class="cell-top">Pilihan Wajib (Disjungtif)<span class="cell-simbol">P ∨ Q, ¬P ∴ Q</span></div><div class="cell-sub">&quot;Rapat daring [P] atau luring [Q].&quot; Fakta: daring batal [¬P] ∴ rapat luring [Q].</div></td><td>Pada kalimat <em>atau</em>, satu pilihan gugur memaksa pilihan lain terjadi.</td><td><div class="cell-err-top">Mengira satu pilihan terpenuhi otomatis membatalkan pilihan lain.</div><div class="cell-sub">&quot;Rapat daring berjalan, berarti luring pasti batal.&quot;</div></td></tr><tr><td><div class="cell-top">Jalan Buntu 1: Membenarkan Akibat<span class="cell-simbol">P → Q, Q ∴ belum pasti</span></div><div class="cell-sub">&quot;Jika hujan [P], jalan basah [Q].&quot; Fakta: jalan basah [Q] ∴ belum tentu hujan.</div></td><td>Akibat bisa muncul dari faktor lain; panah tidak bisa ditarik balik.</td><td><div class="cell-err-top">Langsung memastikan sebab terjadi hanya karena akibat muncul.</div><div class="cell-sub">&quot;Jalan basah, berarti pasti baru saja hujan.&quot;</div></td></tr><tr><td><div class="cell-top">Jalan Buntu 2: Menyangkal Sebab<span class="cell-simbol">P → Q, ¬P ∴ belum pasti</span></div><div class="cell-sub">&quot;Jika hujan [P], jalan basah [Q].&quot; Fakta: tidak hujan [¬P] ∴ belum tentu kering.</div></td><td>Syarat awal gagal tidak otomatis membatalkan akibat.</td><td><div class="cell-err-top">Langsung memastikan akibat batal saat syarat tidak terpenuhi.</div><div class="cell-sub">&quot;Tidak hujan, berarti jalan pasti kering.&quot;</div></td></tr></tbody></table></div><p><strong>Catatan Tambahan Saat Menarik Kesimpulan:</strong></p><ul><li>Saat menarik mundur (Tollens) syarat majemuk <code>(A ∧ B) → C</code> dari fakta <code>¬C</code>, kata hubung <strong>dan</strong> wajib berubah menjadi <strong>atau</strong> (<code>¬A ∨ ¬B</code>).</li><li>Jika aturan berlaku untuk <strong>setiap/semua</strong> anggota tetapi fakta hanya menyebut <strong>sebagian</strong>, simpulannya wajib berhenti di <strong>sebagian</strong>.</li></ul></div>
+<div class="card"><h2>Yang Sering Bikin Terkecoh</h2><ul><li>Menarik kesimpulan pasti dari dua jalan buntu (<strong>membenarkan akibat</strong> <code>Q</code> atau <strong>menyangkal sebab</strong> <code>¬P</code>), serta lupa mengubah kata hubung <strong><code>dan</code> ↔ <code>atau</code></strong> saat menarik mundur syarat majemuk.</li><li>Menganggap terpenuhinya satu pilihan pada kalimat <strong><code>atau</code></strong> otomatis menggugurkan pilihan lainnya, atau melompat dari fakta <strong><code>sebagian</code></strong> menjadi kesimpulan <strong><code>semua</code></strong>.</li></ul></div>
+<div class="card"><h2>Variasi Soal</h2><div class="var-nav"><div class="var-nav-row var-nav-single"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button><button type="button" class="var-pill" data-target="var-5">V5</button><button type="button" class="var-pill" data-target="var-6">V6</button><button type="button" class="var-pill" data-target="var-7">V7</button><button type="button" class="var-pill" data-target="var-8">V8</button></div></div></div><div class="var-panel active" id="var-1"><h3>V1. Modus Ponens &amp; Tollens pada Klausa Negatif</h3><p>Dinas perhubungan menetapkan bahwa kendaraan niaga dilarang melintasi jembatan tua apabila tidak memiliki surat uji kelayakan yang masih berlaku. Pada pemeriksaan pagi ini, truk logistik PT Baruna diizinkan melintasi jembatan tua tersebut.</p><p><strong>Pertanyaan:</strong> Simpulan manakah yang pasti benar mengenai truk logistik PT Baruna?</p><div class="opsi-item"><div>A. Truk tersebut tidak memiliki surat uji kelayakan, tetapi mendapat pengecualian petugas.</div></div><div class="opsi-item"><div>B. Truk tersebut belum tentu memiliki surat uji kelayakan yang masih berlaku.</div></div><div class="opsi-item"><div>C. Truk tersebut memiliki surat uji kelayakan yang masih berlaku.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-1" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><div class="opsi-item"><div>A. Truk tersebut tidak memiliki surat uji kelayakan, tetapi mendapat pengecualian petugas.</div></div><div class="opsi-item"><div>B. Truk tersebut belum tentu memiliki surat uji kelayakan yang masih berlaku.</div></div><div class="opsi-item benar"><div>C. Truk tersebut memiliki surat uji kelayakan yang masih berlaku.</div></div><p><strong>Pembahasan:</strong> <em>Truk tersebut memiliki surat uji kelayakan yang masih berlaku.</em> Letakkan syarat yang menempel pada kata <em>apabila</em> di sisi depan panah: <code>Tidak punya surat uji (¬S) → Dilarang melintas (D)</code>. Karena faktanya truk diizinkan melintas (<code>¬D</code>, akibat tidak terjadi), Modus Tollens mengingkari syarat depan: ingkaran dari <em>tidak memiliki surat uji</em> saling meniadakan (<code>¬(¬S) ≡ S</code>) sehingga menjadi <strong>memiliki surat uji kelayakan yang masih berlaku</strong>.</p><div class="card-soft"><p><strong>Jebakan:</strong> Salah arah membaca kata <em>apabila</em> (mengira <em>dilarang melintas</em> sebagai syarat awal) atau lupa melepas kata <em>tidak</em> saat mengingkari klausa yang sudah negatif.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Dua Jalan Buntu Panah (Tidak Dapat Dipastikan)</h3><p>Apabila sebuah perusahaan rintisan menerima pendanaan tahap seri A, perusahaan tersebut membuka kantor cabang di luar Pulau Jawa. Laporan tahunan mencatat bahwa PT Lentera Data tidak menerima pendanaan tahap seri A tahun ini.</p><p><strong>Pertanyaan:</strong> Simpulan manakah yang pasti benar mengenai pembukaan kantor cabang PT Lentera Data?</p><div class="opsi-item"><div>A. Tidak dapat disimpulkan apakah PT Lentera Data membuka kantor cabang di luar Pulau Jawa.</div></div><div class="opsi-item"><div>B. PT Lentera Data pasti tidak membuka kantor cabang di luar Pulau Jawa tahun ini.</div></div><div class="opsi-item"><div>C. PT Lentera Data tetap membuka kantor cabang dengan menggunakan modal internal.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-2" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><div class="opsi-item benar"><div>A. Tidak dapat disimpulkan apakah PT Lentera Data membuka kantor cabang di luar Pulau Jawa.</div></div><div class="opsi-item"><div>B. PT Lentera Data pasti tidak membuka kantor cabang di luar Pulau Jawa tahun ini.</div></div><div class="opsi-item"><div>C. PT Lentera Data tetap membuka kantor cabang dengan menggunakan modal internal.</div></div><p><strong>Pembahasan:</strong> <em>Tidak dapat disimpulkan apakah PT Lentera Data membuka kantor cabang di luar Pulau Jawa.</em> Aturan satu arah <code>Terima seri A (P) → Buka cabang (Q)</code> tidak menyebut pendanaan seri A sebagai satu-satunya cara berekspansi. Saat syarat depan tidak terjadi (<code>¬P</code>), status akibat di belakang (<code>Q</code>) tetap terbuka—perusahaan bisa batal buka cabang, tetapi bisa juga tetap membuka cabang lewat jalur lain.</p><div class="card-soft"><p><strong>Jebakan:</strong> Mengira syarat yang tidak terpenuhi otomatis membatalkan akibat (<em>menyangkal sebab</em>), atau mengarang alasan baru (seperti &quot;pasti memakai modal internal&quot;) yang tidak disebut premis.</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Pilihan Wajib (&quot;Atau&quot;) vs. Jebakan Pilihan Terpenuhi</h3><p>Untuk mengikuti ujian akhir praktikum, setiap mahasiswa wajib menyerahkan laporan tertulis atau mempresentasikan prototipe alat di hadapan dosen. Catatan asisten laboratorium menunjukkan Dika tidak menyerahkan laporan tertulis, sedangkan Hana menyerahkan laporan tertulis tepat waktu.</p><p><strong>Pertanyaan:</strong> Jika Dika dan Hana sama-sama berhak mengikuti ujian akhir, simpulan manakah yang pasti benar?</p><div class="opsi-item"><div>A. Dika mempresentasikan prototipe alat, dan Hana pasti tidak mempresentasikan prototipe alat.</div></div><div class="opsi-item"><div>B. Dika mempresentasikan prototipe alat, sedangkan Hana belum tentu tidak mempresentasikan prototipe alat.</div></div><div class="opsi-item"><div>C. Baik Dika maupun Hana belum dapat dipastikan apakah mempresentasikan prototipe alat.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-3" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><div class="opsi-item"><div>A. Dika mempresentasikan prototipe alat, dan Hana pasti tidak mempresentasikan prototipe alat.</div></div><div class="opsi-item benar"><div>B. Dika mempresentasikan prototipe alat, sedangkan Hana belum tentu tidak mempresentasikan prototipe alat.</div></div><div class="opsi-item"><div>C. Baik Dika maupun Hana belum dapat dipastikan apakah mempresentasikan prototipe alat.</div></div><p><strong>Pembahasan:</strong> <em>Dika mempresentasikan prototipe alat, sedangkan Hana belum tentu tidak mempresentasikan prototipe alat.</em> Pada kewajiban berbentuk <strong>atau</strong> (<code>Laporan ∨ Presentasi</code>), gugurnya satu pilihan memaksa pilihan tersisa terpenuhi—karena Dika tidak menyerahkan laporan (<code>¬L</code>), ia pasti melakukan presentasi (<code>P</code>). Sebaliknya, kata <strong>atau</strong> dalam logika bersifat inklusif (boleh keduanya), sehingga fakta Hana sudah menyerahkan laporan (<code>L</code>) tidak otomatis membuatnya batal presentasi.</p><div class="card-soft"><p><strong>Jebakan:</strong> Menganggap kata <em>atau</em> selalu berarti &quot;hanya boleh satu pilihan&quot;, sehingga keliru memastikan Hana tidak melakukan presentasi.</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Rantai Syarat Berurutan &amp; Tarik Mundur</h3><p>Penurunan populasi fitoplankton menyebabkan stok ikan pelagis menyusut tajam. Stok ikan pelagis yang menyusut tajam memicu kenaikan harga ikan laut di pasar tradisional. Sementara itu, suhu permukaan laut yang naik drastis membuat populasi fitoplankton menurun. Bulan ini, harga ikan laut di pasar tradisional tercatat tidak mengalami kenaikan.</p><p><strong>Pertanyaan:</strong> Simpulan manakah yang pasti benar berdasarkan rangkaian informasi tersebut?</p><div class="opsi-item"><div>A. Harga ikan laut di pasar tradisional mengalami penurunan drastis bulan ini.</div></div><div class="opsi-item"><div>B. Populasi fitoplankton meningkat tajam sehingga pasokan ikan melimpah.</div></div><div class="opsi-item"><div>C. Suhu permukaan laut tidak mengalami kenaikan drastis.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-4" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><div class="opsi-item"><div>A. Harga ikan laut di pasar tradisional mengalami penurunan drastis bulan ini.</div></div><div class="opsi-item"><div>B. Populasi fitoplankton meningkat tajam sehingga pasokan ikan melimpah.</div></div><div class="opsi-item benar"><div>C. Suhu permukaan laut tidak mengalami kenaikan drastis.</div></div><p><strong>Pembahasan:</strong> <em>Suhu permukaan laut tidak mengalami kenaikan drastis.</em> Urutkan kalimat yang teracak menjadi satu rantai panah searah: <code>Suhu laut naik drastis (P) → Fitoplankton turun (Q) → Stok ikan menyusut (R) → Harga ikan naik (S)</code>. Karena ujung akhir tidak terjadi (<code>¬S</code>), tarik mundur penyangkalannya lewat Modus Tollens berantai (<code>¬S → ¬R → ¬Q → ¬P</code>), sehingga suhu permukaan laut dipastikan <strong>tidak naik drastis</strong> (<code>¬P</code>).</p><div class="card-soft"><p><strong>Jebakan:</strong> Menyamakan <em>tidak naik</em> dengan <em>turun drastis</em> (padahal bisa stabil), atau melompat ke klaim peningkatan yang tidak pernah dibahas di premis.</p></div></div></div><div class="var-panel" id="var-5"><h3>V5. Tarik Mundur pada Syarat Majemuk &quot;Dan&quot; &amp; Batas Angka</h3><p>Suatu batch obat herbal dinyatakan lolos uji mutu jika kadar airnya tidak melebihi 10% dan jumlah cemaran mikrobanya di bawah 100 koloni per gram. Hasil pemeriksaan terbaru menyatakan bahwa batch ke-14 tidak lolos uji mutu.</p><p><strong>Pertanyaan:</strong> Simpulan manakah yang pasti benar tentang batch ke-14 tersebut?</p><div class="opsi-item"><div>A. Kadar airnya melebihi 10% atau jumlah cemaran mikrobanya minimal 100 koloni per gram.</div></div><div class="opsi-item"><div>B. Kadar airnya melebihi 10% dan jumlah cemaran mikrobanya minimal 100 koloni per gram.</div></div><div class="opsi-item"><div>C. Kadar airnya melebihi 10% atau jumlah cemaran mikrobanya lebih dari 100 koloni per gram.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-5" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-5"><div class="opsi-item benar"><div>A. Kadar airnya melebihi 10% atau jumlah cemaran mikrobanya minimal 100 koloni per gram.</div></div><div class="opsi-item"><div>B. Kadar airnya melebihi 10% dan jumlah cemaran mikrobanya minimal 100 koloni per gram.</div></div><div class="opsi-item"><div>C. Kadar airnya melebihi 10% atau jumlah cemaran mikrobanya lebih dari 100 koloni per gram.</div></div><p><strong>Pembahasan:</strong> <em>Kadar airnya melebihi 10% atau jumlah cemaran mikrobanya minimal 100 koloni per gram.</em> Aturan berbentuk <code>(Air ≤ 10% ∧ Mikroba &lt; 100) → Lolos</code>. Saat akibat gagal (<code>¬Lolos</code>), ingkari seluruh syarat depan: kata <strong>dan</strong> wajib berubah menjadi <strong>atau</strong>, ingkaran <code>≤ 10%</code> adalah <code>&gt; 10%</code> (melebihi 10%), dan ingkaran <code>&lt; 100</code> adalah <code>≥ 100</code> (minimal 100). Cukup salah satu parameter melanggar batas, batch sudah tidak lolos.</p><div class="card-soft"><p><strong>Jebakan:</strong> Membiarkan kata <em>dan</em> tetap utuh seolah kedua syarat pasti gagal bersamaan, atau menggeser batas <code>&lt; 100</code> menjadi <code>&gt; 100</code> sehingga melewatkan angka tepat 100.</p></div></div></div><div class="var-panel" id="var-6"><h3>V6. Penarikan Kesimpulan Pola &quot;Hanya Jika&quot; &amp; &quot;Kecuali&quot;</h3><p>Peraturan bandara menyatakan bahwa penumpang boleh masuk ruang tunggu prioritas hanya jika memegang tiket kelas bisnis. Selain itu, seluruh barang bawaan kabin wajib diperiksa secara manual, kecuali telah melewati pemindai sinar-X jalur cepat. Pagi ini, Nadia tidak memegang tiket kelas bisnis dan barang bawaannya belum melewati pemindai sinar-X jalur cepat.</p><p><strong>Pertanyaan:</strong> Simpulan manakah yang pasti benar mengenai Nadia pagi ini?</p><div class="opsi-item"><div>A. Nadia belum tentu dilarang masuk ruang tunggu prioritas, tetapi barangnya wajib diperiksa secara manual.</div></div><div class="opsi-item"><div>B. Nadia tidak boleh masuk ruang tunggu prioritas, dan barang bawaannya wajib diperiksa secara manual.</div></div><div class="opsi-item"><div>C. Nadia tidak boleh masuk ruang tunggu prioritas, sedangkan pemeriksaan manual barangnya belum dapat dipastikan.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-6" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-6"><div class="opsi-item"><div>A. Nadia belum tentu dilarang masuk ruang tunggu prioritas, tetapi barangnya wajib diperiksa secara manual.</div></div><div class="opsi-item benar"><div>B. Nadia tidak boleh masuk ruang tunggu prioritas, dan barang bawaannya wajib diperiksa secara manual.</div></div><div class="opsi-item"><div>C. Nadia tidak boleh masuk ruang tunggu prioritas, sedangkan pemeriksaan manual barangnya belum dapat dipastikan.</div></div><p><strong>Pembahasan:</strong> <em>Nadia tidak boleh masuk ruang tunggu prioritas, dan barang bawaannya wajib diperiksa secara manual.</em> Petakan arah panah kedua pola khusus terlebih dahulu. Pola <em>hanya jika</em> berarti <code>Masuk ruang tunggu → Tiket bisnis</code>; karena Nadia tidak memegang tiket bisnis (<code>¬Tiket bisnis</code>), Modus Tollens memastikan ia <strong>tidak boleh masuk ruang tunggu prioritas</strong>. Pola <em>kecuali</em> berarti <code>Belum lewat sinar-X → Wajib periksa manual</code>; karena faktanya belum lewat sinar-X, Modus Ponens memastikan <strong>barang bawaannya wajib diperiksa secara manual</strong>.</p><div class="card-soft"><p><strong>Jebakan:</strong> Salah arah memetakan <em>hanya jika</em> menjadi <code>Tiket bisnis → Masuk</code>, lalu mengira ketiadaan tiket bisnis adalah jalan buntu menyangkal sebab.</p></div></div></div><div class="var-panel" id="var-7"><h3>V7. Gabungan Rantai Syarat &amp; Pilihan &quot;Atau&quot; (2 Langkah)</h3><p>Setiap laporan audit keuangan yang sah harus ditandatangani oleh direktur utama atau disahkan melalui rapat umum pemegang saham. Apabila laporan disahkan melalui rapat umum pemegang saham, risalah rapat wajib diunggah ke portal keterbukaan publik dalam 24 jam. Hingga tenggat 24 jam berlalu, tidak ada risalah rapat yang diunggah untuk laporan audit PT Sinar Karya yang sah.</p><p><strong>Pertanyaan:</strong> Simpulan manakah yang pasti benar mengenai laporan audit PT Sinar Karya?</p><div class="opsi-item"><div>A. Laporan audit tersebut batal disahkan dan ditolak oleh direktur utama.</div></div><div class="opsi-item"><div>B. Direktur utama belum menandatangani laporan, tetapi rapat umum tetap sah.</div></div><div class="opsi-item"><div>C. Laporan audit tersebut ditandatangani oleh direktur utama.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-7" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-7"><div class="opsi-item"><div>A. Laporan audit tersebut batal disahkan dan ditolak oleh direktur utama.</div></div><div class="opsi-item"><div>B. Direktur utama belum menandatangani laporan, tetapi rapat umum tetap sah.</div></div><div class="opsi-item benar"><div>C. Laporan audit tersebut ditandatangani oleh direktur utama.</div></div><p><strong>Pembahasan:</strong> <em>Laporan audit tersebut ditandatangani oleh direktur utama.</em> Kerjakan secara bertahap. <strong>Langkah 1 (Modus Tollens):</strong> karena tidak ada risalah rapat yang diunggah (<code>¬Unggah</code>), aturan <code>Disahkan RUPS → Unggah risalah</code> memastikan laporan tidak disahkan lewat RUPS (<code>¬RUPS</code>). <strong>Langkah 2 (Pilihan Wajib):</strong> pada syarat sah <code>Tanda tangan dirut ∨ Disahkan RUPS</code>, gugurnya jalur RUPS (<code>¬RUPS</code>) memaksa satu-satunya jalur tersisa terpenuhi, yaitu <strong>ditandatangani oleh direktur utama</strong>.</p><div class="card-soft"><p><strong>Jebakan:</strong> Berhenti setelah langkah pertama lalu menyimpulkan laporan audit langsung gugur total, padahal masih ada jalur alternatif di kalimat <em>atau</em>.</p></div></div></div><div class="var-panel" id="var-8"><h3>V8. Aturan &quot;Setiap&quot; + Fakta &quot;Sebagian&quot; (Batas Kuantor)</h3><p>Setiap peneliti yang terlibat dalam proyek pemetaan terumbu karang wajib memiliki sertifikat selam tingkat lanjut. Diketahui bahwa sebagian mahasiswa biologi laut Universitas Cendrawasih terlibat dalam proyek pemetaan terumbu karang, dan sebagian lainnya tidak memiliki sertifikat selam tingkat lanjut.</p><p><strong>Pertanyaan:</strong> Simpulan manakah yang pasti benar berdasarkan informasi tersebut?</p><div class="opsi-item"><div>A. Sebagian mahasiswa biologi laut Universitas Cendrawasih tidak terlibat dalam proyek pemetaan terumbu karang.</div></div><div class="opsi-item"><div>B. Semua mahasiswa biologi laut Universitas Cendrawasih memiliki sertifikat selam tingkat lanjut.</div></div><div class="opsi-item"><div>C. Semua mahasiswa biologi laut yang memiliki sertifikat selam tingkat lanjut pasti terlibat dalam proyek pemetaan terumbu karang.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-8" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-8"><div class="opsi-item benar"><div>A. Sebagian mahasiswa biologi laut Universitas Cendrawasih tidak terlibat dalam proyek pemetaan terumbu karang.</div></div><div class="opsi-item"><div>B. Semua mahasiswa biologi laut Universitas Cendrawasih memiliki sertifikat selam tingkat lanjut.</div></div><div class="opsi-item"><div>C. Semua mahasiswa biologi laut yang memiliki sertifikat selam tingkat lanjut pasti terlibat dalam proyek pemetaan terumbu karang.</div></div><p><strong>Pembahasan:</strong> <em>Sebagian mahasiswa biologi laut Universitas Cendrawasih tidak terlibat dalam proyek pemetaan terumbu karang.</em> Aturan umum <em>setiap</em> bekerja seperti panah <code>Terlibat proyek (K) → Punya sertifikat (S)</code> bagi setiap individu. Untuk kelompok <em>sebagian lainnya</em> yang tidak memiliki sertifikat (<code>¬S</code>), Modus Tollens memastikan kelompok tersebut <strong>tidak terlibat dalam proyek pemetaan terumbu karang</strong> (<code>¬K</code>). Karena faktanya hanya mencakup sebagian mahasiswa, simpulan wajib berhenti di kata <strong>sebagian</strong>.</p><div class="card-soft"><p><strong>Jebakan:</strong> Melompat dari premis <em>sebagian</em> menjadi kesimpulan <em>semua</em>, atau membalik arah panah menjadi <code>Punya sertifikat → Terlibat proyek</code>.</p></div></div></div></div>
+<div class="card"><h2>Ringkasan Kontras Cepat</h2><p>1. <strong>Empat fakta berbeda pada satu aturan <code>&quot;Jika hujan, latihan dibatalkan&quot;</code> (<code>P → Q</code>):</strong></p><ul><li><strong>Sah (Modus Ponens):</strong> <code>&quot;Hari ini hujan&quot;</code> (<code>P</code>) → <strong>Latihan pasti dibatalkan</strong> (<code>Q</code>).</li><li><strong>Sah (Modus Tollens):</strong> <code>&quot;Latihan tidak dibatalkan&quot;</code> (<code>¬Q</code>) → <strong>Pasti tidak hujan</strong> (<code>¬P</code>).</li><li><strong>Jalan Buntu (Membenarkan Akibat):</strong> <code>&quot;Latihan dibatalkan&quot;</code> (<code>Q</code>) → <strong>Belum tentu hujan</strong> (bisa batal karena alasan lain).</li><li><strong>Jalan Buntu (Menyangkal Sebab):</strong> <code>&quot;Tidak hujan&quot;</code> (<code>¬P</code>) → <strong>Latihan belum tentu berjalan</strong> (hujan bukan satu-satunya penyebab batal).</li></ul><p>2. <strong>Beda fakta gugur vs. terpenuhi pada pilihan wajib <code>&quot;Bayar tunai atau QRIS&quot;</code> (<code>P ∨ Q</code>):</strong></p><ul><li><strong>Satu pilihan gugur (<code>¬P</code>):</strong> <code>&quot;Tidak bayar tunai&quot;</code> → <strong>Wajib pakai QRIS</strong> (<code>Q</code>).</li><li><strong>Satu pilihan terpenuhi (<code>P</code>):</strong> <code>&quot;Sudah bayar tunai&quot;</code> → <strong>Belum tentu tidak pakai QRIS</strong> (kata <em>atau</em> bersifat inklusif).</li></ul><p>3. <strong>Beda tarik mundur (Tollens) pada syarat majemuk <code>&quot;Dan&quot;</code> vs. <code>&quot;Atau&quot;</code>:</strong></p><ul><li><strong>Syarat <code>&quot;Dan&quot;</code> (<code>(A ∧ B) → C</code>, fakta <code>¬C</code>):</strong> Hasilnya <strong><code>atau</code></strong> (<code>¬A ∨ ¬B</code>) — cukup salah satu syarat gagal.</li><li><strong>Syarat <code>&quot;Atau&quot;</code> (<code>(A ∨ B) → C</code>, fakta <code>¬C</code>):</strong> Hasilnya <strong><code>dan</code></strong> (<code>¬A ∧ ¬B</code>) — kedua syarat pasti gagal bersamaan.</li></ul></div>
+<h3>Uji Pemahaman (3 Soal)</h3><div class="card"><h3>Soal 1</h3><p>Prosedur kepelabuhanan menetapkan bahwa jika kedalaman alur pasang minimal 12 meter dan kecepatan angin dermaga tidak melebihi 25 knot, kapal kargo diizinkan langsung bersandar di dermaga utama. Selain itu, bongkar muat derek otomatis dilakukan hanya jika pengiriman peti kemas ke gudang berikat dimulai pada shift yang sama. Sementara itu, apabila kapal kargo diizinkan langsung bersandar di dermaga utama, bongkar muat derek otomatis langsung dilakukan.</p><p>Pada pemantauan sore ini, pengiriman peti kemas KM Samudra 07 ke gudang berikat belum dimulai pada shift yang sama. <strong>Manakah simpulan yang pasti benar mengenai kondisi KM Samudra 07 sore ini?</strong></p><div class="opsi-item"><div>A. Kedalaman alur pasang kurang dari 12 meter dan kecepatan angin dermaga melebihi 25 knot sehingga kapal gagal bersandar.</div></div><div class="opsi-item"><div>B. Kedalaman alur pasang kurang dari 12 meter atau kecepatan angin dermaga melebihi 25 knot pada sore hari tersebut.</div></div><div class="opsi-item"><div>C. Kedalaman alur pasang tidak melebihi 12 meter atau kecepatan angin dermaga minimal 25 knot pada sore hari tersebut.</div></div><div class="opsi-item"><div>D. Bongkar muat derek otomatis tetap dilakukan meskipun pengiriman peti kemas ke gudang berikat belum dimulai.</div></div><div class="opsi-item"><div>E. Kapal kargo tidak diizinkan bersandar, sedangkan kedalaman alur pasang dan kecepatan angin dermaga belum dapat dipastikan.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: B</strong></p><p><strong>Pembahasan (Rantai Syarat + Hanya Jika + Tarik Mundur Syarat Majemuk Dan + Batas Angka):</strong></p><p>Petakan ketiga aturan menjadi satu rantai searah:</p><p>1. <code>(Pasang ≥ 12 ∧ Angin ≤ 25) → Bersandar</code></p><p>2. <code>Bersandar → Derek otomatis</code></p><p>3. Pola <em>hanya jika</em>: <code>Derek otomatis → Pengiriman dimulai</code></p><p>Rantai utuhnya adalah <code>(Pasang ≥ 12 ∧ Angin ≤ 25) → Bersandar → Derek otomatis → Pengiriman dimulai</code>. Karena faktanya pengiriman belum dimulai (<code>¬Pengiriman</code>), tarik mundur berantai lewat Modus Tollens: derek otomatis tidak dilakukan (<code>¬Derek</code>), kapal tidak diizinkan bersandar (<code>¬Bersandar</code>), hingga mengingkari syarat majemuk di pangkal: <code>¬(Pasang ≥ 12 ∧ Angin ≤ 25)</code> yang berubah menjadi <code>Pasang &lt; 12 ∨ Angin &gt; 25</code> (<em>kedalaman alur pasang kurang dari 12 meter atau kecepatan angin dermaga melebihi 25 knot</em>).</p><ul><li><strong>Opsi A salah</strong> karena lupa mengubah kata hubung <em>dan</em> menjadi <em>atau</em> saat mengingkari syarat majemuk, seolah kedua kondisi alam pasti gagal bersamaan.</li><li><strong>Opsi C salah</strong> karena salah menggeser titik batas angka (<code>&lt; 12</code> diubah menjadi <code>≤ 12</code> dan <code>&gt; 25</code> diubah menjadi <code>≥ 25</code>, padahal tepat 12 meter dan tepat 25 knot justru memenuhi syarat).</li><li><strong>Opsi D salah</strong> karena bertentangan langsung dengan aturan <em>hanya jika</em> (<code>Derek → Pengiriman</code>): saat pengiriman belum dimulai, derek otomatis mustahil dilakukan.</li><li><strong>Opsi E salah</strong> karena berhenti di tengah rantai dan mengira kegagalan izin bersandar tidak bisa ditarik mundur ke syarat kedalaman alur dan kecepatan angin.</li></ul></div></div><div class="card"><h3>Soal 2</h3><p>Sistem pendingin pusat data Menara Cakra dialihkan ke generator cadangan, kecuali pasokan listrik gardu induk stabil. Setiap kali sistem pendingin dialihkan ke generator cadangan, ruang server wajib mengaktifkan mode hemat daya atau membuka katup ventilasi darurat. Apabila katup ventilasi darurat dibuka, lampu indikator merah di ruang kendali menyala. Di sisi lain, jika suhu ruang server melampaui 28°C, ruang server mengaktifkan mode hemat daya.</p><p>Malam ini, pasokan listrik gardu induk tidak stabil, sementara lampu indikator merah di ruang kendali terpantau padam. <strong>Manakah simpulan yang pasti benar mengenai kondisi pusat data Menara Cakra malam ini?</strong></p><div class="opsi-item"><div>A. Ruang server mengaktifkan mode hemat daya dan suhu ruang server dipastikan melampaui 28°C.</div></div><div class="opsi-item"><div>B. Sistem pendingin tidak dialihkan ke generator cadangan karena lampu indikator merah tetap padam.</div></div><div class="opsi-item"><div>C. Katup ventilasi darurat tetap dibuka agar sistem pendingin generator cadangan bekerja normal.</div></div><div class="opsi-item"><div>D. Ruang server tidak mengaktifkan mode hemat daya karena suhu ruang server belum tentu melampaui 28°C.</div></div><div class="opsi-item"><div>E. Ruang server mengaktifkan mode hemat daya, sedangkan kondisi suhu ruang server melampaui 28°C belum dapat dipastikan.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: E</strong></p><p><strong>Pembahasan (Pola Kecuali + Rantai Pilihan Wajib 2 Langkah + Jalan Buntu Membenarkan Akibat):</strong></p><p>Susun seluruh aturan ke bentuk panah terlebih dahulu:</p><p>1. Pola <em>kecuali</em>: <code>¬Stabil → Generator</code></p><p>2. <code>Generator → (Hemat daya ∨ Ventilasi darurat)</code></p><p>3. <code>Ventilasi darurat → Lampu merah</code></p><p>4. <code>Suhu &gt; 28°C → Hemat daya</code></p><p>Tarik kesimpulan secara bertahap dari fakta <code>¬Stabil</code> dan <code>¬Lampu merah</code>:</p><ul><li>Dari (1) dan <code>¬Stabil</code> (Modus Ponens) → sistem dialihkan ke <strong>generator cadangan</strong>.</li><li>Dari (2) dan <code>Generator</code> (Modus Ponens) → berlaku kewajiban <code>Hemat daya ∨ Ventilasi darurat</code>.</li><li>Dari (3) dan <code>¬Lampu merah</code> (Modus Tollens) → katup <strong>ventilasi darurat tidak dibuka</strong> (<code>¬Ventilasi</code>).</li><li>Dengan Pilihan Wajib, gugurnya ventilasi memaksa <strong>ruang server mengaktifkan mode hemat daya</strong>.</li><li>Terakhir, pada aturan (4) <code>Suhu &gt; 28°C → Hemat daya</code>, fakta mode hemat daya aktif (<code>Q</code>) adalah jalan buntu <strong>membenarkan akibat</strong>, sehingga suhu melampaui 28°C <strong>belum dapat dipastikan</strong>.</li></ul><ul><li><strong>Opsi A salah</strong> karena terjebak membenarkan akibat pada aturan keempat—mode hemat daya aktif malam ini dipicu oleh pengalihan generator dan tertutupnya ventilasi, bukan otomatis membuktikan suhu di atas 28°C.</li><li><strong>Opsi B salah</strong> karena mencampur jalur aturan pertama dan ketiga; ketidakstabilan gardu induk sudah langsung memastikan pengalihan ke generator cadangan.</li><li><strong>Opsi C salah</strong> karena menyalahi Modus Tollens pada aturan ketiga—lampu merah yang padam membuktikan katup ventilasi darurat tidak dibuka.</li><li><strong>Opsi D salah</strong> karena mengabaikan kewajiban <em>atau</em> dari pengalihan generator yang sudah memaksa mode hemat daya aktif, meski status suhu tidak diketahui.</li></ul></div></div><div class="card"><h3>Soal 3</h3><p>Setiap peserta sertifikasi auditor lingkungan yang tidak menyerahkan laporan studi kasus lapangan akan dinyatakan gugur pada tahap verifikasi berkas. Selain itu, setiap peserta yang lolos tahap verifikasi berkas wajib mengikuti ujian praktik pemetaan risiko atau wawancara panel ahli. Pada gelombang tahun ini, sebagian peserta asal Kalimantan lolos tahap verifikasi berkas, tetapi tidak mengikuti wawancara panel ahli.</p><p><strong>Manakah simpulan yang pasti benar mengenai peserta sertifikasi pada gelombang tahun ini?</strong></p><div class="opsi-item"><div>A. Semua peserta asal Kalimantan telah menyerahkan laporan studi kasus lapangan serta mengikuti ujian praktik pemetaan risiko.</div></div><div class="opsi-item"><div>B. Sebagian peserta asal Kalimantan tidak menyerahkan laporan studi kasus lapangan, tetapi wajib mengikuti ujian praktik pemetaan risiko.</div></div><div class="opsi-item"><div>C. Sebagian peserta asal Kalimantan menyerahkan laporan studi kasus lapangan dan wajib mengikuti ujian praktik pemetaan risiko.</div></div><div class="opsi-item"><div>D. Sebagian peserta asal Kalimantan menyerahkan laporan studi kasus lapangan, tetapi kewajiban ujian praktik pemetaan risikonya belum pasti.</div></div><div class="opsi-item"><div>E. Semua peserta sertifikasi yang mengikuti ujian praktik pemetaan risiko dipastikan berasal dari Kalimantan dan tidak mengikuti wawancara.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: C</strong></p><p><strong>Pembahasan (Tollens Klausa Negatif + Pilihan Wajib Atau + Batas Kuantor Sebagian):</strong></p><p>Petakan kedua aturan umum yang berlaku bagi setiap peserta:</p><p>1. <code>Tidak serah laporan (¬L) → Gugur (G)</code></p><p>2. <code>Lolos / tidak gugur (¬G) → (Ujian praktik ∨ Wawancara panel)</code></p><p>Fakta membahas subkelompok <em>sebagian peserta asal Kalimantan</em> yang lolos (<code>¬G</code>) sekaligus tidak mengikuti wawancara (<code>¬Wawancara</code>).</p><ul><li>Terapkan Modus Tollens pada (1) untuk subkelompok tersebut: karena lolos (<code>¬G</code>), ingkaran dari <code>¬L</code> saling meniadakan sehingga mereka pasti <strong>menyerahkan laporan studi kasus lapangan</strong> (<code>L</code>).</li><li>Terapkan Modus Ponens pada (2): karena lolos, mereka wajib <code>Ujian praktik ∨ Wawancara panel</code>. Karena tidak mengikuti wawancara (<code>¬Wawancara</code>), Pilihan Wajib memaksa mereka <strong>wajib mengikuti ujian praktik pemetaan risiko</strong>.</li><li>Karena fakta hanya mencakup sebagian peserta asal Kalimantan, simpulan tetap dibatasi dengan kata <strong>sebagian</strong>.</li></ul><ul><li><strong>Opsi A salah</strong> karena melompat dari premis <em>sebagian</em> menjadi kesimpulan <em>semua</em> peserta asal Kalimantan.</li><li><strong>Opsi B salah</strong> karena lupa melepas kata <em>tidak</em> pada klausa negatif saat menerapkan Modus Tollens dari fakta lolos verifikasi berkas.</li><li><strong>Opsi D salah</strong> karena gagal menerapkan aturan pilihan wajib (<code>atau</code>) setelah salah satu jalur (wawancara panel) tidak diikuti.</li><li><strong>Opsi E salah</strong> karena membalik arah hubungan kelompok dan menyamaratakan seluruh peserta ujian praktik berasal dari Kalimantan.</li></ul></div></div>
+    </div>
+    <div class="footer">content/pu/pu-02-03.json &middot; 2026-12-26 08:57 WIB</div>
+  </main>
+  
+<script>
+  (function () {
+    const scales = [0.85, 0.92, 1, 1.1, 1.2, 1.32];
+    let idx = 2;
+    const root = document.documentElement;
+    const pct = document.getElementById('font-pct');
+    function applyScale() {
+      const s = scales[idx];
+      root.style.setProperty('--font-scale', String(s));
+      if (pct) pct.textContent = Math.round(s * 100) + '%';
+    }
+    const btnDec = document.getElementById('font-dec');
+    const btnReset = document.getElementById('font-reset');
+    const btnInc = document.getElementById('font-inc');
+    if (btnDec) btnDec.addEventListener('click', () => { if (idx > 0) { idx--; applyScale(); } });
+    if (btnReset) btnReset.addEventListener('click', () => { idx = 2; applyScale(); });
+    if (btnInc) btnInc.addEventListener('click', () => { if (idx < scales.length - 1) { idx++; applyScale(); } });
+
+    // Tab variasi
+    const pills = document.querySelectorAll('.var-pill[data-target]');
+    const panels = document.querySelectorAll('.var-panel');
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const target = pill.getAttribute('data-target');
+        pills.forEach((p) => p.classList.toggle('active', p === pill));
+        panels.forEach((pn) => pn.classList.toggle('active', pn.id === target));
+      });
+    });
+
+    // Toggle pembahasan tersembunyi default
+    document.querySelectorAll('.btn-toggle[data-reveal]').forEach((btn) => {
+      const labelClosed = btn.getAttribute('data-label-closed') || 'Lihat Jawaban & Bedah Pola';
+      const labelOpen = btn.getAttribute('data-label-open') || 'Sembunyikan Pembahasan';
+      btn.addEventListener('click', () => {
+        const box = document.getElementById(btn.getAttribute('data-reveal'));
+        if (!box) return;
+        const isOpen = box.classList.toggle('open');
+        btn.textContent = isOpen ? labelOpen : labelClosed;
+      });
+    });
+
+    // Filter index
+    document.querySelectorAll('.filter-chip[data-subtes]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const sub = chip.getAttribute('data-subtes');
+        document.querySelectorAll('.filter-chip').forEach((c) => c.classList.toggle('active', c === chip));
+        document.querySelectorAll('.index-link[data-subtes]').forEach((link) => {
+          link.style.display = (sub === 'ALL' || link.getAttribute('data-subtes') === sub) ? 'block' : 'none';
+        });
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Logika Kuantor dan Diagram Venn — Preview UTBK</title>
+  <style>
+  :root {
+    --font-scale: 1;
+    --bg: #0B1120;
+    --surface: #111827;
+    --surface-2: #0F172A;
+    --border: #1E293B;
+    --border-strong: #334155;
+    --text: #E2E8F0;
+    --text-muted: #94A3B8;
+    --text-strong: #F8FAFC;
+    --accent: #38BDF8;
+    --accent-soft: #7DD3FC;
+    --ok: #22C55E;
+    --ok-text: #4ADE80;
+    --warn-text: #FCD34D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 12px 10px 48px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .container {
+    width: 100%;
+    max-width: 460px;
+    min-width: 300px;
+    margin: 0 auto;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(11, 17, 32, 0.94);
+    backdrop-filter: blur(8px);
+    padding: 8px 2px;
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .font-ctrl {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 2px 4px;
+  }
+  .font-ctrl button {
+    background: transparent;
+    border: none;
+    color: var(--text-strong);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .font-ctrl button:hover { background: #1E293B; }
+  .font-ctrl .font-pct {
+    font-size: 11px;
+    color: var(--accent-soft);
+    min-width: 34px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Seluruh teks isi materi diskalakan via --font-scale */
+  #content-root {
+    font-size: calc(15px * var(--font-scale));
+    line-height: 1.6;
+  }
+  #content-root h1 {
+    margin: 0 0 8px;
+    font-size: 1.32em;
+    line-height: 1.3;
+    color: var(--text-strong);
+  }
+  #content-root h2 {
+    margin: 0 0 8px;
+    font-size: 1.04em;
+    color: var(--accent-soft);
+  }
+  #content-root h3 {
+    margin: 12px 0 6px;
+    font-size: 0.96em;
+    color: var(--text-strong);
+  }
+  #content-root p { margin: 0 0 8px; font-size: 1em; }
+  #content-root p:last-child { margin-bottom: 0; }
+  #content-root ul, #content-root ol { margin: 6px 0 10px 18px; padding: 0; font-size: 1em; }
+  #content-root li { margin-bottom: 5px; }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    color: var(--accent-soft);
+    font-size: 0.74em;
+    font-weight: 600;
+  }
+  .badge-freq {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: var(--warn-text);
+    font-size: 0.75em;
+    font-weight: 600;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .card-soft {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 11px 12px;
+    margin-top: 10px;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88em;
+    background: #1E293B;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #FDE68A;
+  }
+  pre {
+    background: #020617;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    font-size: 0.82em;
+    line-height: 1.5;
+  }
+  .svg-wrap {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px;
+    margin: 10px 0;
+    overflow-x: auto;
+    text-align: center;
+  }
+  .svg-wrap svg {
+    max-width: 100%;
+    height: auto;
+    display: inline-block;
+  }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85em;
+    line-height: 1.42;
+  }
+  th, td {
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    padding: 8px 7px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th:last-child, td:last-child { border-right: none; }
+  tr:last-child td { border-bottom: none; }
+  th {
+    background: #1E293B;
+    color: var(--text-strong);
+    font-weight: 700;
+    font-size: 0.92em;
+  }
+  .cell-top {
+    font-weight: 700;
+    color: var(--text-strong);
+    margin-bottom: 3px;
+  }
+  .cell-sub {
+    color: var(--text-muted);
+    font-size: 0.93em;
+  }
+  .cell-err-top {
+    font-weight: 600;
+    color: #FCA5A5;
+    margin-bottom: 3px;
+  }
+  .cell-simbol {
+    display: inline-block;
+    margin-left: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88em;
+    color: var(--accent-soft);
+    background: #1E293B;
+    padding: 0 5px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  /* Navigasi variasi 2 baris ringkas */
+  .var-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 10px 0 12px;
+  }
+  .var-nav-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+  .var-nav-label {
+    font-size: 0.74em;
+    font-weight: 700;
+    color: var(--text-muted);
+    white-space: nowrap;
+    min-width: 96px;
+    flex-shrink: 0;
+  }
+  .var-pills {
+    display: flex;
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+  .var-nav-single {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+  .var-nav-single .var-pills {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .var-pill {
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-size: 0.78em;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    min-width: 34px;
+    text-align: center;
+  }
+  .var-pill.active {
+    background: #0284C7;
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+  .var-panel { display: none; }
+  .var-panel.active { display: block; }
+  .opsi-item {
+    display: flex;
+    gap: 8px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 0.94em;
+  }
+  .opsi-item.benar {
+    border-color: var(--ok);
+    background: rgba(20, 83, 45, 0.35);
+  }
+  .opsi-label {
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 18px;
+  }
+  .opsi-item.benar .opsi-label { color: var(--ok-text); }
+  .btn-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    margin-top: 8px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: #1E293B;
+    color: var(--accent-soft);
+    font-size: 0.88em;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-toggle:hover { border-color: var(--accent); }
+  .reveal-box {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-strong);
+  }
+  .reveal-box.open { display: block; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+  .index-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+  }
+  .index-link:hover { border-color: var(--accent); }
+  .index-title { font-weight: 600; color: var(--text-strong); margin-bottom: 2px; font-size: 0.96em; }
+  .index-meta { font-size: 0.78em; color: var(--text-muted); }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+  .filter-chip {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.76em;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-chip.active {
+    background: #0284C7;
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .footer {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 11px;
+    color: #64748B;
+  }
+</style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+
+</head>
+<body>
+  <main class="container">
+    <div class="topbar">
+      <a href="index.html">&larr; Daftar</a>
+      <div class="font-ctrl" aria-label="Ukuran teks"><button type="button" id="font-dec">A-</button><span class="font-pct" id="font-pct">100%</span><button type="button" id="font-reset">100%</button><button type="button" id="font-inc">A+</button></div>
+    </div>
+    <div id="content-root">
+      <div class="card"><div class="meta-row"><span class="badge">PU</span><span class="badge">INTI</span><span class="badge-freq">🔥 Frekuensi UTBK: Sangat Tinggi</span></div><h1>Logika Kuantor dan Diagram Venn</h1><div class="cell-sub">Bab 2: Penalaran Deduktif</div></div>
+<div class="card"><h2>Pemantik Cepat</h2><p>Laporan dinas pendidikan mencatat: &quot;Sebagian sekolah di Kabupaten Sinar sudah memiliki laboratorium komputer.&quot;</p><p>Apakah pernyataan tersebut otomatis memastikan ada sekolah di Kabupaten Sinar yang belum memiliki laboratorium komputer?</p><div style="margin-top:8px;"><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item"><div>A. Ya, pasti ada yang belum memiliki</div></div><div class="opsi-item benar"><div>B. Belum tentu ada yang belum memiliki</div></div><p><strong>B.</strong> Dalam logika UTBK, kata <em>sebagian</em> atau <em>ada</em> bermakna <strong>minimal satu</strong> dan tidak otomatis menyisakan kelompok yang &quot;tidak&quot;. Pernyataan itu tetap sah meskipun ternyata seluruh sekolah di kabupaten tersebut sudah memiliki laboratorium komputer.</p></div></div></div>
+<div class="card"><h2>Gambaran Garis Besar</h2><p>Penanda singkat: <code>[A]</code>, <code>[B]</code> = kelompok/himpunan, <code>⊂</code> = masuk penuh ke dalam, <code>∩</code> = irisan, <code>∅</code> = kosong/tidak ada anggota.</p><div class="table-wrap"><table><thead><tr><th>Pola &amp; Contoh</th><th>Cara Baca</th><th>Jebakan / Salahnya</th></tr></thead><tbody><tr><td><div class="cell-top">Semua / Setiap<span class="cell-simbol">A ⊂ B</span></div><div class="cell-sub">&quot;Semua paus [A] adalah mamalia [B].&quot;</div></td><td>Lingkaran A masuk utuh ke dalam B; tidak otomatis berlaku sebaliknya.</td><td><div class="cell-err-top">Membalik lingkaran besar masuk ke lingkaran kecil.</div><div class="cell-sub">&quot;Semua mamalia adalah paus.&quot;</div></td></tr><tr><td><div class="cell-top">Sebagian / Ada<span class="cell-simbol">A ∩ B ≠ ∅</span></div><div class="cell-sub">&quot;Sebagian dokter [A] adalah penulis [B].&quot;</div></td><td>Minimal satu anggota A ada di B (boleh jadi seluruhnya); boleh dibalik jadi <em>Sebagian B adalah A</em>.</td><td><div class="cell-err-top">Mengira <em>sebagian</em> pasti menyisakan kelompok yang &quot;tidak&quot;.</div><div class="cell-sub">&quot;Pasti ada dokter yang bukan penulis.&quot;</div></td></tr><tr><td><div class="cell-top">Tidak Ada (Eksklusi)<span class="cell-simbol">A ∩ B = ∅</span></div><div class="cell-sub">&quot;Tidak ada plastik [A] yang menghantarkan listrik [B].&quot;</div></td><td>Kedua lingkaran terpisah total dan berlaku dua arah (<em>Tidak ada B yang A</em>).</td><td><div class="cell-err-top">Melonggarkan jadi <em>sebagian</em> atau menyisakan peluang irisan.</div><div class="cell-sub">&quot;Sebagian plastik menghantarkan listrik.&quot;</div></td></tr><tr><td><div class="cell-top">Ingkaran &quot;Semua&quot;<span class="cell-simbol">¬(Semua A = B) ≡ Ada A ≠ B</span></div><div class="cell-sub">Ingkaran &quot;Semua peserta [A] hadir [B]&quot; → &quot;Ada peserta [A] yang tidak hadir [¬B].&quot;</div></td><td>Cukup satu bukti penyangkal untuk mematahkan klaim <em>semua</em>.</td><td><div class="cell-err-top">Mengubah <em>semua</em> menjadi lawan ekstrem <em>tidak ada</em>.</div><div class="cell-sub">&quot;Tidak ada peserta yang hadir.&quot;</div></td></tr><tr><td><div class="cell-top">Ingkaran &quot;Sebagian / Ada&quot;<span class="cell-simbol">¬(Ada A = B) ≡ Tidak ada A = B</span></div><div class="cell-sub">Ingkaran &quot;Sebagian siswa [A] terlambat [B]&quot; → &quot;Tidak ada siswa [A] yang terlambat [B].&quot;</div></td><td>Hapus seluruh irisan menjadi nol agar klaim <em>ada</em> terbantah.</td><td><div class="cell-err-top">Mempertahankan kata <em>sebagian</em> lalu sekadar menambah kata <em>tidak</em>.</div><div class="cell-sub">&quot;Sebagian siswa tidak terlambat.&quot;</div></td></tr><tr><td><div class="cell-top">Tumpukan Persentase &gt; 100%<span class="cell-simbol">Irisan min = A + B − 100%</span></div><div class="cell-sub">&quot;70% suka kopi [A] dan 60% suka teh [B]&quot; → minimal <strong>30%</strong> suka keduanya.</div></td><td>Jika dua kelompok di satu semesta totalnya lewat 100%, selisihnya wajib bertumpuk.</td><td><div class="cell-err-top">Mengira total &gt; 100% masih bisa dipisah tanpa irisan, atau menyamakan <em>mayoritas</em> dengan <em>semua</em>.</div><div class="cell-sub">&quot;Bisa saja tidak ada yang menyukai keduanya.&quot;</div></td></tr></tbody></table></div><p><strong>Padanan Kata Jumlah di Soal UTBK:</strong></p><ul><li><strong>Semua:</strong> <em>setiap, seluruh, 100%, tanpa kecuali</em>.</li><li><strong>Sebagian:</strong> <em>ada, beberapa, mayoritas (&gt; 50%), hampir seluruh, sebagian besar</em> (tetap menyisakan peluang pengecualian).</li><li><strong>Tidak ada:</strong> <em>tidak satu pun, 0%, mustahil ada</em>.</li></ul></div>
+<div class="card"><div class="svg-wrap"><svg viewBox='0 0 420 220' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><line x1='145' y1='22' x2='145' y2='180' stroke='#1E293B' stroke-width='1'/><line x1='275' y1='22' x2='275' y2='180' stroke='#1E293B' stroke-width='1'/><text x='75' y='34' fill='#E2E8F0' font-family='sans-serif' font-size='11.5' font-weight='bold' text-anchor='middle'>Semua (A ⊂ B)</text><circle cx='75' cy='110' r='44' fill='#38BDF8' fill-opacity='0.12' stroke='#38BDF8' stroke-width='2'/><circle cx='75' cy='121' r='22' fill='#34D399' fill-opacity='0.22' stroke='#34D399' stroke-width='2'/><text x='75' y='83' fill='#38BDF8' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>B</text><text x='75' y='125' fill='#34D399' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>A</text><text x='75' y='173' fill='#94A3B8' font-family='sans-serif' font-size='10.5' text-anchor='middle'>A masuk utuh ke B</text><text x='210' y='34' fill='#E2E8F0' font-family='sans-serif' font-size='11.5' font-weight='bold' text-anchor='middle'>Sebagian (A ∩ B ≠ ∅)</text><circle cx='192' cy='110' r='31' fill='#38BDF8' fill-opacity='0.15' stroke='#38BDF8' stroke-width='2'/><circle cx='228' cy='110' r='31' fill='#34D399' fill-opacity='0.15' stroke='#34D399' stroke-width='2'/><circle cx='210' cy='110' r='4.5' fill='#FBBF24'/><text x='176' y='114' fill='#38BDF8' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>A</text><text x='244' y='114' fill='#34D399' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>B</text><text x='210' y='173' fill='#FBBF24' font-family='sans-serif' font-size='10.5' text-anchor='middle'>Minimal satu beririsan</text><text x='345' y='34' fill='#E2E8F0' font-family='sans-serif' font-size='11.5' font-weight='bold' text-anchor='middle'>Tidak Ada (A ∩ B = ∅)</text><circle cx='315' cy='110' r='23' fill='#38BDF8' fill-opacity='0.15' stroke='#38BDF8' stroke-width='2'/><circle cx='375' cy='110' r='23' fill='#FB7185' fill-opacity='0.15' stroke='#FB7185' stroke-width='2' stroke-dasharray='4 3'/><line x1='345' y1='78' x2='345' y2='142' stroke='#FB7185' stroke-width='1.5' stroke-dasharray='4 3'/><text x='315' y='114' fill='#38BDF8' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>A</text><text x='375' y='114' fill='#FB7185' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>B</text><text x='345' y='173' fill='#94A3B8' font-family='sans-serif' font-size='10.5' text-anchor='middle'>Terpisah total</text><rect x='14' y='187' width='392' height='23' rx='6' fill='#1E293B' fill-opacity='0.75'/><text x='210' y='202' fill='#FBBF24' font-family='sans-serif' font-size='10.5' font-weight='bold' text-anchor='middle'>&quot;Sebagian&quot; = minimal satu (bisa semua); premis sebagian → simpulan wajib sebagian</text></svg><div class="cell-sub" style="margin-top:6px;">Tiga relasi dasar himpunan pada Diagram Venn: Semua, Sebagian, dan Tidak Ada.</div></div></div>
+<div class="card"><h2>Yang Sering Bikin Terkecoh</h2><ul><li>Mengira kata <strong>sebagian</strong> otomatis menyisakan yang &quot;tidak&quot;, atau memaksakan simpulan pasti dari <strong>dua premis sebagian</strong> dan <strong>penghubung tengah tidak penuh</strong> (<code>Semua A adalah B</code>, <code>Sebagian B adalah C</code>).</li><li>Memilih lawan ekstrem (<strong>tidak ada</strong>) saat mengingkari <strong>semua</strong>, atau menganggap <strong>sebagian tidak</strong> adalah ingkaran dari <strong>sebagian</strong>.</li></ul></div>
+<div class="card"><h2>Variasi Soal</h2><div class="var-nav"><div class="var-nav-row var-nav-single"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button><button type="button" class="var-pill" data-target="var-5">V5</button><button type="button" class="var-pill" data-target="var-6">V6</button><button type="button" class="var-pill" data-target="var-7">V7</button></div></div></div><div class="var-panel active" id="var-1"><h3>V1. Irisan &quot;Semua&quot; &amp; &quot;Sebagian&quot; pada Penghubung Penuh</h3><p>Semua peserta pelatihan riset nasional wajib menguasai perangkat lunak statistik. Sebagian peserta pelatihan riset nasional berasal dari perguruan tinggi di luar Pulau Jawa.</p><p><strong>Pertanyaan:</strong> Simpulan manakah yang pasti benar berdasarkan kedua pernyataan tersebut?</p><div class="opsi-item"><div>A. Semua mahasiswa dari luar Pulau Jawa wajib menguasai perangkat lunak statistik.</div></div><div class="opsi-item"><div>B. Sebagian peserta pelatihan riset nasional pasti tidak berasal dari luar Pulau Jawa.</div></div><div class="opsi-item"><div>C. Sebagian mahasiswa dari luar Pulau Jawa wajib menguasai perangkat lunak statistik.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-1" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><div class="opsi-item"><div>A. Semua mahasiswa dari luar Pulau Jawa wajib menguasai perangkat lunak statistik.</div></div><div class="opsi-item"><div>B. Sebagian peserta pelatihan riset nasional pasti tidak berasal dari luar Pulau Jawa.</div></div><div class="opsi-item benar"><div>C. Sebagian mahasiswa dari luar Pulau Jawa wajib menguasai perangkat lunak statistik.</div></div><p><strong>Pembahasan:</strong> <em>Sebagian mahasiswa dari luar Pulau Jawa wajib menguasai perangkat lunak statistik.</em> Lingkaran penghubung tengah (<em>peserta pelatihan riset</em>, <code>A</code>) berada utuh di dalam lingkaran <em>penguasa statistik</em> (<code>B</code>). Ketika lingkaran <em>luar Pulau Jawa</em> (<code>C</code>) memotong sebagian <code>A</code>, area potongannya otomatis ikut terendam di dalam <code>B</code>. Karena premis kedua memakai kata <em>sebagian</em>, simpulan wajib berhenti di <strong>sebagian</strong>.</p><div class="card-soft"><p><strong>Jebakan:</strong> Melompat ke kata <em>semua</em>, atau mengira <em>sebagian dari luar Jawa</em> otomatis memastikan ada peserta yang berasal dari Pulau Jawa.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Jebakan Penghubung Tengah Tidak Penuh</h3><p>Semua tanaman anggrek bulan termasuk tanaman hias tropis. Sebagian tanaman hias tropis membutuhkan paparan sinar matahari langsung sepanjang hari.</p><p><strong>Pertanyaan:</strong> Simpulan manakah yang pasti benar mengenai tanaman anggrek bulan?</p><div class="svg-wrap"><svg viewBox='0 0 380 185' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><line x1='190' y1='16' x2='190' y2='168' stroke='#1E293B' stroke-width='1'/><text x='95' y='28' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>Kasus 1: C di luar A</text><circle cx='82' cy='100' r='44' fill='#38BDF8' fill-opacity='0.12' stroke='#38BDF8' stroke-width='2'/><circle cx='66' cy='104' r='20' fill='#34D399' fill-opacity='0.22' stroke='#34D399' stroke-width='2'/><circle cx='136' cy='104' r='24' fill='#FBBF24' fill-opacity='0.18' stroke='#FBBF24' stroke-width='2'/><text x='82' y='71' fill='#38BDF8' font-family='sans-serif' font-size='11.5' font-weight='bold' text-anchor='middle'>B</text><text x='66' y='108' fill='#34D399' font-family='sans-serif' font-size='11.5' font-weight='bold' text-anchor='middle'>A</text><text x='142' y='108' fill='#FBBF24' font-family='sans-serif' font-size='11.5' font-weight='bold' text-anchor='middle'>C</text><text x='95' y='166' fill='#94A3B8' font-family='sans-serif' font-size='10.5' text-anchor='middle'>A dan C tidak bertemu</text><text x='285' y='28' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>Kasus 2: C menyentuh A</text><circle cx='272' cy='100' r='44' fill='#38BDF8' fill-opacity='0.12' stroke='#38BDF8' stroke-width='2'/><circle cx='268' cy='104' r='20' fill='#34D399' fill-opacity='0.22' stroke='#34D399' stroke-width='2'/><circle cx='304' cy='104' r='24' fill='#FBBF24' fill-opacity='0.18' stroke='#FBBF24' stroke-width='2'/><text x='272' y='71' fill='#38BDF8' font-family='sans-serif' font-size='11.5' font-weight='bold' text-anchor='middle'>B</text><text x='260' y='108' fill='#34D399' font-family='sans-serif' font-size='11.5' font-weight='bold' text-anchor='middle'>A</text><text x='314' y='108' fill='#FBBF24' font-family='sans-serif' font-size='11.5' font-weight='bold' text-anchor='middle'>C</text><text x='285' y='166' fill='#FBBF24' font-family='sans-serif' font-size='10.5' text-anchor='middle'>A dan C beririsan</text></svg><div class="cell-sub" style="margin-top:6px;">Dua posisi sah untuk &#x27;Semua A adalah B&#x27; dan &#x27;Sebagian B adalah C&#x27;: lingkaran C tidak wajib menyentuh A.</div></div><div class="opsi-item"><div>A. Belum dapat dipastikan apakah ada anggrek bulan yang membutuhkan paparan sinar matahari langsung.</div></div><div class="opsi-item"><div>B. Sebagian tanaman anggrek bulan membutuhkan paparan sinar matahari langsung sepanjang hari.</div></div><div class="opsi-item"><div>C. Tidak ada tanaman anggrek bulan yang membutuhkan paparan sinar matahari langsung.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-2" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><div class="opsi-item benar"><div>A. Belum dapat dipastikan apakah ada anggrek bulan yang membutuhkan paparan sinar matahari langsung.</div></div><div class="opsi-item"><div>B. Sebagian tanaman anggrek bulan membutuhkan paparan sinar matahari langsung sepanjang hari.</div></div><div class="opsi-item"><div>C. Tidak ada tanaman anggrek bulan yang membutuhkan paparan sinar matahari langsung.</div></div><p><strong>Pembahasan:</strong> <em>Belum dapat dipastikan apakah ada anggrek bulan yang membutuhkan paparan sinar matahari langsung.</em> Lingkaran anggrek bulan (<code>A</code>) masuk ke dalam tanaman hias tropis (<code>B</code>), tetapi yang dipotong oleh <code>C</code> (<em>butuh matahari langsung</em>) hanyalah <strong>sebagian</strong> <code>B</code>. Seperti terlihat pada diagram, area potongan <code>C</code> bisa saja berada sepenuhnya di luar lingkaran <code>A</code> (Kasus 1) atau ikut menyentuh <code>A</code> (Kasus 2). Karena ada dua kemungkinan sah, hubungan <code>A</code> dan <code>C</code> tidak bisa dipastikan.</p><div class="card-soft"><p><strong>Jebakan:</strong> Langsung menyimpulkan <em>sebagian A adalah C</em> hanya karena melihat kata <em>semua</em> di premis pertama, padahal kata <em>semua</em> tidak menempel pada penghubung tengah (<code>B</code>).</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Ingkaran &quot;Semua&quot; vs. Ingkaran &quot;Sebagian&quot;</h3><p>Seorang manajer proyek mengajukan dua klaim: (1) &quot;Semua teknisi lapangan telah menyelesaikan pelatihan keselamatan kerja,&quot; dan (2) &quot;Sebagian teknisi lapangan melanggar jadwal inspeksi.&quot;</p><p><strong>Pertanyaan:</strong> Jika kedua klaim manajer tersebut terbukti salah, fakta manakah yang pasti benar?</p><div class="opsi-item"><div>A. Tidak ada teknisi yang menyelesaikan pelatihan, dan sebagian teknisi tidak melanggar jadwal inspeksi.</div></div><div class="opsi-item"><div>B. Ada teknisi yang belum menyelesaikan pelatihan, dan tidak ada teknisi yang melanggar jadwal inspeksi.</div></div><div class="opsi-item"><div>C. Tidak ada teknisi yang menyelesaikan pelatihan, dan tidak ada teknisi yang melanggar jadwal inspeksi.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-3" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><div class="opsi-item"><div>A. Tidak ada teknisi yang menyelesaikan pelatihan, dan sebagian teknisi tidak melanggar jadwal inspeksi.</div></div><div class="opsi-item benar"><div>B. Ada teknisi yang belum menyelesaikan pelatihan, dan tidak ada teknisi yang melanggar jadwal inspeksi.</div></div><div class="opsi-item"><div>C. Tidak ada teknisi yang menyelesaikan pelatihan, dan tidak ada teknisi yang melanggar jadwal inspeksi.</div></div><p><strong>Pembahasan:</strong> <em>Ada teknisi yang belum menyelesaikan pelatihan, dan tidak ada teknisi yang melanggar jadwal inspeksi.</em> Untuk membantah klaim (1) <em>semua telah selesai</em>, cukup ada <strong>minimal satu</strong> teknisi yang <strong>belum selesai</strong> (<em>ada/sebagian yang tidak</em>; frasa <em>tidak semua</em> bermakna sama). Untuk membantah klaim (2) <em>sebagian melanggar</em>, seluruh irisannya harus bernilai nol menjadi <strong>tidak ada</strong> teknisi yang melanggar jadwal inspeksi.</p><div class="card-soft"><p><strong>Jebakan:</strong> Mengubah <em>semua</em> menjadi ekstrem <em>tidak ada</em>, atau menjawab <em>sebagian tidak melanggar</em> untuk membantah <em>sebagian melanggar</em> (padahal kedua kalimat itu bisa benar bersamaan).</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Eksklusi Himpunan (&quot;Tidak Ada&quot;) dengan &quot;Semua&quot; &amp; &quot;Sebagian&quot;</h3><p>Tidak ada kendaraan berbahan bakar bensin yang diizinkan melintasi zona rendah emisi. Semua bus listrik operasional beroperasi di zona rendah emisi, sedangkan sebagian armada kurir beroperasi di zona rendah emisi.</p><p><strong>Pertanyaan:</strong> Simpulan manakah yang pasti benar mengenai bus listrik dan armada kurir?</p><div class="svg-wrap"><svg viewBox='0 0 380 185' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><text x='190' y='26' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>Eksklusi Total (A ∩ B = ∅) + Bagian C &amp; Irisan D</text><circle cx='74' cy='102' r='36' fill='#FB7185' fill-opacity='0.14' stroke='#FB7185' stroke-width='2' stroke-dasharray='4 3'/><text x='74' y='98' fill='#FB7185' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>A</text><text x='74' y='114' fill='#FDA4AF' font-family='sans-serif' font-size='10' text-anchor='middle'>Bensin</text><line x1='132' y1='48' x2='132' y2='154' stroke='#FB7185' stroke-width='1.5' stroke-dasharray='4 3'/><circle cx='222' cy='102' r='54' fill='#38BDF8' fill-opacity='0.12' stroke='#38BDF8' stroke-width='2'/><text x='222' y='66' fill='#38BDF8' font-family='sans-serif' font-size='10.5' font-weight='bold' text-anchor='middle'>B (Zona Emisi)</text><circle cx='198' cy='108' r='22' fill='#34D399' fill-opacity='0.22' stroke='#34D399' stroke-width='2'/><text x='198' y='105' fill='#34D399' font-family='sans-serif' font-size='11.5' font-weight='bold' text-anchor='middle'>C</text><text x='198' y='118' fill='#A7F3D0' font-family='sans-serif' font-size='9.5' text-anchor='middle'>Bus</text><circle cx='292' cy='108' r='34' fill='#FBBF24' fill-opacity='0.16' stroke='#FBBF24' stroke-width='2'/><text x='304' y='105' fill='#FBBF24' font-family='sans-serif' font-size='11.5' font-weight='bold' text-anchor='middle'>D</text><text x='304' y='118' fill='#FDE68A' font-family='sans-serif' font-size='9.5' text-anchor='middle'>Kurir</text><circle cx='266' cy='108' r='4.5' fill='#FBBF24'/><text x='190' y='172' fill='#94A3B8' font-family='sans-serif' font-size='10.5' text-anchor='middle'>C terpisah total dari A; sebagian D (titik kuning) pasti bukan A</text></svg><div class="cell-sub" style="margin-top:6px;">Semua C di dalam B otomatis terpisah dari A, sedangkan hanya irisan D di dalam B yang pasti terpisah dari A.</div></div><div class="opsi-item"><div>A. Tidak ada bus listrik yang berbahan bakar bensin, dan tidak ada armada kurir yang berbahan bakar bensin.</div></div><div class="opsi-item"><div>B. Sebagian bus listrik bukan berbahan bakar bensin, dan sebagian armada kurir berbahan bakar bensin.</div></div><div class="opsi-item"><div>C. Tidak ada bus listrik yang berbahan bakar bensin, dan sebagian armada kurir bukan berbahan bakar bensin.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-4" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><div class="opsi-item"><div>A. Tidak ada bus listrik yang berbahan bakar bensin, dan tidak ada armada kurir yang berbahan bakar bensin.</div></div><div class="opsi-item"><div>B. Sebagian bus listrik bukan berbahan bakar bensin, dan sebagian armada kurir berbahan bakar bensin.</div></div><div class="opsi-item benar"><div>C. Tidak ada bus listrik yang berbahan bakar bensin, dan sebagian armada kurir bukan berbahan bakar bensin.</div></div><p><strong>Pembahasan:</strong> <em>Tidak ada bus listrik yang berbahan bakar bensin, dan sebagian armada kurir bukan berbahan bakar bensin.</em> Lingkaran kendaraan bensin (<code>A</code>) dan zona rendah emisi (<code>B</code>) terpisah total. Karena seluruh bus listrik (<code>C</code>) berada utuh di dalam <code>B</code>, <strong>tidak ada</strong> bus listrik yang berbahan bakar bensin. Sementara itu, hanya <strong>sebagian</strong> armada kurir (<code>D</code>) yang masuk ke <code>B</code>, sehingga kelompok irisan itulah yang pasti <strong>bukan</strong> kendaraan bensin (armada kurir di luar <code>B</code> belum bisa dipastikan jenis bahan bakarnya).</p><div class="card-soft"><p><strong>Jebakan:</strong> Menyamaratakan eksklusi ke seluruh armada kurir (<code>tidak ada kurir yang bensin</code>), atau melompat menyimpulkan ada kurir di luar zona yang pasti memakai bensin.</p></div></div></div><div class="var-panel" id="var-5"><h3>V5. Rantai Tiga Kelompok Tanpa Kata &quot;Semua&quot;</h3><p>Sebagian peneliti bioteknologi merupakan lulusan doktor luar negeri. Sebagian lulusan doktor luar negeri menjadi ketua tim pengembangan vaksin.</p><p><strong>Pertanyaan:</strong> Simpulan manakah yang pasti benar berdasarkan kedua pernyataan tersebut?</p><div class="opsi-item"><div>A. Sebagian peneliti bioteknologi menjadi ketua tim pengembangan vaksin.</div></div><div class="opsi-item"><div>B. Sebagian lulusan doktor luar negeri merupakan peneliti bioteknologi, sedangkan hubungan peneliti bioteknologi dengan ketua tim belum pasti.</div></div><div class="opsi-item"><div>C. Tidak ada peneliti bioteknologi yang menjadi ketua tim pengembangan vaksin.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-5" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-5"><div class="opsi-item"><div>A. Sebagian peneliti bioteknologi menjadi ketua tim pengembangan vaksin.</div></div><div class="opsi-item benar"><div>B. Sebagian lulusan doktor luar negeri merupakan peneliti bioteknologi, sedangkan hubungan peneliti bioteknologi dengan ketua tim belum pasti.</div></div><div class="opsi-item"><div>C. Tidak ada peneliti bioteknologi yang menjadi ketua tim pengembangan vaksin.</div></div><p><strong>Pembahasan:</strong> <em>Sebagian lulusan doktor luar negeri merupakan peneliti bioteknologi, sedangkan hubungan peneliti bioteknologi dengan ketua tim belum pasti.</em> Ketika dua premis sama-sama memakai kata <strong>sebagian</strong> pada penghubung tengah (<em>lulusan doktor luar negeri</em>), kedua irisannya bisa saja berdiri di dua sisi berseberangan tanpa pernah bertemu—sehingga tidak ada simpulan pasti yang menghubungkan ujung awal ke ujung akhir. Yang tetap sah hanyalah pembalikan langsung tiap premis <em>sebagian</em> (<code>Sebagian A adalah B ≡ Sebagian B adalah A</code>).</p><div class="card-soft"><p><strong>Jebakan:</strong> Memaksakan rantai <code>Sebagian A adalah C</code> dari dua premis <em>sebagian</em>, atau sebaliknya memastikan keduanya terpisah total (<code>tidak ada</code>).</p></div></div></div><div class="var-panel" id="var-6"><h3>V6. Kuantor Proporsional (&quot;Mayoritas&quot;, &quot;Hampir Seluruh&quot;, &amp; &quot;Tidak Satu Pun&quot;)</h3><p>Hampir seluruh pegawai divisi pemasaran fasih berbahasa Inggris. Semua pegawai yang fasih berbahasa Inggris berhak mengikuti program pertukaran cabang luar negeri. Di sisi lain, tidak satu pun pegawai kontrak termasuk pegawai divisi pemasaran.</p><p><strong>Pertanyaan:</strong> Simpulan manakah yang pasti benar berdasarkan informasi tersebut?</p><div class="opsi-item"><div>A. Sebagian pegawai divisi pemasaran berhak mengikuti program pertukaran cabang luar negeri.</div></div><div class="opsi-item"><div>B. Semua pegawai divisi pemasaran berhak mengikuti program pertukaran cabang luar negeri.</div></div><div class="opsi-item"><div>C. Tidak ada pegawai kontrak yang berhak mengikuti program pertukaran cabang luar negeri.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-6" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-6"><div class="opsi-item benar"><div>A. Sebagian pegawai divisi pemasaran berhak mengikuti program pertukaran cabang luar negeri.</div></div><div class="opsi-item"><div>B. Semua pegawai divisi pemasaran berhak mengikuti program pertukaran cabang luar negeri.</div></div><div class="opsi-item"><div>C. Tidak ada pegawai kontrak yang berhak mengikuti program pertukaran cabang luar negeri.</div></div><p><strong>Pembahasan:</strong> <em>Sebagian pegawai divisi pemasaran berhak mengikuti program pertukaran cabang luar negeri.</em> Kata <em>hampir seluruh</em> (seperti halnya <em>mayoritas</em> atau <em>sebagian besar</em>) tetap diperlakukan setara dengan <strong>sebagian</strong> karena masih menyisakan peluang pengecualian. Ketika digabungkan dengan <em>semua yang fasih berhak ikut pertukaran</em>, simpulan sahnya adalah <strong>sebagian</strong> pegawai pemasaran berhak ikut pertukaran. Adapun pegawai kontrak hanya terpisah dari divisi pemasaran—mereka tetap mungkin fasih berbahasa Inggris lewat divisi lain.</p><div class="card-soft"><p><strong>Jebakan:</strong> Menyamakan <em>hampir seluruh</em> dengan <em>semua</em>, atau mengira terpisah dari satu divisi otomatis memutus akses ke syarat <em>fasih bahasa Inggris</em>.</p></div></div></div><div class="var-panel" id="var-7"><h3>V7. Tumpukan Persentase Melebihi 100% &amp; Irisan Wajib</h3><p>Data kepegawaian instansi mencatat bahwa 75% pegawai tetap menguasai bahasa Inggris aktif dan 60% pegawai tetap memiliki sertifikasi manajemen proyek.</p><p><strong>Pertanyaan:</strong> Simpulan manakah yang pasti benar mengenai kelompok pegawai tetap instansi tersebut?</p><div class="svg-wrap"><svg viewBox='0 0 380 185' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><rect x='20' y='16' width='340' height='154' rx='10' fill='#0F172A' stroke='#475569' stroke-width='1.5'/><text x='32' y='34' fill='#94A3B8' font-family='sans-serif' font-size='10.5' font-weight='bold'>Semesta = 100% Pegawai Tetap</text><circle cx='152' cy='96' r='47' fill='#38BDF8' fill-opacity='0.16' stroke='#38BDF8' stroke-width='2'/><circle cx='222' cy='96' r='43' fill='#34D399' fill-opacity='0.16' stroke='#34D399' stroke-width='2'/><text x='130' y='92' fill='#38BDF8' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>75%</text><text x='130' y='107' fill='#BAE6FD' font-family='sans-serif' font-size='10' text-anchor='middle'>Inggris</text><text x='244' y='92' fill='#34D399' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>60%</text><text x='244' y='107' fill='#A7F3D0' font-family='sans-serif' font-size='10' text-anchor='middle'>Proyek</text><rect x='167' y='83' width='44' height='24' rx='5' fill='#0B1120' stroke='#FBBF24' stroke-width='1.5'/><text x='189' y='99' fill='#FBBF24' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>≥ 35%</text><text x='190' y='158' fill='#FBBF24' font-family='sans-serif' font-size='10.5' text-anchor='middle'>75% + 60% − 100% = minimal 35% irisan wajib</text></svg><div class="cell-sub" style="margin-top:6px;">Ketika total dua kelompok dalam satu semesta melampaui 100%, selisihnya pasti menjadi irisan minimum.</div></div><div class="opsi-item"><div>A. Tepat 35% pegawai tetap menguasai bahasa Inggris aktif sekaligus memiliki sertifikasi manajemen proyek.</div></div><div class="opsi-item"><div>B. Sebagian pegawai tetap dipastikan tidak menguasai bahasa Inggris aktif maupun sertifikasi manajemen proyek.</div></div><div class="opsi-item"><div>C. Minimal 35% pegawai tetap menguasai bahasa Inggris aktif sekaligus memiliki sertifikasi manajemen proyek.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-7" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-7"><div class="opsi-item"><div>A. Tepat 35% pegawai tetap menguasai bahasa Inggris aktif sekaligus memiliki sertifikasi manajemen proyek.</div></div><div class="opsi-item"><div>B. Sebagian pegawai tetap dipastikan tidak menguasai bahasa Inggris aktif maupun sertifikasi manajemen proyek.</div></div><div class="opsi-item benar"><div>C. Minimal 35% pegawai tetap menguasai bahasa Inggris aktif sekaligus memiliki sertifikasi manajemen proyek.</div></div><p><strong>Pembahasan:</strong> <em>Minimal 35% pegawai tetap menguasai bahasa Inggris aktif sekaligus memiliki sertifikasi manajemen proyek.</em> Karena seluruh populasi berkapasitas 100% sementara jumlah kedua kelompok mencapai <code>75% + 60% = 135%</code>, keduanya wajib bertumpuk minimal sebesar <code>135% − 100% = 35%</code> (dan maksimal 60%). Prinsip yang sama berlaku untuk dua kata <strong>mayoritas</strong> (<code>&gt; 50% + &gt; 50% &gt; 100%</code>): dua kelompok mayoritas di satu semesta yang sama pasti memiliki irisan.</p><div class="card-soft"><p><strong>Jebakan:</strong> Menulis <em>tepat 35%</em> alih-alih <em>minimal 35%</em>, atau memastikan pasti ada pegawai yang tidak memiliki keduanya (padahal saat irisan tepat 35%, kelompok di luar keduanya adalah 0%).</p></div></div></div></div>
+<div class="card"><h2>Ringkasan Kontras Cepat</h2><p>1. <strong>Beda posisi kata <code>sebagian</code> pada 3 himpunan (Sah vs. Jalan Buntu):</strong></p><ul><li><strong><code>Semua A adalah B</code> + <code>Sebagian A adalah C</code>:</strong> Penghubung <code>A</code> penuh → <strong>Sah:</strong> <code>Sebagian C adalah B</code>.</li><li><strong><code>Semua A adalah B</code> + <code>Sebagian B adalah C</code>:</strong> Penghubung <code>B</code> tidak penuh → <strong>Belum pasti</strong> (<code>C</code> bisa memotong <code>B</code> di luar <code>A</code>).</li><li><strong><code>Sebagian A adalah B</code> + <code>Sebagian B adalah C</code>:</strong> Keduanya <em>sebagian</em> → <strong>Belum pasti</strong> (irisan tidak dijamin bertemu).</li></ul><p>2. <strong>Beda makna vs. ingkaran pada kata jumlah:</strong></p><ul><li><strong>Makna <code>Sebagian A adalah B</code>:</strong> Minimal satu <code>A</code> adalah <code>B</code> (bisa semuanya — <strong>tidak</strong> otomatis menyisakan <code>A</code> yang bukan <code>B</code>).</li><li><strong>Ingkaran <code>Semua A adalah B</code>:</strong> <code>Ada/sebagian A bukan B</code> (bukan <code>Tidak ada A yang B</code>).</li><li><strong>Ingkaran <code>Sebagian A adalah B</code>:</strong> <code>Tidak ada A yang B</code> (bukan <code>Sebagian A bukan B</code>).</li></ul><p>3. <strong>Beda total persentase dalam satu semesta (<code>&gt; 100%</code> vs. <code>≤ 100%</code>):</strong></p><ul><li><strong>Total <code>&gt; 100%</code></strong> (mis. <code>75% + 60%</code> atau dua <em>mayoritas</em> <code>&gt; 50% + &gt; 50%</code>) → <strong>Pasti ada irisan</strong>, minimal <code>A + B − 100%</code>.</li><li><strong>Total <code>≤ 100%</code></strong> (mis. <code>60% + 40%</code>) → <strong>Belum pasti ada irisan</strong> (masih mungkin terpisah total <code>0%</code>).</li></ul></div>
+<h3>Uji Pemahaman (3 Soal)</h3><div class="card"><h3>Soal 1</h3><p>Semua peneliti senior balai konservasi memiliki sertifikasi pemetaan satelit. Tidak ada pemegang sertifikasi pemetaan satelit yang ditugaskan di divisi administrasi anggaran. Sebagian pegiat lapangan di wilayah Sumatra adalah peneliti senior balai konservasi. Sementara itu, sebagian pemegang sertifikasi pemetaan satelit mahir mengoperasikan drone termal.</p><p><strong>Manakah simpulan yang pasti benar berdasarkan informasi tersebut?</strong></p><div class="opsi-item"><div>A. Sebagian peneliti senior balai konservasi dipastikan mahir mengoperasikan drone termal di lapangan.</div></div><div class="opsi-item"><div>B. Tidak ada pegiat lapangan di wilayah Sumatra yang ditugaskan di divisi administrasi anggaran balai konservasi.</div></div><div class="opsi-item"><div>C. Semua pemegang sertifikasi pemetaan satelit yang tidak bertugas di administrasi anggaran adalah peneliti senior.</div></div><div class="opsi-item"><div>D. Sebagian pegiat lapangan di wilayah Sumatra tidak ditugaskan di divisi administrasi anggaran balai konservasi.</div></div><div class="opsi-item"><div>E. Sebagian pegiat lapangan di wilayah Sumatra pasti bukan peneliti senior dan tidak memiliki sertifikasi pemetaan satelit.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: D</strong></p><p><strong>Pembahasan (Irisan Semua-Sebagian + Eksklusi Himpunan + Jebakan Penghubung Tengah):</strong></p><p>Susun relasi keempat himpunannya:</p><p>1. <code>Peneliti senior ⊂ Pemegang sertifikat satelit</code></p><p>2. <code>Pemegang sertifikat satelit ∩ Divisi administrasi = ∅</code> → otomatis <code>Peneliti senior ∩ Divisi administrasi = ∅</code>.</p><p>3. <code>Sebagian pegiat Sumatra</code> masuk ke lingkaran <code>Peneliti senior</code>, sehingga irisan tersebut ikut masuk ke <code>Pemegang sertifikat satelit</code> dan otomatis terpisah dari <code>Divisi administrasi</code>. Jadi, <strong>sebagian pegiat lapangan di wilayah Sumatra tidak ditugaskan di divisi administrasi anggaran</strong>.</p><ul><li><strong>Opsi A salah</strong> karena terjebak penghubung tengah tidak penuh: hanya <em>sebagian</em> pemegang sertifikat satelit yang mahir drone termal, sehingga kelompok itu bisa saja berada di luar lingkaran peneliti senior.</li><li><strong>Opsi B salah</strong> karena memperluas eksklusi menjadi <em>tidak ada</em> untuk seluruh pegiat Sumatra, padahal premis hanya menyebut <em>sebagian</em> pegiat Sumatra yang menjadi peneliti senior.</li><li><strong>Opsi C salah</strong> karena membalik arah himpunan bagian (<code>Senior ⊂ Satelit</code> tidak berarti semua pemegang sertifikat satelit adalah peneliti senior).</li><li><strong>Opsi E salah</strong> karena mengira kata <em>sebagian</em> otomatis menyisakan kelompok pegiat Sumatra yang bukan peneliti senior.</li></ul></div></div><div class="card"><h3>Soal 2</h3><p>Dalam sebuah forum transportasi perkotaan, diketahui bahwa sebagian delegasi dinas perhubungan merupakan insinyur tata kota, dan sebagian insinyur tata kota menjadi panelis diskusi transportasi listrik. Selain itu, hasil verifikasi panitia memastikan bahwa pernyataan &quot;Semua panelis diskusi transportasi listrik berasal dari lembaga pemerintah&quot; bernilai <strong>salah</strong>, dan pernyataan &quot;Sebagian delegasi dinas perhubungan menolak skema tarif terpadu&quot; juga bernilai <strong>salah</strong>.</p><p><strong>Manakah simpulan yang pasti benar berdasarkan seluruh informasi tersebut?</strong></p><div class="opsi-item"><div>A. Ada panelis diskusi transportasi listrik yang tidak berasal dari lembaga pemerintah, dan tidak ada delegasi dinas perhubungan yang menolak skema tarif terpadu.</div></div><div class="opsi-item"><div>B. Tidak ada panelis diskusi transportasi listrik yang berasal dari lembaga pemerintah, dan tidak ada delegasi dinas perhubungan yang menolak skema tarif terpadu.</div></div><div class="opsi-item"><div>C. Sebagian delegasi dinas perhubungan menjadi panelis diskusi transportasi listrik yang tidak berasal dari lembaga pemerintah.</div></div><div class="opsi-item"><div>D. Ada panelis diskusi transportasi listrik yang tidak berasal dari lembaga pemerintah, dan tidak ada insinyur tata kota yang menolak skema tarif terpadu.</div></div><div class="opsi-item"><div>E. Tidak ada delegasi dinas perhubungan yang menolak skema tarif terpadu, tetapi pasti ada delegasi dinas perhubungan yang bukan insinyur tata kota.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: A</strong></p><p><strong>Pembahasan (Ingkaran Semua + Ingkaran Sebagian + Dua Premis Sebagian):</strong></p><p>Pecah dua jalur informasi secara terpisah:</p><ul><li>Dua premis awal sama-sama memakai kata <em>sebagian</em> pada penghubung tengah (<em>insinyur tata kota</em>), sehingga tidak ada simpulan pasti antara delegasi dinas perhubungan dan panelis diskusi.</li><li>Karena klaim &quot;Semua panelis berasal dari lembaga pemerintah&quot; bernilai salah, ingkarannya pasti benar: <strong>ada panelis diskusi transportasi listrik yang tidak berasal dari lembaga pemerintah</strong>.</li><li>Karena klaim &quot;Sebagian delegasi menolak skema tarif terpadu&quot; bernilai salah, ingkarannya menghapus seluruh irisan menjadi: <strong>tidak ada delegasi dinas perhubungan yang menolak skema tarif terpadu</strong>.</li></ul><ul><li><strong>Opsi B salah</strong> karena mengubah ingkaran <em>semua</em> menjadi lawan ekstrem <em>tidak ada</em> (padahal cukup satu panelis nonpemerintah sudah membuat klaim <em>semua</em> salah).</li><li><strong>Opsi C salah</strong> karena memaksakan rantai irisan dari dua premis <em>sebagian</em> yang penghubung tengahnya tidak penuh.</li><li><strong>Opsi D salah</strong> karena memperluas fakta <em>tidak menolak tarif terpadu</em> dari delegasi dinas perhubungan ke seluruh insinyur tata kota.</li><li><strong>Opsi E salah</strong> karena mengira premis <em>sebagian delegasi adalah insinyur</em> otomatis memastikan ada delegasi yang bukan insinyur.</li></ul></div></div><div class="card"><h3>Soal 3</h3><p>Data kepegawaian Rumah Sakit Harapan mencatat bahwa 72% perawat tetap memiliki sertifikat penanganan gawat darurat dan 64% perawat tetap telah mengikuti pelatihan rekam medis elektronik. Selain itu, hampir seluruh perawat tetap yang memiliki sertifikat penanganan gawat darurat bertugas di ruang instalasi gawat darurat, dan tidak satu pun perawat magang tercatat sebagai perawat tetap Rumah Sakit Harapan.</p><p><strong>Manakah simpulan yang pasti benar berdasarkan laporan kepegawaian tersebut?</strong></p><div class="opsi-item"><div>A. Tepat 36% perawat tetap Rumah Sakit Harapan memiliki sertifikat penanganan gawat darurat sekaligus pelatihan rekam medis elektronik.</div></div><div class="opsi-item"><div>B. Semua perawat tetap yang memiliki sertifikat penanganan gawat darurat dipastikan bertugas di ruang instalasi gawat darurat.</div></div><div class="opsi-item"><div>C. Sebagian perawat tetap Rumah Sakit Harapan dipastikan tidak memiliki sertifikat penanganan gawat darurat maupun pelatihan rekam medis elektronik.</div></div><div class="opsi-item"><div>D. Sebagian perawat magang Rumah Sakit Harapan termasuk dalam kelompok pemilik sertifikat gawat darurat pada data perawat tetap.</div></div><div class="opsi-item"><div>E. Minimal 36% perawat tetap Rumah Sakit Harapan memiliki sertifikat penanganan gawat darurat sekaligus pelatihan rekam medis elektronik.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: E</strong></p><p><strong>Pembahasan (Tumpukan Persentase Melebihi 100% + Kuantor Hampir Seluruh &amp; Tidak Satu Pun):</strong></p><p>Fokuskan hitungan pada satu semesta utuh, yaitu 100% perawat tetap Rumah Sakit Harapan:</p><ul><li>Jumlah kedua persentase adalah <code>72% + 64% = 136%</code>.</li><li>Karena kapasitas populasi hanya 100%, kedua kelompok wajib bertumpuk minimal sebesar <code>136% − 100% = 36%</code> (dan maksimal 64%).</li><li>Jadi, <strong>minimal 36% perawat tetap memiliki sertifikat penanganan gawat darurat sekaligus pelatihan rekam medis elektronik</strong>.</li></ul><ul><li><strong>Opsi A salah</strong> karena mengunci angka irisan pada <em>tepat 36%</em>, padahal 36% hanyalah batas minimum (irisannya bisa lebih besar hingga 64%).</li><li><strong>Opsi B salah</strong> karena menyamakan kata <em>hampir seluruh</em> dengan <em>semua</em>, padahal <em>hampir seluruh</em> tetap menyisakan peluang pengecualian.</li><li><strong>Opsi C salah</strong> karena saat irisannya tepat 36%, gabungan kedua kelompok mencakup tepat 100% (<code>36% + 28% + 36%</code>) sehingga bisa saja 0% perawat tetap yang tidak memiliki keduanya.</li><li><strong>Opsi D salah</strong> karena bertentangan langsung dengan eksklusi <em>tidak satu pun</em> perawat magang tercatat sebagai perawat tetap.</li></ul></div></div>
+    </div>
+    <div class="footer">content/pu/pu-02-04.json &middot; 2026-12-26 08:57 WIB</div>
+  </main>
+  
+<script>
+  (function () {
+    const scales = [0.85, 0.92, 1, 1.1, 1.2, 1.32];
+    let idx = 2;
+    const root = document.documentElement;
+    const pct = document.getElementById('font-pct');
+    function applyScale() {
+      const s = scales[idx];
+      root.style.setProperty('--font-scale', String(s));
+      if (pct) pct.textContent = Math.round(s * 100) + '%';
+    }
+    const btnDec = document.getElementById('font-dec');
+    const btnReset = document.getElementById('font-reset');
+    const btnInc = document.getElementById('font-inc');
+    if (btnDec) btnDec.addEventListener('click', () => { if (idx > 0) { idx--; applyScale(); } });
+    if (btnReset) btnReset.addEventListener('click', () => { idx = 2; applyScale(); });
+    if (btnInc) btnInc.addEventListener('click', () => { if (idx < scales.length - 1) { idx++; applyScale(); } });
+
+    // Tab variasi
+    const pills = document.querySelectorAll('.var-pill[data-target]');
+    const panels = document.querySelectorAll('.var-panel');
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const target = pill.getAttribute('data-target');
+        pills.forEach((p) => p.classList.toggle('active', p === pill));
+        panels.forEach((pn) => pn.classList.toggle('active', pn.id === target));
+      });
+    });
+
+    // Toggle pembahasan tersembunyi default
+    document.querySelectorAll('.btn-toggle[data-reveal]').forEach((btn) => {
+      const labelClosed = btn.getAttribute('data-label-closed') || 'Lihat Jawaban & Bedah Pola';
+      const labelOpen = btn.getAttribute('data-label-open') || 'Sembunyikan Pembahasan';
+      btn.addEventListener('click', () => {
+        const box = document.getElementById(btn.getAttribute('data-reveal'));
+        if (!box) return;
+        const isOpen = box.classList.toggle('open');
+        btn.textContent = isOpen ? labelOpen : labelClosed;
+      });
+    });
+
+    // Filter index
+    document.querySelectorAll('.filter-chip[data-subtes]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const sub = chip.getAttribute('data-subtes');
+        document.querySelectorAll('.filter-chip').forEach((c) => c.classList.toggle('active', c === chip));
+        document.querySelectorAll('.index-link[data-subtes]').forEach((link) => {
+          link.style.display = (sub === 'ALL' || link.getAttribute('data-subtes') === sub) ? 'block' : 'none';
+        });
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
