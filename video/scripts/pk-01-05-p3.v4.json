@@ -1,0 +1,226 @@
+{
+  "episode_id": "pk-01-05-p3",
+  "subbab_id": "pk-01-05",
+  "subtes": "PK",
+  "sub_format": "V2A",
+  "modifiers": ["VISUAL_FIRST"],
+  "source_status": "DRAFT_CANARY",
+  "tier": "TUNTAS",
+  "bobot_subpola": "B2",
+  "jumlah_subpola": 2,
+  "opening_pattern": "TRAP_SYARAT_TANDA",
+  "voice": "Varo",
+  "style_key": "ID_STD",
+  "judul": "Grafik Parabola, Puncak & Garis Singgung",
+  "companion_sheet": "TABLE_RUMUS_PK_GEO",
+  "segments": [
+    {
+      "seg_id": "s01_opener",
+      "role": "opener",
+      "chapter_label": "Opener • Jebakan Tanda",
+      "component": "DirectOpener",
+      "sfx": "sfx_whoosh",
+      "reveal_anchors": ["kesalahan paling sering", "tanda negatif", "sebelah kanan"],
+      "narration_tts": "Kesalahan paling sering pada parabola adalah menebak puncak hanya dari nilai b positif tanpa melihat tanda koefisien a. Saat a negatif, kurva membuka ke bawah dan posisi puncak justru berada di sebelah kanan sumbu y.",
+      "props": {
+        "mode": "trap_statement",
+        "badge": "TRAP SYARAT & TANDA",
+        "headline": "Jangan Tebak Puncak Tanpa Tanda $a$",
+        "subline": "Saat $a < 0$ dan $b > 0$, puncak di kanan sumbu-$y$.",
+        "hint": "Sketsa dulu sebelum hitung rumus!"
+      }
+    },
+    {
+      "seg_id": "s01b_anchor",
+      "role": "anchor",
+      "chapter_label": "Peta 2 Sub-Pola Parabola",
+      "component": "LogicArrowVenn",
+      "sfx": "sfx_pop",
+      "reveal_anchors": ["bagian ketiga", "peta baca", "kedudukan garis"],
+      "narration_tts": "Pada bagian ketiga fungsi kuadrat ini, kita selalu mulai dari gambar sketsa sebelum menulis rumus. Fokus kita terbagi menjadi dua kemampuan utama: membaca ciri lengkap parabola dari titik puncak serta tanda koefisien, lalu menentukan posisi garis lurus apakah memotong dua titik, menyinggung, atau lepas tanpa memotong sama sekali. Bila gambar sudah jelas, kesalahan tanda negatif hampir selalu bisa dicegah sejak langkah pertama.",
+      "props": {
+        "mode": "relation",
+        "title": "Peta Kerja Visual-First",
+        "nodes": [
+          {"label": "1. Sketsa", "sub": "arah & puncak", "tone": "accent"},
+          {"label": "2. Tanda a, b, c", "sub": "posisi kuadran", "tone": "amber"},
+          {"label": "3. Garis vs Kurva", "sub": "cek nilai D", "tone": "correct"}
+        ]
+      }
+    },
+    {
+      "seg_id": "s02_p1a_sketch",
+      "role": "core",
+      "chapter_label": "Sub-Pola 1/2 • Sketsa Parabola",
+      "component": "GeoGraphCanvas",
+      "sfx": "sfx_pop",
+      "reveal_anchors": ["lihat gambar", "terbuka ke bawah", "kuadran pertama"],
+      "narration_tts": "Lihat gambar sketsa ini lebih dulu sebelum masuk ke rumus. Kurva membuka ke bawah karena koefisien kuadrat bernilai negatif. Titik potong terhadap sumbu tegak langsung terbaca di atas sumbu mendatar. Dan titik puncaknya berada di kuadran pertama, artinya baik absis maupun ordinat puncak sama-sama positif. Dengan membaca sketsa, kita punya alat cek instan agar hitungan tidak meleset.",
+      "props": {
+        "preset": "cartesian_parabola",
+        "title": "Sketsa: $f(x) = -x^2 + 4x + 5$",
+        "caption": "Terbuka bawah ($a<0$), puncak kanan",
+        "raw_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 380'><rect width='640' height='380' rx='16' fill='#0F172A'/><g stroke='#1E293B' stroke-width='1.5'><line x1='100' y1='60' x2='580' y2='60'/><line x1='100' y1='140' x2='580' y2='140'/><line x1='100' y1='220' x2='580' y2='220'/><line x1='100' y1='300' x2='580' y2='300'/><line x1='160' y1='30' x2='160' y2='350'/><line x1='240' y1='30' x2='240' y2='350'/><line x1='320' y1='30' x2='320' y2='350'/><line x1='400' y1='30' x2='400' y2='350'/><line x1='480' y1='30' x2='480' y2='350'/></g><line x1='90' y1='260' x2='585' y2='260' stroke='#94A3B8' stroke-width='3'/><line x1='220' y1='350' x2='220' y2='25' stroke='#94A3B8' stroke-width='3'/><text x='592' y='267' fill='#CBD5E1' font-size='22' font-weight='700'>x</text><text x='230' y='34' fill='#CBD5E1' font-size='22' font-weight='700'>y</text><line x1='320' y1='80' x2='320' y2='260' stroke='#F59E0B' stroke-width='2.5' stroke-dasharray='7 6'/><path d='M145,332 Q320,-172 495,332' fill='none' stroke='#38BDF8' stroke-width='5' stroke-linecap='round'/><circle cx='320' cy='80' r='8' fill='#F59E0B'/><text x='338' y='74' fill='#F59E0B' font-size='21' font-weight='800'>Puncak (2, 9)</text><circle cx='220' cy='158' r='7' fill='#10B981'/><text x='128' y='152' fill='#10B981' font-size='20' font-weight='700'>(0, 5)</text><circle cx='173' cy='260' r='6' fill='#38BDF8'/><text x='128' y='288' fill='#CBD5E1' font-size='19' font-weight='700'>-1</text><circle cx='467' cy='260' r='6' fill='#38BDF8'/><text x='478' y='288' fill='#CBD5E1' font-size='19' font-weight='700'>5</text></svg>"
+      }
+    },
+    {
+      "seg_id": "s03_p1b_rumus",
+      "role": "core",
+      "chapter_label": "Sub-Pola 1/2 • Hitung Puncak",
+      "component": "StepMathBoard",
+      "sfx": "sfx_swipe",
+      "reveal_anchors": ["langkah pertama", "substitusi", "bandingkan"],
+      "narration_tts": "Sekarang kita verifikasi koordinat puncak secara vertikal. Langkah pertama, hitung sumbu simetri memakai rumus negatif b dibagi dua a. Perhatikan tanda negatifnya saling meniadakan karena a juga negatif, sehingga absis puncak tepat dua. Langkah kedua, substitusi nilai x tersebut kembali ke fungsi asal dan kita peroleh nilai maksimum sembilan. Bandingkan dengan sketsa tadi: hasilnya tepat di kuadran pertama dan membuka ke bawah.",
+      "props": {
+        "title": "Hitung Puncak Parabola",
+        "boundary_badge": "a < 0 → maks",
+        "steps": [
+          {"latex": "x_p = \\frac{-4}{2(-1)} = 2", "reason": "kanan sb-y"},
+          {"latex": "y_p = -2^2 + 4(2) + 5", "reason": "substitusi"},
+          {"latex": "y_p = 9", "reason": "Puncak (2,9)", "highlight": true}
+        ]
+      }
+    },
+    {
+      "seg_id": "s04_p1c_tanda",
+      "role": "core",
+      "chapter_label": "Sub-Pola 1/2 • Cek Tanda a, b, c",
+      "component": "RuleContrastDiff",
+      "sfx": "sfx_pop",
+      "reveal_anchors": ["ringkas tanda", "berlawanan tanda", "jebakan"],
+      "narration_tts": "Simpan aturan baca tanda ini untuk soal tanpa angka. Tanda a menentukan arah buka kurva. Tanda c menentukan titik potong sumbu tegak. Sedangkan posisi puncak terhadap sumbu tegak selalu bergantung pada kombinasi tanda a dan b. Bila keduanya sama tanda, puncak berada di kiri. Bila berlawanan tanda, puncak bergeser ke kanan. Jebakan terbesar adalah membaca b sendirian tanpa pasangan a.",
+      "props": {
+        "mode": "mini_matrix",
+        "title": "Baca Tanda a, b, c dari Grafik",
+        "columns": ["Ciri Grafik", "Bacaan Salah", "Syarat Tepat"],
+        "rows": [
+          {"label": "Terbuka ke bawah", "left": "a > 0", "right": "a < 0"},
+          {"label": "Puncak kanan sb-y", "left": "selalu b > 0", "right": "a & b beda tanda", "highlight": true},
+          {"label": "Puncak kiri sb-y", "left": "selalu b < 0", "right": "a & b sama tanda"},
+          {"label": "Potong sb-y di atas", "left": "c < 0", "right": "c > 0"}
+        ]
+      }
+    },
+    {
+      "seg_id": "s04b_p1d_akar",
+      "role": "core",
+      "chapter_label": "Sub-Pola 1/2 • Cek Titik Potong X",
+      "component": "StepMathBoard",
+      "sfx": "sfx_swipe",
+      "reveal_anchors": ["akar-akar", "faktorkan", "tengah-tengah"],
+      "narration_tts": "Bonus cek simetri yang sangat cepat: hitung akar-akar kurva dari diskriminan atau pemfaktoran. Pada contoh ini kita dapat akar negatif satu dan lima. Rata-rata keduanya tepat dua, sama persis dengan absis puncak. Trik simetri ini sangat berguna untuk memverifikasi dua titik potong sumbu mendatar tanpa mengulang rumus puncak dari awal. Bila jarak kiri dan kanan ke puncak tidak sama, berarti ada salah tanda di hitunganmu.",
+      "props": {
+        "title": "Simetri Akar",
+        "boundary_badge": "D = 36",
+        "steps": [
+          {"latex": "x^2-4x-5=0", "reason": "kali -1"},
+          {"latex": "x=-1,\\;5", "reason": "2 akar"},
+          {"latex": "(-1+5)/2=2", "reason": "pas x puncak", "highlight": true}
+        ]
+      }
+    },
+    {
+      "seg_id": "s05_p2a_sketch_line",
+      "role": "core",
+      "chapter_label": "Sub-Pola 2/2 • Sketsa Garis & Kurva",
+      "component": "GeoGraphCanvas",
+      "sfx": "sfx_pop",
+      "reveal_anchors": ["sub-pola kedua", "garis singgung", "digeser"],
+      "narration_tts": "Masuk ke sub-pola kedua: kedudukan garis lurus terhadap parabola. Amati sketsa tiga posisi garis sejajar ini. Jika garis hanya menyentuh kurva tepat di satu titik, maka garis itu menyinggung parabola. Saat garis digeser lebih tinggi, ia menembus di dua titik berbeda. Sebaliknya, saat digeser terlalu rendah, garis sama sekali tidak menyentuh parabola. Intuisi visual ini langsung terhubung ke nilai diskriminan.",
+      "props": {
+        "preset": "cartesian_parabola",
+        "title": "Posisi $y = 2x + k$ vs Parabola",
+        "caption": "Geser $k$: 2 titik, singgung, lepas",
+        "raw_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 380'><rect width='640' height='380' rx='16' fill='#0F172A'/><line x1='80' y1='310' x2='580' y2='310' stroke='#94A3B8' stroke-width='2.5'/><line x1='150' y1='345' x2='150' y2='25' stroke='#94A3B8' stroke-width='2.5'/><path d='M100,85 Q240,400 445,55' fill='none' stroke='#38BDF8' stroke-width='5' stroke-linecap='round'/><line x1='90' y1='255' x2='455' y2='82' stroke='#10B981' stroke-width='3.5' stroke-dasharray='8 5'/><text x='465' y='88' fill='#10B981' font-size='19' font-weight='700'>D &gt; 0 (2 titik)</text><line x1='115' y1='312' x2='475' y2='142' stroke='#F59E0B' stroke-width='4.5'/><circle cx='306' cy='222' r='8' fill='#F59E0B'/><text x='485' y='150' fill='#F59E0B' font-size='19' font-weight='800'>D = 0 (2, 3)</text><line x1='165' y1='352' x2='505' y2='192' stroke='#F43F5E' stroke-width='3.5' stroke-dasharray='6 6'/><text x='430' y='282' fill='#F43F5E' font-size='19' font-weight='700'>D &lt; 0 (lepas)</text></svg>"
+      }
+    },
+    {
+      "seg_id": "s06_p2b_discrim",
+      "role": "core",
+      "chapter_label": "Sub-Pola 2/2 • Aljabar Singgung",
+      "component": "StepMathBoard",
+      "sfx": "sfx_swipe",
+      "reveal_anchors": ["samakan kedua", "diskriminan", "titik singgung"],
+      "narration_tts": "Sekarang terjemahkan sketsa tadi ke aljabar vertikal. Pertama, samakan kedua persamaan lalu pindahkan semua suku ke satu sisi hingga menjadi persamaan kuadrat gabungan. Kedua, syarat menyinggung adalah diskriminan sama dengan nol. Dari sini kita peroleh empat ditambah empat k sama dengan nol, sehingga nilai k tepat negatif satu. Masukkan kembali ke persamaan garis untuk mendapatkan titik singgung di dua koma tiga.",
+      "props": {
+        "title": "Syarat Garis Menyinggung",
+        "boundary_badge": "D = 0",
+        "steps": [
+          {"latex": "x^2-4x+(3-k)=0", "reason": "gabung kurva"},
+          {"latex": "D = 4 + 4k = 0", "reason": "singgung"},
+          {"latex": "k = -1", "reason": "titik (2, 3)", "highlight": true}
+        ]
+      }
+    },
+    {
+      "seg_id": "s07_p2c_boundary",
+      "role": "core",
+      "chapter_label": "Sub-Pola 2/2 • Kasus Batas k",
+      "component": "RuleContrastDiff",
+      "sfx": "sfx_cross",
+      "reveal_anchors": ["kasus batas", "memotong", "jebakan tanda"],
+      "narration_tts": "Periksa juga kasus batas di sekitar nilai negatif satu. Untuk memotong di dua titik berbeda, kita butuh nilai k lebih besar dari negatif satu agar diskriminan positif. Sebaliknya, jika k kurang dari negatif satu, garis berada di bawah kurva dan tidak pernah memotong. Jebakan yang sering terjadi adalah tertukar arah tanda pertidaksamaan ketika membagi dengan koefisien negatif. Selalu uji satu angka sampel di atas dan bawah batas.",
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "Batas Memotong 2 Titik",
+        "left_label": "SALAH",
+        "right_label": "BENAR",
+        "left_text": "$D > 0 \\implies k < -1$",
+        "right_text": "$D > 0 \\implies k > -1$",
+        "diff_note": "Uji $k = 3 \\implies D = 16 > 0$"
+      }
+    },
+    {
+      "seg_id": "s07b_p2d_cek",
+      "role": "core",
+      "chapter_label": "Sub-Pola 2/2 • Uji Titik Sampel",
+      "component": "LogicArrowVenn",
+      "sfx": "sfx_pop",
+      "reveal_anchors": ["uji cepat", "nilai tiga", "negatif dua"],
+      "narration_tts": "Lakukan uji cepat dengan dua angka sampel di sekitar negatif satu. Saat k bernilai tiga, diskriminan menjadi enam belas sehingga garis pasti memotong di dua titik nyata. Saat k bernilai negatif dua, diskriminan menjadi negatif empat sehingga garis lepas jauh dari kurva. Dengan kebiasaan menguji angka bulat mudah seperti ini, kamu tidak pernah ragu menentukan arah tanda pertidaksamaan di ujian.",
+      "props": {
+        "mode": "relation",
+        "title": "Uji Cepat Nilai D = 4 + 4k",
+        "nodes": [
+          {"label": "k = -2", "sub": "D = -4 (lepas)", "tone": "wrong"},
+          {"label": "k = -1", "sub": "D = 0 (singgung)", "tone": "amber"},
+          {"label": "k = 3", "sub": "D = 16 (2 titik)", "tone": "correct"}
+        ]
+      }
+    },
+    {
+      "seg_id": "s08_recap",
+      "role": "recap",
+      "chapter_label": "Rekap 1 Layar",
+      "component": "LogicArrowVenn",
+      "sfx": "sfx_pop",
+      "reveal_anchors": ["ringkasan cepat", "pasangan tanda", "diskriminan"],
+      "narration_tts": "Ringkasan cepat sebelum latihan. Selalu sketsa arah parabola lebih dulu dari tanda a. Cek posisi puncak memakai pasangan tanda a dan b, dan verifikasi lewat rata-rata kedua akar jika tersedia. Untuk kedudukan garis terhadap kurva, samakan kedua fungsi lalu baca nilai diskriminannya untuk memisahkan kasus dua titik, singgung, atau lepas.",
+      "props": {
+        "mode": "relation",
+        "title": "Urutan Aman Grafik Parabola",
+        "nodes": [
+          {"label": "Sketsa", "sub": "tanda a, b, c", "tone": "accent"},
+          {"label": "Puncak", "sub": "x = -b / 2a", "tone": "amber"},
+          {"label": "Cek D", "sub": ">0, =0, <0", "tone": "correct"}
+        ]
+      }
+    },
+    {
+      "seg_id": "s09_quiz",
+      "role": "quiz",
+      "chapter_label": "Cek Cepat • 7 Detik",
+      "component": "QuickCheckBar",
+      "reveal_anchors": ["pause", "jawabannya"],
+      "narration_tts": "Cek cepat hitung ringan sebelum menutup video. Tentukan koordinat puncak dari parabola y sama dengan x kuadrat dikurang enam x ditambah lima. Silakan pause sebentar jika butuh coretan kertas. Tujuh detik dimulai sekarang. Jawabannya: tiga koma negatif empat. Absis puncaknya enam dibagi dua sama dengan tiga, lalu substitusi kembali ke fungsi awal menghasilkan sembilan dikurang delapan belas ditambah lima yaitu negatif empat.",
+      "props": {
+        "kind": "math",
+        "countdown_sec": 7.0,
+        "pause_text": "Pause dulu untuk menghitung",
+        "question": "Puncak $y = x^2 - 6x + 5$?",
+        "answer": "$(3, -4)$ karena $x_p = 3$",
+        "auto_sfx": true
+      }
+    }
+  ]
+}

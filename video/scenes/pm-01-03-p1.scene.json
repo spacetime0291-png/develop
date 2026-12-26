@@ -1,0 +1,135 @@
+{
+  "episode_id": "pm-01-03-p1",
+  "sub_format": "V3",
+  "modifiers": ["VISUAL_FIRST"],
+  "judul": "Larutan, Skala Luas k² & Bagi Hasil",
+  "total_duration_sec": 327.6,
+  "blocks": [
+    {
+      "id": "s01_opener", "start_sec": 0.0, "end_sec": 15.0, "component": "DirectOpener",
+      "chapter_label": "Opener • Jebakan Satuan", "sfx": "sfx_whoosh", "reveal_steps": [0.0, 8.02, 12.21],
+      "props": {
+        "mode": "trap_statement",
+        "badge": "TRAP DUNIA NYATA",
+        "headline": "Skala Luas Bukan $k$, Tapi $k^2$",
+        "subline": "Skala $1:200$ → luas dikali $200^2 = 40.000$.",
+        "hint": "Cek selalu pangkat satuannya!"
+      }
+    },
+    {
+      "id": "s02_anchor", "start_sec": 15.0, "end_sec": 35.4, "component": "ThreeStageModel",
+      "chapter_label": "Alur 4 Tahap Soal Cerita", "sfx": "sfx_pop", "reveal_steps": [15.0, 20.6, 28.2],
+      "props": {
+        "title": "Alur Baku Pemodelan Cerita",
+        "stages": [{"label": "Saring", "content": "Coret noise"}, {"label": "Model", "content": "Besaran tetap"}, {"label": "Hitung", "content": "Vertikal rapi"}, {"label": "Cek", "content": "Satuan wajar"}]
+      }
+    },
+    {
+      "id": "s03_p1a_filter", "start_sec": 35.4, "end_sec": 59.0, "component": "DataFilterCard",
+      "chapter_label": "Sub-Pola 1/3 • Saring Data Larutan", "sfx": "sfx_swipe", "reveal_steps": [35.4, 49.8, 50.9],
+      "props": {
+        "title": "Saring: Pengenceran Larutan",
+        "noise": ["tangki biru", "suhu 27°C"],
+        "key_data": [{"label": "Vol Awal", "value": "80", "unit": "L"}, {"label": "Kadar", "value": "15→12", "unit": "%"}]
+      }
+    },
+    {
+      "id": "s03b_p1_model", "start_sec": 59.0, "end_sec": 84.2, "component": "ThreeStageModel",
+      "chapter_label": "Sub-Pola 1/3 • Model Larutan", "sfx": "sfx_pop", "reveal_steps": [59.0, 63.4, 69.0],
+      "props": {
+        "title": "Model Tetap: Garam Awal = Akhir",
+        "stages": [{"label": "Awal", "content": "$15\\% \\times 80$"}, {"label": "Tambah", "content": "Air $0\\%$"}, {"label": "Akhir", "content": "$12\\% \\times V$"}]
+      }
+    },
+    {
+      "id": "s04_p1b_math", "start_sec": 84.2, "end_sec": 110.6, "component": "StepMathBoard",
+      "chapter_label": "Sub-Pola 1/3 • Hitung & Cek Larutan", "sfx": "sfx_swipe", "reveal_steps": [84.2, 97.8, 105.0],
+      "props": {
+        "title": "Hitung Pengenceran",
+        "boundary_badge": "Garam = 12 L",
+        "steps": [{"latex": "G = 15\\% \\times 80 = 12\\text{ L}", "reason": "tetap"}, {"latex": "V = 12 / 12\\% = 100\\text{ L}", "reason": "membesar"}, {"latex": "\\Delta V = 20\\text{ L}", "reason": "air tambah", "highlight": true}]
+      }
+    },
+    {
+      "id": "s05_p2a_sketch", "start_sec": 110.6, "end_sec": 136.2, "component": "GeoGraphCanvas",
+      "chapter_label": "Sub-Pola 2/3 • Sketsa Denah", "sfx": "sfx_pop", "reveal_steps": [110.6, 121.4, 130.6],
+      "props": {
+        "preset": "raw_svg",
+        "title": "Denah Skala 1 : 200",
+        "caption": "Sisi nyata: $8 \\times 6 = 48\\text{ m}^2$",
+        "raw_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 380'><rect width='640' height='380' rx='16' fill='#0F172A'/><rect x='95' y='95' width='175' height='135' rx='8' fill='rgba(56,189,248,0.18)' stroke='#38BDF8' stroke-width='4'/><text x='182' y='158' fill='#F8FAFC' font-size='22' font-weight='800' text-anchor='middle'>Denah</text><text x='182' y='188' fill='#38BDF8' font-size='20' font-weight='700' text-anchor='middle'>12 cm²</text><text x='182' y='80' fill='#CBD5E1' font-size='20' font-weight='700' text-anchor='middle'>4 cm</text><text x='62' y='168' fill='#CBD5E1' font-size='20' font-weight='700' text-anchor='middle'>3 cm</text><line x1='288' y1='162' x2='342' y2='162' stroke='#F59E0B' stroke-width='4'/><polygon points='342,152 362,162 342,172' fill='#F59E0B'/><text x='324' y='142' fill='#F59E0B' font-size='18' font-weight='800' text-anchor='middle'>× k²</text><rect x='378' y='75' width='185' height='175' rx='8' fill='rgba(16,185,129,0.18)' stroke='#10B981' stroke-width='4'/><text x='470' y='154' fill='#F8FAFC' font-size='22' font-weight='800' text-anchor='middle'>Nyata</text><text x='470' y='186' fill='#10B981' font-size='22' font-weight='800' text-anchor='middle'>48 m²</text><text x='470' y='60' fill='#10B981' font-size='20' font-weight='700' text-anchor='middle'>8 m</text><text x='592' y='168' fill='#10B981' font-size='20' font-weight='700' text-anchor='middle'>6 m</text><text x='325' y='305' fill='#CBD5E1' font-size='20' font-weight='700' text-anchor='middle'>1 cm → 2 m  |  1 cm² → 4 m²</text></svg>"
+      }
+    },
+    {
+      "id": "s05b_p2_model", "start_sec": 136.2, "end_sec": 161.8, "component": "ThreeStageModel",
+      "chapter_label": "Sub-Pola 2/3 • Model Skala Luas", "sfx": "sfx_pop", "reveal_steps": [136.2, 149.8, 150.9],
+      "props": {
+        "title": "Model Konversi Skala Luas",
+        "stages": [{"label": "Panjang", "content": "$1\\text{ cm} = 2\\text{ m}$"}, {"label": "Luas", "content": "$1\\text{ cm}^2 = 4\\text{ m}^2$"}, {"label": "Hasil", "content": "$12 \\times 4 = 48\\text{ m}^2$"}]
+      }
+    },
+    {
+      "id": "s06_p2b_math", "start_sec": 161.8, "end_sec": 188.6, "component": "StepMathBoard",
+      "chapter_label": "Sub-Pola 2/3 • Rumus k² & Cek", "sfx": "sfx_swipe", "reveal_steps": [161.8, 177.0, 181.8],
+      "props": {
+        "title": "Konversi Luas $k^2$",
+        "boundary_badge": "1 m² = 10.000 cm²",
+        "steps": [{"latex": "L = 12 \\times 200^2", "reason": "faktor k²"}, {"latex": "= 480.000\\text{ cm}^2", "reason": "÷ 10.000"}, {"latex": "= 48\\text{ m}^2", "reason": "wajar", "highlight": true}]
+      }
+    },
+    {
+      "id": "s07_p3a_model", "start_sec": 188.6, "end_sec": 213.0, "component": "DataFilterCard",
+      "chapter_label": "Sub-Pola 3/3 • Saring Bagi Hasil", "sfx": "sfx_swipe", "reveal_steps": [188.6, 194.94, 210.6],
+      "props": {
+        "title": "Saring: Bagi Hasil",
+        "noise": ["sewa ruko", "nama toko"],
+        "key_data": [{"label": "Raka", "value": "20×6", "unit": "jt·bln"}, {"label": "Dina", "value": "30×8", "unit": "jt·bln"}, {"label": "Laba", "value": "18", "unit": "jt"}]
+      }
+    },
+    {
+      "id": "s07b_p3_stage", "start_sec": 213.0, "end_sec": 238.6, "component": "ThreeStageModel",
+      "chapter_label": "Sub-Pola 3/3 • Model Bobot Waktu", "sfx": "sfx_pop", "reveal_steps": [213.0, 218.2, 226.31],
+      "props": {
+        "title": "Model Adil Kontribusi",
+        "stages": [{"label": "Bobot", "content": "Modal × bulan"}, {"label": "Rasio", "content": "$120 : 240 = 1 : 2$"}, {"label": "Bagi", "content": "Total 3 bagian"}]
+      }
+    },
+    {
+      "id": "s08_p3b_math", "start_sec": 238.6, "end_sec": 266.2, "component": "StepMathBoard",
+      "chapter_label": "Sub-Pola 3/3 • Hitung & Cek Laba", "sfx": "sfx_swipe", "reveal_steps": [238.6, 253.4, 261.0],
+      "props": {
+        "title": "Hitung Laba",
+        "boundary_badge": "Total 18 jt",
+        "steps": [{"latex": "\\text{Raka}=\\frac{1}{3}(18)=6", "reason": "1 bagian"}, {"latex": "\\text{Dina}=\\frac{2}{3}(18)=12", "reason": "2 bagian"}, {"latex": "6+12=18", "reason": "pas ✓", "highlight": true}]
+      }
+    },
+    {
+      "id": "s09_recap", "start_sec": 266.2, "end_sec": 291.0, "component": "ThreeStageModel",
+      "chapter_label": "Rekap 1 Layar", "sfx": "sfx_pop", "reveal_steps": [266.2, 273.8, 279.8],
+      "props": {
+        "title": "3 Jangkar Rasio & Proporsi",
+        "stages": [{"label": "Larutan", "content": "Zat tetap"}, {"label": "Skala Luas", "content": "Pakai $k^2$"}, {"label": "Bagi Hasil", "content": "Modal × waktu"}]
+      }
+    },
+    {
+      "id": "s10_quiz", "start_sec": 291.0, "end_sec": 325.6, "component": "QuickCheckBar",
+      "chapter_label": "Cek Cepat • 7 Detik", "reveal_steps": [291.0, 313.6],
+      "props": {
+        "kind": "math",
+        "countdown_sec": 7.0,
+        "pause_text": "Pause dulu untuk menghitung",
+        "question": "Skala $1:500$, denah $2 \\times 3$ cm. Luas nyata ($\\text{m}^2$)?",
+        "answer": "$150\\text{ m}^2$ (sisi nyata $10 \\times 15$ m)",
+        "auto_sfx": true
+      }
+    },
+    {
+      "id": "endcard", "start_sec": 325.6, "end_sec": 327.6, "component": "EndCard",
+      "chapter_label": "", "reveal_steps": [325.6],
+      "props": {
+        "domain": "skolace.my.id",
+        "tagline": "Belajar singkat, tajam, siap UTBK"
+      }
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "episode_id": "pu-01-05",
+  "sub_format": "V4B",
+  "modifiers": ["VISUAL_FIRST"],
+  "judul": "5 Skala Kepastian & Stress-Test Data",
+  "total_duration_sec": 361.4,
+  "blocks": [
+    {
+      "id": "s01_opener", "start_sec": 0.0, "end_sec": 14.0, "component": "DirectOpener",
+      "chapter_label": "Opener • Beda Tipis", "sfx": "sfx_whoosh", "reveal_steps": [0.0, 6.0, 12.0],
+      "props": {
+        "mode": "trap_statement",
+        "badge": "BEDA TIPIS 1 PREMIS",
+        "headline": "\"Sebagian Lulus\" ≠ \"Ada Gagal\"",
+        "subline": "Klaim \"semua lulus\" bukan pasti salah.",
+        "hint": "Pasti Salah wajib bukti penyangkal!"
+      }
+    },
+    {
+      "id": "s02_matrix_5", "start_sec": 14.0, "end_sec": 41.6, "component": "RuleContrastDiff",
+      "chapter_label": "Matriks 5 Skala Kepastian", "sfx": "sfx_pop", "reveal_steps": [14.0, 22.0, 24.0, 30.8],
+      "props": {
+        "mode": "mini_matrix",
+        "title": "5 Status: Semua Wajib Hadir, Sebagian Bayar",
+        "columns": ["Status Kebenaran", "Anggapan Salah", "Syarat Bukti Tepat"],
+        "rows": [{"label": "1. Pasti Benar", "left": "menebak peluang", "right": "dijamin langsung premis"}, {"label": "2. Pasti Salah", "left": "cuma beda sebagian", "right": "ada penyangkal eksplisit", "highlight": true}, {"label": "3. Mungkin Benar", "left": "tak disebut = salah", "right": "selaras, belum dijamin"}, {"label": "4. Mungkin Salah", "left": "pasti salah", "right": "bisa ditolak, belum pasti"}, {"label": "5. Tak Cukup Info", "left": "anggap salah saja", "right": "variabel di luar premis"}]
+      }
+    },
+    {
+      "id": "s03_p1a_pasti", "start_sec": 41.6, "end_sec": 64.8, "component": "RuleContrastDiff",
+      "chapter_label": "Sub-Pola 1/4 • Pasti Benar vs Pasti Salah", "sfx": "sfx_cross", "reveal_steps": [41.6, 53.2, 58.8],
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "Uji Bukti Penyangkal Eksplisit",
+        "left_label": "BUKAN PASTI SALAH",
+        "right_label": "PASTI SALAH",
+        "left_text": "Semua laptop (dr sebagian)",
+        "right_text": "Ada tanpa kartu (dr semua)",
+        "diff_note": "Wajib menabrak fakta langsung"
+      }
+    },
+    {
+      "id": "s04_p1b_cek_semua", "start_sec": 64.8, "end_sec": 87.6, "component": "LogicArrowVenn",
+      "chapter_label": "Sub-Pola 1/4 • Jebakan Kata Sebagian", "sfx": "sfx_pop", "reveal_steps": [64.8, 70.0, 84.4],
+      "props": {
+        "mode": "relation",
+        "title": "Arti Formal \"Sebagian A adalah B\"",
+        "nodes": [{"label": "Min 1", "sub": "ada A yang B", "tone": "accent"}, {"label": "Boleh Semua", "sub": "tak dilarang", "tone": "amber"}, {"label": "Tak Cukup", "sub": "bukan Pasti Salah", "tone": "correct"}]
+      }
+    },
+    {
+      "id": "s04b_p1c_contoh", "start_sec": 87.6, "end_sec": 112.8, "component": "RuleContrastDiff",
+      "chapter_label": "Sub-Pola 1/4 • Contoh Penyangkal Kuat", "sfx": "sfx_swipe", "reveal_steps": [87.6, 92.0, 96.4],
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "Syarat Mutlak Pasti Salah",
+        "left_label": "FAKTA TEKS",
+        "right_label": "PASTI SALAH",
+        "left_text": "Tidak ada ruang ber-AC",
+        "right_text": "Ada ruang ber-AC",
+        "diff_note": "Kontradiksi langsung = Pasti Salah"
+      }
+    },
+    {
+      "id": "s05_p2a_mungkin", "start_sec": 112.8, "end_sec": 136.8, "component": "RuleContrastDiff",
+      "chapter_label": "Sub-Pola 2/4 • Mungkin Benar vs Salah", "sfx": "sfx_swipe", "reveal_steps": [112.8, 117.6, 125.28],
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "Area Celah: Mungkin vs Pasti Salah",
+        "left_label": "PASTI SALAH",
+        "right_label": "MUNGKIN BENAR",
+        "left_text": "Nol pegawai lembur",
+        "right_text": "Budi ikut lembur",
+        "diff_note": "Cek celah fakta dulu"
+      }
+    },
+    {
+      "id": "s06_p2b_m_salah", "start_sec": 136.8, "end_sec": 161.6, "component": "RuleContrastDiff",
+      "chapter_label": "Sub-Pola 2/4 • Kapan Mungkin Salah?", "sfx": "sfx_swipe", "reveal_steps": [136.8, 143.25, 144.35],
+      "props": {
+        "mode": "before_after",
+        "title": "Uji 2 Skenario Berlawanan",
+        "left_label": "SKENARIO 1",
+        "right_label": "SKENARIO 2",
+        "left_text": "Toko ujung buka",
+        "right_text": "Toko ujung tutup",
+        "diff_note": "2 skenario sah → tidak pasti"
+      }
+    },
+    {
+      "id": "s06b_p2c_kuota", "start_sec": 161.6, "end_sec": 184.4, "component": "RuleContrastDiff",
+      "chapter_label": "Sub-Pola 2/4 • Uji Peluang Kata", "sfx": "sfx_pop", "reveal_steps": [161.6, 163.6, 168.4],
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "Kata Umum vs Klaim Individu",
+        "left_label": "LONCATAN SALAH",
+        "right_label": "TEPAT",
+        "left_text": "Umumnya → pasti benar",
+        "right_text": "Umumnya → masih mungkin",
+        "diff_note": "Pola massal ≠ jaminan 1 orang"
+      }
+    },
+    {
+      "id": "s07_p3a_takcukup", "start_sec": 184.4, "end_sec": 208.8, "component": "XRaySnippetBox",
+      "chapter_label": "Sub-Pola 3/4 • Tak Cukup Informasi", "sfx": "sfx_swipe", "reveal_steps": [184.4, 189.2, 201.2],
+      "props": {
+        "title": "Variabel di Luar Teks",
+        "lang": "ID",
+        "snippet": "Semua paket dikirim sebelum pukul lima.",
+        "highlight": "sebelum pukul lima",
+        "gloss": "hanya info jam",
+        "distractors": [{"label": "TAK", "text": "Ongkir mahal", "reason": "harga"}, {"label": "TAK", "text": "Naik motor", "reason": "moda"}]
+      }
+    },
+    {
+      "id": "s07b_p3b_banding", "start_sec": 208.8, "end_sec": 234.4, "component": "RuleContrastDiff",
+      "chapter_label": "Sub-Pola 3/4 • Mungkin vs Tak Cukup", "sfx": "sfx_cross", "reveal_steps": [208.8, 215.2, 221.6],
+      "props": {
+        "mode": "mini_matrix",
+        "title": "Beda Tipis: Mungkin vs Tak Cukup",
+        "columns": ["Ciri Pernyataan", "Jebakan Label", "Status Benar"],
+        "rows": [{"label": "Variabel sama, detail kurang", "left": "tak relevan", "right": "Mungkin B / S"}, {"label": "Variabel baru di luar teks", "left": "pasti salah", "right": "Tak Cukup Info", "highlight": true}]
+      }
+    },
+    {
+      "id": "s08_p4a_chart", "start_sec": 234.4, "end_sec": 258.0, "component": "GeoGraphCanvas",
+      "chapter_label": "Sub-Pola 4/4 • Stress-Test Grafik Mini", "sfx": "sfx_pop", "reveal_steps": [234.4, 238.8, 246.4, 252.0],
+      "props": {
+        "preset": "bar_line_chart",
+        "title": "Tinggi Tanaman Minggu 1–4",
+        "caption": "Naik stabil +15 cm/minggu",
+        "values": [20, 35, 50, 65]
+      }
+    },
+    {
+      "id": "s09_p4b_stress", "start_sec": 258.0, "end_sec": 282.8, "component": "RuleContrastDiff",
+      "chapter_label": "Sub-Pola 4/4 • Hasil Stress-Test", "sfx": "sfx_swipe", "reveal_steps": [258.0, 264.45, 268.8],
+      "props": {
+        "mode": "mini_matrix",
+        "title": "Stress-Test 4 Klaim dari Grafik",
+        "columns": ["Klaim", "Jebakan Label", "Status Tepat"],
+        "rows": [{"label": "M4 > M2 (65 > 35)", "left": "mungkin benar", "right": "Pasti Benar"}, {"label": "M2 < M1 (35 < 20)", "left": "tak cukup", "right": "Pasti Salah", "highlight": true}, {"label": "M5 akan jadi 80 cm", "left": "pasti benar", "right": "Mungkin Benar"}, {"label": "Pupuk organik dipakai", "left": "pasti salah", "right": "Tak Cukup Info"}]
+      }
+    },
+    {
+      "id": "s09b_p4c_summary_data", "start_sec": 282.8, "end_sec": 308.8, "component": "RuleContrastDiff",
+      "chapter_label": "Sub-Pola 4/4 • Aturan Data & Grafik", "sfx": "sfx_pop", "reveal_steps": [282.8, 296.4, 301.6],
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "Batas Baca Data Eksperimen",
+        "left_label": "LONCATAN SALAH",
+        "right_label": "TEPAT",
+        "left_text": "Tren naik = minggu 5 pasti naik",
+        "right_text": "Tren naik = minggu 5 mungkin",
+        "diff_note": "Data tidak membuktikan sebab tersembunyi"
+      }
+    },
+    {
+      "id": "s10_recap", "start_sec": 308.8, "end_sec": 334.0, "component": "LogicArrowVenn",
+      "chapter_label": "Rekap 1 Layar", "sfx": "sfx_pop", "reveal_steps": [308.8, 322.0, 326.8],
+      "props": {
+        "mode": "relation",
+        "title": "Alur Putus 5 Skala Kepastian",
+        "nodes": [{"label": "Ada Bukti?", "sub": "Pasti B / S", "tone": "accent"}, {"label": "Ada Celah?", "sub": "Mungkin B / S", "tone": "amber"}, {"label": "Info Baru?", "sub": "Tak Cukup", "tone": "correct"}]
+      }
+    },
+    {
+      "id": "s11_quiz", "start_sec": 334.0, "end_sec": 359.4, "component": "QuickCheckBar",
+      "chapter_label": "Cek Cepat • 5 Detik", "reveal_steps": [334.0, 351.8],
+      "props": {
+        "kind": "verbal",
+        "countdown_sec": 5.0,
+        "pause_text": "Pause dulu jika butuh waktu",
+        "question": "\"Sebagian buku biru\" → \"Semua biru\"?",
+        "answer": "Mungkin Benar (bukan Pasti Salah!)",
+        "auto_sfx": true
+      }
+    },
+    {
+      "id": "endcard", "start_sec": 359.4, "end_sec": 361.4, "component": "EndCard",
+      "chapter_label": "", "reveal_steps": [359.4],
+      "props": {
+        "domain": "skolace.my.id",
+        "tagline": "Belajar singkat, tajam, siap UTBK"
+      }
+    }
+  ]
+}

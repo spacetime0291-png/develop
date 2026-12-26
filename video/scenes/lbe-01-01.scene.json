@@ -1,0 +1,198 @@
+{
+  "episode_id": "lbe-01-01",
+  "sub_format": "V4A",
+  "modifiers": ["BILINGUAL_EN"],
+  "judul": "Main Idea, Best Title & Summary (LBE)",
+  "total_duration_sec": 336.8,
+  "blocks": [
+    {
+      "id": "s01_opener", "start_sec": 0.0, "end_sec": 15.0, "component": "DirectOpener",
+      "chapter_label": "Opener • Question-First", "sfx": "sfx_whoosh", "reveal_steps": [0.0, 7.14, 13.21],
+      "props": {
+        "mode": "question_first",
+        "badge": "QUESTION-FIRST • LBE",
+        "headline": "What is the primary topic?",
+        "subline": "Scan kalimat pembuka tiap paragraf dulu.",
+        "hint": "Hindari: too broad, too narrow, extreme"
+      }
+    },
+    {
+      "id": "s02_anchor", "start_sec": 15.0, "end_sec": 37.0, "component": "LogicArrowVenn",
+      "chapter_label": "3 Kriteria Uji Cakupan", "sfx": "sfx_pop", "reveal_steps": [15.0, 26.2, 31.8],
+      "props": {
+        "mode": "relation",
+        "title": "3 Filter Wajib Main Idea",
+        "nodes": [{"label": "Scope", "sub": "pas semua paragraf", "tone": "accent"}, {"label": "Tone", "sub": "tanpa kata ekstrem", "tone": "amber"}, {"label": "Grounded", "sub": "tidak keluar teks", "tone": "correct"}]
+      }
+    },
+    {
+      "id": "s03_p1a_topic", "start_sec": 37.0, "end_sec": 61.4, "component": "XRaySnippetBox",
+      "chapter_label": "Sub-Pola 1/4 • Primary Topic", "sfx": "sfx_swipe", "reveal_steps": [37.0, 46.2, 49.69],
+      "props": {
+        "title": "Primary Topic",
+        "lang": "EN",
+        "snippet": "Rooftop gardens cut heat, yet costs slow adoption.",
+        "highlight": "yet costs slow",
+        "gloss": "yet = dua sisi",
+        "distractors": [{"label": "NARROW", "text": "Setup costs", "reason": "1 detail"}, {"label": "BROAD", "text": "Global farms", "reason": "umum"}]
+      }
+    },
+    {
+      "id": "s04_p1b_detail", "start_sec": 61.4, "end_sec": 83.4, "component": "RuleContrastDiff",
+      "chapter_label": "Sub-Pola 1/4 • Detail Trap", "sfx": "sfx_cross", "reveal_steps": [61.4, 65.8, 74.6],
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "Detail Trap vs Primary Topic",
+        "left_label": "DETAIL TRAP",
+        "right_label": "PRIMARY TOPIC",
+        "left_text": "15% savings in Tokyo",
+        "right_text": "Pros and limits of rooftop gardens",
+        "diff_note": "Payungi awal sampai akhir"
+      }
+    },
+    {
+      "id": "s04b_p1c_question", "start_sec": 83.4, "end_sec": 107.4, "component": "RuleContrastDiff",
+      "chapter_label": "Sub-Pola 1/4 • Central Question", "sfx": "sfx_pop", "reveal_steps": [83.4, 89.64, 95.88],
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "Central Question Wacana",
+        "left_label": "TERLALU SEMPIT",
+        "right_label": "TEPAT",
+        "left_text": "How much is one planter?",
+        "right_text": "Why is adoption still slow?",
+        "diff_note": "Selalu mencakup tesis utama"
+      }
+    },
+    {
+      "id": "s05_p2_para", "start_sec": 107.4, "end_sec": 131.4, "component": "XRaySnippetBox",
+      "chapter_label": "Sub-Pola 2/4 • Paragraph Main Idea", "sfx": "sfx_swipe", "reveal_steps": [107.4, 111.0, 127.8],
+      "props": {
+        "title": "Sinyal Kontras",
+        "lang": "EN",
+        "snippet": "Recycling sounds ideal. However, food waste ruins batches.",
+        "highlight": "However, food waste",
+        "gloss": "balik arah",
+        "distractors": [{"label": "TRAP", "text": "Ideal plastic", "reason": "parsial"}, {"label": "EXTREME", "text": "Never works", "reason": "mutlak"}]
+      }
+    },
+    {
+      "id": "s05b_p2_pivot", "start_sec": 131.4, "end_sec": 152.6, "component": "RuleContrastDiff",
+      "chapter_label": "Sub-Pola 2/4 • Kata Penanda Arah", "sfx": "sfx_pop", "reveal_steps": [131.4, 133.4, 142.42],
+      "props": {
+        "mode": "before_after",
+        "title": "Fokus Saat Ada Transisi Kontras",
+        "left_label": "UMPAN AWAL",
+        "right_label": "INTI PARAGRAF",
+        "left_text": "Kalimat sebelum however",
+        "right_text": "Kalimat sesudah however",
+        "diff_note": "Therefore / thus → cek simpulan"
+      }
+    },
+    {
+      "id": "s06_p3a_title", "start_sec": 152.6, "end_sec": 173.0, "component": "XRaySnippetBox",
+      "chapter_label": "Sub-Pola 3/4 • Best Title", "sfx": "sfx_swipe", "reveal_steps": [152.6, 154.6, 162.2],
+      "props": {
+        "title": "Best Title",
+        "lang": "EN",
+        "snippet": "Later start times modestly raised pilot attendance.",
+        "highlight": "modestly raised",
+        "gloss": "sedikit naik",
+        "distractors": [{"label": "EXTREME", "text": "Always cures sleep", "reason": "mutlak"}, {"label": "OUT", "text": "Teacher pay hike", "reason": "asing"}]
+      }
+    },
+    {
+      "id": "s07_p3b_title_pick", "start_sec": 173.0, "end_sec": 195.4, "component": "RuleContrastDiff",
+      "chapter_label": "Sub-Pola 3/4 • Uji Judul Tepat", "sfx": "sfx_pop", "reveal_steps": [173.0, 175.4, 179.0, 191.0],
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "Pilih Judul Selaras Bukti",
+        "left_label": "OVERCLAIM",
+        "right_label": "BEST TITLE",
+        "left_text": "Final Cure for Teen Fatigue",
+        "right_text": "Early Effects of Later Starts",
+        "diff_note": "Cocokkan kata hedging teks"
+      }
+    },
+    {
+      "id": "s07b_p3c_hedging", "start_sec": 195.4, "end_sec": 220.6, "component": "RuleContrastDiff",
+      "chapter_label": "Sub-Pola 3/4 • Radar Kata Ekstrem", "sfx": "sfx_cross", "reveal_steps": [195.4, 200.6, 207.0],
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "Kata Ekstrem vs Hedging Bukti",
+        "left_label": "ALARM EKSTREM",
+        "right_label": "HEDGING AMAN",
+        "left_text": "always, never, completely",
+        "right_text": "may, slightly, early",
+        "diff_note": "1 kata ekstrem menggugurkan opsi"
+      }
+    },
+    {
+      "id": "s08_p4a_summary", "start_sec": 220.6, "end_sec": 240.6, "component": "XRaySnippetBox",
+      "chapter_label": "Sub-Pola 4/4 • Summary & Consensus", "sfx": "sfx_swipe", "reveal_steps": [220.6, 223.8, 231.8],
+      "props": {
+        "title": "Thread Consensus",
+        "lang": "EN",
+        "snippet": "A: Good app. B: Fast, buggy GPS. C: Useful, needs fixes.",
+        "highlight": "needs fixes",
+        "gloss": "titik temu",
+        "distractors": [{"label": "1-SIDED", "text": "Flawless app", "reason": "parsial"}, {"label": "OUT", "text": "Cheaper fares", "reason": "asing"}]
+      }
+    },
+    {
+      "id": "s09_p4b_summary_rule", "start_sec": 240.6, "end_sec": 262.6, "component": "RuleContrastDiff",
+      "chapter_label": "Sub-Pola 4/4 • Format Ringkasan", "sfx": "sfx_pop", "reveal_steps": [240.6, 251.4, 257.8],
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "Ringkasan Seimbang vs Sepihak",
+        "left_label": "SEPIHAK",
+        "right_label": "CONSENSUS",
+        "left_text": "Users dislike the app",
+        "right_text": "Useful, but needs fixes",
+        "diff_note": "Rangkum pujian + catatan"
+      }
+    },
+    {
+      "id": "s09b_p4c_speculation", "start_sec": 262.6, "end_sec": 284.2, "component": "RuleContrastDiff",
+      "chapter_label": "Sub-Pola 4/4 • Coret Spekulasi", "sfx": "sfx_cross", "reveal_steps": [262.6, 266.2, 273.83],
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "Tolak Spekulasi di Summary",
+        "left_label": "SPEKULASI",
+        "right_label": "GROUNDED",
+        "left_text": "App will shut down soon",
+        "right_text": "Map fixes are requested",
+        "diff_note": "0 klaim masa depan tak berbukti"
+      }
+    },
+    {
+      "id": "s10_recap", "start_sec": 284.2, "end_sec": 304.6, "component": "RuleContrastDiff",
+      "chapter_label": "Rekap 1 Layar", "sfx": "sfx_pop", "reveal_steps": [284.2, 292.6, 299.4],
+      "props": {
+        "mode": "mini_matrix",
+        "title": "Checklist Autopsi Pengecoh LBE",
+        "columns": ["Tipe Soal", "Pengecoh Khas", "Target Benar"],
+        "rows": [{"label": "Primary Topic", "left": "too narrow / detail", "right": "payungi semua paragraf"}, {"label": "Paragraph Idea", "left": "abaikan however", "right": "ikuti arah kontras"}, {"label": "Best Title", "left": "always / never", "right": "scope & tone pas", "highlight": true}, {"label": "Thread Summary", "left": "1 user saja", "right": "titik temu mayoritas"}]
+      }
+    },
+    {
+      "id": "s11_quiz", "start_sec": 304.6, "end_sec": 334.8, "component": "QuickCheckBar",
+      "chapter_label": "Cek Cepat • 5 Detik", "reveal_steps": [304.6, 328.8],
+      "props": {
+        "kind": "verbal",
+        "countdown_sec": 5.0,
+        "pause_text": "Pause dulu untuk memilih",
+        "question": "\"slightly boost in summer\" → Title?",
+        "answer": "Opsi 2 (Opsi 1 extreme)",
+        "auto_sfx": true
+      }
+    },
+    {
+      "id": "endcard", "start_sec": 334.8, "end_sec": 336.8, "component": "EndCard",
+      "chapter_label": "", "reveal_steps": [334.8],
+      "props": {
+        "domain": "skolace.my.id",
+        "tagline": "Belajar singkat, tajam, siap UTBK"
+      }
+    }
+  ]
+}

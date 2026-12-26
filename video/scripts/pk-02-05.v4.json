@@ -1,0 +1,243 @@
+{
+  "episode_id": "pk-02-05",
+  "subbab_id": "pk-02-05",
+  "subtes": "PK",
+  "sub_format": "V2B",
+  "modifiers": ["VISUAL_FIRST"],
+  "source_status": "DRAFT_CANARY",
+  "tier": "TUNTAS",
+  "bobot_subpola": "B2",
+  "jumlah_subpola": 3,
+  "opening_pattern": "RULE_CORPUS",
+  "voice": "Varo",
+  "style_key": "ID_STD",
+  "judul": "Algoritma Diagram Alir (Flowchart)",
+  "companion_sheet": "NONE",
+  "segments": [
+    {
+      "seg_id": "s01_opener",
+      "role": "opener",
+      "chapter_label": "Opener • Aturan Main",
+      "component": "DirectOpener",
+      "sfx": "sfx_whoosh",
+      "reveal_anchors": ["aturan main", "percabangan", "tabel kecil"],
+      "narration_tts": "Langsung ke aturan main diagram alir. Masukkan angka x ke dalam belah ketupat uji ganjil atau genap, ikuti satu jalur panah sampai selesai, lalu catat setiap perubahan nilai di tabel kecil agar tidak tersesat.",
+      "props": {
+        "mode": "rule_corpus",
+        "badge": "LANGSUNG ATURAN MAIN",
+        "headline": "Jangan Hitung Flowchart di Kepala",
+        "subline": "Input $x$ → Cek Syarat → Catat Tabel Trace",
+        "hint": "1 baris tabel = 1 putaran tepat"
+      }
+    },
+    {
+      "seg_id": "s02_anchor",
+      "role": "anchor",
+      "chapter_label": "Strategi Jangkar Trace",
+      "component": "LogicArrowVenn",
+      "sfx": "sfx_pop",
+      "reveal_anchors": ["tiga bentuk", "tabel jejak", "uji balik"],
+      "narration_tts": "Hampir semua soal diagram alir hanya memakai tiga bentuk dasar: persegi panjang untuk proses hitung, belah ketupat untuk pertanyaan ya atau tidak, dan panah balik untuk perulangan. Kunci akurasinya adalah membuat tabel jejak per langkah agar memori kerja tidak penuh, lalu selalu menguji ulang syarat cabang saat mencari input dari output. Cara ini mencegah kesalahan konyol di putaran terakhir.",
+      "props": {
+        "mode": "relation",
+        "title": "3 Kunci Anti-Salah Flowchart",
+        "nodes": [
+          {"label": "Kotak", "sub": "proses hitung", "tone": "accent"},
+          {"label": "Belah Ketupat", "sub": "cabang ya/tidak", "tone": "amber"},
+          {"label": "Panah Balik", "sub": "loop terbatas", "tone": "correct"}
+        ]
+      }
+    },
+    {
+      "seg_id": "s03_p1a_svg",
+      "role": "core",
+      "chapter_label": "Sub-Pola 1/3 • Percabangan If-Else",
+      "component": "GeoGraphCanvas",
+      "sfx": "sfx_pop",
+      "reveal_anchors": ["diagram alir", "jalur kiri", "jalur kanan"],
+      "narration_tts": "Perhatikan diagram alir percabangan ini. Belah ketupat mengecek apakah input x bilangan genap. Jika ya, ambil jalur kiri: bagi dua lalu tambah tiga. Jika tidak, ambil jalur kanan: kali tiga lalu tambah satu. Hanya satu jalur yang boleh dieksekusi untuk satu nilai input. Setelah proses selesai, kedua jalur langsung bertemu menuju keluaran y.",
+      "props": {
+        "preset": "raw_svg",
+        "title": "Flowchart Ganjil vs Genap",
+        "caption": "1 input = 1 jalur cabang",
+        "raw_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 380'><rect width='640' height='380' rx='16' fill='#0F172A'/><rect x='255' y='20' width='130' height='46' rx='23' fill='#1E293B' stroke='#38BDF8' stroke-width='3'/><text x='320' y='50' fill='#F8FAFC' font-size='20' font-weight='700' text-anchor='middle'>Input x</text><line x1='320' y1='66' x2='320' y2='96' stroke='#94A3B8' stroke-width='3'/><polygon points='320,96 425,148 320,200 215,148' fill='#1E293B' stroke='#F59E0B' stroke-width='3'/><text x='320' y='155' fill='#F59E0B' font-size='20' font-weight='800' text-anchor='middle'>x genap?</text><line x1='215' y1='148' x2='140' y2='148' stroke='#10B981' stroke-width='3'/><line x1='140' y1='148' x2='140' y2='215' stroke='#10B981' stroke-width='3'/><text x='176' y='138' fill='#10B981' font-size='18' font-weight='700'>YA</text><rect x='55' y='215' width='170' height='56' rx='10' fill='#111827' stroke='#10B981' stroke-width='3'/><text x='140' y='250' fill='#F8FAFC' font-size='20' font-weight='700' text-anchor='middle'>y = x/2 + 3</text><line x1='425' y1='148' x2='500' y2='148' stroke='#F43F5E' stroke-width='3'/><line x1='500' y1='148' x2='500' y2='215' stroke='#F43F5E' stroke-width='3'/><text x='448' y='138' fill='#F43F5E' font-size='18' font-weight='700'>TIDAK</text><rect x='415' y='215' width='170' height='56' rx='10' fill='#111827' stroke='#F43F5E' stroke-width='3'/><text x='500' y='250' fill='#F8FAFC' font-size='20' font-weight='700' text-anchor='middle'>y = 3x + 1</text><line x1='140' y1='271' x2='140' y2='325' stroke='#94A3B8' stroke-width='3'/><line x1='500' y1='271' x2='500' y2='325' stroke='#94A3B8' stroke-width='3'/><line x1='140' y1='325' x2='500' y2='325' stroke='#94A3B8' stroke-width='3'/><rect x='255' y='302' width='130' height='46' rx='23' fill='#1E293B' stroke='#38BDF8' stroke-width='3'/><text x='320' y='332' fill='#F8FAFC' font-size='20' font-weight='700' text-anchor='middle'>Output y</text></svg>"
+      }
+    },
+    {
+      "seg_id": "s04_p1b_trace",
+      "role": "core",
+      "chapter_label": "Sub-Pola 1/3 • Uji Dua Input",
+      "component": "LiveTraceTable",
+      "sfx": "sfx_swipe",
+      "reveal_anchors": ["uji dua angka", "input enam", "input lima"],
+      "narration_tts": "Mari uji dua angka yang berbeda di diagram tadi. Pertama, input enam bersifat genap, sehingga ia masuk jalur kiri: enam dibagi dua lalu ditambah tiga menghasilkan enam. Kedua, input lima bersifat ganjil, sehingga ia wajib masuk jalur kanan: tiga kali lima ditambah satu menghasilkan enam belas. Kesalahan umum adalah salah urutan hitung, misalnya menambah dulu baru mengalikan atau lupa mengecek status genap.",
+      "props": {
+        "mode": "trace_grid",
+        "title": "Uji If-Else",
+        "columns": ["x", "Genap?", "Rumus", "y"],
+        "rows": [
+          ["6", "YA ✓", "x/2+3", "6"],
+          ["5", "NO ✕", "3x+1", "16"]
+        ]
+      }
+    },
+    {
+      "seg_id": "s04b_p1c_trap",
+      "role": "core",
+      "chapter_label": "Sub-Pola 1/3 • Jebakan Urutan Kotak",
+      "component": "RuleContrastDiff",
+      "sfx": "sfx_cross",
+      "reveal_anchors": ["cek kotak", "berurutan", "dua kali"],
+      "narration_tts": "Perhatikan juga soal alur tunggal berurutan tanpa percabangan. Jika kotak pertama mengalikan dengan dua lalu kotak kedua menambah tiga, jangan pernah membalik urutannya menjadi menambah tiga dulu baru mengalikan dua. Pada diagram alir, panah bekerja ketat dari atas ke bawah. Selalu selesaikan isi kotak yang dilewati lebih dulu sebelum melangkah ke kotak berikutnya agar hasil tetap konsisten dengan aturan soal.",
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "Patuhi Urutan Panah (x = 5)",
+        "left_label": "URUTAN SALAH",
+        "right_label": "URUTAN BENAR",
+        "left_text": "$(5+3)\\times 2 = 16$",
+        "right_text": "$2(5)+3 = 13$",
+        "diff_note": "Ikuti panah satu per satu"
+      }
+    },
+    {
+      "seg_id": "s05_p2a_loop_rule",
+      "role": "core",
+      "chapter_label": "Sub-Pola 2/3 • Aturan Looping",
+      "component": "GeoGraphCanvas",
+      "sfx": "sfx_pop",
+      "reveal_anchors": ["sub-pola kedua", "pencacah i", "pembaruan", "syarat berhenti"],
+      "narration_tts": "Masuk ke sub-pola kedua: perulangan terbatas atau looping. Di diagram ini kita mulai dari total s sama dengan nol dan pencacah i sama dengan satu. Selama i masih kurang dari atau sama dengan empat, lakukan pembaruan: bila i ganjil tambahkan dua kali i, bila genap tambahkan i. Setelah itu naikkan i satu langkah. Begitu i menjadi lima, perulangan langsung berhenti dan mencetak nilai akhir s.",
+      "props": {
+        "preset": "raw_svg",
+        "title": "Loop: Ulang Selama i ≤ 4",
+        "caption": "Berhenti saat i = 5",
+        "raw_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 380'><rect width='640' height='380' rx='16' fill='#0F172A'/><rect x='200' y='24' width='240' height='46' rx='10' fill='#1E293B' stroke='#38BDF8' stroke-width='3'/><text x='320' y='54' fill='#F8FAFC' font-size='20' font-weight='700' text-anchor='middle'>Mulai: s = 0, i = 1</text><line x1='320' y1='70' x2='320' y2='106' stroke='#94A3B8' stroke-width='3'/><polygon points='320,106 420,152 320,198 220,152' fill='#1E293B' stroke='#F59E0B' stroke-width='3'/><text x='320' y='159' fill='#F59E0B' font-size='21' font-weight='800' text-anchor='middle'>i ≤ 4?</text><line x1='420' y1='152' x2='535' y2='152' stroke='#F43F5E' stroke-width='3'/><text x='460' y='140' fill='#F43F5E' font-size='18' font-weight='700'>TIDAK</text><rect x='475' y='198' width='125' height='50' rx='25' fill='#111827' stroke='#F43F5E' stroke-width='3'/><text x='537' y='230' fill='#F8FAFC' font-size='19' font-weight='700' text-anchor='middle'>Cetak s</text><line x1='535' y1='152' x2='535' y2='198' stroke='#F43F5E' stroke-width='3'/><line x1='320' y1='198' x2='320' y2='238' stroke='#10B981' stroke-width='3'/><text x='338' y='224' fill='#10B981' font-size='18' font-weight='700'>YA</text><rect x='145' y='238' width='350' height='56' rx='10' fill='#111827' stroke='#10B981' stroke-width='3'/><text x='320' y='272' fill='#F8FAFC' font-size='19' font-weight='700' text-anchor='middle'>Ganjil: s+=2i | Genap: s+=i</text><rect x='220' y='314' width='200' height='42' rx='10' fill='#1E293B' stroke='#38BDF8' stroke-width='2.5'/><text x='320' y='342' fill='#38BDF8' font-size='19' font-weight='700' text-anchor='middle'>i = i + 1</text><line x1='320' y1='294' x2='320' y2='314' stroke='#94A3B8' stroke-width='3'/><path d='M220,335 L95,335 L95,152 L220,152' fill='none' stroke='#38BDF8' stroke-width='3' stroke-dasharray='6 5'/></svg>"
+      }
+    },
+    {
+      "seg_id": "s06_p2b_trace_grid",
+      "role": "core",
+      "chapter_label": "Sub-Pola 2/3 • Simulasi Live-Trace",
+      "component": "LiveTraceTable",
+      "sfx": "sfx_swipe",
+      "reveal_anchors": ["putaran pertama", "putaran kedua", "putaran ketiga", "putaran keempat"],
+      "narration_tts": "Sekarang kita jalankan simulasi empat putaran di tabel jejak. Putaran pertama, i bernilai satu ganjil, tambah dua jadi dua, lalu i naik ke dua. Putaran kedua, i genap, tambah dua jadi empat. Putaran ketiga, i ganjil tiga, tambah enam sehingga s melompat menjadi sepuluh. Putaran keempat, i genap empat, tambah empat menjadi empat belas. Saat i menjadi lima, berhenti dan cetak empat belas.",
+      "props": {
+        "mode": "trace_grid",
+        "title": "Trace: s=0, ulang i≤4",
+        "columns": ["i", "Ubah", "s", "Next"],
+        "rows": [
+          ["1", "+2", "2", "2"],
+          ["2", "+2", "4", "3"],
+          ["3", "+6", "10", "4"],
+          ["4", "+4", "14", "STOP"]
+        ]
+      }
+    },
+    {
+      "seg_id": "s06b_p2c_stop",
+      "role": "core",
+      "chapter_label": "Sub-Pola 2/3 • Jebakan Off-by-One",
+      "component": "RuleContrastDiff",
+      "sfx": "sfx_cross",
+      "reveal_anchors": ["jebakan klasik", "empat masuk", "lima keluar"],
+      "narration_tts": "Jebakan klasik looping disebut off-by-one, yakni kelebihan atau kekurangan satu putaran. Perhatikan tanda kurang dari sama dengan empat artinya putaran keempat masih ikut dihitung. Baru setelah i naik menjadi lima, cek syarat bernilai tidak sehingga mesin langsung keluar menuju cetak hasil. Bila tanda soal berubah menjadi kurang dari empat, putaran keempat otomatis tidak pernah dijalankan dan total s berhenti lebih kecil.",
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "Beda Tanda i ≤ 4 vs i < 4",
+        "left_label": "SALAH BACA",
+        "right_label": "TEPAT",
+        "left_text": "$i \\le 4$ berhenti di 3",
+        "right_text": "$i \\le 4$ ikut hitung 4",
+        "diff_note": "Cek tanda = sebelum putaran akhir"
+      }
+    },
+    {
+      "seg_id": "s07_p3a_backtrack",
+      "role": "core",
+      "chapter_label": "Sub-Pola 3/3 • Backtracking",
+      "component": "StepMathBoard",
+      "sfx": "sfx_swipe",
+      "reveal_anchors": ["sub-pola ketiga", "cabang pertama", "cabang kedua"],
+      "narration_tts": "Sub-pola ketiga adalah penelusuran mundur atau backtracking untuk mencari input dari output yang diketahui. Aturan mesin: bila x minimal lima, y sama dengan dua x dikurang empat; selain itu y sama dengan x ditambah enam. Jika diketahui output y sepuluh, kita balik kedua cabang sekaligus. Cabang pertama memberi x tujuh dan memenuhi syarat minimal lima. Cabang kedua memberi x empat dan juga memenuhi syarat kurang dari lima.",
+      "props": {
+        "title": "Backtracking: y = 10",
+        "boundary_badge": "Cek syarat!",
+        "steps": [
+          {"latex": "2x-4=10 \\implies x=7", "reason": "x≥5 ✓", "highlight": true},
+          {"latex": "x+6=10 \\implies x=4", "reason": "x<5 ✓", "highlight": true}
+        ]
+      }
+    },
+    {
+      "seg_id": "s08_p3b_bt_trap",
+      "role": "core",
+      "chapter_label": "Sub-Pola 3/3 • Jebakan Backtracking",
+      "component": "RuleContrastDiff",
+      "sfx": "sfx_cross",
+      "reveal_anchors": ["putaran jebakan", "empat gagal", "lolos"],
+      "narration_tts": "Sekarang perhatikan satu putaran jebakan ketika output y bernilai empat. Jika kita membalik cabang pertama, dua x dikurang empat sama dengan empat menghasilkan x empat. Banyak peserta langsung berhenti dan memilih empat. Padahal saat diuji balik ke syarat cabang pertama, angka empat tidak memenuhi x minimal lima, sehingga gagal. Hanya cabang kedua yang lolos, yaitu x negatif dua karena kurang dari lima.",
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "Uji Balik Saat Output y = 4",
+        "left_label": "GAGAL SYARAT",
+        "right_label": "LOLOS SYARAT",
+        "left_text": "$x = 4$ ($x \\ge 5$)",
+        "right_text": "$x = -2$ ($x < 5$)",
+        "diff_note": "4 < 5 → gugur!"
+      }
+    },
+    {
+      "seg_id": "s08b_p3c_summary",
+      "role": "core",
+      "chapter_label": "Sub-Pola 3/3 • 3 Langkah Mundur",
+      "component": "LogicArrowVenn",
+      "sfx": "sfx_pop",
+      "reveal_anchors": ["rumus cepat", "balik semua", "saring syarat"],
+      "narration_tts": "Jadi setiap menghadapi soal cari input, jalankan tiga langkah mundur ini secara disiplin. Pertama, balik operasi pada seluruh cabang yang tersedia, jangan memilih satu cabang saja di awal. Kedua, kumpulkan semua kandidat nilai x yang muncul. Ketiga, masukkan kembali tiap kandidat ke belah ketupat syarat aslinya dan coret angka yang melanggar batas cabang. Dua kandidat bisa saja sama-sama lolos bila keduanya memenuhi syarat masing-masing.",
+      "props": {
+        "mode": "relation",
+        "title": "3 Langkah Aman Backtracking",
+        "nodes": [
+          {"label": "Balik", "sub": "semua cabang", "tone": "accent"},
+          {"label": "Kumpul", "sub": "semua kandidat", "tone": "amber"},
+          {"label": "Saring", "sub": "uji syarat", "tone": "correct"}
+        ]
+      }
+    },
+    {
+      "seg_id": "s09_recap",
+      "role": "recap",
+      "chapter_label": "Rekap 1 Layar",
+      "component": "LogicArrowVenn",
+      "sfx": "sfx_pop",
+      "reveal_anchors": ["ringkasan cepat", "backtracking"],
+      "narration_tts": "Ringkasan cepat sebelum latihan. Ikuti satu panah untuk percabangan dan patuhi urutan kotak. Tulis tabel jejak rapi pada setiap putaran looping dan waspadai batas berhenti off-by-one. Saat melakukan backtracking selalu balik semua cabang lalu masukkan kandidat jawaban kembali ke syarat belah ketupatnya sebelum memutuskan jawaban akhir.",
+      "props": {
+        "mode": "relation",
+        "title": "Rekap 3 Pola Flowchart",
+        "nodes": [
+          {"label": "If-Else", "sub": "1 input = 1 jalur", "tone": "accent"},
+          {"label": "Looping", "sub": "cek syarat stop", "tone": "amber"},
+          {"label": "Backtrack", "sub": "uji balik syarat", "tone": "correct"}
+        ]
+      }
+    },
+    {
+      "seg_id": "s10_quiz",
+      "role": "quiz",
+      "chapter_label": "Cek Cepat • 7 Detik",
+      "component": "QuickCheckBar",
+      "reveal_anchors": ["pause", "jawabannya"],
+      "narration_tts": "Cek cepat hitung mundur sebelum selesai. Sebuah mesin menambah input x dengan empat lalu mengalikan hasilnya dengan dua hingga keluar angka dua belas. Berapakah nilai awal x? Silakan pause sebentar jika butuh coretan kertas. Tujuh detik dimulai sekarang. Jawabannya: dua. Balik urutan operasi terakhir lebih dulu: dua belas dibagi dua menjadi enam, lalu enam dikurang empat sama dengan dua. Pastikan kita selalu membalik dari langkah terakhir.",
+      "props": {
+        "kind": "math",
+        "countdown_sec": 7.0,
+        "pause_text": "Pause dulu untuk menghitung",
+        "question": "Input x → +4 → ×2 → Output 12. Nilai x?",
+        "answer": "$x = 2$ (12÷2 = 6, lalu 6−4 = 2)",
+        "auto_sfx": true
+      }
+    }
+  ]
+}

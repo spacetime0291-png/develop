@@ -1,0 +1,258 @@
+{
+  "episode_id": "pbm-01-03",
+  "subbab_id": "pbm-01-03",
+  "subtes": "PBM",
+  "sub_format": "V1B",
+  "modifiers": [],
+  "source_status": "DRAFT_CANARY",
+  "tier": "TUNTAS",
+  "bobot_subpola": "B1",
+  "jumlah_subpola": 4,
+  "opening_pattern": "KALIMAT_RUSAK",
+  "voice": "Sulafat",
+  "style_key": "ID_STD",
+  "judul": "Kata Serapan, Baku & Peluluhan K-T-S-P",
+  "companion_sheet": "TABLE_KATA_BAKU",
+  "segments": [
+    {
+      "seg_id": "s01_opener",
+      "role": "opener",
+      "chapter_label": "Opener • Kalimat Rusak",
+      "component": "DirectOpener",
+      "sfx": "sfx_whoosh",
+      "reveal_anchors": ["kalimat pendek", "huruf f", "praktek"],
+      "narration_tts": "Lihat kalimat pendek ini: aktifitas tim merubah jadwal praktek. Ada tiga kata tidak baku sekaligus. Huruf f pada aktifitas salah, awalan me pada merubah keliru, dan e pada praktek melanggar bentuk baku.",
+      "props": {
+        "mode": "broken_sentence",
+        "badge": "KALIMAT RUSAK",
+        "headline": "3 Kata Tidak Baku Sekaligus",
+        "subline": "Aktifitas tim merubah jadwal praktek.",
+        "highlight": "Aktifitas",
+        "fixed_token": "Aktivitas",
+        "hint": "Cek juga: mengubah & praktik"
+      }
+    },
+    {
+      "seg_id": "s02_anchor",
+      "role": "anchor",
+      "chapter_label": "Uji Cepat 3 Kriteria",
+      "component": "LogicArrowVenn",
+      "sfx": "sfx_pop",
+      "reveal_anchors": ["bukan hafalan", "tiga uji", "tabel lengkap"],
+      "narration_tts": "Kata baku bukan soal menghafal kamus dari awal sampai akhir. Gunakan tiga uji cepat ini saat membaca soal: cek peluluhan bunyi awal, cek vokal baku yang sering tertukar, dan cek serapan akhiran asing. Setiap bentuk salah di ujian selalu berasal dari salah satu pola ini. Daftar lengkap puluhan kata lainnya sudah dirangkum rapi di tabel kata baku di bawah video.",
+      "props": {
+        "mode": "relation",
+        "title": "3 Filter Cepat Kata Baku",
+        "nodes": [
+          {"label": "1. K-T-S-P", "sub": "luluh vs klaster", "tone": "accent"},
+          {"label": "2. Vokal Baku", "sub": "hakikat, risiko", "tone": "amber"},
+          {"label": "3. Akhiran", "sub": "-itas, -ik, -if", "tone": "correct"}
+        ]
+      }
+    },
+    {
+      "seg_id": "s03_p1a_luluh",
+      "role": "core",
+      "chapter_label": "Sub-Pola 1/4 • Peluluhan K-T-S-P",
+      "component": "RuleContrastDiff",
+      "sfx": "sfx_cross",
+      "reveal_anchors": ["jebakan pertama", "huruf pertamanya", "memengaruhi", "menerapkan"],
+      "narration_tts": "Jebakan pertama adalah peluluhan K, T, S, dan P setelah imbuhan meng atau peng. Jika kata dasar diawali satu konsonan lalu langsung vokal, huruf pertamanya wajib luluh. Pesona menjadi mempesona itu salah; yang baku memesona. Pengaruh menjadi memengaruhi, bukan mempengaruhi. Terap menjadi menerapkan, bukan menterapkan. Cukup satu uji bunyi untuk langsung mencoret opsi pengecoh di kalimat soal.",
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "K-T-S-P + Vokal Wajib Luluh",
+        "left_label": "SALAH",
+        "right_label": "BENAR",
+        "left_text": "mempengaruhi, menterapkan",
+        "right_text": "memengaruhi, menerapkan",
+        "diff_note": "1 konsonan + vokal → luluh"
+      }
+    },
+    {
+      "seg_id": "s04_p1b_klaster",
+      "role": "core",
+      "chapter_label": "Sub-Pola 1/4 • Pengecualian Klaster",
+      "component": "RuleContrastDiff",
+      "sfx": "sfx_swipe",
+      "reveal_anchors": ["hati-hati", "konsonan rangkap", "mengkritik", "mempraktikkan"],
+      "narration_tts": "Hati-hati pada pengecualiannya: bila kata dasar dimulai dua konsonan rangkap atau klaster, huruf depannya tidak boleh luluh. Contohnya kritik menjadi mengkritik, bukan mengeritik. Praktik menjadi mempraktikkan, bukan memraktikkan. Sedangkan satu huruf tetap luluh, seperti kelola menjadi mengelola. Catat baik-baik bahwa mengkaji berarti menelaah ilmu, sedangkan mengaji berarti membaca kitab sehingga keduanya berbeda makna.",
+      "props": {
+        "mode": "mini_matrix",
+        "title": "Luluh vs Klaster Rangkap",
+        "columns": ["Kata Dasar", "Bentuk Salah", "Bentuk Baku"],
+        "rows": [
+          {"label": "pesona (p+e)", "left": "mempesona", "right": "memesona"},
+          {"label": "kritik (k+r)", "left": "mengeritik", "right": "mengkritik", "highlight": true},
+          {"label": "praktik (p+r)", "left": "memraktikkan", "right": "mempraktikkan"},
+          {"label": "kelola (k+e)", "left": "mengkelola", "right": "mengelola"}
+        ]
+      }
+    },
+    {
+      "seg_id": "s04b_p1c_serapan_luluh",
+      "role": "core",
+      "chapter_label": "Sub-Pola 1/4 • Kata Dasar Bertingkat",
+      "component": "RuleContrastDiff",
+      "sfx": "sfx_pop",
+      "reveal_anchors": ["pengecualian kedua", "dua huruf", "mencolok"],
+      "narration_tts": "Perhatikan satu lagi kasus jebakan: kata dasar berawalan huruf c tidak pernah luluh, misalnya mencolok bukan menyolok. Begitu pula bila ada dua imbuhan berurutan seperti memperbarui atau memengaruhi, tetap periksa huruf pertama kata dasar aslinya. Jangan terkecoh bentuk lisan yang sering terdengar di berita atau percakapan harian karena kaidah resmi tetap mengunci aturan bunyi dasar.",
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "Huruf C Tidak Pernah Luluh",
+        "left_label": "SALAH",
+        "right_label": "BENAR",
+        "left_text": "menyolok, mencuci→menyuci",
+        "right_text": "mencolok, mencuci",
+        "diff_note": "Cek huruf awal kata dasar asli"
+      }
+    },
+    {
+      "seg_id": "s05_p2_fonologis",
+      "role": "core",
+      "chapter_label": "Sub-Pola 2/4 • Jebakan Fonologis",
+      "component": "RuleContrastDiff",
+      "sfx": "sfx_swipe",
+      "reveal_anchors": ["empat kata", "hakikat", "risiko", "hierarki"],
+      "narration_tts": "Jebakan kedua adalah bunyi vokal sehari-hari yang mengecoh. Empat kata ini paling sering muncul di soal ejaan. Bentuk bakunya hakikat, bukan hakekat. Risiko memakai huruf i, bukan resiko. Praktik juga memakai huruf i, bukan praktek, meskipun kata turunannya praktikum. Dan hierarki wajib memakai huruf i sebelum e. Di ruang ujian, jangan mengandalkan bunyi lisan karena kebiasaan daerah sering menipu penglihatan.",
+      "props": {
+        "mode": "mini_matrix",
+        "title": "4 Jebakan Fonologis Tersering",
+        "columns": ["Asal Kesalahan", "Tidak Baku", "Bentuk Baku"],
+        "rows": [
+          {"label": "vokal i/e", "left": "hakekat", "right": "hakikat"},
+          {"label": "vokal i/e", "left": "resiko", "right": "risiko", "highlight": true},
+          {"label": "vokal i/e", "left": "praktek", "right": "praktik"},
+          {"label": "urutan vokal", "left": "hirarki", "right": "hierarki"}
+        ]
+      }
+    },
+    {
+      "seg_id": "s05b_p2b_apotek",
+      "role": "core",
+      "chapter_label": "Sub-Pola 2/4 • Kata Sains & Umum",
+      "component": "RuleContrastDiff",
+      "sfx": "sfx_pop",
+      "reveal_anchors": ["pasangan vokal", "apotek", "atlet", "nasihat"],
+      "narration_tts": "Trik praktisnya, pasangkan kata baku dengan kata turunannya yang masih satu keluarga. Apotek sejalan dengan apoteker, bukan apotik. Atlet sejalan dengan atletik, bukan atlit. Nasihat memakai huruf i bukan nasehat, sementara jadwal memakai w bukan jadual. Saat ragu memilih e atau i di soal, panggil kata turunannya dalam pikiran untuk memverifikasi bunyi asli.",
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "Trik Verifikasi Lewat Kata Turunan",
+        "left_label": "TIDAK BAKU",
+        "right_label": "BAKU",
+        "left_text": "apotik, atlit, nasehat",
+        "right_text": "apotek, atlet, nasihat",
+        "diff_note": "apoteker → apotek; atletik → atlet"
+      }
+    },
+    {
+      "seg_id": "s06_p3_serapan",
+      "role": "core",
+      "chapter_label": "Sub-Pola 3/4 • Akhiran Asing",
+      "component": "RuleContrastDiff",
+      "sfx": "sfx_swipe",
+      "reveal_anchors": ["serapan asing", "aktivitas", "analisis", "sistem"],
+      "narration_tts": "Jebakan ketiga menyasar akhiran serapan asing sesuai ejaan yang disempurnakan edisi lima. Kata sifat berakhir f seperti aktif dan efektif, tetapi saat berubah menjadi kata benda dengan akhiran itas, huruf f wajib berubah menjadi v: aktivitas dan efektivitas. Selain itu, serapan sains yang baku adalah analisis, bukan analisa; hipotesis, bukan hipotesa; serta sistem, bukan sistim. Biasakan memeriksa konsistensi akhirannya terlebih dahulu.",
+      "props": {
+        "mode": "mini_matrix",
+        "title": "Serapan Akhiran Asing (EYD V)",
+        "columns": ["Pola Akhiran", "Tidak Baku", "Bentuk Baku"],
+        "rows": [
+          {"label": "-f + -itas", "left": "aktifitas", "right": "aktivitas", "highlight": true},
+          {"label": "-f + -itas", "left": "efektifitas", "right": "efektivitas"},
+          {"label": "-is (sains)", "left": "analisa", "right": "analisis"},
+          {"label": "-is (sains)", "left": "hipotesa", "right": "hipotesis"}
+        ]
+      }
+    },
+    {
+      "seg_id": "s06b_p3b_teknologi",
+      "role": "core",
+      "chapter_label": "Sub-Pola 3/4 • Serapan Ekonomi & Tek",
+      "component": "RuleContrastDiff",
+      "sfx": "sfx_pop",
+      "reveal_anchors": ["bidang ekonomi", "kualitas", "objektif", "metode"],
+      "narration_tts": "Pada wacana ekonomi dan teknologi, perhatikan tiga pola yang kerap disulap menjadi salah eja. Bentuk bakunya kualitas dan kuantitas, bukan kwalitas. Gunakan huruf j pada objektif dan subjek, bukan obyek atau subyek. Lalu untuk kata cara kerja, pakai metode bukan metoda. Cek cepat akhiran dan konsonan ini langsung memangkas banyak pilihan pengecoh.",
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "Serapan Ekonomi & Teknologi",
+        "left_label": "TIDAK BAKU",
+        "right_label": "BAKU",
+        "left_text": "kwalitas, obyek, metoda",
+        "right_text": "kualitas, objek, metode",
+        "diff_note": "Selalu jaga konsistensi EYD V"
+      }
+    },
+    {
+      "seg_id": "s07_p4_mirip",
+      "role": "core",
+      "chapter_label": "Sub-Pola 4/4 • Pasangan Mirip",
+      "component": "RuleContrastDiff",
+      "sfx": "sfx_cross",
+      "reveal_anchors": ["pasangan mirip", "mengubah", "tepercaya", "mengimbau"],
+      "narration_tts": "Jebakan keempat adalah pasangan kata mirip yang kata dasarnya kerap tertukar. Bentuk baku dari ubah adalah mengubah, bukan merubah. Kata merubah tidak ada karena rubah adalah nama hewan. Demikian pula terpercaya itu keliru; yang baku tepercaya karena huruf r dari awalan ter bertemu kata dasar berakhiran r di suku pertama. Begitu juga mengimbau, bukan menghimbau karena kata dasarnya memang imbau.",
+      "props": {
+        "mode": "mini_matrix",
+        "title": "Pasangan Mirip & Kata Dasar Asli",
+        "columns": ["Kata Dasar", "Tidak Baku", "Bentuk Baku"],
+        "rows": [
+          {"label": "ubah (bukan rubah)", "left": "merubah", "right": "mengubah", "highlight": true},
+          {"label": "percaya", "left": "terpercaya", "right": "tepercaya"},
+          {"label": "imbau", "left": "menghimbau", "right": "mengimbau"},
+          {"label": "izin", "left": "ijin", "right": "izin"}
+        ]
+      }
+    },
+    {
+      "seg_id": "s07b_p4b_penunjuk",
+      "role": "core",
+      "chapter_label": "Sub-Pola 4/4 • Lempar ke Tabel Web",
+      "component": "RuleContrastDiff",
+      "sfx": "sfx_swipe",
+      "reveal_anchors": ["pasangan tambahan", "tabel kata baku", "hemat waktu"],
+      "narration_tts": "Cek cepat tambahan: gunakan izin bukan ijin, teknik bukan tehnik, serta sekadar bukan sekedar. Karena jumlah pasangan baku mencapai ratusan, kita tidak perlu membacakannya satu per satu di video ini. Silakan buka tabel kata baku lengkap tepat di bawah pemutar video untuk sesi tinjau cepat sebelum latihan soal agar waktumu tetap hemat dan terarah.",
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "Tambahan Cepat + Arah Companion",
+        "left_label": "SALAH",
+        "right_label": "BENAR",
+        "left_text": "tehnik, sekedar, ijin",
+        "right_text": "teknik, sekadar, izin",
+        "diff_note": "Daftar utuh ada di TABLE_KATA_BAKU"
+      }
+    },
+    {
+      "seg_id": "s08_recap",
+      "role": "recap",
+      "chapter_label": "Rekap 1 Layar",
+      "component": "RuleContrastDiff",
+      "sfx": "sfx_pop",
+      "reveal_anchors": ["ingat empat", "vokal baku", "daftar utuh"],
+      "narration_tts": "Ingat empat saringan utama ini sebelum menentukan jawaban: satu konsonan awal luluh sedangkan klaster rangkap tetap utuh, cek vokal hakikat risiko praktik hierarki, ubah huruf f menjadi v sebelum itas, dan selalu kembalikan kata berimbuhan ke bentuk dasarnya yang asli.",
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "Saringan Utama Sebelum Pilih Opsi",
+        "left_label": "TERKECOH LISAN",
+        "right_label": "UJI KAIDAH",
+        "left_text": "aktifitas merubah resiko",
+        "right_text": "aktivitas mengubah risiko",
+        "diff_note": "Daftar utuh: Tabel Kata Baku"
+      }
+    },
+    {
+      "seg_id": "s09_quiz",
+      "role": "quiz",
+      "chapter_label": "Cek Cepat • 5 Detik",
+      "component": "QuickCheckBar",
+      "reveal_anchors": ["pause", "jawabannya"],
+      "narration_tts": "Cek cepat satu kalimat. Manakah pasangan bentuk baku: mempengaruhi kreatifitas, atau memengaruhi kreativitas? Silakan pause sebentar jika butuh waktu. Lima detik dimulai dari sekarang. Jawabannya: memengaruhi kreativitas. Huruf p pada pengaruh luluh karena langsung diikuti vokal, dan huruf f pada kreatif berubah menjadi v sebelum akhiran itas.",
+      "props": {
+        "kind": "verbal",
+        "countdown_sec": 5.0,
+        "pause_text": "Pause dulu jika butuh waktu",
+        "question": "Baku: \"mempengaruhi kreatifitas\" atau \"memengaruhi kreativitas\"?",
+        "answer": "memengaruhi kreativitas (p luluh, f → v)",
+        "auto_sfx": true
+      }
+    }
+  ]
+}

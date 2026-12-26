@@ -3,7 +3,7 @@
   "sub_format": "V1A",
   "modifiers": [],
   "judul": "Negasi Tricky: Implikasi, De Morgan & Batas",
-  "total_duration_sec": 377.4,
+  "total_duration_sec": 362.6,
   "blocks": [
     {
       "id": "s01_opener", "start_sec": 0.0, "end_sec": 14.8, "component": "DirectOpener",
@@ -13,30 +13,21 @@
         "badge": "JEBAKAN INTUISI",
         "headline": "Membantah Jangan Pakai Kata \"Jika\"",
         "subline": "Bantahan $P \\to Q$ bukan $P \\to \\neg Q$.",
-        "hint": "Fakta nyata: P ∧ ¬Q"
+        "hint": "Fakta nyata: $P \\land \\neg Q$"
       }
     },
     {
-      "id": "s02_anchor", "start_sec": 14.8, "end_sec": 35.2, "component": "LogicArrowVenn",
-      "chapter_label": "Peta 4 Negasi Tricky", "sfx": "sfx_pop", "reveal_steps": [14.8, 21.2, 31.6],
+      "id": "s02_anchor", "start_sec": 14.8, "end_sec": 40.0, "component": "LogicArrowVenn",
+      "chapter_label": "Peta 4 Negasi Tricky", "sfx": "sfx_pop", "reveal_steps": [14.8, 21.2, 30.4, 32.4],
       "props": {
         "mode": "relation",
         "title": "Fokus: Patahkan Tepat 1 Titik",
-        "nodes": [{"label": "1. ¬(P → Q)", "sub": "tanpa kata jika", "tone": "accent"}, {"label": "2. De Morgan", "sub": "dan ↔ atau", "tone": "amber"}, {"label": "3. ¬(P ↔ Q)", "sub": "tidak kompak", "tone": "wrong"}, {"label": "4. Batas", "sub": "≥ ↔ <", "tone": "correct"}]
+        "nodes": [{"label": "$\\neg(P \\to Q)$", "sub": "1. tanpa kata jika", "tone": "accent"}, {"label": "$\\text{dan} \\leftrightarrow \\text{atau}$", "sub": "2. De Morgan", "tone": "amber"}, {"label": "$\\neg(P \\leftrightarrow Q)$", "sub": "3. tidak kompak", "tone": "wrong"}, {"label": "$\\ge \\; \\leftrightarrow \\; <$", "sub": "4. batas angka", "tone": "correct"}]
       }
     },
     {
-      "id": "s03_ch1", "start_sec": 35.2, "end_sec": 42.0, "component": "ChapterHeader",
-      "chapter_label": "Sub-Pola 1/4 • Bantahan Implikasi", "sfx": "sfx_pop", "reveal_steps": [35.2, 38.4],
-      "props": {
-        "pill": "Sub-Pola 1/4 • Implikasi",
-        "title": "Bantahan Aturan Satu Arah",
-        "subtitle": "¬(P → Q) ≡ P ∧ ¬Q"
-      }
-    },
-    {
-      "id": "s04_p1_diff", "start_sec": 42.0, "end_sec": 114.4, "component": "RuleContrastDiff",
-      "chapter_label": "Sub-Pola 1/4 • Bantahan Implikasi", "sfx": "sfx_cross", "reveal_steps": [42.0, 51.6, 53.2, 79.6, 87.6],
+      "id": "s03_p1a_kolesterol", "start_sec": 40.0, "end_sec": 69.6, "component": "RuleContrastDiff",
+      "chapter_label": "Sub-Pola 1/4 • Bantahan Implikasi", "sfx": "sfx_cross", "reveal_steps": [40.0, 49.6, 59.2],
       "props": {
         "mode": "wrong_vs_right",
         "title": "Konsumsi Rutin → Kolesterol Turun",
@@ -44,21 +35,35 @@
         "right_label": "BENAR",
         "left_text": "Jika rutin, kolesterol tidak turun",
         "right_text": "Rutin, tetapi kolesterol tidak turun",
-        "diff_note": "Ganti jika jadi fakta tetapi"
+        "diff_note": "Tetapi / padahal / meskipun $\\equiv \\land$"
       }
     },
     {
-      "id": "s05_ch2", "start_sec": 114.4, "end_sec": 122.0, "component": "ChapterHeader",
-      "chapter_label": "Sub-Pola 2/4 • Hukum De Morgan", "sfx": "sfx_pop", "reveal_steps": [114.4, 117.6],
+      "id": "s04_p1b_nonviolate", "start_sec": 69.6, "end_sec": 98.8, "component": "RuleContrastDiff",
+      "chapter_label": "Sub-Pola 1/4 • Kasus Tak Melanggar", "sfx": "sfx_swipe", "reveal_steps": [69.6, 83.2, 92.0],
       "props": {
-        "pill": "Sub-Pola 2/4 • De Morgan",
-        "title": "Balik Kata Hubung Majemuk",
-        "subtitle": "dan ↔ atau"
+        "mode": "wrong_vs_right",
+        "title": "Cek Mana yang Benar-Benar Melanggar",
+        "left_label": "TAK MELANGGAR",
+        "right_label": "MELANGGAR",
+        "left_text": "$\\neg P \\land \\neg Q$",
+        "right_text": "$P \\land \\neg Q$",
+        "diff_note": "Syarat $P$ wajib benar terjadi"
       }
     },
     {
-      "id": "s06_p2_and", "start_sec": 122.0, "end_sec": 165.6, "component": "RuleContrastDiff",
-      "chapter_label": "Sub-Pola 2/4 • Ingkaran Dan", "sfx": "sfx_swipe", "reveal_steps": [122.0, 136.0, 156.4],
+      "id": "s05_p1c_apabila", "start_sec": 98.8, "end_sec": 127.6, "component": "RuleContrastDiff",
+      "chapter_label": "Sub-Pola 1/4 • Pola Apabila & Kecuali", "sfx": "sfx_swipe", "reveal_steps": [98.8, 102.0, 114.0],
+      "props": {
+        "mode": "mini_matrix",
+        "title": "Implikasi Terbalik: Apabila & Kecuali",
+        "columns": ["Kalimat Asli", "Jebakan Salah", "Bantahan Benar"],
+        "rows": [{"label": "Q apabila P", "left": "$Q \\land \\neg P$", "right": "$P \\land \\neg Q$", "highlight": true}, {"label": "Q kecuali R", "left": "$R \\land Q$", "right": "$\\neg R \\land \\neg Q$"}]
+      }
+    },
+    {
+      "id": "s06_p2a_and", "start_sec": 127.6, "end_sec": 156.4, "component": "RuleContrastDiff",
+      "chapter_label": "Sub-Pola 2/4 • De Morgan (Dan)", "sfx": "sfx_swipe", "reveal_steps": [127.6, 140.0, 141.1, 144.45],
       "props": {
         "mode": "wrong_vs_right",
         "title": "Ingkaran \"Dan\": ¬(P ∧ Q)",
@@ -66,88 +71,100 @@
         "right_label": "BENAR",
         "left_text": "$\\neg P \\land \\neg Q$",
         "right_text": "$\\neg P \\lor \\neg Q$",
-        "diff_note": "Cukup 1 syarat gagal"
+        "diff_note": "Cukup $1$ syarat gagal $\\to$ pakai $\\lor$"
       }
     },
     {
-      "id": "s07_p2_or", "start_sec": 165.6, "end_sec": 204.4, "component": "RuleContrastDiff",
-      "chapter_label": "Sub-Pola 2/4 • Ingkaran Atau", "sfx": "sfx_swipe", "reveal_steps": [165.6, 173.17, 180.8, 188.3],
+      "id": "s07_p2b_or", "start_sec": 156.4, "end_sec": 184.0, "component": "RuleContrastDiff",
+      "chapter_label": "Sub-Pola 2/4 • De Morgan (Atau)", "sfx": "sfx_swipe", "reveal_steps": [156.4, 166.8, 168.8, 174.8],
       "props": {
         "mode": "wrong_vs_right",
         "title": "Ingkaran \"Atau\" + Ganda: ¬(¬P ∨ Q)",
         "left_label": "SALAH",
         "right_label": "BENAR",
-        "left_text": "Tidak denda ∨ tanpa izin",
-        "right_text": "Ada denda ∧ tanpa izin",
-        "diff_note": "¬(¬P) ≡ P; atau jadi dan"
+        "left_text": "$\\neg P \\land \\neg Q$",
+        "right_text": "$P \\land \\neg Q$",
+        "diff_note": "$\\neg(\\neg P) \\equiv P$; $\\lor$ berubah ke $\\land$"
       }
     },
     {
-      "id": "s08_ch3", "start_sec": 204.4, "end_sec": 211.6, "component": "ChapterHeader",
-      "chapter_label": "Sub-Pola 3/4 • Biimplikasi", "sfx": "sfx_pop", "reveal_steps": [204.4, 207.2],
+      "id": "s07b_p2c_batas_dm", "start_sec": 184.0, "end_sec": 204.8, "component": "RuleContrastDiff",
+      "chapter_label": "Sub-Pola 2/4 • Cek Batas De Morgan", "sfx": "sfx_pop", "reveal_steps": [184.0, 187.6, 200.8],
       "props": {
-        "pill": "Sub-Pola 3/4 • Biimplikasi",
-        "title": "Bantahan Syarat Dua Arah",
-        "subtitle": "¬(P ↔ Q)"
+        "mode": "mini_matrix",
+        "title": "Uji Kasus Batas De Morgan",
+        "columns": ["Kondisi Ruang", "Anggapan Salah", "Fakta Logika"],
+        "rows": [{"label": "Sarung tangan ✓, suhu 25°C", "left": "Batal karena 25", "right": "Aman (25 ikut)"}, {"label": "Sarung tangan ✓, suhu 26°C", "left": "Tetap aman", "right": "Batal (1 gagal)", "highlight": true}]
       }
     },
     {
-      "id": "s09_p3_biimp", "start_sec": 211.6, "end_sec": 262.8, "component": "RuleContrastDiff",
-      "chapter_label": "Sub-Pola 3/4 • Tidak Kompak", "sfx": "sfx_cross", "reveal_steps": [211.6, 230.8, 259.2, 259.55],
+      "id": "s08_p3a_gerbang", "start_sec": 204.8, "end_sec": 231.6, "component": "LogicArrowVenn",
+      "chapter_label": "Sub-Pola 3/4 • Biimplikasi", "sfx": "sfx_pop", "reveal_steps": [204.8, 214.4, 220.0, 221.6],
+      "props": {
+        "mode": "relation",
+        "title": "Gerbang Parkir: Kapan Tidak Kompak?",
+        "nodes": [{"label": "$P \\land \\neg Q$", "sub": "terbuka, tanpa tiket", "tone": "wrong"}, {"label": "$\\neg P \\land Q$", "sub": "tertutup, tiket dipindai", "tone": "amber"}],
+        "note": "Bantahan $\\neg(P \\leftrightarrow Q)$ ada 2 jalur"
+      }
+    },
+    {
+      "id": "s09_p3b_jebakan", "start_sec": 231.6, "end_sec": 258.0, "component": "RuleContrastDiff",
+      "chapter_label": "Sub-Pola 3/4 • Jebakan Biimplikasi", "sfx": "sfx_cross", "reveal_steps": [231.6, 242.4, 251.6],
       "props": {
         "mode": "wrong_vs_right",
-        "title": "Bantahan P ↔ Q",
+        "title": "Bantahan Syarat Dua Arah P ↔ Q",
         "left_label": "SETARA (JEBAKAN)",
-        "right_label": "BANTAHAN",
+        "right_label": "BANTAHAN SAH",
         "left_text": "$\\neg P \\leftrightarrow \\neg Q$",
         "right_text": "$(P \\land \\neg Q) \\lor (\\neg P \\land Q)$",
         "diff_note": "Satu terjadi, satunya gagal"
       }
     },
     {
-      "id": "s10_ch4", "start_sec": 262.8, "end_sec": 270.0, "component": "ChapterHeader",
-      "chapter_label": "Sub-Pola 4/4 • Batas Angka", "sfx": "sfx_pop", "reveal_steps": [262.8, 264.0],
-      "props": {
-        "pill": "Sub-Pola 4/4 • Batas Angka",
-        "title": "Pergeseran Tanda Sama Dengan",
-        "subtitle": "Ingkaran ≥ vs >"
-      }
-    },
-    {
-      "id": "s11_p4_matrix", "start_sec": 270.0, "end_sec": 338.0, "component": "RuleContrastDiff",
-      "chapter_label": "Sub-Pola 4/4 • Tabel Batas", "sfx": "sfx_swipe", "reveal_steps": [270.0, 280.4, 290.8, 304.8, 321.6],
+      "id": "s10_p4a_batas75", "start_sec": 258.0, "end_sec": 287.6, "component": "RuleContrastDiff",
+      "chapter_label": "Sub-Pola 4/4 • Batas ≥ vs >", "sfx": "sfx_swipe", "reveal_steps": [258.0, 267.2, 274.8, 283.6],
       "props": {
         "mode": "mini_matrix",
-        "title": "Negasi Batas Angka Tepat",
+        "title": "Uji Titik Batas Tepat 75",
         "columns": ["Pernyataan Awal", "Jebakan Salah", "Ingkaran Benar"],
-        "rows": [{"label": "Minimal 75 (≥ 75)", "left": "≤ 75 (75 dobel)", "right": "< 75 (75 keluar)", "highlight": true}, {"label": "Lebih dari 75 (> 75)", "left": "< 75 (75 hilang)", "right": "≤ 75 (75 masuk)"}, {"label": "Maksimal 25 (≤ 25)", "left": "< 25 (25 hilang)", "right": "> 25 (25 keluar)"}, {"label": "Kurang dari 25 (< 25)", "left": "> 25 (25 hilang)", "right": "≥ 25 (25 masuk)"}]
+        "rows": [{"label": "Minimal 75 (≥ 75)", "left": "$\\le 75$ (75 dobel)", "right": "$< 75$ (75 keluar)", "highlight": true}, {"label": "Lebih dari 75 (> 75)", "left": "$< 75$ (75 hilang)", "right": "$\\le 75$ (75 masuk)"}]
       }
     },
     {
-      "id": "s12_recap", "start_sec": 338.0, "end_sec": 351.6, "component": "RuleContrastDiff",
-      "chapter_label": "Rekap 1 Layar", "sfx": "sfx_pop", "reveal_steps": [338.0, 343.6, 346.4],
+      "id": "s11_p4b_batas25", "start_sec": 287.6, "end_sec": 318.4, "component": "RuleContrastDiff",
+      "chapter_label": "Sub-Pola 4/4 • Batas ≤ vs <", "sfx": "sfx_swipe", "reveal_steps": [287.6, 293.2, 300.8, 307.2],
+      "props": {
+        "mode": "mini_matrix",
+        "title": "Uji Titik Batas Tepat 25",
+        "columns": ["Pernyataan Awal", "Jebakan Salah", "Ingkaran Benar"],
+        "rows": [{"label": "Maksimal 25 (≤ 25)", "left": "$< 25$ (25 hilang)", "right": "$> 25$ (25 keluar)", "highlight": true}, {"label": "Kurang dari 25 (< 25)", "left": "$> 25$ (25 hilang)", "right": "$\\ge 25$ (25 masuk)"}]
+      }
+    },
+    {
+      "id": "s12_recap", "start_sec": 318.4, "end_sec": 334.8, "component": "RuleContrastDiff",
+      "chapter_label": "Rekap 1 Layar", "sfx": "sfx_pop", "reveal_steps": [318.4, 322.8, 326.0, 328.8],
       "props": {
         "mode": "mini_matrix",
         "title": "Rekap 4 Negasi Tricky",
         "columns": ["Bentuk Awal", "Bukan Ini", "Bentuk Tepat"],
-        "rows": [{"label": "P → Q", "left": "P → ¬Q", "right": "P ∧ ¬Q"}, {"label": "P ∧ Q / P ∨ Q", "left": "hubung tetap", "right": "dan ↔ atau"}, {"label": "P ↔ Q", "left": "¬P ↔ ¬Q", "right": "tidak kompak"}, {"label": "≥ 75 / > 75", "left": "≤ 75 / < 75", "right": "< 75 / ≤ 75"}]
+        "rows": [{"label": "P → Q", "left": "$P \\to \\neg Q$", "right": "$P \\land \\neg Q$"}, {"label": "P ∧ Q / P ∨ Q", "left": "hubung tetap", "right": "$\\text{dan} \\leftrightarrow \\text{atau}$"}, {"label": "P ↔ Q", "left": "$\\neg P \\leftrightarrow \\neg Q$", "right": "tidak kompak"}, {"label": "≥ 75 / > 75", "left": "$\\le 75 / < 75$", "right": "$< 75 / \\le 75$"}]
       }
     },
     {
-      "id": "s13_quiz", "start_sec": 351.6, "end_sec": 375.4, "component": "QuickCheckBar",
-      "chapter_label": "Cek Cepat • 5 Detik", "reveal_steps": [351.6, 362.0],
+      "id": "s13_quiz", "start_sec": 334.8, "end_sec": 360.6, "component": "QuickCheckBar",
+      "chapter_label": "Cek Cepat • 5 Detik", "reveal_steps": [334.8, 350.2],
       "props": {
         "kind": "verbal",
         "countdown_sec": 5.0,
         "pause_text": "Pause dulu jika butuh waktu",
-        "question": "Ingkaran: \"Nilai ≥ 75 dan hadir penuh\"?",
-        "answer": "Nilai < 75 atau tidak hadir penuh",
+        "question": "Ingkaran: \"Nilai $\\ge 75$ dan hadir penuh\"?",
+        "answer": "Nilai $< 75$ atau tidak hadir penuh",
         "auto_sfx": true
       }
     },
     {
-      "id": "endcard", "start_sec": 375.4, "end_sec": 377.4, "component": "EndCard",
-      "chapter_label": "", "reveal_steps": [375.4],
+      "id": "endcard", "start_sec": 360.6, "end_sec": 362.6, "component": "EndCard",
+      "chapter_label": "", "reveal_steps": [360.6],
       "props": {
         "domain": "skolace.my.id",
         "tagline": "Belajar singkat, tajam, siap UTBK"

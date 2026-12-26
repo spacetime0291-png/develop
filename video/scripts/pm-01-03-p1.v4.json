@@ -1,0 +1,240 @@
+{
+  "episode_id": "pm-01-03-p1",
+  "subbab_id": "pm-01-03",
+  "subtes": "PM",
+  "sub_format": "V3",
+  "modifiers": ["VISUAL_FIRST"],
+  "source_status": "DRAFT_CANARY",
+  "tier": "TUNTAS",
+  "bobot_subpola": "B2",
+  "jumlah_subpola": 3,
+  "opening_pattern": "TRAP_DUNIA_NYATA",
+  "voice": "Varo",
+  "style_key": "ID_STD",
+  "judul": "Larutan, Skala Luas k² & Bagi Hasil",
+  "companion_sheet": "TABLE_RUMUS_PM_DATA",
+  "segments": [
+    {
+      "seg_id": "s01_opener",
+      "role": "opener",
+      "chapter_label": "Opener • Jebakan Satuan",
+      "component": "DirectOpener",
+      "sfx": "sfx_whoosh",
+      "reveal_anchors": ["jebakan nyata", "luas ruangan", "empat puluh ribu"],
+      "narration_tts": "Ini jebakan nyata yang paling sering menguras skor ujian. Pada denah berskala satu banding dua ratus, panjang memang dikali dua ratus. Tetapi untuk luas ruangan, faktor pengalinya bukan dua ratus, melainkan dua ratus kuadrat yaitu empat puluh ribu kali lipat.",
+      "props": {
+        "mode": "trap_statement",
+        "badge": "TRAP DUNIA NYATA",
+        "headline": "Skala Luas Bukan $k$, Tapi $k^2$",
+        "subline": "Skala $1:200$ → luas dikali $200^2 = 40.000$.",
+        "hint": "Cek selalu pangkat satuannya!"
+      }
+    },
+    {
+      "seg_id": "s02_anchor",
+      "role": "anchor",
+      "chapter_label": "Alur 4 Tahap Soal Cerita",
+      "component": "ThreeStageModel",
+      "sfx": "sfx_pop",
+      "reveal_anchors": ["empat langkah", "saring data", "cek realita"],
+      "narration_tts": "Di soal cerita penalaran matematika, jangan langsung menebak rumus. Biasakan memakai empat langkah ini: saring data kunci dan coret info pengganggu, susun model hubungan yang tepat, hitung secara vertikal rapi, lalu tutup dengan cek realita satuan agar jawaban selalu masuk akal. Kebiasaan ini memangkas salah hitung paling fatal.",
+      "props": {
+        "title": "Alur Baku Pemodelan Cerita",
+        "stages": [
+          {"label": "Saring", "content": "Coret noise"},
+          {"label": "Model", "content": "Besaran tetap"},
+          {"label": "Hitung", "content": "Vertikal rapi"},
+          {"label": "Cek", "content": "Satuan wajar"}
+        ]
+      }
+    },
+    {
+      "seg_id": "s03_p1a_filter",
+      "role": "core",
+      "chapter_label": "Sub-Pola 1/3 • Saring Data Larutan",
+      "component": "DataFilterCard",
+      "sfx": "sfx_swipe",
+      "reveal_anchors": ["larutan garam", "coret", "zat terlarut"],
+      "narration_tts": "Masuk ke sub-pola pertama: pencampuran larutan. Tangki berisi delapan puluh liter larutan garam berkadar lima belas persen akan diencerkan dengan air murni menjadi dua belas persen. Info warna tangki atau suhu ruang hanya pengganggu, jadi langsung coret dari pikiran. Kunci larutan selalu sama: fokus pada jumlah garam murni karena garam tidak ikut bertambah saat air dituangkan.",
+      "props": {
+        "title": "Saring: Pengenceran Larutan",
+        "noise": ["tangki biru", "suhu 27°C"],
+        "key_data": [
+          {"label": "Vol Awal", "value": "80", "unit": "L"},
+          {"label": "Kadar", "value": "15→12", "unit": "%"}
+        ]
+      }
+    },
+    {
+      "seg_id": "s03b_p1_model",
+      "role": "core",
+      "chapter_label": "Sub-Pola 1/3 • Model Larutan",
+      "component": "ThreeStageModel",
+      "sfx": "sfx_pop",
+      "reveal_anchors": ["model cepat", "air murni", "tetap sama"],
+      "narration_tts": "Susun modelnya sebelum menghitung angka apa pun. Karena yang ditambahkan hanya air murni dengan kadar nol persen, massa atau volume garam di kondisi awal wajib sama persis dengan kondisi akhir. Volume total memang membesar dan persentase mengecil, tetapi jumlah zat murninya tidak berubah satu tetes pun. Ini pegangan paling aman agar tidak terjebak menebak rata-rata persen secara sembarangan di soal.",
+      "props": {
+        "title": "Model Tetap: Garam Awal = Akhir",
+        "stages": [
+          {"label": "Awal", "content": "$15\\% \\times 80$"},
+          {"label": "Tambah", "content": "Air $0\\%$"},
+          {"label": "Akhir", "content": "$12\\% \\times V$"}
+        ]
+      }
+    },
+    {
+      "seg_id": "s04_p1b_math",
+      "role": "core",
+      "chapter_label": "Sub-Pola 1/3 • Hitung & Cek Larutan",
+      "component": "StepMathBoard",
+      "sfx": "sfx_swipe",
+      "reveal_anchors": ["garam awal", "volume akhir", "cek realita"],
+      "narration_tts": "Sekarang kita hitung vertikal. Pertama, garam awal sebesar lima belas persen dari delapan puluh liter, tepat dua belas liter. Kedua, karena dua belas liter ini sekarang menjadi dua belas persen dari volume baru, total volume akhir harus seratus liter. Jadi air murni yang ditambahkan seratus dikurang delapan puluh, yaitu dua puluh liter. Cek realita: kadar turun maka volume wadah wajib membesar secara wajar.",
+      "props": {
+        "title": "Hitung Pengenceran",
+        "boundary_badge": "Garam = 12 L",
+        "steps": [
+          {"latex": "G = 15\\% \\times 80 = 12\\text{ L}", "reason": "tetap"},
+          {"latex": "V = 12 / 12\\% = 100\\text{ L}", "reason": "membesar"},
+          {"latex": "\\Delta V = 20\\text{ L}", "reason": "air tambah", "highlight": true}
+        ]
+      }
+    },
+    {
+      "seg_id": "s05_p2a_sketch",
+      "role": "core",
+      "chapter_label": "Sub-Pola 2/3 • Sketsa Denah",
+      "component": "GeoGraphCanvas",
+      "sfx": "sfx_pop",
+      "reveal_anchors": ["sub-pola kedua", "ubah dulu", "empat puluh delapan"],
+      "narration_tts": "Sub-pola kedua: skala denah dan konversi luas. Lihat gambar ruang tamu di denah berskala satu banding dua ratus ini. Satu sentimeter pada gambar mewakili dua meter nyata. Ubah dulu tiap sisi ke meter: panjang empat sentimeter menjadi delapan meter, dan lebar tiga sentimeter menjadi enam meter. Mengalikan kedua sisi memberi empat puluh delapan meter persegi secara instan tanpa pusing nol berderet.",
+      "props": {
+        "preset": "raw_svg",
+        "title": "Denah Skala 1 : 200",
+        "caption": "Sisi nyata: $8 \\times 6 = 48\\text{ m}^2$",
+        "raw_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 380'><rect width='640' height='380' rx='16' fill='#0F172A'/><rect x='95' y='95' width='175' height='135' rx='8' fill='rgba(56,189,248,0.18)' stroke='#38BDF8' stroke-width='4'/><text x='182' y='158' fill='#F8FAFC' font-size='22' font-weight='800' text-anchor='middle'>Denah</text><text x='182' y='188' fill='#38BDF8' font-size='20' font-weight='700' text-anchor='middle'>12 cm²</text><text x='182' y='80' fill='#CBD5E1' font-size='20' font-weight='700' text-anchor='middle'>4 cm</text><text x='62' y='168' fill='#CBD5E1' font-size='20' font-weight='700' text-anchor='middle'>3 cm</text><line x1='288' y1='162' x2='342' y2='162' stroke='#F59E0B' stroke-width='4'/><polygon points='342,152 362,162 342,172' fill='#F59E0B'/><text x='324' y='142' fill='#F59E0B' font-size='18' font-weight='800' text-anchor='middle'>× k²</text><rect x='378' y='75' width='185' height='175' rx='8' fill='rgba(16,185,129,0.18)' stroke='#10B981' stroke-width='4'/><text x='470' y='154' fill='#F8FAFC' font-size='22' font-weight='800' text-anchor='middle'>Nyata</text><text x='470' y='186' fill='#10B981' font-size='22' font-weight='800' text-anchor='middle'>48 m²</text><text x='470' y='60' fill='#10B981' font-size='20' font-weight='700' text-anchor='middle'>8 m</text><text x='592' y='168' fill='#10B981' font-size='20' font-weight='700' text-anchor='middle'>6 m</text><text x='325' y='305' fill='#CBD5E1' font-size='20' font-weight='700' text-anchor='middle'>1 cm → 2 m  |  1 cm² → 4 m²</text></svg>"
+      }
+    },
+    {
+      "seg_id": "s05b_p2_model",
+      "role": "core",
+      "chapter_label": "Sub-Pola 2/3 • Model Skala Luas",
+      "component": "ThreeStageModel",
+      "sfx": "sfx_pop",
+      "reveal_anchors": ["tiga langkah", "satuan meter", "jebakan nol"],
+      "narration_tts": "Gunakan model tiga langkah ini saat menghadapi skala luas maupun peta. Pertama, ketahui faktor skala satu sentimeter berapa meter agar nol tidak menumpuk. Kedua, kuadratkan faktor itu untuk besaran luas. Ketiga, selalu cek apakah satuan akhir yang diminta soal berupa meter persegi atau hektare. Kesalahan konversi satu nol saja bisa membuat hasil melenceng sepuluh kali lipat dari ukuran aslinya di lapangan.",
+      "props": {
+        "title": "Model Konversi Skala Luas",
+        "stages": [
+          {"label": "Panjang", "content": "$1\\text{ cm} = 2\\text{ m}$"},
+          {"label": "Luas", "content": "$1\\text{ cm}^2 = 4\\text{ m}^2$"},
+          {"label": "Hasil", "content": "$12 \\times 4 = 48\\text{ m}^2$"}
+        ]
+      }
+    },
+    {
+      "seg_id": "s06_p2b_math",
+      "role": "core",
+      "chapter_label": "Sub-Pola 2/3 • Rumus k² & Cek",
+      "component": "StepMathBoard",
+      "sfx": "sfx_swipe",
+      "reveal_anchors": ["rumus skala", "sepuluh ribu", "cek realita"],
+      "narration_tts": "Kalau yang diketahui hanya luas denah dua belas sentimeter persegi tanpa ukuran sisi, pakai rumus skala kuadrat. Kalikan dua belas dengan dua ratus kuadrat menjadi empat ratus delapan puluh ribu sentimeter persegi. Ingat, satu meter persegi sama dengan sepuluh ribu sentimeter persegi, sehingga hasilnya tetap empat puluh delapan meter persegi. Cek realita: ruang tamu berukuran delapan kali enam meter sangat wajar untuk rumah tinggal.",
+      "props": {
+        "title": "Konversi Luas $k^2$",
+        "boundary_badge": "1 m² = 10.000 cm²",
+        "steps": [
+          {"latex": "L = 12 \\times 200^2", "reason": "faktor k²"},
+          {"latex": "= 480.000\\text{ cm}^2", "reason": "÷ 10.000"},
+          {"latex": "= 48\\text{ m}^2", "reason": "wajar", "highlight": true}
+        ]
+      }
+    },
+    {
+      "seg_id": "s07_p3a_model",
+      "role": "core",
+      "chapter_label": "Sub-Pola 3/3 • Saring Bagi Hasil",
+      "component": "DataFilterCard",
+      "sfx": "sfx_swipe",
+      "reveal_anchors": ["sub-pola ketiga", "coret", "modal dikali waktu"],
+      "narration_tts": "Sub-pola ketiga: bagi hasil proporsional. Raka menyetor dua puluh juta selama enam bulan, sedangkan Dina menyetor tiga puluh juta selama delapan bulan. Total laba bersih usaha delapan belas juta. Info lokasi toko atau jenis dagangan langsung dicoret. Kesalahan paling umum adalah membagi laba hanya menurut modal tanpa mengalikan lamanya uang mengendap. Rumus adilnya adalah bobot modal dikali waktu.",
+      "props": {
+        "title": "Saring: Bagi Hasil",
+        "noise": ["sewa ruko", "nama toko"],
+        "key_data": [
+          {"label": "Raka", "value": "20×6", "unit": "jt·bln"},
+          {"label": "Dina", "value": "30×8", "unit": "jt·bln"},
+          {"label": "Laba", "value": "18", "unit": "jt"}
+        ]
+      }
+    },
+    {
+      "seg_id": "s07b_p3_stage",
+      "role": "core",
+      "chapter_label": "Sub-Pola 3/3 • Model Bobot Waktu",
+      "component": "ThreeStageModel",
+      "sfx": "sfx_pop",
+      "reveal_anchors": ["mengapa dikali", "setiap bulan", "proporsi adil"],
+      "narration_tts": "Pahami intuisi di balik model modal kali waktu. Uang yang berputar selama delapan bulan bekerja lebih lama daripada uang yang hanya mengendap enam bulan. Maka kontribusi sejati tiap mitra diukur dari satuan juta bulan. Begitu kedua bobot selesai dikalikan, sederhanakan perbandingannya dulu agar angka pembagian laba tetap kecil, bersih, dan bebas salah hitung. Hasil akhirnya harus selalu dijumlahkan kembali untuk verifikasi.",
+      "props": {
+        "title": "Model Adil Kontribusi",
+        "stages": [
+          {"label": "Bobot", "content": "Modal × bulan"},
+          {"label": "Rasio", "content": "$120 : 240 = 1 : 2$"},
+          {"label": "Bagi", "content": "Total 3 bagian"}
+        ]
+      }
+    },
+    {
+      "seg_id": "s08_p3b_math",
+      "role": "core",
+      "chapter_label": "Sub-Pola 3/3 • Hitung & Cek Laba",
+      "component": "StepMathBoard",
+      "sfx": "sfx_swipe",
+      "reveal_anchors": ["rasio sederhana", "raka menerima", "cek realita"],
+      "narration_tts": "Kita susun secara vertikal. Bobot Raka dua puluh kali enam yaitu seratus dua puluh, sedangkan bobot Dina tiga puluh kali delapan yaitu dua ratus empat puluh. Sederhanakan rasionya menjadi satu banding dua, sehingga ada tiga bagian total. Raka menerima satu pertiga dari delapan belas yaitu enam juta, dan Dina menerima dua pertiga yaitu dua belas juta. Cek realita: enam ditambah dua belas pas delapan belas juta.",
+      "props": {
+        "title": "Hitung Laba",
+        "boundary_badge": "Total 18 jt",
+        "steps": [
+          {"latex": "\\text{Raka}=\\frac{1}{3}(18)=6", "reason": "1 bagian"},
+          {"latex": "\\text{Dina}=\\frac{2}{3}(18)=12", "reason": "2 bagian"},
+          {"latex": "6+12=18", "reason": "pas ✓", "highlight": true}
+        ]
+      }
+    },
+    {
+      "seg_id": "s09_recap",
+      "role": "recap",
+      "chapter_label": "Rekap 1 Layar",
+      "component": "ThreeStageModel",
+      "sfx": "sfx_pop",
+      "reveal_anchors": ["tiga jangkar", "skala luas", "bagi hasil"],
+      "narration_tts": "Simpan tiga jangkar cepat ini sebelum latihan. Pada larutan encer, jumlah zat murni tidak berubah meski volume bertambah. Pada skala luas, selalu kuadratkan faktor skala atau ubah ukuran sisi ke meter lebih dulu. Pada bagi hasil usaha, kalikan modal dengan lama waktu sebelum membagi laba, lalu cek jumlah akhirnya agar pas dengan total laba bersih.",
+      "props": {
+        "title": "3 Jangkar Rasio & Proporsi",
+        "stages": [
+          {"label": "Larutan", "content": "Zat tetap"},
+          {"label": "Skala Luas", "content": "Pakai $k^2$"},
+          {"label": "Bagi Hasil", "content": "Modal × waktu"}
+        ]
+      }
+    },
+    {
+      "seg_id": "s10_quiz",
+      "role": "quiz",
+      "chapter_label": "Cek Cepat • 7 Detik",
+      "component": "QuickCheckBar",
+      "reveal_anchors": ["pause", "jawabannya"],
+      "narration_tts": "Cek cepat hitung ringan sebelum selesai. Sebuah lahan digambar berukuran dua sentimeter kali tiga sentimeter pada denah berskala satu banding lima ratus. Berapakah luas sebenarnya dalam meter persegi? Silakan pause sebentar jika butuh coretan kertas. Tujuh detik dimulai sekarang. Jawabannya: seratus lima puluh meter persegi. Karena satu sentimeter mewakili lima meter, sisi nyata menjadi sepuluh meter dan lima belas meter, sehingga luas nyata tepat seratus lima puluh meter persegi.",
+      "props": {
+        "kind": "math",
+        "countdown_sec": 7.0,
+        "pause_text": "Pause dulu untuk menghitung",
+        "question": "Skala $1:500$, denah $2 \\times 3$ cm. Luas nyata ($\\text{m}^2$)?",
+        "answer": "$150\\text{ m}^2$ (sisi nyata $10 \\times 15$ m)",
+        "auto_sfx": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "episode_id": "pk-02-05",
+  "sub_format": "V2B",
+  "modifiers": ["VISUAL_FIRST"],
+  "judul": "Algoritma Diagram Alir (Flowchart)",
+  "total_duration_sec": 329.8,
+  "blocks": [
+    {
+      "id": "s01_opener", "start_sec": 0.0, "end_sec": 14.8, "component": "DirectOpener",
+      "chapter_label": "Opener • Aturan Main", "sfx": "sfx_whoosh", "reveal_steps": [0.0, 3.85, 11.6],
+      "props": {
+        "mode": "rule_corpus",
+        "badge": "LANGSUNG ATURAN MAIN",
+        "headline": "Jangan Hitung Flowchart di Kepala",
+        "subline": "Input $x$ → Cek Syarat → Catat Tabel Trace",
+        "hint": "1 baris tabel = 1 putaran tepat"
+      }
+    },
+    {
+      "id": "s02_anchor", "start_sec": 14.8, "end_sec": 39.6, "component": "LogicArrowVenn",
+      "chapter_label": "Strategi Jangkar Trace", "sfx": "sfx_pop", "reveal_steps": [14.8, 27.2, 28.3],
+      "props": {
+        "mode": "relation",
+        "title": "3 Kunci Anti-Salah Flowchart",
+        "nodes": [{"label": "Kotak", "sub": "proses hitung", "tone": "accent"}, {"label": "Belah Ketupat", "sub": "cabang ya/tidak", "tone": "amber"}, {"label": "Panah Balik", "sub": "loop terbatas", "tone": "correct"}]
+      }
+    },
+    {
+      "id": "s03_p1a_svg", "start_sec": 39.6, "end_sec": 62.0, "component": "GeoGraphCanvas",
+      "chapter_label": "Sub-Pola 1/3 • Percabangan If-Else", "sfx": "sfx_pop", "reveal_steps": [39.6, 46.0, 50.0],
+      "props": {
+        "preset": "raw_svg",
+        "title": "Flowchart Ganjil vs Genap",
+        "caption": "1 input = 1 jalur cabang",
+        "raw_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 380'><rect width='640' height='380' rx='16' fill='#0F172A'/><rect x='255' y='20' width='130' height='46' rx='23' fill='#1E293B' stroke='#38BDF8' stroke-width='3'/><text x='320' y='50' fill='#F8FAFC' font-size='20' font-weight='700' text-anchor='middle'>Input x</text><line x1='320' y1='66' x2='320' y2='96' stroke='#94A3B8' stroke-width='3'/><polygon points='320,96 425,148 320,200 215,148' fill='#1E293B' stroke='#F59E0B' stroke-width='3'/><text x='320' y='155' fill='#F59E0B' font-size='20' font-weight='800' text-anchor='middle'>x genap?</text><line x1='215' y1='148' x2='140' y2='148' stroke='#10B981' stroke-width='3'/><line x1='140' y1='148' x2='140' y2='215' stroke='#10B981' stroke-width='3'/><text x='176' y='138' fill='#10B981' font-size='18' font-weight='700'>YA</text><rect x='55' y='215' width='170' height='56' rx='10' fill='#111827' stroke='#10B981' stroke-width='3'/><text x='140' y='250' fill='#F8FAFC' font-size='20' font-weight='700' text-anchor='middle'>y = x/2 + 3</text><line x1='425' y1='148' x2='500' y2='148' stroke='#F43F5E' stroke-width='3'/><line x1='500' y1='148' x2='500' y2='215' stroke='#F43F5E' stroke-width='3'/><text x='448' y='138' fill='#F43F5E' font-size='18' font-weight='700'>TIDAK</text><rect x='415' y='215' width='170' height='56' rx='10' fill='#111827' stroke='#F43F5E' stroke-width='3'/><text x='500' y='250' fill='#F8FAFC' font-size='20' font-weight='700' text-anchor='middle'>y = 3x + 1</text><line x1='140' y1='271' x2='140' y2='325' stroke='#94A3B8' stroke-width='3'/><line x1='500' y1='271' x2='500' y2='325' stroke='#94A3B8' stroke-width='3'/><line x1='140' y1='325' x2='500' y2='325' stroke='#94A3B8' stroke-width='3'/><rect x='255' y='302' width='130' height='46' rx='23' fill='#1E293B' stroke='#38BDF8' stroke-width='3'/><text x='320' y='332' fill='#F8FAFC' font-size='20' font-weight='700' text-anchor='middle'>Output y</text></svg>"
+      }
+    },
+    {
+      "id": "s04_p1b_trace", "start_sec": 62.0, "end_sec": 88.0, "component": "LiveTraceTable",
+      "chapter_label": "Sub-Pola 1/3 • Uji Dua Input", "sfx": "sfx_swipe", "reveal_steps": [62.0, 66.0, 73.2],
+      "props": {
+        "mode": "trace_grid",
+        "title": "Uji If-Else",
+        "columns": ["x", "Genap?", "Rumus", "y"],
+        "rows": [["6", "YA ✓", "x/2+3", "6"], ["5", "NO ✕", "3x+1", "16"]]
+      }
+    },
+    {
+      "id": "s04b_p1c_trap", "start_sec": 88.0, "end_sec": 113.2, "component": "RuleContrastDiff",
+      "chapter_label": "Sub-Pola 1/3 • Jebakan Urutan Kotak", "sfx": "sfx_cross", "reveal_steps": [88.0, 90.0, 93.2],
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "Patuhi Urutan Panah (x = 5)",
+        "left_label": "URUTAN SALAH",
+        "right_label": "URUTAN BENAR",
+        "left_text": "$(5+3)\\times 2 = 16$",
+        "right_text": "$2(5)+3 = 13$",
+        "diff_note": "Ikuti panah satu per satu"
+      }
+    },
+    {
+      "id": "s05_p2a_loop_rule", "start_sec": 113.2, "end_sec": 140.4, "component": "GeoGraphCanvas",
+      "chapter_label": "Sub-Pola 2/3 • Aturan Looping", "sfx": "sfx_pop", "reveal_steps": [113.2, 121.2, 127.2, 136.8],
+      "props": {
+        "preset": "raw_svg",
+        "title": "Loop: Ulang Selama i ≤ 4",
+        "caption": "Berhenti saat i = 5",
+        "raw_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 380'><rect width='640' height='380' rx='16' fill='#0F172A'/><rect x='200' y='24' width='240' height='46' rx='10' fill='#1E293B' stroke='#38BDF8' stroke-width='3'/><text x='320' y='54' fill='#F8FAFC' font-size='20' font-weight='700' text-anchor='middle'>Mulai: s = 0, i = 1</text><line x1='320' y1='70' x2='320' y2='106' stroke='#94A3B8' stroke-width='3'/><polygon points='320,106 420,152 320,198 220,152' fill='#1E293B' stroke='#F59E0B' stroke-width='3'/><text x='320' y='159' fill='#F59E0B' font-size='21' font-weight='800' text-anchor='middle'>i ≤ 4?</text><line x1='420' y1='152' x2='535' y2='152' stroke='#F43F5E' stroke-width='3'/><text x='460' y='140' fill='#F43F5E' font-size='18' font-weight='700'>TIDAK</text><rect x='475' y='198' width='125' height='50' rx='25' fill='#111827' stroke='#F43F5E' stroke-width='3'/><text x='537' y='230' fill='#F8FAFC' font-size='19' font-weight='700' text-anchor='middle'>Cetak s</text><line x1='535' y1='152' x2='535' y2='198' stroke='#F43F5E' stroke-width='3'/><line x1='320' y1='198' x2='320' y2='238' stroke='#10B981' stroke-width='3'/><text x='338' y='224' fill='#10B981' font-size='18' font-weight='700'>YA</text><rect x='145' y='238' width='350' height='56' rx='10' fill='#111827' stroke='#10B981' stroke-width='3'/><text x='320' y='272' fill='#F8FAFC' font-size='19' font-weight='700' text-anchor='middle'>Ganjil: s+=2i | Genap: s+=i</text><rect x='220' y='314' width='200' height='42' rx='10' fill='#1E293B' stroke='#38BDF8' stroke-width='2.5'/><text x='320' y='342' fill='#38BDF8' font-size='19' font-weight='700' text-anchor='middle'>i = i + 1</text><line x1='320' y1='294' x2='320' y2='314' stroke='#94A3B8' stroke-width='3'/><path d='M220,335 L95,335 L95,152 L220,152' fill='none' stroke='#38BDF8' stroke-width='3' stroke-dasharray='6 5'/></svg>"
+      }
+    },
+    {
+      "id": "s06_p2b_trace_grid", "start_sec": 140.4, "end_sec": 166.8, "component": "LiveTraceTable",
+      "chapter_label": "Sub-Pola 2/3 • Simulasi Live-Trace", "sfx": "sfx_swipe", "reveal_steps": [140.4, 150.0, 153.2, 158.0],
+      "props": {
+        "mode": "trace_grid",
+        "title": "Trace: s=0, ulang i≤4",
+        "columns": ["i", "Ubah", "s", "Next"],
+        "rows": [["1", "+2", "2", "2"], ["2", "+2", "4", "3"], ["3", "+6", "10", "4"], ["4", "+4", "14", "STOP"]]
+      }
+    },
+    {
+      "id": "s06b_p2c_stop", "start_sec": 166.8, "end_sec": 192.4, "component": "RuleContrastDiff",
+      "chapter_label": "Sub-Pola 2/3 • Jebakan Off-by-One", "sfx": "sfx_cross", "reveal_steps": [166.8, 173.6, 178.4],
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "Beda Tanda i ≤ 4 vs i < 4",
+        "left_label": "SALAH BACA",
+        "right_label": "TEPAT",
+        "left_text": "$i \\le 4$ berhenti di 3",
+        "right_text": "$i \\le 4$ ikut hitung 4",
+        "diff_note": "Cek tanda = sebelum putaran akhir"
+      }
+    },
+    {
+      "id": "s07_p3a_backtrack", "start_sec": 192.4, "end_sec": 220.4, "component": "StepMathBoard",
+      "chapter_label": "Sub-Pola 3/3 • Backtracking", "sfx": "sfx_swipe", "reveal_steps": [192.4, 210.4, 214.4],
+      "props": {
+        "title": "Backtracking: y = 10",
+        "boundary_badge": "Cek syarat!",
+        "steps": [{"latex": "2x-4=10 \\implies x=7", "reason": "x≥5 ✓", "highlight": true}, {"latex": "x+6=10 \\implies x=4", "reason": "x<5 ✓", "highlight": true}]
+      }
+    },
+    {
+      "id": "s08_p3b_bt_trap", "start_sec": 220.4, "end_sec": 246.4, "component": "RuleContrastDiff",
+      "chapter_label": "Sub-Pola 3/3 • Jebakan Backtracking", "sfx": "sfx_cross", "reveal_steps": [220.4, 224.0, 241.6],
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "Uji Balik Saat Output y = 4",
+        "left_label": "GAGAL SYARAT",
+        "right_label": "LOLOS SYARAT",
+        "left_text": "$x = 4$ ($x \\ge 5$)",
+        "right_text": "$x = -2$ ($x < 5$)",
+        "diff_note": "4 < 5 → gugur!"
+      }
+    },
+    {
+      "id": "s08b_p3c_summary", "start_sec": 246.4, "end_sec": 273.2, "component": "LogicArrowVenn",
+      "chapter_label": "Sub-Pola 3/3 • 3 Langkah Mundur", "sfx": "sfx_pop", "reveal_steps": [246.4, 252.0, 264.0],
+      "props": {
+        "mode": "relation",
+        "title": "3 Langkah Aman Backtracking",
+        "nodes": [{"label": "Balik", "sub": "semua cabang", "tone": "accent"}, {"label": "Kumpul", "sub": "semua kandidat", "tone": "amber"}, {"label": "Saring", "sub": "uji syarat", "tone": "correct"}]
+      }
+    },
+    {
+      "id": "s09_recap", "start_sec": 273.2, "end_sec": 294.4, "component": "LogicArrowVenn",
+      "chapter_label": "Rekap 1 Layar", "sfx": "sfx_pop", "reveal_steps": [273.2, 284.4],
+      "props": {
+        "mode": "relation",
+        "title": "Rekap 3 Pola Flowchart",
+        "nodes": [{"label": "If-Else", "sub": "1 input = 1 jalur", "tone": "accent"}, {"label": "Looping", "sub": "cek syarat stop", "tone": "amber"}, {"label": "Backtrack", "sub": "uji balik syarat", "tone": "correct"}]
+      }
+    },
+    {
+      "id": "s10_quiz", "start_sec": 294.4, "end_sec": 327.8, "component": "QuickCheckBar",
+      "chapter_label": "Cek Cepat • 7 Detik", "reveal_steps": [294.4, 316.6],
+      "props": {
+        "kind": "math",
+        "countdown_sec": 7.0,
+        "pause_text": "Pause dulu untuk menghitung",
+        "question": "Input x → +4 → ×2 → Output 12. Nilai x?",
+        "answer": "$x = 2$ (12÷2 = 6, lalu 6−4 = 2)",
+        "auto_sfx": true
+      }
+    },
+    {
+      "id": "endcard", "start_sec": 327.8, "end_sec": 329.8, "component": "EndCard",
+      "chapter_label": "", "reveal_steps": [327.8],
+      "props": {
+        "domain": "skolace.my.id",
+        "tagline": "Belajar singkat, tajam, siap UTBK"
+      }
+    }
+  ]
+}

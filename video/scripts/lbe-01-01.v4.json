@@ -1,0 +1,294 @@
+{
+  "episode_id": "lbe-01-01",
+  "subbab_id": "lbe-01-01",
+  "subtes": "LBE",
+  "sub_format": "V4A",
+  "modifiers": ["BILINGUAL_EN"],
+  "source_status": "DRAFT_CANARY",
+  "tier": "TUNTAS",
+  "bobot_subpola": "B2",
+  "jumlah_subpola": 4,
+  "opening_pattern": "QUESTION_FIRST",
+  "voice": "Sulafat",
+  "style_key": "LBE_BILINGUAL",
+  "judul": "Main Idea, Best Title & Summary (LBE)",
+  "companion_sheet": "NONE",
+  "segments": [
+    {
+      "seg_id": "s01_opener",
+      "role": "opener",
+      "chapter_label": "Opener • Question-First",
+      "component": "DirectOpener",
+      "sfx": "sfx_whoosh",
+      "reveal_anchors": ["baca soal", "kalimat pertama", "terlalu ekstrem"],
+      "narration_tts": "Saat melihat pertanyaan primary topic atau best title, jangan langsung membaca seluruh teks dari awal. Baca soal dulu, lalu scan kalimat pertama tiap paragraf. Hampir semua jawaban salah hanya jatuh ke dua jebakan utama: terlalu sempit atau terlalu ekstrem.",
+      "props": {
+        "mode": "question_first",
+        "badge": "QUESTION-FIRST • LBE",
+        "headline": "What is the primary topic?",
+        "subline": "Scan kalimat pembuka tiap paragraf dulu.",
+        "hint": "Hindari: too broad, too narrow, extreme"
+      }
+    },
+    {
+      "seg_id": "s02_anchor",
+      "role": "anchor",
+      "chapter_label": "3 Kriteria Uji Cakupan",
+      "component": "LogicArrowVenn",
+      "sfx": "sfx_pop",
+      "reveal_anchors": ["tiga saringan", "memayungi", "luar teks"],
+      "narration_tts": "Episode ini menggabungkan dua skill yang cara kerjanya sama persis: main idea dan summary atau consensus thread. Pakai tiga saringan cepat setiap kali mengecek opsi jawaban: apakah opsi memayungi semua paragraf, apakah nadanya tidak dilebih-lebihkan, dan apakah bebas dari klaim baru di luar teks. Tiga saringan ini langsung memangkas sebagian besar pengecoh.",
+      "props": {
+        "mode": "relation",
+        "title": "3 Filter Wajib Main Idea",
+        "nodes": [
+          {"label": "Scope", "sub": "pas semua paragraf", "tone": "accent"},
+          {"label": "Tone", "sub": "tanpa kata ekstrem", "tone": "amber"},
+          {"label": "Grounded", "sub": "tidak keluar teks", "tone": "correct"}
+        ]
+      }
+    },
+    {
+      "seg_id": "s03_p1a_topic",
+      "role": "core",
+      "chapter_label": "Sub-Pola 1/4 • Primary Topic",
+      "component": "XRaySnippetBox",
+      "sfx": "sfx_swipe",
+      "reveal_anchors": ["kalimat kunci", "manfaat sekaligus", "terlalu umum"],
+      "narration_tts": "Sub-pola pertama: primary topic seluruh wacana. Lihat kalimat kunci biru di layar: rooftop gardens cut heat, yet costs slow adoption. Artinya teks membahas manfaat sekaligus hambatan atap hijau kota. Jangan terjebak opsi yang hanya menyebut biaya, karena itu too narrow. Jangan pula pilih pertanian global, karena too broad. Selalu cari titik tengah yang pas dengan seluruh isi teks.",
+      "props": {
+        "title": "Primary Topic",
+        "lang": "EN",
+        "snippet": "Rooftop gardens cut heat, yet costs slow adoption.",
+        "highlight": "yet costs slow",
+        "gloss": "yet = dua sisi",
+        "distractors": [
+          {"label": "NARROW", "text": "Setup costs", "reason": "1 detail"},
+          {"label": "BROAD", "text": "Global farms", "reason": "umum"}
+        ]
+      }
+    },
+    {
+      "seg_id": "s04_p1b_detail",
+      "role": "core",
+      "chapter_label": "Sub-Pola 1/4 • Detail Trap",
+      "component": "RuleContrastDiff",
+      "sfx": "sfx_cross",
+      "reveal_anchors": ["detail trap", "angka spesifik", "awal hingga akhir"],
+      "narration_tts": "Perhatikan pola detail trap yang sering muncul. Jika opsi jawaban menyalin angka spesifik atau nama satu kota yang hanya muncul sekali di paragraf dua, langsung curigai. Topik utama harus merangkum pola besar dari awal hingga akhir teks, bukan menyoroti satu contoh kecil. Biasakan cek apakah paragraf pertama dan terakhir mendukung opsi itu.",
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "Detail Trap vs Primary Topic",
+        "left_label": "DETAIL TRAP",
+        "right_label": "PRIMARY TOPIC",
+        "left_text": "15% savings in Tokyo",
+        "right_text": "Pros and limits of rooftop gardens",
+        "diff_note": "Payungi awal sampai akhir"
+      }
+    },
+    {
+      "seg_id": "s04b_p1c_question",
+      "role": "core",
+      "chapter_label": "Sub-Pola 1/4 • Central Question",
+      "component": "RuleContrastDiff",
+      "sfx": "sfx_pop",
+      "reveal_anchors": ["variasi soal", "pertanyaan riset", "netral"],
+      "narration_tts": "Varian lain yang masih satu rumpun adalah central question answered by the text. Cara membedahnya persis sama: ubah primary topic menjadi kalimat tanya terbuka. Bila teks membahas manfaat dan kendala atap hijau, pertanyaannya adalah mengapa adopsi atap hijau masih terbatas meski bermanfaat, bukan sekadar berapa harga satu meter pot tanaman di toko. Selalu utamakan cakupan yang utuh.",
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "Central Question Wacana",
+        "left_label": "TERLALU SEMPIT",
+        "right_label": "TEPAT",
+        "left_text": "How much is one planter?",
+        "right_text": "Why is adoption still slow?",
+        "diff_note": "Selalu mencakup tesis utama"
+      }
+    },
+    {
+      "seg_id": "s05_p2_para",
+      "role": "core",
+      "chapter_label": "Sub-Pola 2/4 • Paragraph Main Idea",
+      "component": "XRaySnippetBox",
+      "sfx": "sfx_swipe",
+      "reveal_anchors": ["sub-pola kedua", "kontras", "jebakan klasik"],
+      "narration_tts": "Sub-pola kedua: main idea satu paragraf khusus. Cari sinyal kontras seperti however, nevertheless, atau consequently. Pada contoh ini, kalimat awal tampak memuji plastik daur ulang, tetapi kalimat sesudah however membalik arah ke masalah kontaminasi makanan. Di sinilah inti paragraf sebenarnya berada. Opsi yang hanya menyalin pujian awal tanpa menyebut kontaminasi adalah jebakan klasik yang wajib langsung dicoret.",
+      "props": {
+        "title": "Sinyal Kontras",
+        "lang": "EN",
+        "snippet": "Recycling sounds ideal. However, food waste ruins batches.",
+        "highlight": "However, food waste",
+        "gloss": "balik arah",
+        "distractors": [
+          {"label": "TRAP", "text": "Ideal plastic", "reason": "parsial"},
+          {"label": "EXTREME", "text": "Never works", "reason": "mutlak"}
+        ]
+      }
+    },
+    {
+      "seg_id": "s05b_p2_pivot",
+      "role": "core",
+      "chapter_label": "Sub-Pola 2/4 • Kata Penanda Arah",
+      "component": "RuleContrastDiff",
+      "sfx": "sfx_pop",
+      "reveal_anchors": ["tiga kata", "sebelum kontras", "sesudah kontras"],
+      "narration_tts": "Biasakan melingkari kata penanda arah sebelum memilih opsi paragraf. Kata however, yet, dan although menandakan ide inti biasanya terletak di klausa yang membawa pembalikan. Sementara therefore dan thus menandakan kesimpulan akhir penulis. Trik cepat sepuluh detik ini sering menyelamatkan kita dari kalimat umpan yang sengaja diletakkan di baris pertama paragraf.",
+      "props": {
+        "mode": "before_after",
+        "title": "Fokus Saat Ada Transisi Kontras",
+        "left_label": "UMPAN AWAL",
+        "right_label": "INTI PARAGRAF",
+        "left_text": "Kalimat sebelum however",
+        "right_text": "Kalimat sesudah however",
+        "diff_note": "Therefore / thus → cek simpulan"
+      }
+    },
+    {
+      "seg_id": "s06_p3a_title",
+      "role": "core",
+      "chapter_label": "Sub-Pola 3/4 • Best Title",
+      "component": "XRaySnippetBox",
+      "sfx": "sfx_swipe",
+      "reveal_anchors": ["sub-pola ketiga", "judul terbaik", "kata ekstrem"],
+      "narration_tts": "Sub-pola ketiga: memilih best title. Judul terbaik harus akurat seperti label buku: tidak terlalu luas, tidak terlalu sempit, dan tidak menghakimi secara ekstrem. Waspadai kata always, never, only, atau completely. Pada teks kebijakan tidur sekolah yang baru diuji pada dua kelas, judul dengan kata completely langsung salah mutlak.",
+      "props": {
+        "title": "Best Title",
+        "lang": "EN",
+        "snippet": "Later start times modestly raised pilot attendance.",
+        "highlight": "modestly raised",
+        "gloss": "sedikit naik",
+        "distractors": [
+          {"label": "EXTREME", "text": "Always cures sleep", "reason": "mutlak"},
+          {"label": "OUT", "text": "Teacher pay hike", "reason": "asing"}
+        ]
+      }
+    },
+    {
+      "seg_id": "s07_p3b_title_pick",
+      "role": "core",
+      "chapter_label": "Sub-Pola 3/4 • Uji Judul Tepat",
+      "component": "RuleContrastDiff",
+      "sfx": "sfx_pop",
+      "reveal_anchors": ["bandingkan dua", "judul kiri", "judul kanan", "nada netral"],
+      "narration_tts": "Bandingkan dua judul di layar ini. Judul kiri menuntut solusi mutlak bagi semua siswa. Sedangkan judul kanan memakai kata early dan hasil terbatas, tepat sesuai dengan frasa modestly raised dan dua kelas uji coba. Dalam soal literasi bahasa Inggris, judul yang paling tepat selalu menjaga nada netral dan selaras dengan batas bukti penulis.",
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "Pilih Judul Selaras Bukti",
+        "left_label": "OVERCLAIM",
+        "right_label": "BEST TITLE",
+        "left_text": "Final Cure for Teen Fatigue",
+        "right_text": "Early Effects of Later Starts",
+        "diff_note": "Cocokkan kata hedging teks"
+      }
+    },
+    {
+      "seg_id": "s07b_p3c_hedging",
+      "role": "core",
+      "chapter_label": "Sub-Pola 3/4 • Radar Kata Ekstrem",
+      "component": "RuleContrastDiff",
+      "sfx": "sfx_cross",
+      "reveal_anchors": ["daftar kata", "curigai", "hedging"],
+      "narration_tts": "Simpan daftar kata alarm ini di kepala saat membaca opsi judul maupun simpulan. Curigai opsi yang mengandung always, never, all, completely, atau must apabila teks aslinya hanya memakai kata hedging seperti may, slightly, suggests, atau in pilot studies. Satu kata ekstrem saja sudah cukup untuk menggugurkan seluruh opsi jawaban meskipun sisa kalimatnya terdengar sangat akurat dan meyakinkan di mata pembaca.",
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "Kata Ekstrem vs Hedging Bukti",
+        "left_label": "ALARM EKSTREM",
+        "right_label": "HEDGING AMAN",
+        "left_text": "always, never, completely",
+        "right_text": "may, slightly, early",
+        "diff_note": "1 kata ekstrem menggugurkan opsi"
+      }
+    },
+    {
+      "seg_id": "s08_p4a_summary",
+      "role": "core",
+      "chapter_label": "Sub-Pola 4/4 • Summary & Consensus",
+      "component": "XRaySnippetBox",
+      "sfx": "sfx_swipe",
+      "reveal_anchors": ["sub-pola keempat", "forum thread", "titik temu"],
+      "narration_tts": "Sub-pola keempat adalah gabungan materi summary dan consensus forum thread. Bila soal menampilkan beberapa komentar pengguna berbeda, jangan pilih opsi yang hanya mewakili satu komentar paling panjang. Cari titik temu yang disepakati mayoritas peserta diskusi, sambil mencoret opini minor atau spekulasi pribadi yang tidak dibahas peserta lain.",
+      "props": {
+        "title": "Thread Consensus",
+        "lang": "EN",
+        "snippet": "A: Good app. B: Fast, buggy GPS. C: Useful, needs fixes.",
+        "highlight": "needs fixes",
+        "gloss": "titik temu",
+        "distractors": [
+          {"label": "1-SIDED", "text": "Flawless app", "reason": "parsial"},
+          {"label": "OUT", "text": "Cheaper fares", "reason": "asing"}
+        ]
+      }
+    },
+    {
+      "seg_id": "s09_p4b_summary_rule",
+      "role": "core",
+      "chapter_label": "Sub-Pola 4/4 • Format Ringkasan",
+      "component": "RuleContrastDiff",
+      "sfx": "sfx_pop",
+      "reveal_anchors": ["ringkasan tepat", "dua kutub", "gugur"],
+      "narration_tts": "Aturan akhir untuk best summary: buang contoh minor dan sisakan tulang punggung argumen. Jika diskusi berisi pujian sekaligus catatan kekurangan seperti aplikasi tadi, ringkasan wajib memuat kedua kutub itu dalam satu kalimat seimbang. Opsi yang hanya mengulang keluhan atau hanya mengulang pujian otomatis gugur meski kalimatnya persis ada di dalam teks bacaan.",
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "Ringkasan Seimbang vs Sepihak",
+        "left_label": "SEPIHAK",
+        "right_label": "CONSENSUS",
+        "left_text": "Users dislike the app",
+        "right_text": "Useful, but needs fixes",
+        "diff_note": "Rangkum pujian + catatan"
+      }
+    },
+    {
+      "seg_id": "s09b_p4c_speculation",
+      "role": "core",
+      "chapter_label": "Sub-Pola 4/4 • Coret Spekulasi",
+      "component": "RuleContrastDiff",
+      "sfx": "sfx_cross",
+      "reveal_anchors": ["jebakan akhir", "spekulasi", "tulis sendiri"],
+      "narration_tts": "Waspadai pula jebakan ringkasan yang terdengar cerdas padahal menyisipkan spekulasi masa depan. Misalnya kalimat: aplikasi tersebut dipastikan bangkrut bulan depan bila tidak diperbarui. Selama tak ada peserta maupun data yang menyebut kata bangkrut, langsung coret opsi itu. Ringkasan yang benar selalu lebih pendek, netral, dan seratus persen berakar pada isi wacana.",
+      "props": {
+        "mode": "wrong_vs_right",
+        "title": "Tolak Spekulasi di Summary",
+        "left_label": "SPEKULASI",
+        "right_label": "GROUNDED",
+        "left_text": "App will shut down soon",
+        "right_text": "Map fixes are requested",
+        "diff_note": "0 klaim masa depan tak berbukti"
+      }
+    },
+    {
+      "seg_id": "s10_recap",
+      "role": "recap",
+      "chapter_label": "Rekap 1 Layar",
+      "component": "RuleContrastDiff",
+      "sfx": "sfx_pop",
+      "reveal_anchors": ["ringkas", "ekstrem", "mayoritas"],
+      "narration_tts": "Ingat tiga kunci ini sebelum mengerjakan latihan soal literasi bahasa Inggris: selalu baca pertanyaan dulu sebelum membaca paragraf penuh, curigai kata ekstrem seperti always atau never yang sering melampaui bukti, dan untuk forum thread selalu pilih titik temu mayoritas bukan satu komentar paling vokal.",
+      "props": {
+        "mode": "mini_matrix",
+        "title": "Checklist Autopsi Pengecoh LBE",
+        "columns": ["Tipe Soal", "Pengecoh Khas", "Target Benar"],
+        "rows": [
+          {"label": "Primary Topic", "left": "too narrow / detail", "right": "payungi semua paragraf"},
+          {"label": "Paragraph Idea", "left": "abaikan however", "right": "ikuti arah kontras"},
+          {"label": "Best Title", "left": "always / never", "right": "scope & tone pas", "highlight": true},
+          {"label": "Thread Summary", "left": "1 user saja", "right": "titik temu mayoritas"}
+        ]
+      }
+    },
+    {
+      "seg_id": "s11_quiz",
+      "role": "quiz",
+      "chapter_label": "Cek Cepat • 5 Detik",
+      "component": "QuickCheckBar",
+      "reveal_anchors": ["pause", "jawabannya"],
+      "narration_tts": "Cek cepat satu kalimat. Teks menyimpulkan: bike lanes slightly boost shop visits in summer. Manakah judul yang paling tepat: opsi satu, Bike Lanes Double Retail Profit; atau opsi dua, Seasonal Effects of Bike Lanes on Shops? Silakan pause sebentar jika butuh waktu membaca ulang. Lima detik dimulai sekarang. Jawabannya: opsi dua. Opsi satu terlalu ekstrem karena mengubah frasa slightly boost menjadi double profit.",
+      "props": {
+        "kind": "verbal",
+        "countdown_sec": 5.0,
+        "pause_text": "Pause dulu untuk memilih",
+        "question": "\"slightly boost in summer\" → Title?",
+        "answer": "Opsi 2 (Opsi 1 extreme)",
+        "auto_sfx": true
+      }
+    }
+  ]
+}
