@@ -1,264 +1,258 @@
-# RANCANGAN VIDEO SKOLACE v4.1 — Klasifikasi Final, Budget Sub-Pola & Kontrak Remotion
+# RANCANGAN VIDEO SKOLACE v4.1 — Arsitektur Isi, Klasifikasi 7 Sub-Format & Kontrak Remotion
 
-Dokumen ini merupakan **Single Source of Truth (SSOT) isi, klasifikasi, pembagian episode, dan spesifikasi komponen visual** untuk seluruh **99 sub-bab aktif (139 episode)** video pembelajaran SkolAce. Spesifikasi wadah teknis tetap mengacu ke `docs/KONTEKS_VIDEO_FINAL.md` (MP4 `1280x720` 30 fps, H.264 `+faststart`, AAC 96 kbps, 1 template Remotion modular `remotion_web/`, Cloudflare R2, 0 CTA lisan, EndCard `skolace.my.id` 2,0 detik, Dual-Layer HTML di bawah `<video>`).
+Dokumen ini menjadi **fondasi final** untuk klasifikasi materi, anggaran kepadatan (*beat sheet*), pembagian episode 99 sub-bab aktif, dan kontrak komponen `remotion_web/` video SkolAce. Spesifikasi wadah teknis tetap mengacu ke `docs/KONTEKS_VIDEO_FINAL.md` (MP4 `1280×720` `30 fps`, H.264 `+faststart`, AAC `96 kbps`, Cloudflare R2, 0 CTA lisan, EndCard `skolace.my.id` `2,0 detik`, Dual-Layer HTML di bawah `<video>`).
 
----
-
-## 1. Diagnosis & Koreksi 3 Cacat Kritis v4.0
-
-1. **Klasifikasi 4 Format terlalu kasar → Dipecah menjadi 7 Sub-Format + 3 Visual Modifier.**
-   - `V1` lama mencampur *Logika Formal/Sintaksis* dengan *Katalog Hafalan EYD/KBBI* → dipecah ke **`V1A`** dan **`V1B`**.
-   - `V2` lama mencampur *Aljabar/Geometri* dengan *Simulasi Flowchart/Analitik/Bahasa Panda* → dipecah ke **`V2A`** dan **`V2B`**.
-   - `V4` lama mencampur *X-Ray Bacaan* dengan *Matriks Batas Keputusan* (Skala Kepastian, T/F/NG, Fakta-Opini) → dipecah ke **`V4A`** dan **`V4B`**.
-   - `lbi-02-04` (Infografik) dipindahkan ke **`V3`**; `lbe-02-03` (Paraphrasing) & `lbe-02-04` (Reference/Modals/Vocab) dipindahkan ke **`V1A`**.
-2. **Penjelasan rawan terlalu singkat atau muter-muter → Dikunci dengan Beat Sheet & Anggaran Kata per Sub-Pola.**
-   - Durasi video tidak lagi ditentukan secara arbitrer, melainkan **dihitung otomatis dari jumlah sub-pola inti** (`160–240 kata/sub-pola` untuk materi *process/tricky*; `110–150 kata/kontras` untuk filter katalog `V1B`).
-3. **Larangan `total_parts = 3` memaksa bab raksasa jadi sesak → Dihapus & diganti aturan Beban Kognitif.**
-   - **Hard Ceiling 1 Episode:** maks. **3 sub-pola berat** (atau 4 kontras ringan `V1B`) dan maks. **7:00 menit (~1.080 kata)**.
-   - Pemecahan **3 Part (`p1–p3`)** diizinkan khusus untuk **6 sub-bab raksasa** yang secara objektif memiliki **3 model mental independen** (`pk-01-05`, `pk-03-02`, `pk-03-03`, `pk-05-02`, `pk-05-03`, `pm-02-03`), sedangkan katalog datar (`pbm-01-01`, `pbm-01-02`, `ppu-02-02`) justru dipadatkan menjadi **1 Part (80/20)** karena daftar utuhnya sudah berada di Companion Table HTML.
+> **Ringkasan Eksekutif Revisi v4.0 → v4.1:**
+> 1. **Klasifikasi Dipertajam (4 → 7 Sub-Format + 3 Modifier):** Memisahkan topik yang cara kerja otaknya berlawanan (Logika vs Katalog EYD; Aljabar vs Simulasi/Dekoding; Bacaan X-Ray vs Matriks Batas Keputusan) agar *opening*, alur babak, dan komponen visualnya selalu presisi.
+> 2. **Ketajaman Terukur (Rumus Anggaran Kata per Sub-Pola):** Mengunci kuota kata objektif per sub-pola sehingga naskah tidak pernah terpotong menggantung (*under-explained*) ataupun berputar-putar (*fluff*).
+> 3. **Pembagian Episode Berbasis Beban Kognitif (99 Sub-bab → 142 Episode):** Mencabut larangan kaku `total_parts = 3`; mengizinkan pecah-3 khusus untuk **5 sub-bab raksasa PK** ber-3 rumpun mekanika berbeda, sekaligus memangkas pemborosan episode pada katalog hafalan `V1B`.
 
 ---
 
-## 2. Klasifikasi 7 Sub-Format Video + 3 Visual Modifier
+## 1. Landasan Prinsip Instruksional (Anti-Cacat Fatal)
 
-### A. Matriks 7 Sub-Format Inti (Total: 99 Sub-bab | 139 Episode)
+1. **Zero-Gimmick Direct Opening (`0:00–0:15` | 30–45 kata):**
+   - Siswa di `skolace.my.id` sudah memiliki niat belajar. Dilarang membuka video dengan definisi buku paket, cerita dibuat-buat, pertanyaan retoris klise (*"Pernahkah kamu bingung..."*), atau seruan semangat palsu (*"Mari kuasai sekarang!"*).
+   - Setiap Sub-Format memiliki **pola pembuka spesifik** (bagian 2) yang langsung menampilkan masalah/jebakan/pertanyaan nyata dalam 15 detik pertama.
 
-| Kode | Nama Sub-Format | Jumlah | Pola Opening Wajib (`0:00–0:15`, 35–45 kata) | Struktur Alur Inti | Komponen Remotion Utama |
-| :--- | :--- | :---: | :--- | :--- | :--- |
-| **V1A** | **Mekanika Logika & Sintaksis** | 18 sb / 23 ep | `TRAP_INTUITION`: 1 kalimat salah intuisi sehari-hari → langsung tunjuk salah kaprahnya. | 1. Opening → 2. Model Mental/Arah Logika (30 dtk) → 3. Bedah 2–3 Sub-Pola + Syarat Runtuh (`160–240 kata/pola`) → 4. Micro-Check. | `DirectOpener`, `ChapterPill`, `LogicArrowVenn`, `RuleContrastDiff`, `QuickCheckBar` |
-| **V1B** | **Filter Katalog Kaidah (80/20)** | 12 sb / 14 ep | `BROKEN_SENTENCE`: 1 kalimat rusak → langsung lingkari 1–2 salah fatal (**0 definisi teori**). | 1. Opening → 2. Langsung Bedah 3–4 Kontras Fatal *Salah vs Benar* 1 titik ubah (`110–150 kata/kontras`) → 3. Lempar Katalog Utuh ke Tabel Web + Micro-Check. | `DirectOpener`, `ChapterPill`, `RuleContrastDiff`, `QuickCheckBar` *(+ `MOD_COMPANION_BRIDGE`)* |
-| **V2A** | **Aljabar & Geometri Visual** | 24 sb / 43 ep | `BOUNDARY_TRAP`: 1 kesalahan fatal tanda/syarat/sketsa (mis. bagi nol, lupa negatif, salah skala $k^2$). | 1. Opening → 2. Sketsa/Pola Inti Dulu (35 dtk) → 3. Bedah 2–3 Sub-Pola Vertikal (*1 baris = 1 langkah + alasan kausal* + kasus batas) → 4. Micro-Check. | `DirectOpener`, `ChapterPill`, `StepMathBoard`, `GeoGraphCanvas`, `QuickCheckBar` |
-| **V2B** | **Simulasi, Pelacakan & Dekoding** | 4 sb / 5 ep | `RULES_DIRECT`: Langsung tampilkan aturan/sandi/flowchart (**0 intro teori**). | 1. Opening → 2. Eksekusi Simulasi Langkah demi Langkah (*Live Trace / Sejajar Morfem*) → 3. Putaran Jebakan (iterasi/blokir/majemuk) → 4. Micro-Check. | `DirectOpener`, `ChapterPill`, `LiveTraceTable`, `GeoGraphCanvas`, `QuickCheckBar` |
-| **V3** | **Pemodelan Cerita & Data Real-World** | 17 sb / 27 ep | `REALITY_TRAP`: 1 angka/satuan/grafik dunia nyata yang menipu (mis. `3,2 bus`, diskon `50%+20%`, 2 sumbu Y). | 1. Opening → 2. Saring 3–4 Data Kunci (coret *noise*) → 3. Alur 3 Tahap (`Data → Model → Hitung & Cek Realita Satuan`) untuk 2–3 variasi → 4. Micro-Check. | `DirectOpener`, `ChapterPill`, `DataFilterCard`, `ThreeStageModel`, `StepMathBoard`, `GeoGraphCanvas`, `QuickCheckBar` |
-| **V4A** | **X-Ray Wacana & Autopsi Pengecoh** | 20 sb / 22 ep | `QUESTION_FIRST`: Tampilkan **pertanyaan soal dulu** (jangan baca teks dari awal). | 1. Opening → 2. 1 Kriteria Keputusan (30 dtk) → 3. Zoom X-Ray 1–2 Kalimat Bukti + Autopsi 2–3 Pengecoh (*too broad / extreme / out of scope / distorsi*) → 4. Micro-Check. | `DirectOpener`, `ChapterPill`, `XRaySnippetBox`, `DistractorStrikeList`, `QuickCheckBar` |
-| **V4B** | **Matriks Batas Keputusan** | 4 sb / 5 ep | `EDGE_PAIR`: 1 premis singkat + 2 pernyataan mirip yang status kebenarannya beda tipis. | 1. Opening → 2. Tampilkan Matriks Batas Tegas (mis. 5 Skala Kepastian / T-F-NG / Fakta-Opini) → 3. Uji 3 Kasus Batas pada Premis Sama → 4. Micro-Check. | `DirectOpener`, `ChapterPill`, `DecisionBoundaryMatrix`, `XRaySnippetBox`, `QuickCheckBar` |
+2. **Filter *Video-Worthiness* (Video vs Dual-Layer HTML):**
+   - **Tuntas di Video (*High Element Interactivity*):** Logika formal, sintaksis, langkah aljabar/geometri, simulasi alur, pemodelan cerita, dan autopsi pengecoh bacaan wajib dibahas **tuntas beserta alasan kausalnya** (bukan sekadar baca kunci).
+   - **Serahkan ke Tabel Web (*Flat Reference Catalogs*):** Daftar hafalan datar (40+ kata baku, 18+ makna imbuhan, 13 aturan mekanis tanda baca, daftar rumus datar) **dilarang dibacakan satu per satu di video**. Video cukup membedah 3–4 jebakan tersering lalu menunjuk **Companion Table** di bawah `<video>`.
 
-### B. 3 Visual Modifier (Flag Boolean di `scene.json` — Tanpa Menambah Format)
-1. **`MOD_VISUAL_GRAPH`**: Mengaktifkan `GeoGraphCanvas` (Geometri 2D/3D, Grafik Parabola/Garis, Grafik $s\text{-}t / v\text{-}t$, Pie/Scatter/Infografik, Venn 3 himpunan).
-2. **`MOD_BILINGUAL_EN`**: Mengaktifkan mode kutipan Inggris autentik (1–2 kalimat) + *gloss* mikro 1–3 kata kunci di layar; audio tetap bahasa Indonesia natural dengan pelafalan istilah Inggris bersih (`style_key: LBE_BILINGUAL`). Wajib untuk seluruh 8 sub-bab LBE.
-3. **`MOD_COMPANION_BRIDGE`**: Menampilkan *badge* visual `"Tabel / Daftar Lengkap di Bawah Video"` sebelum `EndCard` agar video tidak berubah menjadi pembacaan hafalan datar (wajib untuk seluruh `V1B` & sub-bab berkatalog rumus).
+3. **Rumus Anggaran Kepadatan (*Beat-Sheet Formula* — Anti Singkat & Anti Muter):**
+   Dengan tempo audio TTS alami **145–155 kata/menit** (Varo & Sulafat), setiap episode wajib memenuhi rumus deterministik:
+   - **Kerangka Tetap Non-Inti (~180–255 kata | `1:15–1:40` mnt):**
+     - *Direct Opening* (`0:00–0:15`): `30–45 kata`.
+     - *Peta Mekanika / Model Mental / Aturan Keputusan* (`0:15–0:50`): `60–90 kata` *(khusus `V1B` cukup `20–40 kata`, langsung masuk kontras)*.
+     - *Rekap 1 Layar + Micro-Check* (`45 dtk` akhir): `90–120 kata` + jeda fisik `5 dtk` (verbal) atau `7 dtk` (hitung ringan).
+   - **Kuota Wajib per Sub-Pola Inti:**
+     - **`V1B` (Katalog Kaidah):** `100–145 kata` (~40–55 dtk) per jebakan *(1 kalimat salah → 1 titik ubah → 1 alasan singkat)*.
+     - **`V1A`, `V4A`, `V4B` (Logika, Sintaksis, Wacana, Matriks):** `160–230 kata` (~65–90 dtk) per sub-pola *(aturan/kriteria + 1 contoh/kutipan X-Ray + 1 kontras/autopsi pengecoh)*.
+     - **`V2A`, `V2B`, `V3` (Aljabar, Geometri, Simulasi, Cerita/Data):** `180–260 kata` (~75–105 dtk) per sub-pola *(sketsa/saring data + langkah vertikal + alasan kausal 4–10 kata + 1 kasus batas)*.
+   - **Batas Linter Keras (Auto-FAIL bila dilanggar):**
+     - `OVERLOAD` *(terlalu singkat/sesak)*: `< 140 kata/sub-pola` (non-`V1B`), `< 90 kata/sub-pola` (`V1B`), atau memaksa `> 4 sub-pola berat` dalam 1 video.
+     - `UNDERLOAD` *(muter-muter/padding)*: `> 290 kata/sub-pola` (`V2A/V2B/V3`), `> 260 kata/sub-pola` (`V1A/V4A/V4B`), atau `> 170 kata/sub-pola` (`V1B`).
 
----
+4. **Aturan Pemecahan Episode Berbasis Beban Kognitif (*Segmenting Principle*):**
+   - **1 Episode `RINGKAS` (`3:00–4:30` mnt | `450–680 kata`):** Untuk materi katalog `V1B` (3–4 jebakan inti) atau topik pendek 2–3 sub-pola ringan.
+   - **1 Episode `TUNTAS` (`5:00–7:30` mnt | `720–1.080 kata`):** Untuk sub-bab ber-**1 rumpun model mental** dengan 3–4 sub-pola padat. Wajib ganti *chapter pill* tiap 60–90 detik agar tidak terasa datar.
+   - **Pecah 2 Bagian (`p1` & `p2`, masing-masing `4:30–6:45` mnt | `650–980 kata`):** Untuk sub-bab ber-**2 rumpun model mental berbeda** atau 5–6 sub-pola berat (total **33 sub-bab**).
+   - **Pecah 3 Bagian (`p1`, `p2`, `p3`, masing-masing `4:00–6:00` mnt | `600–880 kata`):** Diizinkan khusus untuk **5 sub-bab raksasa PK** yang secara objektif memiliki **3 rumpun mekanika/visual besar terpisah** (`pk-01-05`, `pk-03-02`, `pk-03-03`, `pk-05-02`, `pk-05-03`).
 
-## 3. Aturan Ketajaman Penyampaian (Beat Sheet & Anti-Muter)
-
-Seluruh naskah audio menggunakan tempo natural **145–155 kata/menit** (~2,5 kata/detik) dengan aturan pembagian kata deterministik:
-
-| Blok Episode | Jatah Kata | Durasi | Aturan Ketat |
-| :--- | :---: | :---: | :--- |
-| **1. Direct Opening** | 35–45 kata | 0:12–0:18 | Wajib ikuti `opening_pattern` sub-formatnya. Dilarang definisi buku paket, pertanyaan retoris (*"Pernahkah kamu..."*), atau seruan klise (*"Mari kuasai!"*). |
-| **2. Model Mental / Aturan Inti** | 60–90 kata *(V1B/V2B: 0–30 kata)* | 0:25–0:35 | Maks. 1 kalimat/kerangka inti. Pada `V1B` dan `V2B`, lewati teori umum dan langsung masuk sub-pola 1. |
-| **3. Inti per Sub-Pola (`N` pola)** | **160–240 kata/pola** *(V1B: 110–150)* | 1:05–1:35/pola | Wajib tepat **3 ketukan mikro**: (a) mekanisme 1–2 kalimat, (b) 1 contoh *clean numbers*/kalimat, (c) 1 titik jebakan/kasus batas. **Dilarang mengulang aturan di pembuka–isi–penutup.** |
-| **4. Micro-Check + EndCard** | 90–110 kata + jeda | 0:45–0:55 | Tepat 1 soal biner/1-langkah + aba-aba *"Pause dulu kalau butuh waktu"* + bar hitung mundur **5 dtk** (verbal) atau **7 dtk** (hitung ringan) + `EndCard` `skolace.my.id` **2,0 dtk** (0 CTA lisan). |
-
-### Tier Durasi Otomatis (Berdasarkan Jumlah Sub-Pola)
-* **RINGKAS (`3:30–4:30` mnt | ~520–680 kata):** 2 sub-pola *process*, atau 3 kontras katalog `V1B`.
-* **TUNTAS (`4:45–6:00` mnt | ~700–920 kata):** 3 sub-pola *process*, atau 4 kontras katalog `V1B`.
-* **TUNTAS-PADAT (`6:00–7:00` mnt | ~900–1.080 kata):** 4 sub-pola ringan yang masih 1 model mental tunggal.
-* **Aturan Pecah Episode (`total_parts`):**
-  * **`1 Part` (65 sub-bab):** 1 model mental dengan ≤3 sub-pola berat (atau katalog `V1B` 80/20).
-  * **`2 Part` (28 sub-bab):** 2 model mental berbeda atau 4–6 sub-pola berat yang melampaui batas ~1.080 kata / 7:00 menit.
-  * **`3 Part` (6 sub-bab):** Khusus bab raksasa yang memuat **3 rumpun mekanika independen** (`pk-01-05`, `pk-03-02`, `pk-03-03`, `pk-05-02`, `pk-05-03`, `pm-02-03`).
+5. **Sinkronisasi Kurikulum & *Text-First Rule*:**
+   - 100% sinkron ke **99 sub-bab aktif** di `docs/KONTEKS_FINAL.md` (106 sub-bab − 7 pasang penggabungan + 6 tambalan terarah).
+   - Naskah video suatu sub-bab hanya ditulis **setelah** file teks `content/{subtes}/{kode}.json` minimal berstatus `cek_hp` / `final`, agar cakupan sub-pola 100% identik dan bebas kerja dua kali.
 
 ---
 
-## 4. Peta Produksi Lengkap — 99 Sub-Bab Aktif → 139 Episode
+## 2. Klasifikasi Final: 7 Sub-Format Video + 3 Modifier
 
-### Ringkasan Distribusi Lintas Subtes
+Alih-alih menambah format tanpa batas, arsitektur dikunci pada **tepat 7 Sub-Format** (tata letak alur mengajar) ditambah **3 *Composable Modifiers*** yang dapat dipasang pada sub-format mana pun:
+- **`+VISUAL_FIRST`**: Diagram/grafik/sketsa berlabel **wajib tampil lebih dulu** sebelum baris hitung/penjelasan pertama (geometri 2D/3D, Venn, grafik fungsi/data, flowchart).
+- **`+BILINGUAL`**: Layar menampilkan 1–2 kalimat Inggris autentik + *chip* arti mikro 1–3 kata kunci bila perlu; audio berbahasa Indonesia natural dengan pelafalan istilah Inggris bersih (`style_key: LBE_BILINGUAL`).
+- **`+TABEL_WEB`**: Wajib menampilkan 1 kartu penunjuk singkat (*"Daftar lengkap tersedia di Tabel bawah video"*) pada akhir segmen isi tanpa membacakan katalog panjang.
 
-| Subtes | Sub-Bab Aktif | 1 Part | 2 Part | 3 Part | Total Episode | Voice / Style |
-| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **PU** | 15 | 8 | 7 | 0 | **22** | Varo / `ID_STD` |
-| **PPU** | 14 *(2 gabung)* | 12 | 2 | 0 | **16** | Sulafat / `ID_STD` |
-| **PBM** | 14 | 12 | 2 | 0 | **16** | Sulafat / `ID_STD` |
-| **PK** | 22 | 8 | 9 | 5 | **41** | Varo / `ID_STD` |
-| **LIP (LBI)** | 11 *(1 gabung)* | 11 | 0 | 0 | **11** | Sulafat / `ID_STD` |
-| **LBE** | 8 *(4 gabung)* | 7 | 1 | 0 | **9** | Sulafat / `LBE_BILINGUAL` |
-| **PM** | 15 | 7 | 7 | 1 | **24** | Varo / `ID_STD` |
-| **TOTAL** | **99** | **65** | **28** | **6** | **139** | — |
+| Sub-Format | Jumlah (Sub-bab / Ep) | Karakter Kognitif | Pola Opening Wajib (`0:00–0:15`) | Struktur Alur Babak | Komponen Remotion Inti |
+| :--- | :---: | :--- | :--- | :--- | :--- |
+| **V1A — Mekanika Logika & Sintaksis** | 18 / 23 | Aturan berarah/struktural (*high element interactivity*) | **A1 — Kasus Salah Intuisi:** 1 kalimat jebakan → tunjuk salah kaprah intuisinya. | 1. Direct Trap (15 dtk) → 2. Peta Arah/Struktur 1 Layar (35 dtk) → 3. Bedah 2–4 Sub-Pola: aturan + *Pasangan Minimal* (1 titik ubah) + *batas gagal* → 4. Rekap + Micro-Check (5 dtk). | `DirectOpener`, `ChapterPill`, `LogicArrowVenn`, `RuleContrastDiff`, `QuickCheckBar` |
+| **V1B — Filter Katalog Kaidah** | 12 / 13 | Daftar kaidah datar EYD V/KBBI VI/morfologi | **A2 — Bedah 1 Kalimat Rusak:** Sorot 1–2 kesalahan fatal di kalimat pendek, 0 definisi teori. | 1. Kalimat Rusak (15 dtk) → 2. Langsung Bedah 3–4 Jebakan Pembeda Tersering (*Salah ✕ → Benar ✓*, 1 titik ubah) → 3. Jembatan ke Tabel Web + Micro-Check (5 dtk). | `DirectOpener`, `ChapterPill`, `RuleContrastDiff`, `QuickCheckBar` |
+| **V2A — Langkah Visual, Aljabar & Geometri** | 25 / 46 | Pemecahan masalah prosedural & spasial | **A3 — Jebakan Syarat/Tanda:** Tampilkan 1 langkah salah fatal (bagi nol, lupa syarat $a>0$, salah tinggi) → bongkar alasannya. | 1. Trap Syarat (15 dtk) → 2. Sketsa/Peta Rumus Inti (`+VISUAL_FIRST` dulu) (35 dtk) → 3. Bedah 2–4 Sub-Pola Vertikal (*1 baris = 1 langkah* + alasan kausal 4–10 kata + 1 kasus batas) → 4. Micro-Check (7 dtk). | `DirectOpener`, `ChapterPill`, `GeoGraphCanvas`, `StepMathBoard`, `QuickCheckBar` |
+| **V2B — Simulasi Alur & Dekoding Sandi** | 3 / 4 | Penelusuran iterasi, syarat posisi, dekoding korpus | **B1 — Aturan/Korpus Langsung:** Tampilkan diagram alir / syarat / korpus + target output, 0 intro teori. | 1. Aturan/Korpus (15 dtk) → 2. Eksekusi Bertahap sel-per-sel / penjajaran morfem (`LiveTraceTable`) → 3. 1 Putaran Jebakan (*looping / backtracking / negasi terbalik*) → 4. Micro-Check (7 dtk). | `DirectOpener`, `ChapterPill`, `GeoGraphCanvas`, `LiveTraceTable`, `QuickCheckBar` |
+| **V3 — Pemodelan Cerita & Data** | 17 / 27 | Transfer dunia nyata (*Formulate → Employ → Interpret*) | **A4 — Jebakan Realita/Satuan:** Tampilkan jebakan angka nyata (skala luas $k^2$, hasil `3,2 bus`, sumbu Y ganda). | 1. Real-World Trap (15 dtk) → 2. Saring 3–4 Data Kunci (`DataFilterCard`, coret *noise*) → 3. Alur 3 Tahap (`ThreeStageModel`: Data → Model → Hitung Vertikal & Cek Realita Satuan) untuk 2–3 sub-pola → 4. Micro-Check (7 dtk). | `DirectOpener`, `ChapterPill`, `DataFilterCard`, `ThreeStageModel`, `GeoGraphCanvas`, `StepMathBoard`, `QuickCheckBar` |
+| **V4A — X-Ray Bacaan & Autopsi Pengecoh** | 23 / 28 | Pemahaman wacana & eliminasi opsi | **B2 — Question-First:** Tampilkan 1 pertanyaan UTBK + kriteria penentunya duluan (jangan baca teks dari awal). | 1. Question-First (15 dtk) → 2. Aturan Keputusan 1 Layar + Peta Relasi Mikro (30 dtk) → 3. Zoom X-Ray 1–2 Kalimat Bukti (≤25 kata) + Autopsi 2–3 Pengecoh (`DistractorStrikeList`) → 4. Micro-Check (5 dtk). | `DirectOpener`, `ChapterPill`, `XRaySnippetBox`, `DistractorStrikeList`, `QuickCheckBar` |
+| **V4B — Matriks Batas Keputusan** | 1 / 1 | Klasifikasi batas status pada 1 premis sama | **A5 — 1 Premis, 2 Pernyataan Mirip:** Tunjukkan kenapa 2 kalimat yang terasa sama-sama salah punya status berbeda. | 1. 1 Premis 2 Jebakan (15 dtk) → 2. Matriks Batas Keputusan 1 Layar (`DecisionMatrixBoard`) → 3. Uji 4–5 Kasus Batas berdampingan pada premis/grafik sama → 4. Micro-Check (5 dtk). | `DirectOpener`, `ChapterPill`, `DecisionMatrixBoard`, `GeoGraphCanvas`, `QuickCheckBar` |
 
-### 4.1 Penalaran Umum (PU — 15 Sub-bab → 22 Episode)
-
-| Kode | Topik & Pemecahan Part | Format | Modifier | Jml Sub-Pola | Rincian Sub-Pola Inti | Tier / Durasi |
-| :--- | :--- | :---: | :---: | :---: | :--- | :---: |
-| `pu-01-01` | Generalisasi | `V4A` | — | 3 | Sampel→populasi; tren kualitatif & kuantor sebagian/semua; *hasty generalization* | TUNTAS (~5:00) |
-| `pu-01-02` | Analogi | `V4A` | — | 3 | Analogi mekanisme fungsional; proporsional sebab-akibat; *false analogy* | TUNTAS (~5:00) |
-| `pu-01-03` | Kausalitas (`p1`: Arah & 5 Opsi \| `p2`: Korelasi & Faktor) | `V1A` | `COMP` | 2 + 3 | `p1`: Format 5 opsi baku, kausalitas berantai vs terbalik \| `p2`: Korelasi vs kausalitas, *common cause*, sebab utama vs tambahan | `p1` RINGKAS \| `p2` TUNTAS |
-| `pu-01-04` | Evaluasi Argumen (`p1`: Kuat/Lemah/Asumsi \| `p2`: Paradoks & Bukti) | `V4A` | — | 3 + 3 | `p1`: *Strengthen*, *weaken* jembatan, asumsi implisit \| `p2`: Resolusi paradoks, fakta vs opini, kualitas bukti A/B | `p1` TUNTAS \| `p2` TUNTAS |
-| `pu-01-05` | Skala Kepastian (`p1`: Pasti & Tak Cukup \| `p2`: Mungkin & Tabel) | `V4B` | `COMP` | 3 + 2 | `p1`: Pasti Benar, Pasti Salah, Tak Cukup/Tidak Relevan \| `p2`: Batas tipis Mungkin Benar vs Mungkin Salah, skala berbasis tabel | `p1` TUNTAS \| `p2` RINGKAS |
-| `pu-02-01` | Logika Proposisi & Kalimat Syarat | `V1A` | `COMP` | 4 | Konjungsi/disjungsi; arah panah $P\to Q$ (*hanya jika/tanpa/kecuali*); biimplikasi; syarat majemuk verbal | TUNTAS-PADAT (~6:30) |
-| `pu-02-02` | Ekuivalensi & Negasi (`p1`: Ekuivalensi \| `p2`: Negasi Tricky) | `V1A` | `COMP` | 3 + 3 | `p1`: Kontraposisi, ubah ke disjungsi, jebakan invers/konvers \| `p2`: De Morgan dan/atau, negasi implikasi $P\land\neg Q$, negasi kuantor & batas angka | `p1` TUNTAS \| `p2` TUNTAS |
-| `pu-02-03` | Penarikan Kesimpulan (`p1`: Pola Valid \| `p2`: Sesat Pikir & Kuantor) | `V1A` | `COMP` | 3 + 3 | `p1`: Ponens/Tollens, silogisme 3 premis, silogisme disjungtif \| `p2`: *Affirming consequent*, *denying antecedent*, gabung implikasi-kuantor | `p1` TUNTAS \| `p2` TUNTAS |
-| `pu-02-04` | Logika Kuantor & Diagram Venn | `V1A` | `GRAPH`, `COMP` | 4 | Irisan universal-eksistensial; eksklusi himpunan; 3 himpunan tanpa kata *semua*; kuantor numerik mayoritas | TUNTAS-PADAT (~6:30) |
-| `pu-02-05` | Penalaran Analitik (`p1`: Linear & Jadwal \| `p2`: Matriks & Inklusi) | `V2B` | — | 2 + 2 | `p1`: Urutan linear, penjadwalan blokir hari \| `p2`: Matriks atribut, syarat inklusi-eksklusi *(melingkar berat dipangkas)* | `p1` TUNTAS \| `p2` TUNTAS |
-| `pu-03-01` | Pola Bilangan & Deret | `V2A` | — | 4 | Bertingkat; larik ganda selang-seling; campuran/Fibonacci modifikasi; pecahan & prediksi periode | TUNTAS (~6:00) |
-| `pu-03-02` | Pola Gambar & Spasial Numerik `[PENGAYAAN]` | `V2B` | `GRAPH` | 3 | Aritmetika bangun tunggal; matriks baris-kolom; pengkodean simbol & luas diarsir | TUNTAS (~5:00) |
-| `pu-03-03` | Operasi Hitung & Aritmetika Dasar | `V2A` | — | 4 | Estimasi cepat pecahan/persen; kali silang; prioritas & selisih kuadrat; persentase bertingkat | TUNTAS (~5:30) |
-| `pu-03-04` | Perbandingan Senilai & Berbalik Nilai | `V2A` | — | 4 | Senilai multi-tahap; berbalik nilai & interupsi proyek; gabungan 3 variabel; laju kerja bersama | TUNTAS-PADAT (~6:30) |
-| `pu-03-05` | Interpretasi Data (`p1`: Grafik/Pie/Tabel \| `p2`: Tren & 2 Sumbu) | `V3` | `GRAPH`, `COMP` | 3 + 3 | `p1`: % pertumbuhan tertinggi, sudut/persen pie chart, tabel silang \| `p2`: Ekstrapolasi tren, jebakan 2 sumbu Y/kumulatif, keputusan optimal tabel | `p1` TUNTAS \| `p2` TUNTAS |
-
-### 4.2 Pengetahuan & Pemahaman Umum (PPU — 14 Sub-bab Aktif → 16 Episode)
-
-| Kode | Topik & Pemecahan Part | Format | Modifier | Jml Sub-Pola | Rincian Sub-Pola Inti | Tier / Durasi |
-| :--- | :--- | :---: | :---: | :---: | :--- | :---: |
-| `ppu-01-01` | Makna Leksikal, Gramatikal, Kontekstual & Idiom | `V1A` | — | 3 | Makna kontekstual serapan; denotatif vs konotatif; idiom & kolokasi tetap | TUNTAS (~5:00) |
-| `ppu-01-02` | Relasi Makna (Sinonim, Antonim, Polisemi vs Homonim) | `V1A` | `COMP` | 4 | Sinonim/antonim kontekstual; kolokasi medan makna; uji polisemi vs homonim/homofon/homograf | TUNTAS-PADAT (~6:00) |
-| `ppu-01-03` | Hipernim-Hiponim, Pergeseran Makna & Nilai Rasa *(+ `ppu-01-04`)* | `V1A` | `COMP` | 4 | Hipernim-hiponim & pleonasme umum-khusus; perluasan/penyempitan makna; nilai rasa halus vs kasar; kias kontekstual | TUNTAS-PADAT (~6:00) |
-| `ppu-02-01` | Afiksasi (`p1`: `-kan/-i` & Kelas Kata \| `p2`: Peta Makna Imbuhan) *(K-T-S-P pindah ke PBM)* | `V1B` | `COMP` | 3 + 3 | `p1`: `-kan` vs `-i`, aktif-pasif bentukan kata, tes kelas kata \| `p2`: Makna `ke-an/ber-/ter-`, `peN-` vs `pe-` (`peN-an` vs `per-an`), trik kesamaan makna | `p1` RINGKAS \| `p2` TUNTAS |
-| `ppu-02-02` | Kata Ulang & Kata Majemuk *(pangkas istilah dwilingga/dwipurwa)* | `V1B` | `COMP` | 3 | Makna gramatikal kata ulang & pleonasme jamak; majemuk idiomatis vs lugas; kesamaan pola kata majemuk | RINGKAS (~4:30) |
-| `ppu-02-03` | Pola Frasa Inti-Penjelas (DM/MD) *(pangkas endosentris/eksosentris)* | `V1A` | `COMP` | 3 | Pola inti-pewatas DM vs MD identik; pemenggalan batas frasa kalimat panjang; frasa ambigu & hubungan makna | TUNTAS (~5:15) |
-| `ppu-02-04` | Kelompok Kata & Pasangan Makna Sebidang `[PENGAYAAN]` | `V1A` | — | 3 | Analogi frasa; deteksi kata menyimpang tak sebidang; kesejajaran bentuk kelompok kata | RINGKAS (~4:15) |
-| `ppu-03-01` | Pola Dasar Kalimat (S-P-O-K-Pel) | `V1A` | `COMP` | 4 | Uji Objek vs Pelengkap (tes pasif); pola inversi P-S; anak kalimat pengisi fungsi; reduksi kalimat panjang | TUNTAS-PADAT (~6:30) |
-| `ppu-03-02` | Kalimat Inti & Transformasi Kalimat | `V1A` | — | 3 | Ekstraksi inti S-P/S-P-O murni; perluasan aposisi; penggabungan/pemecahan kalimat majemuk | TUNTAS (~5:15) |
-| `ppu-03-03` | Kelogisan Kalimat & Kepaduan Makna | `V1A` | — | 3 | Ketidaklogisan subjek-predikat; relasi sebab-akibat/pertentangan antarklausa; perbaikan kalimat rancu | TUNTAS (~5:00) |
-| `ppu-03-04` | Kalimat Pasif & Aktif | `V1A` | `COMP` | 3 | Pasif kanonik `di-` vs persona `ku-/saya`; pasif `ter-` & `ke-an`; konsistensi pelaku kalimat majemuk | TUNTAS (~5:00) |
-| `ppu-04-01` | Ide Pokok & Kepaduan Paragraf *(+ `ppu-04-02`)* (`p1`: Ide Pokok \| `p2`: Kohesi/Sumbang) | `V4A` | `COMP` | 3 + 3 | `p1`: Gagasan utama deduktif/induktif, kalimat utama vs penjelas, topik 2 paragraf \| `p2`: Kalimat sumbang, rujukan pronomina, urut kalimat/pecah paragraf | `p1` TUNTAS \| `p2` TUNTAS |
-| `ppu-04-03` | Sikap, Nada & Tujuan Penulis | `V4A` | `COMP` | 3 | Diksi evaluatif penanda sikap/nada; tujuan komunikatif; identifikasi sasaran pembaca | TUNTAS (~4:45) |
-| `ppu-04-04` | Bahasa Panda (Morfologi & Sintaksis Buatan) `[PENGAYAAN]` | `V2B` | — | 4 | Pemetaan urutan sintaksis; analisis afiks/partikel kala-jamak-negasi; terjemahan kalimat baru; dekonstruksi kalimat majemuk | TUNTAS-PADAT (~6:30) |
-
-### 4.3 Pemahaman Bacaan & Menulis (PBM — 14 Sub-bab Aktif → 16 Episode)
-
-| Kode | Topik & Pemecahan Part | Format | Modifier | Jml Sub-Pola | Rincian Sub-Pola Inti | Tier / Durasi |
-| :--- | :--- | :---: | :---: | :---: | :--- | :---: |
-| `pbm-01-01` | Huruf Kapital & Huruf Miring *(80/20 katalog di web)* | `V1B` | `COMP` | 4 | Geografi nama diri vs jenis; gelar/sapaan dengan vs tanpa nama; judul/lembaga; miring istilah asing vs lembaga asing | TUNTAS (~5:15) |
-| `pbm-01-02` | Kata Depan, Partikel `-pun` & Gabungan Kata | `V1B` | `COMP` | 4 | `di/ke` preposisi vs prefiks; 12 konjungsi `-pun` vs bermakna *juga*; gabungan kata 1 vs 2 imbuhan; bentuk terikat `non-/pasca-` | TUNTAS (~5:30) |
-| `pbm-01-03` | Kata Baku, Serapan & Peluluhan K-T-S-P *(+ K-T-S-P)* | `V1B` | `COMP` | 4 | Peluluhan K-T-S-P & pengecualian konsonan rangkap; uji akar kata (`ubah→mengubah`); jebakan fonologis; akhiran serapan EYD V | TUNTAS (~5:30) |
-| `pbm-01-04` | Penulisan Angka & Bilangan `[PENGAYAAN]` | `V1B` | `COMP` | 3 | 1–2 kata vs rincian; bilangan awal kalimat & besar sebagian huruf; bilangan tingkat `XX/ke-20/-an` & satuan | RINGKAS (~4:00) |
-| `pbm-02-01` | Tanda Koma, Titik Koma & Titik *(+ Singkatan)* (`p1`: Koma Struktural \| `p2`: Antarkalimat, `;` & `.`) | `V1B` | `COMP` | 3 + 3 | `p1`: Anak-induk kalimat, `tetapi/melainkan` vs larangan `bahwa/karena`, aposisi \| `p2`: Koma antarkalimat-perincian, titik koma kompleks, titik singkatan/gelar | `p1` RINGKAS \| `p2` RINGKAS |
-| `pbm-02-02` | Titik Dua, Hubung, Pisah & Elipsis/Garis Miring `[PENGAYAAN]` | `V1B` | `COMP` | 4 | Titik dua kalimat tuntas vs larangan setelah verba; hubung vs pisah; elipsis & garis miring | RINGKAS (~4:30) |
-| `pbm-02-03` | Tanda Petik & Tanda Kurung `[PENGAYAAN]` | `V1B` | `COMP` | 3 | Petik dua kutipan/judul artikel vs miring buku; petik tunggal; kurung singkatan | RINGKAS (~3:45) |
-| `pbm-03-01` | Konjungsi Intrakalimat | `V1B` | `COMP` | 3 | Subordinatif kausal/konsesif/syarat; larangan `dan/tetapi/sedangkan` awal kalimat formal; konjungsi ganda `meskipun...tetapi` | RINGKAS (~4:15) |
-| `pbm-03-02` | Konjungsi Antarkalimat | `V1B` | `COMP` | 3 | Pertentangan (`namun/akan tetapi`); konsekuensi (`oleh sebab itu`); penguatan (`selain itu/bahkan`) + wajib koma | RINGKAS (~4:00) |
-| `pbm-03-03` | Konjungsi Korelatif & Preposisi Tepat | `V1B` | `COMP` | 3 | Pasangan baku (`bukan...melainkan`, `tidak hanya...tetapi juga`); idiom preposisi (`terdiri atas/bergantung pada`); preposisi pengabur subjek | RINGKAS (~4:15) |
-| `pbm-04-01` | Kalimat Efektif (`p1`: Cacat Struktur \| `p2`: Cacat Makna) | `V1A` | `COMP` | 3 + 3 | `p1`: Tanpa S/P akibat preposisi/konjungsi, kesejajaran (*paralelisme*), `di mana/yang mana` \| `p2`: Pleonasme, ketidaklogisan S-P, ambiguitas frasa | `p1` TUNTAS \| `p2` TUNTAS |
-| `pbm-04-02` | Penggabungan & Pemisahan Kalimat | `V1A` | — | 3 | Gabung + pelesapan subjek; jaga arah kausalitas; pecah *run-on sentence* | TUNTAS (~4:45) |
-| `pbm-04-03` | Melengkapi Rumpang dalam Paragraf | `V4A` | `COMP` | 3 | Kalimat rumpang awal/tengah/akhir; frasa/klausa rumpang; deretan kata berimbuhan sesuai konteks | TUNTAS (~5:00) |
-| `pbm-04-04` | Judul, Pengurutan & Penyisipan Kalimat | `V4A` | `COMP` | 3 | Cakupan judul + kapital EYD V; pengurutan via rujukan; posisi penyisipan & penutup | TUNTAS (~5:00) |
-
-### 4.4 Pengetahuan Kuantitatif (PK — 22 Sub-bab Aktif → 41 Episode)
-
-| Kode | Topik & Pemecahan Part | Format | Modifier | Jml Sub-Pola | Rincian Sub-Pola Inti | Tier / Durasi |
-| :--- | :--- | :---: | :---: | :---: | :--- | :---: |
-| `pk-01-01` | Sifat Bilangan (`p1`: Paritas & Modulo \| `p2`: Prima & Faktor) | `V2A` | — | 3 + 3 | `p1`: Paritas/tanda, modulo & digit satuan, bilangan berurutan \| `p2`: Prima & banyak faktor, KPK-FPB hasil kali, pecahan desimal berulang | `p1` TUNTAS \| `p2` TUNTAS |
-| `pk-01-02` | Eksponen, Akar & Logaritma Dasar (`p1`: Eksponen \| `p2`: Akar & Log) | `V2A` | `COMP` | 3 + 3 | `p1`: Pangkat besar, manipulasi basis sama, persamaan eksponen \| `p2`: Rasionalisasi & akar bersusun, sifat dasar logaritma & syarat numerus | `p1` TUNTAS \| `p2` TUNTAS |
-| `pk-01-03` | Operasi Aljabar & Pemfaktoran (`p1`: Identitas \| `p2`: Rasional/Kuadrat) | `V2A` | `COMP` | 2 + 3 | `p1`: Identitas kuadrat/kubik, simetris resiprokal \| `p2`: Pecahan rasional, sistem non-linear langsung, melengkapkan kuadrat | `p1` TUNTAS \| `p2` TUNTAS |
-| `pk-01-04` | Persamaan & Pertidaksamaan Linear *(mutlak berat dipangkas)* | `V2A` | — | 3 | SPL parameter syarat solusi; pertidaksamaan rasional penyebut $\neq 0$; rentang pertidaksamaan gabungan | TUNTAS-PADAT (~6:15) |
-| `pk-01-05` | Persamaan & Fungsi Kuadrat (**3 Part**: `p1` Vieta \| `p2` Diskriminan \| `p3` Parabola) | `V2A` | `GRAPH`, `COMP` | 2 + 3 + 2 | `p1`: Vieta & susun PK baru \| `p2`: Diskriminan, definit & pertidaksamaan/letak akar \| `p3`: Grafik parabola, titik puncak & garis singgung | `p1` TUNTAS \| `p2` TUNTAS \| `p3` TUNTAS |
-| `pk-02-01` | Relasi, Domain & Range (`p1`: Domain/Range \| `p2`: Piecewise/Sifat) | `V2A` | `GRAPH` | 2 + 2 | `p1`: Domain alami akar/pecahan, range domain terbatas \| `p2`: *Piecewise*/implisit, uji injektif/genap-ganjil | `p1` TUNTAS \| `p2` RINGKAS |
-| `pk-02-02` | Fungsi Komposisi & Invers (`p1`: Evaluasi \| `p2`: Invers & Siklik) | `V2A` | `COMP` | 2 + 3 | `p1`: Evaluasi rumus/tabel/grafik, cari fungsi pembentuk \| `p2`: Invers rasional/kuadrat, sifat $(f\circ g)^{-1}$, pola siklik | `p1` TUNTAS \| `p2` TUNTAS |
-| `pk-02-03` | Operasi Fungsi Baru / Simbol Khusus `[PENGAYAAN]` | `V2A` | — | 3 | Simbol bersarang; simbol bersyarat; cari variabel & uji komutatif/identitas | TUNTAS (~5:00) |
-| `pk-02-04` | Barisan & Deret (`p1`: Aritmetika \| `p2`: Geometri & Siklik) | `V2A` | `COMP` | 3 + 3 | `p1`: $U_n$–$S_n$, suku tengah/sisipan, transformasi ke geometri \| `p2`: Rasio/hasil kali suku, tak hingga konvergen, rekurensi siklik | `p1` TUNTAS \| `p2` TUNTAS |
-| `pk-02-05` | Algoritma Diagram Alir (Flowchart) `[PENGAYAAN]` | `V2B` | — | 4 | Alur tunggal; percabangan `if-else`; *looping* 3–5 iterasi; *backtracking* cari input | TUNTAS-PADAT (~6:15) |
-| `pk-03-01` | Himpunan & Diagram Venn (`p1`: Inklusi \| `p2`: Maks-Min & Daerah) | `V2A` | `GRAPH`, `COMP` | 2 + 3 | `p1`: Inklusi-eksklusi 2–3 himpunan, komplemen/selisih \| `p2`: Maks-min irisan, notasi daerah arsir 3 himpunan, kardinalitas $2^n$ | `p1` TUNTAS \| `p2` TUNTAS |
-| `pk-03-02` | Kaidah Pencacahan (**3 Part**: `p1` Filling Slots \| `p2` Permutasi \| `p3` Kombinasi) | `V2A` | `COMP` | 2 + 3 + 2 | `p1`: Aturan perkalian & digit syarat angka 0/ganjil-genap \| `p2`: Berdampingan vs terpisah, unsur sama, siklis \| `p3`: Tim syarat kuota min/maks, kombinatorika geometri | `p1` TUNTAS \| `p2` TUNTAS \| `p3` TUNTAS |
-| `pk-03-03` | Peluang (**3 Part**: `p1` Klasik \| `p2` Majemuk \| `p3` Bersyarat) | `V2A` | `COMP` | 2 + 3 + 2 | `p1`: Kombinasi tanpa pengembalian & frekuensi harapan \| `p2`: Saling lepas vs bebas & komplemen min. 1 \| `p3`: $P(A\|B)$ & tabel kontingensi | `p1` RINGKAS \| `p2` TUNTAS \| `p3` TUNTAS |
-| `pk-04-01` | Ukuran Pemusatan *(+ Data Berkelompok)* | `V2A` | `COMP` | 4 | Variabel hilang mean/median/modus; maks-min data bulat; tabel frekuensi & data berkelompok; ketahanan median thd pencilan | TUNTAS-PADAT (~6:30) |
-| `pk-04-02` | Ukuran Penyebaran | `V2A` | `COMP` | 4 | Syarat jangkauan-mean-median; kuartil & IQR; ragam/simpangan data kecil; estimasi simpangan terbesar tanpa hitung penuh | TUNTAS (~5:45) |
-| `pk-04-03` | Perubahan Data & Gabungan Rata-Rata | `V2A` | `COMP` | 4 | Rata-rata gabungan; tambah/ganti data; efek $ax+b$ ke pemusatan vs penyebaran; koreksi salah catat | TUNTAS (~5:45) |
-| `pk-05-01` | Sudut & Garis Sejajar | `V2A` | `GRAPH`, `COMP` | 4 | Transversal zig-zag; sudut luar segitiga/sama kaki; poligon & sudut lingkaran; aljabar sudut | TUNTAS-PADAT (~6:15) |
-| `pk-05-02` | Bangun Datar (**3 Part**: `p1` Arsiran \| `p2` Segitiga \| `p3` Sebangun) | `V2A` | `GRAPH`, `COMP` | 2 + 2 + 2 | `p1`: Luas arsiran gabungan & garis singgung \| `p2`: Perbandingan luas segitiga tinggi sama & Pythagoras/garis tinggi \| `p3`: Kesebangunan/kongruen & skala luas $k^2$ | `p1` TUNTAS \| `p2` TUNTAS \| `p3` TUNTAS |
-| `pk-05-03` | Bangun Ruang (**3 Part**: `p1` Sisi Datar \| `p2` Lengkung \| `p3` 3D) | `V2A` | `GRAPH`, `COMP` | 2 + 2 + 2 | `p1`: Kubus, balok, prisma, limas \| `p2`: Tabung, kerucut, bola & kenaikan cairan \| `p3`: Skala volume $k^3$/bersarang & diagonal bidang/ruang | `p1` TUNTAS \| `p2` TUNTAS \| `p3` TUNTAS |
-| `pk-05-04` | Koordinat & Garis Lurus (`p1`: Gradien/Jarak \| `p2`: Luas & Optimum) *(jarak titik-garis berat dipangkas)* | `V2A` | `GRAPH`, `COMP` | 3 + 2 | `p1`: Gradien sejajar/tegak lurus, titik potong, jarak 2 titik \| `p2`: Luas bangun dibatasi garis, nilai optimum pertidaksamaan linear 2 variabel | `p1` TUNTAS \| `p2` TUNTAS |
-| `pk-06-01` | Transformasi Geometri `[PENGAYAAN]` (`p1`: Translasi/Refleksi \| `p2`: Rotasi/Dilatasi) | `V2A` | `GRAPH`, `COMP` | 2 + 2 | `p1`: Translasi & refleksi titik/garis/parabola \| `p2`: Rotasi $90^\circ/180^\circ$ & dilatasi skala luas $k^2$ | `p1` TUNTAS \| `p2` RINGKAS |
-| `pk-06-02` | Trigonometri Segitiga Siku-Siku `[PENGAYAAN]` | `V2A` | `GRAPH`, `COMP` | 3 | Sin/cos/tan dari 2 sisi; sudut istimewa $0^\circ–90^\circ$; segitiga siku-siku bersusun | TUNTAS (~5:15) |
-
-### 4.5 Literasi Ilmu Pengetahuan / LBI (LIP — 11 Sub-bab Aktif → 11 Episode)
-
-| Kode | Topik | Format | Modifier | Jml Sub-Pola | Rincian Sub-Pola Inti | Tier / Durasi |
-| :--- | :--- | :---: | :---: | :---: | :--- | :---: |
-| `lbi-01-01` | Fakta & Data Langsung (*Scanning & Skimming*) | `V4A` | — | 3 | Pelaku/penyebab tersurat; kronologi proses; ekstraksi data angka teks panjang | RINGKAS (~4:30) |
-| `lbi-01-02` | Verifikasi Pernyataan Sesuai/Tidak Sesuai | `V4B` | `COMP` | 3 | Parafrasa akurat vs distorsi kuantor/kausalitas; format EXCEPT; matriks Benar-Salah | TUNTAS (~5:15) |
-| `lbi-01-03` | Pokok Bahasan Tiap Paragraf | `V4A` | — | 3 | Gagasan pokok 1 paragraf; alur lintas paragraf; judul payung besar vs *too narrow/broad* | RINGKAS (~4:30) |
-| `lbi-02-01` | Simpulan Implisit & Prediksi Isi Teks | `V4A` | — | 3 | Inferensi pasti benar vs lompatan asumsi; sintesis fakta 2 paragraf; prediksi dampak/solusi | TUNTAS (~5:30) |
-| `lbi-02-02` | Hubungan Antarparagraf & Antarteks | `V4A` | `COMP` | 3 | Fungsi retoris paragraf; titik temu/beda 2 teks; Teks 2 memperkuat/melemahkan Teks 1 | TUNTAS (~5:45) |
-| `lbi-02-03` | Evaluasi Kredibilitas, Opini & Fakta | `V4B` | `COMP` | 3 | Fakta empiris vs opini; bias kepentingan/metodologi riset; kecukupan bukti & cacat logika | TUNTAS (~5:30) |
-| `lbi-02-04` | Analisis Infografik & Teks Multimodal | `V3` | `GRAPH`, `COMP` | 3 | Sinkronisasi teks-grafik; deteksi anomali teks vs angka; prediksi kategori tabel berdasar aturan teks | TUNTAS (~5:30) |
-| `lbi-03-01` | Teks Sastra & Puisi `[PENGAYAAN]` *(+ `lbi-03-02` + Puisi)* | `V4A` | `COMP` | 4 | Tema/konflik/amanat; watak dramatik & prediksi tokoh; alur/sudut pandang; makna simbolik puisi | TUNTAS-PADAT (~6:15) |
-| `lbi-03-03` | Literasi Teks Saintek & Kesehatan | `V4A` | — | 3 | Mekanisme proses/eksperimen; variabel kontrol-perlakuan; keterbatasan riset & klaim medis | TUNTAS (~5:15) |
-| `lbi-03-04` | Literasi Teks Soshum, Ekonomi & Kebijakan | `V4A` | — | 3 | Rantai sebab-akibat sosial/ekonomi; dampak kebijakan per kelompok; sintesis pro-kontra | TUNTAS (~5:15) |
-| `lbi-03-05` | Literasi Teks Ulasan (*Review Text*) | `V4A` | — | 3 | Kelebihan/kekurangan berbasis bukti; opini evaluatif vs fakta objek; banding 2 pengulas | RINGKAS (~4:30) |
-
-### 4.6 Literasi Bahasa Inggris (LBE — 8 Sub-bab Aktif → 9 Episode)
-
-| Kode | Topik & Pemecahan Part | Format | Modifier | Jml Sub-Pola | Rincian Sub-Pola Inti | Tier / Durasi |
-| :--- | :--- | :---: | :---: | :---: | :--- | :---: |
-| `lbe-01-01` | Main Idea, Topic & Summary *(+ `lbe-03-05`)* | `V4A` | `EN` | 3 | Primary topic vs detail trap; paragraph main idea/best title; best summary & thread consensus | TUNTAS (~5:15) |
-| `lbe-01-02` | Author's Purpose, Tone, Attitude & Bias *(+ `lbe-03-02`)* | `V4A` | `EN`, `COMP` | 4 | Overall purpose; rhetorical function of detail/quote; tone (*skeptical/cautious/critical*); commenter attitude & bias | TUNTAS-PADAT (~6:15) |
-| `lbe-01-03` | Audience, Text Organization & Prev/Next Para *(+ `lbe-03-03`)* | `V4A` | `EN`, `COMP` | 3 | Intended audience/source; text organization & flow; preceding/following paragraph via transition clues | TUNTAS (~5:30) |
-| `lbe-02-01` | Stated Details (T/F/NG) & EXCEPT *(+ `lbe-02-02`)* | `V4B` | `EN`, `COMP` | 3 | Accurate paraphrase vs distortion; True/False/Not Given matrix; EXCEPT & thread contradiction | TUNTAS (~5:30) |
-| `lbe-02-03` | Restating/Paraphrasing *(+ Hedging/Inversion)* | `V1A` | `EN` | 3 | Core clause & conditional/causal equivalence; *hedging* & *negative inversion*; commenter core argument | TUNTAS (~5:30) |
-| `lbe-02-04` | Reference, Modals & Contextual Vocab (`p1`: Ref/Modals \| `p2`: Vocab/Idioms) | `V1A` | `EN`, `COMP` | 2 + 2 | `p1`: Pronoun/demonstrative tracing, pragmatic modals (*stance/hedging*) \| `p2`: Polysemous academic words, forum phrasal verbs/idioms | `p1` RINGKAS \| `p2` RINGKAS |
-| `lbe-03-01` | Logical Inferences, Predictions & *Passage-Thread Hybrid* | `V4A` | `EN` | 4 | Strict inference vs assumption; unstated assumption; conditional prediction; *Passage-Thread Hybrid* & chart-text | TUNTAS-PADAT (~6:15) |
-| `lbe-03-04` | Comparing Two Related Texts (*Paired Passages*) | `V4A` | `EN`, `COMP` | 3 | Relationship Text 1–2; points of agreement/disagreement; Text 2 response to Text 1 | TUNTAS (~5:30) |
-
-### 4.7 Penalaran Matematika (PM — 15 Sub-bab Aktif → 24 Episode)
-
-| Kode | Topik & Pemecahan Part | Format | Modifier | Jml Sub-Pola | Rincian Sub-Pola Inti | Tier / Durasi |
-| :--- | :--- | :---: | :---: | :---: | :--- | :---: |
-| `pm-01-01` | Aritmetika Sosial (`p1`: Pembeli—Promo & Pajak \| `p2`: Penjual—Margin/BEP/Neto) | `V3` | `COMP` | 3 + 3 | `p1`: Diskon bertingkat, cashback/beli M gratis N, PPN/PB1/service charge \| `p2`: Harga jual/margin, BEP barang rusak, bruto-neto-tara | `p1` TUNTAS \| `p2` TUNTAS |
-| `pm-01-02` | Bunga, Cicilan & Depresiasi (`p1`: Tabungan \| `p2`: Kredit & Depresiasi) | `V3` | `COMP` | 2 + 3 | `p1`: Bunga tunggal vs majemuk, pajak bunga \| `p2`: Kredit flat/uang muka, bandingkan penawaran, depresiasi linear & % | `p1` RINGKAS \| `p2` TUNTAS |
-| `pm-01-03` | Rasio, Proporsi, Skala & Roda Berputar (`p1`: Campuran/Kurs \| `p2`: Skala/Roda) | `V3` | `GRAPH`, `COMP` | 3 + 2 | `p1`: Pencampuran larutan, bagi hasil waktu, kurs jual-beli/satuan majemuk \| `p2`: Skala peta & luas $k^2$, rasio roda gigi/berputar | `p1` TUNTAS \| `p2` TUNTAS |
-| `pm-01-04` | Optimasi Biaya & Perencanaan Anggaran | `V3` | — | 4 | Paket biaya min + pembulatan praktis; tarif progresif; kendala kuota min-maks; biaya tetap vs variabel | TUNTAS-PADAT (~6:30) |
-| `pm-02-01` | SPLDV & SPLTV Kontekstual | `V3` | — | 3 | Pemodelan *bundling*/tiket; kombinasi langsung tanpa cari variabel individu; kendala bulat non-negatif | TUNTAS (~5:30) |
-| `pm-02-02` | Pemodelan Fungsi (`p1`: Linear & Ekuilibrium \| `p2`: Parabola & Optimasi) | `V3` | `GRAPH` | 2 + 3 | `p1`: Fungsi biaya linear, ekuilibrium pasar \| `p2`: Lintasan parabolik, optimasi pendapatan kuadrat, luas pagar maksimum | `p1` RINGKAS \| `p2` TUNTAS |
-| `pm-02-03` | Laju, Debit & Grafik (**3 Part**: `p1` Gerak \| `p2` Debit/Kerja \| `p3` Grafik Laju) | `V3` | `GRAPH`, `COMP` | 3 + 2 + 2 | `p1`: Berpapasan, susul-menyusul, kecepatan rata-rata/arus sungai \| `p2`: Debit keran vs bocor, kerja bersama beda shift \| `p3`: Kemiringan $s\text{-}t$ & luas $v\text{-}t$ | `p1` TUNTAS \| `p2` TUNTAS \| `p3` RINGKAS |
-| `pm-02-04` | Barisan, Eksponensial & *Piecewise* `[PENGAYAAN]` (`p1`: Arit/Pantul/Piecewise \| `p2`: Eksponensial) | `V3` | `COMP` | 3 + 2 | `p1`: Susunan kursi/pipa, bola memantul, *piecewise sequence* \| `p2`: Pertumbuhan bakteri/info, peluruhan waktu paruh | `p1` TUNTAS \| `p2` RINGKAS |
-| `pm-03-01` | Pythagoras & Trigonometri Terapan (`p1`: Elevasi/Navigasi \| `p2`: 3D & Ramp) | `V3` | `GRAPH` | 2 + 2 | `p1`: Sudut elevasi/depresi, navigasi mata angin \| `p2`: Tangga/kabel 2D–3D jarak terpendek, kemiringan ramp/sabuk katrol | `p1` TUNTAS \| `p2` TUNTAS |
-| `pm-03-02` | Bangun Gabungan Fisik (`p1`: Material/Kemasan \| `p2`: Pipa & Cairan) | `V3` | `GRAPH` | 3 + 2 | `p1`: Cat/keramik bangun gabungan, pengemasan kontainer, luas jalur \| `p2`: Pipa berongga/massa jenis, perpindahan volume cairan | `p1` TUNTAS \| `p2` TUNTAS |
-| `pm-03-03` | Kesebangunan pada Bayangan & Peta `[PENGAYAAN]` | `V3` | `GRAPH` | 3 | Bayangan/cermin datar; dinamika bayangan berjalan dari lampu; lebar sungai & proyektor | TUNTAS (~5:00) |
-| `pm-03-04` | Waktu, Zona Waktu, Jadwal Siklik & Rute | `V3` | `GRAPH`, `COMP` | 4 | Konversi WIB/WITA/WIT/UTC; durasi multi-transit beda zona; jadwal siklik KPK/modulo; optimasi rute jam buka | TUNTAS-PADAT (~6:30) |
-| `pm-04-01` | Grafik, Tabel & Statistik Kontekstual | `V3` | `GRAPH`, `COMP` | 4 | *Scatter/boxplot/histogram* 2 sumbu; indeks tertimbang IPK; evaluasi klaim demografi; perubahan statistik anggota | TUNTAS-PADAT (~6:30) |
-| `pm-04-02` | Peluang & Keputusan Berbasis Data *(best-of-three dipangkas)* | `V3` | — | 3 | Mekanisme permainan (roda/dadu/kupon); peluang bersyarat kontingensi 2 arah; strategi risiko terkecil | TUNTAS (~5:30) |
-| `pm-04-03` | Nilai Harapan & Kombinatorika Terapan `[PENGAYAAN]` | `V3` | — | 3 | Ekspektasi asuransi/investasi & keputusan rasional; kombinatorika PIN/kursi; *round-robin* & rute | TUNTAS (~5:30) |
+*(Catatan Ekstensi: Jika kelak ditambahkan episode khusus format PK `DS / P vs Q / 1-2-3-4`, episode tersebut langsung masuk ke **V4B** memakai `DecisionMatrixBoard` tanpa perlu membuat format baru.)*
 
 ---
 
-## 5. Kontrak Teknis `remotion_web/` (Siap Dibangun Antigravity)
+## 3. Kontrak Teknis `remotion_web/` (Untuk Eksekusi Antigravity)
 
-Seluruh **139 episode** wajib dirender hanya dari **1 template modular (`remotion_web/`, 1280×720, 30 fps, 1 tema netral kontras tinggi)** tanpa 1 baris pun kode React kustom per episode.
+Seluruh **142 episode** dirender 100% dari **1 proyek `remotion_web/` modular** (`1280×720`, `30 fps`, 1 tema netral kontras tinggi) tanpa kode React kustom per episode.
 
-### Inventaris 12 Komponen Visual Modular (Pemetaan 1-ke-1 dari 7 Sub-Format)
-1. **`DirectOpener`** — Menerima prop `opening_pattern` (`TRAP_INTUITION`, `BROKEN_SENTENCE`, `BOUNDARY_TRAP`, `RULES_DIRECT`, `REALITY_TRAP`, `QUESTION_FIRST`, `EDGE_PAIR`). Durasi 10–15 dtk.
-2. **`ChapterPill`** — *Overlay* permanen sudut atas penanda sub-pola aktif (mis. `Pola 2/3 • Negasi Implikasi`) + progress bar halus di tepi bawah.
-3. **`RuleContrastDiff`** (`V1A`, `V1B`) — Kartu *Salah ❌ vs Benar ✅* berdampingan/vertikal dengan *highlight* tepat 1 titik ubah.
-4. **`LogicArrowVenn`** (`V1A`) — Diagram panah implikasi ($P \to Q$), kotak kontraposisi, diagram Venn 2–3 himpunan, & label fungsi `[S]-[P]-[O]-[K]`.
-5. **`StepMathBoard`** (`V2A`, `V3`) — Papan KaTeX vertikal: **1 baris = 1 langkah** + *badge* alasan kausal mikro di kanan + penanda kasus batas.
-6. **`GeoGraphCanvas`** (`MOD_VISUAL_GRAPH`) — Kanvas SVG tervalidasi (*viewBox* terkunci) untuk geometri 2D/3D, parabola/garis, grafik $s\text{-}t / v\text{-}t$, pie/bar/scatter/infografik.
-7. **`LiveTraceTable`** (`V2B`) — Tabel eksekusi langkah demi langkah: pelacakan variabel *flowchart*, grid urutan/matriks analitik, & tabel sejajar morfem Bahasa Panda.
-8. **`DataFilterCard`** (`V3`) — Kartu penyaring soal cerita: mencoret frasa *noise* lalu memindahkan 3–4 angka & satuan kunci ke panel samping.
-9. **`ThreeStageModel`** (`V3`) — 3 kotak alur horizontal/berjenjang: `1. Data Kunci` → `2. Model` → `3. Cek Realita Satuan`.
-10. **`XRaySnippetBox` + `DistractorStrikeList`** (`V4A`, `V4B`) — Zoom 1–2 kalimat bukti (maks. 25 kata aktif, dukung `MOD_BILINGUAL_EN` + *gloss* mikro 1–3 kata) + daftar pengecoh dicoret bertahap berlabel cacat (`Too Broad`, `Extreme`, `Out of Scope`, `Distortion`).
-11. **`DecisionBoundaryMatrix`** (`V4B`) — Matriks 2–5 status tegas (5 Skala Kepastian / T-F-NG / Fakta-Opini-Bias) dengan sorotan batas tipis antar-kategori.
-12. **`QuickCheckBar` + `EndCard`** (Semua) — 1 micro-check biner/1-langkah + bar hitung mundur **5 dtk** (verbal) / **7 dtk** (hitung) + opsional lencana `MOD_COMPANION_BRIDGE` (*"Tabel Lengkap di Bawah Video"*) + `EndCard` `skolace.my.id` tepat **2,0 dtk** (0 CTA lisan).
+### A. Daftar Tertutup 13 Komponen Modular
+1. `DirectOpener` — menerima `variant` (`A1`–`A5`, `B1`–`B2`), teks stimulus ≤22 kata, dan teks koreksi/target ≤18 kata.
+2. `ChapterPill` — bilah progres bab aktif di sudut atas (berganti setiap 60–90 detik) + lencana opsional `BILINGUAL` / `TABEL WEB`.
+3. `RuleContrastDiff` — komparasi *Salah* vs *Benar* dengan sorotan maksimal 1–2 kata kunci berubah.
+4. `LogicArrowVenn` — kanvas SVG terparameter untuk panah implikasi/kausalitas ($P \to Q$, kontraposisi, rantai) dan diagram Venn 2–3 himpunan berarsir bertahap.
+5. `StepMathBoard` — papan KaTeX vertikal (`1 baris = 1 langkah` + tag alasan kausal 4–10 kata di sisi kanan, muncul bertahap per segmen, sorotan kasus batas).
+6. `GeoGraphCanvas` — wadah SVG/grafik presisi tinggi (mendukung garis putus-putus rusuk 3D tersembunyi, label angka menempel langsung pada sisi/titik, titik batas `○`/`●`, grafik batang/garis/lingkaran/parabola).
+7. `LiveTraceTable` — tabel simulasi/iterasi/slot syarat/penjajaran morfem maksimal 4–5 kolom dengan sorotan sel aktif bertahap.
+8. `DataFilterCard` — kartu ringkasan cerita/tabel dengan animasi coret pada *noise* dan ekstraksi 3–4 data angka kunci.
+9. `ThreeStageModel` — 3 kotak berurutan (`1. Data Kunci` → `2. Model` → `3. Hitung & Cek Satuan`) dengan fokus aktif 1 kotak per ketukan.
+10. `XRaySnippetBox` — tampilan zoom 1–2 kalimat bukti (maks. 25 kata aktif, font ≥30px), maksimal 1 warna sorotan bukti + garis bawah kata transisi + *chip* arti mikro opsional (`+BILINGUAL`).
+11. `DistractorStrikeList` — daftar 2–4 opsi ringkas dengan animasi coret dan tag jebakan (`Too Broad`, `Extreme`, `Out of Scope`, `Distorsi`, `Terbalik`).
+12. `DecisionMatrixBoard` — 1 kotak premis tetap di atas + 4–5 baris uji batas keputusan bertanda status tegas.
+13. `QuickCheckBar` & `EndCard` — 1 soal micro-check ringan (opsi biner/singkat) + bar hitung mundur visual (`5,0 dtk` verbal / `7,0 dtk` hitung ringan) + `EndCard` `skolace.my.id` tepat `2,0 detik` (0 CTA lisan).
 
-### Standar Anti-Bloat & Keterbacaan HP 720p
-* **Ukuran `scene.json`:** **±120–220 baris/episode** (sinkronisasi level blok/ketukan berbasis *timestamp* TTS; **nol** `anticipation_ms` mikro per kata).
-* **Tipografi HP Portrait (~360px):** Judul ≥44px, isi/rumus KaTeX ≥30–34px, maks. **20–25 kata tampil bersamaan**, ruang kosong ≥30%, rasio kontras ≥4,5:1.
-* **Aturan Kuis MP4 vs Dual-Layer HTML:** Di MP4 hanya 1 Micro-Check ringan; soal formal `PQ_4OPT`, `DS_5OPT`, dan `PG_5` 100% di Dual-Layer HTML bawah `<video>`.
-* **Text-First Rule:** Naskah video suatu sub-bab baru ditulis setelah `content/{subtes}/{kode}.json` berstatus minimal `cek_hp` / `final`.
+### B. Standar Ergonomi HP 720p, Aksesibilitas & Anti-Bloat `scene.json`
+- **Tipografi Aman HP (Portrait ~360px):** Judul `≥44px`, teks isi/rumus KaTeX `≥30–34px`, maksimal **20–25 kata aktif bersamaan** di layar, ruang kosong minimal `30%`.
+- ***Redundant Coding* (Aman Buta Warna Merah-Hijau):** Dilarang membedakan benar/salah hanya lewat warna! Status **Benar** wajib memakai `✓` + garis bawah penuh/lencana teks `BENAR`; status **Salah/Jebakan** wajib memakai `✕` + garis putus-putus/coretan/lencana teks `SALAH`.
+- **Sinkronisasi Level Blok (`scene.json` ≤220 baris/episode):** Transisi slide/langkah dipicu oleh *timestamp* segmen audio TTS (`start_sec`, `end_sec`), **bukan** `anticipation_ms` per kata seperti v3 (yang membengkak hingga 2.400 baris).
+- **Kuis MP4 vs Dual-Layer HTML:** Di dalam MP4 hanya 1 *Micro-Check* ringan + aba-aba lisan wajib *"Pause dulu kalau butuh waktu"*. Soal formal `PQ_4OPT`, `DS_5OPT`, `PERNYATAAN_1234`, `ISIAN_SINGKAT`, dan `PG_5` 100% berada di Dual-Layer HTML bawah `<video>`.
 
 ---
 
-## 6. Rencana Canary (7 Episode — 1 per Sub-Format) & 8 Gerbang Go/No-Go
+## 4. Matriks Lengkap 99 Sub-Bab Aktif → 142 Episode
 
-Sebelum produksi massal 139 episode, uji **7 Episode Canary** (mewakili 100% dari 7 sub-format, 3 modifier, dan seluruh tier durasi):
+**Rekap Global:** 99 Sub-bab Aktif (`docs/KONTEKS_FINAL.md`) = **61 Tunggal + 33 Pecah-2 + 5 Pecah-3 = 142 Episode**.
+- **Voice & Style:** `Varo / ID_STD` (PU, PK, PM) · `Sulafat / ID_STD` (PPU, PBM, LIP) · `Sulafat / LBE_BILINGUAL` (LBE).
 
-| No | Episode Canary | Format | Modifier | Tier | Fokus Audit |
-| :---: | :--- | :---: | :---: | :---: | :--- |
-| **1** | `pu-02-02-p2` *(Negasi Tricky)* | **V1A** | `COMP` | TUNTAS | Uji 3 pola negasi tricky (De Morgan, negasi implikasi, kuantor) tuntas 160–240 kata/pola. |
-| **2** | `pbm-01-03` *(Kata Baku & K-T-S-P)* | **V1B** | `COMP` | TUNTAS | Uji disiplin 80/20: 4 kontras fatal tanpa membacakan katalog + jembatan ke Tabel Web. |
-| **3** | `pk-01-05-p1` *(Vieta & PK Baru)* | **V2A** | `COMP` | TUNTAS | Uji `BOUNDARY_TRAP` + `StepMathBoard` KaTeX vertikal + kasus batas. |
-| **4** | `pk-02-05` *(Flowchart)* | **V2B** | — | TUNTAS-PADAT | Uji `RULES_DIRECT` + `LiveTraceTable` iterasi variabel & *backtracking*. |
-| **5** | `pm-01-03-p2` *(Skala $k^2$ & Roda)* | **V3** | `GRAPH`, `COMP` | TUNTAS | Uji `DataFilterCard` → `ThreeStageModel` → `GeoGraphCanvas` + cek satuan. |
-| **6** | `lbe-01-01` *(Main Idea & Summary)* | **V4A** | `EN` | TUNTAS | Uji `QUESTION_FIRST` + `XRaySnippetBox` bilingual + `DistractorStrikeList` di HP 720p. |
-| **7** | `pu-01-05-p1` *(Skala Kepastian)* | **V4B** | `COMP` | TUNTAS | Uji `EDGE_PAIR` + `DecisionBoundaryMatrix` batas tegas Pasti Salah vs Tak Cukup. |
+### A. Penalaran Umum (PU) — 15 Sub-bab → 21 Episode
+| Kode | Judul Sub-bab | Format & Modifier | Parts | Tier | Rincian Sub-Pola per Episode |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| `pu-01-01` | Generalisasi | `V4A` | 1 | TUNTAS | 4 sub-pola: Sampel→populasi, tren kualitatif, *hasty generalization*, batas kuantor sebagian vs semua |
+| `pu-01-02` | Analogi | `V4A` | 1 | TUNTAS | 4 sub-pola: Mekanisme fungsional, proporsi sebab-akibat, *false analogy*, prediksi solusi |
+| `pu-01-03` | Hubungan Kausalitas | `V1A` | 2 | TUNTAS | `p1` (3): Format 5 opsi, berantai, terbalik · `p2` (3): Korelasi vs kausalitas, *common cause*, sebab utama vs tambahan |
+| `pu-01-04` | Evaluasi Argumen | `V4A` | 2 | TUNTAS | `p1` (3): *Strengthen*, *weaken*, asumsi implisit · `p2` (3): Relevansi fakta-opini, resolusi paradoks, kualitas bukti A/B |
+| `pu-01-05` | 5 Skala Kepastian | `V4B` | 1 | TUNTAS | 4 sub-pola (1 matriks utuh): Pasti B/S, Mungkin B/S, Tak Relevan, berbasis tabel/grafik |
+| `pu-02-01` | Logika Proposisi | `V1A` | 1 | TUNTAS | 4 sub-pola: Nilai majemuk, syarat cukup vs perlu, disjungsi & biimplikasi, syarat majemuk verbal |
+| `pu-02-02` | Ekuivalensi & Negasi | `V1A` | 2 | TUNTAS | `p1` (3): Kontraposisi, implikasi→disjungsi, jebakan invers/konvers · `p2` (3): Negasi implikasi, De Morgan dan/atau, negasi kuantor/batas |
+| `pu-02-03` | Penarikan Kesimpulan | `V1A` | 2 | TUNTAS | `p1` (3): Ponens & Tollens, silogisme 3 premis, silogisme disjungtif · `p2` (3): *Affirming consequent*, *denying antecedent*, implikasi+kuantor |
+| `pu-02-04` | Kuantor & Diagram Venn | `V1A +VISUAL_FIRST` | 1 | TUNTAS | 4 sub-pola: Semua+sebagian, eksklusi himpunan, 3 himpunan tanpa "semua", kuantor numerik |
+| `pu-02-05` | Penalaran Analitik | `V2B` | 2 | TUNTAS | `p1` (2): Urutan linear, penjadwalan jeda/blokir · `p2` (3): Syarat inklusi-eksklusi, matriks atribut, pengayaan melingkar |
+| `pu-03-01` | Pola Bilangan & Deret | `V2A` | 1 | TUNTAS | 4 sub-pola: Bertingkat, larik ganda, campuran/Fibonacci, pecahan/kontekstual |
+| `pu-03-02` | Pola Gambar & Spasial | `V2A +VISUAL_FIRST` | 1 | TUNTAS | 4 sub-pola: Bangun tunggal, matriks 3×3/4×4, kode simbol, spasial arsiran |
+| `pu-03-03` | Operasi Hitung & Aritmetika | `V2A` | 1 | TUNTAS | 4 sub-pola: Estimasi pecahan/persen, banding pecahan besar, $a^2-b^2$ & prioritas, persen bertingkat |
+| `pu-03-04` | Perbandingan Senilai/Berbalik | `V2A` | 1 | TUNTAS | 4 sub-pola: Senilai multi-tahap, berbalik nilai & interupsi, gabungan 3 variabel, laju kerja bersama |
+| `pu-03-05` | Interpretasi Data | `V3 +VISUAL_FIRST` | 2 | TUNTAS | `p1` (3): Pertumbuhan grafik, *pie chart*, jebakan dua sumbu Y · `p2` (3): Tabel silang, ekstrapolasi linear, keputusan berlapis |
 
-### 8 Gerbang Lulus (Go/No-Go Skala Massal)
-1. **Opening Presisi:** ≤15 dtk, 100% cocok dengan `opening_pattern` sub-formatnya, 0 kalimat klise AI.
-2. **Kepadatan Terukur:** Setiap sub-pola memenuhi anggaran kata (tidak loncat/gantung & tidak muter-muter); durasi ≤7:00 menit.
-3. **Anti-Redundansi Layar:** Maks. 25 kata aktif bersamaan; layar ≠ salinan mentah audio.
-4. **Keterbacaan HP:** Semua teks, KaTeX, X-Ray, dan SVG terbaca tajam di HP portrait tanpa *pinch-zoom*.
-5. **Akurasi 100%:** 0 salah logika/hitung/EYD V/KBBI VI, 0 bocor sub-bab sebelah.
-6. **Zero Custom Code:** Seluruh 7 Canary dirender 100% dari 12 komponen modular + `scene.json` ≤220 baris.
-7. **Audio & Outro Bersih:** 0 CTA lisan, pelafalan wajar, aba-aba pause 5/7 dtk jelas, EndCard `skolace.my.id` tepat 2,0 dtk.
-8. **Ukuran File R2:** Rata-rata ≤15–22 MB per episode 720p (`+faststart`, lancar di jaringan HP).
+### B. Pengetahuan & Pemahaman Umum (PPU) — 14 Sub-bab → 15 Episode
+| Kode | Judul Sub-bab | Format & Modifier | Parts | Tier | Rincian Sub-Pola per Episode |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| `ppu-01-01` | Makna Leksikal–Kontekstual | `V1A` | 1 | TUNTAS | 4 sub-pola: Makna konteks serapan, pergeseran imbuhan, denotatif vs konotatif, idiom/kolokasi |
+| `ppu-01-02` | Sinonim, Antonim, Polisemi | `V1A` | 1 | TUNTAS | 4 sub-pola: Sinonim/antonim nuansa, polisemi uji kalimat, homonim/homofon/homograf, medan makna |
+| `ppu-01-03` | Relasi Umum–Khusus & Pergeseran *(+01-04)* | `V1A +TABEL_WEB` | 1 | TUNTAS | 4 sub-pola: Hipernim-hiponim & pemborosan, meluas/menyempit, nilai rasa halus-kasar, kias/kesetaraan |
+| `ppu-02-01` | Afiksasi & Maknanya | `V1B +TABEL_WEB` | 1 | RINGKAS | 4 jebakan inti: Kesamaan makna `peN-an`/`ke-an`, `-kan` vs `-i`, perubahan kelas kata, serapan *(K-T-S-P di `pbm-01-03`; tabel 18+ imbuhan di Web)* |
+| `ppu-02-02` | Kata Ulang & Majemuk | `V1B +TABEL_WEB` | 1 | RINGKAS | 4 jebakan: Makna resiprokal/jamak/intensitas, pola bentuk, majemuk idiomatis vs lugas, mubazir jamak |
+| `ppu-02-03` | Pola Frasa DM/MD | `V1A` | 1 | TUNTAS | 4 sub-pola: Inti-penjelas DM/MD, relasi makna frasa, batas pemenggalan, frasa ambigu |
+| `ppu-02-04` | Kelompok Kata Sebidang | `V1A` | 1 | RINGKAS | 3 sub-pola: Analogi frasa, kata menyimpang, kesejajaran bentuk & frasa pragmatis |
+| `ppu-03-01` | Pola Dasar S-P-O-K-Pel | `V1A` | 1 | TUNTAS | 4 sub-pola: Uji O vs Pelengkap, inversi P-S, anak kalimat pengganti fungsi, reduksi kalimat panjang |
+| `ppu-03-02` | Kalimat Inti & Transformasi | `V1A` | 1 | TUNTAS | 3 sub-pola: Ekstraksi S-P inti, perluasan & aposisi, gabung-pecah kalimat |
+| `ppu-03-03` | Kelogisan Kalimat | `V1A` | 1 | TUNTAS | 4 sub-pola: Subjek tak logis, relasi klausa, maksud tersirat, perbaikan kalimat rancu |
+| `ppu-03-04` | Kalimat Pasif & Aktif | `V1A` | 1 | TUNTAS | 3 sub-pola: Pasif `di-` vs pasif persona, makna pasif `ter-`/`ke-an`, konsistensi pelaku |
+| `ppu-04-01` | Ide Pokok & Kepaduan *(+04-02)* | `V4A` | 2 | RINGKAS/TUNTAS | `p1` (3): Deduktif/induktif/campuran, kalimat utama vs penjelas, topik 2 paragraf & prediksi · `p2` (4): Kalimat sumbang, rujukan pronomina, urut acak & pecah paragraf |
+| `ppu-04-03` | Sikap, Nada & Tujuan | `V4A` | 1 | RINGKAS | 3 sub-pola: Keberpihakan penulis, tujuan komunikatif, diksi evaluatif & audiens |
+| `ppu-04-04` | Bahasa Panda | `V2B` | 1 | TUNTAS | 4 sub-pola: Urutan sintaksis, afiks/kala/negasi, translasi balik, kalimat majemuk buatan |
+
+### C. Pemahaman Bacaan & Menulis (PBM) — 14 Sub-bab → 16 Episode
+| Kode | Judul Sub-bab | Format & Modifier | Parts | Tier | Rincian Sub-Pola per Episode |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| `pbm-01-01` | Huruf Kapital & Miring | `V1B +TABEL_WEB` | 1 | RINGKAS | 4 jebakan: Geografi diri vs jenis, gelar/jabatan, bangsa/bahasa, miring istilah vs lembaga & judul |
+| `pbm-01-02` | Kata Depan, Partikel, Gabungan | `V1B +TABEL_WEB` | 1 | RINGKAS | 4 jebakan: `di/ke` pisah vs rangkai, 12 `pun` baku vs "juga", gabungan imbuhan, bentuk terikat+kapital |
+| `pbm-01-03` | Kata Baku, Serapan & **K-T-S-P** | `V1B +TABEL_WEB` | 1 | RINGKAS | 4 jebakan: Peluluhan K-T-S-P + kluster konsonan, jebakan fonologis, penyerapan akhiran EYD V, serapan sains *(tabel 74+ kata di Web)* |
+| `pbm-01-04` | Angka & Bilangan | `V1B +TABEL_WEB` | 1 | RINGKAS | 3 jebakan: 1–2 kata vs angka, awal kalimat & sebagian huruf, bilangan tingkat/`-an`/satuan |
+| `pbm-02-01` | Titik, Koma & Titik Koma | `V1B +TABEL_WEB` | 2 | RINGKAS | `p1` (3): Koma anak-induk, `tetapi/sedangkan` vs larangan `bahwa/karena`, koma antarkalimat · `p2` (3): Aposisi/Oxford, titik koma kompleks, titik singkatan/tahun |
+| `pbm-02-02` | Titik Dua, Hubung & Pisah | `V1B +TABEL_WEB` | 1 | RINGKAS | 3 jebakan: Titik dua pernyataan lengkap vs verba/preposisi, tanda hubung `-` vs pisah `—`, sisipan |
+| `pbm-02-03` | Petik, Kurung & **Singkatan/Elipsis** | `V1B +TABEL_WEB` | 1 | RINGKAS | 4 jebakan: Petik dua vs tunggal, kurung, elipsis `...`, singkatan/garis miring |
+| `pbm-03-01` | Konjungsi Intrakalimat | `V1B +TABEL_WEB` | 1 | RINGKAS | 3 jebakan: Relasi subordinatif, larangan koordinatif awal kalimat, konjungsi ganda (*meskipun... tetapi*) |
+| `pbm-03-02` | Konjungsi Antarkalimat | `V1B +TABEL_WEB` | 1 | RINGKAS | 3 jebakan: Pertentangan, kausalitas, penguatan + uji arah 2 kalimat berurutan |
+| `pbm-03-03` | Korelatif & Preposisi Tepat | `V1B +TABEL_WEB` | 1 | RINGKAS | 3 jebakan: Pasangan korelatif baku, idiom preposisi verba (*berdasarkan* vs *bergantung pada*), preposisi perusak subjek |
+| `pbm-04-01` | Perbaikan Kalimat Efektif | `V1A` | 2 | TUNTAS | `p1` (3): Hilang S/P, pleonasme, interferensi *di mana/yang mana* · `p2` (2): Ambiguitas urutan, audit kombo ejaan+tanda baca+efektif |
+| `pbm-04-02` | Gabung & Pisah Kalimat | `V1A` | 1 | RINGKAS | 3 sub-pola: Gabung + pelesapan subjek, variasi relasi kausal/kronologis, pecah *run-on* |
+| `pbm-04-03` | Melengkapi Rumpang | `V4A` | 1 | TUNTAS | 4 sub-pola: Rumpang awal/tengah/akhir, frasa/klausa, imbuhan berantai, celah logika |
+| `pbm-04-04` | Judul, Urut & Sisip Kalimat | `V4A` | 1 | TUNTAS | 4 sub-pola: Judul + kapitalisasi EYD V, urut acak, posisi sisipan, kalimat penutup |
+
+### D. Pengetahuan Kuantitatif (PK) — 22 Sub-bab → 43 Episode
+| Kode | Judul Sub-bab | Format & Modifier | Parts | Tier | Rincian Sub-Pola per Episode |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| `pk-01-01` | Sifat Bilangan | `V2A` | 2 | TUNTAS | `p1` (3): Paritas/tanda, modulo & digit satuan, bilangan berurutan · `p2` (3): Prima & banyak faktor, KPK×FPB, desimal & representasi $10a+b$ |
+| `pk-01-02` | Eksponen, Akar & **Logaritma** | `V2A +TABEL_WEB` | 2 | TUNTAS | `p1` (3): Banding pangkat besar, manipulasi basis sama, eksponen bentuk kuadrat · `p2` (3): Rasionalisasi & akar bersusun, akar tak hingga, sifat **logaritma dasar** |
+| `pk-01-03` | Operasi Aljabar & Pemfaktoran | `V2A +TABEL_WEB` | 2 | TUNTAS | `p1` (2): Identitas kuadrat/kubik, simetris resiprokal · `p2` (3): Pecahan rasional, sistem non-linear langsung, maks-min kuadrat sempurna |
+| `pk-01-04` | Linear & Nilai Mutlak | `V2A` | 2 | TUNTAS | `p1` (3): SPL parameter syarat solusi, pertidaksamaan rasional, rentang gabungan · `p2` (2, `[PENGAYAAN]`): Persamaan & pertidaksamaan nilai mutlak (jarak) |
+| `pk-01-05` | Persamaan & Fungsi Kuadrat | `V2A` (`p3` `+VISUAL_FIRST`) `+TABEL_WEB` | **3** | TUNTAS | `p1` (2): Vieta & susun PK baru · `p2` (2): Diskriminan/definit & pertidaksamaan/letak akar · `p3` (2): Grafik parabola, puncak, tanda $a,b,c$ & garis singgung |
+| `pk-02-01` | Relasi, Domain & Range | `V2A` | 2 | TUNTAS | `p1` (2): Domain alami akar/pecahan, range kuadrat/rasional domain terbatas · `p2` (2): *Piecewise* & implisit, sifat injektif/genap-ganjil |
+| `pk-02-02` | Fungsi Komposisi & Invers | `V2A +TABEL_WEB` | 2 | TUNTAS | `p1` (2): Evaluasi rumus/tabel/grafik, cari fungsi pembentuk · `p2` (3): Invers rasional/kuadrat, sifat $(f\circ g)^{-1}$, komposisi siklik |
+| `pk-02-03` | Operasi Fungsi Simbol Khusus | `V2A` | 1 | TUNTAS | 4 sub-pola: Biner bersarang, aturan bersyarat, cari variabel $x$, uji komutatif/asosiatif/identitas |
+| `pk-02-04` | Barisan & Deret | `V2A +TABEL_WEB` | 2 | TUNTAS | `p1` (3): Aritmetika $U_n/S_n$, suku tengah/sisipan, konversi aritmetika↔geometri · `p2` (3): Rasio/hasil kali geometri, deret tak hingga, rekurensi siklik |
+| `pk-02-05` | Flowchart Bilangan | `V2B +VISUAL_FIRST` | 1 | TUNTAS | 4 sub-pola: *Single-pass*, percabangan *if-else*, *looping* 3–5 iterasi, *backtracking* mundur |
+| `pk-03-01` | Himpunan & Diagram Venn | `V2A +VISUAL_FIRST` | 2 | TUNTAS | `p1` (3): Inklusi-eksklusi 2–3 himpunan, komplemen/selisih, notasi arsiran 3 himpunan · `p2` (2): Maks-min irisan, *power set* $2^n$ bersyarat |
+| `pk-03-02` | Pencacahan, Permutasi, Kombinasi | `V2A +TABEL_WEB` | **3** | TUNTAS | `p1` (2): *Filling slots* kode/angka ganjil-genap & batas $>K$ · `p2` (2): Permutasi syarat berdampingan/terpisah, unsur sama & siklis · `p3` (2): Kombinasi kuota tim & kombinatorika geometri |
+| `pk-03-03` | Peluang Majemuk & Bersyarat | `V2A +TABEL_WEB` | **3** | TUNTAS | `p1` (2): Peluang klasik kombinasi & frekuensi harapan · `p2` (2): Saling lepas vs tidak, saling bebas & komplemen "minimal 1" · `p3` (2): Peluang bersyarat $P(A|B)$ & tabel kontingensi |
+| `pk-04-01` | Ukuran Pemusatan + **Data Berkelompok** | `V2A +TABEL_WEB` | 2 | TUNTAS | `p1` (3): Variabel hilang, batas maks-min mean/median, ketahanan *outlier* · `p2` (3): Tabel frekuensi/batang, aljabar subset, **data berkelompok** |
+| `pk-04-02` | Ukuran Penyebaran | `V2A +TABEL_WEB` | 1 | TUNTAS | 4 sub-pola: Kombinasi jangkauan-mean-median, kuartil/IQR, variansi/SD data kecil, banding SD tanpa hitung penuh |
+| `pk-04-03` | Perubahan Data & Gabungan | `V2A +TABEL_WEB` | 1 | TUNTAS | 4 sub-pola: *Weighted mean* & rasio anggota, tambah/ganti data, transformasi $ax+b$, koreksi salah catat |
+| `pk-05-01` | Sudut & Garis Sejajar | `V2A +VISUAL_FIRST` | 1 | TUNTAS | 4 sub-pola: Transversal zig-zag, sudut dalam/luar segitiga, poligon & lingkaran, aljabar sudut |
+| `pk-05-02` | Bangun Datar | `V2A +VISUAL_FIRST +TABEL_WEB` | **3** | TUNTAS | `p1` (2): Luas arsiran gabungan & efek skala $k^2$ · `p2` (3): Rasio segitiga tinggi sama, Pythagoras, sifat segi empat/singgung · `p3` (2): Kesebangunan & kekongruenan segitiga |
+| `pk-05-03` | Bangun Ruang | `V2A +VISUAL_FIRST +TABEL_WEB` | **3** | TUNTAS | `p1` (2): Sisi datar (kubus-balok-prisma-limas) & diagonal · `p2` (2): Sisi lengkung (tabung-kerucut-bola) & perpindahan cairan · `p3` (2): Bangun bersarang/sebangun & jarak titik-garis 3D |
+| `pk-05-04` | Koordinat & Garis Lurus | `V2A +VISUAL_FIRST +TABEL_WEB` | 2 | TUNTAS | `p1` (3): Gradien sejajar/tegak lurus, titik potong/jarak, luas daerah garis · `p2` (2): SPTLDV daerah optimum & jarak titik-garis/pencerminan |
+| `pk-06-01` | Transformasi Geometri | `V2A +VISUAL_FIRST +TABEL_WEB` | 2 | TUNTAS | `p1` (2): Translasi & refleksi titik/garis/parabola · `p2` (2): Rotasi $90^\circ/180^\circ$ & dilatasi luas $k^2$ |
+| `pk-06-02` | Trigonometri Siku-Siku | `V2A +VISUAL_FIRST +TABEL_WEB` | 1 | TUNTAS | 3 sub-pola: $\sin/\cos/\tan$ dua sisi, sudut istimewa, segitiga siku-siku bersusun |
+
+### E. Literasi dalam Bahasa Indonesia / LIP (LBI) — 11 Sub-bab → 12 Episode
+| Kode | Judul Sub-bab | Format & Modifier | Parts | Tier | Rincian Sub-Pola per Episode |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| `lbi-01-01` | Fakta & Data Langsung | `V4A` | 1 | RINGKAS | 4 sub-pola: *Scanning* mekanisme, definisi/kriteria, kronologi proses, data kuantitatif |
+| `lbi-01-02` | Verifikasi Pernyataan B/S | `V4A` | 1 | TUNTAS | 4 sub-pola: Parafrasa benar, *exception* salah, matriks B/S, jebakan kuantor & asumsi luar |
+| `lbi-01-03` | Pokok Bahasan Paragraf | `V4A` | 1 | RINGKAS | 4 sub-pola: Ide paragraf spesifik, peta alur topik, lokasi subtopik, payung judul |
+| `lbi-02-01` | Simpulan Implisit & Prediksi | `V4A` | 1 | TUNTAS | 4 sub-pola: Inferensi wajib benar, prediksi dampak, rekomendasi, gabung 2 paragraf |
+| `lbi-02-02` | Hubungan Paragraf & Antarteks | `V4A` | 2 | TUNTAS | `p1` (2): Fungsi retoris antarparagraf teks tunggal · `p2` (3): Banding sudut pandang, sintesis & evaluasi klaim Teks 1 vs Teks 2 |
+| `lbi-02-03` | Kredibilitas, Opini & Fakta | `V4A` | 1 | TUNTAS | 4 sub-pola: Fakta vs opini, evaluasi metodologi riset, bias/kredibilitas sumber, kecukupan bukti |
+| `lbi-02-04` | Infografik & Multimodal | `V3 +VISUAL_FIRST` | 1 | TUNTAS | 4 sub-pola: Sinkronisasi teks-grafik, deteksi anomali angka, simpulan integratif, prediksi aturan tabel |
+| `lbi-03-01` | Sastra & Puisi *(+03-02, `[PENGAYAAN]`)* | `V4A` | 1 | TUNTAS | 4 sub-pola: Tema/konflik/amanat, makna kias/puisi, watak dramatik & bukti teks, alur/prediksi tokoh |
+| `lbi-03-03` | Teks Saintek & Kesehatan | `V4A +TABEL_WEB` | 1 | TUNTAS | 4 sub-pola: Alur mekanisme sains, variabel kontrol/perlakuan, batas riset, verifikasi klaim *(glosarium mikro di Web)* |
+| `lbi-03-04` | Teks Soshum, Ekonomi & Kebijakan | `V4A +TABEL_WEB` | 1 | TUNTAS | 4 sub-pola: Kausalitas sosial, dinamika ekonomi, dampak kebijakan, sintesis pro-kontra *(glosarium mikro di Web)* |
+| `lbi-03-05` | Teks Ulasan (*Review*) | `V4A` | 1 | RINGKAS | 4 sub-pola: Kelengkapan paparan, bukti plus-minus, argumen evaluatif, banding 2 pengulas |
+
+### F. Literasi dalam Bahasa Inggris (LBE) — 8 Sub-bab → 11 Episode
+| Kode | Judul Sub-bab | Format & Modifier | Parts | Tier | Rincian Sub-Pola per Episode |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| `lbe-01-01` | Main Idea, Title & Summary *(+03-05)* | `V4A +BILINGUAL` | 1 | TUNTAS | 4 sub-pola: *Primary topic* & paragraf, *best title scope*, *central question*, *overall summary / thread takeaway* |
+| `lbe-01-02` | Purpose, Tone & Bias *(+03-02)* | `V4A +BILINGUAL +TABEL_WEB` | 2 | TUNTAS | `p1` (3): *Overall purpose*, *why mention X*, *forum commenter purpose* · `p2` (3): *Author tone*, *thread attitude*, *diction bias & perspective* *(tabel kosakata tone di Web)* |
+| `lbe-01-03` | Text Org, Audience & Insertion *(+03-03)* | `V4A +BILINGUAL` | 1 | TUNTAS | 4 sub-pola: *Org structure & paragraph relation*, *audience/source*, *preceding/following*, *sentence insertion* |
+| `lbe-02-01` | Stated & Unstated Details *(+02-02)* | `V4A +BILINGUAL` | 2 | TUNTAS | `p1` (3): *TRUE paraphrase*, *causal detail*, *thread matching & T/F matrix* · `p2` (3): *EXCEPT negative factual*, *NOT discussed*, *divergent commenter* |
+| `lbe-02-03` | Restating, Paraphrasing & **Hedging/Inversion** | `V1A +BILINGUAL` | 1 | TUNTAS | 4 sub-pola: *Core clause & logic*, *conditional/causal equivalent*, *hedging & inversion*, *commenter summary* |
+| `lbe-02-04` | Vocab, Reference & Modals | `V1A +BILINGUAL +TABEL_WEB` | 2 | TUNTAS | `p1` (3): *Contextual synonym*, *idioms/phrasal verbs*, *pragmatic nuance* · `p2` (2): *Pronoun/demonstrative reference* & *pragmatic modal verbs* |
+| `lbe-03-01` | Logical Inferences & Predictions | `V4A +BILINGUAL` | 1 | TUNTAS | 4 sub-pola: *Strict inference*, *unstated assumption*, *outcome prediction*, *implied cause/chart* |
+| `lbe-03-04` | Paired Passages & **Passage-Thread Hybrid** | `V4A +BILINGUAL` | 1 | TUNTAS | 4 sub-pola: *T1–T2 relationship*, *agree/disagree*, *how T2 responds*, *synthesis & passage-thread hybrid* |
+
+### G. Penalaran Matematika (PM) — 15 Sub-bab → 24 Episode
+| Kode | Judul Sub-bab | Format & Modifier | Parts | Tier | Rincian Sub-Pola per Episode |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| `pm-01-01` | Untung, Rugi, Diskon & Pajak | `V3` | 2 | TUNTAS | `p1` (3): Diskon bertingkat, *cashback cap* & beli M gratis N, banding vendor · `p2` (3): Margin & BEP penyusutan, PPN/PB1/service, bruto-neto-tara |
+| `pm-01-02` | Bunga & Cicilan | `V3` | 2 | TUNTAS | `p1` (2): Bunga tunggal vs majemuk (+pajak), depresiasi aset · `p2` (2): Kredit DP + bunga flat/penalti, banding opsi terbaik |
+| `pm-01-03` | Rasio, Proporsi & Skala | `V3` | 2 | TUNTAS | `p1` (3): Campuran larutan, skala peta/luas $k^2$, *gear ratio* · `p2` (3): Kurs jual-beli, satuan majemuk, bagi hasil proporsi×waktu |
+| `pm-01-04` | Optimasi Biaya & Anggaran | `V3` | 1 | TUNTAS | 4 sub-pola: Kombinasi paket minimum, tarif progresif berjenjang, kendala kuota, *fixed vs variable cost* |
+| `pm-02-01` | SPLDV & SPLTV Kontekstual | `V3` | 1 | TUNTAS | 4 sub-pola: Bundling/nutrisi, timbangan/poin, kombinasi langsung $x+y+z$, kendala bulat *Diophantine* |
+| `pm-02-02` | Fungsi Linear & Kuadrat | `V3 +VISUAL_FIRST` | 2 | TUNTAS | `p1` (2): Lintasan parabolik, optimasi luas pagar dinding · `p2` (3): Optimasi pendapatan harga-pembeli, pertumbuhan linear, ekuilibrium pasar |
+| `pm-02-03` | Laju, Kecepatan, Debit & Kerja | `V3 +VISUAL_FIRST` | 2 | TUNTAS | `p1` (3): Berpapasan/susul-menyusul, kecepatan rata-rata/arus, grafik $s\text{-}t/v\text{-}t$ · `p2` (2): Debit tangki masuk-keluar, kerja bersama/shift |
+| `pm-02-04` | Barisan, Eksponensial & **Piecewise** | `V3` | 2 | TUNTAS | `p1` (3): Aritmetika kontekstual, geometri pantulan, **piecewise sequence** · `p2` (2): Pertumbuhan & peluruhan eksponensial (waktu paruh) |
+| `pm-03-01` | Pythagoras, Trigo & **Roda Berputar** | `V3 +VISUAL_FIRST` | 2 | TUNTAS | `p1` (2): Sudut elevasi/depresi, Pythagoras 2D/3D · `p2` (3): Navigasi mata angin, *ramp*/katrol, **roda berputar** |
+| `pm-03-02` | Bangun Gabungan Fisik | `V3 +VISUAL_FIRST` | 2 | TUNTAS | `p1` (3): Material bangun gabungan, luas taman/jalur, pengemasan kontainer · `p2` (2): Pipa berongga + massa jenis $\rho$, perpindahan cairan |
+| `pm-03-03` | Kesebangunan Bayangan & Peta | `V3 +VISUAL_FIRST` | 1 | TUNTAS | 4 sub-pola: Bayangan/cermin, lampu jalan dinamis, lebar sungai patok, lensa/proyektor |
+| `pm-03-04` | Waktu, Zona Waktu & Rute | `V3` | 1 | TUNTAS | 4 sub-pola: Konversi WIB/WITA/WIT/UTC, transit multi-zona, jadwal siklik KPK/modulo, optimasi rute |
+| `pm-04-01` | Grafik & Statistik Kontekstual | `V3 +VISUAL_FIRST` | 2 | TUNTAS | `p1` (3): Statistik survei, indeks tertimbang, perubahan anggota · `p2` (2): Grafik *scatter/boxplot/histogram*, verifikasi klaim berita |
+| `pm-04-02` | Peluang & Keputusan Data | `V3` | 1 | TUNTAS | 4 sub-pola: Mekanisme permainan, peluang bersyarat kontingensi, pilihan risiko terkecil, pengayaan sistem gugur |
+| `pm-04-03` | Nilai Harapan & Kombinatorika | `V3` | 1 | TUNTAS | 4 sub-pola: *Expected value*, keputusan rasional, sandi/PIN/kursi, *round-robin* $\binom{n}{2}$ |
+
+---
+
+## 5. Rencana Uji Coba Canary (7 Episode = 100% Cakupan Sub-Format & Modifier)
+
+Sebelum produksi massal 142 episode, uji dulu **7 Episode Canary** (tepat 1 wakil untuk setiap Sub-Format `V1A–V4B`, sekaligus menguji seluruh 3 Tier dan 3 Modifier):
+
+| No | Episode Canary | Sub-Format & Modifier | Tier | Hal Kritis yang Diuji |
+| :---: | :--- | :--- | :---: | :--- |
+| **1** | `pu-02-02-p2` *(Negasi Tricky)* | **V1A** | TUNTAS | Uji pembuka A1 (salah intuisi), panah `LogicArrowVenn`, pembahasan tuntas 3 pola negasi tricky tanpa muter. |
+| **2** | `pbm-01-03` *(Kata Baku & K-T-S-P)* | **V1B +TABEL_WEB** | RINGKAS | Uji pembuka A2 (kalimat rusak), disiplin tidak membacakan daftar hafalan, `RuleContrastDiff` + jembatan ke Tabel Web. |
+| **3** | `pk-01-05-p3` *(Grafik Parabola)* | **V2A +VISUAL_FIRST +TABEL_WEB** | TUNTAS | Uji pembuka A3, grafik `GeoGraphCanvas` tampil duluan sebelum KaTeX `StepMathBoard`, pecahan 3-part yang lega. |
+| **4** | `pk-02-05` *(Flowchart Bilangan)* | **V2B +VISUAL_FIRST** | TUNTAS | Uji pembuka B1 (aturan langsung), penelusuran iterasi & *backtracking* lewat `LiveTraceTable`. |
+| **5** | `pm-01-03-p1` *(Campuran & Skala $k^2$)* | **V3** | TUNTAS | Uji pembuka A4 (jebakan $k^2$), coret *noise* `DataFilterCard`, alur `ThreeStageModel` + cek satuan. |
+| **6** | `lbe-01-02-p2` *(Tone, Attitude & Bias)* | **V4A +BILINGUAL +TABEL_WEB** | TUNTAS | Uji pembuka B2 (*question-first*), `XRaySnippetBox` 1–2 kalimat Inggris di HP 720p, `DistractorStrikeList`, audio bilingual. |
+| **7** | `pu-01-05` *(5 Skala Kepastian)* | **V4B** | TUNTAS | Uji pembuka A5 (1 premis 2 jebakan), ketajaman batas 5 status pada `DecisionMatrixBoard` dalam 1 video utuh. |
+
+### Workflow Eksekusi (Hemat Limit Antigravity)
+1. **Tahap 1 — Bangun `remotion_web/` Modular (Tugas Utama Sisa Limit Antigravity):**
+   - Bangun 13 komponen modular di atas + skema `scene.v4.schema.json` + skrip validator `scripts/validate_video_v4.py` (cek otomatis rumus anggaran kata/sub-pola, larangan hook klise, batas ≤25 kata/layar, dan `scene.json` ≤220 baris) + render uji minimal 1–2 dummy MP4 720p untuk memastikan pipeline lokal 100% jalan.
+2. **Tahap 2 — Uji Naskah 7 Canary (Lewat `@Utbk-Mcp`, 0 Limit AGY):**
+   - Tulis 7 naskah Canary (`video/scripts/{id}.v4.json`) sesuai kontrak sub-format & rumus kata, audit rasa bahasa & ketajaman di chat, lalu perbarui `video/master_produksi_v4.csv` (142 baris).
+3. **Tahap 3 — Generate Audio TTS & Render 7 MP4 Canary (Offline Lokal `d:\audio final`):**
+   - Render 7 MP4 720p dan tonton langsung di layar HP (portrait & landscape) terhadap **8 Gerbang Lulus**:
+     1. **Nol Hook Garing:** `0:00–0:15` persis mengikuti pola pembuka sub-formatnya (`A1`–`A5`, `B1`–`B2`).
+     2. **Lulus Rumus Kepadatan:** 0 pelanggaran `OVERLOAD` (terlalu singkat) maupun `UNDERLOAD` (muter-muter).
+     3. **Anti-Redundansi Layar:** Maks. 25 kata aktif bersamaan; teks layar ≠ salinan audio.
+     4. **Keterbacaan HP & Aksesibilitas:** Tajam tanpa *pinch-zoom* + lolos *redundant coding* (`✓`/`✕`, bukan warna saja).
+     5. **Akurasi 100%:** 0 salah hitung/logika/EYD V/KBBI VI, 0 bocor sub-bab sebelah.
+     6. **Zero Custom Code per Episode:** Seluruh 7 Canary dirender dari 1 template 13 komponen + `scene.json` ≤220 baris.
+     7. **Audio & Outro Bersih:** 0 CTA lisan, aba-aba pause kuis jelas (`5/7 dtk`), EndCard `skolace.my.id` tepat `2,0 dtk`.
+     8. **Efisiensi File R2:** Rata-rata ≤15–22 MB/episode 720p (`+faststart`, lancar di jaringan HP).
