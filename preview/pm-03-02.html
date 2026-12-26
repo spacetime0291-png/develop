@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Luas dan Volume Bangun Gabungan dalam Konteks Fisik — Preview UTBK</title>
+  <style>
+  :root {
+    --font-scale: 1;
+    --bg: #0B1120;
+    --surface: #111827;
+    --surface-2: #0F172A;
+    --surface-3: #162033;
+    --border: #1E293B;
+    --border-strong: #334155;
+    --text: #E2E8F0;
+    --text-muted: #94A3B8;
+    --text-strong: #F8FAFC;
+    --accent: #38BDF8;
+    --accent-soft: #7DD3FC;
+    --ok: #22C55E;
+    --ok-soft: rgba(20, 83, 45, 0.34);
+    --ok-text: #4ADE80;
+    --err: #EF4444;
+    --err-soft: rgba(127, 29, 29, 0.3);
+    --err-text: #FCA5A5;
+    --warn-text: #FCD34D;
+    --warn-soft: rgba(245, 158, 11, 0.14);
+  }
+  * { box-sizing: border-box; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body {
+    margin: 0;
+    padding: 10px 8px 48px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.58;
+  }
+  .container {
+    width: 100%;
+    max-width: 460px;
+    min-width: 0;
+    margin: 0 auto;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    position: sticky;
+    top: 0;
+    z-index: 25;
+    background: rgba(11, 17, 32, 0.96);
+    backdrop-filter: blur(8px);
+    padding: 7px 2px;
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .font-ctrl {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 2px 4px;
+  }
+  .font-ctrl button {
+    background: transparent;
+    border: none;
+    color: var(--text-strong);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    min-width: 30px;
+  }
+  .font-ctrl button:hover { background: #1E293B; }
+  .font-ctrl button#font-reset {
+    color: var(--accent-soft);
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-radius: 0;
+  }
+  #content-root {
+    font-size: calc(15px * var(--font-scale));
+    line-height: 1.58;
+    min-width: 0;
+  }
+  #content-root, .card, .card-soft, .rule-card, .diff-card, .tc-box,
+  .xray-box, .bs-card, .drawer-card, .drawer-item, .opsi-item,
+  p, li, h1, h2, h3, td, th, blockquote {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    min-width: 0;
+  }
+  #content-root h1 {
+    margin: 0 0 6px;
+    font-size: 1.28em;
+    line-height: 1.3;
+    color: var(--text-strong);
+  }
+  #content-root h2 {
+    margin: 0 0 8px;
+    font-size: 1.02em;
+    line-height: 1.35;
+    color: var(--accent-soft);
+  }
+  #content-root h3 {
+    margin: 10px 0 6px;
+    font-size: 0.96em;
+    line-height: 1.38;
+    color: var(--text-strong);
+  }
+  #content-root p { margin: 0 0 8px; font-size: 1em; }
+  #content-root p:last-child { margin-bottom: 0; }
+  #content-root ul, #content-root ol { margin: 6px 0 10px 18px; padding: 0; font-size: 1em; }
+  #content-root li { margin-bottom: 5px; }
+  blockquote {
+    margin: 8px 0;
+    padding: 9px 11px;
+    background: var(--surface-2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    color: var(--text-strong);
+    font-size: 0.95em;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    color: var(--accent-soft);
+    font-size: 0.72em;
+    font-weight: 700;
+  }
+  .badge-freq {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--warn-soft);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: var(--warn-text);
+    font-size: 0.72em;
+    font-weight: 600;
+  }
+  .badge-pola {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.42);
+    color: #BAE6FD;
+    font-size: 0.71em;
+    font-weight: 700;
+  }
+  .badge-en {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(167, 139, 250, 0.16);
+    border: 1px solid rgba(167, 139, 250, 0.42);
+    color: #DDD6FE;
+    font-size: 0.71em;
+    font-weight: 700;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px;
+    margin-bottom: 12px;
+  }
+  .card-soft {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 10px 12px;
+    margin-top: 10px;
+  }
+  .card-intro {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    font-size: 0.94em;
+  }
+  .card-warn {
+    background: rgba(127, 29, 29, 0.25);
+    border: 1px solid rgba(239, 68, 68, 0.55);
+    border-radius: 10px;
+    padding: 10px 12px;
+    color: var(--err-text);
+    font-size: 0.88em;
+    margin: 8px 0;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.86em;
+    background: #1E293B;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #FDE68A;
+  }
+  pre {
+    background: #020617;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    font-size: 0.8em;
+    line-height: 1.48;
+  }
+  .svg-wrap {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px;
+    margin: 10px 0;
+    overflow: hidden;
+    text-align: center;
+  }
+  .svg-wrap svg {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+  .cell-sub {
+    color: var(--text-muted);
+    font-size: 0.88em;
+    line-height: 1.48;
+  }
+  .cell-simbol {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.82em;
+    color: var(--accent-soft);
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  /* Stacked Rule Card (pengganti tabel 3 kolom sempit di HP 360px) */
+  .rule-list { display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }
+  .rule-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 11px;
+    padding: 10px 11px;
+  }
+  .rule-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+  .rule-title { font-weight: 700; color: var(--text-strong); font-size: 0.94em; }
+  .rule-example {
+    font-size: 0.88em;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 9px;
+    margin-bottom: 7px;
+  }
+  .rule-pair { display: flex; flex-direction: column; gap: 6px; }
+  .rule-ok, .rule-err {
+    border-radius: 8px;
+    padding: 7px 9px;
+    font-size: 0.87em;
+    line-height: 1.45;
+  }
+  .rule-ok {
+    background: rgba(20, 83, 45, 0.22);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    border-left: 3px solid var(--ok);
+  }
+  .rule-err {
+    background: rgba(127, 29, 29, 0.22);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    border-left: 3px solid var(--err);
+  }
+  .rule-tag {
+    display: block;
+    font-size: 0.78em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 2px;
+  }
+  .rule-ok .rule-tag { color: var(--ok-text); }
+  .rule-err .rule-tag { color: var(--err-text); }
+  /* Stacked Diff Card (T1B Salah -> Benar) */
+  .diff-list { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+  .diff-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-size: 0.89em;
+  }
+  .diff-label { font-size: 0.76em; font-weight: 700; color: var(--accent-soft); margin-bottom: 5px; }
+  .diff-bad {
+    background: var(--err-soft);
+    border-left: 3px solid var(--err);
+    padding: 6px 8px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+    color: #FEE2E2;
+  }
+  .diff-good {
+    background: var(--ok-soft);
+    border-left: 3px solid var(--ok);
+    padding: 6px 8px;
+    border-radius: 6px;
+    color: #DCFCE7;
+  }
+  .diff-note {
+    margin-top: 5px;
+    font-size: 0.84em;
+    color: var(--text-muted);
+  }
+  /* Safe-Scroll Trace Table (khusus T2B / tabel data) */
+  .scroll-hint {
+    display: none;
+    font-size: 0.74em;
+    color: var(--accent-soft);
+    margin: 2px 0 4px;
+    text-align: right;
+  }
+  .scroll-hint.show { display: block; }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    -webkit-overflow-scrolling: touch;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84em;
+    line-height: 1.42;
+  }
+  th, td {
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    padding: 7px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th:last-child, td:last-child { border-right: none; }
+  tr:last-child td { border-bottom: none; }
+  th {
+    background: #1E293B;
+    color: var(--text-strong);
+    font-weight: 700;
+  }
+  .trace-table-wrap table { min-width: 340px; width: max-content; }
+  .trace-table-wrap th:first-child,
+  .trace-table-wrap td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: #172033;
+    font-weight: 700;
+    color: var(--accent-soft);
+    box-shadow: 2px 0 4px rgba(0, 0, 0, 0.35);
+  }
+  /* Navigasi variasi 1 deret progresif */
+  .var-nav { margin: 8px 0 12px; }
+  .var-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .var-pill {
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.8em;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    min-width: 38px;
+    text-align: center;
+  }
+  .var-pill.active {
+    background: #0284C7;
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+  .var-panel { display: none; }
+  .var-panel.active { display: block; }
+  .legacy-note {
+    font-size: 0.75em;
+    color: var(--warn-text);
+    margin: 0 0 8px;
+    background: var(--warn-soft);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 8px;
+    padding: 5px 8px;
+  }
+  /* Tebak Cepat eksplisit & interaktif */
+  .tc-box {
+    background: var(--surface-3);
+    border: 1px solid var(--border-strong);
+    border-radius: 11px;
+    padding: 10px;
+    margin: 10px 0 6px;
+  }
+  .tc-tag {
+    display: inline-block;
+    font-size: 0.7em;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent-soft);
+    margin-bottom: 4px;
+  }
+  .tc-question {
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: 0.94em;
+    margin-bottom: 8px;
+  }
+  .tc-explain {
+    background: var(--surface-2);
+    border-left: 3px solid var(--ok);
+    border-radius: 0 8px 8px 0;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    font-size: 0.89em;
+  }
+  .opsi-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.92em;
+    font-family: inherit;
+    line-height: 1.46;
+  }
+  button.opsi-item { cursor: pointer; }
+  button.opsi-item:hover { border-color: var(--accent); }
+  .opsi-item:last-child { margin-bottom: 0; }
+  .opsi-item.benar {
+    border-color: var(--ok);
+    background: var(--ok-soft);
+    color: var(--text-strong);
+  }
+  .opsi-item.salah {
+    border-color: var(--err);
+    background: var(--err-soft);
+    color: #FEE2E2;
+  }
+  .opsi-label {
+    font-weight: 800;
+    color: var(--accent);
+    min-width: 20px;
+    flex-shrink: 0;
+  }
+  .opsi-item.benar .opsi-label { color: var(--ok-text); }
+  .opsi-item.salah .opsi-label { color: var(--err-text); }
+  .opsi-text { flex: 1; min-width: 0; }
+  /* X-Ray Bukti (T4) */
+  .xray-box {
+    background: rgba(2, 132, 199, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-left: 3px solid var(--accent);
+    border-radius: 9px;
+    padding: 9px 10px;
+    margin: 8px 0 10px;
+    font-size: 0.89em;
+  }
+  .xray-tag {
+    display: inline-block;
+    font-size: 0.72em;
+    font-weight: 800;
+    color: var(--accent-soft);
+    background: #0F172A;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 1px 7px;
+    margin-bottom: 5px;
+  }
+  .xray-quote {
+    color: var(--text-strong);
+    font-style: italic;
+    margin-bottom: 5px;
+  }
+  .xray-para { color: #BBF7D0; font-size: 0.94em; }
+  /* Drawer Wacana inline (T4) */
+  details.passage-drawer {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    margin: 6px 0 10px;
+    overflow: hidden;
+  }
+  details.passage-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 8px 10px;
+    font-size: 0.84em;
+    font-weight: 700;
+    color: var(--accent-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  details.passage-drawer > summary::-webkit-details-marker { display: none; }
+  details.passage-drawer > summary::after { content: "Buka ▾"; font-size: 0.85em; color: var(--text-muted); }
+  details.passage-drawer[open] > summary::after { content: "Tutup ▴"; }
+  .passage-box {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 10px 12px;
+    max-height: 300px;
+    overflow-y: auto;
+    font-size: 0.9em;
+    line-height: 1.62;
+    -webkit-overflow-scrolling: touch;
+  }
+  .passage-hint {
+    font-size: 0.74em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  /* Format Zona 3: P vs Q, KD, Pernyataan 1-2-3-4, Benar-Salah, Isian Singkat */
+  .pq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 8px 0 10px;
+  }
+  .pq-col {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 8px 10px;
+    text-align: center;
+    min-width: 0;
+  }
+  .pq-head {
+    font-weight: 800;
+    color: var(--accent-soft);
+    font-size: 0.82em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+  .kd-stmt {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-left: 3px solid #A78BFA;
+    border-radius: 8px;
+    padding: 7px 10px;
+    margin: 6px 0;
+    font-size: 0.92em;
+  }
+  .bs-list { display: flex; flex-direction: column; gap: 7px; margin: 8px 0 10px; }
+  .bs-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-size: 0.9em;
+  }
+  .bs-no { font-size: 0.75em; font-weight: 800; color: var(--accent-soft); margin-bottom: 3px; }
+  .bs-ans {
+    display: none;
+    margin-top: 6px;
+    padding-top: 5px;
+    border-top: 1px dashed var(--border-strong);
+    font-size: 0.85em;
+  }
+  .bs-ans.open { display: block; }
+  .bs-pill-true, .bs-pill-false {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.8em;
+    margin-right: 6px;
+  }
+  .bs-pill-true { background: var(--ok-soft); border: 1px solid var(--ok); color: var(--ok-text); }
+  .bs-pill-false { background: var(--err-soft); border: 1px solid var(--err); color: var(--err-text); }
+  .short-answer-box {
+    background: var(--surface-2);
+    border: 1px dashed var(--border-strong);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 8px 0 6px;
+  }
+  .short-answer-label {
+    font-size: 0.75em;
+    font-weight: 700;
+    color: var(--accent-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 5px;
+  }
+  .short-answer-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    color: var(--text-strong);
+    padding: 9px 10px;
+    font-size: 0.94em;
+    font-family: inherit;
+  }
+  .short-answer-input:focus { outline: none; border-color: var(--accent); }
+  .soal-meta-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    color: var(--accent-soft);
+    font-size: 0.7em;
+    font-weight: 700;
+    vertical-align: middle;
+  }
+  .btn-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 8px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: #1E293B;
+    color: var(--accent-soft);
+    font-size: 0.88em;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-toggle:hover { border-color: var(--accent); }
+  .reveal-box {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-strong);
+  }
+  .reveal-box.open { display: block; }
+  /* Laci referensi detail_materi_lengkap (TABEL_LACI) */
+  details.drawer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  details.drawer-card > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 12px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.94em;
+    color: var(--accent-soft);
+  }
+  details.drawer-card > summary::-webkit-details-marker { display: none; }
+  details.drawer-card > summary::after {
+    content: "▸";
+    color: var(--accent);
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+  }
+  details.drawer-card[open] > summary::after { transform: rotate(90deg); }
+  .drawer-body { padding: 0 11px 11px; border-top: 1px solid var(--border); }
+  details.drawer-group {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    margin-top: 8px;
+    overflow: hidden;
+  }
+  details.drawer-group > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 9px 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.88em;
+    color: var(--text-strong);
+  }
+  details.drawer-group > summary::-webkit-details-marker { display: none; }
+  details.drawer-group > summary::after { content: "+"; color: var(--accent-soft); font-weight: 700; }
+  details.drawer-group[open] > summary::after { content: "−"; }
+  .drawer-group-body { padding: 0 10px 10px; border-top: 1px solid var(--border); }
+  .drawer-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 10px;
+    margin-top: 7px;
+    font-size: 0.86em;
+    line-height: 1.46;
+  }
+  .drawer-item-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; }
+  .drawer-field { margin-top: 4px; color: var(--text); }
+  .drawer-field-label {
+    font-size: 0.78em;
+    font-weight: 700;
+    color: var(--text-muted);
+    display: block;
+  }
+  .drawer-field-trap .drawer-field-label { color: var(--err-text); }
+  /* Step timeline (T3 / T2A) */
+  .step-block {
+    border-left: 2px solid var(--accent);
+    padding-left: 10px;
+    margin: 8px 0;
+  }
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+  .katex { font-size: 1em; }
+  /* Index page */
+  .index-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 13px;
+    margin-bottom: 8px;
+  }
+  .index-link:hover { border-color: var(--accent); }
+  .index-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; font-size: 0.95em; }
+  .index-meta { font-size: 0.77em; color: var(--text-muted); }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+  .filter-chip {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.76em;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-chip.active { background: #0284C7; border-color: var(--accent); color: #fff; }
+  .footer { margin-top: 20px; text-align: center; font-size: 11px; color: #64748B; }
+  @media (max-width: 390px) {
+    body { padding: 8px 6px 40px; }
+    .card { padding: 12px; }
+  }
+</style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+
+</head>
+<body>
+  <main class="container">
+    <div class="topbar">
+      <a href="index.html">&larr; Daftar</a>
+      <div class="font-ctrl" aria-label="Ukuran teks"><button type="button" id="font-dec" aria-label="Perkecil teks">A-</button><button type="button" id="font-reset" aria-label="Reset ukuran teks">A</button><button type="button" id="font-inc" aria-label="Perbesar teks">A+</button></div>
+    </div>
+    <div id="content-root">
+      <div class="card"><div class="meta-row"><span class="badge">PM</span><span class="badge">INTI</span><span class="badge-pola">Pola T3</span><span class="badge-freq">&#128293; Sangat Tinggi</span></div><h1>Luas dan Volume Bangun Gabungan dalam Konteks Fisik</h1><div class="cell-sub">Bab 3: Geometri Terapan dan Pengukuran</div></div>
+<div class="card"><h2>Pemantik Cepat</h2><p>Kontainer $3\text{ m} \times 2\text{ m} \times 2\text{ m}$ ($V = 12\text{ m}^3$) akan diisi kardus kubus berusuk $0{,}8\text{ m}$ ($V = 0{,}512\text{ m}^3$). Apakah pasti muat $\lfloor 12 / 0{,}512 \rfloor = 23$ kardus?</p><div style="margin-top:8px;"><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item" ><div class="opsi-text">Pasti muat 23 kardus karena volume totalnya mencukupi</div></div><div class="opsi-item benar" ><div class="opsi-text">Tidak, hanya muat 12 kardus karena dihitung per sisi</div></div><p>Kardus tidak dapat dipotong untuk mengisi celah sisa. Hitung per rusuk lalu bulatkan ke bawah: $\lfloor 3/0{,}8 \rfloor \times \lfloor 2/0{,}8 \rfloor \times \lfloor 2/0{,}8 \rfloor = 3 \times 2 \times 2 = 12$ kardus.</p></div></div></div>
+<div class="card"><div class="svg-wrap"><svg viewBox='0 0 360 190' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='190' fill='#0B1120' stroke='#1E293B' rx='10'/><rect x='14' y='14' width='160' height='76' rx='8' fill='#111827' stroke='#334155'/><text x='24' y='32' fill='#F8FAFC' font-family='sans-serif' font-size='11' font-weight='bold'>1. Luas Terpapar</text><polygon points='44,40 28,58 60,58' fill='#38BDF8' fill-opacity='0.22' stroke='#38BDF8'/><rect x='28' y='58' width='32' height='22' fill='#38BDF8' fill-opacity='0.22' stroke='#38BDF8'/><line x1='28' y1='80' x2='60' y2='80' stroke='#FB7185' stroke-dasharray='3 2'/><text x='70' y='56' fill='#38BDF8' font-family='sans-serif' font-size='11'>Luar saja</text><text x='70' y='73' fill='#FB7185' font-family='sans-serif' font-size='11'>Alas buang</text><rect x='186' y='14' width='160' height='76' rx='8' fill='#111827' stroke='#334155'/><text x='196' y='32' fill='#F8FAFC' font-family='sans-serif' font-size='11' font-weight='bold'>2. Pengemasan</text><rect x='198' y='42' width='52' height='36' fill='none' stroke='#E2E8F0'/><rect x='198' y='42' width='14' height='14' fill='#4ADE80' fill-opacity='0.25' stroke='#4ADE80'/><rect x='212' y='42' width='14' height='14' fill='#4ADE80' fill-opacity='0.25' stroke='#4ADE80'/><rect x='226' y='42' width='14' height='14' fill='#4ADE80' fill-opacity='0.25' stroke='#4ADE80'/><rect x='240' y='42' width='10' height='36' fill='#FB7185' fill-opacity='0.25' stroke='#FB7185' stroke-dasharray='2 2'/><text x='258' y='58' fill='#4ADE80' font-family='sans-serif' font-size='11'>Bulat ↓</text><text x='258' y='74' fill='#FB7185' font-family='sans-serif' font-size='11'>Sisa celah</text><rect x='14' y='100' width='160' height='76' rx='8' fill='#111827' stroke='#334155'/><text x='24' y='118' fill='#F8FAFC' font-family='sans-serif' font-size='11' font-weight='bold'>3. Pipa Berongga</text><circle cx='48' cy='148' r='20' fill='#38BDF8' fill-opacity='0.22' stroke='#38BDF8'/><circle cx='48' cy='148' r='11' fill='#0B1120' stroke='#FB7185' stroke-dasharray='3 2'/><text x='78' y='143' fill='#38BDF8' font-family='sans-serif' font-size='11'>V = π(R²-r²)t</text><text x='78' y='160' fill='#FBBF24' font-family='sans-serif' font-size='11'>m = ρ × V</text><rect x='186' y='100' width='160' height='76' rx='8' fill='#111827' stroke='#334155'/><text x='196' y='118' fill='#F8FAFC' font-family='sans-serif' font-size='11' font-weight='bold'>4. Pindah Cairan</text><path d='M 196 140 A 16 16 0 0 0 228 140 Z' fill='#38BDF8' fill-opacity='0.35' stroke='#38BDF8'/><rect x='240' y='128' width='22' height='36' fill='none' stroke='#E2E8F0'/><rect x='240' y='144' width='22' height='20' fill='#38BDF8' fill-opacity='0.35' stroke='#38BDF8'/><text x='272' y='143' fill='#38BDF8' font-family='sans-serif' font-size='11'>V₁ = V₂</text><text x='272' y='160' fill='#4ADE80' font-family='sans-serif' font-size='11'>Cek h ≤ t</text></svg><div class="cell-sub" style="margin-top:6px;">Peta empat situasi fisik utama geometri terapan PM UTBK.</div></div></div>
+<div class="card"><h2>Peta Translasi: Frasa Cerita → Model → Jebakan Satuan</h2><div class="card-intro"><p>Penalaran Matematika menerjemahkan kendala fisik nyata ke model geometri. Gunakan 4 langkah tetap pada setiap kasus: <strong>Data Kunci → Model → Hitung Vertikal → Cek Kewajaran &amp; Pembulatan</strong>.</p></div><div class="rule-list"><div class="rule-card"><div class="rule-head"><span class="rule-title">Terpal / Cat Sisi Luar</span><span class="cell-simbol">2πrt + πrs</span></div><div class="rule-example">Silo tabung-kerucut tanpa plafon tengah &amp; alas tanah.</div><div class="rule-pair"><div class="rule-ok"><span class="rule-tag">Arti Variabel &amp; Satuan</span>Jumlahkan hanya bidang luar terpapar; semua ukuran dalam meter agar sepadan $\text{m}^2$/gulung.</div><div class="rule-err"><span class="rule-tag">Jebakan Satuan / Batas</span>Ikut menghitung alas atau sekat dalam yang tidak dilapisi.<div class="cell-sub" style="margin-top:3px;">Contoh salah: Membulatkan gulung/kaleng ke bawah saat masih kurang.</div></div></div></div><div class="rule-card"><div class="rule-head"><span class="rule-title">Susunan Kardus Utuh</span><span class="cell-simbol">⌊P/p⌋·⌊L/l⌋·⌊T/t⌋</span></div><div class="rule-example">Kardus $50\times 40\times 30\text{ cm}$ dalam kontainer $220\times 150\times 120\text{ cm}$.</div><div class="rule-pair"><div class="rule-ok"><span class="rule-tag">Arti Variabel &amp; Satuan</span>Uji orientasi $(p,l,t)$ terhadap rusuk kontainer dengan fungsi lantai (bulat ke bawah).</div><div class="rule-err"><span class="rule-tag">Jebakan Satuan / Batas</span>Membagi volume total kontainer dengan volume satu kardus.<div class="cell-sub" style="margin-top:3px;">Contoh salah: Menganggap 66 kardus muat padahal maksimum hanya 63.</div></div></div></div><div class="rule-card"><div class="rule-head"><span class="rule-title">Pipa Berongga &amp; Massa</span><span class="cell-simbol">m = ρ·π(R²-r²)t</span></div><div class="rule-example">Panjang $10\text{ m}$ dengan massa jenis $\rho = 7{,}5\text{ g/cm}^3$.</div><div class="rule-pair"><div class="rule-ok"><span class="rule-tag">Arti Variabel &amp; Satuan</span>Samakan panjang ke cm ($1.000\text{ cm}$), dapat massa gram, lalu bagi $1.000$ untuk kg.</div><div class="rule-err"><span class="rule-tag">Jebakan Satuan / Batas</span>Memakai jari-jari dalam sama dengan tebal dinding.<div class="cell-sub" style="margin-top:3px;">Contoh salah: Lupa bahwa $r = R - d$ dan lupa ubah meter ke cm.</div></div></div></div><div class="rule-card"><div class="rule-head"><span class="rule-title">Perpindahan Cairan</span><span class="cell-simbol">V1 = V2</span></div><div class="rule-example">Air setengah bola dituang penuh ke tangki tabung vertikal.</div><div class="rule-pair"><div class="rule-ok"><span class="rule-tag">Arti Variabel &amp; Satuan</span>Biarkan $\pi$ dalam simbol agar tercoret; cek apakah tinggi air $h \le t_{\text{tangki}}$.</div><div class="rule-err"><span class="rule-tag">Jebakan Satuan / Batas</span>Tidak mengecek batas tumpah saat $h$ melebihi tinggi wadah.<div class="cell-sub" style="margin-top:3px;">Contoh salah: Membulatkan $\pi$ terlalu kasar menjadi $3{,}1$.</div></div></div></div></div></div>
+<div class="card"><h2>Yang Sering Bikin Terkecoh</h2><ul><li>Kemasan belanja (gulung terpal, kaleng cat) wajib dibulatkan ke <strong>atas</strong>; kapasitas muatan (kardus utuh) wajib dibulatkan ke <strong>bawah</strong>.</li><li>Selalu cek konversi satuan sebelum mengalikan: $1\text{ m} = 100\text{ cm}$, $1\text{ kg} = 1.000\text{ gram}$.</li></ul></div>
+<div class="card"><h2>Variasi Soal</h2><div class="var-nav"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button></div></div><div class="var-panel active" id="var-1"><h3>V1. Kebutuhan Terpal Silo Tabung-Kerucut</h3><div class="svg-wrap"><svg viewBox='0 0 360 190' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='190' fill='#0B1120' stroke='#1E293B' rx='10'/><polygon points='92,26 50,76 134,76' fill='#38BDF8' fill-opacity='0.2' stroke='#38BDF8' stroke-width='2'/><rect x='50' y='76' width='84' height='68' fill='#38BDF8' fill-opacity='0.2' stroke='#38BDF8' stroke-width='2'/><line x1='50' y1='76' x2='134' y2='76' stroke='#FB7185' stroke-dasharray='4 3'/><line x1='50' y1='144' x2='134' y2='144' stroke='#FB7185' stroke-dasharray='4 3'/><text x='32' y='115' fill='#E2E8F0' font-family='sans-serif' font-size='11'>5 m</text><text x='126' y='52' fill='#38BDF8' font-family='sans-serif' font-size='11'>s=10</text><text x='92' y='162' fill='#FB7185' font-family='sans-serif' font-size='11' text-anchor='middle'>r = 6 m (alas diabaikan)</text><rect x='172' y='34' width='170' height='124' rx='8' fill='#111827' stroke='#334155'/><text x='184' y='58' fill='#38BDF8' font-family='sans-serif' font-size='12' font-weight='bold'>Bidang Terpapar</text><text x='184' y='83' fill='#E2E8F0' font-family='sans-serif' font-size='11'>Kerucut: 188,4 m²</text><text x='184' y='105' fill='#E2E8F0' font-family='sans-serif' font-size='11'>Tabung:  188,4 m²</text><text x='184' y='128' fill='#E2E8F0' font-family='sans-serif' font-size='11'>Total:   376,8 m²</text><text x='184' y='148' fill='#4ADE80' font-family='sans-serif' font-size='12' font-weight='bold'>→ 8 gulung (bulat ↑)</text></svg><div class="cell-sub" style="margin-top:6px;">Silo tabung-kerucut berlapis terpal pada selimut luar (376,8 m²).</div></div><p>Silo desa berupa tabung ($d = 12\text{ m}, t = 5\text{ m}$) dan atap kerucut ($s = 10\text{ m}$) tanpa plafon tengah. Terpal dijual per gulung $50\text{ m}^2$ seharga Rp1.500.000,00 ($\pi = 3{,}14$). Hitung biaya minimum.</p><div class="tc-box" id="tc-var-1" data-ans="1"><span class="tc-tag">Tebak Cepat</span><div class="tc-question">Jika luas terpal terhitung $376{,}8\text{ m}^2$ dan wajib beli gulungan utuh $50\text{ m}^2$, berapa gulung yang harus dibeli?</div><button type="button" class="opsi-item tc-opt" data-group="tc-var-1" data-oi="0"><div class="opsi-text">7 gulung</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-1" data-oi="1"><div class="opsi-text">8 gulung</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-1" data-oi="2"><div class="opsi-text">9 gulung</div></button></div><button type="button" class="btn-toggle" data-reveal="rev-var-1" data-tc="tc-var-1" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><div class="tc-explain"><strong>Penjelasan cepat:</strong> $7 \times 50 = 350\text{ m}^2$ masih kurang untuk menutup $376{,}8\text{ m}^2$, sehingga wajib dibulatkan ke atas menjadi $8$ gulung.</div><div class="step-block"><p><strong>1. Data Kunci:</strong> $r = \frac{12}{2} = 6\text{ m}$, $t = 5\text{ m}$, $s = 10\text{ m}$, $\pi = 3{,}14$, isi $1$ gulung $= 50\text{ m}^2$.</p><p><strong>2. Model:</strong> hanya sisi luar terpapar (alas tanah &amp; batas tengah diabaikan):</p><p>$$L = 2\pi r t + \pi r s$$</p><p><strong>3. Hitung Vertikal:</strong></p><ul><li>Selimut tabung $= 2 \times 3{,}14 \times 6 \times 5 = 188{,}4\text{ m}^2$</li><li>Selimut kerucut $= 3{,}14 \times 6 \times 10 = 188{,}4\text{ m}^2$</li><li>Total luas $= 188{,}4 + 188{,}4 = 376{,}8\text{ m}^2$</li></ul><p><strong>4. Cek Kewajaran &amp; Pembulatan:</strong> $7$ gulung $= 350\text{ m}^2$ (kurang), $8$ gulung $= 400\text{ m}^2$ (cukup). Biaya $= 8 \times \text{Rp}1.500.000 = \text{Rp}12.000.000$.</p></div><div class="card-soft"><p>Hitung bidang luar yang terpapar saja, lalu bulatkan jumlah kemasan belanja ke atas.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Pengemasan Kardus Optimum di Kontainer</h3><div class="svg-wrap"><svg viewBox='0 0 360 185' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='185' fill='#0B1120' stroke='#1E293B' rx='10'/><text x='88' y='26' fill='#94A3B8' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>(50×40×30) = 48</text><rect x='22' y='38' width='132' height='92' fill='none' stroke='#E2E8F0'/><rect x='22' y='38' width='116' height='74' fill='#38BDF8' fill-opacity='0.18' stroke='#38BDF8'/><rect x='138' y='38' width='16' height='92' fill='#FB7185' fill-opacity='0.28' stroke='#FB7185' stroke-dasharray='3 2'/><rect x='22' y='112' width='116' height='18' fill='#FB7185' fill-opacity='0.28' stroke='#FB7185' stroke-dasharray='3 2'/><text x='80' y='80' fill='#38BDF8' font-family='sans-serif' font-size='12' text-anchor='middle'>4 × 3 × 4</text><text x='80' y='125' fill='#FB7185' font-family='sans-serif' font-size='11' text-anchor='middle'>Sisa besar</text><text x='270' y='26' fill='#4ADE80' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>(30×50×40) = 63</text><rect x='204' y='38' width='132' height='92' fill='none' stroke='#E2E8F0'/><rect x='204' y='38' width='125' height='92' fill='#4ADE80' fill-opacity='0.2' stroke='#4ADE80'/><rect x='329' y='38' width='7' height='92' fill='#FB7185' fill-opacity='0.35'/><text x='266' y='88' fill='#4ADE80' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>7 × 3 × 3</text><text x='180' y='162' fill='#FBBF24' font-family='sans-serif' font-size='11' text-anchor='middle'>Maksimum 63 kardus (bukan 66 dari bagi volume)</text></svg><div class="cell-sub" style="margin-top:6px;">Tata letak optimum (30×50×40) meminimalkan celah sisa menjadi 63 kardus.</div></div><p>Kontainer berukuran dalam $220 \times 150 \times 120\text{ cm}$ diisi kardus $50 \times 40 \times 30\text{ cm}$ secara seragam tanpa dimiringkan. Berapa muatan maksimum?</p><div class="tc-box" id="tc-var-2" data-ans="2"><span class="tc-tag">Tebak Cepat</span><div class="tc-question">Orientasi kardus $(p, l, t)$ manakah yang memberi muatan maksimum pada kontainer $220 \times 150 \times 120$?</div><button type="button" class="opsi-item tc-opt" data-group="tc-var-2" data-oi="0"><div class="opsi-text">$(50, 40, 30) \rightarrow 48$ kardus</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-2" data-oi="1"><div class="opsi-text">$(40, 50, 30) \rightarrow 60$ kardus</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-2" data-oi="2"><div class="opsi-text">$(30, 50, 40) \rightarrow 63$ kardus</div></button></div><button type="button" class="btn-toggle" data-reveal="rev-var-2" data-tc="tc-var-2" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><div class="tc-explain"><strong>Penjelasan cepat:</strong> Posisi $(30, 50, 40)$ membagi habis $150 \div 50 = 3$ dan $120 \div 40 = 3$, serta $\lfloor 220/30 \rfloor = 7$, total $7 \times 3 \times 3 = 63$ kardus.</div><div class="step-block"><p><strong>1. Data Kunci:</strong> kontainer $(220, 150, 120)\text{ cm}$; kardus $(50, 40, 30)\text{ cm}$.</p><p><strong>2. Model:</strong> fungsi lantai per rusuk:</p><p>$$N = \left\lfloor \frac{220}{p} \right\rfloor \times \left\lfloor \frac{150}{l} \right\rfloor \times \left\lfloor \frac{120}{t} \right\rfloor$$</p><p><strong>3. Hitung Vertikal:</strong></p><ul><li>Uji $(50, 40, 30) = 4 \times 3 \times 4 = 48$ kardus</li><li>Uji $(40, 50, 30) = 5 \times 3 \times 4 = 60$ kardus</li><li>Uji $(30, 50, 40) = 7 \times 3 \times 3 = 63$ kardus</li></ul><p><strong>4. Cek Kewajaran &amp; Pembulatan:</strong> pembagian volume memberi $\frac{3.960.000}{60.000} = 66$, tetapi celah sisa $10\text{ cm}$ tidak bisa dipakai, sehingga maksimum nyata = <strong>$63$ kardus</strong>.</p></div><div class="card-soft"><p>Pasangkan rusuk kardus yang habis membagi rusuk kontainer dan bulatkan tiap sisi ke bawah.</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Massa Pipa Besi Silinder Berongga</h3><div class="svg-wrap"><svg viewBox='0 0 360 185' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='185' fill='#0B1120' stroke='#1E293B' rx='10'/><text x='100' y='26' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Pipa (ρ = 7,5 g/cm³)</text><rect x='34' y='52' width='120' height='74' fill='#38BDF8' fill-opacity='0.18' stroke='#38BDF8' stroke-width='2'/><rect x='34' y='66' width='120' height='46' fill='#0B1120' stroke='#FB7185' stroke-dasharray='4 3'/><text x='94' y='148' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>t = 10 m = 1.000 cm</text><text x='272' y='26' fill='#94A3B8' font-family='sans-serif' font-size='12' text-anchor='middle'>Penampang</text><circle cx='272' cy='90' r='44' fill='#38BDF8' fill-opacity='0.22' stroke='#38BDF8' stroke-width='2'/><circle cx='272' cy='90' r='31' fill='#0B1120' stroke='#FB7185' stroke-width='1.8' stroke-dasharray='4 3'/><text x='272' y='94' fill='#FB7185' font-family='sans-serif' font-size='11' text-anchor='middle'>r = 6</text><text x='272' y='152' fill='#FBBF24' font-family='sans-serif' font-size='11' text-anchor='middle'>R = 8 cm (tebal 2 cm)</text></svg><div class="cell-sub" style="margin-top:6px;">Penampang pipa besi berongga dengan R = 8 cm, r = 6 cm, tebal 2 cm, dan ρ = 7,5 g/cm³.</div></div><p>Pipa besi silinder berongga sepanjang $10\text{ m}$, diameter luar $16\text{ cm}$, tebal dinding $2\text{ cm}$, dan $\rho = 7{,}5\text{ gram/cm}^3$ ($\pi = \frac{22}{7}$). Hitung berat satu batang pipa (kg).</p><div class="tc-box" id="tc-var-3" data-ans="0"><span class="tc-tag">Tebak Cepat</span><div class="tc-question">Jika diameter luar pipa $16\text{ cm}$ dan tebal dinding $2\text{ cm}$, berapakah jari-jari dalam ($r$)?</div><button type="button" class="opsi-item tc-opt" data-group="tc-var-3" data-oi="0"><div class="opsi-text">$6\text{ cm}$</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-3" data-oi="1"><div class="opsi-text">$8\text{ cm}$</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-3" data-oi="2"><div class="opsi-text">$14\text{ cm}$</div></button></div><button type="button" class="btn-toggle" data-reveal="rev-var-3" data-tc="tc-var-3" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><div class="tc-explain"><strong>Penjelasan cepat:</strong> Jari-jari luar $R = 16 \div 2 = 8\text{ cm}$, sehingga jari-jari lubang dalam $r = 8 - 2 = 6\text{ cm}$.</div><div class="step-block"><p><strong>1. Data Kunci:</strong> $R = 8\text{ cm}$, $r = 6\text{ cm}$, $t = 10\text{ m} = 1.000\text{ cm}$, $\rho = 7{,}5\text{ g/cm}^3$.</p><p><strong>2. Model:</strong></p><p>$$V = \pi (R^2 - r^2) t \quad \text{dan} \quad m = \rho \times V$$</p><p><strong>3. Hitung Vertikal:</strong></p><ul><li>$R^2 - r^2 = 8^2 - 6^2 = 64 - 36 = 28$</li><li>$V = \frac{22}{7} \times 28 \times 1.000 = 88.000\text{ cm}^3$</li><li>$m = 7{,}5 \times 88.000 = 660.000\text{ gram}$</li></ul><p><strong>4. Cek Kewajaran &amp; Pembulatan:</strong> konversi gram ke kg ($\div 1.000$) menghasilkan <strong>$660\text{ kg}$</strong> (wajar untuk pipa baja $10\text{ m}$ berdinding $2\text{ cm}$).</p></div><div class="card-soft"><p>Hitung $R^2 - r^2$ dulu agar dicoret dengan $7$, lalu samakan satuan ke cm dan konversi akhir ke kg.</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Perpindahan Air &amp; Cek Batas Tumpah</h3><div class="svg-wrap"><svg viewBox='0 0 360 185' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='185' fill='#0B1120' stroke='#1E293B' rx='10'/><path d='M 28 84 A 46 46 0 0 0 120 84 Z' fill='#38BDF8' fill-opacity='0.3' stroke='#38BDF8' stroke-width='2'/><text x='74' y='74' fill='#FBBF24' font-family='sans-serif' font-size='11' text-anchor='middle'>R = 3 m</text><text x='74' y='152' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>½ Bola penuh</text><line x1='132' y1='96' x2='168' y2='96' stroke='#4ADE80' stroke-width='2'/><polygon points='168,92 176,96 168,100' fill='#4ADE80'/><rect x='194' y='44' width='66' height='98' fill='none' stroke='#E2E8F0' stroke-width='2'/><rect x='194' y='54' width='66' height='88' fill='#38BDF8' fill-opacity='0.28' stroke='#38BDF8'/><text x='227' y='158' fill='#FBBF24' font-family='sans-serif' font-size='11' text-anchor='middle'>r = 2 m, t = 5 m</text><text x='272' y='100' fill='#38BDF8' font-family='sans-serif' font-size='11'>h = 4,5 m</text><text x='272' y='52' fill='#4ADE80' font-family='sans-serif' font-size='11'>sisa 0,5 m</text></svg><div class="cell-sub" style="margin-top:6px;">Perpindahan seluruh air dari setengah bola (R = 3 m) ke tabung (r = 2 m) mencapai h = 4,5 m.</div></div><p>Air penuh dari bak setengah bola ($R = 3\text{ m}$) dituang ke tangki tabung vertikal kosong ($r = 2\text{ m}$, tinggi $5\text{ m}$). Berapa tinggi air di tabung?</p><div class="tc-box" id="tc-var-4" data-ans="2"><span class="tc-tag">Tebak Cepat</span><div class="tc-question">Jika perhitungan menghasilkan tinggi air $h = 4{,}5\text{ m}$ pada tangki setinggi $5\text{ m}$, apakah air meluap?</div><button type="button" class="opsi-item tc-opt" data-group="tc-var-4" data-oi="0"><div class="opsi-text">Ya, meluap 0,5 m</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-4" data-oi="1"><div class="opsi-text">Belum tentu karena butuh nilai π</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-4" data-oi="2"><div class="opsi-text">Tidak, tersisa ruang kosong 0,5 m</div></button></div><button type="button" class="btn-toggle" data-reveal="rev-var-4" data-tc="tc-var-4" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><div class="tc-explain"><strong>Penjelasan cepat:</strong> $\pi$ tercoret di kedua ruas, sehingga $h = 4{,}5\text{ m} &lt; 5\text{ m}$ dan masih ada ruang $0{,}5\text{ m}$.</div><div class="step-block"><p><strong>1. Data Kunci:</strong> setengah bola $R = 3\text{ m}$; tabung $r = 2\text{ m}, t = 5\text{ m}$.</p><p><strong>2. Model:</strong> kekekalan volume air:</p><p>$$\frac{2}{3}\pi R^3 = \pi r^2 h$$</p><p><strong>3. Hitung Vertikal:</strong></p><ul><li>Coret $\pi$: $\frac{2}{3}(3^3) = (2^2)h$</li><li>$18 = 4h$</li><li>$h = 4{,}5\text{ m}$</li></ul><p><strong>4. Cek Kewajaran &amp; Pembulatan:</strong> karena $4{,}5\text{ m} \le 5\text{ m}$, seluruh air tertampung aman tanpa tumpah (sisa $0{,}5\text{ m}$).</p></div><div class="card-soft"><p>Biarkan $\pi$ dalam simbol agar saling mencoret, lalu wajib cek apakah $h$ melebihi tinggi wadah.</p></div></div></div></div>
+<div class="card"><h2>Ringkasan Kontras Cepat</h2><ol><li><strong>Pembulatan Ke Atas (Belanja) vs Ke Bawah (Muatan):</strong> kemasan terpal/cat selalu dibulatkan <strong>ke atas</strong> agar tidak kurang; jumlah kardus di kontainer selalu dibulatkan <strong>ke bawah</strong> per rusuk.</li><li><strong>Volume Bahan Berongga vs Pejal:</strong> pipa memiliki rongga tengah sehingga wajib memakai $R^2 - r^2$ (dengan $r = R - \text{tebal}$), bukan $R^2$ saja.</li><li><strong>Tinggi Air Fisik vs Batas Wadah:</strong> hasil hitung $h$ hanya sah jika $h \le t_{\text{wadah}}$; bila $h &gt; t_{\text{wadah}}$, tinggi akhir terkunci di $t_{\text{wadah}}$ karena sisanya tumpah.</li></ol></div>
+<h3>Uji Pemahaman (3 Soal)</h3><div class="card"><h3>Soal 1<span class="soal-meta-badge">PG 5 Opsi</span></h3><div class="svg-wrap"><svg viewBox='0 0 360 185' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='185' fill='#0B1120' stroke='#1E293B' rx='10'/><text x='90' y='24' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>1. Silo</text><polygon points='90,38 50,82 130,82' fill='#38BDF8' fill-opacity='0.14' stroke='#38BDF8' stroke-width='2'/><rect x='50' y='82' width='80' height='64' fill='#38BDF8' fill-opacity='0.14' stroke='#38BDF8' stroke-width='2'/><text x='32' y='118' fill='#E2E8F0' font-family='sans-serif' font-size='11'>t=5</text><text x='122' y='60' fill='#E2E8F0' font-family='sans-serif' font-size='11'>s=10</text><text x='90' y='165' fill='#FBBF24' font-family='sans-serif' font-size='11' text-anchor='middle'>d = 12 m</text><line x1='180' y1='20' x2='180' y2='168' stroke='#1E293B' stroke-dasharray='4 4'/><text x='272' y='24' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>2. Taman + Jalur</text><path d='M 228 64 L 316 64 A 28 28 0 0 1 316 120 L 228 120 A 28 28 0 0 1 228 64 Z' fill='#4ADE80' fill-opacity='0.14' stroke='#4ADE80' stroke-width='2'/><path d='M 228 73 L 316 73 A 19 19 0 0 1 316 111 L 228 111 A 19 19 0 0 1 228 73 Z' fill='#0B1120' stroke='#FBBF24' stroke-dasharray='4 3'/><text x='272' y='96' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>20 × 6 m</text><text x='272' y='165' fill='#4ADE80' font-family='sans-serif' font-size='11' text-anchor='middle'>lebar jalur = 1 m</text></svg><div class="cell-sub" style="margin-top:6px;">Sketsa data diketahui: dimensi fisik silo dan taman dengan jalur keliling 1 m.</div></div><p>Pengelola Sentra Logistik melapisi sisi luar dinding tabung ($d = 12\text{ m}, t = 5\text{ m}$) dan atap kerucut ($s = 10\text{ m}$) silo dengan terpal membran ($50\text{ m}^2$/gulung, Rp1.500.000,00/gulung, $\pi = 3{,}14$). Selain itu, jalur pejalan kaki selebar $1\text{ m}$ mengelilingi taman (persegi panjang $20 \times 6\text{ m}$ + dua setengah lingkaran diameter $6\text{ m}$, $\pi = \frac{22}{7}$) dicat ($15\text{ m}^2$/kaleng, Rp250.000,00/kaleng). Semua wajib beli utuh.</p><p>Berapakah selisih biaya terpal silo dan cat jalur pejalan kaki?</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Rp10.500.000,00</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Rp10.750.000,00</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Rp11.000.000,00</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Rp13.250.000,00</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Rp13.750.000,00</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: B</strong></p><p><strong>Langkah Vertikal:</strong></p><ol><li>Terpal silo: $2(3{,}14)(6)(5) + (3{,}14)(6)(10) = 376{,}8\text{ m}^2 \rightarrow 8$ gulung $= \text{Rp}12.000.000{,}00$.</li><li>Jalur taman: $2(20 \times 1) + \frac{22}{7}(4^2 - 3^2) = 40 + 22 = 62\text{ m}^2 \rightarrow 5$ kaleng $= \text{Rp}1.250.000{,}00$.</li><li>Selisih: $12.000.000 - 1.250.000 = \text{Rp}10.750.000{,}00$.</li></ol><p><strong>Bedah 4 pengecoh:</strong></p><ul><li><strong>Opsi A salah:</strong> membeli 7 gulung terpal (Rp10.500.000,00) padahal kurang dan belum dikurangi cat.</li><li><strong>Opsi C salah:</strong> membulatkan cat ke bawah ($4$ kaleng $= \text{Rp}1.000.000{,}00$).</li><li><strong>Opsi D salah:</strong> menjumlahkan keduanya alih-alih mencari selisih.</li><li><strong>Opsi E salah:</strong> ikut menghitung alas silo ($+113{,}04\text{ m}^2 \rightarrow 10$ gulung $= \text{Rp}15.000.000{,}00$, lalu dikurangi cat).</li></ul></div></div><div class="card"><h3>Soal 2<span class="soal-meta-badge">Isian Singkat</span></h3><div class="svg-wrap"><svg viewBox='0 0 360 180' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='180' fill='#0B1120' stroke='#1E293B' rx='10'/><text x='92' y='24' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Kontainer</text><rect x='28' y='44' width='128' height='84' fill='#38BDF8' fill-opacity='0.14' stroke='#38BDF8' stroke-width='2'/><rect x='28' y='98' width='36' height='30' fill='#4ADE80' fill-opacity='0.24' stroke='#4ADE80'/><text x='92' y='152' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>220 × 150 × 120 cm</text><line x1='180' y1='20' x2='180' y2='164' stroke='#1E293B' stroke-dasharray='4 4'/><text x='272' y='24' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>2 Pipa Berongga</text><circle cx='272' cy='86' r='36' fill='#38BDF8' fill-opacity='0.14' stroke='#38BDF8' stroke-width='2'/><circle cx='272' cy='86' r='22' fill='#0B1120' stroke='#FB7185' stroke-dasharray='4 3'/><text x='272' y='152' fill='#FBBF24' font-family='sans-serif' font-size='11' text-anchor='middle'>d_luar=16, tebal=2, t=10 m</text></svg><div class="cell-sub" style="margin-top:6px;">Sketsa data diketahui: kontainer benih dan penampang pipa besi berongga.</div></div><p>Sebuah truk mengangkut seluruh kardus benih ($50 \times 40 \times 30\text{ cm}$, berat $15\text{ kg}$/kardus) hasil susunan maksimum dari kontainer $220 \times 150 \times 120\text{ cm}$, ditambah $2$ batang pipa besi berongga ($10\text{ m}$, diameter luar $16\text{ cm}$, tebal $2\text{ cm}$, $\rho = 7{,}5\text{ g/cm}^3$, $\pi = \frac{22}{7}$). Hitung total berat muatan truk dalam kg!</p><div class="short-answer-box"><div class="short-answer-label">Jawaban Isian Singkat</div><input type="text" class="short-answer-input" placeholder="Tulis bilangan bulat saja dalam kg (tanpa titik atau satuan)." aria-label="Jawaban isian singkat soal 2" /></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: 2265</strong></p><p><strong>Langkah Vertikal:</strong></p><ol><li>Muatan maksimum kardus $(30, 50, 40)$: $7 \times 3 \times 3 = 63$ kardus</li><li>Berat kardus: $63 \times 15 = 945\text{ kg}$</li><li>Berat $1$ pipa: $\frac{22}{7}(8^2 - 6^2)(1.000) \times 7{,}5\text{ g} = 660.000\text{ g} = 660\text{ kg}$</li><li>Berat $2$ pipa: $2 \times 660 = 1.320\text{ kg}$</li><li>Total muatan: $945 + 1.320 = 2.265\text{ kg}$.</li></ol><p><strong>Jebakan umum:</strong> memakai rasio volume $66$ kardus ($990\text{ kg}$) atau lupa mengalikan $2$ batang pipa.</p></div></div><div class="card"><h3>Soal 3<span class="soal-meta-badge">P vs Q (A–D)</span></h3><div class="svg-wrap"><svg viewBox='0 0 360 185' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='185' fill='#0B1120' stroke='#1E293B' rx='10'/><text x='78' y='24' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Bak ½ Bola</text><path d='M 30 82 A 48 48 0 0 0 126 82 Z' fill='#38BDF8' fill-opacity='0.18' stroke='#38BDF8' stroke-width='2'/><text x='78' y='152' fill='#FBBF24' font-family='sans-serif' font-size='11' text-anchor='middle'>R = 3 m (penuh)</text><line x1='138' y1='96' x2='178' y2='96' stroke='#FBBF24' stroke-width='2'/><polygon points='178,92 186,96 178,100' fill='#FBBF24'/><text x='262' y='24' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Tangki Tabung</text><rect x='214' y='44' width='80' height='96' fill='none' stroke='#E2E8F0' stroke-width='2'/><text x='254' y='158' fill='#FBBF24' font-family='sans-serif' font-size='11' text-anchor='middle'>r = 2 m, t = 5 m</text><text x='304' y='96' fill='#38BDF8' font-family='sans-serif' font-size='11'>↓ 2,5 m</text></svg><div class="cell-sub" style="margin-top:6px;">Sketsa data diketahui: bak setengah bola (R = 3 m) dan tangki tabung (r = 2 m, t = 5 m).</div></div><p>Air penuh dari bak setengah bola ($R = 3\text{ m}$) dipindahkan seluruhnya ke tangki tabung vertikal kosong ($r = 2\text{ m}$, tinggi $5\text{ m}$). Setelah itu air dialirkan hingga permukaannya turun $2{,}5\text{ m}$. Gunakan $\pi = 3{,}14$.</p><div class="pq-grid"><div class="pq-col"><div class="pq-head">$P$</div>Volume air tersisa di tangki ($\text{m}^3$)</div><div class="pq-col"><div class="pq-head">$Q$</div>$25\text{ m}^3$</div></div><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">P &gt; Q</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Q &gt; P</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">P = Q</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: A</strong></p><p><strong>Langkah Vertikal:</strong></p><ol><li>Tinggi awal air di tangki: $\frac{2}{3}\pi(3^3) = \pi(2^2)h \implies h = 4{,}5\text{ m}$</li><li>Sisa tinggi setelah turun $2{,}5\text{ m}$: $h_{\text{sisa}} = 4{,}5 - 2{,}5 = 2\text{ m}$</li><li>Volume sisa: $P = 3{,}14 \times 2^2 \times 2 = 3{,}14 \times 8 = 25{,}12\text{ m}^3$</li><li>Bandingkan: $25{,}12 &gt; 25 \implies P &gt; Q$.</li></ol><p><strong>Bedah 3 pengecoh:</strong></p><ul><li><strong>Opsi B salah:</strong> terjadi jika membulatkan $\pi$ terlalu rendah ($3{,}1 \times 8 = 24{,}8$).</li><li><strong>Opsi C salah:</strong> $25{,}12$ tidak tepat sama dengan $25$.</li><li><strong>Opsi D salah:</strong> seluruh parameter sudah diketahui untuk membandingkan $P$ dan $Q$.</li></ul></div></div>
+    </div>
+    <div class="footer">content/pm/pm-03-02.json &middot; 2026-12-27 00:38 WIB</div>
+  </main>
+  
+<script>
+  (function () {
+    const scales = [0.88, 0.94, 1, 1.1, 1.2, 1.3];
+    let idx = 2;
+    const root = document.documentElement;
+    function applyScale() {
+      root.style.setProperty('--font-scale', String(scales[idx]));
+    }
+    const btnDec = document.getElementById('font-dec');
+    const btnReset = document.getElementById('font-reset');
+    const btnInc = document.getElementById('font-inc');
+    if (btnDec) btnDec.addEventListener('click', () => { if (idx > 0) { idx--; applyScale(); } });
+    if (btnReset) btnReset.addEventListener('click', () => { idx = 2; applyScale(); });
+    if (btnInc) btnInc.addEventListener('click', () => { if (idx < scales.length - 1) { idx++; applyScale(); } });
+
+    function updateScrollHints() {
+      document.querySelectorAll('.table-wrap').forEach((wrap) => {
+        const hint = wrap.previousElementSibling;
+        if (hint && hint.classList.contains('scroll-hint')) {
+          hint.classList.toggle('show', wrap.scrollWidth > wrap.clientWidth + 4);
+        }
+      });
+    }
+    window.addEventListener('resize', updateScrollHints);
+    setTimeout(updateScrollHints, 120);
+
+    // Tab variasi 1 deret
+    const pills = document.querySelectorAll('.var-pill[data-target]');
+    const panels = document.querySelectorAll('.var-panel');
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const target = pill.getAttribute('data-target');
+        pills.forEach((p) => p.classList.toggle('active', p === pill));
+        panels.forEach((pn) => pn.classList.toggle('active', pn.id === target));
+        setTimeout(updateScrollHints, 50);
+      });
+    });
+
+    function highlightTcGroup(groupId, pickedIdx) {
+      const box = document.getElementById(groupId);
+      if (!box) return;
+      const ans = parseInt(box.getAttribute('data-ans'), 10);
+      box.querySelectorAll('.tc-opt').forEach((opt) => {
+        const oi = parseInt(opt.getAttribute('data-oi'), 10);
+        opt.classList.remove('benar', 'salah');
+        if (oi === ans) opt.classList.add('benar');
+        else if (pickedIdx !== null && oi === pickedIdx) opt.classList.add('salah');
+      });
+    }
+
+    function setRevealState(btn, open) {
+      const revId = btn.getAttribute('data-reveal');
+      const box = document.getElementById(revId);
+      if (!box) return;
+      box.classList.toggle('open', open);
+      const labelClosed = btn.getAttribute('data-label-closed') || 'Lihat Jawaban & Bedah Pola';
+      const labelOpen = btn.getAttribute('data-label-open') || 'Sembunyikan Pembahasan';
+      btn.textContent = open ? labelOpen : labelClosed;
+      const tcId = btn.getAttribute('data-tc');
+      if (tcId && open) highlightTcGroup(tcId, null);
+      const card = btn.closest('.card');
+      if (card) {
+        card.querySelectorAll('.bs-ans').forEach((el) => el.classList.toggle('open', open));
+      }
+      if (open) setTimeout(updateScrollHints, 50);
+    }
+
+    document.querySelectorAll('.tc-opt[data-group]').forEach((opt) => {
+      opt.addEventListener('click', () => {
+        const gid = opt.getAttribute('data-group');
+        const oi = parseInt(opt.getAttribute('data-oi'), 10);
+        highlightTcGroup(gid, oi);
+        const btn = document.querySelector('.btn-toggle[data-tc="' + gid + '"]');
+        if (btn) setRevealState(btn, true);
+      });
+    });
+
+    document.querySelectorAll('.btn-toggle[data-reveal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const box = document.getElementById(btn.getAttribute('data-reveal'));
+        if (!box) return;
+        setRevealState(btn, !box.classList.contains('open'));
+      });
+    });
+
+    document.querySelectorAll('.filter-chip[data-subtes]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const sub = chip.getAttribute('data-subtes');
+        document.querySelectorAll('.filter-chip').forEach((c) => c.classList.toggle('active', c === chip));
+        document.querySelectorAll('.index-link[data-subtes]').forEach((link) => {
+          link.style.display = (sub === 'ALL' || link.getAttribute('data-subtes') === sub) ? 'block' : 'none';
+        });
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

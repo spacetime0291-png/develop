@@ -10,6 +10,7 @@
     --bg: #0B1120;
     --surface: #111827;
     --surface-2: #0F172A;
+    --surface-3: #162033;
     --border: #1E293B;
     --border-strong: #334155;
     --text: #E2E8F0;
@@ -18,23 +19,29 @@
     --accent: #38BDF8;
     --accent-soft: #7DD3FC;
     --ok: #22C55E;
+    --ok-soft: rgba(20, 83, 45, 0.34);
     --ok-text: #4ADE80;
+    --err: #EF4444;
+    --err-soft: rgba(127, 29, 29, 0.3);
+    --err-text: #FCA5A5;
     --warn-text: #FCD34D;
+    --warn-soft: rgba(245, 158, 11, 0.14);
   }
   * { box-sizing: border-box; }
+  html, body { max-width: 100%; overflow-x: hidden; }
   body {
     margin: 0;
-    padding: 12px 10px 48px;
+    padding: 10px 8px 48px;
     background: var(--bg);
     color: var(--text);
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 15px;
-    line-height: 1.6;
+    line-height: 1.58;
   }
   .container {
     width: 100%;
     max-width: 460px;
-    min-width: 300px;
+    min-width: 0;
     margin: 0 auto;
   }
   .topbar {
@@ -47,10 +54,10 @@
     color: var(--text-muted);
     position: sticky;
     top: 0;
-    z-index: 20;
-    background: rgba(11, 17, 32, 0.94);
+    z-index: 25;
+    background: rgba(11, 17, 32, 0.96);
     backdrop-filter: blur(8px);
-    padding: 8px 2px;
+    padding: 7px 2px;
     border-bottom: 1px solid var(--border);
   }
   .topbar a {
@@ -62,7 +69,7 @@
   .font-ctrl {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 2px;
     background: var(--surface);
     border: 1px solid var(--border-strong);
     border-radius: 999px;
@@ -74,43 +81,61 @@
     color: var(--text-strong);
     font-size: 12px;
     font-weight: 700;
-    padding: 3px 8px;
+    padding: 4px 10px;
     border-radius: 999px;
     cursor: pointer;
+    min-width: 30px;
   }
   .font-ctrl button:hover { background: #1E293B; }
-  .font-ctrl .font-pct {
-    font-size: 11px;
+  .font-ctrl button#font-reset {
     color: var(--accent-soft);
-    min-width: 34px;
-    text-align: center;
-    font-variant-numeric: tabular-nums;
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-radius: 0;
   }
-  /* Seluruh teks isi materi diskalakan via --font-scale */
   #content-root {
     font-size: calc(15px * var(--font-scale));
-    line-height: 1.6;
+    line-height: 1.58;
+    min-width: 0;
+  }
+  #content-root, .card, .card-soft, .rule-card, .diff-card, .tc-box,
+  .xray-box, .bs-card, .drawer-card, .drawer-item, .opsi-item,
+  p, li, h1, h2, h3, td, th, blockquote {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    min-width: 0;
   }
   #content-root h1 {
-    margin: 0 0 8px;
-    font-size: 1.32em;
+    margin: 0 0 6px;
+    font-size: 1.28em;
     line-height: 1.3;
     color: var(--text-strong);
   }
   #content-root h2 {
     margin: 0 0 8px;
-    font-size: 1.04em;
+    font-size: 1.02em;
+    line-height: 1.35;
     color: var(--accent-soft);
   }
   #content-root h3 {
-    margin: 12px 0 6px;
+    margin: 10px 0 6px;
     font-size: 0.96em;
+    line-height: 1.38;
     color: var(--text-strong);
   }
   #content-root p { margin: 0 0 8px; font-size: 1em; }
   #content-root p:last-child { margin-bottom: 0; }
   #content-root ul, #content-root ol { margin: 6px 0 10px 18px; padding: 0; font-size: 1em; }
   #content-root li { margin-bottom: 5px; }
+  blockquote {
+    margin: 8px 0;
+    padding: 9px 11px;
+    background: var(--surface-2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    color: var(--text-strong);
+    font-size: 0.95em;
+  }
   .badge {
     display: inline-block;
     padding: 2px 8px;
@@ -118,18 +143,38 @@
     background: #1E293B;
     border: 1px solid var(--border-strong);
     color: var(--accent-soft);
-    font-size: 0.74em;
-    font-weight: 600;
+    font-size: 0.72em;
+    font-weight: 700;
   }
   .badge-freq {
     display: inline-block;
     padding: 2px 9px;
     border-radius: 999px;
-    background: rgba(245, 158, 11, 0.14);
+    background: var(--warn-soft);
     border: 1px solid rgba(245, 158, 11, 0.4);
     color: var(--warn-text);
-    font-size: 0.75em;
+    font-size: 0.72em;
     font-weight: 600;
+  }
+  .badge-pola {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.42);
+    color: #BAE6FD;
+    font-size: 0.71em;
+    font-weight: 700;
+  }
+  .badge-en {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(167, 139, 250, 0.16);
+    border: 1px solid rgba(167, 139, 250, 0.42);
+    color: #DDD6FE;
+    font-size: 0.71em;
+    font-weight: 700;
   }
   .meta-row {
     display: flex;
@@ -142,19 +187,37 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 14px;
+    padding: 13px;
     margin-bottom: 12px;
   }
   .card-soft {
     background: var(--surface-2);
     border: 1px solid var(--border);
     border-radius: 11px;
-    padding: 11px 12px;
+    padding: 10px 12px;
     margin-top: 10px;
+  }
+  .card-intro {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    font-size: 0.94em;
+  }
+  .card-warn {
+    background: rgba(127, 29, 29, 0.25);
+    border: 1px solid rgba(239, 68, 68, 0.55);
+    border-radius: 10px;
+    padding: 10px 12px;
+    color: var(--err-text);
+    font-size: 0.88em;
+    margin: 8px 0;
   }
   code {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.88em;
+    font-size: 0.86em;
     background: #1E293B;
     padding: 1px 5px;
     border-radius: 4px;
@@ -166,8 +229,8 @@
     border-radius: 10px;
     padding: 10px 12px;
     overflow-x: auto;
-    font-size: 0.82em;
-    line-height: 1.5;
+    font-size: 0.8em;
+    line-height: 1.48;
   }
   .svg-wrap {
     background: var(--surface-2);
@@ -175,31 +238,142 @@
     border-radius: 12px;
     padding: 8px;
     margin: 10px 0;
-    overflow-x: auto;
+    overflow: hidden;
     text-align: center;
   }
   .svg-wrap svg {
+    width: 100%;
     max-width: 100%;
     height: auto;
-    display: inline-block;
+    display: block;
+    margin: 0 auto;
   }
+  .cell-sub {
+    color: var(--text-muted);
+    font-size: 0.88em;
+    line-height: 1.48;
+  }
+  .cell-simbol {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.82em;
+    color: var(--accent-soft);
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  /* Stacked Rule Card (pengganti tabel 3 kolom sempit di HP 360px) */
+  .rule-list { display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }
+  .rule-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 11px;
+    padding: 10px 11px;
+  }
+  .rule-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+  .rule-title { font-weight: 700; color: var(--text-strong); font-size: 0.94em; }
+  .rule-example {
+    font-size: 0.88em;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 9px;
+    margin-bottom: 7px;
+  }
+  .rule-pair { display: flex; flex-direction: column; gap: 6px; }
+  .rule-ok, .rule-err {
+    border-radius: 8px;
+    padding: 7px 9px;
+    font-size: 0.87em;
+    line-height: 1.45;
+  }
+  .rule-ok {
+    background: rgba(20, 83, 45, 0.22);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    border-left: 3px solid var(--ok);
+  }
+  .rule-err {
+    background: rgba(127, 29, 29, 0.22);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    border-left: 3px solid var(--err);
+  }
+  .rule-tag {
+    display: block;
+    font-size: 0.78em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 2px;
+  }
+  .rule-ok .rule-tag { color: var(--ok-text); }
+  .rule-err .rule-tag { color: var(--err-text); }
+  /* Stacked Diff Card (T1B Salah -> Benar) */
+  .diff-list { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+  .diff-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-size: 0.89em;
+  }
+  .diff-label { font-size: 0.76em; font-weight: 700; color: var(--accent-soft); margin-bottom: 5px; }
+  .diff-bad {
+    background: var(--err-soft);
+    border-left: 3px solid var(--err);
+    padding: 6px 8px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+    color: #FEE2E2;
+  }
+  .diff-good {
+    background: var(--ok-soft);
+    border-left: 3px solid var(--ok);
+    padding: 6px 8px;
+    border-radius: 6px;
+    color: #DCFCE7;
+  }
+  .diff-note {
+    margin-top: 5px;
+    font-size: 0.84em;
+    color: var(--text-muted);
+  }
+  /* Safe-Scroll Trace Table (khusus T2B / tabel data) */
+  .scroll-hint {
+    display: none;
+    font-size: 0.74em;
+    color: var(--accent-soft);
+    margin: 2px 0 4px;
+    text-align: right;
+  }
+  .scroll-hint.show { display: block; }
   .table-wrap {
     width: 100%;
     overflow-x: auto;
     margin: 8px 0;
     border-radius: 10px;
     border: 1px solid var(--border-strong);
+    -webkit-overflow-scrolling: touch;
   }
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.85em;
+    font-size: 0.84em;
     line-height: 1.42;
   }
   th, td {
     border-bottom: 1px solid var(--border);
     border-right: 1px solid var(--border);
-    padding: 8px 7px;
+    padding: 7px 8px;
     text-align: left;
     vertical-align: top;
   }
@@ -209,80 +383,32 @@
     background: #1E293B;
     color: var(--text-strong);
     font-weight: 700;
-    font-size: 0.92em;
   }
-  .cell-top {
+  .trace-table-wrap table { min-width: 340px; width: max-content; }
+  .trace-table-wrap th:first-child,
+  .trace-table-wrap td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: #172033;
     font-weight: 700;
-    color: var(--text-strong);
-    margin-bottom: 3px;
-  }
-  .cell-sub {
-    color: var(--text-muted);
-    font-size: 0.93em;
-  }
-  .cell-err-top {
-    font-weight: 600;
-    color: #FCA5A5;
-    margin-bottom: 3px;
-  }
-  .cell-simbol {
-    display: inline-block;
-    margin-left: 4px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.88em;
     color: var(--accent-soft);
-    background: #1E293B;
-    padding: 0 5px;
-    border-radius: 4px;
-    font-weight: 600;
+    box-shadow: 2px 0 4px rgba(0, 0, 0, 0.35);
   }
-  /* Navigasi variasi 2 baris ringkas */
-  .var-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin: 10px 0 12px;
-  }
-  .var-nav-row {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-bottom: 2px;
-  }
-  .var-nav-label {
-    font-size: 0.74em;
-    font-weight: 700;
-    color: var(--text-muted);
-    white-space: nowrap;
-    min-width: 96px;
-    flex-shrink: 0;
-  }
-  .var-pills {
-    display: flex;
-    gap: 4px;
-    flex-wrap: nowrap;
-  }
-  .var-nav-single {
-    flex-wrap: wrap;
-    overflow-x: visible;
-  }
-  .var-nav-single .var-pills {
-    flex-wrap: wrap;
-    gap: 6px;
-  }
+  /* Navigasi variasi 1 deret progresif */
+  .var-nav { margin: 8px 0 12px; }
+  .var-pills { display: flex; flex-wrap: wrap; gap: 6px; }
   .var-pill {
     border: 1px solid var(--border-strong);
     background: var(--surface-2);
     color: var(--text);
     border-radius: 8px;
-    padding: 5px 8px;
-    font-size: 0.78em;
+    padding: 6px 10px;
+    font-size: 0.8em;
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
-    min-width: 34px;
+    min-width: 38px;
     text-align: center;
   }
   .var-pill.active {
@@ -292,31 +418,249 @@
   }
   .var-panel { display: none; }
   .var-panel.active { display: block; }
+  .legacy-note {
+    font-size: 0.75em;
+    color: var(--warn-text);
+    margin: 0 0 8px;
+    background: var(--warn-soft);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 8px;
+    padding: 5px 8px;
+  }
+  /* Tebak Cepat eksplisit & interaktif */
+  .tc-box {
+    background: var(--surface-3);
+    border: 1px solid var(--border-strong);
+    border-radius: 11px;
+    padding: 10px;
+    margin: 10px 0 6px;
+  }
+  .tc-tag {
+    display: inline-block;
+    font-size: 0.7em;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent-soft);
+    margin-bottom: 4px;
+  }
+  .tc-question {
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: 0.94em;
+    margin-bottom: 8px;
+  }
+  .tc-explain {
+    background: var(--surface-2);
+    border-left: 3px solid var(--ok);
+    border-radius: 0 8px 8px 0;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    font-size: 0.89em;
+  }
   .opsi-item {
     display: flex;
+    align-items: flex-start;
     gap: 8px;
+    width: 100%;
+    text-align: left;
     padding: 8px 10px;
     margin-bottom: 6px;
     border-radius: 10px;
     background: var(--surface-2);
     border: 1px solid var(--border);
-    font-size: 0.94em;
+    color: var(--text);
+    font-size: 0.92em;
+    font-family: inherit;
+    line-height: 1.46;
   }
+  button.opsi-item { cursor: pointer; }
+  button.opsi-item:hover { border-color: var(--accent); }
+  .opsi-item:last-child { margin-bottom: 0; }
   .opsi-item.benar {
     border-color: var(--ok);
-    background: rgba(20, 83, 45, 0.35);
+    background: var(--ok-soft);
+    color: var(--text-strong);
+  }
+  .opsi-item.salah {
+    border-color: var(--err);
+    background: var(--err-soft);
+    color: #FEE2E2;
   }
   .opsi-label {
-    font-weight: 700;
+    font-weight: 800;
     color: var(--accent);
-    min-width: 18px;
+    min-width: 20px;
+    flex-shrink: 0;
   }
   .opsi-item.benar .opsi-label { color: var(--ok-text); }
+  .opsi-item.salah .opsi-label { color: var(--err-text); }
+  .opsi-text { flex: 1; min-width: 0; }
+  /* X-Ray Bukti (T4) */
+  .xray-box {
+    background: rgba(2, 132, 199, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-left: 3px solid var(--accent);
+    border-radius: 9px;
+    padding: 9px 10px;
+    margin: 8px 0 10px;
+    font-size: 0.89em;
+  }
+  .xray-tag {
+    display: inline-block;
+    font-size: 0.72em;
+    font-weight: 800;
+    color: var(--accent-soft);
+    background: #0F172A;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 1px 7px;
+    margin-bottom: 5px;
+  }
+  .xray-quote {
+    color: var(--text-strong);
+    font-style: italic;
+    margin-bottom: 5px;
+  }
+  .xray-para { color: #BBF7D0; font-size: 0.94em; }
+  /* Drawer Wacana inline (T4) */
+  details.passage-drawer {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    margin: 6px 0 10px;
+    overflow: hidden;
+  }
+  details.passage-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 8px 10px;
+    font-size: 0.84em;
+    font-weight: 700;
+    color: var(--accent-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  details.passage-drawer > summary::-webkit-details-marker { display: none; }
+  details.passage-drawer > summary::after { content: "Buka ▾"; font-size: 0.85em; color: var(--text-muted); }
+  details.passage-drawer[open] > summary::after { content: "Tutup ▴"; }
+  .passage-box {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 10px 12px;
+    max-height: 300px;
+    overflow-y: auto;
+    font-size: 0.9em;
+    line-height: 1.62;
+    -webkit-overflow-scrolling: touch;
+  }
+  .passage-hint {
+    font-size: 0.74em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  /* Format Zona 3: P vs Q, KD, Pernyataan 1-2-3-4, Benar-Salah, Isian Singkat */
+  .pq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 8px 0 10px;
+  }
+  .pq-col {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 8px 10px;
+    text-align: center;
+    min-width: 0;
+  }
+  .pq-head {
+    font-weight: 800;
+    color: var(--accent-soft);
+    font-size: 0.82em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+  .kd-stmt {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-left: 3px solid #A78BFA;
+    border-radius: 8px;
+    padding: 7px 10px;
+    margin: 6px 0;
+    font-size: 0.92em;
+  }
+  .bs-list { display: flex; flex-direction: column; gap: 7px; margin: 8px 0 10px; }
+  .bs-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-size: 0.9em;
+  }
+  .bs-no { font-size: 0.75em; font-weight: 800; color: var(--accent-soft); margin-bottom: 3px; }
+  .bs-ans {
+    display: none;
+    margin-top: 6px;
+    padding-top: 5px;
+    border-top: 1px dashed var(--border-strong);
+    font-size: 0.85em;
+  }
+  .bs-ans.open { display: block; }
+  .bs-pill-true, .bs-pill-false {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.8em;
+    margin-right: 6px;
+  }
+  .bs-pill-true { background: var(--ok-soft); border: 1px solid var(--ok); color: var(--ok-text); }
+  .bs-pill-false { background: var(--err-soft); border: 1px solid var(--err); color: var(--err-text); }
+  .short-answer-box {
+    background: var(--surface-2);
+    border: 1px dashed var(--border-strong);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 8px 0 6px;
+  }
+  .short-answer-label {
+    font-size: 0.75em;
+    font-weight: 700;
+    color: var(--accent-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 5px;
+  }
+  .short-answer-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    color: var(--text-strong);
+    padding: 9px 10px;
+    font-size: 0.94em;
+    font-family: inherit;
+  }
+  .short-answer-input:focus { outline: none; border-color: var(--accent); }
+  .soal-meta-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    color: var(--accent-soft);
+    font-size: 0.7em;
+    font-weight: 700;
+    vertical-align: middle;
+  }
   .btn-toggle {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
     width: 100%;
     margin-top: 8px;
     padding: 9px 12px;
@@ -325,7 +669,7 @@
     background: #1E293B;
     color: var(--accent-soft);
     font-size: 0.88em;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
   }
   .btn-toggle:hover { border-color: var(--accent); }
@@ -336,41 +680,6 @@
     border-top: 1px dashed var(--border-strong);
   }
   .reveal-box.open { display: block; }
-  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
-  .index-link {
-    display: block;
-    text-decoration: none;
-    color: inherit;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px 14px;
-    margin-bottom: 8px;
-  }
-  .index-link:hover { border-color: var(--accent); }
-  .index-title { font-weight: 600; color: var(--text-strong); margin-bottom: 2px; font-size: 0.96em; }
-  .index-meta { font-size: 0.78em; color: var(--text-muted); }
-  .filter-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-    margin-bottom: 12px;
-  }
-  .filter-chip {
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
-    color: var(--text-muted);
-    border-radius: 999px;
-    padding: 4px 10px;
-    font-size: 0.76em;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .filter-chip.active {
-    background: #0284C7;
-    border-color: var(--accent);
-    color: #fff;
-  }
   /* Laci referensi detail_materi_lengkap (TABEL_LACI) */
   details.drawer-card {
     background: var(--surface);
@@ -382,34 +691,29 @@
   details.drawer-card > summary {
     list-style: none;
     cursor: pointer;
-    padding: 13px 14px;
+    padding: 12px 13px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
     font-weight: 700;
-    font-size: 0.96em;
+    font-size: 0.94em;
     color: var(--accent-soft);
-    background: var(--surface);
   }
   details.drawer-card > summary::-webkit-details-marker { display: none; }
   details.drawer-card > summary::after {
     content: "▸";
     color: var(--accent);
-    font-size: 1em;
     flex-shrink: 0;
     transition: transform 0.15s ease;
   }
   details.drawer-card[open] > summary::after { transform: rotate(90deg); }
-  .drawer-body {
-    padding: 0 12px 12px;
-    border-top: 1px solid var(--border);
-  }
+  .drawer-body { padding: 0 11px 11px; border-top: 1px solid var(--border); }
   details.drawer-group {
     background: var(--surface-2);
     border: 1px solid var(--border-strong);
     border-radius: 10px;
-    margin-top: 10px;
+    margin-top: 8px;
     overflow: hidden;
   }
   details.drawer-group > summary {
@@ -421,112 +725,69 @@
     justify-content: space-between;
     gap: 8px;
     font-weight: 600;
-    font-size: 0.89em;
+    font-size: 0.88em;
     color: var(--text-strong);
   }
   details.drawer-group > summary::-webkit-details-marker { display: none; }
-  details.drawer-group > summary::after {
-    content: "+";
-    color: var(--accent-soft);
-    font-weight: 700;
-    flex-shrink: 0;
-  }
+  details.drawer-group > summary::after { content: "+"; color: var(--accent-soft); font-weight: 700; }
   details.drawer-group[open] > summary::after { content: "−"; }
-  .drawer-group-body {
-    padding: 0 10px 10px;
-    border-top: 1px solid var(--border);
-  }
+  .drawer-group-body { padding: 0 10px 10px; border-top: 1px solid var(--border); }
   .drawer-item {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 9px;
-    padding: 9px 10px;
-    margin-top: 8px;
-    font-size: 0.88em;
-    line-height: 1.48;
+    padding: 8px 10px;
+    margin-top: 7px;
+    font-size: 0.86em;
+    line-height: 1.46;
   }
-  .drawer-item-title {
-    font-weight: 700;
-    color: var(--text-strong);
-    margin-bottom: 4px;
-  }
-  .drawer-field {
-    margin-top: 5px;
-    color: var(--text);
-  }
+  .drawer-item-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; }
+  .drawer-field { margin-top: 4px; color: var(--text); }
   .drawer-field-label {
-    font-size: 0.82em;
+    font-size: 0.78em;
     font-weight: 700;
     color: var(--text-muted);
     display: block;
-    margin-bottom: 1px;
   }
-  .drawer-field-trap .drawer-field-label { color: #FCA5A5; }
-  /* Kotak bacaan stimulus_utama_bersama (ramah HP 360px) */
-  .passage-box {
-    background: var(--surface-2);
-    border: 1px solid var(--border-strong);
-    border-left: 3px solid var(--accent);
-    border-radius: 10px;
+  .drawer-field-trap .drawer-field-label { color: var(--err-text); }
+  /* Step timeline (T3 / T2A) */
+  .step-block {
+    border-left: 2px solid var(--accent);
+    padding-left: 10px;
+    margin: 8px 0;
+  }
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+  .katex { font-size: 1em; }
+  /* Index page */
+  .index-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
     padding: 12px 13px;
-    max-height: 360px;
-    overflow-y: auto;
-    font-size: 0.94em;
-    line-height: 1.65;
-    -webkit-overflow-scrolling: touch;
+    margin-bottom: 8px;
   }
-  .passage-hint {
-    font-size: 0.74em;
-    color: var(--text-muted);
-    margin-bottom: 6px;
-  }
-  /* Format Isian Singkat di Zona 3 */
-  .short-answer-box {
-    background: var(--surface-2);
-    border: 1px dashed var(--border-strong);
-    border-radius: 10px;
-    padding: 10px 12px;
-    margin: 8px 0 6px;
-  }
-  .short-answer-label {
-    font-size: 0.76em;
-    font-weight: 700;
-    color: var(--accent-soft);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    margin-bottom: 6px;
-  }
-  .short-answer-input {
-    width: 100%;
-    background: var(--bg);
+  .index-link:hover { border-color: var(--accent); }
+  .index-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; font-size: 0.95em; }
+  .index-meta { font-size: 0.77em; color: var(--text-muted); }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+  .filter-chip {
+    background: var(--surface);
     border: 1px solid var(--border-strong);
-    border-radius: 8px;
-    color: var(--text-strong);
-    padding: 8px 10px;
-    font-size: 0.92em;
-    font-family: inherit;
-  }
-  .short-answer-input:focus {
-    outline: none;
-    border-color: var(--accent);
-  }
-  .soal-meta-badge {
-    display: inline-block;
-    margin-left: 6px;
-    padding: 1px 7px;
+    color: var(--text-muted);
     border-radius: 999px;
-    background: #1E293B;
-    border: 1px solid var(--border-strong);
-    color: var(--text-muted);
-    font-size: 0.72em;
+    padding: 4px 10px;
+    font-size: 0.76em;
     font-weight: 600;
-    vertical-align: middle;
+    cursor: pointer;
   }
-  .footer {
-    margin-top: 20px;
-    text-align: center;
-    font-size: 11px;
-    color: #64748B;
+  .filter-chip.active { background: #0284C7; border-color: var(--accent); color: #fff; }
+  .footer { margin-top: 20px; text-align: center; font-size: 11px; color: #64748B; }
+  @media (max-width: 390px) {
+    body { padding: 8px 6px 40px; }
+    .card { padding: 12px; }
   }
 </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
@@ -539,31 +800,28 @@
   <main class="container">
     <div class="topbar">
       <a href="index.html">&larr; Daftar</a>
-      <div class="font-ctrl" aria-label="Ukuran teks"><button type="button" id="font-dec">A-</button><span class="font-pct" id="font-pct">100%</span><button type="button" id="font-reset">100%</button><button type="button" id="font-inc">A+</button></div>
+      <div class="font-ctrl" aria-label="Ukuran teks"><button type="button" id="font-dec" aria-label="Perkecil teks">A-</button><button type="button" id="font-reset" aria-label="Reset ukuran teks">A</button><button type="button" id="font-inc" aria-label="Perbesar teks">A+</button></div>
     </div>
     <div id="content-root">
-      <div class="card"><div class="meta-row"><span class="badge">PPU</span><span class="badge">INTI</span><span class="badge-freq">🔥 Frekuensi UTBK: Sangat Tinggi</span></div><h1>Afiksasi (Imbuhan) dan Maknanya</h1><div class="cell-sub">Bab 2: Morfologi dan Frasa</div></div>
-<div class="card"><h2>Pemantik Cepat</h2><p>Perhatikan kalimat berikut: &#x27;Pemukiman kembali warga terdampak banjir di kawasan permukiman baru berjalan lancar.&#x27; Mengapa dua kata yang sekilas mirip itu tidak boleh saling ditukar?</p><div style="margin-top:8px;"><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item"><div>Boleh ditukar karena keduanya sama-sama merujuk pada tempat tinggal</div></div><div class="opsi-item benar"><div>Tidak boleh: pemukiman bermakna proses memukimkan, sedangkan permukiman bermakna tempat bermukim</div></div><div class="opsi-item"><div>Tidak boleh: pemukiman khusus wilayah kota, sedangkan permukiman khusus pedesaan</div></div><p>Konfiks peN-an pada &#x27;pemukiman&#x27; menurunkan makna proses dari verba transitif &#x27;memukimkan&#x27;, sedangkan per-an pada &#x27;permukiman&#x27; menurunkan makna tempat dari verba intransitif &#x27;bermukim&#x27;.</p></div></div></div>
-<div class="card"><h2>5 Prinsip Uji Afiksasi Paling Fatal di UTBK</h2><div class="table-wrap"><table><thead><tr><th>Pola &amp; Contoh Utuh</th><th>Cara Uji Cepat</th><th>Aturan Salah &amp; Contoh Salah</th></tr></thead><tbody><tr><td><div class="cell-top"></div></td><td></td><td><div class="cell-err-top"></div></td></tr><tr><td><div class="cell-top"></div></td><td></td><td><div class="cell-err-top"></div></td></tr><tr><td><div class="cell-top"></div></td><td></td><td><div class="cell-err-top"></div></td></tr><tr><td><div class="cell-top"></div></td><td></td><td><div class="cell-err-top"></div></td></tr><tr><td><div class="cell-top"></div></td><td></td><td><div class="cell-err-top"></div></td></tr></tbody></table></div></div>
-<details class="drawer-card"><summary>Katalog Lengkap Kaidah &amp; Spektrum Makna Afiksasi (EYD V &amp; KBBI VI)</summary><div class="drawer-body"><div class="cell-sub" style="margin-top:8px;">Referensi lengkap peluluhan K-T-S-P, alomorf menge-, infiks, spektrum makna imbuhan asli, dan imbuhan serapan.</div><details class="drawer-group"><summary>1. Aturan Bentuk: Peluluhan K-T-S-P, menge-, &amp; Infiks</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Aturan peluluhan konsonan awal, kluster konsonan, awalan per-, kata ekasuku, dan sisipan.</div><div class="drawer-item"><div class="drawer-item-title">Peluluhan K-T-S-P + Huruf Vokal</div><div class="drawer-field"><span class="drawer-field-label">Kaidah / Makna Spesifik</span>Huruf awal k, p, t, s tunggal yang diikuti vokal wajib luluh menjadi ng, m, n, ny di belakang meN- atau peN-.</div><div class="drawer-field"><span class="drawer-field-label">Contoh dalam Kalimat</span>Tim peneliti sedang <strong>menyurvei</strong> pasar sambil <strong>mengonsumsi</strong> data baru yang <strong>memesona</strong> peserta.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Pembeda &amp; Jebakan UTBK</span>Bentuk salah yang sering muncul: mensurvei, mengkonsumsi, mempesona, menterjemahkan.</div></div><div class="drawer-item"><div class="drawer-item-title">Gugus Konsonan (Kluster) Tidak Luluh</div><div class="drawer-field"><span class="drawer-field-label">Kaidah / Makna Spesifik</span>Kata dasar berawalan dua konsonan (pr-, kr-, tr-, st-, sp-, kl-) mempertahankan konsonan pertamanya.</div><div class="drawer-field"><span class="drawer-field-label">Contoh dalam Kalimat</span>Redaksi <strong>memproses</strong> laporan setelah analis <strong>mengkritik</strong> data dan <strong>menstabilkan</strong> grafik.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Pembeda &amp; Jebakan UTBK</span>Bentuk salah: memroses, mengritik, menyetabilkan, meneransfer.</div></div><div class="drawer-item"><div class="drawer-item-title">Awalan per- vs Kata Dasar Berawalan p-</div><div class="drawer-field"><span class="drawer-field-label">Kaidah / Makna Spesifik</span>Huruf p pada awalan per- tidak pernah luluh (memper-), sedangkan p asli pada kata dasar wajib luluh.</div><div class="drawer-field"><span class="drawer-field-label">Contoh dalam Kalimat</span>Panitia <strong>memperhatikan</strong> usulan peserta yang dapat <strong>memengaruhi</strong> hasil serta <strong>memerkarakan</strong> kecurangan.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Pembeda &amp; Jebakan UTBK</span>Bentuk salah: memerhatikan (asal per- + hati), mempengaruhi (dasar pengaruh), memperkarakan (dasar perkara).</div></div><div class="drawer-item"><div class="drawer-item-title">Alomorf menge-/penge- untuk Kata Ekasuku</div><div class="drawer-field"><span class="drawer-field-label">Kaidah / Makna Spesifik</span>Kata dasar satu suku kata wajib memakai alomorf menge- atau penge- agar struktur bunyi tetap utuh.</div><div class="drawer-field"><span class="drawer-field-label">Contoh dalam Kalimat</span>Teknisi <strong>mengecat</strong> pagar, <strong>mengelas</strong> besi, dan <strong>mengetes</strong> alarm sebelum <strong>pengeboman</strong> tebing tambang.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Pembeda &amp; Jebakan UTBK</span>Bentuk salah: mencat, menglas, mentes, melap (seharusnya mengelap), pemboman (seharusnya pengeboman).</div></div><div class="drawer-item"><div class="drawer-item-title">Pengecualian Resmi KBBI VI &amp; Awalan Vokal</div><div class="drawer-field"><span class="drawer-field-label">Kaidah / Makna Spesifik</span>Kata dasar berawalan vokal memakai meng- tanpa sisipan r; homonim tertentu mempertahankan konsonan demi pembeda makna.</div><div class="drawer-field"><span class="drawer-field-label">Contoh dalam Kalimat</span>Peneliti <strong>mengubah</strong> metode setelah <strong>mengkaji</strong> arsip hukum, sementara warga rutin <strong>mengaji</strong> di surau.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Pembeda &amp; Jebakan UTBK</span>Bentuk salah: merubah (berubah menjadi rubah). Catat pengecualian: mengkaji vs mengaji, mempunyai, mengetahui.</div></div><div class="drawer-item"><div class="drawer-item-title">Infiks / Sisipan (-el-, -em-, -er-, -in-)</div><div class="drawer-field"><span class="drawer-field-label">Kaidah / Makna Spesifik</span>Disisipkan sesudah konsonan pertama kata dasar untuk menyatakan intensitas, alat, atau kesamaan sifat.</div><div class="drawer-field"><span class="drawer-field-label">Contoh dalam Kalimat</span>Jari <strong>telunjuk</strong> mekanik menunjuk <strong>gerigi</strong> mesin yang <strong>gemetar</strong> saat evaluasi <strong>kinerja</strong> yang <strong>sinambung</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Pembeda &amp; Jebakan UTBK</span>Kenali kata dasarnya: tunjuk → telunjuk, gigi → gerigi, getar → gemetar, kerja → kinerja, sambung → sinambung.</div></div></div></details><details class="drawer-group"><summary>2. Makna Prefiks meN- serta Sufiks -kan, -i, dan -an</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Ragam makna verba aktif meN-, pembeda objek -kan vs -i, dan makna nomina -an.</div><div class="drawer-item"><div class="drawer-item-title">meN- Bermakna Melakukan Aksi atau Membuat</div><div class="drawer-field"><span class="drawer-field-label">Kaidah / Makna Spesifik</span>Menyatakan tindakan aktif pelaku atau menghasilkan wujud sesuai kata dasarnya.</div><div class="drawer-field"><span class="drawer-field-label">Contoh dalam Kalimat</span>Wartawan <strong>menulis</strong> berita utama, sementara juru masak <strong>menggulai</strong> ikan dan <strong>menyambal</strong> terasi.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Pembeda &amp; Jebakan UTBK</span>Bedakan membuat produk (menyambal) dari memakai alat (menggunting).</div></div><div class="drawer-item"><div class="drawer-item-title">meN- Bermakna Menuju Arah atau Menjadi Seperti</div><div class="drawer-field"><span class="drawer-field-label">Kaidah / Makna Spesifik</span>Pada nomina arah bermakna bergerak menuju; pada nomina/adjektiva sifat bermakna berubah menjadi seperti.</div><div class="drawer-field"><span class="drawer-field-label">Contoh dalam Kalimat</span>Pesawat <strong>mendarat</strong> saat kapal mulai <strong>melaut</strong>, sedangkan adonan semen cepat <strong>membatu</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Pembeda &amp; Jebakan UTBK</span>Mendarat/menepi (menuju lokasi) berbeda dari membatu (berubah sifat) dan menyupir (bertindak sebagai).</div></div><div class="drawer-item"><div class="drawer-item-title">meN- Bermakna Memakai Alat atau Mengonsumsi</div><div class="drawer-field"><span class="drawer-field-label">Kaidah / Makna Spesifik</span>Pada nomina instrumen bermakna menggunakan alat; pada bahan pangan bermakna mengonsumsi.</div><div class="drawer-field"><span class="drawer-field-label">Contoh dalam Kalimat</span>Petani <strong>mencangkul</strong> lahan kering sejak pagi, lalu <strong>mengopi</strong> sejenak di gubuk.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Pembeda &amp; Jebakan UTBK</span>Jangan menyamakan mencangkul (pakai alat) dengan mengopi (mengonsumsi) atau membatik (membuat).</div></div><div class="drawer-item"><div class="drawer-item-title">Sufiks -kan: Objek Bergerak, Kausatif, &amp; Benefaktif</div><div class="drawer-field"><span class="drawer-field-label">Kaidah / Makna Spesifik</span>Menandai objek yang berpindah tempat, menyebabkan objek bersifat tertentu, atau aksi untuk orang lain.</div><div class="drawer-field"><span class="drawer-field-label">Contoh dalam Kalimat</span>Atlet <strong>melemparkan</strong> lembing, petugas <strong>membersihkan</strong> aula, dan kakak <strong>membelikan</strong> adik kamus.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Pembeda &amp; Jebakan UTBK</span>Jebakan: memakai -kan untuk penerima diam (menugaskan siswa → salah; seharusnya menugasi siswa).</div></div><div class="drawer-item"><div class="drawer-item-title">Sufiks -i: Objek Diam (Sasaran/Lokasi) &amp; Repetitif</div><div class="drawer-field"><span class="drawer-field-label">Kaidah / Makna Spesifik</span>Menuntut objek diam sebagai lokasi/penerima, atau menyatakan tindakan yang dilakukan berulang kali.</div><div class="drawer-field"><span class="drawer-field-label">Contoh dalam Kalimat</span>Kepala sekolah <strong>menugasi</strong> guru piket setelah warga <strong>melempari</strong> papan iklan berkali-kali.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Pembeda &amp; Jebakan UTBK</span>Kontras: memberikan buku (buku pindah) vs memberi siswa (siswa penerima diam).</div></div><div class="drawer-item"><div class="drawer-item-title">Sufiks -an: Hasil, Alat, Tempat, &amp; Kumpulan/Satuan</div><div class="drawer-field"><span class="drawer-field-label">Kaidah / Makna Spesifik</span>Membentuk nomina bermakna produk hasil, alat, lokasi mangkal, kumpulan jumlah, atau satuan berkala.</div><div class="drawer-field"><span class="drawer-field-label">Contoh dalam Kalimat</span><strong>Lukisan</strong> itu ditaruh dekat <strong>timbangan</strong> di <strong>pangkalan</strong> ojek sambil dibaca <strong>ribuan</strong> pelanggan <strong>harian</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Pembeda &amp; Jebakan UTBK</span>Uji cepat: lukisan (hasil dilukis), timbangan (alat menimbang), pangkalan (tempat), ribuan (kumpulan), harian (tiap hari).</div></div></div></details><details class="drawer-group"><summary>3. Makna Prefiks ber- dan ter-</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Variasi makna ber- (milik, pakai, hasil, kerja, resiprokal) dan ter- (superlatif, tak sengaja, potensial, keadaan).</div><div class="drawer-item"><div class="drawer-item-title">ber- Bermakna Memiliki vs Memakai/Mengendarai</div><div class="drawer-field"><span class="drawer-field-label">Kaidah / Makna Spesifik</span>Menyatakan kepemilikan atribut/bagian tubuh, atau mengenakan pakaian dan mengendarai kendaraan.</div><div class="drawer-field"><span class="drawer-field-label">Contoh dalam Kalimat</span>Pemimpin yang <strong>berwawasan</strong> luas itu datang <strong>berbaju</strong> batik dan <strong>bersepeda</strong> ke balai kota.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Pembeda &amp; Jebakan UTBK</span>Berwawasan/berkaki empat (memiliki) berbeda dari berbaju/berkacamata (memakai) dan bersepeda (mengendarai).</div></div><div class="drawer-item"><div class="drawer-item-title">ber- Bermakna Menghasilkan, Bekerja, &amp; Saling (Resiprokal)</div><div class="drawer-field"><span class="drawer-field-label">Kaidah / Makna Spesifik</span>Menyatakan mengeluarkan produk, berprofesi/berkegiatan, atau melakukan aksi timbal balik.</div><div class="drawer-field"><span class="drawer-field-label">Contoh dalam Kalimat</span>Ayam kampung <strong>bertelur</strong> di kandang peternak yang <strong>berkebun</strong> sambil <strong>berjabat</strong> tangan dengan pembeli.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Pembeda &amp; Jebakan UTBK</span>Cek pelaku: resiprokal (bertinju, berpelukan, bersalaman) selalu melibatkan dua pihak yang saling beraksi.</div></div><div class="drawer-item"><div class="drawer-item-title">ter- Bermakna Paling (Superlatif) vs Tidak Sengaja</div><div class="drawer-field"><span class="drawer-field-label">Kaidah / Makna Spesifik</span>Pada adjektiva bermakna paling; pada verba aksi bermakna pasif yang terjadi tanpa kesengajaan.</div><div class="drawer-field"><span class="drawer-field-label">Contoh dalam Kalimat</span>Pelari <strong>tercepat</strong> itu mendadak <strong>terjatuh</strong> karena kakinya <strong>terinjak</strong> di tikungan akhir.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Pembeda &amp; Jebakan UTBK</span>Cek kelas kata dasar: ter- + adjektiva (tertinggi) = paling; ter- + verba (terbawa) = tidak sengaja.</div></div><div class="drawer-item"><div class="drawer-item-title">ter- Bermakna Dapat Di- (Potensial) vs Keadaan Sudah</div><div class="drawer-field"><span class="drawer-field-label">Kaidah / Makna Spesifik</span>Menyatakan kesanggupan (sering dengan tidak/tak) atau kondisi hasil yang sudah berlangsung.</div><div class="drawer-field"><span class="drawer-field-label">Contoh dalam Kalimat</span>Peti seberat itu tidak <strong>terangkat</strong> sendiri, padahal pintu gudang masih <strong>terkunci</strong> rapat.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Pembeda &amp; Jebakan UTBK</span>Bedakan potensial (terbaca = dapat dibaca) dari keadaan (terbuka = dalam keadaan sudah dibuka).</div></div></div></details><details class="drawer-group"><summary>4. Spektrum Makna Konfiks peN-an, per-an, dan ke-an</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Pembeda makna proses, hasil, tempat, hal/keadaan, terlalu, terkena, dan menyerupai.</div><div class="drawer-item"><div class="drawer-item-title">peN-an: Proses/Cara (dari meN-) vs Tempat</div><div class="drawer-field"><span class="drawer-field-label">Kaidah / Makna Spesifik</span>Umumnya menyatakan proses atau cara melakukan verba transitif meN-; sebagian kecil menyatakan tempat proses.</div><div class="drawer-field"><span class="drawer-field-label">Contoh dalam Kalimat</span><strong>Pendaftaran</strong> peserta dibuka sejak pagi di gedung <strong>pengadilan</strong> dekat <strong>pemandian</strong> air panas.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Pembeda &amp; Jebakan UTBK</span>Pendaftaran (proses mendaftarkan) berbeda dari pemandian/penginapan (tempat).</div></div><div class="drawer-item"><div class="drawer-item-title">per-an: 5 Makna (Usaha, Hal, Hasil, Tempat, Bidang)</div><div class="drawer-field"><span class="drawer-field-label">Kaidah / Makna Spesifik</span>Berpasangan dengan verba ber- atau nomina untuk menyatakan usaha, hal/keadaan, hasil, kawasan, atau bidang.</div><div class="drawer-field"><span class="drawer-field-label">Contoh dalam Kalimat</span><strong>Perjuangan</strong> warga menyelesaikan <strong>permasalahan</strong> di kawasan <strong>perkebunan</strong> didukung sektor <strong>perbankan</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Pembeda &amp; Jebakan UTBK</span>Lima makna berbeda: perjuangan (usaha), permasalahan (hal), perolehan (hasil), perkebunan (tempat), perbankan (bidang).</div></div><div class="drawer-item"><div class="drawer-item-title">ke-an: Terkena/Menderita vs Terlalu</div><div class="drawer-field"><span class="drawer-field-label">Kaidah / Makna Spesifik</span>Dengan nomina peristiwa bermakna terkena/tertimpa; dengan adjektiva ukuran bermakna terlalu.</div><div class="drawer-field"><span class="drawer-field-label">Contoh dalam Kalimat</span>Kurir itu <strong>kehujanan</strong> di jalan, sedangkan seragam barunya terasa <strong>kebesaran</strong> dan <strong>kepanjangan</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Pembeda &amp; Jebakan UTBK</span>Uji parafrasa: kehujanan = terkena hujan; kebesaran = terlalu besar (jangan tertukar dengan &#x27;kebesaran hati&#x27; = hal besar).</div></div><div class="drawer-item"><div class="drawer-item-title">ke-an: Hal/Keadaan, Tempat/Wilayah, &amp; Menyerupai</div><div class="drawer-field"><span class="drawer-field-label">Kaidah / Makna Spesifik</span>Membentuk nomina abstrak (hal/sifat), nomina wilayah kekuasaan/kantor, atau adjektiva bermakna agak/menyerupai.</div><div class="drawer-field"><span class="drawer-field-label">Contoh dalam Kalimat</span>Demi <strong>keadilan</strong>, utusan <strong>kedutaan</strong> meninjau area berpasir yang tampak <strong>kemerahan</strong> saat senja.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Pembeda &amp; Jebakan UTBK</span>Cek kelas kata hasil: keadilan &amp; kedutaan adalah nomina, sedangkan kemerahan &amp; kebarat-baratan adalah adjektiva.</div></div></div></details><details class="drawer-group"><summary>5. Katalog Imbuhan Serapan (-wan, -isme, pra-, non-, -isasi)</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Imbuhan serapan yang sering muncul di UTBK beserta padanan maknanya.</div><div class="drawer-item"><div class="drawer-item-title">-wan / -wati / -man (Orang yang Ahli/Memiliki)</div><div class="drawer-field"><span class="drawer-field-label">Kaidah / Makna Spesifik</span>Menyatakan pelaku, ahli di bidang tertentu, atau orang yang memiliki sifat/benda kata dasarnya.</div><div class="drawer-field"><span class="drawer-field-label">Contoh dalam Kalimat</span>Para <strong>ilmuwan</strong> dan <strong>budayawan</strong> berdiskusi bersama <strong>dermawan</strong> lokal tentang pelestarian arsip.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Pembeda &amp; Jebakan UTBK</span>Semakna dengan prefiks peN-/pe- (pelaku/ahli) atau sufiks serapan -is (jurnalis, ekonomis ≠ pelaku, hati-hati: ekonom = pelaku).</div></div><div class="drawer-item"><div class="drawer-item-title">-isme (Paham, Aliran, atau Sistem)</div><div class="drawer-field"><span class="drawer-field-label">Kaidah / Makna Spesifik</span>Membentuk nomina yang menyatakan ajaran, ideologi, paham, atau kecenderungan sikap.</div><div class="drawer-field"><span class="drawer-field-label">Contoh dalam Kalimat</span>Semangat <strong>nasionalisme</strong> dan <strong>pluralisme</strong> mencegah tumbuh suburnya <strong>egoisme</strong> di ruang publik.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Pembeda &amp; Jebakan UTBK</span>Jangan tertukar dengan -isasi: nasionalisme (paham kebangsaan) vs nasionalisasi (proses menjadikan milik negara).</div></div><div class="drawer-item"><div class="drawer-item-title">-isasi (Proses Menjadikan atau Menerapkan)</div><div class="drawer-field"><span class="drawer-field-label">Kaidah / Makna Spesifik</span>Menyatakan proses pengubahan atau penerapan sistem tertentu; semakna dengan konfiks peN-an.</div><div class="drawer-field"><span class="drawer-field-label">Contoh dalam Kalimat</span><strong>Digitalisasi</strong> arsip dan <strong>modernisasi</strong> alat ukur mempercepat <strong>normalisasi</strong> layanan publik.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Pembeda &amp; Jebakan UTBK</span>Hindari penggunaan tidak baku seperti &#x27;lelenisasi&#x27; atau &#x27;turinisasi&#x27;; pakai untuk istilah serapan yang baku di KBBI.</div></div><div class="drawer-item"><div class="drawer-item-title">pra- (Sebelum) dan pasca- (Sesudah)</div><div class="drawer-field"><span class="drawer-field-label">Kaidah / Makna Spesifik</span>Bentuk terikat penanda urutan waktu yang wajib ditulis serangkai dengan kata dasar berikutnya.</div><div class="drawer-field"><span class="drawer-field-label">Contoh dalam Kalimat</span>Tahap <strong>prabayar</strong> dan <strong>prasejarah</strong> dibahas terpisah dari evaluasi <strong>pascabencana</strong> dan <strong>pascapanen</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Pembeda &amp; Jebakan UTBK</span>Bentuk terikat ditulis serangkai (prabayar, pascapanen), kecuali bertemu kata berkapital (non-ASEAN).</div></div><div class="drawer-item"><div class="drawer-item-title">non- dan a-/an-/in- (Bukan atau Tidak)</div><div class="drawer-field"><span class="drawer-field-label">Kaidah / Makna Spesifik</span>Menyatakan negasi, ketiadaan, atau di luar kategori kata dasarnya.</div><div class="drawer-field"><span class="drawer-field-label">Contoh dalam Kalimat</span>Peserta dari jalur <strong>nonformal</strong> dan sektor <strong>nonmigas</strong> mengkritik perilaku <strong>amoral</strong> di lapangan.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Pembeda &amp; Jebakan UTBK</span>Semakna dengan bentuk terikat nir- (nirlaba = tidak mencari laba) atau tuna- (tunawisma = tidak memiliki rumah).</div></div></div></details></div></details>
-<div class="card"><h2>Yang Sering Bikin Terkecoh</h2><ul><li>Kata dasar satu suku kata (cat, las, bom, lap, tes) wajib memakai alomorf menge-/penge- (mengecat, pengeboman), bukan mencat atau pemboman.</li><li>Kata serapan yang sudah terserap penuh tetap tunduk pada kaidah K-T-S-P: meN- + survei → menyurvei dan meN- + konsumsi → mengonsumsi.</li><li>Pengecualian resmi KBBI VI membedakan homonim lewat peluluhan: mengkaji (menelaah) tetap utuh untuk membedakannya dari mengaji (membaca Al-Qur&#x27;an).</li></ul></div>
-<div class="card"><h2>Variasi Soal</h2><div class="var-nav"><div class="var-nav-row var-nav-single"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button><button type="button" class="var-pill" data-target="var-5">V5</button></div></div></div><div class="var-panel active" id="var-1"><h3>V1. Peluluhan K-T-S-P, Kluster Konsonan, dan Alomorf menge-</h3><p>Perhatikan tiga pasangan bentuk kata berikut:</p><p>(1) mempesona vs memesona</p><p>(2) memroses vs memproses</p><p>(3) mencat vs mengecat</p><div class="opsi-item"><div>mengkonsumsi, memroses, memerhatikan</div></div><div class="opsi-item"><div>mensurvei, memproduksi, mencat</div></div><div class="opsi-item"><div>mengonsumsi, memproses, mengecat</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-1" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><div class="opsi-item"><div>mengkonsumsi, memroses, memerhatikan</div></div><div class="opsi-item"><div>mensurvei, memproduksi, mencat</div></div><div class="opsi-item benar"><div>mengonsumsi, memproses, mengecat</div></div><p>Cek peluluhan selalu bergantung pada <strong>dua unsur</strong>: jumlah suku kata dan huruf kedua kata dasar.</p><ul><li><strong>Salah → Benar (K-T-S-P + vokal):</strong> <em>Tim peneliti mensurvei dan mengkonsumsi data.</em> → <em>Tim peneliti <strong>menyurvei</strong> dan <strong>mengonsumsi</strong> data.</em> (ubah satu unsur: konsonan tunggal + vokal wajib luluh).</li><li><strong>Salah → Benar (Kluster konsonan):</strong> <em>Redaksi memroses naskah sambil mengritik data.</em> → <em>Redaksi <strong>memproses</strong> naskah sambil <strong>mengkritik</strong> data.</em> (ubah satu unsur: gugus <em>pr-</em> dan <em>kr-</em> tidak luluh).</li><li><strong>Salah → Benar (Awalan per- vs dasar p-):</strong> <em>Warga memerhatikan aturan yang mempengaruhi harga.</em> → <em>Warga <strong>memperhatikan</strong> aturan yang <strong>memengaruhi</strong> harga.</em> (<em>per- + hati</em> tidak luluh; <em>pengaruh</em> luluh).</li><li><strong>Salah → Benar (Kata ekasuku):</strong> <em>Petugas mencat dinding dan melap kaca.</em> → <em>Petugas <strong>mengecat</strong> dinding dan <strong>mengelap</strong> kaca.</em></li></ul><div class="card-soft"><p>Cek dulu apakah kata dasarnya satu suku kata (pakai menge-), berawalan per- (tidak luluh), berkluster (tidak luluh), atau K-T-S-P + vokal (wajib luluh).</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Ketepatan Bentukan Aktif-Pasif dan Sufiks -kan vs -i</h3><p>Bandingkan dua kalimat:</p><p>(A) Kepala proyek menugaskan teknisi senior untuk memeriksa panel surya.</p><p>(B) Kepala proyek menugasi teknisi senior untuk memeriksa panel surya.</p><div class="opsi-item"><div>Panitia menganugerahi pemenang lomba sebuah piagam penghargaan.</div></div><div class="opsi-item"><div>Panitia menganugerahkan pemenang lomba sebuah piagam penghargaan.</div></div><div class="opsi-item"><div>Petugas perpustakaan meminjamkan mahasiswa kartu akses khusus.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-2" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><div class="opsi-item benar"><div>Panitia menganugerahi pemenang lomba sebuah piagam penghargaan.</div></div><div class="opsi-item"><div>Panitia menganugerahkan pemenang lomba sebuah piagam penghargaan.</div></div><div class="opsi-item"><div>Petugas perpustakaan meminjamkan mahasiswa kartu akses khusus.</div></div><p>Kesalahan paling sering pada kalimat aktif-pasif UTBK adalah <strong>tertukarnya posisi objek</strong> akibat salah pilih sufiks <code>-kan</code> dan <code>-i</code>.</p><ul><li><strong>Salah → Benar (Objek penerima diam):</strong> <em>Manajer menugaskan staf baru untuk audit.</em> → <em>Manajer <strong>menugasi</strong> staf baru untuk audit.</em> (ubah sufiks <code>-kan</code> menjadi <code>-i</code> karena objek <em>staf baru</em> adalah penerima yang diam).</li><li><strong>Salah → Benar (Objek benda berpindah):</strong> <em>Kurir menyerahi paket penting kepada resepsionis.</em> → <em>Kurir <strong>menyerahkan</strong> paket penting kepada resepsionis.</em> (ubah <code>-i</code> menjadi <code>-kan</code> karena objek <em>paket penting</em> berpindah tempat).</li><li><strong>Salah → Benar (Pasif dari -i vs -kan):</strong> <em>Mahasiswa itu ditugaskan oleh dosen untuk wawancara.</em> → <em>Mahasiswa itu <strong>ditugasi</strong> oleh dosen untuk wawancara.</em> (ubah ke aktif: <em>dosen menugasi mahasiswa</em>, bukan <em>menugaskan mahasiswa</em>).</li></ul><div class="card-soft"><p>Tanyakan ke objek langsung tepat sesudah predikat: jika objeknya berpindah/diberikan pakai -kan; jika objeknya penerima atau tempat yang diam pakai -i.</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Perubahan Kelas Kata Akibat Pengimbuhan</h3><p>Amati pergeseran kelas kata dari dasar adjektiva &#x27;adil&#x27;:</p><p>adil (adjektiva) → keadilan (nomina) → mengadili (verba) → peradilan (nomina).</p><div class="opsi-item"><div>Keberhasilan tim riset memicu peningkatan dana hibah nasional.</div></div><div class="opsi-item"><div>Kebijakan baru itu sangat efektifitas dalam menekan biaya logistik.</div></div><div class="opsi-item"><div>Penerapan sistem daring mempercepat pelayanan administrasi warga.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-3" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><div class="opsi-item"><div>Keberhasilan tim riset memicu peningkatan dana hibah nasional.</div></div><div class="opsi-item benar"><div>Kebijakan baru itu sangat efektifitas dalam menekan biaya logistik.</div></div><div class="opsi-item"><div>Penerapan sistem daring mempercepat pelayanan administrasi warga.</div></div><p>Afiksasi mengubah kelas kata sekaligus <strong>posisi sintaksis</strong> yang sah di dalam kalimat (Subjek/Objek umumnya nomina, Predikat aksi umumnya verba, penjelas sifat umumnya adjektiva).</p><ul><li><strong>Salah → Benar (Nomina di slot predikat adjektiva):</strong> <em>Metode pemilahan sampah itu sangat efektivitas.</em> → <em>Metode pemilahan sampah itu sangat <strong>efektif</strong>.</em> (ubah nomina berimbuhan menjadi adjektiva agar sah mengikuti <em>sangat</em>).</li><li><strong>Salah → Benar (Verba di slot subjek tanpa nominalisasi):</strong> <em>Menerapkan aturan baru membutuhkan pengawasan rutin.</em> → <strong><em>Penerapan</strong> aturan baru membutuhkan pengawasan rutin.</em> (ubah verba aktif <code>meN-kan</code> menjadi nomina <code>peN-an</code> untuk mengisi subjek formal yang paralel).</li><li><strong>Salah → Benar (Ketidaksejajaran kelas kata dalam rincian):</strong> <em>Program ini berfokus pada pelatihan, pendampingan, dan mengevaluasi petani.</em> → <em>Program ini berfokus pada pelatihan, pendampingan, dan <strong>evaluasi</strong> petani.</em> (seragamkan semua rincian menjadi nomina).</li></ul><div class="card-soft"><p>Cocokkan kelas kata hasil imbuhan dengan slot kalimatnya: subjek/objek dan rincian pascapreposisi menuntut nomina (peN-an/ke-an/-an), sedangkan penjelas &#x27;sangat/lebih&#x27; menuntut adjektiva.</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Kesamaan Makna Imbuhan Antar-Kalimat</h3><p>Bandingkan dua kalimat berkonfiks ke-an:</p><p>(1) Pedagang kaki lima itu kehujanan saat membereskan lapak.</p><p>(2) Pakaian dinas yang dipesan panitia ternyata kebesaran.</p><div class="opsi-item"><div>Kerajaan maritim itu menguasai jalur perdagangan selama dua abad.</div></div><div class="opsi-item"><div>Kejujuran saksi menjadi penentu utama putusan hakim.</div></div><div class="opsi-item"><div>Warga pesisir sempat kelaparan sebelum bantuan pangan tiba.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-4" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><div class="opsi-item"><div>Kerajaan maritim itu menguasai jalur perdagangan selama dua abad.</div></div><div class="opsi-item"><div>Kejujuran saksi menjadi penentu utama putusan hakim.</div></div><div class="opsi-item benar"><div>Warga pesisir sempat kelaparan sebelum bantuan pangan tiba.</div></div><p>Bentuk imbuhan yang sama persis bisa membawa <strong>makna yang berlawanan</strong> jika kata dasar dan konteks kalimatnya berbeda.</p><ul><li><strong>Salah → Benar (Uji konfiks ke-an):</strong> Menganggap <em>kehujanan</em> semakna dengan <em>kebesaran</em> (salah) → Memisahkan lewat parafrasa: <em>kehujanan</em> = <strong>terkena</strong> hujan (semakna dengan <em>kemalaman</em>), sedangkan <em>kebesaran</em> = <strong>terlalu</strong> besar (semakna dengan <em>kesempitan</em>).</li><li><strong>Salah → Benar (Uji konfiks per-an):</strong> Menganggap <em>perkebunan</em> semakna dengan <em>perjuangan</em> (salah) → Memisahkan lewat parafrasa: <em>perkebunan</em> = <strong>tempat/kawasan</strong> kebun (semakna dengan <em>permukiman</em>), sedangkan <em>perjuangan</em> = <strong>usaha/perbuatan</strong> berjuang.</li><li><strong>Salah → Benar (Uji prefiks ber-):</strong> Menganggap <em>bersepatu</em> semakna dengan <em>berkaki</em> (salah) → Memisahkan lewat parafrasa: <em>bersepatu</em> = <strong>memakai</strong> sepatu (semakna dengan <em>berkacamata</em>), sedangkan <em>berkaki empat</em> = <strong>memiliki</strong> kaki empat (semakna dengan <em>berwawasan luas</em>).</li></ul><div class="card-soft"><p>Ganti kata berimbuhan dengan frasa parafrasa singkat (terkena X, terlalu X, tempat X, proses me-X); opsi benar wajib pas saat disubstitusi dengan pola frasa yang persis sama.</p></div></div></div><div class="var-panel" id="var-5"><h3>V5. Imbuhan Serapan Semakna dalam Konteks</h3><p>Perhatikan pasangan kata berimbuhan serapan:</p><p>(1) modernisasi (proses menjadikan modern)</p><p>(2) modernisme (paham/aliran modern)</p><div class="opsi-item"><div>swasembada pada kalimat &#x27;Daerah itu mencapai swasembada beras.&#x27;</div></div><div class="opsi-item"><div>pascasarjana pada kalimat &#x27;Ia melanjutkan studi pascasarjana.&#x27;</div></div><div class="opsi-item"><div>prasejarah pada kalimat &#x27;Museum memamerkan artefak prasejarah.&#x27;</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-5" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-5"><div class="opsi-item benar"><div>swasembada pada kalimat &#x27;Daerah itu mencapai swasembada beras.&#x27;</div></div><div class="opsi-item"><div>pascasarjana pada kalimat &#x27;Ia melanjutkan studi pascasarjana.&#x27;</div></div><div class="opsi-item"><div>prasejarah pada kalimat &#x27;Museum memamerkan artefak prasejarah.&#x27;</div></div><p>Soal UTBK sering menjebak dengan dua kata serapan berakar sama tetapi <strong>berbeda akhiran</strong> (seperti <code>-isme</code> vs <code>-isasi</code> atau <code>-wan</code> vs <code>-wi</code>).</p><ul><li><strong>Salah → Benar (-isasi vs -isme):</strong> <em>Pemerintah mendorong nasionalisme aset tambang strategis.</em> → <em>Pemerintah mendorong <strong>nasionalisasi</strong> aset tambang strategis.</em> (ubah <code>-isme</code> [paham] menjadi <code>-isasi</code> [proses menjadikan milik negara]).</li><li><strong>Salah → Benar (Penulisan bentuk terikat):</strong> <em>Panitia menggelar uji coba pra musim dan kegiatan non formal.</em> → <em>Panitia menggelar uji coba <strong>pramusim</strong> dan kegiatan <strong>nonformal</strong>.</em> (bentuk terikat <code>pra-</code>, <code>pasca-</code>, <code>non-</code>, <code>swa-</code> ditulis serangkai dengan kata dasar biasa).</li><li><strong>Salah → Benar (Padanan makna serapan vs asli):</strong> Menganggap <em>birokratisasi</em> semakna dengan <em>birokrat</em> (salah) → <em>birokratisasi</em> (<code>-isasi</code> = proses) semakna dengan <em>pengelolaan</em> (<code>peN-an</code> = proses), sedangkan <em>birokrat</em> = pelaku (semakna dengan <code>-wan</code>).</li></ul><div class="card-soft"><p>Petakan fungsi semantis imbuhan serapan ke padanan aslinya: -isasi = peN-an (proses), -wan = peN- (pelaku/ahli), -isme = paham, pra-/pasca- = sebelum/sesudah, non-/nir- = bukan/tanpa.</p></div></div></div></div>
-<div class="card"><h2>Ringkasan Kontras Cepat</h2><p>1. <strong>Proses (<code>peN-an</code>) vs Tempat/Hal (<code>per-an</code>):</strong> <em>pemukiman</em> (proses memukimkan warga) ≠ <em>permukiman</em> (kawasan tempat bermukim); <em>pengolahan</em> (proses mengolah) ≠ <em>perolehan</em> (hasil memperoleh).</p><p>2. <strong>Objek Bergerak (<code>-kan</code>) vs Objek Diam (<code>-i</code>):</strong> <em>menugaskan pekerjaan kepada staf</em> (pekerjaan dipindahkan) ≠ <em>menugasi staf pekerjaan baru</em> (staf adalah penerima diam).</p><p>3. <strong>Kata Dasar <code>p-</code> (<code>meN-</code> luluh) vs Awalan <code>per-</code> (<code>memper-</code> utuh):</strong> <em>memengaruhi</em> (dasar <em>pengaruh</em>) dan <em>memerkarakan</em> (dasar <em>perkara</em>) luluh, sedangkan <em>memperhatikan</em> (awalan <em>per-</em> + <em>hati</em>) dan <em>memproses</em> (kluster <em>pr-</em>) tetap utuh.</p></div>
-<h3>Uji Pemahaman (3 Soal)</h3><div class="card"><h3>Soal 1</h3><p>Perhatikan kalimat berikut!</p><p>&gt; Akibat kebocoran atap gudang semalam, sebagian arsip lama milik Damar rusak karena <strong>kehujanan</strong>.</p><p>Kata berimbuhan <code>ke-an</code> yang memiliki makna <strong>sama</strong> dengan kata bercetak tebal pada kalimat tersebut terdapat pada kalimat ...</p><div class="opsi-item"><div>A. Jaket lapangan yang dibagikan panitia tampak kebesaran saat dikenakan oleh peserta.</div></div><div class="opsi-item"><div>B. Utusan budaya Indonesia dijadwalkan berkunjung ke kantor kedutaan di Wina pekan depan.</div></div><div class="opsi-item"><div>C. Rombongan pendaki itu terpaksa mendirikan tenda darurat karena kemalaman di jalur puncak.</div></div><div class="opsi-item"><div>D. Kebijakan pembatasan kendaraan pribadi dinilai mampu mengurangi kepadatan lalu lintas kota.</div></div><div class="opsi-item"><div>E. Langit di ufuk barat terlihat kemerahan menjelang kapal feri bersandar di dermaga.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: C</strong></p><p><strong>Kunci: C.</strong></p><p>Pada kalimat soal, kata dasar <em>hujan</em> adalah nomina peristiwa; konfiks <code>ke-an</code> pada <strong>kehujanan</strong> bermakna <strong>terkena/tertimpa</strong> hujan. Pola parafrasa yang identik terdapat pada <strong>kemalaman</strong> di opsi C (<strong>terkena/tertimpa</strong> malam saat masih di perjalanan).</p><p><strong>Bedah 4 pengecoh:</strong></p><ul><li><strong>Opsi A salah:</strong> <em>kebesaran</em> (dasar adjektiva <em>besar</em>) bermakna <strong>terlalu</strong> besar, bukan terkena.</li><li><strong>Opsi B salah:</strong> <em>kedutaan</em> bermakna <strong>tempat/kantor</strong> duta, bukan terkena.</li><li><strong>Opsi D salah:</strong> <em>kebijakan</em> (dan <em>kepadatan</em>) bermakna <strong>hal/keadaan/sifat</strong>, bukan peristiwa yang menimpa.</li><li><strong>Opsi E salah:</strong> <em>kemerahan</em> bermakna <strong>agak/menyerupai</strong> merah (adjektiva warna), bukan terkena.</li></ul></div></div><div class="card"><h3>Soal 2</h3><p>Sebagai koordinator logistik, Laras sedang menyunting laporan operasional sebelum diserahkan kepada pimpinan. Kalimat manakah yang seluruh bentukan kata berimbuhannya <strong>baku dan tepat</strong> sesuai kaidah afiksasi serta konteks kalimat?</p><div class="opsi-item"><div>A. Tim gudang segera memroses berkas pengiriman sebelum menugasi kurir menuju pelabuhan.</div></div><div class="opsi-item"><div>B. Laras menugaskan relawan muda untuk memeriksa daftar bantuan di posko utama.</div></div><div class="opsi-item"><div>C. Setiap petugas wajib memerhatikan suhu ruang penyimpanan agar kualitas vaksin terjaga.</div></div><div class="opsi-item"><div>D. Warga terdampak diimbau tidak mengkonsumsi air sumur yang tercemar lumpur banjir.</div></div><div class="opsi-item"><div>E. Laras memproses izin pengiriman sambil menugasi relawan muda untuk memperhatikan segel peti.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: E</strong></p><p><strong>Kunci: E.</strong></p><p>Seluruh kata berimbuhan di opsi E tepat: <strong>memproses</strong> mempertahankan kluster <em>pr-</em>, <strong>menugasi</strong> tepat karena objek langsungnya penerima diam (<em>relawan muda</em>), dan <strong>memperhatikan</strong> mempertahankan awalan <em>per-</em> (<em>per- + hati</em>).</p><p><strong>Bedah 4 pengecoh:</strong></p><ul><li><strong>Opsi A salah:</strong> <em>memroses</em> meluluhkan gugus konsonan <em>pr-</em>; bentuk bakunya adalah <em>memproses</em>.</li><li><strong>Opsi B salah:</strong> <em>menugaskan relawan</em> keliru memakai sufiks <code>-kan</code> untuk objek penerima yang diam; seharusnya <em>menugasi relawan</em> (atau <em>menugaskan pemeriksaan kepada relawan</em>).</li><li><strong>Opsi C salah:</strong> <em>memerhatikan</em> keliru meluluhkan huruf <em>p</em> pada awalan <em>per-</em>; bentuk bakunya adalah <em>memperhatikan</em>.</li><li><strong>Opsi D salah:</strong> <em>mengkonsumsi</em> gagal meluluhkan konsonan <em>k</em> tunggal yang diikuti vokal <em>o</em>; bentuk bakunya adalah <em>mengonsumsi</em>.</li></ul></div></div><div class="card"><h3>Soal 3</h3><p>Bacalah kalimat berikut!</p><p>&gt; Dalam forum ekonomi daerah, Hendra menegaskan bahwa <strong>digitalisasi</strong> layanan koperasi perlu diimbangi pelatihan operator lapangan.</p><p>Kata berimbuhan serapan yang memiliki makna imbuhan <strong>sama</strong> dengan kata bercetak tebal di atas terdapat pada kalimat ...</p><div class="opsi-item"><div>A. Kajian sejarah itu menelusuri pengaruh sosialisme terhadap gerakan buruh pada abad ke-19.</div></div><div class="opsi-item"><div>B. Pemerintah daerah mempercepat normalisasi alur sungai untuk mencegah genangan saat puncak hujan.</div></div><div class="opsi-item"><div>C. Sejumlah budayawan daerah mengusulkan pendirian pusat dokumentasi naskah kuno di ibu kota.</div></div><div class="opsi-item"><div>D. Keputusan yang diambil secara tergesa-gesa sering kali dipicu oleh prasangka tanpa bukti kuat.</div></div><div class="opsi-item"><div>E. Pengurus koperasi menonaktifkan akun anggota yang sudah tidak tercatat lagi selama tiga tahun.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: B</strong></p><p><strong>Kunci: B.</strong></p><p>Akhiran serapan <code>-isasi</code> pada <strong>digitalisasi</strong> bermakna <strong>proses menjadikan/menerapkan</strong> (proses menerapkan sistem digital). Makna yang persis sama terdapat pada <strong>normalisasi</strong> di opsi B (proses menjadikan alur sungai kembali normal).</p><p><strong>Bedah 4 pengecoh:</strong></p><ul><li><strong>Opsi A salah:</strong> akhiran <code>-isme</code> pada <em>sosialisme</em> bermakna <strong>paham/aliran/sistem ideologi</strong>, bukan proses menjadikan.</li><li><strong>Opsi C salah:</strong> akhiran <code>-wan</code> pada <em>budayawan</em> bermakna <strong>orang yang ahli/berkecimpung</strong> di bidang budaya (pelaku).</li><li><strong>Opsi D salah:</strong> bentuk terikat <code>pra-</code> pada <em>prasangka</em> bermakna <strong>sebelum</strong> (sangkaan sebelum ada bukti), bukan proses.</li><li><strong>Opsi E salah:</strong> bentuk terikat <code>non-</code> pada <em>menonaktifkan</em> (dari <em>nonaktif</em>) bermakna <strong>tidak/bukan</strong>, sementara makna proses aksinya berasal dari konfiks <code>meN-kan</code>, bukan dari imbuhan serapannya.</li></ul></div></div>
+      <div class="card"><div class="meta-row"><span class="badge">PPU</span><span class="badge">INTI</span><span class="badge-pola">Pola T1B</span><span class="badge-freq">&#128293; Sangat Tinggi</span></div><h1>Afiksasi (Imbuhan) dan Maknanya</h1><div class="cell-sub">Bab 2: Morfologi dan Frasa</div></div>
+<div class="card"><h2>Pemantik Cepat</h2><p>Perhatikan kalimat berikut: &#x27;Pemukiman kembali warga terdampak banjir di kawasan permukiman baru berjalan lancar.&#x27; Mengapa dua kata yang sekilas mirip itu tidak boleh saling ditukar?</p><div style="margin-top:8px;"><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item" ><div class="opsi-text">Boleh ditukar karena keduanya sama-sama merujuk pada tempat tinggal</div></div><div class="opsi-item benar" ><div class="opsi-text">Tidak boleh: pemukiman bermakna proses memukimkan, sedangkan permukiman bermakna tempat bermukim</div></div><div class="opsi-item" ><div class="opsi-text">Tidak boleh: pemukiman khusus wilayah kota, sedangkan permukiman khusus pedesaan</div></div><p>Konfiks peN-an pada &#x27;pemukiman&#x27; menurunkan makna proses dari verba transitif &#x27;memukimkan&#x27;, sedangkan per-an pada &#x27;permukiman&#x27; menurunkan makna tempat dari verba intransitif &#x27;bermukim&#x27;.</p></div></div></div>
+<div class="card"><h2>5 Prinsip Uji Afiksasi Paling Fatal di UTBK</h2><div class="card-intro"><p><strong>Afiksasi</strong> membentuk kata baru sekaligus menggeser kelas kata dan makna (EYD V &amp; KBBI VI). Untuk soal kesamaan makna imbuhan, selalu uji <strong>kelas kata dasar</strong> lalu lakukan <strong>substitusi parafrasa langsung</strong> di dalam konteks kalimat.</p></div><div class="rule-list"><div class="rule-card"><div class="rule-head"><span class="rule-title">Peluluhan K-T-S-P vs Kluster</span><span class="cell-simbol">meN- + k/p/t/s</span></div><div class="rule-example">pesona → memesona; proses → memproses</div><div class="rule-pair"><div class="rule-ok"><span class="rule-tag">Cara Uji Cepat</span>Cek huruf ke-2 kata dasar: vokal wajib luluh; kluster konsonan (pr-, kr-, tr-, st-) tetap utuh.</div><div class="rule-err"><span class="rule-tag">Kesalahan Umum</span>Meluluhkan kluster atau gagal meluluhkan K-T-S-P tunggal.<div class="cell-sub" style="margin-top:3px;">Contoh salah: mempesona, mengkonsumsi, memroses</div></div></div></div><div class="rule-card"><div class="rule-head"><span class="rule-title">Awalan per- vs Dasar p-</span><span class="cell-simbol">memper- vs mem-</span></div><div class="rule-example">per- + hati → memperhatikan; pengaruh → memengaruhi</div><div class="rule-pair"><div class="rule-ok"><span class="rule-tag">Cara Uji Cepat</span>Kupas kata dasar asli: huruf p pada awalan per- tidak luluh; p asli kata dasar wajib luluh.</div><div class="rule-err"><span class="rule-tag">Kesalahan Umum</span>Menyamakan awalan per- dengan kata dasar berawalan p-.<div class="cell-sub" style="margin-top:3px;">Contoh salah: memerhatikan, mempengaruhi, memperkarakan</div></div></div></div><div class="rule-card"><div class="rule-head"><span class="rule-title">peN-an vs per-an</span><span class="cell-simbol">Proses vs Tempat</span></div><div class="rule-example">pemukiman warga (proses) vs permukiman warga (tempat)</div><div class="rule-pair"><div class="rule-ok"><span class="rule-tag">Cara Uji Cepat</span>Lacak verba induk: pasangan meN- membentuk peN-an; pasangan ber- membentuk per-an.</div><div class="rule-err"><span class="rule-tag">Kesalahan Umum</span>Menukar makna proses dengan tempat atau hasil.<div class="cell-sub" style="margin-top:3px;">Contoh salah: &#x27;pemukiman kumuh&#x27; untuk menyebut lokasi</div></div></div></div><div class="rule-card"><div class="rule-head"><span class="rule-title">Sufiks -kan vs -i</span><span class="cell-simbol">Pindah vs Diam</span></div><div class="rule-example">menyerahkan berkas (-kan) vs menyerahi panitia (-i)</div><div class="rule-pair"><div class="rule-ok"><span class="rule-tag">Cara Uji Cepat</span>Cek objek langsung: benda berpindah pakai -kan; penerima/lokasi diam pakai -i.</div><div class="rule-err"><span class="rule-tag">Kesalahan Umum</span>Memakai -kan untuk objek penerima yang diam.<div class="cell-sub" style="margin-top:3px;">Contoh salah: &#x27;menugaskan staf untuk survei&#x27;</div></div></div></div><div class="rule-card"><div class="rule-head"><span class="rule-title">Uji Parafrasa Makna Sama</span><span class="cell-simbol">Substitusi Frasa</span></div><div class="rule-example">kehujanan (terkena) ≠ kebesaran (terlalu)</div><div class="rule-pair"><div class="rule-ok"><span class="rule-tag">Cara Uji Cepat</span>Ganti kata target menjadi frasa makna dalam kalimat, lalu cocokkan pola frasa identik ke opsi.</div><div class="rule-err"><span class="rule-tag">Kesalahan Umum</span>Menyamakan imbuhan hanya dari bentuk luar tanpa cek konteks.<div class="cell-sub" style="margin-top:3px;">Contoh salah: menyamakan &#x27;kehujanan&#x27; dengan &#x27;kebesaran&#x27;</div></div></div></div></div></div>
+<details class="drawer-card"><summary>Laci Referensi: Pengecualian &amp; Spektrum Makna Imbuhan</summary><div class="drawer-body"><div class="cell-sub" style="margin-top:8px;">4 kelompok &middot; 16 entri — buka bila perlu. Catatan rujukan cepat saat lupa makna spesifik (tidak mengulang latihan Zona 2).</div><details class="drawer-group"><summary>1. Alomorf Ekasuku, Infiks, &amp; Pengecualian KBBI</summary><div class="drawer-group-body"><div class="drawer-item"><div class="drawer-item-title">Alomorf menge- / penge-</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Makna</span>Wajib pada kata dasar bersuku satu agar struktur bunyi utuh.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Ringkas</span>Mekanik mengelas rangka sebelum mengetes rem dan mengelap kaca.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Catatan Pembeda</span>Hindari menglas, mentes, melap, atau pemboman.</div></div><div class="drawer-item"><div class="drawer-item-title">Awalan Vokal tanpa Sisipan r</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Makna</span>Kata berawalan vokal memakai meng- secara langsung.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Ringkas</span>Arsitek mengubah denah agar menghemat cahaya alami.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Catatan Pembeda</span>Bentuk &#x27;merubah&#x27; keliru karena dasarnya ubah, bukan rubah.</div></div><div class="drawer-item"><div class="drawer-item-title">Pengecualian Homonim &amp; Afiks Leksikal</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Makna</span>Konsonan dipertahankan demi pembeda arti atau bentuk baku KBBI.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Ringkas</span>Hakim mengkaji bukti; warga mempunyai akses; siswa mengetahui jadwal.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Catatan Pembeda</span>Bedakan mengkaji (menelaah) dari mengaji (membaca Al-Qur&#x27;an).</div></div><div class="drawer-item"><div class="drawer-item-title">Infiks (-el-, -em-, -er-, -in-)</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Makna</span>Sisipan sesudah konsonan awal untuk intensitas, alat, atau sifat.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Ringkas</span>Jari telunjuk menyentuh gerigi halus dengan kinerja sinambung.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Catatan Pembeda</span>Dasarnya: tunjuk, gigi, kerja, sambung.</div></div></div></details><details class="drawer-group"><summary>2. Spektrum Makna meN-, -kan, -i, &amp; -an</summary><div class="drawer-group-body"><div class="drawer-item"><div class="drawer-item-title">meN- (Produk, Arah, Alat, Konsumsi)</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Makna</span>Makna bergantung pada kelas dan semantis kata dasar.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Ringkas</span>Menyambal (membuat), menepi (menuju), mencangkul (alat), mengopi (minum).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Catatan Pembeda</span>Jangan samakan memakai alat dengan membuat produk.</div></div><div class="drawer-item"><div class="drawer-item-title">Sufiks -kan (Kausatif &amp; Benefaktif)</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Makna</span>Membuat objek bersifat tertentu atau aksi bagi pihak lain.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Ringkas</span>Panitia membersihkan aula lalu membelikan narasumber tiket.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Catatan Pembeda</span>Cek apakah objek langsung mengalami perubahan keadaan/pindah.</div></div><div class="drawer-item"><div class="drawer-item-title">Sufiks -i (Repetitif)</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Makna</span>Selain lokasi/penerima, menandai tindakan berulang kali.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Ringkas</span>Penonton memukuli pagar kayu sambil melempari panggung.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Catatan Pembeda</span>Bandingkan melempar batu (sekali) vs melempari atap (berulang).</div></div><div class="drawer-item"><div class="drawer-item-title">Sufiks -an (Nomina)</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Makna</span>Hasil, alat, tempat mangkal, kumpulan, atau satuan berkala.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Ringkas</span>Lukisan (hasil), timbangan (alat), pangkalan (tempat), harian (berkala).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Catatan Pembeda</span>Selalu uji dengan parafrasa: &#x27;hasil di-X&#x27; vs &#x27;alat me-X&#x27;.</div></div></div></details><details class="drawer-group"><summary>3. Spektrum Makna ber-, ter-, &amp; ke-an</summary><div class="drawer-group-body"><div class="drawer-item"><div class="drawer-item-title">ber- (Milik, Pakai, Hasil, Resiprokal)</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Makna</span>Membedakan kepemilikan, mengenakan atribut, hasil, dan aksi saling.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Ringkas</span>Bertelur (menghasilkan), berkebun (bekerja), bersalaman (saling).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Catatan Pembeda</span>Resiprokal selalu melibatkan dua pihak.</div></div><div class="drawer-item"><div class="drawer-item-title">ter- (Superlatif vs Tak Sengaja)</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Makna</span>Adjektiva memberi makna paling; verba aksi memberi makna tak sengaja.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Ringkas</span>Pelari tercepat (paling) sempat terinjak (tak sengaja) di tikungan.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Catatan Pembeda</span>Cek kelas kata dasar sebelum memilih padanan.</div></div><div class="drawer-item"><div class="drawer-item-title">ter- (Potensial vs Keadaan)</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Makna</span>Kesanggupan dilakukan (sering negatif) atau kondisi sudah jadi.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Ringkas</span>Peti tak terangkat (dapat diangkat); gerbang terkunci (sudah dikunci).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Catatan Pembeda</span>Potensial dapat diganti frasa &#x27;dapat di-&#x27;.</div></div><div class="drawer-item"><div class="drawer-item-title">ke-an (Hal, Wilayah, Menyerupai)</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Makna</span>Nomina abstrak, tempat/kantor, atau adjektiva warna/sifat mirip.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Ringkas</span>Keadilan (hal), kedutaan (tempat), kemerahan (agak merah).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Catatan Pembeda</span>Cek kelas kata akhir: nomina vs adjektiva.</div></div></div></details><details class="drawer-group"><summary>4. Padanan Imbuhan Serapan</summary><div class="drawer-group-body"><div class="drawer-item"><div class="drawer-item-title">-wan / -wati / -man (Pelaku/Ahli)</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Makna</span>Semakna dengan prefiks peN- atau sufiks -is tertentu.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Ringkas</span>Ilmuwan, dermawan, dan sastrawati menghadiri seminar bahasa.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Catatan Pembeda</span>Hati-hati: &#x27;ekonomis&#x27; adalah adjektiva, bukan pelaku (&#x27;ekonom&#x27;).</div></div><div class="drawer-item"><div class="drawer-item-title">-isme (Paham/Aliran) vs -isasi (Proses)</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Makna</span>-isme = ideologi/paham; -isasi = proses menerapkan (setara peN-an).</div><div class="drawer-field"><span class="drawer-field-label">Contoh Ringkas</span>Pluralisme menjaga harmoni; standardisasi mutu menaikkan ekspor.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Catatan Pembeda</span>Hindari bentukan tidak baku seperti &#x27;lelenisasi&#x27;.</div></div><div class="drawer-item"><div class="drawer-item-title">pra- / pasca- (Waktu)</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Makna</span>Bentuk terikat bermakna sebelum dan sesudah, ditulis serangkai.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Ringkas</span>Evaluasi prabayar dan pascapanen dicatat dalam laporan.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Catatan Pembeda</span>Pakai tanda hubung hanya jika diikuti huruf kapital (non-ASEAN).</div></div><div class="drawer-item"><div class="drawer-item-title">non- / nir- / a- (Negasi)</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Makna</span>Menyatakan bukan, tanpa, atau ketiadaan sifat kata dasar.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Ringkas</span>Lembaga nirlaba, jalur nonmigas, dan sikap amoral.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Catatan Pembeda</span>Tulis serangkai dengan kata dasar biasa.</div></div></div></details></div></details>
+<div class="card"><h2>Yang Sering Bikin Terkecoh</h2><ul><li>Kata dasar satu suku kata (cat, las, bom, lap, tes) wajib memakai alomorf menge-/penge- (mengecat, pengeboman).</li><li>Kata serapan yang terserap penuh tetap tunduk pada K-T-S-P: meN- + survei → menyurvei.</li><li>Pengecualian KBBI VI membedakan homonim lewat peluluhan: mengkaji (menelaah) tetap utuh agar beda dari mengaji.</li></ul></div>
+<div class="card"><h2>Variasi Soal</h2><div class="var-nav"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button><button type="button" class="var-pill" data-target="var-5">V5</button></div></div><div class="var-panel active" id="var-1"><h3>V1. Peluluhan K-T-S-P, Kluster, dan Ekasuku</h3><p>Perhatikan tiga pasangan bentuk kata berikut:</p><p>(1) mempesona vs memesona</p><p>(2) memroses vs memproses</p><p>(3) mencat vs mengecat</p><div class="tc-box" id="tc-var-1" data-ans="2"><span class="tc-tag">Tebak Cepat</span><div class="tc-question">Manakah deretan kata berimbuhan yang seluruhnya baku menurut kaidah peluluhan EYD V?</div><button type="button" class="opsi-item tc-opt" data-group="tc-var-1" data-oi="0"><div class="opsi-text">mengkonsumsi, memroses, memerhatikan</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-1" data-oi="1"><div class="opsi-text">mensurvei, memproduksi, mencat</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-1" data-oi="2"><div class="opsi-text">mengonsumsi, memproses, mengecat</div></button></div><button type="button" class="btn-toggle" data-reveal="rev-var-1" data-tc="tc-var-1" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><div class="tc-explain"><strong>Penjelasan cepat:</strong> Konsumsi (k + vokal) luluh menjadi mengonsumsi, proses (kluster pr-) tetap memproses, dan cat (satu suku kata) memakai menge- menjadi mengecat.</div><div class="diff-list"><div class="diff-card"><div class="diff-label">K-T-S-P + vokal</div><div class="diff-bad"><strong>&cross; Salah:</strong> Tim peneliti mensurvei dan mengkonsumsi data.</div><div class="diff-good"><strong>&check; Benar:</strong> Tim peneliti menyurvei dan mengonsumsi data.</div><div class="diff-note"><strong>Ubah 1 unsur:</strong> Luluhkan s→ny dan k→ng karena huruf kedua adalah vokal.</div></div><div class="diff-card"><div class="diff-label">Kluster konsonan</div><div class="diff-bad"><strong>&cross; Salah:</strong> Redaksi memroses naskah sambil mengritik grafik.</div><div class="diff-good"><strong>&check; Benar:</strong> Redaksi memproses naskah sambil mengkritik grafik.</div><div class="diff-note"><strong>Ubah 1 unsur:</strong> Pertahankan pr- dan kr- karena diawali gugus konsonan.</div></div><div class="diff-card"><div class="diff-label">Awalan per- vs dasar p-</div><div class="diff-bad"><strong>&cross; Salah:</strong> Warga memerhatikan aturan yang mempengaruhi harga.</div><div class="diff-good"><strong>&check; Benar:</strong> Warga memperhatikan aturan yang memengaruhi harga.</div><div class="diff-note"><strong>Ubah 1 unsur:</strong> per- + hati tetap utuh; p pada dasar pengaruh wajib luluh.</div></div></div><p>Cek peluluhan selalu bergantung pada <strong>dua unsur</strong>: jumlah suku kata dan huruf kedua kata dasar.</p><ul><li>Untuk kata satu suku kata seperti <em>cat</em> atau <em>lap</em>, langsung pakai alomorf <code>menge-</code> (<code>mengecat</code>, <code>mengelap</code>).</li><li>Untuk kata dua suku kata atau lebih, cek apakah huruf awalnya bagian dari awalan <code>per-</code> atau diikuti gugus konsonan; jika ya, jangan diluluhkan.</li></ul><div class="card-soft"><p>Urutan cek 4 detik: satu suku kata (menge-) → awalan per- (utuh) → kluster (utuh) → K-T-S-P + vokal (luluh).</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Aktif-Pasif dan Sufiks -kan vs -i</h3><p>Bandingkan dua kalimat:</p><p>(A) Kepala proyek menugaskan teknisi senior untuk memeriksa panel surya.</p><p>(B) Kepala proyek menugasi teknisi senior untuk memeriksa panel surya.</p><div class="tc-box" id="tc-var-2" data-ans="0"><span class="tc-tag">Tebak Cepat</span><div class="tc-question">Manakah kalimat dengan penggunaan sufiks -kan atau -i yang tepat sesuai sifat objeknya?</div><button type="button" class="opsi-item tc-opt" data-group="tc-var-2" data-oi="0"><div class="opsi-text">Panitia menganugerahi pemenang lomba sebuah piagam penghargaan.</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-2" data-oi="1"><div class="opsi-text">Panitia menganugerahkan pemenang lomba sebuah piagam penghargaan.</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-2" data-oi="2"><div class="opsi-text">Petugas perpustakaan meminjamkan mahasiswa kartu akses khusus.</div></button></div><button type="button" class="btn-toggle" data-reveal="rev-var-2" data-tc="tc-var-2" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><div class="tc-explain"><strong>Penjelasan cepat:</strong> Objek langsung &#x27;pemenang lomba&#x27; adalah penerima diam, sehingga wajib memakai -i (menganugerahi). Jika memakai -kan, objek langsungnya harus benda yang berpindah (menganugerahkan piagam kepada pemenang).</div><div class="diff-list"><div class="diff-card"><div class="diff-label">Objek penerima diam</div><div class="diff-bad"><strong>&cross; Salah:</strong> Manajer menugaskan staf baru untuk audit.</div><div class="diff-good"><strong>&check; Benar:</strong> Manajer menugasi staf baru untuk audit.</div><div class="diff-note"><strong>Ubah 1 unsur:</strong> Ganti -kan ke -i karena &#x27;staf baru&#x27; adalah penerima diam.</div></div><div class="diff-card"><div class="diff-label">Objek benda berpindah</div><div class="diff-bad"><strong>&cross; Salah:</strong> Kurir menyerahi paket penting kepada resepsionis.</div><div class="diff-good"><strong>&check; Benar:</strong> Kurir menyerahkan paket penting kepada resepsionis.</div><div class="diff-note"><strong>Ubah 1 unsur:</strong> Ganti -i ke -kan karena &#x27;paket penting&#x27; berpindah tempat.</div></div><div class="diff-card"><div class="diff-label">Bentuk pasif</div><div class="diff-bad"><strong>&cross; Salah:</strong> Mahasiswa itu ditugaskan dosen untuk wawancara.</div><div class="diff-good"><strong>&check; Benar:</strong> Mahasiswa itu ditugasi dosen untuk wawancara.</div><div class="diff-note"><strong>Ubah 1 unsur:</strong> Ubah dulu ke aktif: dosen menugasi mahasiswa.</div></div></div><p>Kesalahan tersering pada kalimat aktif-pasif UTBK adalah tertukarnya posisi objek akibat salah pilih <code>-kan</code> dan <code>-i</code>. Selalu uji kata tepat sesudah predikat: jika bisa diangkat/dipindahkan pakai <code>-kan</code>, jika diam sebagai penerima atau tempat pakai <code>-i</code>.</p><div class="card-soft"><p>Tanyakan sifat objek langsung: benda pindah = -kan; penerima/lokasi diam = -i.</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Perubahan Kelas Kata Akibat Pengimbuhan</h3><p>Amati pergeseran kelas kata dari adjektiva &#x27;adil&#x27;:</p><p>adil (adjektiva) → keadilan (nomina) → mengadili (verba) → peradilan (nomina).</p><div class="tc-box" id="tc-var-3" data-ans="1"><span class="tc-tag">Tebak Cepat</span><div class="tc-question">Kalimat manakah yang memakai kata berimbuhan dengan kelas kata TIDAK tepat untuk slot sintaksisnya?</div><button type="button" class="opsi-item tc-opt" data-group="tc-var-3" data-oi="0"><div class="opsi-text">Keberhasilan tim riset memicu peningkatan dana hibah nasional.</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-3" data-oi="1"><div class="opsi-text">Kebijakan baru itu sangat efektifitas dalam menekan biaya logistik.</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-3" data-oi="2"><div class="opsi-text">Penerapan sistem daring mempercepat pelayanan administrasi warga.</div></button></div><button type="button" class="btn-toggle" data-reveal="rev-var-3" data-tc="tc-var-3" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><div class="tc-explain"><strong>Penjelasan cepat:</strong> Kata sesudah &#x27;sangat&#x27; menuntut adjektiva (efektif), bukan nomina berimbuhan -itas (efektivitas; ejaan &#x27;efektifitas&#x27; juga tidak baku).</div><div class="diff-list"><div class="diff-card"><div class="diff-label">Slot adjektiva</div><div class="diff-bad"><strong>&cross; Salah:</strong> Metode pemilahan sampah itu sangat efektivitas.</div><div class="diff-good"><strong>&check; Benar:</strong> Metode pemilahan sampah itu sangat efektif.</div><div class="diff-note"><strong>Ubah 1 unsur:</strong> Ubah nomina ke adjektiva agar sah mengikuti &#x27;sangat&#x27;.</div></div><div class="diff-card"><div class="diff-label">Slot subjek formal</div><div class="diff-bad"><strong>&cross; Salah:</strong> Menerapkan aturan baru membutuhkan pengawasan rutin.</div><div class="diff-good"><strong>&check; Benar:</strong> Penerapan aturan baru membutuhkan pengawasan rutin.</div><div class="diff-note"><strong>Ubah 1 unsur:</strong> Nominalisasi verba meN-kan menjadi peN-an.</div></div><div class="diff-card"><div class="diff-label">Kesejajaran rincian</div><div class="diff-bad"><strong>&cross; Salah:</strong> Fokus program: pelatihan, pendampingan, dan mengevaluasi.</div><div class="diff-good"><strong>&check; Benar:</strong> Fokus program: pelatihan, pendampingan, dan evaluasi.</div><div class="diff-note"><strong>Ubah 1 unsur:</strong> Seragamkan seluruh rincian menjadi nomina.</div></div></div><p>Afiksasi mengubah kelas kata sekaligus slot kalimat yang sah: subjek/objek dan rincian pascapreposisi menuntut <strong>nomina</strong>, predikat aksi menuntut <strong>verba</strong>, sedangkan penjelas <em>sangat/lebih</em> menuntut <strong>adjektiva</strong>.</p><div class="card-soft"><p>Cocokkan kelas kata hasil imbuhan dengan slot kalimatnya sebelum menilai kerapian gaya.</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Kesamaan Makna Imbuhan Antar-Kalimat</h3><p>Bandingkan dua kalimat berkonfiks ke-an:</p><p>(1) Pedagang kaki lima itu kehujanan saat membereskan lapak.</p><p>(2) Pakaian dinas yang dipesan panitia ternyata kebesaran.</p><div class="tc-box" id="tc-var-4" data-ans="2"><span class="tc-tag">Tebak Cepat</span><div class="tc-question">Kata berkonfiks ke-an manakah yang bermakna SAMA dengan &#x27;kedinginan&#x27; pada &#x27;Pendaki itu kedinginan di puncak&#x27;?</div><button type="button" class="opsi-item tc-opt" data-group="tc-var-4" data-oi="0"><div class="opsi-text">Kerajaan maritim itu menguasai jalur perdagangan selama dua abad.</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-4" data-oi="1"><div class="opsi-text">Kejujuran saksi menjadi penentu utama putusan hakim.</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-4" data-oi="2"><div class="opsi-text">Warga pesisir sempat kelaparan sebelum bantuan pangan tiba.</div></button></div><button type="button" class="btn-toggle" data-reveal="rev-var-4" data-tc="tc-var-4" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><div class="tc-explain"><strong>Penjelasan cepat:</strong> Baik &#x27;kedinginan&#x27; maupun &#x27;kelaparan&#x27; bermakna menderita/terkena keadaan kata dasarnya. &#x27;Kerajaan&#x27; = wilayah; &#x27;kejujuran&#x27; = hal/sifat.</div><div class="diff-list"><div class="diff-card"><div class="diff-label">Konfiks ke-an</div><div class="diff-bad"><strong>&cross; Salah:</strong> Menyamakan kehujanan dengan kebesaran.</div><div class="diff-good"><strong>&check; Benar:</strong> kehujanan (terkena) ≠ kebesaran (terlalu besar).</div><div class="diff-note"><strong>Ubah 1 unsur:</strong> Uji parafrasa frasa sebelum memilih padanan.</div></div><div class="diff-card"><div class="diff-label">Konfiks per-an</div><div class="diff-bad"><strong>&cross; Salah:</strong> Menyamakan perkebunan dengan perjuangan.</div><div class="diff-good"><strong>&check; Benar:</strong> perkebunan (tempat) ≠ perjuangan (usaha).</div><div class="diff-note"><strong>Ubah 1 unsur:</strong> Pisahkan makna lokasi dari makna tindakan.</div></div><div class="diff-card"><div class="diff-label">Prefiks ber-</div><div class="diff-bad"><strong>&cross; Salah:</strong> Menyamakan bersepatu dengan berkaki empat.</div><div class="diff-good"><strong>&check; Benar:</strong> bersepatu (memakai) ≠ berkaki empat (memiliki).</div><div class="diff-note"><strong>Ubah 1 unsur:</strong> Uji apakah kata dasar dikenakan atau dimiliki.</div></div></div><p>Bentuk imbuhan yang identik bisa membawa <strong>makna berlawanan</strong> tergantung kata dasar dan konteksnya. Selalu lakukan substitusi frasa singkat (<code>terkena X</code>, <code>terlalu X</code>, <code>tempat X</code>, <code>proses me-X</code>) ke seluruh opsi.</p><div class="card-soft"><p>Opsi benar wajib tetap alami ketika diganti dengan pola frasa parafrasa yang persis sama.</p></div></div></div><div class="var-panel" id="var-5"><h3>V5. Imbuhan Serapan Semakna dalam Konteks</h3><p>Perhatikan pasangan kata berimbuhan serapan:</p><p>(1) modernisasi (proses menjadikan modern)</p><p>(2) modernisme (paham/aliran modern)</p><div class="tc-box" id="tc-var-5" data-ans="0"><span class="tc-tag">Tebak Cepat</span><div class="tc-question">Imbuhan serapan pada &#x27;swadaya&#x27; dalam &#x27;Jembatan itu dibangun secara swadaya&#x27; semakna dengan imbuhan pada kata...</div><button type="button" class="opsi-item tc-opt" data-group="tc-var-5" data-oi="0"><div class="opsi-text">swasembada pada &#x27;Daerah itu mencapai swasembada beras.&#x27;</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-5" data-oi="1"><div class="opsi-text">pascasarjana pada &#x27;Ia melanjutkan studi pascasarjana.&#x27;</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-5" data-oi="2"><div class="opsi-text">prasejarah pada &#x27;Museum memamerkan artefak prasejarah.&#x27;</div></button></div><button type="button" class="btn-toggle" data-reveal="rev-var-5" data-tc="tc-var-5" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-5"><div class="tc-explain"><strong>Penjelasan cepat:</strong> Bentuk terikat swa- pada &#x27;swadaya&#x27; dan &#x27;swasembada&#x27; sama-sama bermakna &#x27;sendiri&#x27;. Sementara pasca- bermakna &#x27;sesudah&#x27; dan pra- bermakna &#x27;sebelum&#x27;.</div><div class="diff-list"><div class="diff-card"><div class="diff-label">-isasi vs -isme</div><div class="diff-bad"><strong>&cross; Salah:</strong> Pemerintah mendorong nasionalisme aset tambang.</div><div class="diff-good"><strong>&check; Benar:</strong> Pemerintah mendorong nasionalisasi aset tambang.</div><div class="diff-note"><strong>Ubah 1 unsur:</strong> Ganti -isme (paham) menjadi -isasi (proses).</div></div><div class="diff-card"><div class="diff-label">Serangkai bentuk terikat</div><div class="diff-bad"><strong>&cross; Salah:</strong> Panitia menggelar uji coba pra musim dan non formal.</div><div class="diff-good"><strong>&check; Benar:</strong> Panitia menggelar uji coba pramusim dan nonformal.</div><div class="diff-note"><strong>Ubah 1 unsur:</strong> Tulis serangkai bentuk terikat dengan kata biasa.</div></div><div class="diff-card"><div class="diff-label">Padanan serapan vs asli</div><div class="diff-bad"><strong>&cross; Salah:</strong> Menyamakan birokratisasi dengan birokrat.</div><div class="diff-good"><strong>&check; Benar:</strong> birokratisasi (proses = peN-an) ≠ birokrat (pelaku = -wan).</div><div class="diff-note"><strong>Ubah 1 unsur:</strong> Petakan ke padanan imbuhan asli sebelum mencocokkan.</div></div></div><p>Soal UTBK sering menjebak dua kata serapan berakar sama tetapi berbeda akhiran. Petakan langsung ke padanan aslinya agar tidak tertukar fungsi semantisnya.</p><div class="card-soft"><p>-isasi = peN-an (proses), -wan = peN- (pelaku), -isme = paham, swa- = sendiri, pra-/pasca- = sebelum/sesudah.</p></div></div></div></div>
+<div class="card"><h2>Ringkasan Kontras Cepat</h2><ol><li><strong>Proses (<code>peN-an</code>) vs Tempat/Hal (<code>per-an</code>):</strong> <em>pemukiman</em> (proses memukimkan) ≠ <em>permukiman</em> (kawasan tempat bermukim); <em>pengolahan</em> (proses) ≠ <em>perolehan</em> (hasil).</li><li><strong>Objek Bergerak (<code>-kan</code>) vs Objek Diam (<code>-i</code>):</strong> <em>menugaskan pekerjaan kepada staf</em> (benda pindah) ≠ <em>menugasi staf pekerjaan</em> (penerima diam).</li><li><strong>Dasar <code>p-</code> (<code>meN-</code> luluh) vs Awalan <code>per-</code> (<code>memper-</code> utuh):</strong> <em>memengaruhi</em> dan <em>memerkarakan</em> luluh, sedangkan <em>memperhatikan</em> dan <em>memproses</em> tetap utuh.</li></ol></div>
+<h3>Uji Pemahaman (3 Soal)</h3><div class="card"><h3>Soal 1<span class="soal-meta-badge">PG 5 Opsi</span></h3><p>Perhatikan kalimat berikut!</p><blockquote>Akibat kebocoran atap gudang semalam, sebagian arsip lama milik Damar rusak karena <strong>kehujanan</strong>.</blockquote><p>Kata berimbuhan <code>ke-an</code> yang memiliki makna <strong>sama</strong> dengan kata bercetak tebal pada kalimat tersebut terdapat pada kalimat ...</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Jaket lapangan yang dibagikan panitia tampak kebesaran saat dikenakan oleh peserta.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Utusan budaya Indonesia dijadwalkan berkunjung ke kantor kedutaan di Wina pekan depan.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Rombongan pendaki itu terpaksa mendirikan tenda darurat karena kemalaman di jalur puncak.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Kebijakan pembatasan kendaraan pribadi dinilai mampu mengurangi kepadatan lalu lintas kota.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Langit di ufuk barat terlihat kemerahan menjelang kapal feri bersandar di dermaga.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: C</strong></p><p>Pada kalimat soal, <em>hujan</em> adalah nomina peristiwa; konfiks <code>ke-an</code> pada <strong>kehujanan</strong> bermakna <strong>terkena/tertimpa</strong> hujan. Pola parafrasa identik terdapat pada <strong>kemalaman</strong> di opsi C (<strong>terkena/tertimpa</strong> malam saat masih di perjalanan).</p><p><strong>Bedah 4 pengecoh:</strong></p><ul><li><strong>Opsi A salah:</strong> <em>kebesaran</em> (dasar adjektiva <em>besar</em>) bermakna <strong>terlalu</strong> besar, bukan terkena.</li><li><strong>Opsi B salah:</strong> <em>kedutaan</em> bermakna <strong>tempat/kantor</strong> duta, bukan terkena.</li><li><strong>Opsi D salah:</strong> <em>kebijakan</em> (dan <em>kepadatan</em>) bermakna <strong>hal/keadaan/sifat</strong>, bukan peristiwa menimpa.</li><li><strong>Opsi E salah:</strong> <em>kemerahan</em> bermakna <strong>agak/menyerupai</strong> merah (adjektiva warna), bukan terkena.</li></ul></div></div><div class="card"><h3>Soal 2<span class="soal-meta-badge">PG 5 Opsi</span></h3><p>Sebagai koordinator logistik, Laras sedang menyunting laporan operasional sebelum diserahkan kepada pimpinan. Kalimat manakah yang seluruh bentukan kata berimbuhannya <strong>baku dan tepat</strong> sesuai kaidah afiksasi serta konteks kalimat?</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Tim gudang segera memroses berkas pengiriman sebelum menugasi kurir menuju pelabuhan.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Laras menugaskan relawan muda untuk memeriksa daftar bantuan di posko utama.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Setiap petugas wajib memerhatikan suhu ruang penyimpanan agar kualitas vaksin terjaga.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Warga terdampak diimbau tidak mengkonsumsi air sumur yang tercemar lumpur banjir.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Laras memproses izin pengiriman sambil menugasi relawan muda untuk memperhatikan segel peti.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: E</strong></p><p>Seluruh kata berimbuhan di opsi E tepat: <strong>memproses</strong> mempertahankan kluster <em>pr-</em>, <strong>menugasi</strong> tepat karena objek langsungnya penerima diam (<em>relawan muda</em>), dan <strong>memperhatikan</strong> mempertahankan awalan <em>per-</em> (<em>per- + hati</em>).</p><p><strong>Bedah 4 pengecoh:</strong></p><ul><li><strong>Opsi A salah:</strong> <em>memroses</em> meluluhkan gugus konsonan <em>pr-</em>; bentuk bakunya adalah <em>memproses</em>.</li><li><strong>Opsi B salah:</strong> <em>menugaskan relawan</em> keliru memakai <code>-kan</code> untuk objek penerima diam; seharusnya <em>menugasi relawan</em>.</li><li><strong>Opsi C salah:</strong> <em>memerhatikan</em> keliru meluluhkan huruf <em>p</em> pada awalan <em>per-</em>; bentuk bakunya adalah <em>memperhatikan</em>.</li><li><strong>Opsi D salah:</strong> <em>mengkonsumsi</em> gagal meluluhkan <em>k</em> tunggal yang diikuti vokal <em>o</em>; bentuk bakunya adalah <em>mengonsumsi</em>.</li></ul></div></div><div class="card"><h3>Soal 3<span class="soal-meta-badge">PG 5 Opsi</span></h3><p>Bacalah kalimat berikut!</p><blockquote>Dalam forum ekonomi daerah, Hendra menegaskan bahwa <strong>digitalisasi</strong> layanan koperasi perlu diimbangi pelatihan operator lapangan.</blockquote><p>Kata berimbuhan serapan yang memiliki makna imbuhan <strong>sama</strong> dengan kata bercetak tebal di atas terdapat pada kalimat ...</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Kajian sejarah itu menelusuri pengaruh sosialisme terhadap gerakan buruh pada abad ke-19.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Pemerintah daerah mempercepat normalisasi alur sungai untuk mencegah genangan saat puncak hujan.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Sejumlah budayawan daerah mengusulkan pendirian pusat dokumentasi naskah kuno di ibu kota.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Keputusan yang diambil secara tergesa-gesa sering kali dipicu oleh prasangka tanpa bukti kuat.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Pengurus koperasi menonaktifkan akun anggota yang sudah tidak tercatat lagi selama tiga tahun.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: B</strong></p><p>Akhiran serapan <code>-isasi</code> pada <strong>digitalisasi</strong> bermakna <strong>proses menjadikan/menerapkan</strong>. Makna persis sama terdapat pada <strong>normalisasi</strong> di opsi B (proses menjadikan alur sungai kembali normal).</p><p><strong>Bedah 4 pengecoh:</strong></p><ul><li><strong>Opsi A salah:</strong> <code>-isme</code> pada <em>sosialisme</em> bermakna <strong>paham/ideologi</strong>, bukan proses menjadikan.</li><li><strong>Opsi C salah:</strong> <code>-wan</code> pada <em>budayawan</em> bermakna <strong>orang yang ahli</strong> di bidang budaya (pelaku).</li><li><strong>Opsi D salah:</strong> <code>pra-</code> pada <em>prasangka</em> bermakna <strong>sebelum</strong> (sangkaan sebelum ada bukti).</li><li><strong>Opsi E salah:</strong> <code>non-</code> pada <em>menonaktifkan</em> bermakna <strong>tidak/bukan</strong>; makna proses aksinya berasal dari konfiks <code>meN-kan</code>.</li></ul></div></div>
     </div>
-    <div class="footer">content/ppu/ppu-02-01.json &middot; 2026-12-26 20:48 WIB</div>
+    <div class="footer">content/ppu/ppu-02-01.json &middot; 2026-12-27 00:38 WIB</div>
   </main>
   
 <script>
   (function () {
-    const scales = [0.85, 0.92, 1, 1.1, 1.2, 1.32];
+    const scales = [0.88, 0.94, 1, 1.1, 1.2, 1.3];
     let idx = 2;
     const root = document.documentElement;
-    const pct = document.getElementById('font-pct');
     function applyScale() {
-      const s = scales[idx];
-      root.style.setProperty('--font-scale', String(s));
-      if (pct) pct.textContent = Math.round(s * 100) + '%';
+      root.style.setProperty('--font-scale', String(scales[idx]));
     }
     const btnDec = document.getElementById('font-dec');
     const btnReset = document.getElementById('font-reset');
@@ -572,7 +830,18 @@
     if (btnReset) btnReset.addEventListener('click', () => { idx = 2; applyScale(); });
     if (btnInc) btnInc.addEventListener('click', () => { if (idx < scales.length - 1) { idx++; applyScale(); } });
 
-    // Tab variasi
+    function updateScrollHints() {
+      document.querySelectorAll('.table-wrap').forEach((wrap) => {
+        const hint = wrap.previousElementSibling;
+        if (hint && hint.classList.contains('scroll-hint')) {
+          hint.classList.toggle('show', wrap.scrollWidth > wrap.clientWidth + 4);
+        }
+      });
+    }
+    window.addEventListener('resize', updateScrollHints);
+    setTimeout(updateScrollHints, 120);
+
+    // Tab variasi 1 deret
     const pills = document.querySelectorAll('.var-pill[data-target]');
     const panels = document.querySelectorAll('.var-panel');
     pills.forEach((pill) => {
@@ -580,22 +849,57 @@
         const target = pill.getAttribute('data-target');
         pills.forEach((p) => p.classList.toggle('active', p === pill));
         panels.forEach((pn) => pn.classList.toggle('active', pn.id === target));
+        setTimeout(updateScrollHints, 50);
       });
     });
 
-    // Toggle pembahasan tersembunyi default
-    document.querySelectorAll('.btn-toggle[data-reveal]').forEach((btn) => {
+    function highlightTcGroup(groupId, pickedIdx) {
+      const box = document.getElementById(groupId);
+      if (!box) return;
+      const ans = parseInt(box.getAttribute('data-ans'), 10);
+      box.querySelectorAll('.tc-opt').forEach((opt) => {
+        const oi = parseInt(opt.getAttribute('data-oi'), 10);
+        opt.classList.remove('benar', 'salah');
+        if (oi === ans) opt.classList.add('benar');
+        else if (pickedIdx !== null && oi === pickedIdx) opt.classList.add('salah');
+      });
+    }
+
+    function setRevealState(btn, open) {
+      const revId = btn.getAttribute('data-reveal');
+      const box = document.getElementById(revId);
+      if (!box) return;
+      box.classList.toggle('open', open);
       const labelClosed = btn.getAttribute('data-label-closed') || 'Lihat Jawaban & Bedah Pola';
       const labelOpen = btn.getAttribute('data-label-open') || 'Sembunyikan Pembahasan';
+      btn.textContent = open ? labelOpen : labelClosed;
+      const tcId = btn.getAttribute('data-tc');
+      if (tcId && open) highlightTcGroup(tcId, null);
+      const card = btn.closest('.card');
+      if (card) {
+        card.querySelectorAll('.bs-ans').forEach((el) => el.classList.toggle('open', open));
+      }
+      if (open) setTimeout(updateScrollHints, 50);
+    }
+
+    document.querySelectorAll('.tc-opt[data-group]').forEach((opt) => {
+      opt.addEventListener('click', () => {
+        const gid = opt.getAttribute('data-group');
+        const oi = parseInt(opt.getAttribute('data-oi'), 10);
+        highlightTcGroup(gid, oi);
+        const btn = document.querySelector('.btn-toggle[data-tc="' + gid + '"]');
+        if (btn) setRevealState(btn, true);
+      });
+    });
+
+    document.querySelectorAll('.btn-toggle[data-reveal]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const box = document.getElementById(btn.getAttribute('data-reveal'));
         if (!box) return;
-        const isOpen = box.classList.toggle('open');
-        btn.textContent = isOpen ? labelOpen : labelClosed;
+        setRevealState(btn, !box.classList.contains('open'));
       });
     });
 
-    // Filter index
     document.querySelectorAll('.filter-chip[data-subtes]').forEach((chip) => {
       chip.addEventListener('click', () => {
         const sub = chip.getAttribute('data-subtes');
