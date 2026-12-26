@@ -6,18 +6,18 @@
 
 | Folder | Status Akses `@Utbk-Mcp` | Fungsi |
 | --- | --- | --- |
-| `docs/` | `read_only` | `KONTEKS_FINAL.md`, silabus 106 sub-bab, referensi skema JSON. |
+| `docs/` | `writable` | `KONTEKS_FINAL.md`, `PROMPT_POLA.md`, silabus 106 sub-bab, referensi skema JSON. |
 | `content/` | `writable` | File materi `content/{subtes}/{kode}.json` (106 sub-bab). |
 | `data/` | `writable` | Pelacak status `tracker_revisi.json`. |
-| `preview/` | `read_only` | HTML Dark Mode 360px hasil `scripts/build_preview.py`. |
-| `scripts/` | — | Skrip Python stdlib (`validate_content.py`, `build_preview.py`). |
+| `preview/` | `writable` | HTML Dark Mode 360px hasil `scripts/build_preview.py`. |
+| `scripts/` | `writable` | Skrip Python stdlib (`validate_content.py`, `build_preview.py`). |
 
 ## Workflow Simpel (Tanpa Laptop)
 
 1. **Gemini App HP (`@Utbk-Mcp`)**
-   - Baca `docs/KONTEKS_FINAL.md` + entri modul di `data/tracker_revisi.json` (`pola`, `modifiers`, `catatan_tambalan`) + silabus terkait di `docs/final_silabus_106.md` + 1 file patokan terdekat (`pu-02-01..05` atau sampel pola sejenis).
-   - Tampilkan ringkasan rancangan singkat jika diminta konfirmasi, atau langsung tulis JSON valid / patch terarah (`dry_run: true` dulu untuk revisi parsial).
-   - Perbarui status di `data/tracker_revisi.json` ke `revisi_gemini` (`last_editor: "gemini-mcp"`).
+   - Baca `docs/PROMPT_POLA.md` + panggil `get_module_context(kode)` (1 panggilan untuk tracker + silabus + draf modul).
+   - Tampilkan ringkasan rancangan singkat jika diminta konfirmasi, atau langsung tulis bila diminta eksekusi langsung.
+   - Gunakan `multi_patch` (1× commit atomik & 1× konfirmasi) untuk sekaligus menyimpan `content/{subtes}/{kode}.json` dan memperbarui status di `data/tracker_revisi.json` ke `revisi_gemini` (`last_editor: "gemini-mcp"`).
 
 2. **Antigravity Cloud HP**
    - Jalankan `git pull --rebase`.

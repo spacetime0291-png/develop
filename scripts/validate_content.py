@@ -195,6 +195,51 @@ def check_pattern_rules(
         if count_valid_svgs(parsed) < 1:
             target.append(f"[VISUAL_BERAT/{status}] Modifier VISUAL_BERAT wajib memiliki minimal 1 <svg> valid dengan viewBox.")
 
+    # 3. Standar struktur 3 Zona terbaru (ketat untuk status revisi_gemini/validasi_ag/cek_hp/final)
+    z1 = parsed.get("zona_1_peta_taktis")
+    if isinstance(z1, dict):
+        tgb = z1.get("tabel_garis_besar")
+        if not isinstance(tgb, dict) or not isinstance(tgb.get("baris"), list) or len(tgb.get("baris") or []) < 1:
+            target.append(f"[{pola or 'POLA'}/{status}] zona_1_peta_taktis.tabel_garis_besar wajib ada dan memiliki minimal 1 baris.")
+
+        # T4 untuk LBI/LBE wajib punya stimulus_utama_bersama
+        subtes = str(meta.get("subtes") or parsed.get("subtes") or "").upper()
+        if pola == "T4" and subtes in {"LBI", "LBE"}:
+            stim = z1.get("stimulus_utama_bersama")
+            if not isinstance(stim, str) or not stim.strip():
+                target.append(f"[T4/{status}] Modul T4 subtes {subtes} wajib memiliki zona_1_peta_taktis.stimulus_utama_bersama.")
+
+    z2 = parsed.get("zona_2_variasi_inti")
+    if isinstance(z2, list) and len(z2) > 0:
+        non_std_kat = [
+            f"V{idx}='{v.get('kategori_variasi')}'"
+            for idx, v in enumerate(z2, start=1)
+            if isinstance(v, dict) and str(v.get("kategori_variasi") or "") != "Variasi"
+        ]
+        if non_std_kat:
+            target.append(f"[{pola or 'POLA'}/{status}] Seluruh item zona_2_variasi_inti wajib kategori_variasi='Variasi' (ditemukan: {', '.join(non_std_kat[:3])}).")
+
+    rkc = parsed.get("ringkasan_kontras_cepat_markdown")
+    if not isinstance(rkc, str) or not rkc.strip():
+        target.append(f"[{pola or 'POLA'}/{status}] ringkasan_kontras_cepat_markdown wajib diisi.")
+
+    # T3 wajib minimal 1 soal Isian Singkat di Zona 3
+    if pola == "T3":
+        z3 = parsed.get("zona_3_uji_pemahaman")
+        has_isian = False
+        if isinstance(z3, list):
+            for soal in z3:
+                if not isinstance(soal, dict):
+                    continue
+                opsi = soal.get("opsi_jawaban")
+                tipe = str(soal.get("tipe_soal_utbk") or "")
+                pertanyaan = str(soal.get("pertanyaan_markdown") or "")
+                if (isinstance(opsi, list) and len(opsi) == 0) or ISIAN_SINGKAT_RE.search(tipe) or ISIAN_SINGKAT_RE.search(pertanyaan):
+                    has_isian = True
+                    break
+        if not has_isian:
+            target.append(f"[T3/{status}] Modul pola T3 wajib menyertakan minimal 1 soal Isian Singkat di zona_3_uji_pemahaman.")
+
 
 def check_editorial_rules(
     parsed: object,

@@ -88,9 +88,9 @@ Pemetaan eksak `pola`, `modifiers`, dan `sampel_prioritas` untuk seluruh 106 mod
 ## 4. Protokol Kerja Baku `@Utbk-Mcp` & Alur HP
 
 ### Protokol Kerja Baku `@Utbk-Mcp` (Produksi / Revisi Materi)
-1. **Baca acuan wajib:** `docs/KONTEKS_FINAL.md` + entri modul di `data/tracker_revisi.json` (ambil `pola`, `modifiers`, dan `catatan_tambalan`) + silabus terkait di `docs/final_silabus_106.md` + 1 file patokan terdekat di `content/`.
+1. **Baca acuan hemat token:** baca `docs/PROMPT_POLA.md` (kartu eksekusi ringkas 6 pola + 3 modifier) + panggil `get_module_context(kode)` untuk mengambil entri `tracker_revisi.json`, cuplikan silabus, dan draf lama dalam **1 panggilan**. (Rujuk `docs/KONTEKS_FINAL.md` atau 1 file patokan terdekat di `content/` hanya bila perlu cek detail tambahan.)
 2. **Rancang singkat / eksekusi langsung:** tampilkan ringkasan rancangan singkat (struktur Zona 1, daftar V1–Vn, rencana laci/SVG, 3 format soal Zona 3) jika user meminta konfirmasi, atau langsung tulis bila user meminta eksekusi langsung.
-3. **Tulis & perbarui status:** tulis JSON valid ke `content/{subtes}/{kode}.json` (atau patch terarah dengan `dry_run: true` dulu untuk revisi parsial) → perbarui status di `data/tracker_revisi.json` menjadi `revisi_gemini` (`last_editor: "gemini-mcp"`).
+3. **Tulis & perbarui status dalam 1 commit atomik:** gunakan `multi_patch` untuk sekaligus menulis `content/{subtes}/{kode}.json` (atau patch parsial) dan memperbarui status di `data/tracker_revisi.json` menjadi `revisi_gemini` (`last_editor: "gemini-mcp"`).
 
 ### Alur Lanjutan di Antigravity Cloud HP
 1. **Validasi & Preview 360px:**
