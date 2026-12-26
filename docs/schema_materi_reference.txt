@@ -1,7 +1,18 @@
 export type SubtestType = 'PU' | 'PPU' | 'PBM' | 'PK' | 'LBI' | 'LBE' | 'PM';
+export type PolaType = 'T1A' | 'T1B' | 'T2A' | 'T2B' | 'T3' | 'T4' | 'MERGED';
+export type ModifierType = 'TABEL_LACI' | 'VISUAL_BERAT' | 'BILINGUAL_EN';
+
+export type TipeSoalUTBK =
+  | 'PG_5'
+  | 'KUANTITAS_PQ'
+  | 'KECUKUPAN_DATA'
+  | 'PERNYATAAN_1234'
+  | 'ISIAN_SINGKAT'
+  | 'BENAR_SALAH_TABEL';
 
 // -------------------------------------------------------------
-// STANDAR BLUEPRINT 3 ZONA TERSTRUKTUR (UTBK-SNBT)
+// STANDAR BLUEPRINT 3 ZONA v2 (UTBK-SNBT, MOBILE-FIRST 360px)
+// SSOT penugasan pola & modifiers tetap berada di data/tracker_revisi.json.
 // -------------------------------------------------------------
 
 export interface ExamHook {
@@ -12,10 +23,12 @@ export interface ExamHook {
 }
 
 export interface VisualData {
-  tipe: 'svg' | 'mermaid' | string;
+  // Wajib 'svg' XML 1 baris, kutip tunggal ('), viewBox='0 0 360 H' (H <= 260),
+  // font-size >= 11px (min 9.5px hanya untuk tick sumbu), palet dark mode #0B1120.
+  // Dilarang memakai 'mermaid'.
+  tipe: 'svg';
   kode: string;
   caption?: string;
-  engine?: string;
 }
 
 export interface ButirDetailMateri {
@@ -29,7 +42,9 @@ export interface ButirDetailMateri {
 export interface KelompokDetailMateri {
   nama_kelompok: string;
   ringkasan_kelompok?: string;
-  buka_default: boolean;
+  // Seluruh kelompok wajib false (tertutup default).
+  buka_default: false;
+  // Batas kepadatan: maks 5 butir/kelompok (Glosarium Mikro LBI/LBE: 8-10 istilah).
   butir: ButirDetailMateri[];
 }
 
@@ -44,15 +59,25 @@ export interface DetailMateriLengkap {
   subjudul_ringkas?: string;
   mode_tampilan?: string;
   label_kolom: LabelKolomDetailMateri;
+  // Batas kepadatan: maks 4 kelompok. Dilarang mengulang contoh tabel_garis_besar atau Zona 2.
   kelompok: KelompokDetailMateri[];
 }
 
+// HANYA label header yang memakai kolom_1/kolom_2/kolom_3.
+// Dilarang keras memakai key kolom_1/kolom_2/kolom_3 di dalam baris[].
 export interface LabelKolomTabelGarisBesar {
   kolom_1: string;
   kolom_2: string;
   kolom_3: string;
 }
 
+// Skema kanonik baris[] (dirender adaptif 360px per pola — BUKAN tabel 3 kolom sempit):
+// - T1A: Stacked Rule Card (pola + simbol + contoh + cara baca vs dilanggar jika)
+// - T1B: Stacked Prinsip Uji Card (4-5 prinsip fatal; katalog lengkap masuk TABEL_LACI)
+// - T2A: Formula & Trigger Card (kasus, rumus LaTeX, ciri soal, langkah, kasus tepi)
+// - T2B: Aturan Main & Langkah Dekoding (Trace Table/Slot Grid memakai trace_table)
+// - T3 : Peta Translasi Card (frasa cerita, model, variabel/satuan, jebakan satuan)
+// - T4 : Playbook Pengecoh Card (3-4 tipe pengecoh, ciri, eliminasi, jebakan)
 export interface BarisTabelGarisBesar {
   nama_pola: string;
   simbol?: string;
@@ -74,64 +99,115 @@ export interface Zona1PetaTaktis {
   estimasi_menit_baca: number;
   frekuensi_utbk: string;
   exam_hook?: ExamHook | null;
-  tabel_garis_besar?: TabelGarisBesar | null;
+  // Pengantar singkat 2-3 kalimat (<= 320 char). Selalu dirender bila non-duplikat.
+  // Dilarang menyalin isi tabel_garis_besar atau menyisipkan tabel markdown.
   konsep_inti_markdown: string;
-  // Khusus digunakan sebagai laci referensi (seluruh kelompok wajib buka_default: false)
-  // untuk modul yang memiliki modifier TABEL_LACI di data/tracker_revisi.json.
+  tabel_garis_besar?: TabelGarisBesar | null;
+  // Khusus modul dengan modifier TABEL_LACI di data/tracker_revisi.json.
   detail_materi_lengkap?: DetailMateriLengkap | null;
   radar_jebakan_utbk: string[];
+  // Wajib untuk T4 subtes LBI/LBE. Beri penanda paragraf [P1], [P2], dst.
   stimulus_utama_bersama?: string | null;
   visual?: VisualData | null;
 }
 
 export interface VariasiTebakCepat {
+  // Wajib: 1 kalimat instruksi/pertanyaan eksplisit sebelum opsi muncul.
+  pertanyaan: string;
+  // Wajib tepat 3 opsi ringkas, kunci acak.
   opsi: string[];
-  jawaban_benar_index: number;
+  jawaban_benar_index: 0 | 1 | 2;
+  // Wajib: 1-2 kalimat alasan cepat saat jawaban dibuka.
+  penjelasan_kilat: string;
+}
+
+export interface KontrasSalahBenar {
+  label?: string;
+  salah: string;
+  benar: string;
+  ubah_apa: string;
+}
+
+export interface TraceTableData {
+  judul?: string;
+  headers: string[];
+  rows: string[][];
+  catatan?: string;
+}
+
+export interface BuktiTeksData {
+  paragraf: string; // Mis. "P1" atau "P2 kalimat 3"
+  kutipan: string;
+  parafrasa_benar: string;
 }
 
 export interface VariasiInti {
   nomor_variasi: number;
   nama_variasi: string;
   // Wajib bernilai "Variasi" dalam 1 deret progresif (V1 fondasi rawan salah -> Vn paling tricky).
-  kategori_variasi: 'Variasi' | string;
+  kategori_variasi: 'Variasi';
   stimulus_mini: string;
-  tebak_cepat?: VariasiTebakCepat | null;
+  tebak_cepat: VariasiTebakCepat;
   bedah_pola_markdown: string;
   kunci_pembeda: string;
   visual?: VisualData | null;
+  // Field opsional khusus pola agar UI 360px kaya & terstruktur:
+  kontras_salah_benar?: KontrasSalahBenar[]; // T1B: Stacked Diff Card (Salah -> Benar)
+  trace_table?: TraceTableData | null;       // T2B: Safe-Scroll Trace Table / Slot Grid
+  bukti_teks?: BuktiTeksData | null;         // T4 : X-Ray Bukti Teks
+}
+
+export interface PernyataanBSItem {
+  nomor: number;
+  pernyataan: string;
+  benar: boolean;
+  bukti?: string;
 }
 
 export interface SoalUjiPemahaman {
   nomor_soal: number;
+  // Wajib array integer non-kosong yang merujuk nomor_variasi di zona_2_variasi_inti.
   menguji_variasi_ke: number[];
-  tipe_soal_utbk: string;
+  tipe_soal_utbk: TipeSoalUTBK;
   pertanyaan_markdown: string;
-  // Berisi 5 item (PG_5 / Kecukupan Data / Pernyataan 1-2-3-4),
-  // 4 item tanpa Opsi E (Kuantitas P vs Q), atau [] kosong (Isian Singkat).
+  // Aturan ketat opsi_jawaban vs tipe_soal_utbk:
+  // - PG_5 / KECUKUPAN_DATA / PERNYATAAN_1234 / BENAR_SALAH_TABEL: tepat 5 opsi A-E (kunci A..E)
+  // - KUANTITAS_PQ: tepat 4 opsi A-D tanpa Opsi E (kunci A..D)
+  // - ISIAN_SINGKAT: [] kosong (kunci angka/kata singkat non-kosong)
   opsi_jawaban: string[];
   kunci_jawaban: string;
+  // Jangan awali dengan "**Kunci: X.**" karena preview sudah menampilkan header kunci jawaban.
   bedah_cepat_markdown: string;
-  // Aturan Anti-Spoiler (VISUAL_BERAT): SVG di Zona 3 hanya menampilkan data yang diketahui soal.
+  // Aturan Anti-Spoiler (VISUAL_BERAT): SVG Zona 3 HANYA memuat data yang diketahui soal.
   visual?: VisualData | null;
+  // Field opsional terstruktur untuk renderer 360px:
+  pernyataan_bs?: PernyataanBSItem[] | null; // BENAR_SALAH_TABEL (stacked cards)
+  bukti_teks?: BuktiTeksData | null;         // T4 X-Ray Bukti
+  petunjuk_format_isian?: string | null;     // ISIAN_SINGKAT (mis. "bilangan bulat dalam kg")
 }
 
 export interface ThreeZoneMaterial {
   kode_subbab: string;
-  subtes: string;
+  subtes: SubtestType | string;
   bab: string;
   judul_subbab: string;
   klasifikasi_materi: 'INTI' | 'PENGAYAAN' | string;
   indikator_klasifikasi_web?: string;
+  // Opsional cerminan tracker_revisi.json (SSOT tetap tracker_revisi.json).
+  pola?: PolaType;
+  modifiers?: ModifierType[];
   zona_1_peta_taktis: Zona1PetaTaktis;
   zona_2_variasi_inti: VariasiInti[];
-  ringkasan_kontras_cepat_markdown?: string;
+  ringkasan_kontras_cepat_markdown: string;
   zona_3_uji_pemahaman: SoalUjiPemahaman[];
 }
 
 // -------------------------------------------------------------
-// LEGACY / ADAPTER INTERFACES
+// @deprecated LEGACY / ADAPTER INTERFACES (JANGAN DIPAKAI MODUL BARU)
+// Dipertahankan hanya sebagai catatan sejarah struktur lama pra-v2.
 // -------------------------------------------------------------
 
+/** @deprecated Jangan dipakai untuk pembuatan/revisi modul baru. */
 export interface MaterialMetadata {
   id: string;
   subtest: SubtestType;
@@ -145,6 +221,7 @@ export interface MaterialMetadata {
   updated_at: string;
 }
 
+/** @deprecated Jangan dipakai untuk pembuatan/revisi modul baru. */
 export interface SvgVisualization {
   id: string;
   title: string;
@@ -152,6 +229,7 @@ export interface SvgVisualization {
   svg_code: string;
 }
 
+/** @deprecated Jangan dipakai untuk pembuatan/revisi modul baru. */
 export interface MaterialContent {
   tactical_overview?: string;
   exam_blueprint_markdown: string;
@@ -160,26 +238,31 @@ export interface MaterialContent {
   quick_execution_algorithm?: string[];
 }
 
+/** @deprecated Jangan dipakai untuk pembuatan/revisi modul baru. */
 export interface QuestionOption {
   key: 'A' | 'B' | 'C' | 'D' | 'E' | string;
   text_markdown: string;
 }
 
+/** @deprecated Jangan dipakai untuk pembuatan/revisi modul baru. */
 export interface SvgIllustration {
   id: string;
   svg_code: string;
 }
 
+/** @deprecated Jangan dipakai untuk pembuatan/revisi modul baru. */
 export interface ComplexTableRow {
   statement: string;
   correct_choice: string;
 }
 
+/** @deprecated Jangan dipakai untuk pembuatan/revisi modul baru. */
 export interface ComplexTable {
   headers: string[];
   rows: ComplexTableRow[];
 }
 
+/** @deprecated Gunakan TipeSoalUTBK di atas. */
 export type QuestionType =
   | 'standard_mc'
   | 'statements_1234'
@@ -191,12 +274,14 @@ export type QuestionType =
   | 'table_evaluation'
   | string;
 
+/** @deprecated Gunakan PernyataanBSItem di atas. */
 export interface ComplexStatementItem {
   id: string;
   statement_markdown: string;
   is_true: boolean;
 }
 
+/** @deprecated Jangan dipakai untuk pembuatan/revisi modul baru. */
 export interface WorkedExample {
   example_id: string;
   variation_name: string;
@@ -209,7 +294,6 @@ export interface WorkedExample {
   complex_table?: ComplexTable | null;
   options?: QuestionOption[];
   correct_answer?: 'A' | 'B' | 'C' | 'D' | 'E' | string;
-  // Format baru UTBK-SNBT BPPP: PGK & Isian Singkat
   complex_statements?: ComplexStatementItem[];
   table_headers?: [string, string];
   short_answer_key?: string | number;
@@ -226,15 +310,19 @@ export interface WorkedExample {
   why_others_are_wrong_markdown?: string;
 }
 
+/** @deprecated Jangan dipakai untuk pembuatan/revisi modul baru. */
 export interface Material extends Partial<ThreeZoneMaterial> {
   metadata: MaterialMetadata;
   content: MaterialContent;
   worked_examples: WorkedExample[];
 }
 
+/** @deprecated Silabus web lama. */
 export type SubtestCategory = 'TPS' | 'Literasi';
+/** @deprecated Silabus web lama. */
 export type ModulePriority = 'High-Yield' | 'Core' | 'Standard';
 
+/** @deprecated Silabus web lama. */
 export interface SubtopicItem {
   id: string;
   title: string;
@@ -242,6 +330,7 @@ export interface SubtopicItem {
   classification?: string;
 }
 
+/** @deprecated Silabus web lama. */
 export interface ModuleItem {
   id: string;
   title: string;
@@ -250,18 +339,19 @@ export interface ModuleItem {
   subtopics: SubtopicItem[];
 }
 
+/** @deprecated Silabus web lama. */
 export interface SubtestItem {
   id: string;
   code: SubtestType;
   title: string;
   category: SubtestCategory;
   modules: ModuleItem[];
-  // Backwards compatibility properties
   name?: string;
   description?: string;
   chapters?: SyllabusChapterItem[];
 }
 
+/** @deprecated Silabus web lama. */
 export interface SyllabusSubchapterItem {
   id: string;
   subchapter_num: string;
@@ -270,10 +360,12 @@ export interface SyllabusSubchapterItem {
   isCompleted?: boolean;
 }
 
+/** @deprecated Silabus web lama. */
 export interface SyllabusChapterItem {
   chapter_num: number;
   chapter_title: string;
   subchapters: SyllabusSubchapterItem[];
 }
 
+/** @deprecated Silabus web lama. */
 export type SyllabusSubtestItem = SubtestItem;
