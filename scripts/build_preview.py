@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
-"""Generator preview HTML mandiri (Dark Mode #0B1120, ramah HP 360px-480px) — 100% Python stdlib.
+"""Generator preview HTML v2 (Dark Mode #0B1120, mobile-first 360px) — 100% Python stdlib.
 
-Menerapkan standar UI hasil review manual (pu-02-01..05) + 6 Pola Inti & 3 Modifier:
-  (a) Tombol A- / 100% / A+ benar-benar menskalakan seluruh teks isi materi.
-  (b) Tanpa badge 'Preview Layout Utama', tanpa '(2-3 soal/paket)', tanpa label ganda 'Zona 2'.
-  (c) Sel 2 baris di tabel Gambaran Garis Besar + laci <details> tertutup default untuk detail_materi_lengkap (TABEL_LACI).
-  (d) Navigasi variasi 1 deret progresif (kategori_variasi: 'Variasi'; tetap kompatibel dengan file lama multi-kelompok).
-  (e) Pembahasan variasi tersembunyi default (buka lewat tombol 'Lihat Jawaban & Bedah Pola'), kotak bacaan scrollable untuk stimulus_utama_bersama, serta dukungan Zona 3 untuk 4 opsi (P vs Q) & [] (Isian Singkat).
+Pembaruan v2:
+  - Membaca metadata `pola` & `modifiers` dari data/tracker_revisi.json.
+  - Header bersih A- | A | A+ tanpa indikator persentase dekoratif (%).
+  - Navigasi Zona 2 selalu 1 deret progresif (V1..Vn), tanpa fallback 'Umum'.
+  - Render penuh tebak_cepat.pertanyaan, opsi interaktif tap-to-check, & penjelasan_kilat.
+  - Renderer adaptif 6 pola (T1A Rule Card, T1B Prinsip & Diff Card, T2A Visual-First &
+    Formula Card, T2B Safe-Scroll Trace Table sticky col-1, T3 Peta Translasi & 4-Step
+    Timeline, T4 Playbook Pengecoh, Drawer Wacana inline, X-Ray Bukti).
+  - Render penuh 6 format soal Zona 3 (PG_5 hanging indent, KUANTITAS_PQ kotak P|Q A-D,
+    KECUKUPAN_DATA kotak (1)&(2), PERNYATAAN_1234, ISIAN_SINGKAT, BENAR_SALAH_TABEL stacked).
+  - Parser markdown aman stdlib: lindungi $...$/$$...$$, dukung '>' blockquote, '1.' ol,
+    nested bold/italic aman, dedup 'Kunci: X.', dan banner error jika baris[] masih pakai kolom_1..3.
 
 Penggunaan:
   python3 scripts/build_preview.py --all
-  python3 scripts/build_preview.py --file content/pu/pu-02-01.json
-  python3 scripts/build_preview.py --subtes pu
+  python3 scripts/build_preview.py --file content/ppu/ppu-02-01.json
+  python3 scripts/build_preview.py --subtes pk
 """
 
 from __future__ import annotations
@@ -27,9 +33,26 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CONTENT_DIR = REPO_ROOT / "content"
 PREVIEW_DIR = REPO_ROOT / "preview"
+TRACKER_PATH = REPO_ROOT / "data" / "tracker_revisi.json"
 
 SUPPORTED_EXTS = {".json", ".md"}
 SVG_RE = re.compile(r"(<svg\b[^>]*>.*?</svg>)", re.IGNORECASE | re.DOTALL)
+MATH_DISPLAY_RE = re.compile(r"\$\$(.+?)\$\$", re.DOTALL)
+MATH_INLINE_RE = re.compile(r"(?<!\\)(?<!\$)\$(?!\$)(.+?)(?<!\\)(?<!\$)\$(?!\$)", re.DOTALL)
+OPSI_PREFIX_RE = re.compile(r"^([A-Ea-e])\.\s*(.*)$", re.DOTALL)
+DUP_KUNCI_RE = re.compile(
+    r"^\s*\*\*Kunci(?:\s+Jawaban)?\s*:\s*[^*\n]{1,40}\*\*\.?\s*(?:\n+)?",
+    re.IGNORECASE,
+)
+P_VS_Q_RE = re.compile(
+    r"(?:\bp\s*vs\.?\s*q\b|kuantitas\s+p|hubungan.*kuantitas|hubungan\s+antara\s+p\s+dan\s+q)",
+    re.IGNORECASE,
+)
+KD_RE = re.compile(r"kecukupan\s+data", re.IGNORECASE)
+P1234_RE = re.compile(r"pernyataan\s*\(?1\)?[\s,\-–]+(?:\(?2\)?[\s,\-–]+)?.*4|1-2-3-4", re.IGNORECASE)
+ISIAN_RE = re.compile(r"(?:isian\s+singkat|short[_\s-]*answer|jawaban\s+singkat)", re.IGNORECASE)
+BS_RE = re.compile(r"(?:benar[\s_\-]*salah|true[\s_\-]*false)", re.IGNORECASE)
+MERMAID_FENCE_RE = re.compile(r"```mermaid\b.*?```", re.IGNORECASE | re.DOTALL)
 WIB = timezone(timedelta(hours=7))
 
 BASE_CSS = """
@@ -38,6 +61,7 @@ BASE_CSS = """
     --bg: #0B1120;
     --surface: #111827;
     --surface-2: #0F172A;
+    --surface-3: #162033;
     --border: #1E293B;
     --border-strong: #334155;
     --text: #E2E8F0;
@@ -46,23 +70,29 @@ BASE_CSS = """
     --accent: #38BDF8;
     --accent-soft: #7DD3FC;
     --ok: #22C55E;
+    --ok-soft: rgba(20, 83, 45, 0.34);
     --ok-text: #4ADE80;
+    --err: #EF4444;
+    --err-soft: rgba(127, 29, 29, 0.3);
+    --err-text: #FCA5A5;
     --warn-text: #FCD34D;
+    --warn-soft: rgba(245, 158, 11, 0.14);
   }
   * { box-sizing: border-box; }
+  html, body { max-width: 100%; overflow-x: hidden; }
   body {
     margin: 0;
-    padding: 12px 10px 48px;
+    padding: 10px 8px 48px;
     background: var(--bg);
     color: var(--text);
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 15px;
-    line-height: 1.6;
+    line-height: 1.58;
   }
   .container {
     width: 100%;
     max-width: 460px;
-    min-width: 300px;
+    min-width: 0;
     margin: 0 auto;
   }
   .topbar {
@@ -75,10 +105,10 @@ BASE_CSS = """
     color: var(--text-muted);
     position: sticky;
     top: 0;
-    z-index: 20;
-    background: rgba(11, 17, 32, 0.94);
+    z-index: 25;
+    background: rgba(11, 17, 32, 0.96);
     backdrop-filter: blur(8px);
-    padding: 8px 2px;
+    padding: 7px 2px;
     border-bottom: 1px solid var(--border);
   }
   .topbar a {
@@ -90,7 +120,7 @@ BASE_CSS = """
   .font-ctrl {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 2px;
     background: var(--surface);
     border: 1px solid var(--border-strong);
     border-radius: 999px;
@@ -102,43 +132,61 @@ BASE_CSS = """
     color: var(--text-strong);
     font-size: 12px;
     font-weight: 700;
-    padding: 3px 8px;
+    padding: 4px 10px;
     border-radius: 999px;
     cursor: pointer;
+    min-width: 30px;
   }
   .font-ctrl button:hover { background: #1E293B; }
-  .font-ctrl .font-pct {
-    font-size: 11px;
+  .font-ctrl button#font-reset {
     color: var(--accent-soft);
-    min-width: 34px;
-    text-align: center;
-    font-variant-numeric: tabular-nums;
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-radius: 0;
   }
-  /* Seluruh teks isi materi diskalakan via --font-scale */
   #content-root {
     font-size: calc(15px * var(--font-scale));
-    line-height: 1.6;
+    line-height: 1.58;
+    min-width: 0;
+  }
+  #content-root, .card, .card-soft, .rule-card, .diff-card, .tc-box,
+  .xray-box, .bs-card, .drawer-card, .drawer-item, .opsi-item,
+  p, li, h1, h2, h3, td, th, blockquote {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    min-width: 0;
   }
   #content-root h1 {
-    margin: 0 0 8px;
-    font-size: 1.32em;
+    margin: 0 0 6px;
+    font-size: 1.28em;
     line-height: 1.3;
     color: var(--text-strong);
   }
   #content-root h2 {
     margin: 0 0 8px;
-    font-size: 1.04em;
+    font-size: 1.02em;
+    line-height: 1.35;
     color: var(--accent-soft);
   }
   #content-root h3 {
-    margin: 12px 0 6px;
+    margin: 10px 0 6px;
     font-size: 0.96em;
+    line-height: 1.38;
     color: var(--text-strong);
   }
   #content-root p { margin: 0 0 8px; font-size: 1em; }
   #content-root p:last-child { margin-bottom: 0; }
   #content-root ul, #content-root ol { margin: 6px 0 10px 18px; padding: 0; font-size: 1em; }
   #content-root li { margin-bottom: 5px; }
+  blockquote {
+    margin: 8px 0;
+    padding: 9px 11px;
+    background: var(--surface-2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    color: var(--text-strong);
+    font-size: 0.95em;
+  }
   .badge {
     display: inline-block;
     padding: 2px 8px;
@@ -146,18 +194,38 @@ BASE_CSS = """
     background: #1E293B;
     border: 1px solid var(--border-strong);
     color: var(--accent-soft);
-    font-size: 0.74em;
-    font-weight: 600;
+    font-size: 0.72em;
+    font-weight: 700;
   }
   .badge-freq {
     display: inline-block;
     padding: 2px 9px;
     border-radius: 999px;
-    background: rgba(245, 158, 11, 0.14);
+    background: var(--warn-soft);
     border: 1px solid rgba(245, 158, 11, 0.4);
     color: var(--warn-text);
-    font-size: 0.75em;
+    font-size: 0.72em;
     font-weight: 600;
+  }
+  .badge-pola {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.42);
+    color: #BAE6FD;
+    font-size: 0.71em;
+    font-weight: 700;
+  }
+  .badge-en {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(167, 139, 250, 0.16);
+    border: 1px solid rgba(167, 139, 250, 0.42);
+    color: #DDD6FE;
+    font-size: 0.71em;
+    font-weight: 700;
   }
   .meta-row {
     display: flex;
@@ -170,19 +238,37 @@ BASE_CSS = """
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 14px;
+    padding: 13px;
     margin-bottom: 12px;
   }
   .card-soft {
     background: var(--surface-2);
     border: 1px solid var(--border);
     border-radius: 11px;
-    padding: 11px 12px;
+    padding: 10px 12px;
     margin-top: 10px;
+  }
+  .card-intro {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    font-size: 0.94em;
+  }
+  .card-warn {
+    background: rgba(127, 29, 29, 0.25);
+    border: 1px solid rgba(239, 68, 68, 0.55);
+    border-radius: 10px;
+    padding: 10px 12px;
+    color: var(--err-text);
+    font-size: 0.88em;
+    margin: 8px 0;
   }
   code {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.88em;
+    font-size: 0.86em;
     background: #1E293B;
     padding: 1px 5px;
     border-radius: 4px;
@@ -194,8 +280,8 @@ BASE_CSS = """
     border-radius: 10px;
     padding: 10px 12px;
     overflow-x: auto;
-    font-size: 0.82em;
-    line-height: 1.5;
+    font-size: 0.8em;
+    line-height: 1.48;
   }
   .svg-wrap {
     background: var(--surface-2);
@@ -203,31 +289,142 @@ BASE_CSS = """
     border-radius: 12px;
     padding: 8px;
     margin: 10px 0;
-    overflow-x: auto;
+    overflow: hidden;
     text-align: center;
   }
   .svg-wrap svg {
+    width: 100%;
     max-width: 100%;
     height: auto;
-    display: inline-block;
+    display: block;
+    margin: 0 auto;
   }
+  .cell-sub {
+    color: var(--text-muted);
+    font-size: 0.88em;
+    line-height: 1.48;
+  }
+  .cell-simbol {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.82em;
+    color: var(--accent-soft);
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  /* Stacked Rule Card (pengganti tabel 3 kolom sempit di HP 360px) */
+  .rule-list { display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }
+  .rule-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 11px;
+    padding: 10px 11px;
+  }
+  .rule-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+  .rule-title { font-weight: 700; color: var(--text-strong); font-size: 0.94em; }
+  .rule-example {
+    font-size: 0.88em;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 9px;
+    margin-bottom: 7px;
+  }
+  .rule-pair { display: flex; flex-direction: column; gap: 6px; }
+  .rule-ok, .rule-err {
+    border-radius: 8px;
+    padding: 7px 9px;
+    font-size: 0.87em;
+    line-height: 1.45;
+  }
+  .rule-ok {
+    background: rgba(20, 83, 45, 0.22);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    border-left: 3px solid var(--ok);
+  }
+  .rule-err {
+    background: rgba(127, 29, 29, 0.22);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    border-left: 3px solid var(--err);
+  }
+  .rule-tag {
+    display: block;
+    font-size: 0.78em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 2px;
+  }
+  .rule-ok .rule-tag { color: var(--ok-text); }
+  .rule-err .rule-tag { color: var(--err-text); }
+  /* Stacked Diff Card (T1B Salah -> Benar) */
+  .diff-list { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+  .diff-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-size: 0.89em;
+  }
+  .diff-label { font-size: 0.76em; font-weight: 700; color: var(--accent-soft); margin-bottom: 5px; }
+  .diff-bad {
+    background: var(--err-soft);
+    border-left: 3px solid var(--err);
+    padding: 6px 8px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+    color: #FEE2E2;
+  }
+  .diff-good {
+    background: var(--ok-soft);
+    border-left: 3px solid var(--ok);
+    padding: 6px 8px;
+    border-radius: 6px;
+    color: #DCFCE7;
+  }
+  .diff-note {
+    margin-top: 5px;
+    font-size: 0.84em;
+    color: var(--text-muted);
+  }
+  /* Safe-Scroll Trace Table (khusus T2B / tabel data) */
+  .scroll-hint {
+    display: none;
+    font-size: 0.74em;
+    color: var(--accent-soft);
+    margin: 2px 0 4px;
+    text-align: right;
+  }
+  .scroll-hint.show { display: block; }
   .table-wrap {
     width: 100%;
     overflow-x: auto;
     margin: 8px 0;
     border-radius: 10px;
     border: 1px solid var(--border-strong);
+    -webkit-overflow-scrolling: touch;
   }
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.85em;
+    font-size: 0.84em;
     line-height: 1.42;
   }
   th, td {
     border-bottom: 1px solid var(--border);
     border-right: 1px solid var(--border);
-    padding: 8px 7px;
+    padding: 7px 8px;
     text-align: left;
     vertical-align: top;
   }
@@ -237,80 +434,32 @@ BASE_CSS = """
     background: #1E293B;
     color: var(--text-strong);
     font-weight: 700;
-    font-size: 0.92em;
   }
-  .cell-top {
+  .trace-table-wrap table { min-width: 340px; width: max-content; }
+  .trace-table-wrap th:first-child,
+  .trace-table-wrap td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: #172033;
     font-weight: 700;
-    color: var(--text-strong);
-    margin-bottom: 3px;
-  }
-  .cell-sub {
-    color: var(--text-muted);
-    font-size: 0.93em;
-  }
-  .cell-err-top {
-    font-weight: 600;
-    color: #FCA5A5;
-    margin-bottom: 3px;
-  }
-  .cell-simbol {
-    display: inline-block;
-    margin-left: 4px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.88em;
     color: var(--accent-soft);
-    background: #1E293B;
-    padding: 0 5px;
-    border-radius: 4px;
-    font-weight: 600;
+    box-shadow: 2px 0 4px rgba(0, 0, 0, 0.35);
   }
-  /* Navigasi variasi 2 baris ringkas */
-  .var-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin: 10px 0 12px;
-  }
-  .var-nav-row {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-bottom: 2px;
-  }
-  .var-nav-label {
-    font-size: 0.74em;
-    font-weight: 700;
-    color: var(--text-muted);
-    white-space: nowrap;
-    min-width: 96px;
-    flex-shrink: 0;
-  }
-  .var-pills {
-    display: flex;
-    gap: 4px;
-    flex-wrap: nowrap;
-  }
-  .var-nav-single {
-    flex-wrap: wrap;
-    overflow-x: visible;
-  }
-  .var-nav-single .var-pills {
-    flex-wrap: wrap;
-    gap: 6px;
-  }
+  /* Navigasi variasi 1 deret progresif */
+  .var-nav { margin: 8px 0 12px; }
+  .var-pills { display: flex; flex-wrap: wrap; gap: 6px; }
   .var-pill {
     border: 1px solid var(--border-strong);
     background: var(--surface-2);
     color: var(--text);
     border-radius: 8px;
-    padding: 5px 8px;
-    font-size: 0.78em;
+    padding: 6px 10px;
+    font-size: 0.8em;
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
-    min-width: 34px;
+    min-width: 38px;
     text-align: center;
   }
   .var-pill.active {
@@ -320,31 +469,249 @@ BASE_CSS = """
   }
   .var-panel { display: none; }
   .var-panel.active { display: block; }
+  .legacy-note {
+    font-size: 0.75em;
+    color: var(--warn-text);
+    margin: 0 0 8px;
+    background: var(--warn-soft);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 8px;
+    padding: 5px 8px;
+  }
+  /* Tebak Cepat eksplisit & interaktif */
+  .tc-box {
+    background: var(--surface-3);
+    border: 1px solid var(--border-strong);
+    border-radius: 11px;
+    padding: 10px;
+    margin: 10px 0 6px;
+  }
+  .tc-tag {
+    display: inline-block;
+    font-size: 0.7em;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent-soft);
+    margin-bottom: 4px;
+  }
+  .tc-question {
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: 0.94em;
+    margin-bottom: 8px;
+  }
+  .tc-explain {
+    background: var(--surface-2);
+    border-left: 3px solid var(--ok);
+    border-radius: 0 8px 8px 0;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    font-size: 0.89em;
+  }
   .opsi-item {
     display: flex;
+    align-items: flex-start;
     gap: 8px;
+    width: 100%;
+    text-align: left;
     padding: 8px 10px;
     margin-bottom: 6px;
     border-radius: 10px;
     background: var(--surface-2);
     border: 1px solid var(--border);
-    font-size: 0.94em;
+    color: var(--text);
+    font-size: 0.92em;
+    font-family: inherit;
+    line-height: 1.46;
   }
+  button.opsi-item { cursor: pointer; }
+  button.opsi-item:hover { border-color: var(--accent); }
+  .opsi-item:last-child { margin-bottom: 0; }
   .opsi-item.benar {
     border-color: var(--ok);
-    background: rgba(20, 83, 45, 0.35);
+    background: var(--ok-soft);
+    color: var(--text-strong);
+  }
+  .opsi-item.salah {
+    border-color: var(--err);
+    background: var(--err-soft);
+    color: #FEE2E2;
   }
   .opsi-label {
-    font-weight: 700;
+    font-weight: 800;
     color: var(--accent);
-    min-width: 18px;
+    min-width: 20px;
+    flex-shrink: 0;
   }
   .opsi-item.benar .opsi-label { color: var(--ok-text); }
+  .opsi-item.salah .opsi-label { color: var(--err-text); }
+  .opsi-text { flex: 1; min-width: 0; }
+  /* X-Ray Bukti (T4) */
+  .xray-box {
+    background: rgba(2, 132, 199, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-left: 3px solid var(--accent);
+    border-radius: 9px;
+    padding: 9px 10px;
+    margin: 8px 0 10px;
+    font-size: 0.89em;
+  }
+  .xray-tag {
+    display: inline-block;
+    font-size: 0.72em;
+    font-weight: 800;
+    color: var(--accent-soft);
+    background: #0F172A;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 1px 7px;
+    margin-bottom: 5px;
+  }
+  .xray-quote {
+    color: var(--text-strong);
+    font-style: italic;
+    margin-bottom: 5px;
+  }
+  .xray-para { color: #BBF7D0; font-size: 0.94em; }
+  /* Drawer Wacana inline (T4) */
+  details.passage-drawer {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    margin: 6px 0 10px;
+    overflow: hidden;
+  }
+  details.passage-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 8px 10px;
+    font-size: 0.84em;
+    font-weight: 700;
+    color: var(--accent-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  details.passage-drawer > summary::-webkit-details-marker { display: none; }
+  details.passage-drawer > summary::after { content: "Buka ▾"; font-size: 0.85em; color: var(--text-muted); }
+  details.passage-drawer[open] > summary::after { content: "Tutup ▴"; }
+  .passage-box {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 10px 12px;
+    max-height: 300px;
+    overflow-y: auto;
+    font-size: 0.9em;
+    line-height: 1.62;
+    -webkit-overflow-scrolling: touch;
+  }
+  .passage-hint {
+    font-size: 0.74em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  /* Format Zona 3: P vs Q, KD, Pernyataan 1-2-3-4, Benar-Salah, Isian Singkat */
+  .pq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 8px 0 10px;
+  }
+  .pq-col {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 8px 10px;
+    text-align: center;
+    min-width: 0;
+  }
+  .pq-head {
+    font-weight: 800;
+    color: var(--accent-soft);
+    font-size: 0.82em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+  .kd-stmt {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-left: 3px solid #A78BFA;
+    border-radius: 8px;
+    padding: 7px 10px;
+    margin: 6px 0;
+    font-size: 0.92em;
+  }
+  .bs-list { display: flex; flex-direction: column; gap: 7px; margin: 8px 0 10px; }
+  .bs-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-size: 0.9em;
+  }
+  .bs-no { font-size: 0.75em; font-weight: 800; color: var(--accent-soft); margin-bottom: 3px; }
+  .bs-ans {
+    display: none;
+    margin-top: 6px;
+    padding-top: 5px;
+    border-top: 1px dashed var(--border-strong);
+    font-size: 0.85em;
+  }
+  .bs-ans.open { display: block; }
+  .bs-pill-true, .bs-pill-false {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.8em;
+    margin-right: 6px;
+  }
+  .bs-pill-true { background: var(--ok-soft); border: 1px solid var(--ok); color: var(--ok-text); }
+  .bs-pill-false { background: var(--err-soft); border: 1px solid var(--err); color: var(--err-text); }
+  .short-answer-box {
+    background: var(--surface-2);
+    border: 1px dashed var(--border-strong);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 8px 0 6px;
+  }
+  .short-answer-label {
+    font-size: 0.75em;
+    font-weight: 700;
+    color: var(--accent-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 5px;
+  }
+  .short-answer-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    color: var(--text-strong);
+    padding: 9px 10px;
+    font-size: 0.94em;
+    font-family: inherit;
+  }
+  .short-answer-input:focus { outline: none; border-color: var(--accent); }
+  .soal-meta-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    color: var(--accent-soft);
+    font-size: 0.7em;
+    font-weight: 700;
+    vertical-align: middle;
+  }
   .btn-toggle {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
     width: 100%;
     margin-top: 8px;
     padding: 9px 12px;
@@ -353,7 +720,7 @@ BASE_CSS = """
     background: #1E293B;
     color: var(--accent-soft);
     font-size: 0.88em;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
   }
   .btn-toggle:hover { border-color: var(--accent); }
@@ -364,41 +731,6 @@ BASE_CSS = """
     border-top: 1px dashed var(--border-strong);
   }
   .reveal-box.open { display: block; }
-  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
-  .index-link {
-    display: block;
-    text-decoration: none;
-    color: inherit;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px 14px;
-    margin-bottom: 8px;
-  }
-  .index-link:hover { border-color: var(--accent); }
-  .index-title { font-weight: 600; color: var(--text-strong); margin-bottom: 2px; font-size: 0.96em; }
-  .index-meta { font-size: 0.78em; color: var(--text-muted); }
-  .filter-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-    margin-bottom: 12px;
-  }
-  .filter-chip {
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
-    color: var(--text-muted);
-    border-radius: 999px;
-    padding: 4px 10px;
-    font-size: 0.76em;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .filter-chip.active {
-    background: #0284C7;
-    border-color: var(--accent);
-    color: #fff;
-  }
   /* Laci referensi detail_materi_lengkap (TABEL_LACI) */
   details.drawer-card {
     background: var(--surface);
@@ -410,34 +742,29 @@ BASE_CSS = """
   details.drawer-card > summary {
     list-style: none;
     cursor: pointer;
-    padding: 13px 14px;
+    padding: 12px 13px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
     font-weight: 700;
-    font-size: 0.96em;
+    font-size: 0.94em;
     color: var(--accent-soft);
-    background: var(--surface);
   }
   details.drawer-card > summary::-webkit-details-marker { display: none; }
   details.drawer-card > summary::after {
     content: "▸";
     color: var(--accent);
-    font-size: 1em;
     flex-shrink: 0;
     transition: transform 0.15s ease;
   }
   details.drawer-card[open] > summary::after { transform: rotate(90deg); }
-  .drawer-body {
-    padding: 0 12px 12px;
-    border-top: 1px solid var(--border);
-  }
+  .drawer-body { padding: 0 11px 11px; border-top: 1px solid var(--border); }
   details.drawer-group {
     background: var(--surface-2);
     border: 1px solid var(--border-strong);
     border-radius: 10px;
-    margin-top: 10px;
+    margin-top: 8px;
     overflow: hidden;
   }
   details.drawer-group > summary {
@@ -449,112 +776,69 @@ BASE_CSS = """
     justify-content: space-between;
     gap: 8px;
     font-weight: 600;
-    font-size: 0.89em;
+    font-size: 0.88em;
     color: var(--text-strong);
   }
   details.drawer-group > summary::-webkit-details-marker { display: none; }
-  details.drawer-group > summary::after {
-    content: "+";
-    color: var(--accent-soft);
-    font-weight: 700;
-    flex-shrink: 0;
-  }
+  details.drawer-group > summary::after { content: "+"; color: var(--accent-soft); font-weight: 700; }
   details.drawer-group[open] > summary::after { content: "−"; }
-  .drawer-group-body {
-    padding: 0 10px 10px;
-    border-top: 1px solid var(--border);
-  }
+  .drawer-group-body { padding: 0 10px 10px; border-top: 1px solid var(--border); }
   .drawer-item {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 9px;
-    padding: 9px 10px;
-    margin-top: 8px;
-    font-size: 0.88em;
-    line-height: 1.48;
+    padding: 8px 10px;
+    margin-top: 7px;
+    font-size: 0.86em;
+    line-height: 1.46;
   }
-  .drawer-item-title {
-    font-weight: 700;
-    color: var(--text-strong);
-    margin-bottom: 4px;
-  }
-  .drawer-field {
-    margin-top: 5px;
-    color: var(--text);
-  }
+  .drawer-item-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; }
+  .drawer-field { margin-top: 4px; color: var(--text); }
   .drawer-field-label {
-    font-size: 0.82em;
+    font-size: 0.78em;
     font-weight: 700;
     color: var(--text-muted);
     display: block;
-    margin-bottom: 1px;
   }
-  .drawer-field-trap .drawer-field-label { color: #FCA5A5; }
-  /* Kotak bacaan stimulus_utama_bersama (ramah HP 360px) */
-  .passage-box {
-    background: var(--surface-2);
-    border: 1px solid var(--border-strong);
-    border-left: 3px solid var(--accent);
-    border-radius: 10px;
+  .drawer-field-trap .drawer-field-label { color: var(--err-text); }
+  /* Step timeline (T3 / T2A) */
+  .step-block {
+    border-left: 2px solid var(--accent);
+    padding-left: 10px;
+    margin: 8px 0;
+  }
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+  .katex { font-size: 1em; }
+  /* Index page */
+  .index-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
     padding: 12px 13px;
-    max-height: 360px;
-    overflow-y: auto;
-    font-size: 0.94em;
-    line-height: 1.65;
-    -webkit-overflow-scrolling: touch;
+    margin-bottom: 8px;
   }
-  .passage-hint {
-    font-size: 0.74em;
-    color: var(--text-muted);
-    margin-bottom: 6px;
-  }
-  /* Format Isian Singkat di Zona 3 */
-  .short-answer-box {
-    background: var(--surface-2);
-    border: 1px dashed var(--border-strong);
-    border-radius: 10px;
-    padding: 10px 12px;
-    margin: 8px 0 6px;
-  }
-  .short-answer-label {
-    font-size: 0.76em;
-    font-weight: 700;
-    color: var(--accent-soft);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    margin-bottom: 6px;
-  }
-  .short-answer-input {
-    width: 100%;
-    background: var(--bg);
+  .index-link:hover { border-color: var(--accent); }
+  .index-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; font-size: 0.95em; }
+  .index-meta { font-size: 0.77em; color: var(--text-muted); }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+  .filter-chip {
+    background: var(--surface);
     border: 1px solid var(--border-strong);
-    border-radius: 8px;
-    color: var(--text-strong);
-    padding: 8px 10px;
-    font-size: 0.92em;
-    font-family: inherit;
-  }
-  .short-answer-input:focus {
-    outline: none;
-    border-color: var(--accent);
-  }
-  .soal-meta-badge {
-    display: inline-block;
-    margin-left: 6px;
-    padding: 1px 7px;
+    color: var(--text-muted);
     border-radius: 999px;
-    background: #1E293B;
-    border: 1px solid var(--border-strong);
-    color: var(--text-muted);
-    font-size: 0.72em;
+    padding: 4px 10px;
+    font-size: 0.76em;
     font-weight: 600;
-    vertical-align: middle;
+    cursor: pointer;
   }
-  .footer {
-    margin-top: 20px;
-    text-align: center;
-    font-size: 11px;
-    color: #64748B;
+  .filter-chip.active { background: #0284C7; border-color: var(--accent); color: #fff; }
+  .footer { margin-top: 20px; text-align: center; font-size: 11px; color: #64748B; }
+  @media (max-width: 390px) {
+    body { padding: 8px 6px 40px; }
+    .card { padding: 12px; }
   }
 """
 
@@ -568,14 +852,11 @@ KATEX_HEAD = """
 INTERACTIVE_JS = """
 <script>
   (function () {
-    const scales = [0.85, 0.92, 1, 1.1, 1.2, 1.32];
+    const scales = [0.88, 0.94, 1, 1.1, 1.2, 1.3];
     let idx = 2;
     const root = document.documentElement;
-    const pct = document.getElementById('font-pct');
     function applyScale() {
-      const s = scales[idx];
-      root.style.setProperty('--font-scale', String(s));
-      if (pct) pct.textContent = Math.round(s * 100) + '%';
+      root.style.setProperty('--font-scale', String(scales[idx]));
     }
     const btnDec = document.getElementById('font-dec');
     const btnReset = document.getElementById('font-reset');
@@ -584,7 +865,18 @@ INTERACTIVE_JS = """
     if (btnReset) btnReset.addEventListener('click', () => { idx = 2; applyScale(); });
     if (btnInc) btnInc.addEventListener('click', () => { if (idx < scales.length - 1) { idx++; applyScale(); } });
 
-    // Tab variasi
+    function updateScrollHints() {
+      document.querySelectorAll('.table-wrap').forEach((wrap) => {
+        const hint = wrap.previousElementSibling;
+        if (hint && hint.classList.contains('scroll-hint')) {
+          hint.classList.toggle('show', wrap.scrollWidth > wrap.clientWidth + 4);
+        }
+      });
+    }
+    window.addEventListener('resize', updateScrollHints);
+    setTimeout(updateScrollHints, 120);
+
+    // Tab variasi 1 deret
     const pills = document.querySelectorAll('.var-pill[data-target]');
     const panels = document.querySelectorAll('.var-panel');
     pills.forEach((pill) => {
@@ -592,22 +884,57 @@ INTERACTIVE_JS = """
         const target = pill.getAttribute('data-target');
         pills.forEach((p) => p.classList.toggle('active', p === pill));
         panels.forEach((pn) => pn.classList.toggle('active', pn.id === target));
+        setTimeout(updateScrollHints, 50);
       });
     });
 
-    // Toggle pembahasan tersembunyi default
-    document.querySelectorAll('.btn-toggle[data-reveal]').forEach((btn) => {
+    function highlightTcGroup(groupId, pickedIdx) {
+      const box = document.getElementById(groupId);
+      if (!box) return;
+      const ans = parseInt(box.getAttribute('data-ans'), 10);
+      box.querySelectorAll('.tc-opt').forEach((opt) => {
+        const oi = parseInt(opt.getAttribute('data-oi'), 10);
+        opt.classList.remove('benar', 'salah');
+        if (oi === ans) opt.classList.add('benar');
+        else if (pickedIdx !== null && oi === pickedIdx) opt.classList.add('salah');
+      });
+    }
+
+    function setRevealState(btn, open) {
+      const revId = btn.getAttribute('data-reveal');
+      const box = document.getElementById(revId);
+      if (!box) return;
+      box.classList.toggle('open', open);
       const labelClosed = btn.getAttribute('data-label-closed') || 'Lihat Jawaban & Bedah Pola';
       const labelOpen = btn.getAttribute('data-label-open') || 'Sembunyikan Pembahasan';
+      btn.textContent = open ? labelOpen : labelClosed;
+      const tcId = btn.getAttribute('data-tc');
+      if (tcId && open) highlightTcGroup(tcId, null);
+      const card = btn.closest('.card');
+      if (card) {
+        card.querySelectorAll('.bs-ans').forEach((el) => el.classList.toggle('open', open));
+      }
+      if (open) setTimeout(updateScrollHints, 50);
+    }
+
+    document.querySelectorAll('.tc-opt[data-group]').forEach((opt) => {
+      opt.addEventListener('click', () => {
+        const gid = opt.getAttribute('data-group');
+        const oi = parseInt(opt.getAttribute('data-oi'), 10);
+        highlightTcGroup(gid, oi);
+        const btn = document.querySelector('.btn-toggle[data-tc="' + gid + '"]');
+        if (btn) setRevealState(btn, true);
+      });
+    });
+
+    document.querySelectorAll('.btn-toggle[data-reveal]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const box = document.getElementById(btn.getAttribute('data-reveal'));
         if (!box) return;
-        const isOpen = box.classList.toggle('open');
-        btn.textContent = isOpen ? labelOpen : labelClosed;
+        setRevealState(btn, !box.classList.contains('open'));
       });
     });
 
-    // Filter index
     document.querySelectorAll('.filter-chip[data-subtes]').forEach((chip) => {
       chip.addEventListener('click', () => {
         const sub = chip.getAttribute('data-subtes');
@@ -622,14 +949,90 @@ INTERACTIVE_JS = """
 """
 
 
+def load_tracker_index() -> dict[str, dict]:
+    if not TRACKER_PATH.exists():
+        return {}
+    try:
+        raw = json.loads(TRACKER_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    modules = raw.get("modules") if isinstance(raw, dict) else None
+    if not isinstance(modules, list):
+        return {}
+    index: dict[str, dict] = {}
+    for item in modules:
+        if isinstance(item, dict) and item.get("kode"):
+            index[str(item["kode"]).lower()] = item
+    return index
+
+
 def clean_freq_label(raw: str) -> str:
-    """Hapus teks '(2–3 soal/paket)' atau sejenisnya, sisakan nilai frekuensi bersih."""
     cleaned = re.sub(r"\s*\([^)]*soal\s*/\s*paket[^)]*\)", "", raw, flags=re.IGNORECASE).strip()
     return cleaned or raw.strip()
 
 
+def normalize_tipe_soal(raw_tipe: str, n_opsi: int, pertanyaan: str = "") -> str:
+    t = raw_tipe.strip()
+    up = t.upper()
+    if up in {"PG_5", "KUANTITAS_PQ", "KECUKUPAN_DATA", "PERNYATAAN_1234", "ISIAN_SINGKAT", "BENAR_SALAH_TABEL"}:
+        return up
+    if P_VS_Q_RE.search(t) or P_VS_Q_RE.search(pertanyaan):
+        return "KUANTITAS_PQ"
+    if ISIAN_RE.search(t) or (n_opsi == 0):
+        return "ISIAN_SINGKAT"
+    if KD_RE.search(t):
+        return "KECUKUPAN_DATA"
+    if P1234_RE.search(t):
+        return "PERNYATAAN_1234"
+    if BS_RE.search(t):
+        return "BENAR_SALAH_TABEL"
+    return "PG_5"
+
+
+def _protect_math(text: str) -> tuple[str, list[str]]:
+    tokens: list[str] = []
+
+    def repl(match: re.Match[str]) -> str:
+        idx = len(tokens)
+        tokens.append(html.escape(match.group(0)))
+        return f"\x00MATH{idx}\x00"
+
+    protected = MATH_DISPLAY_RE.sub(repl, text)
+    protected = MATH_INLINE_RE.sub(repl, protected)
+    return protected, tokens
+
+
+def _restore_math(text: str, tokens: list[str]) -> str:
+    for idx, val in enumerate(tokens):
+        text = text.replace(f"\x00MATH{idx}\x00", val)
+    return text
+
+
+def _apply_inline_formatting(escaped: str) -> str:
+    escaped = re.sub(r"`([^`]+)`", r"<code>\1</code>", escaped)
+    # Handle ***bold-italic***
+    escaped = re.sub(r"\*\*\*([^\n*]+?)\*\*\*", r"<strong><em>\1</em></strong>", escaped)
+    # Handle broken ***Bold** tail* pattern cleanly into balanced tags
+    escaped = re.sub(
+        r"\*\*\*([^*\n]+?)\*\*([^\n*]+?)\*",
+        r"<em><strong>\1</strong>\2</em>",
+        escaped,
+    )
+
+    def bold_cb(m: re.Match[str]) -> str:
+        inner = m.group(1)
+        inner = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"<em>\1</em>", inner)
+        return f"<strong>{inner}</strong>"
+
+    escaped = re.sub(r"\*\*((?:(?!\*\*)[^\n])+?)\*\*", bold_cb, escaped)
+    escaped = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"<em>\1</em>", escaped)
+    escaped = escaped.replace("\n", "<br />")
+    return escaped
+
+
 def render_inline_md(text: str) -> str:
-    """Render inline markdown ringan (`code`, **bold**, *italic*) dengan aman + SVG utuh."""
+    if not text:
+        return ""
     parts = SVG_RE.split(text)
     out: list[str] = []
     for part in parts:
@@ -638,28 +1041,48 @@ def render_inline_md(text: str) -> str:
         if SVG_RE.fullmatch(part):
             out.append(f'<div class="svg-wrap">{part}</div>')
         else:
-            escaped = html.escape(part)
-            escaped = re.sub(r"`([^`]+)`", r"<code>\1</code>", escaped)
-            escaped = re.sub(r"\*\*((?:(?!\*\*)[^\n])+?)\*\*", r"<strong>\1</strong>", escaped)
-            escaped = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"<em>\1</em>", escaped)
-            escaped = escaped.replace("\n", "<br />")
-            out.append(escaped)
+            protected, tokens = _protect_math(part)
+            escaped = html.escape(protected)
+            formatted = _apply_inline_formatting(escaped)
+            out.append(_restore_math(formatted, tokens))
     return "".join(out)
 
 
-def render_block_md(text: str) -> str:
-    """Render markdown blok (paragraf, list, heading, tabel) secara ringkas."""
+def _split_md_table_row(row: str) -> list[str]:
+    protected, tokens = _protect_math(row.strip().strip("|"))
+    cells = [_restore_math(c.strip(), tokens) for c in protected.split("|")]
+    return cells
+
+
+def render_block_md(text: str, trace_mode: bool = False) -> str:
+    if not text:
+        return ""
+    # Flag raw fenced mermaid blocks clearly instead of rendering silent text
+    if MERMAID_FENCE_RE.search(text):
+        text = MERMAID_FENCE_RE.sub(
+            "[MERMAID_BLOCK_TIDAK_DIDUKUNG: konversi ke SVG 360px]", text
+        )
+
     lines = text.splitlines()
     out: list[str] = []
     in_table = False
     table_rows: list[str] = []
-    in_list = False
+    list_tag: str | None = None
+    in_quote = False
+    quote_lines: list[str] = []
 
     def flush_list() -> None:
-        nonlocal in_list
-        if in_list:
-            out.append("</ul>")
-            in_list = False
+        nonlocal list_tag
+        if list_tag:
+            out.append(f"</{list_tag}>")
+            list_tag = None
+
+    def flush_quote() -> None:
+        nonlocal in_quote, quote_lines
+        if in_quote:
+            out.append(f"<blockquote>{render_inline_md(chr(10).join(quote_lines))}</blockquote>")
+            in_quote = False
+            quote_lines = []
 
     def flush_table() -> None:
         nonlocal in_table, table_rows
@@ -667,13 +1090,17 @@ def render_block_md(text: str) -> str:
             return
         rows_html = []
         for idx, row in enumerate(table_rows):
-            cells = [c.strip() for c in row.strip().strip("|").split("|")]
+            cells = _split_md_table_row(row)
             if idx == 1 and all(re.fullmatch(r":?-+:?", c) for c in cells):
                 continue
             tag = "th" if idx == 0 else "td"
             row_cells = "".join(f"<{tag}>{render_inline_md(c)}</{tag}>" for c in cells)
             rows_html.append(f"<tr>{row_cells}</tr>")
-        out.append(f'<div class="table-wrap"><table>{"".join(rows_html)}</table></div>')
+        cls = "table-wrap trace-table-wrap" if trace_mode else "table-wrap"
+        out.append(
+            '<div class="scroll-hint">&larr; Geser tabel &rarr;</div>'
+            f'<div class="{cls}"><table>{"".join(rows_html)}</table></div>'
+        )
         in_table = False
         table_rows = []
 
@@ -681,14 +1108,27 @@ def render_block_md(text: str) -> str:
         s = line.strip()
         if s.startswith("|") and s.endswith("|"):
             flush_list()
+            flush_quote()
             in_table = True
             table_rows.append(s)
             continue
         flush_table()
+
+        if s.startswith(">"):
+            flush_list()
+            in_quote = True
+            quote_lines.append(re.sub(r"^>\s?", "", s))
+            continue
+        flush_quote()
+
         if not s:
             flush_list()
             continue
-        if s.startswith("### "):
+
+        if "[MERMAID_BLOCK_TIDAK_DIDUKUNG:" in s:
+            flush_list()
+            out.append(f'<div class="card-warn">{html.escape(s)}</div>')
+        elif s.startswith("### "):
             flush_list()
             out.append(f"<h3>{render_inline_md(s[4:].strip())}</h3>")
         elif s.startswith("## "):
@@ -698,15 +1138,23 @@ def render_block_md(text: str) -> str:
             flush_list()
             out.append(f"<h1>{render_inline_md(s[2:].strip())}</h1>")
         elif re.match(r"^[-*•]\s+", s):
-            if not in_list:
+            if list_tag != "ul":
+                flush_list()
                 out.append("<ul>")
-                in_list = True
-            item_text = re.sub(r"^[-*•]\s+", "", s)
-            out.append(f"<li>{render_inline_md(item_text)}</li>")
+                list_tag = "ul"
+            out.append(f"<li>{render_inline_md(re.sub(r'^[-*•]\s+', '', s))}</li>")
+        elif re.match(r"^\d+\.\s+", s):
+            if list_tag != "ol":
+                flush_list()
+                out.append("<ol>")
+                list_tag = "ol"
+            out.append(f"<li>{render_inline_md(re.sub(r'^\d+\.\s+', '', s))}</li>")
         else:
             flush_list()
             out.append(f"<p>{render_inline_md(s)}</p>")
+
     flush_list()
+    flush_quote()
     flush_table()
     return "".join(out)
 
@@ -714,60 +1162,188 @@ def render_block_md(text: str) -> str:
 def render_visual(visual: object) -> str:
     if not isinstance(visual, dict):
         return ""
+    tipe = str(visual.get("tipe") or "").strip().lower()
     kode = str(visual.get("kode") or "")
     caption = str(visual.get("caption") or "")
     if not kode:
         return ""
     cap_html = f'<div class="cell-sub" style="margin-top:6px;">{render_inline_md(caption)}</div>' if caption else ""
+    if tipe == "mermaid" and "<svg" not in kode.lower():
+        return (
+            '<div class="card-warn"><strong>Mermaid tidak didukung di preview 360px.</strong> '
+            f'Konversi diagram ini ke SVG <code>viewBox=\'0 0 360 H\'</code>.{cap_html}</div>'
+        )
     if "<svg" in kode.lower():
         return f'<div class="svg-wrap">{kode}{cap_html}</div>'
-    return f'<pre>{html.escape(kode)}</pre>{cap_html}'
+    return f"<pre>{html.escape(kode)}</pre>{cap_html}"
 
 
-def render_tabel_garis_besar(tabel: dict) -> str:
-    judul = str(tabel.get("judul") or "Gambaran Garis Besar")
-    labels = tabel.get("label_kolom") or {}
-    c1 = str(labels.get("kolom_1") or "Pola & Contoh")
-    c2 = str(labels.get("kolom_2") or "Cara Baca")
-    c3 = str(labels.get("kolom_3") or "Dilanggar Jika")
-    rows_html = []
-    for b in tabel.get("baris") or []:
+def render_trace_table(trace: object) -> str:
+    if not isinstance(trace, dict):
+        return ""
+    headers = trace.get("headers") or []
+    rows = trace.get("rows") or []
+    if not headers or not rows:
+        return ""
+    judul = str(trace.get("judul") or "").strip()
+    catatan = str(trace.get("catatan") or "").strip()
+    th_html = "".join(f"<th>{render_inline_md(str(h))}</th>" for h in headers)
+    tr_html = []
+    for r in rows:
+        if not isinstance(r, list):
+            continue
+        tds = "".join(f"<td>{render_inline_md(str(c))}</td>" for c in r)
+        tr_html.append(f"<tr>{tds}</tr>")
+    title_html = f"<h3>{html.escape(judul)}</h3>" if judul else ""
+    note_html = f'<div class="cell-sub" style="margin-top:4px;">{render_inline_md(catatan)}</div>' if catatan else ""
+    return (
+        f"{title_html}"
+        '<div class="scroll-hint">&larr; Geser tabel &rarr;</div>'
+        '<div class="table-wrap trace-table-wrap">'
+        f"<table><thead><tr>{th_html}</tr></thead><tbody>{''.join(tr_html)}</tbody></table>"
+        f"</div>{note_html}"
+    )
+
+
+def render_diff_cards(items: object) -> str:
+    if not isinstance(items, list) or not items:
+        return ""
+    cards = []
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        label = str(item.get("label") or "").strip()
+        salah = str(item.get("salah") or "").strip()
+        benar = str(item.get("benar") or "").strip()
+        ubah = str(item.get("ubah_apa") or "").strip()
+        parts = []
+        if label:
+            parts.append(f'<div class="diff-label">{html.escape(label)}</div>')
+        if salah:
+            parts.append(f'<div class="diff-bad"><strong>&cross; Salah:</strong> {render_inline_md(salah)}</div>')
+        if benar:
+            parts.append(f'<div class="diff-good"><strong>&check; Benar:</strong> {render_inline_md(benar)}</div>')
+        if ubah:
+            parts.append(f'<div class="diff-note"><strong>Ubah 1 unsur:</strong> {render_inline_md(ubah)}</div>')
+        cards.append(f'<div class="diff-card">{"".join(parts)}</div>')
+    return f'<div class="diff-list">{"".join(cards)}</div>' if cards else ""
+
+
+def render_xray_box(bukti: object) -> str:
+    if not isinstance(bukti, dict):
+        return ""
+    paragraf = str(bukti.get("paragraf") or "").strip()
+    kutipan = str(bukti.get("kutipan") or "").strip()
+    parafrasa = str(bukti.get("parafrasa_benar") or "").strip()
+    if not (paragraf or kutipan or parafrasa):
+        return ""
+    tag = f'<span class="xray-tag">X-Ray Bukti &middot; {html.escape(paragraf or "Teks")}</span>'
+    q_html = f'<div class="xray-quote">&ldquo;{render_inline_md(kutipan)}&rdquo;</div>' if kutipan else ""
+    p_html = f'<div class="xray-para">&rarr; {render_inline_md(parafrasa)}</div>' if parafrasa else ""
+    return f'<div class="xray-box">{tag}{q_html}{p_html}</div>'
+
+
+def render_passage_drawer(stimulus: str, label: str = "Baca Wacana Utama") -> str:
+    cleaned = stimulus.strip()
+    if not cleaned:
+        return ""
+    return (
+        f'<details class="passage-drawer"><summary>&#128214; {html.escape(label)}</summary>'
+        f'<div class="passage-box"><div class="passage-hint">Geser di dalam kotak untuk membaca teks lengkap.</div>'
+        f"{render_block_md(cleaned)}</div></details>"
+    )
+
+
+def _is_intro_duplicate_of_table(intro: str, tabel: dict | None) -> bool:
+    if not intro or not isinstance(tabel, dict):
+        return False
+    if "| --- |" in intro or "|---|" in intro or "Pola & Contoh" in intro:
+        return True
+    rows_text = " ".join(
+        str(b.get("nama_pola") or "") + " " + str(b.get("contoh") or "")
+        for b in (tabel.get("baris") or [])
+        if isinstance(b, dict)
+    )
+    intro_words = set(re.findall(r"[a-zA-Z0-9]{4,}", intro.lower()))
+    row_words = set(re.findall(r"[a-zA-Z0-9]{4,}", rows_text.lower()))
+    if intro_words and row_words and len(intro_words & row_words) / len(intro_words) >= 0.55:
+        return True
+    return False
+
+
+def render_garis_besar_by_pola(tabel: dict, pola: str, intro_md: str = "") -> str:
+    """Render tabel_garis_besar sebagai stacked card adaptif 360px per pola."""
+    default_titles = {
+        "T1A": "Peta Aturan & Pola Kunci",
+        "T1B": "Prinsip Uji Paling Fatal",
+        "T2A": "Kartu Pemicu & Rumus Cepat",
+        "T2B": "Aturan Main & Langkah Dekoding",
+        "T3": "Peta Translasi Cerita ke Model",
+        "T4": "Pola Pengecoh Wacana",
+    }
+    labels_by_pola = {
+        "T1A": ("Cara Baca", "Dilanggar Jika"),
+        "T1B": ("Cara Uji Cepat", "Kesalahan Umum"),
+        "T2A": ("Langkah Ringkas", "Syarat / Kasus Tepi"),
+        "T2B": ("Langkah Dekoding", "Jebakan Backtracking"),
+        "T3": ("Arti Variabel & Satuan", "Jebakan Satuan / Batas"),
+        "T4": ("Cara Eliminasi", "Jebakan Pengecoh"),
+    }
+    judul = str(tabel.get("judul") or default_titles.get(pola, "Gambaran Garis Besar"))
+    ok_lbl, err_lbl = labels_by_pola.get(pola, ("Cara Baca", "Dilanggar Jika"))
+    baris = tabel.get("baris") or []
+
+    cards_html: list[str] = []
+    bad_schema_rows = 0
+    for b in baris:
         if not isinstance(b, dict):
             continue
-        nama_pola = html.escape(str(b.get("nama_pola") or ""))
+        if any(k in b for k in ("kolom_1", "kolom_2", "kolom_3")) and not b.get("nama_pola"):
+            bad_schema_rows += 1
+            continue
+        nama_pola = str(b.get("nama_pola") or "").strip()
         simbol = str(b.get("simbol") or "").strip()
-        simbol_html = f'<span class="cell-simbol">{html.escape(simbol)}</span>' if simbol else ""
-        contoh = render_inline_md(str(b.get("contoh") or ""))
-        cara_baca = render_inline_md(str(b.get("cara_baca") or ""))
-        aturan_salah = render_inline_md(str(b.get("aturan_salah") or ""))
-        contoh_salah = render_inline_md(str(b.get("contoh_salah") or ""))
+        contoh = str(b.get("contoh") or "").strip()
+        cara_baca = str(b.get("cara_baca") or "").strip()
+        aturan_salah = str(b.get("aturan_salah") or "").strip()
+        contoh_salah = str(b.get("contoh_salah") or "").strip()
 
-        col1 = f'<div class="cell-top">{nama_pola}{simbol_html}</div>'
-        if contoh:
-            col1 += f'<div class="cell-sub">{contoh}</div>'
-        col3 = f'<div class="cell-err-top">{aturan_salah}</div>'
+        simbol_html = f'<span class="cell-simbol">{render_inline_md(simbol)}</span>' if simbol else ""
+        ex_html = f'<div class="rule-example">{render_inline_md(contoh)}</div>' if contoh else ""
+        err_body = render_inline_md(aturan_salah)
         if contoh_salah:
-            col3 += f'<div class="cell-sub">{contoh_salah}</div>'
-        rows_html.append(f"<tr><td>{col1}</td><td>{cara_baca}</td><td>{col3}</td></tr>")
+            err_body += f'<div class="cell-sub" style="margin-top:3px;">Contoh salah: {render_inline_md(contoh_salah)}</div>'
 
-    catatan_atas = tabel.get("catatan_atas_markdown")
-    catatan_bawah = tabel.get("catatan_bawah_markdown")
+        cards_html.append(
+            '<div class="rule-card">'
+            f'<div class="rule-head"><span class="rule-title">{render_inline_md(nama_pola)}</span>{simbol_html}</div>'
+            f"{ex_html}"
+            '<div class="rule-pair">'
+            f'<div class="rule-ok"><span class="rule-tag">{html.escape(ok_lbl)}</span>{render_inline_md(cara_baca)}</div>'
+            f'<div class="rule-err"><span class="rule-tag">{html.escape(err_lbl)}</span>{err_body}</div>'
+            "</div></div>"
+        )
+
     parts = [f"<h2>{html.escape(judul)}</h2>"]
-    if catatan_atas:
-        parts.append(render_block_md(str(catatan_atas)))
-    parts.append(
-        '<div class="table-wrap"><table>'
-        f"<thead><tr><th>{html.escape(c1)}</th><th>{html.escape(c2)}</th><th>{html.escape(c3)}</th></tr></thead>"
-        f"<tbody>{''.join(rows_html)}</tbody>"
-        "</table></div>"
-    )
-    if catatan_bawah:
-        parts.append(render_block_md(str(catatan_bawah)))
+    if intro_md:
+        parts.append(f'<div class="card-intro">{render_block_md(intro_md)}</div>')
+    if tabel.get("catatan_atas_markdown"):
+        parts.append(render_block_md(str(tabel["catatan_atas_markdown"])))
+    if bad_schema_rows > 0:
+        parts.append(
+            '<div class="card-warn"><strong>Skema JSON usang terdeteksi:</strong> '
+            f"{bad_schema_rows} baris memakai key <code>kolom_1/2/3</code> (seharusnya "
+            "<code>nama_pola</code>, <code>contoh</code>, <code>cara_baca</code>, "
+            "<code>aturan_salah</code>, <code>contoh_salah</code>).</div>"
+        )
+    if cards_html:
+        parts.append(f'<div class="rule-list">{"".join(cards_html)}</div>')
+    if tabel.get("catatan_bawah_markdown"):
+        parts.append(render_block_md(str(tabel["catatan_bawah_markdown"])))
     return f'<div class="card">{"".join(parts)}</div>'
 
 
-def render_detail_materi_laci(dml: dict, force_closed: bool = False) -> str:
-    """Render detail_materi_lengkap sebagai laci <details> ramah HP 360px (tertutup default)."""
+def render_detail_materi_laci(dml: dict, force_closed: bool = True) -> str:
     kelompok = dml.get("kelompok") or []
     if not isinstance(kelompok, list) or not kelompok:
         return ""
@@ -778,6 +1354,7 @@ def render_detail_materi_laci(dml: dict, force_closed: bool = False) -> str:
     l2 = str(labels.get("kolom_2") or "Contoh Penerapan")
     l3 = str(labels.get("kolom_3") or "Jebakan / Catatan")
 
+    total_items = sum(len(k.get("butir") or []) for k in kelompok if isinstance(k, dict))
     groups_html: list[str] = []
     any_open = False
     for k in kelompok:
@@ -798,24 +1375,23 @@ def render_detail_materi_laci(dml: dict, force_closed: bool = False) -> str:
             penjelasan = str(b.get("penjelasan_singkat") or "").strip()
             contoh = str(b.get("contoh_penerapan") or "").strip()
             jebakan = str(b.get("jebakan_atau_catatan") or "").strip()
-
             parts = []
             if judul_p:
                 parts.append(f'<div class="drawer-item-title">{judul_p}</div>')
             if penjelasan:
                 parts.append(
                     f'<div class="drawer-field"><span class="drawer-field-label">{html.escape(l1)}</span>'
-                    f'{render_inline_md(penjelasan)}</div>'
+                    f"{render_inline_md(penjelasan)}</div>"
                 )
             if contoh:
                 parts.append(
                     f'<div class="drawer-field"><span class="drawer-field-label">{html.escape(l2)}</span>'
-                    f'{render_inline_md(contoh)}</div>'
+                    f"{render_inline_md(contoh)}</div>"
                 )
             if jebakan:
                 parts.append(
                     f'<div class="drawer-field drawer-field-trap"><span class="drawer-field-label">{html.escape(l3)}</span>'
-                    f'{render_inline_md(jebakan)}</div>'
+                    f"{render_inline_md(jebakan)}</div>"
                 )
             if b.get("visual"):
                 parts.append(render_visual(b["visual"]))
@@ -832,7 +1408,8 @@ def render_detail_materi_laci(dml: dict, force_closed: bool = False) -> str:
     if not groups_html:
         return ""
     outer_open_attr = " open" if (any_open and not force_closed) else ""
-    sub_html = f'<div class="cell-sub" style="margin-top:8px;">{render_inline_md(subjudul)}</div>' if subjudul else ""
+    meta_sub = f"{len(kelompok)} kelompok &middot; {total_items} entri — buka bila perlu."
+    sub_html = f'<div class="cell-sub" style="margin-top:8px;">{meta_sub} {render_inline_md(subjudul)}</div>'
     return (
         f'<details class="drawer-card"{outer_open_attr}>'
         f"<summary>{html.escape(judul_blok)}</summary>"
@@ -841,35 +1418,116 @@ def render_detail_materi_laci(dml: dict, force_closed: bool = False) -> str:
     )
 
 
-def render_stimulus_utama_bersama(stimulus: str) -> str:
-    """Render stimulus_utama_bersama dalam kotak bacaan scrollable ramah HP 360px."""
-    cleaned = stimulus.strip()
-    if not cleaned:
+def _format_option_html(raw_opt: str, extra_cls: str = "", as_button: bool = False, attrs: str = "") -> str:
+    m = OPSI_PREFIX_RE.match(raw_opt.strip())
+    if m:
+        label, body = m.group(1).upper() + ".", m.group(2)
+        inner = f'<span class="opsi-label">{label}</span><div class="opsi-text">{render_inline_md(body)}</div>'
+    else:
+        inner = f'<div class="opsi-text">{render_inline_md(raw_opt)}</div>'
+    cls = f"opsi-item {extra_cls}".strip()
+    if as_button:
+        return f'<button type="button" class="{cls}" {attrs}>{inner}</button>'
+    return f'<div class="{cls}" {attrs}>{inner}</div>'
+
+
+def _render_pq_or_markdown(pertanyaan: str, tipe: str) -> str:
+    """Deteksi tabel P | Q di KUANTITAS_PQ dan kotak (1)/(2) di KECUKUPAN_DATA."""
+    if tipe == "KUANTITAS_PQ":
+        lines = pertanyaan.splitlines()
+        # Cari blok tabel markdown 2 kolom tepat
+        tbl_start = tbl_end = None
+        for idx, ln in enumerate(lines):
+            s = ln.strip()
+            if s.startswith("|") and s.endswith("|"):
+                if tbl_start is None:
+                    tbl_start = idx
+                tbl_end = idx + 1
+            elif tbl_start is not None:
+                break
+        if tbl_start is not None and tbl_end is not None and tbl_end - tbl_start >= 3:
+            headers = _split_md_table_row(lines[tbl_start])
+            data_row = _split_md_table_row(lines[tbl_end - 1])
+            if len(headers) == 2 and len(data_row) == 2:
+                before = "\n".join(lines[:tbl_start]).strip()
+                after = "\n".join(lines[tbl_end:]).strip()
+                pq_html = (
+                    '<div class="pq-grid">'
+                    f'<div class="pq-col"><div class="pq-head">{render_inline_md(headers[0])}</div>{render_inline_md(data_row[0])}</div>'
+                    f'<div class="pq-col"><div class="pq-head">{render_inline_md(headers[1])}</div>{render_inline_md(data_row[1])}</div>'
+                    "</div>"
+                )
+                return render_block_md(before) + pq_html + render_block_md(after)
+    if tipe == "KECUKUPAN_DATA":
+        out_parts = []
+        for para in pertanyaan.split("\n"):
+            s = para.strip()
+            if re.match(r"^\([12]\)\s+", s):
+                out_parts.append(f'<div class="kd-stmt">{render_inline_md(s)}</div>')
+            elif s:
+                out_parts.append(render_block_md(s))
+        return "".join(out_parts)
+    if tipe == "BENAR_SALAH_TABEL":
+        # Hilangkan tabel markdown 4 kolom [ ] | [ ] bila pernyataan_bs sudah terstruktur
+        cleaned = re.sub(
+            r"(?:\|[^\n]+\|\s*\n){2,}",
+            "",
+            pertanyaan,
+        ).strip()
+        return render_block_md(cleaned)
+    return render_block_md(pertanyaan)
+
+
+def _render_pernyataan_bs(items: object) -> str:
+    if not isinstance(items, list) or not items:
         return ""
-    return (
-        '<div class="card"><h2>Wacana Utama</h2>'
-        '<div class="passage-hint">Geser di dalam kotak untuk membaca seluruh teks.</div>'
-        f'<div class="passage-box">{render_block_md(cleaned)}</div></div>'
-    )
+    cards = []
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        no = item.get("nomor", "")
+        teks = str(item.get("pernyataan") or "")
+        benar = bool(item.get("benar"))
+        bukti = str(item.get("bukti") or "").strip()
+        pill = (
+            '<span class="bs-pill-true">BENAR</span>'
+            if benar
+            else '<span class="bs-pill-false">SALAH</span>'
+        )
+        bukti_html = render_inline_md(bukti) if bukti else ""
+        cards.append(
+            '<div class="bs-card">'
+            f'<div class="bs-no">Pernyataan {html.escape(str(no))}</div>'
+            f"<div>{render_inline_md(teks)}</div>"
+            f'<div class="bs-ans">{pill}{bukti_html}</div>'
+            "</div>"
+        )
+    return f'<div class="bs-list">{"".join(cards)}</div>' if cards else ""
 
 
-def render_three_zone_page(data: dict) -> tuple[str, str]:
-    kode = str(data.get("kode_subbab") or "")
-    subtes = str(data.get("subtes") or "")
+def render_three_zone_page(data: dict, meta: dict | None = None) -> tuple[str, str]:
+    kode = str(data.get("kode_subbab") or (meta or {}).get("kode") or "")
+    subtes = str(data.get("subtes") or (meta or {}).get("subtes") or "")
     judul = str(data.get("judul_subbab") or kode)
     klas = str(data.get("klasifikasi_materi") or "")
+    pola = str(data.get("pola") or (meta or {}).get("pola") or "T1A").upper()
+    modifiers = set(str(m) for m in (data.get("modifiers") or (meta or {}).get("modifiers") or []))
     z1 = data.get("zona_1_peta_taktis") or {}
     frek = clean_freq_label(str(z1.get("frekuensi_utbk") or ""))
+    stimulus_bersama = str(z1.get("stimulus_utama_bersama") or "").strip()
 
     badges = []
     if subtes:
         badges.append(f'<span class="badge">{html.escape(subtes)}</span>')
     if klas:
         badges.append(f'<span class="badge">{html.escape(klas)}</span>')
+    if pola and pola != "MERGED":
+        badges.append(f'<span class="badge-pola">Pola {html.escape(pola)}</span>')
+    if "BILINGUAL_EN" in modifiers:
+        badges.append('<span class="badge-en">EN/ID</span>')
     if frek:
-        badges.append(f'<span class="badge-freq">🔥 Frekuensi UTBK: {html.escape(frek)}</span>')
+        badges.append(f'<span class="badge-freq">&#128293; {html.escape(frek)}</span>')
 
-    # Header card (tanpa badge 'Preview Layout Utama', tanpa '(2-3 soal/paket)')
     body = [
         '<div class="card">'
         f'<div class="meta-row">{"".join(badges)}</div>'
@@ -878,132 +1536,160 @@ def render_three_zone_page(data: dict) -> tuple[str, str]:
         + "</div>"
     ]
 
-    # Pemantik Cepat (exam_hook)
+    # Pemantik Cepat
     hook = z1.get("exam_hook")
     if isinstance(hook, dict) and hook.get("pertanyaan_pemantik"):
         opsi_html = []
         ans_idx = hook.get("jawaban_benar_index")
         for i, op in enumerate(hook.get("opsi_cepat") or []):
-            cls = "opsi-item benar" if i == ans_idx else "opsi-item"
-            opsi_html.append(f'<div class="{cls}"><div>{render_inline_md(str(op))}</div></div>')
+            opsi_html.append(_format_option_html(str(op), "benar" if i == ans_idx else ""))
         penjelasan = str(hook.get("penjelasan_kilat") or "")
         body.append(
             '<div class="card"><h2>Pemantik Cepat</h2>'
             f"{render_block_md(str(hook['pertanyaan_pemantik']))}"
             '<div style="margin-top:8px;">'
-            f'<button type="button" class="btn-toggle" data-reveal="hook-reveal" '
+            '<button type="button" class="btn-toggle" data-reveal="hook-reveal" '
             'data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">'
             "Lihat Jawaban Pemantik</button>"
             f'<div class="reveal-box" id="hook-reveal">{"".join(opsi_html)}{render_block_md(penjelasan)}</div>'
             "</div></div>"
         )
 
-    # Tabel Gambaran Garis Besar (terbuka) + Laci detail_materi_lengkap (tertutup default)
+    # Visual Zona 1 didahulukan untuk pola VISUAL_BERAT / T2A / T2B
+    z1_visual_html = f'<div class="card">{render_visual(z1["visual"])}</div>' if z1.get("visual") else ""
+    if z1_visual_html and (pola in {"T2A", "T2B"} or "VISUAL_BERAT" in modifiers):
+        body.append(z1_visual_html)
+
+    # Pengantar singkat + Kartu Gambaran Garis Besar adaptif 6 pola
     tabel = z1.get("tabel_garis_besar")
-    dml = z1.get("detail_materi_lengkap")
+    intro_raw = str(z1.get("konsep_inti_markdown") or "").strip()
     has_tabel = isinstance(tabel, dict) and bool(tabel.get("baris"))
-    has_dml = isinstance(dml, dict) and bool(dml.get("kelompok"))
+    intro_clean = "" if _is_intro_duplicate_of_table(intro_raw, tabel if has_tabel else None) else intro_raw
 
     if has_tabel:
-        body.append(render_tabel_garis_besar(tabel))
-    elif z1.get("konsep_inti_markdown"):
-        body.append(
-            f'<div class="card"><h2>Gambaran Garis Besar</h2>{render_block_md(str(z1["konsep_inti_markdown"]))}</div>'
-        )
+        body.append(render_garis_besar_by_pola(tabel, pola, intro_md=intro_clean))
+    elif intro_raw:
+        body.append(f'<div class="card"><h2>Ringkasan Konsep</h2>{render_block_md(intro_raw, trace_mode=(pola == "T2B"))}</div>')
 
-    if has_dml:
-        body.append(render_detail_materi_laci(dml, force_closed=has_tabel))
+    # Laci referensi detail_materi_lengkap (selalu tertutup default saat TABEL_LACI / has_tabel)
+    dml = z1.get("detail_materi_lengkap")
+    if isinstance(dml, dict) and bool(dml.get("kelompok")):
+        body.append(render_detail_materi_laci(dml, force_closed=True))
 
-    if z1.get("visual"):
-        body.append(f'<div class="card">{render_visual(z1["visual"])}</div>')
+    if z1_visual_html and not (pola in {"T2A", "T2B"} or "VISUAL_BERAT" in modifiers):
+        body.append(z1_visual_html)
 
-    # Radar jebakan
+    # Radar Jebakan
     jebakan = z1.get("radar_jebakan_utbk") or []
     if isinstance(jebakan, list) and jebakan:
         li = "".join(f"<li>{render_inline_md(str(j))}</li>" for j in jebakan)
         body.append(f'<div class="card"><h2>Yang Sering Bikin Terkecoh</h2><ul>{li}</ul></div>')
 
-    # Wacana Utama Bersama (stimulus_utama_bersama, mis. T4 LIP/LBE)
-    stimulus_bersama = z1.get("stimulus_utama_bersama")
-    if isinstance(stimulus_bersama, str) and stimulus_bersama.strip():
-        body.append(render_stimulus_utama_bersama(stimulus_bersama))
+    # Wacana Utama Bersama (Zona 1)
+    if stimulus_bersama:
+        body.append(
+            '<div class="card"><h2>Wacana Utama</h2>'
+            '<div class="passage-hint">Geser di dalam kotak untuk membaca. Di Variasi &amp; Soal juga tersedia tombol buka wacana.</div>'
+            f'<div class="passage-box">{render_block_md(stimulus_bersama)}</div></div>'
+        )
 
-    # Zona 2 — Variasi Inti (tanpa label ganda 'Zona 2', nav ringkas, pembahasan tersembunyi default)
+    # Zona 2 — Selalu 1 deret progresif V1..Vn (tanpa 'Umum', tanpa split multi-row!)
     variasi_list = data.get("zona_2_variasi_inti") or []
     if isinstance(variasi_list, list) and variasi_list:
-        groups: dict[str, list[dict]] = {}
-        for v in variasi_list:
+        has_legacy_cat = any(
+            str(v.get("kategori_variasi") or "").strip() != "Variasi"
+            for v in variasi_list
+            if isinstance(v, dict)
+        )
+        pills_html: list[str] = []
+        panels_html: list[str] = []
+        for idx, v in enumerate(variasi_list, start=1):
             if not isinstance(v, dict):
                 continue
-            cat = str(v.get("kategori_variasi") or "Umum").strip()
-            # Pendekkan label supaya sejajar rapi di 360px
-            cat_short = cat.replace("Sangat Sulit & Tricky", "Sulit").replace(" • ", " / ")
-            groups.setdefault(cat_short, []).append(v)
+            no = v.get("nomor_variasi") or idx
+            pid = f"var-{no}"
+            active_cls = " active" if idx == 1 else ""
+            pills_html.append(
+                f'<button type="button" class="var-pill{active_cls}" data-target="{pid}">V{html.escape(str(no))}</button>'
+            )
 
-        single_row = len(groups) == 1
-        nav_rows = []
-        panels_html = []
-        first_id = None
-        for g_label, items in groups.items():
-            pills_html = []
-            for v in items:
-                no = v.get("nomor_variasi") or (len(panels_html) + 1)
-                pid = f"var-{no}"
-                is_first = first_id is None
-                if is_first:
-                    first_id = pid
-                active_cls = " active" if is_first else ""
-                pills_html.append(
-                    f'<button type="button" class="var-pill{active_cls}" data-target="{pid}">V{html.escape(str(no))}</button>'
-                )
+            nama = str(v.get("nama_variasi") or f"Variasi {no}")
+            stimulus = str(v.get("stimulus_mini") or "")
+            tebak = v.get("tebak_cepat") if isinstance(v.get("tebak_cepat"), dict) else {}
+            tc_q = str(tebak.get("pertanyaan") or "").strip()
+            opsi_tebak = tebak.get("opsi") if isinstance(tebak.get("opsi"), list) else []
+            ans_idx = tebak.get("jawaban_benar_index")
+            tc_pk = str(tebak.get("penjelasan_kilat") or "").strip()
+            tc_group_id = f"tc-{pid}"
 
-                nama = str(v.get("nama_variasi") or f"Variasi {no}")
-                stimulus = str(v.get("stimulus_mini") or "")
-                tebak = v.get("tebak_cepat") or {}
-                opsi_tebak = tebak.get("opsi") or []
-                ans_idx = tebak.get("jawaban_benar_index")
-
-                opsi_plain_html = []
-                opsi_solved_html = []
-                for oi, op in enumerate(opsi_tebak):
-                    opsi_plain_html.append(f'<div class="opsi-item"><div>{render_inline_md(str(op))}</div></div>')
-                    cls = "opsi-item benar" if oi == ans_idx else "opsi-item"
-                    opsi_solved_html.append(f'<div class="{cls}"><div>{render_inline_md(str(op))}</div></div>')
-
-                bedah = str(v.get("bedah_pola_markdown") or "")
-                kunci = str(v.get("kunci_pembeda") or "")
-                reveal_id = f"rev-{pid}"
-
-                panel_parts = [
-                    f'<div class="var-panel{active_cls}" id="{pid}">',
-                    f"<h3>V{html.escape(str(no))}. {html.escape(nama)}</h3>",
-                    render_block_md(stimulus),
-                    render_visual(v.get("visual")),
-                    "".join(opsi_plain_html),
-                    f'<button type="button" class="btn-toggle" data-reveal="{reveal_id}" '
-                    'data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">'
-                    "Lihat Jawaban &amp; Bedah Pola</button>",
-                    f'<div class="reveal-box" id="{reveal_id}">',
-                    "".join(opsi_solved_html) if opsi_solved_html else "",
-                    render_block_md(bedah),
-                    (f'<div class="card-soft">{render_block_md(kunci)}</div>' if kunci else ""),
-                    "</div></div>",
+            tc_html = ""
+            if opsi_tebak:
+                opt_btns = [
+                    _format_option_html(
+                        str(op),
+                        "tc-opt",
+                        as_button=True,
+                        attrs=f'data-group="{tc_group_id}" data-oi="{oi}"',
+                    )
+                    for oi, op in enumerate(opsi_tebak)
                 ]
-                panels_html.append("".join(panel_parts))
-
-            if single_row:
-                nav_rows.append(
-                    f'<div class="var-nav-row var-nav-single"><div class="var-pills">{"".join(pills_html)}</div></div>'
+                q_html = f'<div class="tc-question">{render_inline_md(tc_q)}</div>' if tc_q else ""
+                ans_attr = str(ans_idx) if isinstance(ans_idx, int) else "-1"
+                tc_html = (
+                    f'<div class="tc-box" id="{tc_group_id}" data-ans="{ans_attr}">'
+                    '<span class="tc-tag">Tebak Cepat</span>'
+                    f"{q_html}{''.join(opt_btns)}</div>"
                 )
+
+            bedah = str(v.get("bedah_pola_markdown") or "")
+            kunci = str(v.get("kunci_pembeda") or "")
+            reveal_id = f"rev-{pid}"
+            vis_html = render_visual(v.get("visual"))
+            passage_btn = render_passage_drawer(stimulus_bersama) if (pola == "T4" and stimulus_bersama) else ""
+            diff_html = render_diff_cards(v.get("kontras_salah_benar"))
+            trace_html = render_trace_table(v.get("trace_table"))
+            xray_html = render_xray_box(v.get("bukti_teks"))
+            tc_explain_html = (
+                f'<div class="tc-explain"><strong>Penjelasan cepat:</strong> {render_inline_md(tc_pk)}</div>'
+                if tc_pk
+                else ""
+            )
+
+            # Visual-First untuk T2A/T2B/VISUAL_BERAT
+            if pola in {"T2A", "T2B"} or "VISUAL_BERAT" in modifiers:
+                content_block = vis_html + render_block_md(stimulus, trace_mode=(pola == "T2B"))
             else:
-                nav_rows.append(
-                    f'<div class="var-nav-row"><span class="var-nav-label">{html.escape(g_label)}</span>'
-                    f'<div class="var-pills">{"".join(pills_html)}</div></div>'
-                )
+                content_block = render_block_md(stimulus, trace_mode=(pola == "T2B")) + vis_html
 
+            bedah_rendered = render_block_md(bedah, trace_mode=(pola == "T2B"))
+            if pola == "T3":
+                bedah_rendered = f'<div class="step-block">{bedah_rendered}</div>'
+
+            tc_attr = f'data-tc="{tc_group_id}"' if tc_html else ""
+            panels_html.append(
+                f'<div class="var-panel{active_cls}" id="{pid}">'
+                f"<h3>V{html.escape(str(no))}. {html.escape(nama)}</h3>"
+                f"{passage_btn}"
+                f"{content_block}"
+                f"{tc_html}"
+                f'<button type="button" class="btn-toggle" data-reveal="{reveal_id}" {tc_attr} '
+                'data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">'
+                "Lihat Jawaban &amp; Bedah Pola</button>"
+                f'<div class="reveal-box" id="{reveal_id}">'
+                f"{tc_explain_html}{xray_html}{diff_html}{trace_html}{bedah_rendered}"
+                + (f'<div class="card-soft">{render_block_md(kunci)}</div>' if kunci else "")
+                + "</div></div>"
+            )
+
+        legacy_note = (
+            '<div class="legacy-note">Draf pra-revisi: tab variasi diratakan ke 1 deret progresif.</div>'
+            if has_legacy_cat
+            else ""
+        )
         body.append(
             '<div class="card"><h2>Variasi Soal</h2>'
-            f'<div class="var-nav">{"".join(nav_rows)}</div>'
+            f"{legacy_note}"
+            f'<div class="var-nav"><div class="var-pills">{"".join(pills_html)}</div></div>'
             f'{"".join(panels_html)}'
             "</div>"
         )
@@ -1013,50 +1699,63 @@ def render_three_zone_page(data: dict) -> tuple[str, str]:
     if kontras:
         body.append(f'<div class="card"><h2>Ringkasan Kontras Cepat</h2>{render_block_md(str(kontras))}</div>')
 
-    # Zona 3 — Uji Pemahaman (mendukung 5 opsi, 4 opsi P vs Q, dan [] Isian Singkat)
+    # Zona 3 — Uji Pemahaman (6 format soal)
     soal_list = data.get("zona_3_uji_pemahaman") or []
     if isinstance(soal_list, list) and soal_list:
+        badge_map = {
+            "KUANTITAS_PQ": "P vs Q (A–D)",
+            "KECUKUPAN_DATA": "Kecukupan Data",
+            "PERNYATAAN_1234": "Pernyataan (1)–(4)",
+            "ISIAN_SINGKAT": "Isian Singkat",
+            "BENAR_SALAH_TABEL": "Benar / Salah",
+            "PG_5": "PG 5 Opsi",
+        }
         soal_cards = []
-        for s in soal_list:
+        for idx, s in enumerate(soal_list, start=1):
             if not isinstance(s, dict):
                 continue
-            no = s.get("nomor_soal") or (len(soal_cards) + 1)
+            no = s.get("nomor_soal") or idx
             pertanyaan = str(s.get("pertanyaan_markdown") or "")
-            opsi = s.get("opsi_jawaban")
-            if not isinstance(opsi, list):
-                opsi = []
+            opsi = s.get("opsi_jawaban") if isinstance(s.get("opsi_jawaban"), list) else []
+            tipe = normalize_tipe_soal(str(s.get("tipe_soal_utbk") or ""), len(opsi), pertanyaan)
             kunci = str(s.get("kunci_jawaban") or "").strip()
-            kunci_display = kunci if len(opsi) == 0 else kunci.upper()
-            bedah = str(s.get("bedah_cepat_markdown") or "")
+            kunci_display = kunci if tipe == "ISIAN_SINGKAT" else kunci.upper()
+            bedah = DUP_KUNCI_RE.sub("", str(s.get("bedah_cepat_markdown") or "")).strip()
             rev_id = f"rev-soal-{no}"
 
-            tipe_badge = ""
-            if len(opsi) == 0:
-                tipe_badge = '<span class="soal-meta-badge">Isian Singkat</span>'
+            tipe_badge = f'<span class="soal-meta-badge">{html.escape(badge_map.get(tipe, tipe))}</span>'
+            passage_btn = render_passage_drawer(stimulus_bersama) if (pola == "T4" and stimulus_bersama) else ""
+            bs_html = _render_pernyataan_bs(s.get("pernyataan_bs")) if tipe == "BENAR_SALAH_TABEL" else ""
+            has_bs_struct = bool(bs_html)
+            q_html = _render_pq_or_markdown(pertanyaan, tipe if (tipe != "BENAR_SALAH_TABEL" or has_bs_struct) else "PG_5")
+
+            if tipe == "ISIAN_SINGKAT":
+                petunjuk = str(s.get("petunjuk_format_isian") or "Tulis jawaban angka/kata singkat sesuai soal.").strip()
                 opsi_block = (
                     '<div class="short-answer-box">'
                     '<div class="short-answer-label">Jawaban Isian Singkat</div>'
-                    f'<input type="text" class="short-answer-input" placeholder="Tulis jawaban angka/kata singkat..." aria-label="Jawaban isian singkat soal {html.escape(str(no))}" />'
+                    f'<input type="text" class="short-answer-input" placeholder="{html.escape(petunjuk)}" '
+                    f'aria-label="Jawaban isian singkat soal {html.escape(str(no))}" />'
                     "</div>"
                 )
             else:
-                if len(opsi) == 4:
-                    tipe_badge = '<span class="soal-meta-badge">P vs Q (A–D)</span>'
-                opsi_block = "".join(
-                    f'<div class="opsi-item"><div>{render_inline_md(str(o))}</div></div>' for o in opsi
-                )
+                opsi_block = "".join(_format_option_html(str(o)) for o in opsi)
 
+            xray_html = render_xray_box(s.get("bukti_teks"))
             soal_cards.append(
                 '<div class="card">'
                 f"<h3>Soal {html.escape(str(no))}{tipe_badge}</h3>"
+                f"{passage_btn}"
                 f"{render_visual(s.get('visual'))}"
-                f"{render_block_md(pertanyaan)}"
+                f"{q_html}"
+                f"{bs_html}"
                 f"{opsi_block}"
                 f'<button type="button" class="btn-toggle" data-reveal="{rev_id}" '
                 'data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">'
                 "Lihat Kunci &amp; Pembahasan</button>"
                 f'<div class="reveal-box" id="{rev_id}">'
                 f'<p><strong>Kunci Jawaban: {html.escape(kunci_display)}</strong></p>'
+                f"{xray_html}"
                 f"{render_block_md(bedah)}"
                 "</div></div>"
             )
@@ -1084,10 +1783,9 @@ def wrap_html(title: str, body_html: str, source_rel: str, is_index: bool = Fals
     )
     font_ctrl = (
         '<div class="font-ctrl" aria-label="Ukuran teks">'
-        '<button type="button" id="font-dec">A-</button>'
-        '<span class="font-pct" id="font-pct">100%</span>'
-        '<button type="button" id="font-reset">100%</button>'
-        '<button type="button" id="font-inc">A+</button>'
+        '<button type="button" id="font-dec" aria-label="Perkecil teks">A-</button>'
+        '<button type="button" id="font-reset" aria-label="Reset ukuran teks">A</button>'
+        '<button type="button" id="font-inc" aria-label="Perbesar teks">A+</button>'
         "</div>"
     )
     return f"""<!doctype html>
@@ -1115,7 +1813,7 @@ def wrap_html(title: str, body_html: str, source_rel: str, is_index: bool = Fals
 """
 
 
-def build_file(path: Path) -> tuple[str, Path, str, str]:
+def build_file(path: Path, tracker_index: dict[str, dict]) -> tuple[str, Path, str, str]:
     PREVIEW_DIR.mkdir(parents=True, exist_ok=True)
     try:
         source_rel = path.relative_to(REPO_ROOT).as_posix()
@@ -1127,7 +1825,9 @@ def build_file(path: Path) -> tuple[str, Path, str, str]:
     if path.suffix.lower() == ".json":
         data = json.loads(raw)
         if isinstance(data, dict):
-            title, body_html = render_three_zone_page(data)
+            kode_key = str(data.get("kode_subbab") or path.stem).lower()
+            meta = tracker_index.get(kode_key)
+            title, body_html = render_three_zone_page(data, meta)
             sub_raw = str(data.get("kode_subbab") or path.stem).split("-")[0].upper()
             subtes = sub_raw if sub_raw else "LAIN"
         else:
@@ -1140,24 +1840,40 @@ def build_file(path: Path) -> tuple[str, Path, str, str]:
     return title, out_path, source_rel, subtes
 
 
-def build_index(entries: list[tuple[str, Path, str, str]]) -> Path:
+def _extract_html_title(html_path: Path) -> str:
+    try:
+        txt = html_path.read_text(encoding="utf-8")
+    except OSError:
+        return html_path.stem
+    m = re.search(r"<title>(.*?)\s*—\s*Preview UTBK</title>", txt, re.DOTALL)
+    return html.unescape(m.group(1).strip()) if m else html_path.stem
+
+
+def build_index(entries: list[tuple[str, Path, str, str]], tracker_index: dict[str, dict]) -> Path:
     PREVIEW_DIR.mkdir(parents=True, exist_ok=True)
     subtes_order = sorted({e[3] for e in entries})
     chips = ['<button type="button" class="filter-chip active" data-subtes="ALL">Semua</button>']
     for sub in subtes_order:
-        chips.append(f'<button type="button" class="filter-chip" data-subtes="{html.escape(sub)}">{html.escape(sub)}</button>')
+        chips.append(
+            f'<button type="button" class="filter-chip" data-subtes="{html.escape(sub)}">{html.escape(sub)}</button>'
+        )
 
     cards = []
     for title, out_path, source_rel, sub in entries:
+        meta = tracker_index.get(out_path.stem.lower()) or {}
+        pola = str(meta.get("pola") or "")
+        status = str(meta.get("status") or "")
+        pola_part = f" &middot; {html.escape(pola)}" if pola else ""
+        status_part = f" &middot; {html.escape(status)}" if status else ""
         cards.append(
             f'<a class="index-link" data-subtes="{html.escape(sub)}" href="{html.escape(out_path.name)}">'
             f'<div class="index-title">{html.escape(title)}</div>'
-            f'<div class="index-meta">{html.escape(sub)} &middot; {html.escape(source_rel)}</div>'
+            f'<div class="index-meta">{html.escape(sub)}{pola_part}{status_part} &middot; {html.escape(source_rel)}</div>'
             "</a>"
         )
     body = (
         '<div class="card"><h1>Preview Materi UTBK</h1>'
-        f'<p>Total {len(entries)} modul siap pratinjau di layar HP 360px (Dark Mode).</p></div>'
+        f"<p>Total {len(entries)} modul siap pratinjau di layar HP 360px (Dark Mode).</p></div>"
         f'<div class="filter-bar">{"".join(chips)}</div>'
         + "".join(cards)
     )
@@ -1188,7 +1904,7 @@ def collect_files(file_arg: str | None, subtes_arg: str | None, scan_all: bool) 
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Build preview HTML 360px dari content/.")
+    parser = argparse.ArgumentParser(description="Build preview HTML v2 360px dari content/.")
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--file", help="Path file tertentu yang akan dirender.")
     group.add_argument("--subtes", help="Kode subtes di content/ (mis. pu, pk, lbe).")
@@ -1200,19 +1916,17 @@ def main(argv: list[str] | None = None) -> int:
         print("FAIL: Tidak ada file yang ditemukan untuk dirender.")
         return 1
 
+    tracker_index = load_tracker_index()
     entries: list[tuple[str, Path, str, str]] = []
     for path in files:
         if not path.exists():
             print(f"FAIL: File tidak ditemukan: {path}")
             return 1
-        entry = build_file(path)
+        entry = build_file(path, tracker_index)
         entries.append(entry)
         rel_out = entry[1].relative_to(REPO_ROOT).as_posix()
         print(f"BUILT {rel_out} (dari {entry[2]})")
 
-    # Jika build sebagian (--file), tetap perbarui index dengan seluruh html yang ada?
-    # Cukup bangun index dari file yang baru dibuild agar deterministik bila --all,
-    # atau gabungkan dengan seluruh file di preview/ jika --file.
     if args.all:
         index_entries = entries
     else:
@@ -1221,10 +1935,10 @@ def main(argv: list[str] | None = None) -> int:
             if existing.name == "index.html" or existing.name in seen:
                 continue
             sub = existing.stem.split("-")[0].upper()
-            seen[existing.name] = (existing.stem, existing, f"preview/{existing.name}", sub)
+            seen[existing.name] = (_extract_html_title(existing), existing, f"preview/{existing.name}", sub)
         index_entries = sorted(seen.values(), key=lambda e: e[1].name)
 
-    index_path = build_index(index_entries)
+    index_path = build_index(index_entries, tracker_index)
     print(f"BUILT {index_path.relative_to(REPO_ROOT).as_posix()} ({len(index_entries)} file)")
     return 0
 
