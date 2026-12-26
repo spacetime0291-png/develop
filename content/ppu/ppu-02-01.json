@@ -5,8 +5,10 @@
   "judul_subbab": "Afiksasi (Imbuhan) dan Maknanya",
   "klasifikasi_materi": "INTI",
   "indikator_klasifikasi_web": "Inti (Prioritas Utama UTBK)",
+  "pola": "T1B",
+  "modifiers": ["TABEL_LACI"],
   "zona_1_peta_taktis": {
-    "estimasi_menit_baca": 9,
+    "estimasi_menit_baca": 7,
     "frekuensi_utbk": "Sangat Tinggi",
     "exam_hook": {
       "pertanyaan_pemantik": "Perhatikan kalimat berikut: 'Pemukiman kembali warga terdampak banjir di kawasan permukiman baru berjalan lancar.' Mengapa dua kata yang sekilas mirip itu tidak boleh saling ditukar?",
@@ -18,266 +20,191 @@
       "jawaban_benar_index": 1,
       "penjelasan_kilat": "Konfiks peN-an pada 'pemukiman' menurunkan makna proses dari verba transitif 'memukimkan', sedangkan per-an pada 'permukiman' menurunkan makna tempat dari verba intransitif 'bermukim'."
     },
+    "konsep_inti_markdown": "**Afiksasi** membentuk kata baru sekaligus menggeser kelas kata dan makna (EYD V & KBBI VI). Untuk soal kesamaan makna imbuhan, selalu uji **kelas kata dasar** lalu lakukan **substitusi parafrasa langsung** di dalam konteks kalimat.",
     "tabel_garis_besar": {
       "judul": "5 Prinsip Uji Afiksasi Paling Fatal di UTBK",
       "label_kolom": {
-        "kolom_1": "Pola & Contoh Utuh",
+        "kolom_1": "Prinsip Uji",
         "kolom_2": "Cara Uji Cepat",
-        "kolom_3": "Aturan Salah & Contoh Salah"
+        "kolom_3": "Kesalahan Umum"
       },
       "baris": [
         {
-          "kolom_1": "Peluluhan K-T-S-P + Vokal vs Kluster\nmeN- + pesona → memesona; meN- + proses → memproses",
-          "kolom_2": "Cek huruf ke-2 kata dasar: jika vokal maka luluh; jika konsonan (kluster pr-, kr-, tr-, st-) tetap utuh.",
-          "kolom_3": "Meluluhkan kluster atau gagal meluluhkan K-T-S-P tunggal:\nmempesona, mengkonsumsi, memroses (salah)."
+          "nama_pola": "Peluluhan K-T-S-P vs Kluster",
+          "simbol": "meN- + k/p/t/s",
+          "contoh": "pesona → memesona; proses → memproses",
+          "cara_baca": "Cek huruf ke-2 kata dasar: vokal wajib luluh; kluster konsonan (pr-, kr-, tr-, st-) tetap utuh.",
+          "aturan_salah": "Meluluhkan kluster atau gagal meluluhkan K-T-S-P tunggal.",
+          "contoh_salah": "mempesona, mengkonsumsi, memroses"
         },
         {
-          "kolom_1": "meN- + per- + Dasar vs meN- + p- Dasar\nmemperhatikan (per- + hati) vs memengaruhi (pengaruh)",
-          "kolom_2": "Kupas kata dasar aslinya. Huruf p pada awalan per- haram luluh; huruf p asli kata dasar wajib luluh.",
-          "kolom_3": "Menyamakan awalan per- dengan kata dasar berawalan p-:\nmemerhatikan, mempengaruhi, memperkarakan (salah)."
+          "nama_pola": "Awalan per- vs Dasar p-",
+          "simbol": "memper- vs mem-",
+          "contoh": "per- + hati → memperhatikan; pengaruh → memengaruhi",
+          "cara_baca": "Kupas kata dasar asli: huruf p pada awalan per- tidak luluh; p asli kata dasar wajib luluh.",
+          "aturan_salah": "Menyamakan awalan per- dengan kata dasar berawalan p-.",
+          "contoh_salah": "memerhatikan, mempengaruhi, memperkarakan"
         },
         {
-          "kolom_1": "peN-an (Proses) vs per-an (Tempat/Hal)\npemukiman warga (proses) vs permukiman warga (tempat)",
-          "kolom_2": "Lacak verba induknya: berpasangan dengan meN- menghasilkan peN-an; berpasangan dengan ber- menghasilkan per-an.",
-          "kolom_3": "Menukar makna proses dengan tempat/hasil:\n'pemukiman kumuh' untuk menyebut lokasi tempat tinggal (salah)."
+          "nama_pola": "peN-an vs per-an",
+          "simbol": "Proses vs Tempat",
+          "contoh": "pemukiman warga (proses) vs permukiman warga (tempat)",
+          "cara_baca": "Lacak verba induk: pasangan meN- membentuk peN-an; pasangan ber- membentuk per-an.",
+          "aturan_salah": "Menukar makna proses dengan tempat atau hasil.",
+          "contoh_salah": "'pemukiman kumuh' untuk menyebut lokasi"
         },
         {
-          "kolom_1": "Sufiks -kan vs -i pada Verba Transitif\nmenugaskan proyek (-kan) vs menugasi staf (-i)",
-          "kolom_2": "Cek sifat objek langsung: objek berpindah/digerakkan pakai -kan; objek diam sebagai penerima/lokasi pakai -i.",
-          "kolom_3": "Memakai -kan untuk objek penerima yang diam:\n'Kepala divisi menugaskan staf untuk survei' (salah)."
+          "nama_pola": "Sufiks -kan vs -i",
+          "simbol": "Pindah vs Diam",
+          "contoh": "menyerahkan berkas (-kan) vs menyerahi panitia (-i)",
+          "cara_baca": "Cek objek langsung: benda berpindah pakai -kan; penerima/lokasi diam pakai -i.",
+          "aturan_salah": "Memakai -kan untuk objek penerima yang diam.",
+          "contoh_salah": "'menugaskan staf untuk survei'"
         },
         {
-          "kolom_1": "Uji Parafrasa Makna Imbuhan Sama\nkehujanan (terkena) vs kebesaran (terlalu)",
-          "kolom_2": "Ubah kata target menjadi frasa makna dalam kalimat, lalu cocokkan pola frasa yang identik ke setiap opsi.",
-          "kolom_3": "Menyamakan imbuhan hanya dari bentuk luar tanpa cek konteks:\nmenyamakan 'kehujanan' dengan 'kebesaran' (salah)."
+          "nama_pola": "Uji Parafrasa Makna Sama",
+          "simbol": "Substitusi Frasa",
+          "contoh": "kehujanan (terkena) ≠ kebesaran (terlalu)",
+          "cara_baca": "Ganti kata target menjadi frasa makna dalam kalimat, lalu cocokkan pola frasa identik ke opsi.",
+          "aturan_salah": "Menyamakan imbuhan hanya dari bentuk luar tanpa cek konteks.",
+          "contoh_salah": "menyamakan 'kehujanan' dengan 'kebesaran'"
         }
       ]
     },
-    "konsep_inti_markdown": "**Afiksasi** membentuk kata baru sekaligus menggeser kelas kata dan makna sesuai kaidah EYD V dan KBBI VI lewat empat jenis afiks: prefiks (*meN-, ber-, di-, ter-, peN-, pe-, se-*), infiks (*-el-, -em-, -er-, -in-*), sufiks (*-kan, -i, -an*), dan konfiks (*ke-an, per-an, peN-an, ber-an*).\n\nUntuk soal kesamaan makna imbuhan, jangan pernah menghafal kata secara lepas. Selalu uji **kelas kata dasar** lalu lakukan **substitusi parafrasa langsung** di dalam konteks kalimatnya.",
     "radar_jebakan_utbk": [
-      "Kata dasar satu suku kata (cat, las, bom, lap, tes) wajib memakai alomorf menge-/penge- (mengecat, pengeboman), bukan mencat atau pemboman.",
-      "Kata serapan yang sudah terserap penuh tetap tunduk pada kaidah K-T-S-P: meN- + survei → menyurvei dan meN- + konsumsi → mengonsumsi.",
-      "Pengecualian resmi KBBI VI membedakan homonim lewat peluluhan: mengkaji (menelaah) tetap utuh untuk membedakannya dari mengaji (membaca Al-Qur'an)."
+      "Kata dasar satu suku kata (cat, las, bom, lap, tes) wajib memakai alomorf menge-/penge- (mengecat, pengeboman).",
+      "Kata serapan yang terserap penuh tetap tunduk pada K-T-S-P: meN- + survei → menyurvei.",
+      "Pengecualian KBBI VI membedakan homonim lewat peluluhan: mengkaji (menelaah) tetap utuh agar beda dari mengaji."
     ],
     "stimulus_utama_bersama": null,
     "visual": null,
     "detail_materi_lengkap": {
-      "judul_blok": "Katalog Lengkap Kaidah & Spektrum Makna Afiksasi (EYD V & KBBI VI)",
-      "subjudul_ringkas": "Referensi lengkap peluluhan K-T-S-P, alomorf menge-, infiks, spektrum makna imbuhan asli, dan imbuhan serapan.",
+      "judul_blok": "Laci Referensi: Pengecualian & Spektrum Makna Imbuhan",
+      "subjudul_ringkas": "Catatan rujukan cepat saat lupa makna spesifik (tidak mengulang latihan Zona 2).",
       "mode_tampilan": "katalog_kaidah",
       "label_kolom": {
-        "kolom_1": "Kaidah / Makna Spesifik",
-        "kolom_2": "Contoh dalam Kalimat",
-        "kolom_3": "Pembeda & Jebakan UTBK"
+        "kolom_1": "Aturan / Makna",
+        "kolom_2": "Contoh Ringkas",
+        "kolom_3": "Catatan Pembeda"
       },
       "kelompok": [
         {
-          "nama_kelompok": "1. Aturan Bentuk: Peluluhan K-T-S-P, menge-, & Infiks",
-          "ringkasan_kelompok": "Aturan peluluhan konsonan awal, kluster konsonan, awalan per-, kata ekasuku, dan sisipan.",
+          "nama_kelompok": "1. Alomorf Ekasuku, Infiks, & Pengecualian KBBI",
           "buka_default": false,
           "butir": [
             {
-              "judul_poin": "Peluluhan K-T-S-P + Huruf Vokal",
-              "penjelasan_singkat": "Huruf awal k, p, t, s tunggal yang diikuti vokal wajib luluh menjadi ng, m, n, ny di belakang meN- atau peN-.",
-              "contoh_penerapan": "Tim peneliti sedang **menyurvei** pasar sambil **mengonsumsi** data baru yang **memesona** peserta.",
-              "jebakan_atau_catatan": "Bentuk salah yang sering muncul: mensurvei, mengkonsumsi, mempesona, menterjemahkan.",
-              "visual": null
+              "judul_poin": "Alomorf menge- / penge-",
+              "penjelasan_singkat": "Wajib pada kata dasar bersuku satu agar struktur bunyi utuh.",
+              "contoh_penerapan": "Mekanik mengelas rangka sebelum mengetes rem dan mengelap kaca.",
+              "jebakan_atau_catatan": "Hindari menglas, mentes, melap, atau pemboman."
             },
             {
-              "judul_poin": "Gugus Konsonan (Kluster) Tidak Luluh",
-              "penjelasan_singkat": "Kata dasar berawalan dua konsonan (pr-, kr-, tr-, st-, sp-, kl-) mempertahankan konsonan pertamanya.",
-              "contoh_penerapan": "Redaksi **memproses** laporan setelah analis **mengkritik** data dan **menstabilkan** grafik.",
-              "jebakan_atau_catatan": "Bentuk salah: memroses, mengritik, menyetabilkan, meneransfer.",
-              "visual": null
+              "judul_poin": "Awalan Vokal tanpa Sisipan r",
+              "penjelasan_singkat": "Kata berawalan vokal memakai meng- secara langsung.",
+              "contoh_penerapan": "Arsitek mengubah denah agar menghemat cahaya alami.",
+              "jebakan_atau_catatan": "Bentuk 'merubah' keliru karena dasarnya ubah, bukan rubah."
             },
             {
-              "judul_poin": "Awalan per- vs Kata Dasar Berawalan p-",
-              "penjelasan_singkat": "Huruf p pada awalan per- tidak pernah luluh (memper-), sedangkan p asli pada kata dasar wajib luluh.",
-              "contoh_penerapan": "Panitia **memperhatikan** usulan peserta yang dapat **memengaruhi** hasil serta **memerkarakan** kecurangan.",
-              "jebakan_atau_catatan": "Bentuk salah: memerhatikan (asal per- + hati), mempengaruhi (dasar pengaruh), memperkarakan (dasar perkara).",
-              "visual": null
+              "judul_poin": "Pengecualian Homonim & Afiks Leksikal",
+              "penjelasan_singkat": "Konsonan dipertahankan demi pembeda arti atau bentuk baku KBBI.",
+              "contoh_penerapan": "Hakim mengkaji bukti; warga mempunyai akses; siswa mengetahui jadwal.",
+              "jebakan_atau_catatan": "Bedakan mengkaji (menelaah) dari mengaji (membaca Al-Qur'an)."
             },
             {
-              "judul_poin": "Alomorf menge-/penge- untuk Kata Ekasuku",
-              "penjelasan_singkat": "Kata dasar satu suku kata wajib memakai alomorf menge- atau penge- agar struktur bunyi tetap utuh.",
-              "contoh_penerapan": "Teknisi **mengecat** pagar, **mengelas** besi, dan **mengetes** alarm sebelum **pengeboman** tebing tambang.",
-              "jebakan_atau_catatan": "Bentuk salah: mencat, menglas, mentes, melap (seharusnya mengelap), pemboman (seharusnya pengeboman).",
-              "visual": null
-            },
-            {
-              "judul_poin": "Pengecualian Resmi KBBI VI & Awalan Vokal",
-              "penjelasan_singkat": "Kata dasar berawalan vokal memakai meng- tanpa sisipan r; homonim tertentu mempertahankan konsonan demi pembeda makna.",
-              "contoh_penerapan": "Peneliti **mengubah** metode setelah **mengkaji** arsip hukum, sementara warga rutin **mengaji** di surau.",
-              "jebakan_atau_catatan": "Bentuk salah: merubah (berubah menjadi rubah). Catat pengecualian: mengkaji vs mengaji, mempunyai, mengetahui.",
-              "visual": null
-            },
-            {
-              "judul_poin": "Infiks / Sisipan (-el-, -em-, -er-, -in-)",
-              "penjelasan_singkat": "Disisipkan sesudah konsonan pertama kata dasar untuk menyatakan intensitas, alat, atau kesamaan sifat.",
-              "contoh_penerapan": "Jari **telunjuk** mekanik menunjuk **gerigi** mesin yang **gemetar** saat evaluasi **kinerja** yang **sinambung**.",
-              "jebakan_atau_catatan": "Kenali kata dasarnya: tunjuk → telunjuk, gigi → gerigi, getar → gemetar, kerja → kinerja, sambung → sinambung.",
-              "visual": null
+              "judul_poin": "Infiks (-el-, -em-, -er-, -in-)",
+              "penjelasan_singkat": "Sisipan sesudah konsonan awal untuk intensitas, alat, atau sifat.",
+              "contoh_penerapan": "Jari telunjuk menyentuh gerigi halus dengan kinerja sinambung.",
+              "jebakan_atau_catatan": "Dasarnya: tunjuk, gigi, kerja, sambung."
             }
           ]
         },
         {
-          "nama_kelompok": "2. Makna Prefiks meN- serta Sufiks -kan, -i, dan -an",
-          "ringkasan_kelompok": "Ragam makna verba aktif meN-, pembeda objek -kan vs -i, dan makna nomina -an.",
+          "nama_kelompok": "2. Spektrum Makna meN-, -kan, -i, & -an",
           "buka_default": false,
           "butir": [
             {
-              "judul_poin": "meN- Bermakna Melakukan Aksi atau Membuat",
-              "penjelasan_singkat": "Menyatakan tindakan aktif pelaku atau menghasilkan wujud sesuai kata dasarnya.",
-              "contoh_penerapan": "Wartawan **menulis** berita utama, sementara juru masak **menggulai** ikan dan **menyambal** terasi.",
-              "jebakan_atau_catatan": "Bedakan membuat produk (menyambal) dari memakai alat (menggunting).",
-              "visual": null
+              "judul_poin": "meN- (Produk, Arah, Alat, Konsumsi)",
+              "penjelasan_singkat": "Makna bergantung pada kelas dan semantis kata dasar.",
+              "contoh_penerapan": "Menyambal (membuat), menepi (menuju), mencangkul (alat), mengopi (minum).",
+              "jebakan_atau_catatan": "Jangan samakan memakai alat dengan membuat produk."
             },
             {
-              "judul_poin": "meN- Bermakna Menuju Arah atau Menjadi Seperti",
-              "penjelasan_singkat": "Pada nomina arah bermakna bergerak menuju; pada nomina/adjektiva sifat bermakna berubah menjadi seperti.",
-              "contoh_penerapan": "Pesawat **mendarat** saat kapal mulai **melaut**, sedangkan adonan semen cepat **membatu**.",
-              "jebakan_atau_catatan": "Mendarat/menepi (menuju lokasi) berbeda dari membatu (berubah sifat) dan menyupir (bertindak sebagai).",
-              "visual": null
+              "judul_poin": "Sufiks -kan (Kausatif & Benefaktif)",
+              "penjelasan_singkat": "Membuat objek bersifat tertentu atau aksi bagi pihak lain.",
+              "contoh_penerapan": "Panitia membersihkan aula lalu membelikan narasumber tiket.",
+              "jebakan_atau_catatan": "Cek apakah objek langsung mengalami perubahan keadaan/pindah."
             },
             {
-              "judul_poin": "meN- Bermakna Memakai Alat atau Mengonsumsi",
-              "penjelasan_singkat": "Pada nomina instrumen bermakna menggunakan alat; pada bahan pangan bermakna mengonsumsi.",
-              "contoh_penerapan": "Petani **mencangkul** lahan kering sejak pagi, lalu **mengopi** sejenak di gubuk.",
-              "jebakan_atau_catatan": "Jangan menyamakan mencangkul (pakai alat) dengan mengopi (mengonsumsi) atau membatik (membuat).",
-              "visual": null
+              "judul_poin": "Sufiks -i (Repetitif)",
+              "penjelasan_singkat": "Selain lokasi/penerima, menandai tindakan berulang kali.",
+              "contoh_penerapan": "Penonton memukuli pagar kayu sambil melempari panggung.",
+              "jebakan_atau_catatan": "Bandingkan melempar batu (sekali) vs melempari atap (berulang)."
             },
             {
-              "judul_poin": "Sufiks -kan: Objek Bergerak, Kausatif, & Benefaktif",
-              "penjelasan_singkat": "Menandai objek yang berpindah tempat, menyebabkan objek bersifat tertentu, atau aksi untuk orang lain.",
-              "contoh_penerapan": "Atlet **melemparkan** lembing, petugas **membersihkan** aula, dan kakak **membelikan** adik kamus.",
-              "jebakan_atau_catatan": "Jebakan: memakai -kan untuk penerima diam (menugaskan siswa → salah; seharusnya menugasi siswa).",
-              "visual": null
-            },
-            {
-              "judul_poin": "Sufiks -i: Objek Diam (Sasaran/Lokasi) & Repetitif",
-              "penjelasan_singkat": "Menuntut objek diam sebagai lokasi/penerima, atau menyatakan tindakan yang dilakukan berulang kali.",
-              "contoh_penerapan": "Kepala sekolah **menugasi** guru piket setelah warga **melempari** papan iklan berkali-kali.",
-              "jebakan_atau_catatan": "Kontras: memberikan buku (buku pindah) vs memberi siswa (siswa penerima diam).",
-              "visual": null
-            },
-            {
-              "judul_poin": "Sufiks -an: Hasil, Alat, Tempat, & Kumpulan/Satuan",
-              "penjelasan_singkat": "Membentuk nomina bermakna produk hasil, alat, lokasi mangkal, kumpulan jumlah, atau satuan berkala.",
-              "contoh_penerapan": "**Lukisan** itu ditaruh dekat **timbangan** di **pangkalan** ojek sambil dibaca **ribuan** pelanggan **harian**.",
-              "jebakan_atau_catatan": "Uji cepat: lukisan (hasil dilukis), timbangan (alat menimbang), pangkalan (tempat), ribuan (kumpulan), harian (tiap hari).",
-              "visual": null
+              "judul_poin": "Sufiks -an (Nomina)",
+              "penjelasan_singkat": "Hasil, alat, tempat mangkal, kumpulan, atau satuan berkala.",
+              "contoh_penerapan": "Lukisan (hasil), timbangan (alat), pangkalan (tempat), harian (berkala).",
+              "jebakan_atau_catatan": "Selalu uji dengan parafrasa: 'hasil di-X' vs 'alat me-X'."
             }
           ]
         },
         {
-          "nama_kelompok": "3. Makna Prefiks ber- dan ter-",
-          "ringkasan_kelompok": "Variasi makna ber- (milik, pakai, hasil, kerja, resiprokal) dan ter- (superlatif, tak sengaja, potensial, keadaan).",
+          "nama_kelompok": "3. Spektrum Makna ber-, ter-, & ke-an",
           "buka_default": false,
           "butir": [
             {
-              "judul_poin": "ber- Bermakna Memiliki vs Memakai/Mengendarai",
-              "penjelasan_singkat": "Menyatakan kepemilikan atribut/bagian tubuh, atau mengenakan pakaian dan mengendarai kendaraan.",
-              "contoh_penerapan": "Pemimpin yang **berwawasan** luas itu datang **berbaju** batik dan **bersepeda** ke balai kota.",
-              "jebakan_atau_catatan": "Berwawasan/berkaki empat (memiliki) berbeda dari berbaju/berkacamata (memakai) dan bersepeda (mengendarai).",
-              "visual": null
+              "judul_poin": "ber- (Milik, Pakai, Hasil, Resiprokal)",
+              "penjelasan_singkat": "Membedakan kepemilikan, mengenakan atribut, hasil, dan aksi saling.",
+              "contoh_penerapan": "Bertelur (menghasilkan), berkebun (bekerja), bersalaman (saling).",
+              "jebakan_atau_catatan": "Resiprokal selalu melibatkan dua pihak."
             },
             {
-              "judul_poin": "ber- Bermakna Menghasilkan, Bekerja, & Saling (Resiprokal)",
-              "penjelasan_singkat": "Menyatakan mengeluarkan produk, berprofesi/berkegiatan, atau melakukan aksi timbal balik.",
-              "contoh_penerapan": "Ayam kampung **bertelur** di kandang peternak yang **berkebun** sambil **berjabat** tangan dengan pembeli.",
-              "jebakan_atau_catatan": "Cek pelaku: resiprokal (bertinju, berpelukan, bersalaman) selalu melibatkan dua pihak yang saling beraksi.",
-              "visual": null
+              "judul_poin": "ter- (Superlatif vs Tak Sengaja)",
+              "penjelasan_singkat": "Adjektiva memberi makna paling; verba aksi memberi makna tak sengaja.",
+              "contoh_penerapan": "Pelari tercepat (paling) sempat terinjak (tak sengaja) di tikungan.",
+              "jebakan_atau_catatan": "Cek kelas kata dasar sebelum memilih padanan."
             },
             {
-              "judul_poin": "ter- Bermakna Paling (Superlatif) vs Tidak Sengaja",
-              "penjelasan_singkat": "Pada adjektiva bermakna paling; pada verba aksi bermakna pasif yang terjadi tanpa kesengajaan.",
-              "contoh_penerapan": "Pelari **tercepat** itu mendadak **terjatuh** karena kakinya **terinjak** di tikungan akhir.",
-              "jebakan_atau_catatan": "Cek kelas kata dasar: ter- + adjektiva (tertinggi) = paling; ter- + verba (terbawa) = tidak sengaja.",
-              "visual": null
+              "judul_poin": "ter- (Potensial vs Keadaan)",
+              "penjelasan_singkat": "Kesanggupan dilakukan (sering negatif) atau kondisi sudah jadi.",
+              "contoh_penerapan": "Peti tak terangkat (dapat diangkat); gerbang terkunci (sudah dikunci).",
+              "jebakan_atau_catatan": "Potensial dapat diganti frasa 'dapat di-'."
             },
             {
-              "judul_poin": "ter- Bermakna Dapat Di- (Potensial) vs Keadaan Sudah",
-              "penjelasan_singkat": "Menyatakan kesanggupan (sering dengan tidak/tak) atau kondisi hasil yang sudah berlangsung.",
-              "contoh_penerapan": "Peti seberat itu tidak **terangkat** sendiri, padahal pintu gudang masih **terkunci** rapat.",
-              "jebakan_atau_catatan": "Bedakan potensial (terbaca = dapat dibaca) dari keadaan (terbuka = dalam keadaan sudah dibuka).",
-              "visual": null
+              "judul_poin": "ke-an (Hal, Wilayah, Menyerupai)",
+              "penjelasan_singkat": "Nomina abstrak, tempat/kantor, atau adjektiva warna/sifat mirip.",
+              "contoh_penerapan": "Keadilan (hal), kedutaan (tempat), kemerahan (agak merah).",
+              "jebakan_atau_catatan": "Cek kelas kata akhir: nomina vs adjektiva."
             }
           ]
         },
         {
-          "nama_kelompok": "4. Spektrum Makna Konfiks peN-an, per-an, dan ke-an",
-          "ringkasan_kelompok": "Pembeda makna proses, hasil, tempat, hal/keadaan, terlalu, terkena, dan menyerupai.",
+          "nama_kelompok": "4. Padanan Imbuhan Serapan",
           "buka_default": false,
           "butir": [
             {
-              "judul_poin": "peN-an: Proses/Cara (dari meN-) vs Tempat",
-              "penjelasan_singkat": "Umumnya menyatakan proses atau cara melakukan verba transitif meN-; sebagian kecil menyatakan tempat proses.",
-              "contoh_penerapan": "**Pendaftaran** peserta dibuka sejak pagi di gedung **pengadilan** dekat **pemandian** air panas.",
-              "jebakan_atau_catatan": "Pendaftaran (proses mendaftarkan) berbeda dari pemandian/penginapan (tempat).",
-              "visual": null
+              "judul_poin": "-wan / -wati / -man (Pelaku/Ahli)",
+              "penjelasan_singkat": "Semakna dengan prefiks peN- atau sufiks -is tertentu.",
+              "contoh_penerapan": "Ilmuwan, dermawan, dan sastrawati menghadiri seminar bahasa.",
+              "jebakan_atau_catatan": "Hati-hati: 'ekonomis' adalah adjektiva, bukan pelaku ('ekonom')."
             },
             {
-              "judul_poin": "per-an: 5 Makna (Usaha, Hal, Hasil, Tempat, Bidang)",
-              "penjelasan_singkat": "Berpasangan dengan verba ber- atau nomina untuk menyatakan usaha, hal/keadaan, hasil, kawasan, atau bidang.",
-              "contoh_penerapan": "**Perjuangan** warga menyelesaikan **permasalahan** di kawasan **perkebunan** didukung sektor **perbankan**.",
-              "jebakan_atau_catatan": "Lima makna berbeda: perjuangan (usaha), permasalahan (hal), perolehan (hasil), perkebunan (tempat), perbankan (bidang).",
-              "visual": null
+              "judul_poin": "-isme (Paham/Aliran) vs -isasi (Proses)",
+              "penjelasan_singkat": "-isme = ideologi/paham; -isasi = proses menerapkan (setara peN-an).",
+              "contoh_penerapan": "Pluralisme menjaga harmoni; standardisasi mutu menaikkan ekspor.",
+              "jebakan_atau_catatan": "Hindari bentukan tidak baku seperti 'lelenisasi'."
             },
             {
-              "judul_poin": "ke-an: Terkena/Menderita vs Terlalu",
-              "penjelasan_singkat": "Dengan nomina peristiwa bermakna terkena/tertimpa; dengan adjektiva ukuran bermakna terlalu.",
-              "contoh_penerapan": "Kurir itu **kehujanan** di jalan, sedangkan seragam barunya terasa **kebesaran** dan **kepanjangan**.",
-              "jebakan_atau_catatan": "Uji parafrasa: kehujanan = terkena hujan; kebesaran = terlalu besar (jangan tertukar dengan 'kebesaran hati' = hal besar).",
-              "visual": null
+              "judul_poin": "pra- / pasca- (Waktu)",
+              "penjelasan_singkat": "Bentuk terikat bermakna sebelum dan sesudah, ditulis serangkai.",
+              "contoh_penerapan": "Evaluasi prabayar dan pascapanen dicatat dalam laporan.",
+              "jebakan_atau_catatan": "Pakai tanda hubung hanya jika diikuti huruf kapital (non-ASEAN)."
             },
             {
-              "judul_poin": "ke-an: Hal/Keadaan, Tempat/Wilayah, & Menyerupai",
-              "penjelasan_singkat": "Membentuk nomina abstrak (hal/sifat), nomina wilayah kekuasaan/kantor, atau adjektiva bermakna agak/menyerupai.",
-              "contoh_penerapan": "Demi **keadilan**, utusan **kedutaan** meninjau area berpasir yang tampak **kemerahan** saat senja.",
-              "jebakan_atau_catatan": "Cek kelas kata hasil: keadilan & kedutaan adalah nomina, sedangkan kemerahan & kebarat-baratan adalah adjektiva.",
-              "visual": null
-            }
-          ]
-        },
-        {
-          "nama_kelompok": "5. Katalog Imbuhan Serapan (-wan, -isme, pra-, non-, -isasi)",
-          "ringkasan_kelompok": "Imbuhan serapan yang sering muncul di UTBK beserta padanan maknanya.",
-          "buka_default": false,
-          "butir": [
-            {
-              "judul_poin": "-wan / -wati / -man (Orang yang Ahli/Memiliki)",
-              "penjelasan_singkat": "Menyatakan pelaku, ahli di bidang tertentu, atau orang yang memiliki sifat/benda kata dasarnya.",
-              "contoh_penerapan": "Para **ilmuwan** dan **budayawan** berdiskusi bersama **dermawan** lokal tentang pelestarian arsip.",
-              "jebakan_atau_catatan": "Semakna dengan prefiks peN-/pe- (pelaku/ahli) atau sufiks serapan -is (jurnalis, ekonomis ≠ pelaku, hati-hati: ekonom = pelaku).",
-              "visual": null
-            },
-            {
-              "judul_poin": "-isme (Paham, Aliran, atau Sistem)",
-              "penjelasan_singkat": "Membentuk nomina yang menyatakan ajaran, ideologi, paham, atau kecenderungan sikap.",
-              "contoh_penerapan": "Semangat **nasionalisme** dan **pluralisme** mencegah tumbuh suburnya **egoisme** di ruang publik.",
-              "jebakan_atau_catatan": "Jangan tertukar dengan -isasi: nasionalisme (paham kebangsaan) vs nasionalisasi (proses menjadikan milik negara).",
-              "visual": null
-            },
-            {
-              "judul_poin": "-isasi (Proses Menjadikan atau Menerapkan)",
-              "penjelasan_singkat": "Menyatakan proses pengubahan atau penerapan sistem tertentu; semakna dengan konfiks peN-an.",
-              "contoh_penerapan": "**Digitalisasi** arsip dan **modernisasi** alat ukur mempercepat **normalisasi** layanan publik.",
-              "jebakan_atau_catatan": "Hindari penggunaan tidak baku seperti 'lelenisasi' atau 'turinisasi'; pakai untuk istilah serapan yang baku di KBBI.",
-              "visual": null
-            },
-            {
-              "judul_poin": "pra- (Sebelum) dan pasca- (Sesudah)",
-              "penjelasan_singkat": "Bentuk terikat penanda urutan waktu yang wajib ditulis serangkai dengan kata dasar berikutnya.",
-              "contoh_penerapan": "Tahap **prabayar** dan **prasejarah** dibahas terpisah dari evaluasi **pascabencana** dan **pascapanen**.",
-              "jebakan_atau_catatan": "Bentuk terikat ditulis serangkai (prabayar, pascapanen), kecuali bertemu kata berkapital (non-ASEAN).",
-              "visual": null
-            },
-            {
-              "judul_poin": "non- dan a-/an-/in- (Bukan atau Tidak)",
-              "penjelasan_singkat": "Menyatakan negasi, ketiadaan, atau di luar kategori kata dasarnya.",
-              "contoh_penerapan": "Peserta dari jalur **nonformal** dan sektor **nonmigas** mengkritik perilaku **amoral** di lapangan.",
-              "jebakan_atau_catatan": "Semakna dengan bentuk terikat nir- (nirlaba = tidak mencari laba) atau tuna- (tunawisma = tidak memiliki rumah).",
-              "visual": null
+              "judul_poin": "non- / nir- / a- (Negasi)",
+              "penjelasan_singkat": "Menyatakan bukan, tanpa, atau ketiadaan sifat kata dasar.",
+              "contoh_penerapan": "Lembaga nirlaba, jalur nonmigas, dan sikap amoral.",
+              "jebakan_atau_catatan": "Tulis serangkai dengan kata dasar biasa."
             }
           ]
         }
@@ -287,7 +214,7 @@
   "zona_2_variasi_inti": [
     {
       "nomor_variasi": 1,
-      "nama_variasi": "Peluluhan K-T-S-P, Kluster Konsonan, dan Alomorf menge-",
+      "nama_variasi": "Peluluhan K-T-S-P, Kluster, dan Ekasuku",
       "kategori_variasi": "Variasi",
       "stimulus_mini": "Perhatikan tiga pasangan bentuk kata berikut:\n(1) mempesona vs memesona\n(2) memroses vs memproses\n(3) mencat vs mengecat",
       "tebak_cepat": {
@@ -300,13 +227,33 @@
         "jawaban_benar_index": 2,
         "penjelasan_kilat": "Konsumsi (k + vokal) luluh menjadi mengonsumsi, proses (kluster pr-) tetap memproses, dan cat (satu suku kata) memakai menge- menjadi mengecat."
       },
-      "bedah_pola_markdown": "Cek peluluhan selalu bergantung pada **dua unsur**: jumlah suku kata dan huruf kedua kata dasar.\n\n* **Salah → Benar (K-T-S-P + vokal):** *Tim peneliti mensurvei dan mengkonsumsi data.* → *Tim peneliti **menyurvei** dan **mengonsumsi** data.* (ubah satu unsur: konsonan tunggal + vokal wajib luluh).\n* **Salah → Benar (Kluster konsonan):** *Redaksi memroses naskah sambil mengritik data.* → *Redaksi **memproses** naskah sambil **mengkritik** data.* (ubah satu unsur: gugus *pr-* dan *kr-* tidak luluh).\n* **Salah → Benar (Awalan per- vs dasar p-):** *Warga memerhatikan aturan yang mempengaruhi harga.* → *Warga **memperhatikan** aturan yang **memengaruhi** harga.* (*per- + hati* tidak luluh; *pengaruh* luluh).\n* **Salah → Benar (Kata ekasuku):** *Petugas mencat dinding dan melap kaca.* → *Petugas **mengecat** dinding dan **mengelap** kaca.*",
-      "kunci_pembeda": "Cek dulu apakah kata dasarnya satu suku kata (pakai menge-), berawalan per- (tidak luluh), berkluster (tidak luluh), atau K-T-S-P + vokal (wajib luluh).",
+      "kontras_salah_benar": [
+        {
+          "label": "K-T-S-P + vokal",
+          "salah": "Tim peneliti mensurvei dan mengkonsumsi data.",
+          "benar": "Tim peneliti menyurvei dan mengonsumsi data.",
+          "ubah_apa": "Luluhkan s→ny dan k→ng karena huruf kedua adalah vokal."
+        },
+        {
+          "label": "Kluster konsonan",
+          "salah": "Redaksi memroses naskah sambil mengritik grafik.",
+          "benar": "Redaksi memproses naskah sambil mengkritik grafik.",
+          "ubah_apa": "Pertahankan pr- dan kr- karena diawali gugus konsonan."
+        },
+        {
+          "label": "Awalan per- vs dasar p-",
+          "salah": "Warga memerhatikan aturan yang mempengaruhi harga.",
+          "benar": "Warga memperhatikan aturan yang memengaruhi harga.",
+          "ubah_apa": "per- + hati tetap utuh; p pada dasar pengaruh wajib luluh."
+        }
+      ],
+      "bedah_pola_markdown": "Cek peluluhan selalu bergantung pada **dua unsur**: jumlah suku kata dan huruf kedua kata dasar.\n\n* Untuk kata satu suku kata seperti *cat* atau *lap*, langsung pakai alomorf `menge-` (`mengecat`, `mengelap`).\n* Untuk kata dua suku kata atau lebih, cek apakah huruf awalnya bagian dari awalan `per-` atau diikuti gugus konsonan; jika ya, jangan diluluhkan.",
+      "kunci_pembeda": "Urutan cek 4 detik: satu suku kata (menge-) → awalan per- (utuh) → kluster (utuh) → K-T-S-P + vokal (luluh).",
       "visual": null
     },
     {
       "nomor_variasi": 2,
-      "nama_variasi": "Ketepatan Bentukan Aktif-Pasif dan Sufiks -kan vs -i",
+      "nama_variasi": "Aktif-Pasif dan Sufiks -kan vs -i",
       "kategori_variasi": "Variasi",
       "stimulus_mini": "Bandingkan dua kalimat:\n(A) Kepala proyek menugaskan teknisi senior untuk memeriksa panel surya.\n(B) Kepala proyek menugasi teknisi senior untuk memeriksa panel surya.",
       "tebak_cepat": {
@@ -317,29 +264,69 @@
           "Petugas perpustakaan meminjamkan mahasiswa kartu akses khusus."
         ],
         "jawaban_benar_index": 0,
-        "penjelasan_kilat": "Objek langsung 'pemenang lomba' adalah penerima yang diam, sehingga wajib memakai sufiks -i (menganugerahi). Jika memakai -kan, objek langsungnya harus benda yang berpindah (menganugerahkan piagam kepada pemenang)."
+        "penjelasan_kilat": "Objek langsung 'pemenang lomba' adalah penerima diam, sehingga wajib memakai -i (menganugerahi). Jika memakai -kan, objek langsungnya harus benda yang berpindah (menganugerahkan piagam kepada pemenang)."
       },
-      "bedah_pola_markdown": "Kesalahan paling sering pada kalimat aktif-pasif UTBK adalah **tertukarnya posisi objek** akibat salah pilih sufiks `-kan` dan `-i`.\n\n* **Salah → Benar (Objek penerima diam):** *Manajer menugaskan staf baru untuk audit.* → *Manajer **menugasi** staf baru untuk audit.* (ubah sufiks `-kan` menjadi `-i` karena objek *staf baru* adalah penerima yang diam).\n* **Salah → Benar (Objek benda berpindah):** *Kurir menyerahi paket penting kepada resepsionis.* → *Kurir **menyerahkan** paket penting kepada resepsionis.* (ubah `-i` menjadi `-kan` karena objek *paket penting* berpindah tempat).\n* **Salah → Benar (Pasif dari -i vs -kan):** *Mahasiswa itu ditugaskan oleh dosen untuk wawancara.* → *Mahasiswa itu **ditugasi** oleh dosen untuk wawancara.* (ubah ke aktif: *dosen menugasi mahasiswa*, bukan *menugaskan mahasiswa*).",
-      "kunci_pembeda": "Tanyakan ke objek langsung tepat sesudah predikat: jika objeknya berpindah/diberikan pakai -kan; jika objeknya penerima atau tempat yang diam pakai -i.",
+      "kontras_salah_benar": [
+        {
+          "label": "Objek penerima diam",
+          "salah": "Manajer menugaskan staf baru untuk audit.",
+          "benar": "Manajer menugasi staf baru untuk audit.",
+          "ubah_apa": "Ganti -kan ke -i karena 'staf baru' adalah penerima diam."
+        },
+        {
+          "label": "Objek benda berpindah",
+          "salah": "Kurir menyerahi paket penting kepada resepsionis.",
+          "benar": "Kurir menyerahkan paket penting kepada resepsionis.",
+          "ubah_apa": "Ganti -i ke -kan karena 'paket penting' berpindah tempat."
+        },
+        {
+          "label": "Bentuk pasif",
+          "salah": "Mahasiswa itu ditugaskan dosen untuk wawancara.",
+          "benar": "Mahasiswa itu ditugasi dosen untuk wawancara.",
+          "ubah_apa": "Ubah dulu ke aktif: dosen menugasi mahasiswa."
+        }
+      ],
+      "bedah_pola_markdown": "Kesalahan tersering pada kalimat aktif-pasif UTBK adalah tertukarnya posisi objek akibat salah pilih `-kan` dan `-i`. Selalu uji kata tepat sesudah predikat: jika bisa diangkat/dipindahkan pakai `-kan`, jika diam sebagai penerima atau tempat pakai `-i`.",
+      "kunci_pembeda": "Tanyakan sifat objek langsung: benda pindah = -kan; penerima/lokasi diam = -i.",
       "visual": null
     },
     {
       "nomor_variasi": 3,
       "nama_variasi": "Perubahan Kelas Kata Akibat Pengimbuhan",
       "kategori_variasi": "Variasi",
-      "stimulus_mini": "Amati pergeseran kelas kata dari dasar adjektiva 'adil':\nadil (adjektiva) → keadilan (nomina) → mengadili (verba) → peradilan (nomina).",
+      "stimulus_mini": "Amati pergeseran kelas kata dari adjektiva 'adil':\nadil (adjektiva) → keadilan (nomina) → mengadili (verba) → peradilan (nomina).",
       "tebak_cepat": {
-        "pertanyaan": "Kalimat manakah yang menggunakan kata berimbuhan dengan kelas kata TIDAK tepat untuk fungsi sintaksisnya?",
+        "pertanyaan": "Kalimat manakah yang memakai kata berimbuhan dengan kelas kata TIDAK tepat untuk slot sintaksisnya?",
         "opsi": [
           "Keberhasilan tim riset memicu peningkatan dana hibah nasional.",
           "Kebijakan baru itu sangat efektifitas dalam menekan biaya logistik.",
           "Penerapan sistem daring mempercepat pelayanan administrasi warga."
         ],
         "jawaban_benar_index": 1,
-        "penjelasan_kilat": "Posisi sesudah kata 'sangat' menuntut adjektiva (efektif), bukan nomina berimbuhan serapan -itas (efektivitas; ejaan 'efektifitas' pun tidak baku)."
+        "penjelasan_kilat": "Kata sesudah 'sangat' menuntut adjektiva (efektif), bukan nomina berimbuhan -itas (efektivitas; ejaan 'efektifitas' juga tidak baku)."
       },
-      "bedah_pola_markdown": "Afiksasi mengubah kelas kata sekaligus **posisi sintaksis** yang sah di dalam kalimat (Subjek/Objek umumnya nomina, Predikat aksi umumnya verba, penjelas sifat umumnya adjektiva).\n\n* **Salah → Benar (Nomina di slot predikat adjektiva):** *Metode pemilahan sampah itu sangat efektivitas.* → *Metode pemilahan sampah itu sangat **efektif**.* (ubah nomina berimbuhan menjadi adjektiva agar sah mengikuti *sangat*).\n* **Salah → Benar (Verba di slot subjek tanpa nominalisasi):** *Menerapkan aturan baru membutuhkan pengawasan rutin.* → ***Penerapan** aturan baru membutuhkan pengawasan rutin.* (ubah verba aktif `meN-kan` menjadi nomina `peN-an` untuk mengisi subjek formal yang paralel).\n* **Salah → Benar (Ketidaksejajaran kelas kata dalam rincian):** *Program ini berfokus pada pelatihan, pendampingan, dan mengevaluasi petani.* → *Program ini berfokus pada pelatihan, pendampingan, dan **evaluasi** petani.* (seragamkan semua rincian menjadi nomina).",
-      "kunci_pembeda": "Cocokkan kelas kata hasil imbuhan dengan slot kalimatnya: subjek/objek dan rincian pascapreposisi menuntut nomina (peN-an/ke-an/-an), sedangkan penjelas 'sangat/lebih' menuntut adjektiva.",
+      "kontras_salah_benar": [
+        {
+          "label": "Slot adjektiva",
+          "salah": "Metode pemilahan sampah itu sangat efektivitas.",
+          "benar": "Metode pemilahan sampah itu sangat efektif.",
+          "ubah_apa": "Ubah nomina ke adjektiva agar sah mengikuti 'sangat'."
+        },
+        {
+          "label": "Slot subjek formal",
+          "salah": "Menerapkan aturan baru membutuhkan pengawasan rutin.",
+          "benar": "Penerapan aturan baru membutuhkan pengawasan rutin.",
+          "ubah_apa": "Nominalisasi verba meN-kan menjadi peN-an."
+        },
+        {
+          "label": "Kesejajaran rincian",
+          "salah": "Fokus program: pelatihan, pendampingan, dan mengevaluasi.",
+          "benar": "Fokus program: pelatihan, pendampingan, dan evaluasi.",
+          "ubah_apa": "Seragamkan seluruh rincian menjadi nomina."
+        }
+      ],
+      "bedah_pola_markdown": "Afiksasi mengubah kelas kata sekaligus slot kalimat yang sah: subjek/objek dan rincian pascapreposisi menuntut **nomina**, predikat aksi menuntut **verba**, sedangkan penjelas *sangat/lebih* menuntut **adjektiva**.",
+      "kunci_pembeda": "Cocokkan kelas kata hasil imbuhan dengan slot kalimatnya sebelum menilai kerapian gaya.",
       "visual": null
     },
     {
@@ -348,17 +335,37 @@
       "kategori_variasi": "Variasi",
       "stimulus_mini": "Bandingkan dua kalimat berkonfiks ke-an:\n(1) Pedagang kaki lima itu kehujanan saat membereskan lapak.\n(2) Pakaian dinas yang dipesan panitia ternyata kebesaran.",
       "tebak_cepat": {
-        "pertanyaan": "Kata berkonfiks ke-an manakah yang memiliki makna imbuhan SAMA dengan kata 'kedinginan' pada kalimat 'Pendaki itu kedinginan di puncak'?",
+        "pertanyaan": "Kata berkonfiks ke-an manakah yang bermakna SAMA dengan 'kedinginan' pada 'Pendaki itu kedinginan di puncak'?",
         "opsi": [
           "Kerajaan maritim itu menguasai jalur perdagangan selama dua abad.",
           "Kejujuran saksi menjadi penentu utama putusan hakim.",
           "Warga pesisir sempat kelaparan sebelum bantuan pangan tiba."
         ],
         "jawaban_benar_index": 2,
-        "penjelasan_kilat": "Baik 'kedinginan' maupun 'kelaparan' bermakna merasakan/menderita keadaan kata dasarnya. 'Kerajaan' bermakna wilayah/tempat, sedangkan 'kejujuran' bermakna hal/sifat."
+        "penjelasan_kilat": "Baik 'kedinginan' maupun 'kelaparan' bermakna menderita/terkena keadaan kata dasarnya. 'Kerajaan' = wilayah; 'kejujuran' = hal/sifat."
       },
-      "bedah_pola_markdown": "Bentuk imbuhan yang sama persis bisa membawa **makna yang berlawanan** jika kata dasar dan konteks kalimatnya berbeda.\n\n* **Salah → Benar (Uji konfiks ke-an):** Menganggap *kehujanan* semakna dengan *kebesaran* (salah) → Memisahkan lewat parafrasa: *kehujanan* = **terkena** hujan (semakna dengan *kemalaman*), sedangkan *kebesaran* = **terlalu** besar (semakna dengan *kesempitan*).\n* **Salah → Benar (Uji konfiks per-an):** Menganggap *perkebunan* semakna dengan *perjuangan* (salah) → Memisahkan lewat parafrasa: *perkebunan* = **tempat/kawasan** kebun (semakna dengan *permukiman*), sedangkan *perjuangan* = **usaha/perbuatan** berjuang.\n* **Salah → Benar (Uji prefiks ber-):** Menganggap *bersepatu* semakna dengan *berkaki* (salah) → Memisahkan lewat parafrasa: *bersepatu* = **memakai** sepatu (semakna dengan *berkacamata*), sedangkan *berkaki empat* = **memiliki** kaki empat (semakna dengan *berwawasan luas*).",
-      "kunci_pembeda": "Ganti kata berimbuhan dengan frasa parafrasa singkat (terkena X, terlalu X, tempat X, proses me-X); opsi benar wajib pas saat disubstitusi dengan pola frasa yang persis sama.",
+      "kontras_salah_benar": [
+        {
+          "label": "Konfiks ke-an",
+          "salah": "Menyamakan kehujanan dengan kebesaran.",
+          "benar": "kehujanan (terkena) ≠ kebesaran (terlalu besar).",
+          "ubah_apa": "Uji parafrasa frasa sebelum memilih padanan."
+        },
+        {
+          "label": "Konfiks per-an",
+          "salah": "Menyamakan perkebunan dengan perjuangan.",
+          "benar": "perkebunan (tempat) ≠ perjuangan (usaha).",
+          "ubah_apa": "Pisahkan makna lokasi dari makna tindakan."
+        },
+        {
+          "label": "Prefiks ber-",
+          "salah": "Menyamakan bersepatu dengan berkaki empat.",
+          "benar": "bersepatu (memakai) ≠ berkaki empat (memiliki).",
+          "ubah_apa": "Uji apakah kata dasar dikenakan atau dimiliki."
+        }
+      ],
+      "bedah_pola_markdown": "Bentuk imbuhan yang identik bisa membawa **makna berlawanan** tergantung kata dasar dan konteksnya. Selalu lakukan substitusi frasa singkat (`terkena X`, `terlalu X`, `tempat X`, `proses me-X`) ke seluruh opsi.",
+      "kunci_pembeda": "Opsi benar wajib tetap alami ketika diganti dengan pola frasa parafrasa yang persis sama.",
       "visual": null
     },
     {
@@ -367,25 +374,45 @@
       "kategori_variasi": "Variasi",
       "stimulus_mini": "Perhatikan pasangan kata berimbuhan serapan:\n(1) modernisasi (proses menjadikan modern)\n(2) modernisme (paham/aliran modern)",
       "tebak_cepat": {
-        "pertanyaan": "Imbuhan serapan pada kata 'swadaya' dalam kalimat 'Jembatan itu dibangun secara swadaya oleh warga' semakna dengan imbuhan pada kata...",
+        "pertanyaan": "Imbuhan serapan pada 'swadaya' dalam 'Jembatan itu dibangun secara swadaya' semakna dengan imbuhan pada kata...",
         "opsi": [
-          "swasembada pada kalimat 'Daerah itu mencapai swasembada beras.'",
-          "pascasarjana pada kalimat 'Ia melanjutkan studi pascasarjana.'",
-          "prasejarah pada kalimat 'Museum memamerkan artefak prasejarah.'"
+          "swasembada pada 'Daerah itu mencapai swasembada beras.'",
+          "pascasarjana pada 'Ia melanjutkan studi pascasarjana.'",
+          "prasejarah pada 'Museum memamerkan artefak prasejarah.'"
         ],
         "jawaban_benar_index": 0,
         "penjelasan_kilat": "Bentuk terikat swa- pada 'swadaya' dan 'swasembada' sama-sama bermakna 'sendiri'. Sementara pasca- bermakna 'sesudah' dan pra- bermakna 'sebelum'."
       },
-      "bedah_pola_markdown": "Soal UTBK sering menjebak dengan dua kata serapan berakar sama tetapi **berbeda akhiran** (seperti `-isme` vs `-isasi` atau `-wan` vs `-wi`).\n\n* **Salah → Benar (-isasi vs -isme):** *Pemerintah mendorong nasionalisme aset tambang strategis.* → *Pemerintah mendorong **nasionalisasi** aset tambang strategis.* (ubah `-isme` [paham] menjadi `-isasi` [proses menjadikan milik negara]).\n* **Salah → Benar (Penulisan bentuk terikat):** *Panitia menggelar uji coba pra musim dan kegiatan non formal.* → *Panitia menggelar uji coba **pramusim** dan kegiatan **nonformal**.* (bentuk terikat `pra-`, `pasca-`, `non-`, `swa-` ditulis serangkai dengan kata dasar biasa).\n* **Salah → Benar (Padanan makna serapan vs asli):** Menganggap *birokratisasi* semakna dengan *birokrat* (salah) → *birokratisasi* (`-isasi` = proses) semakna dengan *pengelolaan* (`peN-an` = proses), sedangkan *birokrat* = pelaku (semakna dengan `-wan`).",
-      "kunci_pembeda": "Petakan fungsi semantis imbuhan serapan ke padanan aslinya: -isasi = peN-an (proses), -wan = peN- (pelaku/ahli), -isme = paham, pra-/pasca- = sebelum/sesudah, non-/nir- = bukan/tanpa.",
+      "kontras_salah_benar": [
+        {
+          "label": "-isasi vs -isme",
+          "salah": "Pemerintah mendorong nasionalisme aset tambang.",
+          "benar": "Pemerintah mendorong nasionalisasi aset tambang.",
+          "ubah_apa": "Ganti -isme (paham) menjadi -isasi (proses)."
+        },
+        {
+          "label": "Serangkai bentuk terikat",
+          "salah": "Panitia menggelar uji coba pra musim dan non formal.",
+          "benar": "Panitia menggelar uji coba pramusim dan nonformal.",
+          "ubah_apa": "Tulis serangkai bentuk terikat dengan kata biasa."
+        },
+        {
+          "label": "Padanan serapan vs asli",
+          "salah": "Menyamakan birokratisasi dengan birokrat.",
+          "benar": "birokratisasi (proses = peN-an) ≠ birokrat (pelaku = -wan).",
+          "ubah_apa": "Petakan ke padanan imbuhan asli sebelum mencocokkan."
+        }
+      ],
+      "bedah_pola_markdown": "Soal UTBK sering menjebak dua kata serapan berakar sama tetapi berbeda akhiran. Petakan langsung ke padanan aslinya agar tidak tertukar fungsi semantisnya.",
+      "kunci_pembeda": "-isasi = peN-an (proses), -wan = peN- (pelaku), -isme = paham, swa- = sendiri, pra-/pasca- = sebelum/sesudah.",
       "visual": null
     }
   ],
-  "ringkasan_kontras_cepat_markdown": "1. **Proses (`peN-an`) vs Tempat/Hal (`per-an`):** *pemukiman* (proses memukimkan warga) ≠ *permukiman* (kawasan tempat bermukim); *pengolahan* (proses mengolah) ≠ *perolehan* (hasil memperoleh).\n2. **Objek Bergerak (`-kan`) vs Objek Diam (`-i`):** *menugaskan pekerjaan kepada staf* (pekerjaan dipindahkan) ≠ *menugasi staf pekerjaan baru* (staf adalah penerima diam).\n3. **Kata Dasar `p-` (`meN-` luluh) vs Awalan `per-` (`memper-` utuh):** *memengaruhi* (dasar *pengaruh*) dan *memerkarakan* (dasar *perkara*) luluh, sedangkan *memperhatikan* (awalan *per-* + *hati*) dan *memproses* (kluster *pr-*) tetap utuh.",
+  "ringkasan_kontras_cepat_markdown": "1. **Proses (`peN-an`) vs Tempat/Hal (`per-an`):** *pemukiman* (proses memukimkan) ≠ *permukiman* (kawasan tempat bermukim); *pengolahan* (proses) ≠ *perolehan* (hasil).\n2. **Objek Bergerak (`-kan`) vs Objek Diam (`-i`):** *menugaskan pekerjaan kepada staf* (benda pindah) ≠ *menugasi staf pekerjaan* (penerima diam).\n3. **Dasar `p-` (`meN-` luluh) vs Awalan `per-` (`memper-` utuh):** *memengaruhi* dan *memerkarakan* luluh, sedangkan *memperhatikan* dan *memproses* tetap utuh.",
   "zona_3_uji_pemahaman": [
     {
       "nomor_soal": 1,
-      "menguji_variasi_ke": 4,
+      "menguji_variasi_ke": [4],
       "tipe_soal_utbk": "PG_5",
       "pertanyaan_markdown": "Perhatikan kalimat berikut!\n\n> Akibat kebocoran atap gudang semalam, sebagian arsip lama milik Damar rusak karena **kehujanan**.\n\nKata berimbuhan `ke-an` yang memiliki makna **sama** dengan kata bercetak tebal pada kalimat tersebut terdapat pada kalimat ...",
       "opsi_jawaban": [
@@ -396,12 +423,12 @@
         "E. Langit di ufuk barat terlihat kemerahan menjelang kapal feri bersandar di dermaga."
       ],
       "kunci_jawaban": "C",
-      "bedah_cepat_markdown": "**Kunci: C.**\n\nPada kalimat soal, kata dasar *hujan* adalah nomina peristiwa; konfiks `ke-an` pada **kehujanan** bermakna **terkena/tertimpa** hujan. Pola parafrasa yang identik terdapat pada **kemalaman** di opsi C (**terkena/tertimpa** malam saat masih di perjalanan).\n\n**Bedah 4 pengecoh:**\n* **Opsi A salah:** *kebesaran* (dasar adjektiva *besar*) bermakna **terlalu** besar, bukan terkena.\n* **Opsi B salah:** *kedutaan* bermakna **tempat/kantor** duta, bukan terkena.\n* **Opsi D salah:** *kebijakan* (dan *kepadatan*) bermakna **hal/keadaan/sifat**, bukan peristiwa yang menimpa.\n* **Opsi E salah:** *kemerahan* bermakna **agak/menyerupai** merah (adjektiva warna), bukan terkena.",
+      "bedah_cepat_markdown": "Pada kalimat soal, *hujan* adalah nomina peristiwa; konfiks `ke-an` pada **kehujanan** bermakna **terkena/tertimpa** hujan. Pola parafrasa identik terdapat pada **kemalaman** di opsi C (**terkena/tertimpa** malam saat masih di perjalanan).\n\n**Bedah 4 pengecoh:**\n* **Opsi A salah:** *kebesaran* (dasar adjektiva *besar*) bermakna **terlalu** besar, bukan terkena.\n* **Opsi B salah:** *kedutaan* bermakna **tempat/kantor** duta, bukan terkena.\n* **Opsi D salah:** *kebijakan* (dan *kepadatan*) bermakna **hal/keadaan/sifat**, bukan peristiwa menimpa.\n* **Opsi E salah:** *kemerahan* bermakna **agak/menyerupai** merah (adjektiva warna), bukan terkena.",
       "visual": null
     },
     {
       "nomor_soal": 2,
-      "menguji_variasi_ke": 2,
+      "menguji_variasi_ke": [2],
       "tipe_soal_utbk": "PG_5",
       "pertanyaan_markdown": "Sebagai koordinator logistik, Laras sedang menyunting laporan operasional sebelum diserahkan kepada pimpinan. Kalimat manakah yang seluruh bentukan kata berimbuhannya **baku dan tepat** sesuai kaidah afiksasi serta konteks kalimat?",
       "opsi_jawaban": [
@@ -412,12 +439,12 @@
         "E. Laras memproses izin pengiriman sambil menugasi relawan muda untuk memperhatikan segel peti."
       ],
       "kunci_jawaban": "E",
-      "bedah_cepat_markdown": "**Kunci: E.**\n\nSeluruh kata berimbuhan di opsi E tepat: **memproses** mempertahankan kluster *pr-*, **menugasi** tepat karena objek langsungnya penerima diam (*relawan muda*), dan **memperhatikan** mempertahankan awalan *per-* (*per- + hati*).\n\n**Bedah 4 pengecoh:**\n* **Opsi A salah:** *memroses* meluluhkan gugus konsonan *pr-*; bentuk bakunya adalah *memproses*.\n* **Opsi B salah:** *menugaskan relawan* keliru memakai sufiks `-kan` untuk objek penerima yang diam; seharusnya *menugasi relawan* (atau *menugaskan pemeriksaan kepada relawan*).\n* **Opsi C salah:** *memerhatikan* keliru meluluhkan huruf *p* pada awalan *per-*; bentuk bakunya adalah *memperhatikan*.\n* **Opsi D salah:** *mengkonsumsi* gagal meluluhkan konsonan *k* tunggal yang diikuti vokal *o*; bentuk bakunya adalah *mengonsumsi*.",
+      "bedah_cepat_markdown": "Seluruh kata berimbuhan di opsi E tepat: **memproses** mempertahankan kluster *pr-*, **menugasi** tepat karena objek langsungnya penerima diam (*relawan muda*), dan **memperhatikan** mempertahankan awalan *per-* (*per- + hati*).\n\n**Bedah 4 pengecoh:**\n* **Opsi A salah:** *memroses* meluluhkan gugus konsonan *pr-*; bentuk bakunya adalah *memproses*.\n* **Opsi B salah:** *menugaskan relawan* keliru memakai `-kan` untuk objek penerima diam; seharusnya *menugasi relawan*.\n* **Opsi C salah:** *memerhatikan* keliru meluluhkan huruf *p* pada awalan *per-*; bentuk bakunya adalah *memperhatikan*.\n* **Opsi D salah:** *mengkonsumsi* gagal meluluhkan *k* tunggal yang diikuti vokal *o*; bentuk bakunya adalah *mengonsumsi*.",
       "visual": null
     },
     {
       "nomor_soal": 3,
-      "menguji_variasi_ke": 5,
+      "menguji_variasi_ke": [5],
       "tipe_soal_utbk": "PG_5",
       "pertanyaan_markdown": "Bacalah kalimat berikut!\n\n> Dalam forum ekonomi daerah, Hendra menegaskan bahwa **digitalisasi** layanan koperasi perlu diimbangi pelatihan operator lapangan.\n\nKata berimbuhan serapan yang memiliki makna imbuhan **sama** dengan kata bercetak tebal di atas terdapat pada kalimat ...",
       "opsi_jawaban": [
@@ -428,7 +455,7 @@
         "E. Pengurus koperasi menonaktifkan akun anggota yang sudah tidak tercatat lagi selama tiga tahun."
       ],
       "kunci_jawaban": "B",
-      "bedah_cepat_markdown": "**Kunci: B.**\n\nAkhiran serapan `-isasi` pada **digitalisasi** bermakna **proses menjadikan/menerapkan** (proses menerapkan sistem digital). Makna yang persis sama terdapat pada **normalisasi** di opsi B (proses menjadikan alur sungai kembali normal).\n\n**Bedah 4 pengecoh:**\n* **Opsi A salah:** akhiran `-isme` pada *sosialisme* bermakna **paham/aliran/sistem ideologi**, bukan proses menjadikan.\n* **Opsi C salah:** akhiran `-wan` pada *budayawan* bermakna **orang yang ahli/berkecimpung** di bidang budaya (pelaku).\n* **Opsi D salah:** bentuk terikat `pra-` pada *prasangka* bermakna **sebelum** (sangkaan sebelum ada bukti), bukan proses.\n* **Opsi E salah:** bentuk terikat `non-` pada *menonaktifkan* (dari *nonaktif*) bermakna **tidak/bukan**, sementara makna proses aksinya berasal dari konfiks `meN-kan`, bukan dari imbuhan serapannya.",
+      "bedah_cepat_markdown": "Akhiran serapan `-isasi` pada **digitalisasi** bermakna **proses menjadikan/menerapkan**. Makna persis sama terdapat pada **normalisasi** di opsi B (proses menjadikan alur sungai kembali normal).\n\n**Bedah 4 pengecoh:**\n* **Opsi A salah:** `-isme` pada *sosialisme* bermakna **paham/ideologi**, bukan proses menjadikan.\n* **Opsi C salah:** `-wan` pada *budayawan* bermakna **orang yang ahli** di bidang budaya (pelaku).\n* **Opsi D salah:** `pra-` pada *prasangka* bermakna **sebelum** (sangkaan sebelum ada bukti).\n* **Opsi E salah:** `non-` pada *menonaktifkan* bermakna **tidak/bukan**; makna proses aksinya berasal dari konfiks `meN-kan`.",
       "visual": null
     }
   ]

@@ -1,10 +1,12 @@
 {
   "kode_subbab": "pk-05-02",
-  "subtes": "Subtes 4: Pengetahuan Kuantitatif (PK)",
+  "subtes": "PK",
   "bab": "Bab 5: Geometri dan Pengukuran",
   "judul_subbab": "Bangun Datar (Luas, Keliling, Kesebangunan)",
   "klasifikasi_materi": "INTI",
   "indikator_klasifikasi_web": "Inti (Prioritas Utama UTBK)",
+  "pola": "T2A",
+  "modifiers": ["VISUAL_BERAT"],
   "zona_1_peta_taktis": {
     "estimasi_menit_baca": 8,
     "frekuensi_utbk": "Sangat Tinggi",
@@ -15,292 +17,196 @@
         "Tidak, luas menjadi 9 kali lipat"
       ],
       "jawaban_benar_index": 1,
-      "penjelasan_kilat": "Keliling memang ikut naik $3$ kali lipat sesuai faktor skala ($k = 3$). Namun, luas selalu naik mengikuti kuadrat skalanya ($k^2 = 3^2 = 9$). Banyak peserta UTBK terpeleset karena menyamakan rasio keliling dengan rasio luas."
+      "penjelasan_kilat": "Keliling memang naik $3$ kali ($k = 3$), tetapi luas selalu berubah mengikuti kuadrat faktor skala ($k^2 = 3^2 = 9$)."
     },
-    "konsep_inti_markdown": "**Geometri bangun datar di PK UTBK** tidak menguji hafalan rumus panjang, melainkan kejelian melihat rasio, simetri, dan cara memecah bentuk.\n\n* **Arsiran & Simetri:** Gunakan pola $L_{\\text{arsir}} = L_{\\text{total}} - L_{\\text{kosong}}$, atau geser bagian simetris agar membentuk bangun sederhana.\n* **Segitiga Tinggi Sama:** Jika puncaknya sama dan alasnya segaris, rasio luas sama persis dengan rasio alas ($\\frac{L_1}{L_2} = \\frac{a_1}{a_2}$).\n* **Kesebangunan & Skala:** Jika panjang sisi berubah $k$ kali, maka keliling berubah $k$ kali dan luas berubah $k^2$ kali.\n* **Pythagoras Wajib Hafal:** Kuasai tripel dasar $(3,4,5)$, $(5,12,13)$, $(7,24,25)$, dan $(8,15,17)$ beserta kelipatannya.",
+    "konsep_inti_markdown": "Geometri PK menguji kejelian melihat rasio, simetri, dan pemecahan bangun tanpa kalkulator. Mulai dari sketsa data yang diketahui, tulis **1 baris = 1 langkah hitung**, dan selalu cek syarat berlakunya rumus cepat.",
+    "tabel_garis_besar": {
+      "judul": "5 Kartu Pemicu & Rumus Kunci Bangun Datar",
+      "label_kolom": {
+        "kolom_1": "Kasus & Rumus",
+        "kolom_2": "Langkah Ringkas",
+        "kolom_3": "Syarat / Kasus Tepi"
+      },
+      "baris": [
+        {
+          "nama_pola": "Arsiran & Irisan Juring",
+          "simbol": "L = Total - Kosong",
+          "contoh": "Daun di persegi sisi s dari dua ¼ lingkaran berjari-jari s.",
+          "cara_baca": "Jumlahkan 2 juring lalu kurangi 1 persegi: $L = \\frac{1}{2}\\pi s^2 - s^2$.",
+          "aturan_salah": "Mengira irisan cukup dihitung satu juring saja.",
+          "contoh_salah": "Lupa mengurangi luas persegi pembatas."
+        },
+        {
+          "nama_pola": "Segitiga Tinggi Sama",
+          "simbol": "L1/L2 = a1/a2",
+          "contoh": "Titik D membagi alas BC dengan $BD:DC = 2:3$.",
+          "cara_baca": "Kalikan pecahan porsi alas langsung terhadap luas segitiga induk.",
+          "aturan_salah": "Menguadratkan rasio alas padahal bukan sebangun.",
+          "contoh_salah": "Memakai $4:9$ untuk puncak sama & alas segaris."
+        },
+        {
+          "nama_pola": "Kesebangunan & Skala",
+          "simbol": "L'/L = k²",
+          "contoh": "Garis $DE \\parallel BC$ pada $\\triangle ABC$ membentuk $\\triangle ADE \\sim \\triangle ABC$.",
+          "cara_baca": "Bandingkan sisi kecil dengan sisi utuh ($AD/AB$), lalu kuadratkan untuk rasio luas.",
+          "aturan_salah": "Membandingkan potongan $AD$ dengan $DB$ bukan $AB$.",
+          "contoh_salah": "Mengira $DE/BC = AD/DB$."
+        },
+        {
+          "nama_pola": "Air Mancur Siku-Siku",
+          "simbol": "AB² = BD · BC",
+          "contoh": "Siku-siku di A dengan garis tinggi $AD \\perp BC$.",
+          "cara_baca": "Cari sisi miring pakai tripel $(3, 4, 5)$, $(5, 12, 13)$, lalu pecah agar mudah dicoret.",
+          "aturan_salah": "Dipakai pada segitiga yang tidak siku-siku di puncak.",
+          "contoh_salah": "Memakai $AB^2 = BD \\cdot DC$."
+        },
+        {
+          "nama_pola": "Diagonal & Teorema Pitot",
+          "simbol": "L = ½ d1 d2",
+          "contoh": "Belah ketupat atau trapesium yang menyinggung lingkaran dalam.",
+          "cara_baca": "Diagonal tegak lurus pakai $\\frac{1}{2}d_1 d_2$; segi empat singgung dalam berlaku $a+c = b+d$.",
+          "aturan_salah": "Menganggap dua diagonal layang-layang terbagi dua sama panjang.",
+          "contoh_salah": "Memakai sisi miring sebagai tinggi trapesium."
+        }
+      ]
+    },
     "radar_jebakan_utbk": [
-      "Langsung memakai rasio sisi ($k$) sebagai rasio luas ($k^2$) saat membandingkan dua bangun sebangun.",
-      "Mengira dua segitiga bertinggi sama pasti sebangun, padahal tinggi sama hanya menjamin perbandingan luasnya sesuai rasio alas."
+      "Menyamakan rasio keliling ($k$) dengan rasio luas ($k^2$) pada dua bangun sebangun.",
+      "Mengira dua segitiga bertinggi sama otomatis sebangun.",
+      "Pada perubahan panjang $+a\\%$ dan lebar $-b\\%$, perubahan luas bukan $a - b$, melainkan kalikan faktor $(1 + a/100)(1 - b/100)$."
     ],
     "stimulus_utama_bersama": null,
     "visual": {
       "tipe": "svg",
-      "kode": "<svg viewBox='0 0 420 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><text x='210' y='28' fill='#E2E8F0' font-family='sans-serif' font-size='14' font-weight='bold' text-anchor='middle'>SKALA GEOMETRI: RASIO SISI vs LUAS</text><rect x='45' y='88' width='40' height='40' fill='#38BDF8' fill-opacity='0.22' stroke='#38BDF8' stroke-width='2'/><text x='65' y='146' fill='#E2E8F0' font-family='sans-serif' font-size='12' text-anchor='middle'>s = 1</text><text x='65' y='165' fill='#34D399' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>L = 1</text><path d='M 115 108 L 160 108' stroke='#FBBF24' stroke-width='2' stroke-dasharray='4 3'/><polygon points='160,104 168,108 160,112' fill='#FBBF24'/><text x='141' y='98' fill='#FBBF24' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>k = 3</text><rect x='200' y='48' width='120' height='120' fill='#38BDF8' fill-opacity='0.18' stroke='#38BDF8' stroke-width='2'/><line x1='240' y1='48' x2='240' y2='168' stroke='#94A3B8' stroke-width='1' stroke-dasharray='3 3'/><line x1='280' y1='48' x2='280' y2='168' stroke='#94A3B8' stroke-width='1' stroke-dasharray='3 3'/><line x1='200' y1='88' x2='320' y2='88' stroke='#94A3B8' stroke-width='1' stroke-dasharray='3 3'/><line x1='200' y1='128' x2='320' y2='128' stroke='#94A3B8' stroke-width='1' stroke-dasharray='3 3'/><text x='260' y='186' fill='#E2E8F0' font-family='sans-serif' font-size='12' text-anchor='middle'>s' = 3 (Keliling = 3x)</text><text x='260' y='205' fill='#34D399' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>L' = k² = 3² = 9 satuan</text><rect x='338' y='65' width='62' height='86' rx='6' fill='#1E293B' stroke='#334155' stroke-width='1'/><text x='369' y='84' fill='#FBBF24' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>TRIPEL</text><text x='369' y='101' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>3, 4, 5</text><text x='369' y='116' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>5, 12, 13</text><text x='369' y='131' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>7, 24, 25</text><text x='369' y='146' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>8, 15, 17</text></svg>",
-      "caption": "Perbandingan skala panjang sisi k=3 terhadap luas k²=9 beserta daftar tripel Pythagoras kunci"
+      "kode": "<svg viewBox='0 0 360 190' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='190' fill='#0B1120' stroke='#1E293B' rx='10'/><text x='180' y='24' fill='#F8FAFC' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'>SKALA GEOMETRI: SISI (k) vs LUAS (k²)</text><rect x='28' y='78' width='36' height='36' fill='#38BDF8' fill-opacity='0.24' stroke='#38BDF8' stroke-width='2'/><text x='46' y='132' fill='#E2E8F0' font-family='sans-serif' font-size='12' text-anchor='middle'>s = 1</text><text x='46' y='149' fill='#4ADE80' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>L = 1</text><line x1='74' y1='96' x2='116' y2='96' stroke='#FBBF24' stroke-width='2' stroke-dasharray='4 3'/><polygon points='116,92 125,96 116,100' fill='#FBBF24'/><text x='98' y='87' fill='#FBBF24' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>k = 3</text><rect x='134' y='44' width='108' height='108' fill='#38BDF8' fill-opacity='0.18' stroke='#38BDF8' stroke-width='2'/><line x1='170' y1='44' x2='170' y2='152' stroke='#94A3B8' stroke-width='1' stroke-dasharray='3 3'/><line x1='206' y1='44' x2='206' y2='152' stroke='#94A3B8' stroke-width='1' stroke-dasharray='3 3'/><line x1='134' y1='80' x2='242' y2='80' stroke='#94A3B8' stroke-width='1' stroke-dasharray='3 3'/><line x1='134' y1='116' x2='242' y2='116' stroke='#94A3B8' stroke-width='1' stroke-dasharray='3 3'/><text x='188' y='172' fill='#4ADE80' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>s' = 3 → L' = 9</text><rect x='258' y='52' width='84' height='100' rx='8' fill='#111827' stroke='#334155'/><text x='300' y='71' fill='#FBBF24' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>TRIPEL</text><text x='300' y='90' fill='#E2E8F0' font-family='sans-serif' font-size='12' text-anchor='middle'>3, 4, 5</text><text x='300' y='108' fill='#E2E8F0' font-family='sans-serif' font-size='12' text-anchor='middle'>5, 12, 13</text><text x='300' y='126' fill='#E2E8F0' font-family='sans-serif' font-size='12' text-anchor='middle'>7, 24, 25</text><text x='300' y='144' fill='#E2E8F0' font-family='sans-serif' font-size='12' text-anchor='middle'>8, 15, 17</text></svg>",
+      "caption": "Perbandingan skala panjang sisi k = 3 terhadap luas k² = 9 beserta empat tripel Pythagoras kunci."
     },
-    "detail_materi_lengkap": {
-      "judul_blok": "Katalog Rumus, Sifat, dan Rasio Bangun Datar UTBK",
-      "subjudul_ringkas": "Rangkuman taktis sifat geometri, kesebangunan, segitiga, segi empat, dan arsiran lingkaran untuk menaklukkan soal PK tanpa kalkulator.",
-      "mode_tampilan": "katalog_rumus_sifat",
-      "label_kolom": {
-        "kolom_1": "Sifat / Rumus & Syarat",
-        "kolom_2": "Contoh Hitung Mini",
-        "kolom_3": "Jebakan / Trik Cepat"
-      },
-      "kelompok": [
-        {
-          "nama_kelompok": "Kesebangunan, Rasio Luas, dan Skala Dimensi",
-          "ringkasan_kelompok": "Aturan perbandingan panjang, kesebangunan segitiga, dan efek perubahan ukuran terhadap luas.",
-          "buka_default": true,
-          "butir": [
-            {
-              "judul_poin": "Perbandingan Luas Segitiga Bertinggi Sama",
-              "penjelasan_singkat": "Dua segitiga yang berbagi titik puncak dan alasnya segaris pasti bertinggi sama. Jadi, rasio luasnya ikut rasio alas: $\\frac{L_1}{L_2} = \\frac{a_1}{a_2}$.",
-              "contoh_penerapan": "Titik $D$ membagi alas $BC$ dengan $BD:DC = 2:3$. Jika $L_{\\triangle ABC} = 50$, maka **$L_{\\triangle ABD} = \\frac{2}{5} \\times 50 = 20$**.",
-              "jebakan_atau_catatan": "Jangan kuadratkan rasio alasnya. Pengkuadratan hanya berlaku untuk dua bangun sebangun, bukan segitiga bertinggi sama.",
-              "visual": {
-                "tipe": "svg",
-                "kode": "<svg viewBox='0 0 240 135' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='8'/><polygon points='100,24 40,104 100,104' fill='#38BDF8' fill-opacity='0.18'/><polygon points='100,24 100,104 190,104' fill='#34D399' fill-opacity='0.18'/><polygon points='100,24 40,104 190,104' fill='none' stroke='#E2E8F0' stroke-width='1.8'/><line x1='100' y1='24' x2='100' y2='104' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='4 3'/><text x='100' y='17' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>A</text><text x='30' y='112' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='end'>B</text><text x='100' y='119' fill='#FBBF24' font-family='sans-serif' font-size='11' text-anchor='middle'>D</text><text x='200' y='112' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='start'>C</text><text x='70' y='118' fill='#38BDF8' font-family='sans-serif' font-size='11' text-anchor='middle'>2</text><text x='145' y='118' fill='#34D399' font-family='sans-serif' font-size='11' text-anchor='middle'>3</text></svg>",
-                "caption": "Perbandingan luas segitiga bertinggi sama pada rasio alas 2:3"
-              }
-            },
-            {
-              "judul_poin": "Kesebangunan Segitiga dengan Garis Sejajar",
-              "penjelasan_singkat": "Garis $DE \\parallel BC$ di dalam $\\triangle ABC$ membuat $\\triangle ADE \\sim \\triangle ABC$. Rasionya: $\\frac{AD}{AB} = \\frac{AE}{AC} = \\frac{DE}{BC}$.",
-              "contoh_penerapan": "Jika $AD = 4$, $DB = 2$, dan $BC = 9$, gunakan sisi utuh $AB = 6$. Dari $\\frac{4}{6} = \\frac{DE}{9}$, didapat **$DE = 6$**.",
-              "jebakan_atau_catatan": "Jebakan klasik: memakai $\\frac{AD}{DB} = \\frac{DE}{BC}$. Ingat, sisi sejajar wajib dibandingkan dengan sisi miring utuh ($AB$), bukan potongannya.",
-              "visual": {
-                "tipe": "svg",
-                "kode": "<svg viewBox='0 0 240 135' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='8'/><polygon points='120,22 76,78 164,78' fill='#38BDF8' fill-opacity='0.18'/><polygon points='120,22 54,106 186,106' fill='none' stroke='#E2E8F0' stroke-width='1.8'/><line x1='76' y1='78' x2='164' y2='78' stroke='#38BDF8' stroke-width='2'/><text x='120' y='16' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>A</text><text x='44' y='112' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='end'>B</text><text x='196' y='112' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='start'>C</text><text x='66' y='79' fill='#38BDF8' font-family='sans-serif' font-size='11' text-anchor='end'>D</text><text x='174' y='79' fill='#38BDF8' font-family='sans-serif' font-size='11' text-anchor='start'>E</text><text x='89' y='48' fill='#FBBF24' font-family='sans-serif' font-size='11' text-anchor='end'>4</text><text x='57' y='93' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>2</text><text x='120' y='121' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>BC = 9</text></svg>",
-                "caption": "Kesebangunan segitiga ADE dan ABC dengan garis sejajar DE dan BC"
-              }
-            },
-            {
-              "judul_poin": "Kesebangunan Segitiga Siku-Siku (Dalil Pancuran)",
-              "penjelasan_singkat": "Pada $\\triangle ABC$ siku-siku di $A$ dengan garis tinggi $AD \\perp BC$, berlaku $AB^2 = BD \\cdot BC$ dan $AD^2 = BD \\cdot DC$.",
-              "contoh_penerapan": "Sisi miring terbagi menjadi $BD = 4$ dan $DC = 9$. Tinggi $AD = \\sqrt{4 \\times 9} = \\mathbf{6}$.",
-              "jebakan_atau_catatan": "Cek dua syarat wajib sebelum pakai rumus ini: sudut puncaknya harus $90^\\circ$ dan garis tinggi harus tegak lurus sisi miring.",
-              "visual": {
-                "tipe": "svg",
-                "kode": "<svg viewBox='0 0 240 135' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='8'/><polygon points='96,34 44,102 196,102' fill='#38BDF8' fill-opacity='0.14' stroke='#E2E8F0' stroke-width='1.8'/><line x1='96' y1='34' x2='96' y2='102' stroke='#34D399' stroke-width='2'/><polyline points='89,43 96,49 103,42' fill='none' stroke='#FBBF24' stroke-width='1.5'/><polyline points='96,94 104,94 104,102' fill='none' stroke='#FBBF24' stroke-width='1.5'/><text x='96' y='25' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>A</text><text x='35' y='108' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='end'>B</text><text x='96' y='118' fill='#34D399' font-family='sans-serif' font-size='11' text-anchor='middle'>D</text><text x='205' y='108' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='start'>C</text><text x='70' y='116' fill='#FBBF24' font-family='sans-serif' font-size='11' text-anchor='middle'>4</text><text x='146' y='116' fill='#FBBF24' font-family='sans-serif' font-size='11' text-anchor='middle'>9</text></svg>",
-                "caption": "Segitiga siku-siku ABC dengan garis tinggi AD membagi sisi miring BC"
-              }
-            },
-            {
-              "judul_poin": "Efek Skala Dimensi terhadap Keliling dan Luas",
-              "penjelasan_singkat": "Saat semua sisi bangun datar diubah sebesar faktor $k$, keliling berubah $k$ kali sedangkan luas berubah $k^2$ kali.",
-              "contoh_penerapan": "Panjang dan lebar persegi panjang naik $20\\%$ ($k = 1,2$). Luas barunya menjadi $(1,2)^2 = \\mathbf{1,44}$ kali semula (naik **$44\\%$**).",
-              "jebakan_atau_catatan": "Hati-hati jika hanya satu sisi yang berubah (misal panjang saja). Luasnya cukup dikali $k$, bukan $k^2$.",
-              "visual": {
-                "tipe": "svg",
-                "kode": "<svg viewBox='0 0 240 135' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='8'/><rect x='30' y='48' width='50' height='36' fill='#94A3B8' fill-opacity='0.18' stroke='#94A3B8' stroke-width='1.8'/><rect x='132' y='41' width='60' height='43.2' fill='#38BDF8' fill-opacity='0.2' stroke='#38BDF8' stroke-width='1.8'/><line x1='92' y1='66' x2='116' y2='66' stroke='#FBBF24' stroke-width='1.8'/><polygon points='122,66 114,62 114,70' fill='#FBBF24'/><text x='106' y='57' fill='#FBBF24' font-family='sans-serif' font-size='11' text-anchor='middle'>k=1,2</text><text x='55' y='102' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>L = 1</text><text x='162' y='102' fill='#34D399' font-family='sans-serif' font-size='11' text-anchor='middle'>L' = 1,44</text></svg>",
-                "caption": "Perubahan luas persegi panjang saat panjang dan lebar diperbesar dengan faktor 1,2"
-              }
-            }
-          ]
-        },
-        {
-          "nama_kelompok": "Dalil Pythagoras, Sudut Istimewa, dan Garis Segitiga",
-          "ringkasan_kelompok": "Hubungan sisi segitiga siku-siku serta jalan pintas mencari garis tinggi dan garis berat.",
-          "buka_default": false,
-          "butir": [
-            {
-              "judul_poin": "Tripel Pythagoras dan Kelipatannya",
-              "penjelasan_singkat": "Pada segitiga siku-siku berlaku $a^2 + b^2 = c^2$. Setiap kelipatan dari tripel dasar otomatis juga membentuk segitiga siku-siku.",
-              "contoh_penerapan": "Sisi tegak $15$ dan $36$ adalah $3 \\times (5, 12)$. Tanpa hitung kuadrat, sisi miringnya pasti **$3 \\times 13 = 39$**.",
-              "jebakan_atau_catatan": "Selalu cek letak sudut siku-siku. Pasangan $(3, 4)$ tidak menghasilkan $5$ jika angka $4$ justru menjadi sisi miringnya.",
-              "visual": {
-                "tipe": "svg",
-                "kode": "<svg viewBox='0 0 240 135' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='8'/><polygon points='65,30 65,105 175,105' fill='#38BDF8' fill-opacity='0.18' stroke='#38BDF8' stroke-width='2' stroke-linejoin='round'/><polyline points='65,93 77,93 77,105' fill='none' stroke='#FBBF24' stroke-width='1.5'/><text x='57' y='71' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='end'>15 (5k)</text><text x='120' y='121' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>36 (12k)</text><text x='126' y='62' fill='#34D399' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='start'>39 (13k)</text></svg>",
-                "caption": "Segitiga siku-siku kelipatan tripel Pythagoras 3 x (5, 12, 13) = (15, 36, 39)"
-              }
-            },
-            {
-              "judul_poin": "Rasio Sisi Segitiga Siku-Siku Sudut Istimewa",
-              "penjelasan_singkat": "Rasio sisi segitiga $30^\\circ$-$60^\\circ$-$90^\\circ$ adalah $1 : \\sqrt{3} : 2$, sedangkan $45^\\circ$-$45^\\circ$-$90^\\circ$ adalah $1 : 1 : \\sqrt{2}$.",
-              "contoh_penerapan": "Diagonal persegi adalah $10\\text{ cm}$. Karena rasio sisi dan diagonal $1 : \\sqrt{2}$, panjang sisinya **$\\frac{10}{\\sqrt{2}} = 5\\sqrt{2}\\text{ cm}$**.",
-              "jebakan_atau_catatan": "Patokan anti-tertukar: sisi terpendek ($1$) selalu menghadap $30^\\circ$, dan sisi terpanjang ($2$) selalu menghadap $90^\\circ$.",
-              "visual": {
-                "tipe": "svg",
-                "kode": "<svg viewBox='0 0 240 135' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='8'/><polygon points='55,30 55,105 185,105' fill='#38BDF8' fill-opacity='0.18' stroke='#38BDF8' stroke-width='2' stroke-linejoin='round'/><polyline points='55,95 65,95 65,105' fill='none' stroke='#FBBF24' stroke-width='1.5'/><text x='62' y='52' fill='#FBBF24' font-family='sans-serif' font-size='11'>60°</text><text x='145' y='100' fill='#FBBF24' font-family='sans-serif' font-size='11'>30°</text><text x='47' y='71' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='end'>1</text><text x='120' y='120' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>√3</text><text x='126' y='62' fill='#34D399' font-family='sans-serif' font-size='11' font-weight='bold'>2</text></svg>",
-                "caption": "Perbandingan sisi segitiga siku-siku sudut istimewa 30°-60°-90° adalah 1 : √3 : 2"
-              }
-            },
-            {
-              "judul_poin": "Garis Tinggi dan Luas Segitiga Sama Sisi",
-              "penjelasan_singkat": "Segitiga sama sisi bersisi $s$ punya rumus cepat: tinggi $t = \\frac{1}{2}s\\sqrt{3}$ dan luas $L = \\frac{1}{4}s^2\\sqrt{3}$.",
-              "contoh_penerapan": "Segitiga sama sisi bersisi $8\\text{ cm}$ memiliki luas **$L = \\frac{1}{4}(8)^2\\sqrt{3} = 16\\sqrt{3}\\text{ cm}^2$**.",
-              "jebakan_atau_catatan": "Rumus cepat ini khusus segitiga sama sisi. Untuk segitiga sama kaki, cari tingginya manual lewat Pythagoras.",
-              "visual": {
-                "tipe": "svg",
-                "kode": "<svg viewBox='0 0 240 135' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='8'/><polygon points='120,25 70,108 170,108' fill='#38BDF8' fill-opacity='0.18' stroke='#38BDF8' stroke-width='2' stroke-linejoin='round'/><line x1='120' y1='25' x2='120' y2='108' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='5 4'/><polyline points='120,99 129,99 129,108' fill='none' stroke='#FBBF24' stroke-width='1.5'/><text x='86' y='65' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='end'>s</text><text x='154' y='65' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='start'>s</text><text x='126' y='75' fill='#34D399' font-family='sans-serif' font-size='11' font-weight='bold'>t = ½s√3</text><text x='120' y='122' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>s</text></svg>",
-                "caption": "Garis tinggi t = ½s√3 membagi segitiga sama sisi bersisi s secara simetris"
-              }
-            },
-            {
-              "judul_poin": "Sifat Garis Berat dan Titik Berat Segitiga",
-              "penjelasan_singkat": "Garis berat membagi sisi depan dan luas segitiga menjadi dua sama besar. Ketiga garis berat berpotongan dengan rasio $2 : 1$.",
-              "contoh_penerapan": "Garis berat $AD = 12\\text{ cm}$ berpotongan di titik berat $G$. Jarak puncak ke titik berat adalah **$AG = \\frac{2}{3} \\times 12 = 8\\text{ cm}$**.",
-              "jebakan_atau_catatan": "Bagian yang lebih panjang ($2$ bagian) selalu dihitung dari titik sudut ke titik berat, bukan dari sisi alas.",
-              "visual": {
-                "tipe": "svg",
-                "kode": "<svg viewBox='0 0 240 135' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='8'/><polygon points='120,24 60,110 180,110' fill='#38BDF8' fill-opacity='0.18' stroke='#38BDF8' stroke-width='2' stroke-linejoin='round'/><line x1='120' y1='24' x2='120' y2='110' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='5 4'/><line x1='60' y1='110' x2='150' y2='67' stroke='#94A3B8' stroke-width='1' stroke-dasharray='3 3'/><circle cx='120' cy='81' r='3.5' fill='#34D399'/><text x='120' y='19' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>A</text><text x='128' y='84' fill='#34D399' font-family='sans-serif' font-size='11' font-weight='bold'>G</text><text x='120' y='124' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>D</text><text x='113' y='58' fill='#FBBF24' font-family='sans-serif' font-size='11' text-anchor='end'>2</text><text x='113' y='100' fill='#FBBF24' font-family='sans-serif' font-size='11' text-anchor='end'>1</text></svg>",
-                "caption": "Titik berat G membagi garis berat AD dengan rasio AG : GD = 2 : 1"
-              }
-            }
-          ]
-        },
-        {
-          "nama_kelompok": "Sifat Segi Empat dan Garis Singgung Lingkaran",
-          "ringkasan_kelompok": "Sifat diagonal bangun segi empat serta cara cepat menghitung garis singgung dua lingkaran.",
-          "buka_default": false,
-          "butir": [
-            {
-              "judul_poin": "Luas Segi Empat dengan Diagonal Tegak Lurus",
-              "penjelasan_singkat": "Persegi, belah ketupat, dan layang-layang punya diagonal yang saling tegak lurus, sehingga luasnya $L = \\frac{1}{2} \\times d_1 \\times d_2$.",
-              "contoh_penerapan": "Belah ketupat bersisi $10\\text{ cm}$ dengan $d_1 = 12\\text{ cm}$ punya $\\frac{1}{2}d_2 = 8\\text{ cm}$ (tripel $6,8,10$), sehingga **$L = \\frac{1}{2}(12)(16) = 96\\text{ cm}^2$**.",
-              "jebakan_atau_catatan": "Pada layang-layang, hanya satu diagonal yang terbagi dua sama panjang oleh diagonal lain, bukan keduanya.",
-              "visual": {
-                "tipe": "svg",
-                "kode": "<svg viewBox='0 0 240 135' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='8'/><polygon points='120,22 184,68 120,114 56,68' fill='#38BDF8' fill-opacity='0.18' stroke='#38BDF8' stroke-width='2'/><line x1='56' y1='68' x2='184' y2='68' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='4 3'/><line x1='120' y1='22' x2='120' y2='114' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='4 3'/><polyline points='120,61 127,61 127,68' fill='none' stroke='#FBBF24' stroke-width='1.3'/><text x='158' y='40' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold'>10</text><text x='145' y='63' fill='#FBBF24' font-family='sans-serif' font-size='11'>8</text><text x='108' y='48' fill='#34D399' font-family='sans-serif' font-size='11'>6</text></svg>",
-                "caption": "Belah ketupat bersisi 10 cm dengan diagonal tegak lurus 12 cm dan 16 cm"
-              }
-            },
-            {
-              "judul_poin": "Sifat Sudut dan Luas Jajar Genjang serta Trapesium",
-              "penjelasan_singkat": "Sudut dalam sepihak pada jajar genjang dan trapesium berjumlah $180^\\circ$. Luas trapesium: $L = \\frac{a+b}{2} \\times t$ dengan $a \\parallel b$.",
-              "contoh_penerapan": "Trapesium siku-siku bersisi sejajar $10\\text{ cm}$ dan $16\\text{ cm}$ serta sisi miring $10\\text{ cm}$ punya $t = 8\\text{ cm}$, sehingga **$L = 104\\text{ cm}^2$**.",
-              "jebakan_atau_catatan": "Jangan pernah memakai sisi miring sebagai tinggi jajar genjang. Tinggi wajib tegak lurus terhadap alasnya.",
-              "visual": {
-                "tipe": "svg",
-                "kode": "<svg viewBox='0 0 240 135' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='8'/><polygon points='48,34 138,34 192,102 48,102' fill='#38BDF8' fill-opacity='0.18' stroke='#38BDF8' stroke-width='2'/><line x1='138' y1='34' x2='138' y2='102' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='4 3'/><polyline points='48,94 56,94 56,102' fill='none' stroke='#E2E8F0' stroke-width='1.3'/><polyline points='138,94 146,94 146,102' fill='none' stroke='#FBBF24' stroke-width='1.3'/><text x='93' y='26' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>a = 10</text><text x='120' y='118' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>b = 16</text><text x='124' y='72' fill='#FBBF24' font-family='sans-serif' font-size='11' text-anchor='end'>t = 8</text><text x='172' y='66' fill='#34D399' font-family='sans-serif' font-size='11'>10</text></svg>",
-                "caption": "Trapesium siku-siku dengan sisi sejajar 10 cm dan 16 cm serta tinggi 8 cm"
-              }
-            },
-            {
-              "judul_poin": "Garis Singgung Persekutuan Dua Lingkaran",
-              "penjelasan_singkat": "Dengan jarak pusat $p$ dan jari-jari $R, r$: garis singgung luar $l = \\sqrt{p^2 - (R-r)^2}$ dan dalam $d = \\sqrt{p^2 - (R+r)^2}$.",
-              "contoh_penerapan": "Dua lingkaran ($R = 7, r = 2$) berjarak pusat $13\\text{ cm}$ punya garis singgung luar **$l = \\sqrt{13^2 - (7-2)^2} = 12\\text{ cm}$**.",
-              "jebakan_atau_catatan": "Trik cepat: pakai tripel Pythagoras. Jarak pusat $p$ selalu jadi sisi miring, sedangkan $(R \\pm r)$ jadi salah satu sisi tegak.",
-              "visual": {
-                "tipe": "svg",
-                "kode": "<svg viewBox='0 0 240 135' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='8'/><circle cx='66' cy='76' r='36' fill='#38BDF8' fill-opacity='0.15' stroke='#38BDF8' stroke-width='2'/><circle cx='182' cy='76' r='14' fill='#38BDF8' fill-opacity='0.15' stroke='#38BDF8' stroke-width='2'/><line x1='66' y1='40' x2='182' y2='62' stroke='#34D399' stroke-width='2'/><line x1='66' y1='76' x2='182' y2='76' stroke='#E2E8F0' stroke-width='1.5'/><line x1='66' y1='40' x2='66' y2='76' stroke='#FBBF24' stroke-width='1.3' stroke-dasharray='3 3'/><line x1='182' y1='62' x2='182' y2='76' stroke='#FBBF24' stroke-width='1.3' stroke-dasharray='3 3'/><text x='126' y='44' fill='#34D399' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>l = 12</text><text x='124' y='91' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>p = 13</text><text x='53' y='63' fill='#FBBF24' font-family='sans-serif' font-size='11'>R=7</text><text x='198' y='73' fill='#FBBF24' font-family='sans-serif' font-size='11'>r=2</text></svg>",
-                "caption": "Garis singgung persekutuan luar dua lingkaran dengan R = 7, r = 2, dan jarak pusat 13 cm"
-              }
-            }
-          ]
-        },
-        {
-          "nama_kelompok": "Arsiran Gabungan, Juring, dan Tembereng Lingkaran",
-          "ringkasan_kelompok": "Cara menghitung luas potongan lingkaran dan strategi potong-tempel area simetris.",
-          "buka_default": false,
-          "butir": [
-            {
-              "judul_poin": "Panjang Busur, Luas Juring, dan Tembereng",
-              "penjelasan_singkat": "Untuk sudut pusat $\\alpha$: $L_{\\text{juring}} = \\frac{\\alpha}{360^\\circ} \\pi r^2$, dan tembereng adalah sisa juring setelah dikurangi segitiga ($L_{\\text{tembereng}} = L_{\\text{juring}} - L_{\\triangle}$).",
-              "contoh_penerapan": "Tembereng sudut $90^\\circ$ berjari-jari $7\\text{ cm}$ punya luas **$\\frac{1}{4}(\\frac{22}{7})(7)^2 - \\frac{1}{2}(7)(7) = 38,5 - 24,5 = 14\\text{ cm}^2$**.",
-              "jebakan_atau_catatan": "Khusus sudut $90^\\circ$ dengan $\\pi = \\frac{22}{7}$, hafalkan rumus pintas luas tembereng $= \\frac{2}{7}r^2$ biar hemat waktu.",
-              "visual": {
-                "tipe": "svg",
-                "kode": "<svg viewBox='0 0 240 135' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='8'/><path d='M 82,106 L 82,28 A 78,78 0 0,1 160,106 Z' fill='none' stroke='#38BDF8' stroke-width='2'/><path d='M 82,28 A 78,78 0 0,1 160,106 Z' fill='#38BDF8' fill-opacity='0.28' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='4 3'/><polyline points='82,96 92,96 92,106' fill='none' stroke='#FBBF24' stroke-width='1.5'/><text x='64' y='70' fill='#E2E8F0' font-family='sans-serif' font-size='11'>r=7</text><text x='121' y='121' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>r = 7</text><text x='145' y='52' fill='#34D399' font-family='sans-serif' font-size='11' font-weight='bold'>L = 14</text></svg>",
-                "caption": "Tembereng lingkaran sudut pusat 90 derajat dengan jari-jari 7 cm dan luas 14 cm persegi"
-              }
-            },
-            {
-              "judul_poin": "Potong-Tempel dan Pemindahan Area Arsiran Simetris",
-              "penjelasan_singkat": "Bentuk arsiran rumit bisa dipecah jadi bangun biasa, atau diputar dan digeser mengisi ruang kosong yang sama persis.",
-              "contoh_penerapan": "Bentuk daun dari irisan dua seperempat lingkaran di dalam persegi bersisi $s$ punya luas **$2 \\times \\text{tembereng } 90^\\circ = (\\frac{\\pi}{2} - 1)s^2$**.",
-              "jebakan_atau_catatan": "Jika dua juring tumpang tindih memenuhi persegi, langsung pakai $L_{\\text{irisan}} = (L_{\\text{juring 1}} + L_{\\text{juring 2}}) - L_{\\text{persegi}}$.",
-              "visual": {
-                "tipe": "svg",
-                "kode": "<svg viewBox='0 0 240 135' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='8'/><g transform='translate(0, 5)'><rect x='15' y='20' width='70' height='70' fill='none' stroke='#E2E8F0' stroke-width='1.2'/><path d='M 15 90 A 70 70 0 0 1 85 20 A 70 70 0 0 1 15 90' fill='#38BDF8' fill-opacity='0.18' stroke='#38BDF8' stroke-width='1.8'/><line x1='15' y1='90' x2='85' y2='20' stroke='#E2E8F0' stroke-width='0.8' stroke-dasharray='3 3'/><path d='M 15 20 A 70 70 0 0 0 85 90' fill='none' stroke='#475569' stroke-width='0.8' stroke-dasharray='2 2'/><path d='M 15 90 A 70 70 0 0 1 85 20' fill='none' stroke='#FBBF24' stroke-dasharray='4 3' stroke-width='1'/><path d='M 15 90 L 85 90 L 85 20' fill='none' stroke='#FB7185' stroke-dasharray='3 2' stroke-width='1'/><text x='50' y='14' fill='#94A3B8' font-family='sans-serif' font-size='9' text-anchor='middle'>s</text><text x='91' y='58' fill='#94A3B8' font-family='sans-serif' font-size='9' text-anchor='middle'>s</text><text x='50' y='99' fill='#94A3B8' font-family='sans-serif' font-size='9' text-anchor='middle'>s</text><text x='9' y='58' fill='#94A3B8' font-family='sans-serif' font-size='9' text-anchor='middle'>s</text><path d='M 45 42 Q 55 37 60 45' fill='none' stroke='#FBBF24' stroke-width='0.8' marker-end='url(#arr)'/><path d='M 55 68 Q 45 73 40 65' fill='none' stroke='#FBBF24' stroke-width='0.8' marker-end='url(#arr)'/><defs><marker id='arr' viewBox='0 0 6 6' refX='3' refY='3' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0,0 L6,3 L0,6 z' fill='#FBBF24'/></marker></defs></g><g transform='translate(100, 10)'><text x='0' y='12' fill='#34D399' font-family='sans-serif' font-size='10' font-weight='bold'>Arsiran Gabungan &amp; Tembereng</text><text x='0' y='25' fill='#94A3B8' font-family='sans-serif' font-size='8'>Dekomposisi &amp; Pergeseran Simetris</text><g transform='translate(0, 36)'><text x='0' y='12' fill='#E2E8F0' font-family='sans-serif' font-size='8.5'>Luas Daun = 2 × Tembereng 90°</text><text x='0' y='26' fill='#38BDF8' font-family='sans-serif' font-size='12' font-weight='bold'>L = (π/2 - 1)s²</text><text x='0' y='42' fill='#94A3B8' font-family='sans-serif' font-size='8' font-style='italic'>L_irisan = (L_juring1 + L_juring2) - L_persegi</text></g></g><g transform='translate(182, 65)'><rect x='0' y='18' width='16' height='16' fill='none' stroke='#475569' stroke-dasharray='2 2' stroke-width='0.8'/><path d='M 0 34 A 16 16 0 0 1 16 18 L 16 34 Z' fill='#38BDF8' fill-opacity='0.25' stroke='#38BDF8' stroke-width='1'/><rect x='24' y='0' width='16' height='16' fill='none' stroke='#475569' stroke-dasharray='2 2' stroke-width='0.8'/><path d='M 24 16 A 16 16 0 0 1 40 0 L 40 16 Z' fill='#38BDF8' fill-opacity='0.25' stroke='#38BDF8' stroke-width='1'/><path d='M 12 22 Q 20 12 25 10' fill='none' stroke='#FBBF24' stroke-width='0.8' marker-end='url(#arr2)'/><defs><marker id='arr2' viewBox='0 0 6 6' refX='3' refY='3' markerWidth='3' markerHeight='3' orient='auto-start-reverse'><path d='M0,0 L6,3 L0,6 z' fill='#FBBF24'/></marker></defs></g></svg>",
-                "caption": "Mini-SVG Diagram yang memvisualisasikan dekomposisi daerah arsiran (daun) hasil irisan dua seperempat lingkaran dalam sebuah persegi bersisi s, disertai pembuktian matematis serta visualisasi pemindahan simetris dua tembereng 90°."
-              }
-            }
-          ]
-        }
-      ]
-    }
+    "detail_materi_lengkap": null
   },
   "zona_2_variasi_inti": [
     {
       "nomor_variasi": 1,
-      "nama_variasi": "Luas Daerah yang Diarsir pada Gabungan/Irisan Persegi, Segitiga, dan Lingkaran (Juring/Tembereng)",
-      "kategori_variasi": "Inti",
-      "stimulus_mini": "Diketahui persegi $ABCD$ bersisi $14\\text{ cm}$. Di dalamnya dibuat dua seperempat lingkaran berpusat di $A$ dan $C$ dengan jari-jari $14\\text{ cm}$, sehingga keduanya beririsan membentuk daerah daun di tengah. Berapa luas daerah daun tersebut ($\\pi = \\frac{22}{7}$)?",
-      "bedah_pola_markdown": "**1. Jalur Konsep Dasar**\nJika kita tarik diagonal $BD$, daerah daun langsung terbelah menjadi dua tembereng $90^\\circ$ yang identik. Luas satu tembereng didapat dari luas seperempat lingkaran dikurangi luas segitiga siku-siku: $L_{\\text{tembereng}} = \\frac{1}{4}\\pi r^2 - \\frac{1}{2}r^2$. Karena ada dua tembereng:\n$$L_{\\text{daun}} = 2 \\times \\left(\\frac{1}{4}\\pi r^2 - \\frac{1}{2}r^2\\right) = \\frac{1}{2}\\pi r^2 - r^2$$\nMasukkan $r = 14$ dan $\\pi = \\frac{22}{7}$, hasilnya $\\frac{1}{2} \\cdot \\frac{22}{7} \\cdot 196 - 196 = 308 - 196 = 112\\text{ cm}^2$.\n\n**2. Jalur Taktis UTBK**\nLihat logika tumpang tindihnya: saat kamu menjumlahkan juring $A$ dan juring $C$, seluruh persegi tertutup dan bagian daun terhitung **dua kali**. Jadi, cukup kurangi gabungan juring dengan luas persegi:\n* Dua seperempat lingkaran = setengah lingkaran = $\\frac{1}{2} \\times \\frac{22}{7} \\times 14 \\times 14 = 308\\text{ cm}^2$.\n* Kurangi luas persegi ($14^2 = 196\\text{ cm}^2$) $\\rightarrow 308 - 196 = \\mathbf{112\\text{ cm}^2}$. Selesai dalam 20 detik.",
-      "kunci_pembeda": "Untuk irisan dua juring simetris di dalam persegi, jumlahkan luas kedua juring lalu kurangi luas persegi pembatasnya.",
+      "nama_variasi": "Irisan Dua Juring (Daun) di Persegi",
+      "kategori_variasi": "Variasi",
+      "stimulus_mini": "Persegi $ABCD$ bersisi $14\\text{ cm}$. Dua seperempat lingkaran berpusat di $A$ dan $C$ berjari-jari $14\\text{ cm}$ beririsan membentuk daerah daun. Hitung luas daerah daun ($\\pi = \\frac{22}{7}$).",
+      "tebak_cepat": {
+        "pertanyaan": "Manakah rumus pintas paling tepat untuk luas irisan dua juring seperempat lingkaran di dalam persegi sisi $s$?",
+        "opsi": [
+          "$L_{\\text{daun}} = L_{\\text{persegi}} - \\frac{1}{4}\\pi s^2$",
+          "$L_{\\text{daun}} = \\frac{1}{2}\\pi s^2 - s^2$",
+          "$L_{\\text{daun}} = \\pi s^2 - s^2$"
+        ],
+        "jawaban_benar_index": 1,
+        "penjelasan_kilat": "Saat 2 seperempat lingkaran (= setengah lingkaran) dijumlahkan, daerah daun terhitung dua kali, jadi kurangi luas 1 persegi."
+      },
+      "bedah_pola_markdown": "**Langkah Vertikal:**\n1. Dua seperempat lingkaran membentuk setengah lingkaran:\n   $L_{2\\text{ juring}} = \\frac{1}{2} \\times \\frac{22}{7} \\times 14 \\times 14 = 308\\text{ cm}^2$\n2. Hitung luas persegi pembatas:\n   $L_{\\text{persegi}} = 14^2 = 196\\text{ cm}^2$\n3. Kurangkan (prinsip inklusi-eksklusi):\n   $L_{\\text{daun}} = 308 - 196 = 112\\text{ cm}^2$\n\n**Jalur Taktis** (sah saat $r = s$): langsung pakai $\\frac{4}{7}s^2$ jika $\\pi = \\frac{22}{7}$, sebab $\\frac{1}{2}\\left(\\frac{22}{7}\\right) - 1 = \\frac{4}{7}$.",
+      "kunci_pembeda": "Jumlahkan kedua juring lalu kurangi luas persegi pembatas ketika daerah tengah tertutup dua kali.",
       "visual": {
         "tipe": "svg",
-        "kode": "<svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><rect x='45' y='45' width='150' height='150' fill='none' stroke='#E2E8F0' stroke-width='2'/><path d='M 45 45 A 150 150 0 0 1 195 195 A 150 150 0 0 1 45 45 Z' fill='#38BDF8' fill-opacity='0.28' stroke='#38BDF8' stroke-width='2'/><line x1='45' y1='45' x2='195' y2='195' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='5 4'/><text x='33' y='42' fill='#E2E8F0' font-family='sans-serif' font-size='13' font-weight='bold'>D</text><text x='201' y='42' fill='#38BDF8' font-family='sans-serif' font-size='13' font-weight='bold'>C</text><text x='201' y='206' fill='#E2E8F0' font-family='sans-serif' font-size='13' font-weight='bold'>B</text><text x='32' y='206' fill='#38BDF8' font-family='sans-serif' font-size='13' font-weight='bold'>A</text><text x='120' y='213' fill='#94A3B8' font-family='sans-serif' font-size='12' text-anchor='middle'>s = r = 14 cm</text><text x='225' y='58' fill='#E2E8F0' font-family='sans-serif' font-size='13' font-weight='bold'>Prinsip Inklusi-Eksklusi:</text><text x='225' y='83' fill='#38BDF8' font-family='sans-serif' font-size='12'>L_arsir = 2 Juring - Persegi</text><text x='225' y='106' fill='#94A3B8' font-family='sans-serif' font-size='12'>• 2 × ¼ Lingkaran = ½ Lingkaran</text><text x='225' y='125' fill='#E2E8F0' font-family='sans-serif' font-size='12'> = ½ × (22/7) × 14² = 308</text><text x='225' y='148' fill='#94A3B8' font-family='sans-serif' font-size='12'>• L_persegi = 14² = 196</text><rect x='225' y='164' width='152' height='32' rx='6' fill='#34D399' fill-opacity='0.15' stroke='#34D399' stroke-width='1.5'/><text x='301' y='184' fill='#34D399' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'>L = 308 - 196 = 112 cm²</text></svg>",
-        "caption": "Irisan dua seperempat lingkaran berpusat di A dan C membentuk daerah daun di dalam persegi ABCD"
+        "kode": "<svg viewBox='0 0 360 190' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='190' fill='#0B1120' stroke='#1E293B' rx='10'/><rect x='28' y='26' width='126' height='126' fill='none' stroke='#E2E8F0' stroke-width='2'/><path d='M 28 26 A 126 126 0 0 1 154 152 A 126 126 0 0 1 28 26 Z' fill='#38BDF8' fill-opacity='0.28' stroke='#38BDF8' stroke-width='2'/><line x1='28' y1='26' x2='154' y2='152' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='4 3'/><text x='18' y='27' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold'>D</text><text x='160' y='27' fill='#38BDF8' font-family='sans-serif' font-size='12' font-weight='bold'>C</text><text x='160' y='158' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold'>B</text><text x='16' y='158' fill='#38BDF8' font-family='sans-serif' font-size='12' font-weight='bold'>A</text><text x='91' y='173' fill='#94A3B8' font-family='sans-serif' font-size='12' text-anchor='middle'>s = r = 14 cm</text><rect x='186' y='34' width='154' height='124' rx='8' fill='#111827' stroke='#334155'/><text x='198' y='57' fill='#38BDF8' font-family='sans-serif' font-size='12' font-weight='bold'>L = 2 Juring − Persegi</text><text x='198' y='83' fill='#E2E8F0' font-family='sans-serif' font-size='12'>• ½ × 22/7 × 14² = 308</text><text x='198' y='107' fill='#E2E8F0' font-family='sans-serif' font-size='12'>• Persegi = 14² = 196</text><text x='198' y='138' fill='#4ADE80' font-family='sans-serif' font-size='13' font-weight='bold'>L = 112 cm²</text></svg>",
+        "caption": "Irisan dua seperempat lingkaran berpusat di A dan C di dalam persegi sisi 14 cm."
       }
     },
     {
       "nomor_variasi": 2,
-      "nama_variasi": "Perbandingan Luas Segitiga yang Memiliki Tinggi Sama (Sebanding dengan Rasio Alas)",
-      "kategori_variasi": "Inti",
-      "stimulus_mini": "Pada segitiga $ABC$, titik $D$ terletak pada sisi $BC$ sehingga $BD : DC = 2 : 3$, dan titik $E$ terletak pada ruas garis $AD$ sehingga $AE : ED = 1 : 2$. Jika luas $\\triangle ABC = 60\\text{ cm}^2$, berapakah luas $\\triangle BDE$?",
-      "bedah_pola_markdown": "**1. Jalur Konsep Dasar**\nIngat rumus luas segitiga $L = \\frac{1}{2} \\cdot a \\cdot t$. Jika dua segitiga berbagi puncak yang sama dan alasnya segaris, tingginya pasti sama, sehingga perbandingan luasnya sama persis dengan perbandingan alasnya.\n* Mulai dari $\\triangle ABC$: titik $D$ membagi alas $BC$ dengan rasio $2 : 3$. Artinya, $\\triangle ABD$ mengambil porsi $\\frac{2}{2+3}$ bagian, sehingga $L_{\\triangle ABD} = \\frac{2}{5} \\times 60 = 24\\text{ cm}^2$.\n* Lanjut ke $\\triangle ABD$: anggap $B$ sebagai puncak dan $AD$ sebagai alas. Karena $AE : ED = 1 : 2$, maka $\\triangle BDE$ mengambil $\\frac{2}{1+2}$ bagian, sehingga $L_{\\triangle BDE} = \\frac{2}{3} \\times 24 = 16\\text{ cm}^2$.\n\n**2. Jalur Taktis UTBK**\nTidak perlu repot menggambar garis tinggi. Langsung kalikan **pecahan porsi alas** secara berantai dari segitiga terbesar menuju target:\n$$L_{\\triangle BDE} = \\frac{2}{5} \\times \\frac{2}{3} \\times 60 = \\frac{4}{15} \\times 60 = 16\\text{ cm}^2$$\nCukup dua kali coret pecahan, beres dalam 15 detik.",
-      "kunci_pembeda": "Jika dua segitiga berbagi puncak dan alasnya segaris, langsung kalikan pecahan rasio alasnya secara berantai.",
+      "nama_variasi": "Rasio Luas Segitiga Bertinggi Sama",
+      "kategori_variasi": "Variasi",
+      "stimulus_mini": "Pada $\\triangle ABC$, titik $D$ di $BC$ dengan $BD : DC = 2 : 3$, dan titik $E$ di $AD$ dengan $AE : ED = 1 : 2$. Jika $L_{\\triangle ABC} = 60\\text{ cm}^2$, berapakah $L_{\\triangle BDE}$?",
+      "tebak_cepat": {
+        "pertanyaan": "Berapakah porsi luas $\\triangle ABD$ terhadap $\\triangle ABC$ ketika $BD : DC = 2 : 3$?",
+        "opsi": [
+          "$\\frac{2}{5}$ dari luas $\\triangle ABC$",
+          "$\\frac{2}{3}$ dari luas $\\triangle ABC$",
+          "$\\frac{4}{9}$ dari luas $\\triangle ABC$"
+        ],
+        "jawaban_benar_index": 0,
+        "penjelasan_kilat": "Keduanya berbagi puncak A dan alas segaris BC, sehingga tinggi sama; rasio luas = $BD / BC = 2 / (2+3) = 2/5$."
+      },
+      "bedah_pola_markdown": "**Langkah Vertikal:**\n1. Puncak sama di $A$ (alas $BD$ & $DC$ segaris):\n   $L_{\\triangle ABD} = \\frac{2}{2+3} \\times 60 = 24\\text{ cm}^2$\n2. Puncak sama di $B$ (alas $AE$ & $ED$ segaris):\n   $L_{\\triangle BDE} = \\frac{2}{1+2} \\times 24 = 16\\text{ cm}^2$\n\n**Jalur Taktis** (sah selama alas segaris dan puncak berimpit):\n$$L_{\\triangle BDE} = \\frac{2}{5} \\times \\frac{2}{3} \\times 60 = 16\\text{ cm}^2$$",
+      "kunci_pembeda": "Kalikan pecahan porsi alas secara berantai dari segitiga induk ke segitiga target.",
       "visual": {
         "tipe": "svg",
-        "kode": "<svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><polygon points='115,38 35,195 235,195' fill='none' stroke='#E2E8F0' stroke-width='2'/><polygon points='115,195 35,195 115,90' fill='#38BDF8' fill-opacity='0.25' stroke='#38BDF8' stroke-width='2'/><line x1='115' y1='38' x2='115' y2='195' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='5 4'/><circle cx='115' cy='90' r='3.5' fill='#38BDF8'/><circle cx='115' cy='195' r='3.5' fill='#FBBF24'/><text x='115' y='28' fill='#E2E8F0' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'>A</text><text x='24' y='204' fill='#E2E8F0' font-family='sans-serif' font-size='13' font-weight='bold'>B</text><text x='242' y='204' fill='#E2E8F0' font-family='sans-serif' font-size='13' font-weight='bold'>C</text><text x='115' y='213' fill='#FBBF24' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'>D</text><text x='124' y='92' fill='#38BDF8' font-family='sans-serif' font-size='13' font-weight='bold'>E</text><text x='75' y='212' fill='#94A3B8' font-family='sans-serif' font-size='12' text-anchor='middle'>2</text><text x='175' y='212' fill='#94A3B8' font-family='sans-serif' font-size='12' text-anchor='middle'>3</text><text x='125' y='68' fill='#FBBF24' font-family='sans-serif' font-size='12'>1</text><text x='125' y='145' fill='#FBBF24' font-family='sans-serif' font-size='12'>2</text><text x='235' y='56' fill='#E2E8F0' font-family='sans-serif' font-size='13' font-weight='bold'>Rasio Alas Segaris:</text><text x='235' y='82' fill='#94A3B8' font-family='sans-serif' font-size='12'>BD : DC = 2 : 3</text><text x='235' y='100' fill='#E2E8F0' font-family='sans-serif' font-size='12'>→ L_ABD = (2/5) × 60 = 24</text><text x='235' y='125' fill='#94A3B8' font-family='sans-serif' font-size='12'>AE : ED = 1 : 2</text><text x='235' y='143' fill='#38BDF8' font-family='sans-serif' font-size='12'>→ L_BDE = (2/3) × L_ABD</text><rect x='235' y='162' width='145' height='34' rx='6' fill='#34D399' fill-opacity='0.15' stroke='#34D399' stroke-width='1.5'/><text x='307' y='183' fill='#34D399' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'>L_BDE = 16 cm²</text></svg>",
-        "caption": "Perbandingan luas segitiga bertinggi sama pada ABC dengan rasio alas BD:DC = 2:3 dan AE:ED = 1:2"
+        "kode": "<svg viewBox='0 0 360 190' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='190' fill='#0B1120' stroke='#1E293B' rx='10'/><polygon points='92,30 28,150 184,150' fill='none' stroke='#E2E8F0' stroke-width='2'/><polygon points='92,150 28,150 92,70' fill='#38BDF8' fill-opacity='0.28' stroke='#38BDF8' stroke-width='2'/><line x1='92' y1='30' x2='92' y2='150' stroke='#FBBF24' stroke-width='1.6' stroke-dasharray='4 3'/><text x='92' y='22' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>A</text><text x='18' y='158' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold'>B</text><text x='190' y='158' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold'>C</text><text x='92' y='168' fill='#FBBF24' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>D</text><text x='101' y='72' fill='#38BDF8' font-family='sans-serif' font-size='12' font-weight='bold'>E</text><text x='60' y='167' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>2</text><text x='138' y='167' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>3</text><text x='101' y='52' fill='#FBBF24' font-family='sans-serif' font-size='11'>1</text><text x='101' y='118' fill='#FBBF24' font-family='sans-serif' font-size='11'>2</text><rect x='206' y='40' width='138' height='114' rx='8' fill='#111827' stroke='#334155'/><text x='218' y='64' fill='#38BDF8' font-family='sans-serif' font-size='12' font-weight='bold'>Porsi Berantai</text><text x='218' y='90' fill='#E2E8F0' font-family='sans-serif' font-size='12'>(2/5) × (2/3) × 60</text><text x='218' y='114' fill='#E2E8F0' font-family='sans-serif' font-size='12'>= (4/15) × 60</text><text x='218' y='139' fill='#4ADE80' font-family='sans-serif' font-size='13' font-weight='bold'>= 16 cm²</text></svg>",
+        "caption": "Rasio luas segitiga bertinggi sama pada pembagian alas berantai BD:DC = 2:3 dan AE:ED = 1:2."
       }
     },
     {
       "nomor_variasi": 3,
-      "nama_variasi": "Kesebangunan dan Kekongruenan Segitiga (Garis Sejajar dalam Segitiga & Segitiga Siku-siku Berbagi Sudut)",
-      "kategori_variasi": "Inti",
-      "stimulus_mini": "Segitiga $ABC$ siku-siku di $A$ dengan panjang $AB = 15\\text{ cm}$ dan $AC = 20\\text{ cm}$. Titik $D$ adalah proyeksi titik $A$ pada sisi miring $BC$ ($AD \\perp BC$). Tentukan panjang ruas garis $BD$.",
-      "bedah_pola_markdown": "**1. Jalur Konsep Dasar**\nGaris tinggi $AD$ membelah segitiga siku-siku besar menjadi dua segitiga siku-siku kecil yang sebangun dengannya ($\\triangle DBA \\sim \\triangle ABC$) karena punya dua sudut yang sama besar. Dari perbandingan sisi bersesuaian, kita peroleh:\n$$\\frac{BD}{AB} = \\frac{AB}{BC} \\implies AB^2 = BD \\times BC$$\nCari dulu sisi miring $BC$ memakai kelipatan tripel $(3,4,5)$ dikali $5$, didapat $BC = 25\\text{ cm}$. Lalu substitusi: $15^2 = BD \\times 25 \\implies BD = \\frac{225}{25} = 9\\text{ cm}$.\n\n**2. Jalur Taktis UTBK**\nPakai pola **air mancur siku-siku**: kuadrat sisi tegak sama dengan proyeksinya dikali sisi miring utuh ($AB^2 = BD \\cdot BC$). Hindari menghitung $15^2 = 225$, langsung pecah agar mudah dicoret:\n$$BD = \\frac{15 \\times 15}{25} = 3 \\times 3 = 9\\text{ cm}$$\nJauh lebih cepat dan minim salah hitung.",
-      "kunci_pembeda": "Pada segitiga siku-siku bergaris tinggi, gunakan pola air mancur: kuadrat sisi siku-siku sama dengan proyeksi dikali hipotenusa.",
+      "nama_variasi": "Air Mancur Segitiga Siku-Siku",
+      "kategori_variasi": "Variasi",
+      "stimulus_mini": "Segitiga $ABC$ siku-siku di $A$ dengan $AB = 15\\text{ cm}$ dan $AC = 20\\text{ cm}$. Titik $D$ proyeksi $A$ pada $BC$ ($AD \\perp BC$). Tentukan panjang $BD$.",
+      "tebak_cepat": {
+        "pertanyaan": "Berapakah panjang hipotenusa $BC$ dari tripel kelipatan $(3, 4, 5)$ pada $AB = 15$ dan $AC = 20$?",
+        "opsi": [
+          "$25\\text{ cm}$",
+          "$30\\text{ cm}$",
+          "$35\\text{ cm}$"
+        ],
+        "jawaban_benar_index": 0,
+        "penjelasan_kilat": "$15 = 5 \\times 3$ dan $20 = 5 \\times 4$, maka sisi miring $BC = 5 \\times 5 = 25\\text{ cm}$."
+      },
+      "bedah_pola_markdown": "**Langkah Vertikal:**\n1. Cari hipotenusa $BC$ (kelipatan $5$ dari tripel $3, 4, 5$):\n   $BC = 5 \\times 5 = 25\\text{ cm}$\n2. Gunakan kesebangunan $\\triangle DBA \\sim \\triangle ABC$:\n   $AB^2 = BD \\times BC$\n3. Pecah kuadrat agar mudah dicoret:\n   $BD = \\frac{15 \\times 15}{25} = 3 \\times 3 = 9\\text{ cm}$",
+      "kunci_pembeda": "Kuadrat sisi siku-siku = proyeksinya × hipotenusa utuh ($AB^2 = BD \\cdot BC$).",
       "visual": {
         "tipe": "svg",
-        "kode": "<svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><g transform='translate(10, 0)'><text x='190' y='30' fill='#E2E8F0' font-family='sans-serif' font-size='14' font-weight='bold' text-anchor='middle'>VARIASI #3: KESEBANGUNAN SEGITIGA</text><path d='M70,180 L70,60 L230,180 Z' fill='none' stroke='#E2E8F0' stroke-width='2'/><path d='M70,180 L128,136.5' fill='none' stroke='#38BDF8' stroke-width='2'/><path d='M70,170 H80 V180' fill='none' stroke='#FBBF24' stroke-width='1.5'/><path d='M123,132.5 L127,127 L132,131 L128,136.5' fill='none' stroke='#FBBF24' stroke-width='1.5'/><circle cx='70' cy='180' r='3' fill='#E2E8F0'/><circle cx='70' cy='60' r='3' fill='#E2E8F0'/><circle cx='230' cy='180' r='3' fill='#E2E8F0'/><circle cx='128' cy='136.5' r='3' fill='#38BDF8'/><text x='55' y='185' fill='#94A3B8' font-family='sans-serif' font-size='12' font-weight='bold'>A</text><text x='65' y='55' fill='#94A3B8' font-family='sans-serif' font-size='12' font-weight='bold'>B</text><text x='240' y='185' fill='#94A3B8' font-family='sans-serif' font-size='12' font-weight='bold'>C</text><text x='138' y='132' fill='#38BDF8' font-family='sans-serif' font-size='12' font-weight='bold'>D</text><text x='35' y='125' fill='#94A3B8' font-family='sans-serif' font-size='12' font-weight='bold'>15 cm</text><text x='150' y='198' fill='#94A3B8' font-family='sans-serif' font-size='12' font-weight='bold'>20 cm</text><text x='170' y='110' fill='#94A3B8' font-family='sans-serif' font-size='12' font-weight='bold'>BC = 25 cm</text><path d='M70,60 Q95,100 128,136.5' fill='none' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='4 3'/><text x='85' y='110' fill='#FBBF24' font-family='sans-serif' font-size='13' font-weight='bold'>BD = ?</text><rect x='250' y='70' width='120' height='110' fill='#1E293B' rx='6' stroke='#334155' stroke-width='1'/><text x='310' y='90' fill='#38BDF8' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Jalur Taktis</text><text x='260' y='115' fill='#E2E8F0' font-family='sans-serif' font-size='12'>BD = AB² / BC</text><text x='260' y='135' fill='#E2E8F0' font-family='sans-serif' font-size='12'>BD = 15² / 25</text><text x='260' y='155' fill='#34D399' font-family='sans-serif' font-size='13' font-weight='bold'>BD = 9 cm</text><path d='M250,110 L240,110' stroke='#334155' stroke-dasharray='3 3'/></g></svg>",
-        "caption": "Visualisasi segitiga siku-siku ABC di A dengan proyeksi garis tinggi AD tegak lurus BC, menyoroti bagian BD yang dicari dengan konsep kesebangunan / pola air mancur."
+        "kode": "<svg viewBox='0 0 360 190' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='190' fill='#0B1120' stroke='#1E293B' rx='10'/><path d='M 44 150 L 44 38 L 194 150 Z' fill='none' stroke='#E2E8F0' stroke-width='2'/><path d='M 44 150 L 98 110' fill='none' stroke='#38BDF8' stroke-width='2'/><polyline points='44,140 54,140 54,150' fill='none' stroke='#FBBF24' stroke-width='1.5'/><text x='28' y='156' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold'>A</text><text x='38' y='30' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold'>B</text><text x='201' y='156' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold'>C</text><text x='106' y='108' fill='#38BDF8' font-family='sans-serif' font-size='12' font-weight='bold'>D</text><text x='16' y='98' fill='#94A3B8' font-family='sans-serif' font-size='12'>15</text><text x='118' y='170' fill='#94A3B8' font-family='sans-serif' font-size='12' text-anchor='middle'>20</text><text x='138' y='82' fill='#FBBF24' font-family='sans-serif' font-size='12'>BC = 25</text><rect x='216' y='44' width='128' height='106' rx='8' fill='#111827' stroke='#334155'/><text x='228' y='68' fill='#38BDF8' font-family='sans-serif' font-size='12' font-weight='bold'>Air Mancur</text><text x='228' y='93' fill='#E2E8F0' font-family='sans-serif' font-size='12'>BD = AB² / BC</text><text x='228' y='115' fill='#E2E8F0' font-family='sans-serif' font-size='12'>= (15×15) / 25</text><text x='228' y='138' fill='#4ADE80' font-family='sans-serif' font-size='13' font-weight='bold'>BD = 9 cm</text></svg>",
+        "caption": "Segitiga siku-siku ABC dengan proyeksi garis tinggi AD tegak lurus sisi miring BC."
       }
     },
     {
       "nomor_variasi": 4,
-      "nama_variasi": "Teorema Pythagoras, Tripel Pythagoras, dan Garis Tinggi/Garis Berat Segitiga",
-      "kategori_variasi": "Inti",
-      "stimulus_mini": "Diketahui segitiga sama kaki $PQR$ dengan panjang sisi $PQ = PR = 13\\text{ cm}$ dan alas $QR = 10\\text{ cm}$. Jika $M$ adalah titik tengah $QR$, tentukan panjang garis berat yang ditarik dari titik $Q$ ke sisi $PR$.",
-      "bedah_pola_markdown": "**1. Jalur Konsep Dasar**\nPada segitiga sama kaki $PQR$, garis $PM$ adalah garis berat sekaligus garis tinggi karena membagi alas $QR$ sama panjang ($QM = MR = 5\\text{ cm}$). Dengan Pythagoras, tinggi $PM = \\sqrt{13^2 - 5^2} = 12\\text{ cm}$. Namun, soal meminta garis berat $q$ yang ditarik dari $Q$ menuju tengah sisi $PR$. Karena tidak tegak lurus $PR$, kita pakai **Dalil Garis Berat**:\n$$q^2 = \\frac{1}{2}PQ^2 + \\frac{1}{2}QR^2 - \\frac{1}{4}PR^2$$\nMasukkan angka sisinya: $q^2 = \\frac{1}{2}(169) + \\frac{1}{2}(100) - \\frac{1}{4}(169) = \\frac{169}{4} + 50 = \\frac{369}{4}$. Karena $369 = 9 \\times 41$, diperoleh $q = \\frac{3}{2}\\sqrt{41}\\text{ cm}$.\n\n**2. Jalur Taktis UTBK**\nSimpan dua pola ini di kepala: tripel $(5, 12, 13)$ langsung memberi tinggi $PM = 12\\text{ cm}$ bila ditanya luas. Untuk garis berat ke sisi target, ingat polanya: **setengah jumlah kuadrat dua sisi pengapit dikurangi seperempat kuadrat sisi tujuan**.",
-      "kunci_pembeda": "Gunakan tripel Pythagoras untuk tinggi segitiga sama kaki, dan pakai Dalil Garis Berat untuk mencari garis berat ke sisi miring.",
+      "nama_variasi": "Trapesium Singgung Lingkaran (Pitot)",
+      "kategori_variasi": "Variasi",
+      "stimulus_mini": "Trapesium sama kaki $ABCD$ ($AB \\parallel CD$) berkeliling $52\\text{ cm}$ menyinggung lingkaran di dalam keempat sisinya. Jika $AB = 18\\text{ cm}$ dan $CD = 8\\text{ cm}$, hitung luasnya.",
+      "tebak_cepat": {
+        "pertanyaan": "Jika segi empat menyinggung lingkaran dalam dengan keliling $52\\text{ cm}$, berapakah jumlah kedua kakinya ($AD + BC$)?",
+        "opsi": [
+          "$13\\text{ cm}$",
+          "$20\\text{ cm}$",
+          "$26\\text{ cm}$"
+        ],
+        "jawaban_benar_index": 2,
+        "penjelasan_kilat": "Menurut Teorema Pitot, $AB + CD = AD + BC = 52 \\div 2 = 26\\text{ cm}$, sehingga masing-masing kaki sama panjang $13\\text{ cm}$."
+      },
+      "bedah_pola_markdown": "**Langkah Vertikal:**\n1. Terapkan Teorema Pitot (syarat: 4 sisi menyinggung lingkaran dalam):\n   $AD + BC = AB + CD = 18 + 8 = 26\\text{ cm}$\n2. Karena sama kaki:\n   $AD = BC = \\frac{26}{2} = 13\\text{ cm}$\n3. Cari potongan tepi alas:\n   $x = \\frac{18 - 8}{2} = 5\\text{ cm}$\n4. Tinggi lewat tripel $(5, 12, 13)$:\n   $t = \\sqrt{13^2 - 5^2} = 12\\text{ cm}$\n5. Hitung luas trapesium:\n   $L = \\frac{18 + 8}{2} \\times 12 = 156\\text{ cm}^2$",
+      "kunci_pembeda": "Jumlah sisi sejajar = setengah keliling bila keempat sisi menyinggung lingkaran dalam.",
       "visual": {
         "tipe": "svg",
-        "kode": "<svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><g transform='translate(5, 0)'><text x='195' y='30' fill='#E2E8F0' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'>VARIASI #4: PYTHAGORAS &amp; GARIS BERAT</text><path d='M200,50 L110,190 L290,190 Z' fill='none' stroke='#E2E8F0' stroke-width='2'/><path d='M200,50 L200,190' fill='none' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='4 3'/><path d='M110,190 L245,120' fill='none' stroke='#34D399' stroke-width='2'/><path d='M192,190 V182 H200' fill='none' stroke='#FBBF24' stroke-width='1'/><circle cx='200' cy='50' r='3' fill='#E2E8F0'/><circle cx='110' cy='190' r='3' fill='#E2E8F0'/><circle cx='290' cy='190' r='3' fill='#E2E8F0'/><circle cx='200' cy='190' r='3' fill='#FBBF24'/><circle cx='245' cy='120' r='3' fill='#34D399'/><text x='195' y='42' fill='#94A3B8' font-family='sans-serif' font-size='12' font-weight='bold'>P</text><text x='95' y='195' fill='#94A3B8' font-family='sans-serif' font-size='12' font-weight='bold'>Q</text><text x='298' y='195' fill='#94A3B8' font-family='sans-serif' font-size='12' font-weight='bold'>R</text><text x='195' y='205' fill='#FBBF24' font-family='sans-serif' font-size='11' font-weight='bold'>M</text><text x='253' y='120' fill='#34D399' font-family='sans-serif' font-size='11' font-weight='bold'>N</text><text x='112' y='110' fill='#94A3B8' font-family='sans-serif' font-size='11'>13 cm</text><text x='262' y='110' fill='#94A3B8' font-family='sans-serif' font-size='11'>13 cm</text><text x='170' y='130' fill='#FBBF24' font-family='sans-serif' font-size='11'>12</text><text x='150' y='210' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>QM = 5</text><text x='250' y='210' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>MR = 5</text><text x='150' y='160' fill='#34D399' font-family='sans-serif' font-size='12' font-weight='bold'>q = ?</text><rect x='285' y='75' width='100' height='100' fill='#1E293B' rx='6' stroke='#334155' stroke-width='1'/><text x='335' y='93' fill='#34D399' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>Dalil Garis Berat</text><text x='292' y='115' fill='#E2E8F0' font-family='sans-serif' font-size='11'>q² = ½a² + ½b²</text><text x='315' y='132' fill='#E2E8F0' font-family='sans-serif' font-size='11'>- ¼c²</text><text x='292' y='155' fill='#34D399' font-family='sans-serif' font-size='11' font-weight='bold'>q = ³/₂√41 cm</text></g></svg>",
-        "caption": "Ilustrasi segitiga sama kaki PQR dengan tinggi PM (12 cm) berkat Tripel Pythagoras (5,12,13) dan penarikan garis berat q (QN) dari Q ke N (titik tengah PR) menggunakan Dalil Garis Berat."
+        "kode": "<svg viewBox='0 0 360 190' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='190' fill='#0B1120' stroke='#1E293B' rx='10'/><path d='M 44 152 L 204 152 L 166 44 L 82 44 Z' fill='none' stroke='#E2E8F0' stroke-width='2'/><circle cx='124' cy='98' r='54' fill='#38BDF8' fill-opacity='0.14' stroke='#38BDF8' stroke-width='1.8'/><line x1='82' y1='44' x2='82' y2='152' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='4 3'/><text x='124' y='34' fill='#E2E8F0' font-family='sans-serif' font-size='12' text-anchor='middle'>CD = 8</text><text x='124' y='170' fill='#E2E8F0' font-family='sans-serif' font-size='12' text-anchor='middle'>AB = 18</text><text x='50' y='98' fill='#94A3B8' font-family='sans-serif' font-size='12' text-anchor='end'>13</text><text x='198' y='98' fill='#94A3B8' font-family='sans-serif' font-size='12'>13</text><text x='88' y='108' fill='#FBBF24' font-family='sans-serif' font-size='11'>t=12</text><text x='63' y='146' fill='#FBBF24' font-family='sans-serif' font-size='11' text-anchor='middle'>5</text><rect x='222' y='40' width='122' height='114' rx='8' fill='#111827' stroke='#334155'/><text x='234' y='64' fill='#38BDF8' font-family='sans-serif' font-size='12' font-weight='bold'>Pitot + Tripel</text><text x='234' y='90' fill='#E2E8F0' font-family='sans-serif' font-size='11'>AB+CD = 26</text><text x='234' y='112' fill='#E2E8F0' font-family='sans-serif' font-size='11'>½(26) × 12</text><text x='234' y='138' fill='#4ADE80' font-family='sans-serif' font-size='13' font-weight='bold'>L = 156 cm²</text></svg>",
+        "caption": "Trapesium sama kaki yang keempat sisinya menyinggung lingkaran dalam (Teorema Pitot)."
       }
     },
     {
       "nomor_variasi": 5,
-      "nama_variasi": "Sifat Segi Empat (Jajar Genjang, Belah Ketupat, Trapesium, Layang-layang) dan Garis Singgung Lingkaran",
-      "kategori_variasi": "Inti",
-      "stimulus_mini": "Sebuah trapesium sama kaki $ABCD$ ($AB \\parallel CD$) memiliki keliling $52\\text{ cm}$ dan keempat sisinya menyinggung sebuah lingkaran di dalamnya. Jika panjang sisi sejajar $AB = 18\\text{ cm}$ dan $CD = 8\\text{ cm}$, tentukan luas trapesium tersebut.",
-      "bedah_pola_markdown": "**1. Jalur Konsep Dasar**\nJika sebuah segi empat semua sisinya menyinggung lingkaran di dalamnya, maka jumlah panjang pasangan sisi berhadapan selalu sama ($AB + CD = AD + BC$). Karena $AB + CD = 18 + 8 = 26\\text{ cm}$, maka jumlah kedua kakinya juga $26\\text{ cm}$. Artinya, masing-masing kaki trapesium sama kaki adalah $AD = BC = 13\\text{ cm}$.\n\nSekarang cari tingginya: tarik garis tinggi dari $D$ dan $C$ ke alas $AB$. Potongan tepi alasnya adalah $\\frac{18 - 8}{2} = 5\\text{ cm}$. Dengan Pythagoras, tinggi $t = \\sqrt{13^2 - 5^2} = 12\\text{ cm}$. Maka luasnya $L = \\frac{18 + 8}{2} \\times 12 = 13 \\times 12 = 156\\text{ cm}^2$.\n\n**2. Jalur Taktis UTBK**\nPakai sifat **Teorema Pitot**: jumlah sisi sejajar pasti setengah keliling ($52 \\div 2 = 26$), sehingga satu kaki langsung ketemu $13$. Pasangkan tepi alas ($5$) dengan kaki ($13$) memakai tripel $(5, 12, 13)$ untuk dapat tinggi $12$ tanpa hitung kuadrat.",
-      "kunci_pembeda": "Pada segi empat yang menyinggung lingkaran dalam, jumlah panjang dua sisi berhadapan selalu sama (setengah keliling).",
+      "nama_variasi": "Perubahan Persen Dimensi Panjang & Lebar",
+      "kategori_variasi": "Variasi",
+      "stimulus_mini": "Panjang persegi panjang ditambah $25\\%$ dan lebarnya dikurangi $20\\%$. Berapa persen perubahan luasnya dibanding luas semula?",
+      "tebak_cepat": {
+        "pertanyaan": "Jika panjang $+25\\%$ dan lebar $-20\\%$, bagaimana kondisi luas barunya?",
+        "opsi": [
+          "Naik 5%",
+          "Turun 5%",
+          "Tetap (berubah 0%)"
+        ],
+        "jawaban_benar_index": 2,
+        "penjelasan_kilat": "Kalikan faktor skalanya: $1{,}25 \\times 0{,}80 = 1{,}00$, sehingga luas akhir sama persis dengan luas awal ($0\\%$)."
+      },
+      "bedah_pola_markdown": "**Langkah Vertikal:**\n1. Ubah persen menjadi faktor pengali:\n   $p' = 1{,}25p$ dan $l' = 0{,}80l$\n2. Kalikan keduanya:\n   $L' = 1{,}25 \\times 0{,}80 \\times pl = 1{,}00 \\cdot L_0$\n3. Simpulan perubahan:\n   $\\Delta L = 100\\% - 100\\% = 0\\%$\n\n**Jalur Taktis** (uji cepat untuk semua soal rasio persen persegi panjang): misalkan $p = 10, l = 10 \\implies L_0 = 100$, lalu hitung $L' = 12{,}5 \\times 8 = 100$.",
+      "kunci_pembeda": "Jangan pernah mengurangkan $+25\\% - 20\\%$; selalu kalikan faktor pengali kedua sisinya.",
       "visual": {
         "tipe": "svg",
-        "kode": "<svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><g transform='translate(5, 0)'><text x='195' y='30' fill='#E2E8F0' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'>VARIASI #5: TRAPESIUM GARIS SINGGUNG</text><path d='M100,190 L300,190 L250,70 L150,70 Z' fill='none' stroke='#E2E8F0' stroke-width='2'/><circle cx='200' cy='130' r='60' fill='#38BDF8' fill-opacity='0.12' stroke='#38BDF8' stroke-width='1.5'/><circle cx='200' cy='130' r='2' fill='#38BDF8'/><path d='M150,70 L150,190' fill='none' stroke='#FBBF24' stroke-width='1.2' stroke-dasharray='4 3'/><path d='M150,182 H158 V190' fill='none' stroke='#FBBF24' stroke-width='1'/><circle cx='100' cy='190' r='3' fill='#E2E8F0'/><circle cx='300' cy='190' r='3' fill='#E2E8F0'/><circle cx='250' cy='70' r='3' fill='#E2E8F0'/><circle cx='150' cy='70' r='3' fill='#E2E8F0'/><text x='85' y='195' fill='#94A3B8' font-family='sans-serif' font-size='11' font-weight='bold'>A</text><text x='305' y='195' fill='#94A3B8' font-family='sans-serif' font-size='11' font-weight='bold'>B</text><text x='255' y='65' fill='#94A3B8' font-family='sans-serif' font-size='11' font-weight='bold'>C</text><text x='140' y='65' fill='#94A3B8' font-family='sans-serif' font-size='11' font-weight='bold'>D</text><text x='200' y='60' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>CD = 8 cm</text><text x='200' y='205' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>AB = 18 cm</text><text x='95' y='125' fill='#94A3B8' font-family='sans-serif' font-size='10'>13 cm</text><text x='295' y='125' fill='#94A3B8' font-family='sans-serif' font-size='10'>13 cm</text><text x='135' y='130' fill='#FBBF24' font-family='sans-serif' font-size='10'>t=12</text><text x='125' y='200' fill='#FBBF24' font-family='sans-serif' font-size='10' text-anchor='middle'>5</text><rect x='10' y='80' width='80' height='75' fill='#1E293B' rx='5' stroke='#334155' stroke-width='1'/><text x='50' y='95' fill='#38BDF8' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>Teorema Pitot</text><text x='15' y='115' fill='#E2E8F0' font-family='sans-serif' font-size='9'>AB + CD = AD + BC</text><text x='15' y='130' fill='#E2E8F0' font-family='sans-serif' font-size='9'>18 + 8 = 13 + 13</text><text x='15' y='145' fill='#34D399' font-family='sans-serif' font-size='9' font-weight='bold'>= 26 cm (Terbukti)</text><rect x='305' y='80' width='80' height='75' fill='#1E293B' rx='5' stroke='#334155' stroke-width='1'/><text x='345' y='95' fill='#38BDF8' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>Luas</text><text x='310' y='115' fill='#E2E8F0' font-family='sans-serif' font-size='9'>L = ½ (AB + CD) • t</text><text x='310' y='130' fill='#E2E8F0' font-family='sans-serif' font-size='9'>L = ½ (18 + 8) • 12</text><text x='310' y='145' fill='#34D399' font-family='sans-serif' font-size='10' font-weight='bold'>L = 156 cm²</text></g></svg>",
-        "caption": "Trapesium sama kaki ABCD dengan lingkaran dalam yang menyinggung keempat sisi. Penerapan Teorema Pitot (AB+CD=AD+BC=26 cm) dan Tripel Pythagoras (5,12,13) untuk mencari tinggi (12 cm) dan Luas (156 cm²)."
-      }
-    },
-    {
-      "nomor_variasi": 6,
-      "nama_variasi": "Efek Perubahan Skala Dimensi Panjang terhadap Keliling dan Luas Bangun Datar",
-      "kategori_variasi": "Inti",
-      "stimulus_mini": "Panjang suatu persegi panjang ditambah $25\\%$, sedangkan lebarnya dikurangi $20\\%$. Berapa persen perubahan luas persegi panjang tersebut dibandingkan luas semula?",
-      "bedah_pola_markdown": "**1. Jalur Konsep Dasar**\nMisalkan ukuran awal adalah $p$ dan $l$ dengan luas awal $L_0 = p \\times l$. Panjang naik $25\\%$ berarti menjadi $p' = 1,25p$. Lebar turun $20\\%$ berarti menjadi $l' = 0,80l$. Kalikan keduanya untuk mendapat luas baru:\n$$L' = (1,25p)(0,80l) = 1,00 \\cdot pl = L_0$$\nKarena luas akhirnya sama persis dengan luas awal, perubahan luasnya adalah $0\\%$ (luas tetap).\n\n**2. Jalur Taktis UTBK**\nJangan pernah mengurangkan persennya secara langsung ($+25\\% - 20\\% \\neq +5\\%$). Gunakan **trik angka $10$**: misalkan $p = 10$ dan $l = 10$ sehingga $L_0 = 100$. Setelah diubah, $p' = 12,5$ dan $l' = 8$, maka $L' = 12,5 \\times 8 = 100$. Langsung kelihatan perubahannya **$0\\%$** dalam 10 detik.",
-      "kunci_pembeda": "Ganti ukuran awal dengan angka $10$ agar luas awal menjadi $100$, lalu cek perubahan persennya secara instan.",
-      "visual": {
-        "tipe": "svg",
-        "kode": "<svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><text x='85' y='32' fill='#94A3B8' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>AWAL (L₀)</text><rect x='35' y='65' width='100' height='100' fill='#38BDF8' fill-opacity='0.18' stroke='#38BDF8' stroke-width='2'/><text x='85' y='56' fill='#E2E8F0' font-family='sans-serif' font-size='12' text-anchor='middle'>p = 10</text><text x='24' y='119' fill='#E2E8F0' font-family='sans-serif' font-size='12' text-anchor='middle'>l=10</text><text x='85' y='120' fill='#38BDF8' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'>L₀ = 100</text><line x1='152' y1='115' x2='184' y2='115' stroke='#FBBF24' stroke-width='2'/><polygon points='184,111 192,115 184,119' fill='#FBBF24'/><text x='170' y='105' fill='#FBBF24' font-family='sans-serif' font-size='11' text-anchor='middle'>Skala</text><text x='285' y='32' fill='#34D399' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>AKHIR (L&apos;)</text><rect x='222' y='65' width='100' height='100' fill='none' stroke='#94A3B8' stroke-width='1' stroke-dasharray='4 3'/><rect x='222' y='65' width='125' height='80' fill='#34D399' fill-opacity='0.22' stroke='#34D399' stroke-width='2'/><text x='284' y='56' fill='#34D399' font-family='sans-serif' font-size='12' text-anchor='middle'>p&apos; = 12,5 (+25%)</text><text x='204' y='109' fill='#FB7185' font-family='sans-serif' font-size='12' text-anchor='middle'>l&apos;=8</text><text x='204' y='123' fill='#FB7185' font-family='sans-serif' font-size='11' text-anchor='middle'>(-20%)</text><text x='284' y='110' fill='#34D399' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'>L&apos; = 100</text><rect x='75' y='188' width='250' height='30' rx='6' fill='#1E293B' stroke='#34D399' stroke-width='1'/><text x='200' y='207' fill='#E2E8F0' font-family='sans-serif' font-size='12' text-anchor='middle'>L&apos; = 1,25p × 0,80l = 1,00pl → ΔL = 0%</text></svg>",
-        "caption": "Perbandingan visual luas persegi panjang sebelum dan sesudah penskalaan panjang +25% dan lebar -20%"
+        "kode": "<svg viewBox='0 0 360 185' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='185' fill='#0B1120' stroke='#1E293B' rx='10'/><text x='74' y='28' fill='#94A3B8' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>AWAL</text><rect x='28' y='46' width='92' height='92' fill='#38BDF8' fill-opacity='0.2' stroke='#38BDF8' stroke-width='2'/><text x='74' y='97' fill='#38BDF8' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>L = 100</text><text x='74' y='156' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>10 × 10</text><line x1='132' y1='92' x2='160' y2='92' stroke='#FBBF24' stroke-width='2'/><polygon points='160,88 168,92 160,96' fill='#FBBF24'/><text x='246' y='28' fill='#4ADE80' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>AKHIR</text><rect x='184' y='46' width='92' height='92' fill='none' stroke='#64748B' stroke-dasharray='4 3'/><rect x='184' y='46' width='115' height='74' fill='#4ADE80' fill-opacity='0.2' stroke='#4ADE80' stroke-width='2'/><text x='242' y='88' fill='#4ADE80' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>L' = 100</text><text x='242' y='156' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>12,5 × 8 (Δ = 0%)</text></svg>",
+        "caption": "Simulasi angka 10 menunjukkan luas awal 100 dan luas akhir 100 (perubahan 0%)."
       }
     }
   ],
+  "ringkasan_kontras_cepat_markdown": "1. **Bangun Sebangun ($k^2$) vs Segitiga Tinggi Sama ($k$):** pada sebangun, sisi $2:3$ memberi luas $4:9$; pada puncak sama & alas segaris, alas $2:3$ tetap memberi luas $2:3$.\n2. **Persen Berubah pada 2 Sisi vs 1 Sisi:** bila panjang dan lebar berubah, kalikan faktor pengali; bila hanya satu sisi berubah, luas berubah linear.\n3. **Irisan Juring vs Selisih Kotak:** jika dua bangun menumpuk memenuhi batas, gunakan prinsip inklusi-eksklusi (jumlah − luas batas).",
   "zona_3_uji_pemahaman": [
     {
       "nomor_soal": 1,
-      "menguji_variasi_ke": [
-        1,
-        4
-      ],
-      "tipe_soal_utbk": "Kuantitas P vs Q",
-      "pertanyaan_markdown": "Perhatikan gambar berikut! Diketahui $ABCD$ adalah persegi panjang dengan $AB = 16\\text{ cm}$ dan $BC = 12\\text{ cm}$. Titik $E$ adalah perpotongan diagonal $AC$ dan $BD$, sedangkan setengah lingkaran berdiameter $AD$ berada di dalam persegi panjang. Daerah yang diarsir adalah bagian persegi panjang di luar $\\triangle BEC$ dan di luar setengah lingkaran. Manakah hubungan yang benar antara kuantitas $P$ dan $Q$ berikut?\n\n| $P$ | $Q$ |\n| :---: | :---: |\n| Luas daerah yang diarsir ($\\text{cm}^2$) | $90$ |",
+      "menguji_variasi_ke": [1, 5],
+      "tipe_soal_utbk": "KUANTITAS_PQ",
+      "pertanyaan_markdown": "Diketahui $ABCD$ persegi panjang ($AB = 16\\text{ cm}$, $BC = 12\\text{ cm}$). Titik $E$ adalah perpotongan diagonal $AC$ dan $BD$. Setengah lingkaran berdiameter $AD$ berada di dalam persegi panjang. Daerah diarsir adalah bagian di luar $\\triangle BEC$ dan setengah lingkaran.\n\n| $P$ | $Q$ |\n| :---: | :---: |\n| Luas daerah diarsir ($\\text{cm}^2$) | $90$ |",
       "opsi_jawaban": [
         "A. P > Q",
         "B. Q > P",
@@ -308,51 +214,46 @@
         "D. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas"
       ],
       "kunci_jawaban": "B",
-      "bedah_cepat_markdown": "Cari luas total lalu kurangi dua daerah putihnya:\n* **Luas persegi panjang $ABCD$:** $16 \\times 12 = 192\\text{ cm}^2$.\n* **Luas $\\triangle BEC$:** Kedua diagonal membagi persegi panjang menjadi $4$ segitiga sama luas, sehingga $L_{\\triangle BEC} = \\frac{1}{4} \\times 192 = 48\\text{ cm}^2$.\n* **Luas setengah lingkaran:** Diameternya $AD = 12\\text{ cm}$ ($r = 6\\text{ cm}$), sehingga luasnya $\\frac{1}{2}\\pi(6)^2 = 18\\pi\\text{ cm}^2$. (Perhatikan bahwa $r = 6\\text{ cm}$ lebih kecil dari jarak $AD$ ke $E$ yaitu $8\\text{ cm}$, jadi setengah lingkaran dan $\\triangle BEC$ tidak saling bertumpuk).\n\nMaka $P = 192 - 48 - 18\\pi = 144 - 18\\pi$. Tidak perlu menghitung desimal $\\pi$ sampai tuntas! Karena $\\pi > 3$, maka $18\\pi > 54$, sehingga $P < 144 - 54 = 90$. Artinya **$Q > P$** (**B**).",
+      "bedah_cepat_markdown": "**Langkah Vertikal:**\n1. $L_{ABCD} = 16 \\times 12 = 192\\text{ cm}^2$\n2. Diagonal membagi 4 segitiga sama luas: $L_{\\triangle BEC} = \\frac{1}{4}(192) = 48\\text{ cm}^2$\n3. Setengah lingkaran berdiameter $AD = 12$ ($r = 6 < 8$, tidak menumpuk $\\triangle BEC$): $L_{\\frac{1}{2}\\odot} = \\frac{1}{2}\\pi(6)^2 = 18\\pi$\n4. $P = 192 - 48 - 18\\pi = 144 - 18\\pi$\n5. Karena $\\pi > 3$, maka $18\\pi > 54$, sehingga $P < 144 - 54 = 90 = Q$.\n\n**Bedah 3 pengecoh:**\n* **Opsi A salah:** terjadi bila menganggap $\\pi = 3$ lalu salah arah atau lupa mengurangi $\\triangle BEC$.\n* **Opsi C salah:** $P = 90$ hanya bila $\\pi = 3$ tepat (padahal $\\pi \\approx 3{,}14$).\n* **Opsi D salah:** seluruh ukuran sudah lengkap untuk menentukan $P < Q$ secara pasti.",
       "visual": {
         "tipe": "svg",
-        "kode": "<svg viewBox='0 0 380 230' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><rect x='90' y='45' width='200' height='140' fill='#38BDF8' fill-opacity='0.18' stroke='#E2E8F0' stroke-width='2'/><path d='M 90 45 A 70 70 0 0 1 90 185 Z' fill='#0B1120' stroke='#38BDF8' stroke-width='2'/><line x1='90' y1='45' x2='290' y2='185' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='5 4'/><line x1='90' y1='185' x2='290' y2='45' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='5 4'/><circle cx='190' cy='115' r='3.5' fill='#FBBF24'/><text x='190' y='103' fill='#FBBF24' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>E</text><text x='78' y='42' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='end'>A</text><text x='78' y='194' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='end'>D</text><text x='302' y='194' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='start'>C</text><text x='302' y='42' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='start'>B</text><text x='190' y='34' fill='#E2E8F0' font-family='sans-serif' font-size='12' text-anchor='middle'>16 cm</text><text x='324' y='119' fill='#E2E8F0' font-family='sans-serif' font-size='12' text-anchor='middle'>12 cm</text><text x='225' y='148' fill='#38BDF8' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>P = ?</text></svg>",
-        "caption": "Persegi panjang ABCD (16 cm × 12 cm) dengan setengah lingkaran berdiameter AD dan diagonal berpotongan di E"
+        "kode": "<svg viewBox='0 0 360 190' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='190' fill='#0B1120' stroke='#1E293B' rx='10'/><rect x='86' y='34' width='188' height='126' fill='#38BDF8' fill-opacity='0.14' stroke='#E2E8F0' stroke-width='2'/><path d='M 86 34 A 63 63 0 0 1 86 160 Z' fill='#0B1120' stroke='#38BDF8' stroke-width='2'/><line x1='86' y1='34' x2='274' y2='160' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='4 3'/><line x1='86' y1='160' x2='274' y2='34' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='4 3'/><circle cx='180' cy='97' r='3' fill='#FBBF24'/><text x='180' y='85' fill='#FBBF24' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>E</text><text x='74' y='36' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='end'>A</text><text x='74' y='164' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='end'>D</text><text x='286' y='164' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold'>C</text><text x='286' y='36' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold'>B</text><text x='180' y='24' fill='#E2E8F0' font-family='sans-serif' font-size='12' text-anchor='middle'>16 cm</text><text x='304' y='101' fill='#E2E8F0' font-family='sans-serif' font-size='12'>12 cm</text></svg>",
+        "caption": "Sketsa data diketahui: persegi panjang ABCD (16 × 12 cm), diagonal di E, dan setengah lingkaran berdiameter AD."
       }
     },
     {
       "nomor_soal": 2,
-      "menguji_variasi_ke": [
-        2,
-        3
-      ],
-      "tipe_soal_utbk": "Kecukupan Data",
-      "pertanyaan_markdown": "Pada segitiga $ABC$, titik $D$ terletak pada sisi $AB$ dan titik $E$ terletak pada sisi $AC$ sehingga garis $DE$ sejajar dengan sisi $BC$. Berapakah luas segitiga $ADE$?\n\nPutuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut.\n(1) Perbandingan panjang $AD : DB = 2 : 1$.\n(2) Luas trapesium $DBCE$ adalah $25\\text{ cm}^2$.",
+      "menguji_variasi_ke": [2, 3],
+      "tipe_soal_utbk": "KECUKUPAN_DATA",
+      "pertanyaan_markdown": "Pada $\\triangle ABC$, titik $D$ di $AB$ dan titik $E$ di $AC$ dengan $DE \\parallel BC$. Berapakah luas $\\triangle ADE$?\n\n(1) Perbandingan panjang $AD : DB = 2 : 1$.\n(2) Luas trapesium $DBCE$ adalah $25\\text{ cm}^2$.",
       "opsi_jawaban": [
-        "A. Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",
-        "B. Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.",
-        "C. DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
-        "D. Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.",
-        "E. Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."
+        "A. Pernyataan (1) SAJA cukup, tetapi pernyataan (2) SAJA tidak cukup.",
+        "B. Pernyataan (2) SAJA cukup, tetapi pernyataan (1) SAJA tidak cukup.",
+        "C. DUA pernyataan BERSAMA-SAMA cukup, tetapi SATU pernyataan SAJA tidak cukup.",
+        "D. Pernyataan (1) SAJA cukup dan pernyataan (2) SAJA cukup.",
+        "E. Pernyataan (1) dan (2) tidak cukup."
       ],
       "kunci_jawaban": "C",
-      "bedah_cepat_markdown": "Karena $DE \\parallel BC$, maka $\\triangle ADE \\sim \\triangle ABC$.\n* **Cek (1) saja:** Dari $AD : DB = 2 : 1$, didapat rasio sisi $AD : AB = 2 : 3$. Rasio luasnya menjadi $L_{\\triangle ADE} : L_{\\triangle ABC} = 2^2 : 3^2 = 4 : 9$. Karena tidak ada angka luas yang diketahui, (1) saja **tidak cukup**.\n* **Cek (2) saja:** Kita hanya tahu luas trapesium $DBCE = 25\\text{ cm}^2$ tanpa tahu posisi garis $DE$. Jadi, (2) saja **tidak cukup**.\n* **Gabungkan (1) & (2):** Karena $L_{\\triangle ADE}$ bernilai $4$ bagian dari total $9$ bagian, maka trapesium $DBCE$ bernilai $9 - 4 = 5$ bagian. Maka $L_{\\triangle ADE} = \\frac{4}{5} \\times 25 = 20\\text{ cm}^2$. Nilai tunggal langsung ditemukan, sehingga **dua pernyataan bersama-sama cukup** (**C**).",
+      "bedah_cepat_markdown": "Karena $DE \\parallel BC$, maka $\\triangle ADE \\sim \\triangle ABC$.\n* **Cek (1) saja:** $AD : AB = 2 : 3 \\implies L_{ADE} : L_{ABC} = 4 : 9$. Tanpa angka luas mutlak, belum cukup.\n* **Cek (2) saja:** hanya tahu $L_{DBCE} = 25\\text{ cm}^2$ tanpa posisi garis $DE$. Belum cukup.\n* **Gabung (1) & (2):** trapesium $DBCE = 9 - 4 = 5$ bagian $= 25\\text{ cm}^2$, jadi $L_{ADE} = \\frac{4}{5} \\times 25 = 20\\text{ cm}^2$ (tunggal & cukup).\n\n**Bedah 4 pengecoh:**\n* **Opsi A salah:** rasio tanpa satuan luas tidak menghasilkan nilai tunggal.\n* **Opsi B salah:** luas trapesium saja tidak mengunci rasio tinggi/sisi.\n* **Opsi D salah:** masing-masing tidak cukup berdiri sendiri.\n* **Opsi E salah:** gabungan (1) dan (2) langsung menghasilkan $20\\text{ cm}^2$.",
       "visual": {
         "tipe": "svg",
-        "kode": "<svg viewBox='0 0 380 230' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><polygon points='190,35 85,190 295,190' fill='none' stroke='#E2E8F0' stroke-width='2'/><polygon points='190,35 123,134 257,134' fill='#38BDF8' fill-opacity='0.18' stroke='#38BDF8' stroke-width='2'/><line x1='123' y1='134' x2='257' y2='134' stroke='#34D399' stroke-width='2'/><polyline points='185,130 192,134 185,138' fill='none' stroke='#34D399' stroke-width='1.8'/><polyline points='185,186 192,190 185,194' fill='none' stroke='#34D399' stroke-width='1.8'/><text x='190' y='26' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>A</text><text x='73' y='198' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='end'>B</text><text x='307' y='198' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='start'>C</text><text x='110' y='136' fill='#34D399' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='end'>D</text><text x='270' y='136' fill='#34D399' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='start'>E</text><text x='190' y='105' fill='#38BDF8' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>L(ADE) = ?</text><text x='190' y='168' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>DE ∥ BC</text></svg>",
-        "caption": "Segitiga ABC dengan ruas garis DE sejajar BC membentuk segitiga sebangun ADE"
+        "kode": "<svg viewBox='0 0 360 185' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='185' fill='#0B1120' stroke='#1E293B' rx='10'/><polygon points='180,26 84,162 276,162' fill='none' stroke='#E2E8F0' stroke-width='2'/><line x1='118' y1='114' x2='242' y2='114' stroke='#38BDF8' stroke-width='2'/><text x='180' y='19' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>A</text><text x='72' y='168' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='end'>B</text><text x='288' y='168' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold'>C</text><text x='106' y='117' fill='#38BDF8' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='end'>D</text><text x='254' y='117' fill='#38BDF8' font-family='sans-serif' font-size='12' font-weight='bold'>E</text><text x='180' y='146' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>DE ∥ BC</text></svg>",
+        "caption": "Sketsa data diketahui: segitiga ABC dengan garis DE sejajar BC."
       }
     },
     {
       "nomor_soal": 3,
-      "menguji_variasi_ke": [
-        5,
-        6
-      ],
-      "tipe_soal_utbk": "Isian Singkat",
-      "pertanyaan_markdown": "Sebuah belah ketupat memiliki keliling $52\\text{ cm}$ dan panjang salah satu diagonalnya $24\\text{ cm}$. Jika kedua diagonal belah ketupat tersebut diperpanjang menjadi $1,5$ kali panjang semula, berapakah luas belah ketupat yang baru dalam satuan $\\text{cm}^2$? *(Tuliskan bilangan bulat saja)*",
+      "menguji_variasi_ke": [4, 5],
+      "tipe_soal_utbk": "ISIAN_SINGKAT",
+      "pertanyaan_markdown": "Sebuah belah ketupat memiliki keliling $52\\text{ cm}$ dan salah satu diagonalnya $24\\text{ cm}$. Jika kedua diagonal diperpanjang menjadi $1{,}5$ kali semula, berapakah luas belah ketupat baru ($\\text{cm}^2$)?",
+      "petunjuk_format_isian": "Tulis bilangan bulat saja (tanpa satuan cm²).",
       "opsi_jawaban": [],
       "kunci_jawaban": "270",
-      "bedah_cepat_markdown": "Cari dulu luas awal belah ketupat:\n* Panjang satu sisi = $52 \\div 4 = 13\\text{ cm}$.\n* Setengah diagonal pertama = $24 \\div 2 = 12\\text{ cm}$.\n* Dengan tripel Pythagoras $(5, 12, 13)$, setengah diagonal kedua pasti $5\\text{ cm}$, sehingga $d_2 = 10\\text{ cm}$.\n* Luas awal $L_0 = \\frac{1}{2} \\times 24 \\times 10 = 120\\text{ cm}^2$.\n\nKarena kedua diagonal diperbesar dengan faktor skala sama ($k = 1,5 = \\frac{3}{2}$), luas barunya langsung dikali $k^2$:\n$$L' = \\left(\\frac{3}{2}\\right)^2 \\times 120 = \\frac{9}{4} \\times 120 = \\mathbf{270}$$",
+      "bedah_cepat_markdown": "**Langkah Vertikal:**\n1. Panjang sisi: $s = 52 \\div 4 = 13\\text{ cm}$\n2. Setengah diagonal 1: $\\frac{1}{2}d_1 = 24 \\div 2 = 12\\text{ cm}$\n3. Tripel $(5, 12, 13)$: $\\frac{1}{2}d_2 = 5 \\implies d_2 = 10\\text{ cm}$\n4. Luas awal: $L_0 = \\frac{1}{2} \\times 24 \\times 10 = 120\\text{ cm}^2$\n5. Faktor skala $k = 1{,}5 = \\frac{3}{2}$:\n   $L' = \\left(\\frac{3}{2}\\right)^2 \\times 120 = \\frac{9}{4} \\times 120 = 270$\n\n**Jebakan umum:** mengalikan $120 \\times 1{,}5 = 180$ (lupa menguadratkan faktor skala karena **kedua** diagonal ikut membesar).",
       "visual": {
         "tipe": "svg",
-        "kode": "<svg viewBox='0 0 380 230' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><polygon points='115,35 165,115 115,195 65,115' fill='#38BDF8' fill-opacity='0.18' stroke='#38BDF8' stroke-width='2'/><line x1='115' y1='35' x2='115' y2='195' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='5 4'/><line x1='65' y1='115' x2='165' y2='115' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='5 4'/><polyline points='115,107 123,107 123,115' fill='none' stroke='#FBBF24' stroke-width='1.2'/><text x='150' y='72' fill='#E2E8F0' font-family='sans-serif' font-size='12'>s</text><text x='104' y='75' fill='#FBBF24' font-family='sans-serif' font-size='12' text-anchor='end'>d₁ = 24</text><text x='142' y='128' fill='#FBBF24' font-family='sans-serif' font-size='12' text-anchor='middle'>d₂</text><text x='115' y='214' fill='#94A3B8' font-family='sans-serif' font-size='12' text-anchor='middle'>Keliling = 52 cm</text><line x1='190' y1='115' x2='220' y2='115' stroke='#34D399' stroke-width='2'/><polygon points='220,111 228,115 220,119' fill='#34D399'/><text x='207' y='105' fill='#34D399' font-family='sans-serif' font-size='12' text-anchor='middle'>×1,5</text><polygon points='295,22 355,115 295,208 235,115' fill='#34D399' fill-opacity='0.15' stroke='#34D399' stroke-width='2'/><line x1='295' y1='22' x2='295' y2='208' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='5 4'/><line x1='235' y1='115' x2='355' y2='115' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='5 4'/><text x='295' y='120' fill='#E2E8F0' font-family='sans-serif' font-size='14' font-weight='bold' text-anchor='middle'>L = ?</text><text x='295' y='222' fill='#94A3B8' font-family='sans-serif' font-size='12' text-anchor='middle'>d₁' = 1,5d₁, d₂' = 1,5d₂</text></svg>",
-        "caption": "Perbandingan belah ketupat awal dengan keliling 52 cm dan diagonal 24 cm terhadap belah ketupat baru setelah kedua diagonal diperpanjang 1,5 kali"
+        "kode": "<svg viewBox='0 0 360 180' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='180' fill='#0B1120' stroke='#1E293B' rx='10'/><polygon points='108,28 156,92 108,156 60,92' fill='#38BDF8' fill-opacity='0.14' stroke='#38BDF8' stroke-width='2'/><line x1='108' y1='28' x2='108' y2='156' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='4 3'/><line x1='60' y1='92' x2='156' y2='92' stroke='#FBBF24' stroke-width='1.5' stroke-dasharray='4 3'/><text x='98' y='66' fill='#FBBF24' font-family='sans-serif' font-size='11' text-anchor='end'>d₁=24</text><text x='134' y='108' fill='#FBBF24' font-family='sans-serif' font-size='11'>d₂</text><text x='108' y='173' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>K = 52 cm</text><line x1='174' y1='92' x2='208' y2='92' stroke='#4ADE80' stroke-width='2'/><polygon points='208,88 216,92 208,96' fill='#4ADE80'/><text x='194' y='83' fill='#4ADE80' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>×1,5</text><polygon points='280,18 336,92 280,166 224,92' fill='none' stroke='#4ADE80' stroke-width='2' stroke-dasharray='4 3'/><text x='280' y='97' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>d₁', d₂'</text></svg>",
+        "caption": "Sketsa data diketahui: belah ketupat awal (K = 52 cm, d₁ = 24 cm) diperbesar 1,5 kali pada kedua diagonal."
       }
     }
   ]
