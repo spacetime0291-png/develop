@@ -1,5 +1,8 @@
 # Peta Sampel Identik 100% — Rencana Produksi Materi Teks UTBK v2
 
+> **FASE AKTIF: FOKUS REVIEW POLA MATERI DASAR (27 SAMPEL ONLY)**
+> Pekerjaan materi teks ke depan **dikunci HANYA pada 27 sampel di dokumen ini** (`sampel_prioritas: true`: 18 `patokan_klaster` `K01`–`K18` + 9 `unik_manual` `U01`–`U09`). Seluruh **72 modul `kloning_patokan` dan 7 `merged` dibekukan & disembunyikan dari link preview deploy** (`scripts/build_preview.py --all`) sampai review pola materi dasar tuntas.
+
 Dokumen ini menjadi acuan pembagian sampel audit manual di `spacetime0291-png/develop` agar setiap modul sisa memiliki tepat **1 file JSON patokan yang 100% identik** struktur key, komponen UI 360px, jenis visual/tabel, gaya pembahasan, dan rotasi format soalnya.
 
 Seluruh pemetaan (`klaster_format`, `peran_sampel`, `patokan_rujukan`, `sampel_prioritas`) tersimpan di `data/tracker_revisi.json`.

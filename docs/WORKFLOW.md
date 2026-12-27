@@ -14,16 +14,17 @@
 
 ## Workflow Simpel (Tanpa Laptop)
 
+> **Fase Aktif:** Fokus penuh hanya pada **27 sampel pola materi dasar** (`sampel_prioritas: true` di [PETA_SAMPEL_IDENTIK.md](PETA_SAMPEL_IDENTIK.md)). Modul `kloning_patokan` dan `merged` disembunyikan dari preview deploy sampai seluruh pola dasar selesai direview.
+
 1. **Gemini App HP (`@Utbk-Mcp`)**
-   - Baca `docs/PROMPT_POLA.md` + panggil `get_module_context(kode)` (1 panggilan untuk tracker + silabus + draf modul).
+   - Baca `docs/PROMPT_POLA.md` + panggil `get_module_context(kode)` (pastikan `sampel_prioritas: true`).
    - Tampilkan ringkasan rancangan singkat jika diminta konfirmasi, atau langsung tulis bila diminta eksekusi langsung.
    - Gunakan `multi_patch` (1× commit atomik & 1× konfirmasi) untuk sekaligus menyimpan `content/{subtes}/{kode}.json` dan memperbarui status di `data/tracker_revisi.json` ke `revisi_gemini` (`last_editor: "gemini-mcp"`).
 
-2. **Antigravity Cloud HP**
-   - Jalankan `git pull --rebase`.
-   - Jalankan `python3 scripts/validate_content.py --all` (atau `--changed` / `--file <path>`).
-   - Jalankan `python3 scripts/build_preview.py --file <path>` (atau `--all`).
-   - Cek tampilan di layar HP (`360px`) → ubah status ke `cek_hp` lalu `final`.
+2. **Auto-Deploy Preview Cloudflare Pages & Antigravity Cloud HP**
+   - Setiap push ke `main` langsung di-build oleh Cloudflare Pages dengan `python3 scripts/build_preview.py --all` (output: `preview/`, otomatis menulis `preview/_headers` `noindex, nofollow` & `no-cache`).
+   - Mode default `--all` **hanya menampilkan 27 sampel pola dasar** dan menyembunyikan 79 modul kloning/merged. (Gunakan `--full` hanya setelah fase review pola dasar selesai.)
+   - Di Antigravity Cloud HP: `git pull --rebase` → `python3 scripts/validate_content.py --all` → cek tampilan HP `360px` → ubah status ke `cek_hp` lalu `final`.
 
 3. **Rilis ke Web Utama**
    - Hanya dilakukan secara manual/terkontrol untuk file berstatus `final`.

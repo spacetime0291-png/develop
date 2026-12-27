@@ -85,15 +85,17 @@ Referensi struktur JSON aktif: [schema_materi_reference.txt](schema_materi_refer
 
 ## 4. Protokol Kerja Baku `@Utbk-Mcp` & Alur HP
 
+> **Kunci Fase Aktif (Fokus Pola Materi Dasar):** Pekerjaan ke depan **HANYA** menggarap **27 sampel pola dasar** (`sampel_prioritas: true`: 18 `patokan_klaster` + 9 `unik_manual` di [PETA_SAMPEL_IDENTIK.md](PETA_SAMPEL_IDENTIK.md)). Seluruh 72 modul `kloning_patokan` dan 7 `merged` **ditahan & disembunyikan** dari preview deploy (`scripts/build_preview.py --all` default mode Pola Dasar; `--full` baru dibuka setelah fase review pola dasar selesai).
+
 ### Protokol Kerja Baku `@Utbk-Mcp`
-1. **Baca acuan hemat token:** baca [PROMPT_POLA.md](PROMPT_POLA.md) + panggil `get_module_context(kode)` untuk mengambil isi JSON mentah dan metadata tracker (`pola`, `modifiers`, `peran_sampel`, `patokan_rujukan`, dan `catatan_tambalan` jika ada modul `MERGED`).
-2. **Kloning format 100% identik (khusus `peran_sampel: "kloning_patokan"`):** jika `patokan_rujukan` sudah berstatus `cek_hp`/`final`, baca `content/{subtes}/{patokan_rujukan}.json` dan tiru 100% struktur key, komponen UI, jenis visual/tabel, serta rotasi tipe soalnya dengan substansi/angka/konteks baru.
+1. **Cek Gate Fase Aktif & baca acuan hemat token:** baca [PROMPT_POLA.md](PROMPT_POLA.md) + panggil `get_module_context(kode)`. Pastikan `sampel_prioritas: true` selama fase review pola dasar aktif (jangan garap modul `kloning_patokan` kecuali user secara eksplisit membuka fase produksi massal).
+2. **Kloning format 100% identik (hanya setelah fase produksi massal dibuka):** untuk `peran_sampel: "kloning_patokan"`, baca `content/{subtes}/{patokan_rujukan}.json` yang sudah `cek_hp`/`final` dan tiru 100% struktur key, komponen UI, jenis visual/tabel, serta rotasi tipe soalnya dengan substansi/angka/konteks baru.
 3. **Rancang singkat / eksekusi langsung:** tampilkan ringkasan rancangan singkat jika user meminta konfirmasi, atau langsung tulis bila user meminta eksekusi langsung.
 4. **Tulis & perbarui status dalam 1 commit atomik:** gunakan `multi_patch` untuk sekaligus menulis `content/{subtes}/{kode}.json` dan memperbarui status di `data/tracker_revisi.json` menjadi `revisi_gemini` (`last_editor: "gemini-mcp"`).
 
-### Alur Lanjutan di Antigravity Cloud HP
+### Alur Lanjutan di Antigravity Cloud HP & Auto-Deploy Preview
 1. `git pull --rebase`
 2. Validasi: `python3 scripts/validate_content.py --all` (atau `--changed` / `--file <path>`).
-3. Build preview 360px: `python3 scripts/build_preview.py --file <path>` (atau `--all`).
+3. Build preview 360px: `python3 scripts/build_preview.py --all` (otomatis dijalankan juga oleh Cloudflare Pages; default hanya merender & menampilkan **27 sampel pola dasar**, menyembunyikan 79 modul kloning/merged, serta menulis `preview/_headers` `noindex, nofollow` & `no-cache`).
 4. Cek tampilan di layar HP `360px` → ubah status ke `validasi_ag` → `cek_hp` → `final`.
 5. **Rilis ke web utama**: hanya manual/terkontrol untuk file berstatus `final`.

@@ -17,16 +17,17 @@ Wajib dibaca sebelum menyusun atau merevisi materi/naskah video.
    - Gunakan patch terarah pada `content/{subtes}/{kode}.json`; dilarang *rewrite* penuh untuk revisi parsial.
    - Pertahankan `<svg>...</svg>` utuh dengan atribut `viewBox`. Jangan pernah meninggalkan `[SVG_STRIPPED:` atau `[SVG_TERLAMPIR:`.
 
-3. **Validasi, Preview 360px, & Tracker Wajib**
+3. **Validasi, Preview 360px (Mode Pola Dasar), & Tracker Wajib**
+   - **FASE AKTIF — FOKUS 27 SAMPEL POLA DASAR:** Seluruh pengerjaan materi teks saat ini **HANYA** untuk 27 modul `sampel_prioritas: true` (`18 patokan_klaster` `K01`–`K18` + `9 unik_manual` `U01`–`U09` sesuai [docs/PETA_SAMPEL_IDENTIK.md](docs/PETA_SAMPEL_IDENTIK.md)). **Dilarang** menggarap 72 modul `kloning_patokan` sebelum fase review pola dasar selesai.
    - Selalu `git pull --rebase` sebelum mengedit.
    - Validasi setiap perubahan:
      ```bash
      python3 scripts/validate_content.py --changed
      ```
      (atau `--file <path>` / `--subtes <kode>` / `--all`).
-   - Build preview HTML HP 360px:
+   - Build preview HTML HP 360px (auto-deploy Cloudflare Pages memakai `python3 scripts/build_preview.py --all`, output `preview/`; mode default **menyembunyikan** 79 modul non-pola-dasar & otomatis menulis `preview/_headers`; tambahkan `--full` hanya setelah review pola dasar tuntas):
      ```bash
-     python3 scripts/build_preview.py --file content/{subtes}/{kode}.json
+     python3 scripts/build_preview.py --all
      ```
    - Perbarui status di `data/tracker_revisi.json`:
      `todo` -> `revisi_gemini` -> `validasi_ag` -> `cek_hp` -> `final`.

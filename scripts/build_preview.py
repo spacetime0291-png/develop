@@ -821,9 +821,24 @@ BASE_CSS = """
     margin-bottom: 8px;
   }
   .index-link:hover { border-color: var(--accent); }
+  .index-link.is-todo { opacity: 0.78; }
+  .index-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; align-items: center; }
+  .index-pill {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 0.7em;
+    font-weight: 700;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--accent-soft);
+  }
+  .index-pill.ready { background: var(--ok-soft); border-color: var(--ok); color: var(--ok-text); }
+  .index-pill.todo { background: var(--surface-2); border-color: var(--border-strong); color: var(--text-muted); }
+  .index-pill.unik { background: rgba(167, 139, 250, 0.16); border-color: rgba(167, 139, 250, 0.42); color: #DDD6FE; }
   .index-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; font-size: 0.95em; }
   .index-meta { font-size: 0.77em; color: var(--text-muted); }
-  .filter-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
   .filter-chip {
     background: var(--surface);
     border: 1px solid var(--border-strong);
@@ -935,13 +950,36 @@ INTERACTIVE_JS = """
       });
     });
 
+    let activeFocus = 'ALL';
+    let activeSubtes = 'ALL';
+    function applyIndexFilters() {
+      document.querySelectorAll('.index-link[data-subtes]').forEach((link) => {
+        const sub = link.getAttribute('data-subtes') || '';
+        const role = link.getAttribute('data-role') || '';
+        const ready = link.getAttribute('data-ready') === '1';
+        const matchSub = (activeSubtes === 'ALL' || sub === activeSubtes);
+        let matchFocus = true;
+        if (activeFocus === 'READY') matchFocus = ready;
+        else if (activeFocus === 'TODO') matchFocus = !ready;
+        else if (activeFocus === 'KLASTER') matchFocus = (role === 'patokan_klaster');
+        else if (activeFocus === 'UNIK') matchFocus = (role === 'unik_manual');
+        link.style.display = (matchSub && matchFocus) ? 'block' : 'none';
+      });
+    }
+
+    document.querySelectorAll('.filter-chip[data-focus]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        activeFocus = chip.getAttribute('data-focus') || 'ALL';
+        document.querySelectorAll('.filter-chip[data-focus]').forEach((c) => c.classList.toggle('active', c === chip));
+        applyIndexFilters();
+      });
+    });
+
     document.querySelectorAll('.filter-chip[data-subtes]').forEach((chip) => {
       chip.addEventListener('click', () => {
-        const sub = chip.getAttribute('data-subtes');
-        document.querySelectorAll('.filter-chip').forEach((c) => c.classList.toggle('active', c === chip));
-        document.querySelectorAll('.index-link[data-subtes]').forEach((link) => {
-          link.style.display = (sub === 'ALL' || link.getAttribute('data-subtes') === sub) ? 'block' : 'none';
-        });
+        activeSubtes = chip.getAttribute('data-subtes') || 'ALL';
+        document.querySelectorAll('.filter-chip[data-subtes]').forEach((c) => c.classList.toggle('active', c === chip));
+        applyIndexFilters();
       });
     });
   })();
@@ -1791,6 +1829,7 @@ def wrap_html(title: str, body_html: str, source_rel: str, is_index: bool = Fals
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>{html.escape(title)} — Preview UTBK</title>
   <style>{BASE_CSS}</style>{KATEX_HEAD}
 </head>
@@ -1847,43 +1886,165 @@ def _extract_html_title(html_path: Path) -> str:
     return html.unescape(m.group(1).strip()) if m else html_path.stem
 
 
-def build_index(entries: list[tuple[str, Path, str, str]], tracker_index: dict[str, dict]) -> Path:
+READY_STATUSES = {"revisi_gemini", "validasi_ag", "cek_hp", "final"}
+
+
+def is_base_sample(kode: str, tracker_index: dict[str, dict]) -> bool:
+    meta = tracker_index.get(kode.lower())
+    if not isinstance(meta, dict):
+        return False
+    if meta.get("sampel_prioritas") is True:
+        return True
+    return str(meta.get("peran_sampel") or "") in {"patokan_klaster", "unik_manual"}
+
+
+def count_clone_children(tracker_index: dict[str, dict]) -> dict[str, int]:
+    counts: dict[str, int] = {}
+    for meta in tracker_index.values():
+        if not isinstance(meta, dict):
+            continue
+        if str(meta.get("peran_sampel") or "") == "kloning_patokan":
+            ref = str(meta.get("patokan_rujukan") or "").lower()
+            if ref:
+                counts[ref] = counts.get(ref, 0) + 1
+    return counts
+
+
+def build_index(
+    entries: list[tuple[str, Path, str, str]],
+    tracker_index: dict[str, dict],
+    include_full: bool = False,
+) -> Path:
     PREVIEW_DIR.mkdir(parents=True, exist_ok=True)
-    subtes_order = sorted({e[3] for e in entries})
-    chips = ['<button type="button" class="filter-chip active" data-subtes="ALL">Semua</button>']
+    visible_entries = (
+        entries
+        if include_full
+        else [e for e in entries if is_base_sample(e[1].stem, tracker_index)]
+    )
+    clone_counts = count_clone_children(tracker_index)
+
+    def _sort_key(item: tuple[str, Path, str, str]) -> tuple[int, int, str, str]:
+        stem = item[1].stem.lower()
+        meta = tracker_index.get(stem) or {}
+        status = str(meta.get("status") or "todo").lower()
+        role = str(meta.get("peran_sampel") or "")
+        klaster = str(meta.get("klaster_format") or "ZZZ")
+        ready_rank = 0 if status in READY_STATUSES else 1
+        role_rank = 0 if role == "patokan_klaster" else (1 if role == "unik_manual" else 2)
+        return (ready_rank, role_rank, klaster, stem)
+
+    visible_entries = sorted(visible_entries, key=_sort_key)
+
+    ready_count = 0
+    klaster_count = 0
+    unik_count = 0
+    todo_count = 0
+    for _, out_path, _, _ in visible_entries:
+        meta = tracker_index.get(out_path.stem.lower()) or {}
+        status = str(meta.get("status") or "todo").lower()
+        role = str(meta.get("peran_sampel") or "")
+        if status in READY_STATUSES:
+            ready_count += 1
+        else:
+            todo_count += 1
+        if role == "patokan_klaster":
+            klaster_count += 1
+        elif role == "unik_manual":
+            unik_count += 1
+
+    focus_chips = [
+        f'<button type="button" class="filter-chip active" data-focus="ALL">Semua ({len(visible_entries)})</button>',
+        f'<button type="button" class="filter-chip" data-focus="READY">Siap Review ({ready_count})</button>',
+        f'<button type="button" class="filter-chip" data-focus="KLASTER">Patokan Klaster ({klaster_count})</button>',
+        f'<button type="button" class="filter-chip" data-focus="UNIK">Unik Manual ({unik_count})</button>',
+        f'<button type="button" class="filter-chip" data-focus="TODO">Todo ({todo_count})</button>',
+    ]
+
+    subtes_order = sorted({e[3] for e in visible_entries})
+    sub_chips = ['<button type="button" class="filter-chip active" data-subtes="ALL">Semua Subtes</button>']
     for sub in subtes_order:
-        chips.append(
+        sub_chips.append(
             f'<button type="button" class="filter-chip" data-subtes="{html.escape(sub)}">{html.escape(sub)}</button>'
         )
 
     cards = []
-    for title, out_path, source_rel, sub in entries:
-        meta = tracker_index.get(out_path.stem.lower()) or {}
+    for title, out_path, source_rel, sub in visible_entries:
+        kode = out_path.stem.lower()
+        meta = tracker_index.get(kode) or {}
         pola = str(meta.get("pola") or "")
-        status = str(meta.get("status") or "")
-        pola_part = f" &middot; {html.escape(pola)}" if pola else ""
-        status_part = f" &middot; {html.escape(status)}" if status else ""
+        status = str(meta.get("status") or "todo")
+        role = str(meta.get("peran_sampel") or "")
+        klaster = str(meta.get("klaster_format") or "")
+        mods = [str(m) for m in (meta.get("modifiers") or [])]
+        is_ready = status.lower() in READY_STATUSES
+
+        pills = []
+        if klaster:
+            kl_cls = " unik" if role == "unik_manual" else ""
+            pills.append(f'<span class="index-pill{kl_cls}">{html.escape(klaster)}</span>')
+        st_cls = " ready" if is_ready else " todo"
+        st_label = f"Siap Review · {status}" if is_ready else "Belum Revisi · todo"
+        pills.append(f'<span class="index-pill{st_cls}">{html.escape(st_label)}</span>')
+        if pola:
+            pills.append(f'<span class="index-pill">{html.escape(pola)}</span>')
+        if role == "patokan_klaster":
+            n_clones = clone_counts.get(kode, 0)
+            pills.append(f'<span class="index-pill">Patokan &rarr; {n_clones} kembar</span>')
+        elif role == "unik_manual":
+            pills.append('<span class="index-pill unik">Unik 1-of-1</span>')
+
+        mod_part = f" &middot; {', '.join(html.escape(m) for m in mods)}" if mods else ""
+        todo_cls = "" if is_ready else " is-todo"
         cards.append(
-            f'<a class="index-link" data-subtes="{html.escape(sub)}" href="{html.escape(out_path.name)}">'
+            f'<a class="index-link{todo_cls}" data-subtes="{html.escape(sub)}" '
+            f'data-role="{html.escape(role)}" data-ready="{"1" if is_ready else "0"}" '
+            f'href="{html.escape(out_path.name)}">'
+            f'<div class="index-badges">{"".join(pills)}</div>'
             f'<div class="index-title">{html.escape(title)}</div>'
-            f'<div class="index-meta">{html.escape(sub)}{pola_part}{status_part} &middot; {html.escape(source_rel)}</div>'
+            f'<div class="index-meta">{html.escape(kode)} &middot; {html.escape(sub)}{mod_part}</div>'
             "</a>"
         )
+
+    hidden_count = max(0, len(tracker_index) - len(visible_entries)) if (tracker_index and not include_full) else 0
+    if include_full:
+        header_title = "Preview Materi UTBK (Lengkap)"
+        header_desc = f"Menampilkan seluruh {len(visible_entries)} modul di layar HP 360px (Dark Mode)."
+    else:
+        header_title = "Preview Pola Materi Dasar UTBK"
+        header_desc = (
+            f"Fokus review {len(visible_entries)} sampel pola dasar "
+            f"({klaster_count} Patokan Klaster + {unik_count} Unik Manual; "
+            f"{ready_count} siap review). "
+            f"{hidden_count} modul kloning/merged disembunyikan sementara."
+        )
+
     body = (
-        '<div class="card"><h1>Preview Materi UTBK</h1>'
-        f"<p>Total {len(entries)} modul siap pratinjau di layar HP 360px (Dark Mode).</p></div>"
-        f'<div class="filter-bar">{"".join(chips)}</div>'
+        f'<div class="card"><h1>{html.escape(header_title)}</h1>'
+        f"<p>{html.escape(header_desc)}</p></div>"
+        f'<div class="filter-bar">{"".join(focus_chips)}</div>'
+        f'<div class="filter-bar">{"".join(sub_chips)}</div>'
         + "".join(cards)
     )
     index_path = PREVIEW_DIR / "index.html"
     index_path.write_text(
-        wrap_html("Daftar Preview UTBK", body, "preview/index.html", is_index=True),
+        wrap_html(header_title, body, "preview/index.html", is_index=True),
+        encoding="utf-8",
+    )
+    headers_path = PREVIEW_DIR / "_headers"
+    headers_path.write_text(
+        "/*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-cache, must-revalidate\n",
         encoding="utf-8",
     )
     return index_path
 
 
-def collect_files(file_arg: str | None, subtes_arg: str | None, scan_all: bool) -> list[Path]:
+def collect_files(
+    file_arg: str | None,
+    subtes_arg: str | None,
+    scan_all: bool,
+    tracker_index: dict[str, dict],
+    include_full: bool = False,
+) -> list[Path]:
     if file_arg:
         p = Path(file_arg)
         if not p.is_absolute():
@@ -1893,11 +2054,13 @@ def collect_files(file_arg: str | None, subtes_arg: str | None, scan_all: bool) 
         d = CONTENT_DIR / subtes_arg.lower()
         if not d.exists():
             return []
-        return sorted(p for p in d.rglob("*") if p.is_file() and p.suffix.lower() in SUPPORTED_EXTS)
+        found = sorted(p for p in d.rglob("*") if p.is_file() and p.suffix.lower() in SUPPORTED_EXTS)
+        return found if include_full else [p for p in found if is_base_sample(p.stem, tracker_index)]
     if scan_all:
         if not CONTENT_DIR.exists():
             return []
-        return sorted(p for p in CONTENT_DIR.rglob("*") if p.is_file() and p.suffix.lower() in SUPPORTED_EXTS)
+        found = sorted(p for p in CONTENT_DIR.rglob("*") if p.is_file() and p.suffix.lower() in SUPPORTED_EXTS)
+        return found if include_full else [p for p in found if is_base_sample(p.stem, tracker_index)]
     return []
 
 
@@ -1906,15 +2069,20 @@ def main(argv: list[str] | None = None) -> int:
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--file", help="Path file tertentu yang akan dirender.")
     group.add_argument("--subtes", help="Kode subtes di content/ (mis. pu, pk, lbe).")
-    group.add_argument("--all", action="store_true", help="Render semua file .json/.md di content/.")
+    group.add_argument("--all", action="store_true", help="Render sampel pola dasar (default) atau seluruh modul (--full).")
+    parser.add_argument(
+        "--full",
+        action="store_true",
+        help="Sertakan semua modul (termasuk kloning_patokan); default hanya 27 sampel pola dasar.",
+    )
     args = parser.parse_args(argv)
 
-    files = collect_files(args.file, args.subtes, args.all)
+    tracker_index = load_tracker_index()
+    files = collect_files(args.file, args.subtes, args.all, tracker_index, include_full=args.full)
     if not files:
         print("FAIL: Tidak ada file yang ditemukan untuk dirender.")
         return 1
 
-    tracker_index = load_tracker_index()
     entries: list[tuple[str, Path, str, str]] = []
     for path in files:
         if not path.exists():
@@ -1926,18 +2094,28 @@ def main(argv: list[str] | None = None) -> int:
         print(f"BUILT {rel_out} (dari {entry[2]})")
 
     if args.all:
+        if not args.full:
+            # Bersihkan HTML non-pola-dasar lama dari preview/ tanpa menyentuh _headers atau index.html
+            for existing in sorted(PREVIEW_DIR.glob("*.html")):
+                if existing.name == "index.html":
+                    continue
+                if not is_base_sample(existing.stem, tracker_index):
+                    existing.unlink(missing_ok=True)
         index_entries = entries
     else:
         seen = {e[1].name: e for e in entries}
         for existing in sorted(PREVIEW_DIR.glob("*.html")):
             if existing.name == "index.html" or existing.name in seen:
                 continue
+            if not args.full and not is_base_sample(existing.stem, tracker_index):
+                continue
             sub = existing.stem.split("-")[0].upper()
             seen[existing.name] = (_extract_html_title(existing), existing, f"preview/{existing.name}", sub)
         index_entries = sorted(seen.values(), key=lambda e: e[1].name)
 
-    index_path = build_index(index_entries, tracker_index)
-    print(f"BUILT {index_path.relative_to(REPO_ROOT).as_posix()} ({len(index_entries)} file)")
+    index_path = build_index(index_entries, tracker_index, include_full=args.full)
+    mode_label = "FULL" if args.full else "POLA DASAR ONLY"
+    print(f"BUILT {index_path.relative_to(REPO_ROOT).as_posix()} ({len(index_entries)} file, mode={mode_label})")
     return 0
 
 
