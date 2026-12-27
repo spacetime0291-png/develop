@@ -1,8 +1,8 @@
 # AGENTS.md — Aturan Kerja Repo `spacetime0291-png/develop`
 
-Acuan utama tunggal materi: [docs/KONTEKS_FINAL.md](docs/KONTEKS_FINAL.md).
-Acuan utama tunggal video: [docs/KONTEKS_VIDEO_FINAL.md](docs/KONTEKS_VIDEO_FINAL.md).
-Wajib dibaca sebelum menyusun atau merevisi materi/naskah video.
+Acuan utama tunggal materi: [docs/KONTEKS_FINAL.md](docs/KONTEKS_FINAL.md) + peta fokus aktif [docs/PETA_SAMPEL_IDENTIK.md](docs/PETA_SAMPEL_IDENTIK.md) (**27 sampel dasar teks**).
+Acuan utama tunggal video: [docs/KONTEKS_VIDEO_FINAL.md](docs/KONTEKS_VIDEO_FINAL.md) + peta fokus aktif [video/PETA_SAMPEL_VIDEO_IDENTIK.md](video/PETA_SAMPEL_VIDEO_IDENTIK.md) (**25 sampel dasar video**).
+Wajib dibaca sebelum menyusun atau merevisi materi/naskah video. **Selama fase review pola dasar aktif, DILARANG menggarap modul/episode `kloning_patokan` sebelum fase produksi massal dibuka.**
 
 ## Aturan Wajib
 

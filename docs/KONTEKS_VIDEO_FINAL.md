@@ -24,13 +24,19 @@ Seluruh komponen berikut berstatus **LEGACY** dan diarsipkan ke `d:\audio final\
 - Skrip lama: `03_post_audio.py`, `04_build_web_scene.py`, `05_qa_web_player.py`, `gen_v9_scene_cdp.py`.
 - `assets_cta/` (dihapus/diarsipkan sesuai keputusan 0 CTA lisan).
 
-## 5. Pembagian Kerja Repo `develop` vs `d:\audio final`
+## 5. Pembagian Kerja Repo `develop` vs `d:\audio final` & Gate Fase Aktif
+
+> **FASE AKTIF VIDEO — FOKUS 25 SAMPEL DASAR ONLY:** Pekerjaan naskah & review video ke depan **dikunci HANYA pada 25 sampel dasar** (`sampel_video_prioritas: true`: 19 `patokan_klaster` `VK01`–`VK19` + 6 `unik_manual` `VU01`–`VU06` di [video/PETA_SAMPEL_VIDEO_IDENTIK.md](../video/PETA_SAMPEL_VIDEO_IDENTIK.md)). Seluruh **116 episode `kloning_patokan`** dibekukan sampai 25 sampel dasar lulus review, agar produksi massal sisanya tinggal meniru 100% struktur file `patokan_video_rujukan`.
+
 - **`d:\develop\video\`** (repo teks & kendali, dapat diedit via `@Utbk-Mcp`):
-  - `video/master_produksi_v3.csv`
+  - `video/RANCANGAN_VIDEO_V4.md` (spesifikasi pedagogi v4.1, 7 sub-format, 3 modifiers, 12 komponen Remotion)
+  - `video/PETA_SAMPEL_VIDEO_IDENTIK.md` (peta resmi 25 sampel dasar + 116 kloning identik)
+  - `video/master_produksi_v4.csv` (SSOT 141 episode termasuk kolom `klaster_video`, `peran_sampel_video`, `patokan_video_rujukan`, `sampel_video_prioritas`; `master_produksi_v3.csv` bersifat legacy)
+  - `video/remotion_contract/` (`schema.ts` & `showcase_v41.scene.json`)
+  - `video/scripts/` (naskah episode `*.v4.json`)
+  - `video/scenes/` (`*.scene.json` per episode)
   - `video/curriculum_specs/`
-  - `video/scripts/` (naskah episode `.json` / `.txt` / `.md`)
-  - `video/scenes/` (`scene.json` per episode)
 - **`d:\audio final\`** (pabrik video offline lokal):
   - Menyimpan seluruh file biner media (`.mp3`, `.wav`, `.mp4`, `.webp`, `.png`) dan proyek `remotion_web/`.
 - **Larangan keras**: jangan pernah commit file biner media ke repo `spacetime0291-png/develop`.
-- Sinkronisasi dua arah khusus file teks ringan dilakukan menggunakan `d:\audio final\scripts\sync_develop_video.py`.
+- Sinkronisasi dua arah khusus file teks ringan dilakukan menggunakan `video/sync_develop_video.py`.

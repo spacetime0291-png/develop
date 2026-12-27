@@ -132,27 +132,35 @@ Seluruh 141 episode dirender dari **tepat 12 blok React reusable** berikut — *
 
 ---
 
-## 6. Rencana Uji Coba Canary (7 Episode — 100% Cakupan Sub-Format)
+## 6. Peta Sampel Dasar Video (25 Sampel: 19 Patokan Klaster + 6 Unik 1-of-1)
 
-Sebelum menulis 141 naskah penuh, uji **7 Episode Canary** yang mewakili seluruh 7 Sub-Format dan 3 Modifiers sekaligus:
+> **Pembaruan Fase Fokus:** Pengujian 7 Episode Canary awal diperluas menjadi **25 Sampel Dasar Video 100% Identik** agar setiap satu dari **116 episode sisanya (`kloning_patokan`)** memiliki tepat **1 file naskah & `scene.json` patokan** dengan kombinasi komponen Remotion, preset visual, dan `style_key` yang identik. Daftar lengkap 19 Klaster (`VK01`–`VK19`), 6 Unik (`VU01`–`VU06`), dan urutan Gelombang A/B dikunci di **`video/PETA_SAMPEL_VIDEO_IDENTIK.md`** serta kolom `klaster_video`, `peran_sampel_video`, `patokan_video_rujukan`, `sampel_video_prioritas` di **`video/master_produksi_v4.csv`**.
 
-| No | Episode Canary | Sub-Format & Modifier | Tier | Hal Spesifik yang Diuji |
-| :---: | :--- | :--- | :---: | :--- |
-| **1** | `pu-02-02-p2` *(Negasi Tricky)* | `V1A` | `TUNTAS` | Teks revisi sudah siap; uji pembahasan tuntas 4 pola negasi tricky (bantahan implikasi, De Morgan, biimplikasi, batas angka) tanpa gantung & tanpa hook garing. |
-| **2** | `pbm-01-03` *(Kata Baku & K-T-S-P)* | `V1B` | `TUNTAS` | Uji disiplin katalog datar: tidak membacakan daftar hafalan, fokus 4 jebakan terbesar + K-T-S-P lalu lempar ke `TABLE_KATA_BAKU` HTML. |
-| **3** | `pk-01-05-p3` *(Grafik Parabola)* | `V2A` + `VISUAL_FIRST` | `TUNTAS` | Uji `GeoGraphCanvas` + `StepMathBoard` vertikal KaTeX + kasus batas pada 1 part dari sub-bab pecah-3. |
-| **4** | `pk-02-05` *(Flowchart)* atau `ppu-04-04` *(Bahasa Panda)* | `V2B` | `TUNTAS` | Uji `LiveTraceTable` (iterasi / alignment morfem) tanpa definisi teori di pembuka. |
-| **5** | `pm-01-03-p1` *(Larutan, Skala Luas $k^2$, Bagi Hasil)* | `V3` + `VISUAL_FIRST` | `TUNTAS` | Uji `DataFilterCard` → `ThreeStageModel` → cek realita satuan tanpa dinding cerita panjang. |
-| **6** | `lbe-01-01` *(Main Idea & Summary)* | `V4A` + `BILINGUAL_EN` | `TUNTAS` | Uji penggabungan LBE, keterbacaan *X-Ray* 1–2 kalimat Inggris + `DistractorStrikeList` di layar HP 720p, & audio bilingual. |
-| **7** | `pu-01-05` *(5 Skala Kepastian)* | `V4B` + `VISUAL_FIRST` | `TUNTAS` | Uji `RuleContrastDiff` mode matriks 5 status pada 1 premis + uji batas tabel mini. |
+**Gate Fase Aktif:** Fokus pekerjaan video ke depan **HANYA pada 25 sampel dasar** (7 sudah `DRAFT_OK` + 18 baru; **13 sampel pertama** = 7 eksisting + 6 Gelombang A sudah mengunci 84% / 118 dari 141 episode). Seluruh 116 episode `kloning_patokan` baru diproduksi massal setelah sampel dasarnya lulus review HP 720p.
 
-### Workflow 3 Fase Eksekusi (Hemat Limit Antigravity)
-1. **Fase 1 — Build `remotion_web/` Modular (Khusus Sisa Limit Antigravity Hari Ini):**
-   - Antigravity membangun 12 komponen modular di `d:\audio final\remotion_web/` + `scene_linter.py` + `05_render_mp4.py` + 1 mock `scene.json` uji coba yang menguji seluruh 12 komponen, lalu merender 1 MP4 720p valid dan memverifikasi lewat `ffprobe` + screenshot 360px.
-2. **Fase 2 — Tulis & Audit 7 Naskah Canary (0 Token AGY, via `@Utbk-Mcp`):**
-   - Tulis `video/scripts/{id}.v4.json` mengikuti rumus anggaran kata (`B1`/`B2`) dan teks web revisi, lalu audit rasa bahasa, akurasi, dan batasan layar ≤25 kata.
-3. **Fase 3 — Generate Audio TTS & Render 7 MP4 Canary (100% Lokal `d:\audio final`):**
-   - Generate audio `.mp3`, compile `scene.json` (≤220 baris), render 7 MP4 720p, dan **tonton langsung di layar HP** (portrait & landscape).
+### 7 Sampel Canary Eksisting (Sudah `DRAFT_OK` + `MOCK_OK` — Membuka 40 Episode Kembar)
+
+| No | Episode Canary | Klaster | Sub-Format & Modifier | Tier | Hal Spesifik yang Sudah Diuji |
+| :---: | :--- | :---: | :--- | :---: | :--- |
+| **1** | `pu-02-02-p2` *(Negasi Tricky)* | `VK01` *(+6 ep)* | `V1A` | `TUNTAS` | Logika verbal & panah implikasi (`LogicArrowVenn`, `Varo`). |
+| **2** | `pbm-01-03` *(Kata Baku & K-T-S-P)* | `VK04` *(+8 ep)* | `V1B` | `TUNTAS` | Filter katalog kata/ejaan (`RuleContrastDiff(wrong_vs_right)` + `TABLE_KATA_BAKU`). |
+| **3** | `pk-01-05-p3` *(Grafik Parabola)* | `VK07` *(+10 ep)* | `V2A` + `VISUAL_FIRST` | `TUNTAS` | `GeoGraphCanvas` (`cartesian_parabola`) + `StepMathBoard` vertikal KaTeX. |
+| **4** | `pk-02-05` *(Flowchart)* | `VU02` *(Unik)* | `V2B` + `VISUAL_FIRST` | `TUNTAS` | `LiveTraceTable(trace_grid)` + `GeoGraphCanvas` tanpa intro teori. |
+| **5** | `pm-01-03-p1` *(Larutan, Skala $k^2$, Bagi Hasil)* | `VK13` *(+9 ep)* | `V3` + `VISUAL_FIRST` | `TUNTAS` | `DataFilterCard` → `ThreeStageModel` → `GeoGraphCanvas` → cek satuan. |
+| **6** | `lbe-01-01` *(Main Idea & Summary)* | `VK17` *(+5 ep)* | `V4A` + `BILINGUAL_EN` | `TUNTAS` | X-Ray 1–2 kalimat Inggris + `DistractorStrikeList` + audio `LBE_BILINGUAL`. |
+| **7** | `pu-01-05` *(5 Skala Kepastian)* | `VU05` *(Unik)* | `V4B` + `VISUAL_FIRST` | `TUNTAS` | `RuleContrastDiff(mini_matrix)` 5 status pada 1 premis + tabel mini. |
+
+### 18 Sampel Dasar Baru (Menutup 100% Celah Komponen & Membuka 76 Ep Kembar Sisanya)
+- **Gelombang A (6 Patokan Tergemuk — membuka 65 ep kembar):** `pk-01-02-p1` (`VK06`, +22 ep `V2A` KaTeX non-visual), `pm-01-04` (`VK12`, +12 ep `V3` non-visual), `lbi-03-03` (`VK16`, +12 ep `V4A` Wacana ID), `ppu-03-01` (`VK02`, +9 ep `V1A` Sintaksis `Sulafat`), `pbm-02-01` (`VK05`, +5 ep `V1B` Tanda Baca/Konjungsi kalimat utuh), `pk-05-02-p1` (`VK08`, +5 ep `V2A` Geometri 2D).
+- **Gelombang B (8 Patokan Kecil — membuka 11 ep kembar):** `pu-01-04-p1` (`VK15`), `pm-04-01-p2` (`VK14`), `pk-05-03-p3` (`VK09`), `pu-02-05-p1` (`VK11`), `lbe-02-03` (`VK03`), `lbe-03-04` (`VK18`), `lbi-02-04` (`VK19`), `pk-03-01-p1` (`VK10`).
+- **4 Unik 1-of-1 Baru:** `pu-02-04` (`VU01`), `ppu-04-04` (`VU03`), `pu-03-02` (`VU04`), `lbi-03-01` (`VU06`).
+
+### Workflow 3 Fase Eksekusi (Fokus Sampel Dasar Dulu)
+1. **Fase 1 — Build `remotion_web/` Modular & 7 Canary Awal:** *(SELESAI — 12 komponen aktif & 7 Canary `DRAFT_OK`/`MOCK_OK`)*.
+2. **Fase 2 — Kunci & Review 25 Sampel Dasar Video (7 Eksisting + 18 Baru via `@Utbk-Mcp` + Render Lokal):**
+   - Patuhi *Text-First Rule* (selaras dengan 27 sampel dasar materi teks di `docs/PETA_SAMPEL_IDENTIK.md`), tulis `video/scripts/{id}.v4.json`, validasi, render MP4 720p lokal, dan review langsung di HP.
+3. **Fase 3 — Produksi Massal 116 Episode `kloning_patokan`:**
+   - Dibuka setelah sampel dasar lulus 8 Gerbang Go/No-Go; setiap episode kloning meniru 100% struktur `video/scripts/{patokan_video_rujukan}.v4.json`.
 
 ### 8 Gerbang Lulus Go/No-Go (Sebelum Skala 141 Episode)
 1. **Opening Tepat Sub-Format:** Pembukaan ≤15 detik (30–45 kata), 0 frasa gimmick/definisi buku paket.
