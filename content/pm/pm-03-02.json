@@ -6,7 +6,9 @@
   "klasifikasi_materi": "INTI",
   "indikator_klasifikasi_web": "Inti (Prioritas Utama UTBK)",
   "pola": "T3",
-  "modifiers": ["VISUAL_BERAT"],
+  "modifiers": [
+    "VISUAL_BERAT"
+  ],
   "zona_1_peta_taktis": {
     "estimasi_menit_baca": 7,
     "frekuensi_utbk": "Sangat Tinggi",
@@ -171,57 +173,64 @@
   "ringkasan_kontras_cepat_markdown": "1. **Pembulatan Ke Atas (Belanja) vs Ke Bawah (Muatan):** kemasan terpal/cat selalu dibulatkan **ke atas** agar tidak kurang; jumlah kardus di kontainer selalu dibulatkan **ke bawah** per rusuk.\n2. **Volume Bahan Berongga vs Pejal:** pipa memiliki rongga tengah sehingga wajib memakai $R^2 - r^2$ (dengan $r = R - \\text{tebal}$), bukan $R^2$ saja.\n3. **Tinggi Air Fisik vs Batas Wadah:** hasil hitung $h$ hanya sah jika $h \\le t_{\\text{wadah}}$; bila $h > t_{\\text{wadah}}$, tinggi akhir terkunci di $t_{\\text{wadah}}$ karena sisanya tumpah.",
   "zona_3_uji_pemahaman": [
     {
-      "nomor_soal": 1,
-      "menguji_variasi_ke": [1],
-      "tipe_soal_utbk": "PG_5",
-      "pertanyaan_markdown": "Pengelola Sentra Logistik melapisi sisi luar dinding tabung ($d = 12\\text{ m}, t = 5\\text{ m}$) dan atap kerucut ($s = 10\\text{ m}$) silo dengan terpal membran ($50\\text{ m}^2$/gulung, Rp1.500.000,00/gulung, $\\pi = 3{,}14$). Selain itu, jalur pejalan kaki selebar $1\\text{ m}$ mengelilingi taman (persegi panjang $20 \\times 6\\text{ m}$ + dua setengah lingkaran diameter $6\\text{ m}$, $\\pi = \\frac{22}{7}$) dicat ($15\\text{ m}^2$/kaleng, Rp250.000,00/kaleng). Semua wajib beli utuh.\n\nBerapakah selisih biaya terpal silo dan cat jalur pejalan kaki?",
-      "opsi_jawaban": [
-        "A. Rp10.500.000,00",
-        "B. Rp10.750.000,00",
-        "C. Rp11.000.000,00",
-        "D. Rp13.250.000,00",
-        "E. Rp13.750.000,00"
+      "bedah_cepat_markdown": "**Langkah Vertikal:**\n1. Kain tenda ($r = 7\\text{ m}$): $2\\left(\\frac{22}{7}\\right)(7)(4) + \\left(\\frac{22}{7}\\right)(7)(8) = 176 + 176 = 352\\text{ m}^2 \\rightarrow 9$ gulung $= \\text{Rp}7.200.000{,}00$.\n2. Jalur lari ($r = 6\\text{ m}, R = 8\\text{ m}$): $2(16 \\times 2) + \\frac{22}{7}(8^2 - 6^2) = 64 + 88 = 152\\text{ m}^2 \\rightarrow 8$ kaleng $= \\text{Rp}2.400.000{,}00$.\n3. Selisih biaya: $7.200.000 - 2.400.000 = \\text{Rp}4.800.000{,}00$.\n\n**Bedah 4 pengecoh:**\n* **Opsi A salah:** membulatkan kain tenda ke bawah ($8$ gulung $= \\text{Rp}6.400.000{,}00$), padahal $320\\text{ m}^2 < 352\\text{ m}^2$.\n* **Opsi B salah:** melebihkan cat menjadi $9$ kaleng ($\\text{Rp}2.700.000{,}00$).\n* **Opsi D salah:** membulatkan cat ke bawah ($7$ kaleng $= \\text{Rp}2.100.000{,}00$), padahal $140\\text{ m}^2 < 152\\text{ m}^2$.\n* **Opsi E salah:** menjumlahkan kedua biaya alih-alih menghitung selisihnya.",
+      "kunci_jawaban": "C",
+      "menguji_variasi_ke": [
+        1
       ],
-      "kunci_jawaban": "B",
-      "bedah_cepat_markdown": "**Langkah Vertikal:**\n1. Terpal silo: $2(3{,}14)(6)(5) + (3{,}14)(6)(10) = 376{,}8\\text{ m}^2 \\rightarrow 8$ gulung $= \\text{Rp}12.000.000{,}00$.\n2. Jalur taman: $2(20 \\times 1) + \\frac{22}{7}(4^2 - 3^2) = 40 + 22 = 62\\text{ m}^2 \\rightarrow 5$ kaleng $= \\text{Rp}1.250.000{,}00$.\n3. Selisih: $12.000.000 - 1.250.000 = \\text{Rp}10.750.000{,}00$.\n\n**Bedah 4 pengecoh:**\n* **Opsi A salah:** membeli 7 gulung terpal (Rp10.500.000,00) padahal kurang dan belum dikurangi cat.\n* **Opsi C salah:** membulatkan cat ke bawah ($4$ kaleng $= \\text{Rp}1.000.000{,}00$).\n* **Opsi D salah:** menjumlahkan keduanya alih-alih mencari selisih.\n* **Opsi E salah:** ikut menghitung alas silo ($+113{,}04\\text{ m}^2 \\rightarrow 10$ gulung $= \\text{Rp}15.000.000{,}00$, lalu dikurangi cat).",
+      "nomor_soal": 1,
+      "opsi_jawaban": [
+        "A. Rp4.000.000,00",
+        "B. Rp4.500.000,00",
+        "C. Rp4.800.000,00",
+        "D. Rp5.100.000,00",
+        "E. Rp9.600.000,00"
+      ],
+      "pertanyaan_markdown": "Pengelola desa wisata mengganti sisi luar dinding tabung ($d = 14\\text{ m}, t = 4\\text{ m}$) dan atap kerucut ($s = 8\\text{ m}$) tenda pameran tanpa alas/plafon tengah memakai kain tahan air ($40\\text{ m}^2$/gulung, Rp800.000,00/gulung). Di area lain, jalur lari selebar $2\\text{ m}$ mengelilingi lapangan (persegi panjang $16 \\times 12\\text{ m}$ + dua setengah lingkaran diameter $12\\text{ m}$) dicat ($20\\text{ m}^2$/kaleng, Rp300.000,00/kaleng). Semua bahan wajib dibeli utuh ($\\pi = \\frac{22}{7}$).\n\nBerapakah selisih biaya kain tenda dan cat jalur lari?",
+      "tipe_soal_utbk": "PG_5",
       "visual": {
-        "tipe": "svg",
-        "kode": "<svg viewBox='0 0 360 185' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='185' fill='#0B1120' stroke='#1E293B' rx='10'/><text x='90' y='24' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>1. Silo</text><polygon points='90,38 50,82 130,82' fill='#38BDF8' fill-opacity='0.14' stroke='#38BDF8' stroke-width='2'/><rect x='50' y='82' width='80' height='64' fill='#38BDF8' fill-opacity='0.14' stroke='#38BDF8' stroke-width='2'/><text x='32' y='118' fill='#E2E8F0' font-family='sans-serif' font-size='11'>t=5</text><text x='122' y='60' fill='#E2E8F0' font-family='sans-serif' font-size='11'>s=10</text><text x='90' y='165' fill='#FBBF24' font-family='sans-serif' font-size='11' text-anchor='middle'>d = 12 m</text><line x1='180' y1='20' x2='180' y2='168' stroke='#1E293B' stroke-dasharray='4 4'/><text x='272' y='24' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>2. Taman + Jalur</text><path d='M 228 64 L 316 64 A 28 28 0 0 1 316 120 L 228 120 A 28 28 0 0 1 228 64 Z' fill='#4ADE80' fill-opacity='0.14' stroke='#4ADE80' stroke-width='2'/><path d='M 228 73 L 316 73 A 19 19 0 0 1 316 111 L 228 111 A 19 19 0 0 1 228 73 Z' fill='#0B1120' stroke='#FBBF24' stroke-dasharray='4 3'/><text x='272' y='96' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>20 × 6 m</text><text x='272' y='165' fill='#4ADE80' font-family='sans-serif' font-size='11' text-anchor='middle'>lebar jalur = 1 m</text></svg>",
-        "caption": "Sketsa data diketahui: dimensi fisik silo dan taman dengan jalur keliling 1 m."
+        "caption": "Sketsa data diketahui: dimensi tenda tabung-kerucut dan lapangan dengan jalur lari selebar 2 m.",
+        "kode": "<svg viewBox='0 0 360 185' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='185' fill='#0B1120' stroke='#1E293B' rx='10'/><text x='90' y='24' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>1. Tenda Pameran</text><polygon points='90,38 48,82 132,82' fill='#38BDF8' fill-opacity='0.14' stroke='#38BDF8' stroke-width='2'/><rect x='48' y='82' width='84' height='62' fill='#38BDF8' fill-opacity='0.14' stroke='#38BDF8' stroke-width='2'/><text x='28' y='118' fill='#E2E8F0' font-family='sans-serif' font-size='11'>t=4</text><text x='124' y='60' fill='#E2E8F0' font-family='sans-serif' font-size='11'>s=8</text><text x='90' y='165' fill='#FBBF24' font-family='sans-serif' font-size='11' text-anchor='middle'>d = 14 m</text><line x1='180' y1='20' x2='180' y2='168' stroke='#1E293B' stroke-dasharray='4 4'/><text x='272' y='24' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>2. Lapangan + Jalur</text><path d='M 232 62 L 312 62 A 30 30 0 0 1 312 122 L 232 122 A 30 30 0 0 1 232 62 Z' fill='#4ADE80' fill-opacity='0.14' stroke='#4ADE80' stroke-width='2'/><path d='M 232 72 L 312 72 A 20 20 0 0 1 312 112 L 232 112 A 20 20 0 0 1 232 72 Z' fill='#0B1120' stroke='#FBBF24' stroke-dasharray='4 3'/><text x='272' y='96' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>16 × 12 m</text><text x='272' y='165' fill='#4ADE80' font-family='sans-serif' font-size='11' text-anchor='middle'>lebar jalur = 2 m</text></svg>",
+        "tipe": "svg"
       }
     },
     {
+      "bedah_cepat_markdown": "**Langkah Vertikal:**\n1. Muatan maksimum peti (uji orientasi $(20, 40, 30)$ atau $(40, 20, 30)$): $\\lfloor 210/20 \\rfloor \\times \\lfloor 120/40 \\rfloor \\times \\lfloor 90/30 \\rfloor = 10 \\times 3 \\times 3 = 90$ peti\n2. Berat total peti: $90 \\times 10 = 900\\text{ kg}$\n3. Berat $1$ pipa ($R = 11\\text{ cm}, r = 10\\text{ cm}, t = 500\\text{ cm}$): $\\frac{22}{7}(11^2 - 10^2)(500) \\times 8\\text{ g} = 33.000 \\times 8\\text{ g} = 264.000\\text{ g} = 264\\text{ kg}$\n4. Berat $3$ pipa: $3 \\times 264 = 792\\text{ kg}$\n5. Total muatan: $900 + 792 = 1.692\\text{ kg}$.\n\n**Jebakan umum:** membagi volume total ($94$ peti $\\rightarrow 940\\text{ kg}$), tidak menguji rotasi peti ($80$ peti), atau lupa mengalikan $3$ batang pipa.",
+      "kunci_jawaban": "1692",
+      "menguji_variasi_ke": [
+        2,
+        3
+      ],
       "nomor_soal": 2,
-      "menguji_variasi_ke": [2, 3],
-      "tipe_soal_utbk": "ISIAN_SINGKAT",
-      "pertanyaan_markdown": "Sebuah truk mengangkut seluruh kardus benih ($50 \\times 40 \\times 30\\text{ cm}$, berat $15\\text{ kg}$/kardus) hasil susunan maksimum dari kontainer $220 \\times 150 \\times 120\\text{ cm}$, ditambah $2$ batang pipa besi berongga ($10\\text{ m}$, diameter luar $16\\text{ cm}$, tebal $2\\text{ cm}$, $\\rho = 7{,}5\\text{ g/cm}^3$, $\\pi = \\frac{22}{7}$). Hitung total berat muatan truk dalam kg!",
-      "petunjuk_format_isian": "Tulis bilangan bulat saja dalam kg (tanpa titik atau satuan).",
       "opsi_jawaban": [],
-      "kunci_jawaban": "2265",
-      "bedah_cepat_markdown": "**Langkah Vertikal:**\n1. Muatan maksimum kardus $(30, 50, 40)$: $7 \\times 3 \\times 3 = 63$ kardus\n2. Berat kardus: $63 \\times 15 = 945\\text{ kg}$\n3. Berat $1$ pipa: $\\frac{22}{7}(8^2 - 6^2)(1.000) \\times 7{,}5\\text{ g} = 660.000\\text{ g} = 660\\text{ kg}$\n4. Berat $2$ pipa: $2 \\times 660 = 1.320\\text{ kg}$\n5. Total muatan: $945 + 1.320 = 2.265\\text{ kg}$.\n\n**Jebakan umum:** memakai rasio volume $66$ kardus ($990\\text{ kg}$) atau lupa mengalikan $2$ batang pipa.",
+      "pertanyaan_markdown": "Sebuah mobil boks mengangkut seluruh peti komponen ($40 \\times 30 \\times 20\\text{ cm}$, berat $10\\text{ kg}$/peti) hasil susunan maksimum seragam tanpa dimiringkan dari ruang kargo $210 \\times 120 \\times 90\\text{ cm}$, ditambah $3$ batang pipa baja berongga (panjang $5\\text{ m}$, diameter luar $22\\text{ cm}$, tebal dinding $1\\text{ cm}$, $\\rho = 8\\text{ g/cm}^3$, $\\pi = \\frac{22}{7}$). Hitung total berat muatan mobil boks dalam kg!",
+      "petunjuk_format_isian": "Tulis bilangan bulat saja dalam kg (tanpa titik atau satuan).",
+      "tipe_soal_utbk": "ISIAN_SINGKAT",
       "visual": {
-        "tipe": "svg",
-        "kode": "<svg viewBox='0 0 360 180' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='180' fill='#0B1120' stroke='#1E293B' rx='10'/><text x='92' y='24' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Kontainer</text><rect x='28' y='44' width='128' height='84' fill='#38BDF8' fill-opacity='0.14' stroke='#38BDF8' stroke-width='2'/><rect x='28' y='98' width='36' height='30' fill='#4ADE80' fill-opacity='0.24' stroke='#4ADE80'/><text x='92' y='152' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>220 × 150 × 120 cm</text><line x1='180' y1='20' x2='180' y2='164' stroke='#1E293B' stroke-dasharray='4 4'/><text x='272' y='24' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>2 Pipa Berongga</text><circle cx='272' cy='86' r='36' fill='#38BDF8' fill-opacity='0.14' stroke='#38BDF8' stroke-width='2'/><circle cx='272' cy='86' r='22' fill='#0B1120' stroke='#FB7185' stroke-dasharray='4 3'/><text x='272' y='152' fill='#FBBF24' font-family='sans-serif' font-size='11' text-anchor='middle'>d_luar=16, tebal=2, t=10 m</text></svg>",
-        "caption": "Sketsa data diketahui: kontainer benih dan penampang pipa besi berongga."
+        "caption": "Sketsa data diketahui: ruang kargo peti komponen dan penampang pipa baja berongga.",
+        "kode": "<svg viewBox='0 0 360 180' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='180' fill='#0B1120' stroke='#1E293B' rx='10'/><text x='92' y='24' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Ruang Kargo</text><rect x='28' y='44' width='128' height='84' fill='#38BDF8' fill-opacity='0.14' stroke='#38BDF8' stroke-width='2'/><rect x='28' y='98' width='36' height='30' fill='#4ADE80' fill-opacity='0.24' stroke='#4ADE80'/><text x='92' y='152' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>210 × 120 × 90 cm</text><line x1='180' y1='20' x2='180' y2='164' stroke='#1E293B' stroke-dasharray='4 4'/><text x='272' y='24' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>3 Pipa Berongga</text><circle cx='272' cy='86' r='36' fill='#38BDF8' fill-opacity='0.14' stroke='#38BDF8' stroke-width='2'/><circle cx='272' cy='86' r='26' fill='#0B1120' stroke='#FB7185' stroke-dasharray='4 3'/><text x='272' y='152' fill='#FBBF24' font-family='sans-serif' font-size='11' text-anchor='middle'>d_luar=22, tebal=1, t=5 m</text></svg>",
+        "tipe": "svg"
       }
     },
     {
+      "bedah_cepat_markdown": "**Langkah Vertikal:**\n1. Volume air kerucut penuh: $V = \\frac{1}{3}\\pi(6^2)(9) = 108\\pi\\text{ m}^3$\n2. Tinggi teoretis di tabung ($r = 3\\text{ m}$): $\\pi(3^2)h = 108\\pi \\implies h = 12\\text{ m}$\n3. Cek batas tumpah: karena $12\\text{ m} > 10\\text{ m}$ (tinggi maksimum tabung), air meluap sehingga tinggi awal terkunci di $h_{\\text{awal}} = 10\\text{ m}$\n4. Setelah turun $4\\text{ m}$: $h_{\\text{sisa}} = 10 - 4 = 6\\text{ m}$\n5. Volume sisa: $P = 3{,}14 \\times 3^2 \\times 6 = 3{,}14 \\times 54 = 169{,}56\\text{ m}^3 < 180\\text{ m}^3 = Q$.\n\n**Bedah 3 pengecoh:**\n* **Opsi A salah:** lupa mengecek batas tumpah sehingga menghitung $h_{\\text{sisa}} = 12 - 4 = 8\\text{ m}$ ($226{,}08\\text{ m}^3 > 180$).\n* **Opsi C salah:** $169{,}56$ tidak sama dengan $180$.\n* **Opsi D salah:** seluruh ukuran sudah lengkap untuk memastikan $Q > P$.",
+      "kunci_jawaban": "B",
+      "menguji_variasi_ke": [
+        4
+      ],
       "nomor_soal": 3,
-      "menguji_variasi_ke": [4],
-      "tipe_soal_utbk": "KUANTITAS_PQ",
-      "pertanyaan_markdown": "Air penuh dari bak setengah bola ($R = 3\\text{ m}$) dipindahkan seluruhnya ke tangki tabung vertikal kosong ($r = 2\\text{ m}$, tinggi $5\\text{ m}$). Setelah itu air dialirkan hingga permukaannya turun $2{,}5\\text{ m}$. Gunakan $\\pi = 3{,}14$.\n\n| $P$ | $Q$ |\n| :---: | :---: |\n| Volume air tersisa di tangki ($\\text{m}^3$) | $25\\text{ m}^3$ |",
       "opsi_jawaban": [
         "A. P > Q",
         "B. Q > P",
         "C. P = Q",
         "D. Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas"
       ],
-      "kunci_jawaban": "A",
-      "bedah_cepat_markdown": "**Langkah Vertikal:**\n1. Tinggi awal air di tangki: $\\frac{2}{3}\\pi(3^3) = \\pi(2^2)h \\implies h = 4{,}5\\text{ m}$\n2. Sisa tinggi setelah turun $2{,}5\\text{ m}$: $h_{\\text{sisa}} = 4{,}5 - 2{,}5 = 2\\text{ m}$\n3. Volume sisa: $P = 3{,}14 \\times 2^2 \\times 2 = 3{,}14 \\times 8 = 25{,}12\\text{ m}^3$\n4. Bandingkan: $25{,}12 > 25 \\implies P > Q$.\n\n**Bedah 3 pengecoh:**\n* **Opsi B salah:** terjadi jika membulatkan $\\pi$ terlalu rendah ($3{,}1 \\times 8 = 24{,}8$).\n* **Opsi C salah:** $25{,}12$ tidak tepat sama dengan $25$.\n* **Opsi D salah:** seluruh parameter sudah diketahui untuk membandingkan $P$ dan $Q$.",
+      "pertanyaan_markdown": "Seluruh air dari corong kerucut terbalik yang penuh ($R = 6\\text{ m}$, tinggi $T = 9\\text{ m}$) dialirkan ke bak tabung vertikal kosong ($r = 3\\text{ m}$, tinggi maksimum $10\\text{ m}$). Setelah penuangan selesai, sebagian air dipakai hingga permukaannya turun $4\\text{ m}$. Gunakan $\\pi = 3{,}14$.\n\n| $P$ | $Q$ |\n| :---: | :---: |\n| Volume air tersisa di tabung ($\\text{m}^3$) | $180\\text{ m}^3$ |",
+      "tipe_soal_utbk": "KUANTITAS_PQ",
       "visual": {
-        "tipe": "svg",
-        "kode": "<svg viewBox='0 0 360 185' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='185' fill='#0B1120' stroke='#1E293B' rx='10'/><text x='78' y='24' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Bak ½ Bola</text><path d='M 30 82 A 48 48 0 0 0 126 82 Z' fill='#38BDF8' fill-opacity='0.18' stroke='#38BDF8' stroke-width='2'/><text x='78' y='152' fill='#FBBF24' font-family='sans-serif' font-size='11' text-anchor='middle'>R = 3 m (penuh)</text><line x1='138' y1='96' x2='178' y2='96' stroke='#FBBF24' stroke-width='2'/><polygon points='178,92 186,96 178,100' fill='#FBBF24'/><text x='262' y='24' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Tangki Tabung</text><rect x='214' y='44' width='80' height='96' fill='none' stroke='#E2E8F0' stroke-width='2'/><text x='254' y='158' fill='#FBBF24' font-family='sans-serif' font-size='11' text-anchor='middle'>r = 2 m, t = 5 m</text><text x='304' y='96' fill='#38BDF8' font-family='sans-serif' font-size='11'>↓ 2,5 m</text></svg>",
-        "caption": "Sketsa data diketahui: bak setengah bola (R = 3 m) dan tangki tabung (r = 2 m, t = 5 m)."
+        "caption": "Sketsa data diketahui: corong kerucut (R = 6 m, T = 9 m) dan bak tabung (r = 3 m, t = 10 m).",
+        "kode": "<svg viewBox='0 0 360 185' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='185' fill='#0B1120' stroke='#1E293B' rx='10'/><text x='78' y='24' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Corong Kerucut</text><polygon points='30,46 126,46 78,132' fill='#38BDF8' fill-opacity='0.18' stroke='#38BDF8' stroke-width='2'/><text x='78' y='154' fill='#FBBF24' font-family='sans-serif' font-size='11' text-anchor='middle'>R = 6 m, T = 9 m</text><line x1='138' y1='94' x2='178' y2='94' stroke='#FBBF24' stroke-width='2'/><polygon points='178,90 186,94 178,98' fill='#FBBF24'/><text x='262' y='24' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Bak Tabung</text><rect x='214' y='44' width='80' height='96' fill='none' stroke='#E2E8F0' stroke-width='2'/><text x='254' y='158' fill='#FBBF24' font-family='sans-serif' font-size='11' text-anchor='middle'>r = 3 m, t = 10 m</text><text x='304' y='96' fill='#38BDF8' font-family='sans-serif' font-size='11'>↓ 4 m</text></svg>",
+        "tipe": "svg"
       }
     }
   ]

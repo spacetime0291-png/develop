@@ -1521,8 +1521,6 @@ def render_three_zone_page(data: dict, meta: dict | None = None) -> tuple[str, s
         badges.append(f'<span class="badge">{html.escape(subtes)}</span>')
     if klas:
         badges.append(f'<span class="badge">{html.escape(klas)}</span>')
-    if pola and pola != "MERGED":
-        badges.append(f'<span class="badge-pola">Pola {html.escape(pola)}</span>')
     if "BILINGUAL_EN" in modifiers:
         badges.append('<span class="badge-en">EN/ID</span>')
     if frek:

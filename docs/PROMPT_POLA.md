@@ -78,11 +78,17 @@ Acuan eksekusi ringkas agar setiap utas `@Utbk-Mcp` cukup membaca file ini + mem
 ---
 
 ## 5. Checklist Anti-Error (Wajib Cek Sebelum `multi_patch`)
+> Log lengkap temuan error historis & pencegahannya: [DAFTAR_ERROR_MATERI.md](DAFTAR_ERROR_MATERI.md).
+
 - [ ] Tidak ada `kolom_1/2/3` di dalam `tabel_garis_besar.baris[]`.
 - [ ] `tebak_cepat` lengkap (`pertanyaan`, 3 `opsi`, `jawaban_benar_index`, `penjelasan_kilat`).
-- [ ] `menguji_variasi_ke` berupa array `[int]` yang valid ke `nomor_variasi`.
+- [ ] `menguji_variasi_ke` berupa array `[int]` yang benar-benar sesuai materi yang diuji soal tersebut.
+- [ ] **Anti-Kloning Z2 → Z3:** Soal Zona 3 memakai 100% angka, skenario, dan kosakata contoh baru (dilarang menyalin kasus Zona 2); distribusi kunci tersebar.
+- [ ] **Anti-Redundansi Lintas Blok:** `radar_jebakan_utbk`, `detail_materi_lengkap`, dan `ringkasan_kontras_cepat_markdown` tidak mengulang contoh `exam_hook` atau `tabel_garis_besar`.
+- [ ] **Nol Kebocoran Metadata Internal:** dilarang menulis `(Merge ...)`, `(gabungan <kode>)`, `Zona 1/2/3`, atau `Pola T1..T4` pada teks siswa.
+- [ ] **Bebas Jargon Kampus (PPU/PBM):** hindari *alomorf, ekasuku, afiks leksikal, verba transitif/intransitif, kausatif, benefaktif, diatesis, kopula, endosentris/eksosentris, dwipurwa, sinestesia*.
 - [ ] `KUANTITAS_PQ` tepat 4 opsi A–D; `ISIAN_SINGKAT` `[]`; tidak ada `**Kunci: X.**` di awal `bedah_cepat_markdown`.
 - [ ] Bebas frasa terlarang (*aturan emas*, *kunci emas*, *mari kita bedah*, *cara berpikir tutor*, *data simulasi*, `prasyarat:`).
-- [ ] LaTeX JSON **double backslash** (`\\frac`, `\\sqrt`, `\\neq`, `\\times`) dan koma desimal `{,}` di dalam `$...$` (`$2{,}5$`).
+- [ ] LaTeX JSON **double backslash** (`\\frac`, `\\sqrt`, `\\neq`, `\\times`) dan koma desimal `{,}` di dalam `$...$` (`$2{,}5$`, `$0{,}8x$`).
 - [ ] Tidak ada miring `*...*` di dalam tebal `**...**` atau `***...**...*`.
-- [ ] SVG `viewBox='0 0 360 H'`, `font-size >= 11`, tanpa Mermaid, tanpa placeholder `[SVG_STRIPPED:`.
+- [ ] SVG `viewBox='0 0 360 H'`, `font-size >= 11`, tanpa Mermaid, tanpa placeholder SVG terpotong.

@@ -43,9 +43,34 @@ AI_PHRASE_BLACKLIST = (
     "prasyarat:",
 )
 
+INTERNAL_LEAK_RE = re.compile(
+    r"(?:\bmerge\s+[a-z]{2,3}-\d{2}-\d{2}\b|\bgabungan\s+`?[a-z]{2,3}-\d{2}-\d{2}`?|\bcakupan\s+gabungan\b|\bzona\s+[123]\b|\bpola\s+t[1-4][ab]?\b)",
+    re.IGNORECASE,
+)
+
+PPU_PBM_JARGON_BLACKLIST = (
+    "alomorf",
+    "ekasuku",
+    "afiks leksikal",
+    "verba transitif",
+    "verba intransitif",
+    "verba kausatif",
+    "benefaktif",
+    "diatesis",
+    "kopula",
+    "hiperkorek",
+    "endosentris",
+    "eksosentris",
+    "dwipurwa",
+    "dwilingga",
+    "salin suara",
+    "pasif adversatif",
+    "sinestesia",
+)
+
 MATH_DISPLAY_RE = re.compile(r"\$\$(.+?)\$\$", re.DOTALL)
 MATH_INLINE_RE = re.compile(r"(?<!\\)(?<!\$)\$(?!\$)(.+?)(?<!\\)(?<!\$)\$(?!\$)", re.DOTALL)
-RAW_DECIMAL_COMMA_RE = re.compile(r"(?<!\{)\b\d+,\d+\b(?!\})")
+RAW_DECIMAL_COMMA_RE = re.compile(r"(?<!\{)(?<!\()\b\d+,\d+(?=[a-zA-Z\\]|\b)(?!\})")
 BROKEN_NEWLINE_LATEX_RE = re.compile(r"\n(?:eq|eg|ot|abla|u)\b")
 SVG_BLOCK_RE = re.compile(r"<svg\b[^>]*>.*?</svg>", re.IGNORECASE | re.DOTALL)
 MERMAID_FENCE_RE = re.compile(r"```mermaid\b", re.IGNORECASE)
@@ -201,6 +226,9 @@ def check_text_rules(
     for phrase in AI_PHRASE_BLACKLIST:
         if phrase in lowered:
             target.append(f"[{location}] [V9] Frasa terlarang/internal: '{phrase}'")
+    m_leak = INTERNAL_LEAK_RE.search(text)
+    if m_leak:
+        target.append(f"[{location}] [V9] Kebocoran label/metadata internal ke teks siswa: '{m_leak.group(0)}'")
 
 
 def load_tracker_index() -> dict[str, dict]:
@@ -485,6 +513,44 @@ def check_pattern_rules(
                 n_opsi = len(s.get("opsi_jawaban") or []) if isinstance(s.get("opsi_jawaban"), list) else 0
                 if n_opsi >= 4 and len(DIST_OPSI_RE.findall(bedah)) < 3:
                     warnings.append(f"[T4] [V8] zona_3[{idx}] disarankan mengulas seluruh 4 pengecoh secara eksplisit.")
+
+    # V9b: Jargon linguistik kampus terlarang di PPU/PBM
+    if subtes in {"PPU", "PBM"}:
+        for loc, val in iter_strings(parsed):
+            low = val.lower()
+            for jrg in PPU_PBM_JARGON_BLACKLIST:
+                if jrg in low:
+                    target.append(f"[{loc}] [V9] Jargon linguistik kampus terlarang di {subtes}: '{jrg}'")
+
+    # V10: Anti-Kloning Zona 2 -> Zona 3 (angka/skenario kembar menghancurkan uji transfer)
+    if isinstance(z2, list) and isinstance(z3, list):
+        z2_profiles: list[tuple[int, set[str], set[str]]] = []
+        for idx_v, v in enumerate(z2, start=1):
+            if not isinstance(v, dict):
+                continue
+            v_blob = " ".join(
+                str(v.get(k) or "") for k in ("stimulus_mini", "bedah_pola_markdown")
+            ) + " " + json.dumps(v.get("tebak_cepat") or {}, ensure_ascii=False)
+            nums = {n for n in re.findall(r"\b\d+(?:[.,]\d+)?\b", v_blob) if len(n) >= 2 or n in {"3", "4", "5", "6", "7", "8", "9"}}
+            toks = _content_tokens(v_blob)
+            z2_profiles.append((idx_v, nums, toks))
+        for idx_s, s in enumerate(z3, start=1):
+            if not isinstance(s, dict):
+                continue
+            s_q = str(s.get("pertanyaan_markdown") or "")
+            s_nums = {n for n in re.findall(r"\b\d+(?:[.,]\d+)?\b", s_q) if len(n) >= 2 or n in {"3", "4", "5", "6", "7", "8", "9"}}
+            s_toks = _content_tokens(s_q)
+            for idx_v, v_nums, v_toks in z2_profiles:
+                if len(s_nums) >= 4 and len(s_nums & v_nums) / len(s_nums) >= 0.70:
+                    target.append(
+                        f"[zona_3[{idx_s}]] [V10] Dugaan kloning angka Zona 2 V{idx_v} ke Zona 3 ({len(s_nums & v_nums)}/{len(s_nums)} angka sama)."
+                    )
+                    break
+                if len(s_toks) >= 8 and len(s_toks & v_toks) / len(s_toks) >= 0.72:
+                    warnings.append(
+                        f"[zona_3[{idx_s}]] [V10] Pertanyaan Zona 3 sangat mirip Zona 2 V{idx_v} ({len(s_toks & v_toks)}/{len(s_toks)} token sama); cek risiko kloning."
+                    )
+                    break
 
     # Simpan valid_var_nums di check_editorial_rules lewat pemanggilan eksplisit di validate_file
     _ = valid_var_nums

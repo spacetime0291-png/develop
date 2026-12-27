@@ -74,8 +74,9 @@ Referensi struktur JSON aktif: [schema_materi_reference.txt](schema_materi_refer
 - **`BILINGUAL_EN`:** Stimulus, `stimulus_utama_bersama`, pertanyaan, opsi, dan kutipan X-Ray berbahasa Inggris autentik UTBK; `tabel_garis_besar`, `bedah_pola_markdown`, `penjelasan_kilat`, dan autopsi 4 pengecoh berbahasa Indonesia ringkas.
 
 ### Standar Bahasa & Teknis
-- Bahasa alami seperti tutor SMA, bebas basa-basi & label AI.
-- **Daftar hitam frasa/label** (menjadi `ERROR` pada status `revisi_gemini+`): *aturan emas*, *kunci emas*, *mari kita bedah*, *cara berpikir tutor*, *data simulasi*, dan tag internal `prasyarat:`.
+- Bahasa alami seperti tutor SMA, bebas basa-basi, label AI, & jargon linguistik kampus (*alomorf, ekasuku, afiks leksikal, verba transitif/intransitif, kausatif, benefaktif, diatesis, kopula, endosentris/eksosentris, dwipurwa, sinestesia*).
+- **Daftar hitam frasa/label & kebocoran internal** (menjadi `ERROR` pada status `revisi_gemini+`): *aturan emas*, *kunci emas*, *mari kita bedah*, *cara berpikir tutor*, *data simulasi*, `prasyarat:`, `(Merge <kode>)`, `(gabungan <kode>)`, `Zona 1/2/3`, dan `Pola T1..T4` (termasuk di UI preview).
+- **Anti-Kloning Z2 → Z3 & Anti-Redundansi:** Zona 3 wajib menguji transfer dengan angka/skenario/kosakata baru (tidak menyalin Zona 2); `radar_jebakan_utbk`, `detail_materi_lengkap`, dan `ringkasan_kontras_cepat_markdown` tidak boleh menduplikasi contoh blok lain. Rincian lengkap dicatat di [DAFTAR_ERROR_MATERI.md](DAFTAR_ERROR_MATERI.md).
 - Judul variasi singkat, jelas, tanpa rumus ganda atau tag internal.
 - Nama tokoh unik per nomor soal; isolasi cakupan ketat.
 - LaTeX di JSON wajib **double backslash** (`\\frac`, `\\sqrt`, `\\neq`, `\\times`) dan koma desimal di dalam `$...$` memakai `{,}` (contoh: `$2{,}5$`).
