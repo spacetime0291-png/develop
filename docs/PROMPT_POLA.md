@@ -3,9 +3,10 @@
 Acuan eksekusi ringkas agar setiap utas `@Utbk-Mcp` cukup membaca file ini + memanggil `get_module_context(kode)`, lalu menyimpan materi + tracker dalam 1× `multi_patch`.
 
 ## 1. Alur Cepat
-1. Panggil **`get_module_context(kode)`** → cek `pola`, `modifiers`, `catatan_tambalan` (bila ada modul `MERGED`, wajib serap materinya!), silabus, dan draf lama.
-2. Ikuti **Kontrak JSON Kanonik**, **Pola Inti**, dan **Modifier** di bawah ini secara ketat.
-3. Panggil **`multi_patch`** 1 kali untuk sekaligus menulis `content/{subtes}/{kode}.json` dan memperbarui `data/tracker_revisi.json` (`status` → `"revisi_gemini"`, `last_editor` → `"gemini-mcp"`).
+1. Panggil **`get_module_context(kode)`** → cek `pola`, `modifiers`, `peran_sampel`, `patokan_rujukan`, `catatan_tambalan` (bila ada modul `MERGED`, wajib serap materinya!), silabus, dan draf lama.
+2. **Kunci Format 100% Identik:** jika `peran_sampel == "kloning_patokan"` dan file `patokan_rujukan` sudah `cek_hp`/`final`, panggil `read_file` pada file patokan tersebut (daftar lengkap di [PETA_SAMPEL_IDENTIK.md](PETA_SAMPEL_IDENTIK.md)) lalu tiru **100% struktur key, komponen khas, gaya visual, dan rotasi format soalnya** (dengan substansi & angka 100% baru; modifier `TABEL_LACI`/`VISUAL_BERAT` mengikuti tracker modul aktif).
+3. Ikuti **Kontrak JSON Kanonik**, **Pola Inti**, dan **Modifier** di bawah ini secara ketat.
+4. Panggil **`multi_patch`** 1 kali untuk sekaligus menulis `content/{subtes}/{kode}.json` dan memperbarui `data/tracker_revisi.json` (`status` → `"revisi_gemini"`, `last_editor` → `"gemini-mcp"`).
 
 ---
 
@@ -62,9 +63,9 @@ Acuan eksekusi ringkas agar setiap utas `@Utbk-Mcp` cukup membaca file ini + mem
 | :--- | :--- | :--- |
 | **`T1A`** | Logika/Sintaksis (maks 6 kartu aturan) | *Stacked Rule Card*. Fokus kontras struktur; tutup `ringkasan_kontras_cepat_markdown` (3 pasang). |
 | **`T1B`** | 4–5 **Prinsip Uji Fatal** (ringkas, bukan katalog) | Wajib `kontras_salah_benar: [{"salah":"...","benar":"...","ubah_apa":"..."}]` (ubah 1 unsur). Katalog lengkap masuk laci `TABEL_LACI` tanpa duplikasi contoh. |
-| **`T2A`** | **Kartu Pemicu & Rumus** (PK) | *Visual-First* SVG `360px` sebelum langkah. Hitung vertikal **1 baris = 1 langkah** + alasan. `Jalur Taktis` hanya dengan syarat berlaku. Z3 wajib **rotasi ≥ 2 format PK**. |
+| **`T2A`** | **Kartu Pemicu & Rumus** (PK / PU-03) | *Visual-First* SVG `360px` sebelum langkah (jika `VISUAL_BERAT`). Hitung vertikal **1 baris = 1 langkah** + alasan. `Jalur Taktis` hanya dengan syarat berlaku. Z3 wajib **rotasi ≥ 2 format**: PK (`PG_5`, `KUANTITAS_PQ`, `KECUKUPAN_DATA`, `PERNYATAAN_1234`, `ISIAN_SINGKAT`); **PU (`pu-03-*`) DILARANG `KUANTITAS_PQ`/`KECUKUPAN_DATA`** (rotasi `PG_5` + `ISIAN_SINGKAT`/`BENAR_SALAH_TABEL`). |
 | **`T2B`** | **Aturan Main & Dekoding** | Tanpa teori panjang (`konsep_inti` ≤ 2 baris). Pakai `trace_table: {"headers":[...],"rows":[[...]]}` + algoritma 3 langkah + 1 jebakan *backtracking*. Flowchart wajib SVG (bukan Mermaid). |
-| **`T3`** | **Peta Translasi** (Frasa → Model → Satuan) | 1 variasi = 1 kasus nyata dengan **4 langkah tegas**: `1. Data Kunci` → `2. Model` → `3. Hitung Vertikal` → `4. Cek Kewajaran & Pembulatan`. Z3 wajib ≥ 1 `ISIAN_SINGKAT`. |
+| **`T3`** | **Peta Translasi** (Frasa → Model → Satuan) | 1 variasi = 1 kasus nyata dengan **4 langkah tegas**: `1. Data Kunci` → `2. Model` → `3. Hitung Vertikal` → `4. Cek Kewajaran & Pembulatan`. Z3 wajib ≥ 1 `ISIAN_SINGKAT` *(khusus `lbi-02-04`: fokus verifikasi data grafik/infografik dengan `PG_5`/`BENAR_SALAH_TABEL`, tanpa dipaksa pembulatan PM)*. |
 | **`T4`** | **3–4 Pola Pengecoh Wacana** | `konsep_inti` ≤ 3–4 baris. **~80% isi** = bukti teks langsung (`stimulus_utama_bersama` berlabel `[P1]`, `[P2]`, ... wajib untuk LBI/LBE). Isi `bukti_teks: {"paragraf":"P1","kutipan":"...","parafrasa_benar":"..."}` + autopsi 4 pengecoh. |
 
 ---

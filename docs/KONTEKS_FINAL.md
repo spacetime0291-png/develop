@@ -36,7 +36,7 @@ Sumber dasar: [final_silabus_106.md](final_silabus_106.md) (7 subtes, 106 sub-ba
 
 ## 3. Standar Konten v2 (Mobile-First 360px & 6 Pola Terdiferensiasi)
 
-Referensi struktur JSON aktif: [schema_materi_reference.txt](schema_materi_reference.txt). SSOT penugasan `pola`, `modifiers`, `catatan_tambalan`, dan `sampel_prioritas` untuk seluruh 106 modul dikunci di `data/tracker_revisi.json` (dibaca oleh `scripts/build_preview.py` **dan** `scripts/validate_content.py`).
+Referensi struktur JSON aktif: [schema_materi_reference.txt](schema_materi_reference.txt). SSOT penugasan `pola`, `modifiers`, `catatan_tambalan`, `klaster_format`, `peran_sampel`, `patokan_rujukan`, dan `sampel_prioritas` untuk seluruh 106 modul dikunci di `data/tracker_revisi.json` (dibaca oleh `scripts/build_preview.py` **dan** `scripts/validate_content.py`). Rincian pembagian **18 Patokan Klaster + 9 Modul Unik 1-of-1 + 72 Modul Kloning Identik** dikunci di [PETA_SAMPEL_IDENTIK.md](PETA_SAMPEL_IDENTIK.md).
 
 **Prinsip Utama:** Dilarang memaksa 1 cetakan tabel 3 kolom untuk semua pola. Lebar baca efektif layar HP `360px` adalah `~312px`; seluruh pola wajib tampil tanpa teks terpotong dan tanpa tumpang tindih antar-zona.
 
@@ -63,9 +63,9 @@ Referensi struktur JSON aktif: [schema_materi_reference.txt](schema_materi_refer
 ### Spesifikasi 6 Pola Inti (Struktur + Tampilan 360px)
 - **T1A (Logika & Sintaksis Mekanis):** *Stacked Rule Card* (header `nama_pola` + chip `simbol`, kotak `contoh`, blok *Cara Baca* vs *Dilanggar Jika*), `tebak_cepat` lengkap, 3 pasang kontras.
 - **T1B (Kaidah & Katalog Padat):** Zona 1 berisi 4–5 *Prinsip Uji Fatal* (ringkas, bukan katalog). Zona 2 memakai **`kontras_salah_benar[]`** (*Stacked Diff Card*: kotak merah `✗ Salah` → kotak hijau `✓ Benar` + tag 1 unsur berubah). Katalog lengkap masuk laci `TABEL_LACI` tanpa mengulang contoh Zona 1/Zona 2.
-- **T2A (Algoritmik & Kuantitatif / PK):** *Formula & Trigger Card* + *Visual-First* SVG `360px` sebelum langkah. Hitungan vertikal **1 baris = 1 langkah** + alasan singkat. `Jalur Taktis` hanya jika disertai syarat berlaku (sah untuk semua kasus tepi). Zona 3 wajib merotasi **≥ 2 format PK** (`PG_5`, `KUANTITAS_PQ`, `KECUKUPAN_DATA`, `PERNYATAAN_1234`, `ISIAN_SINGKAT`).
+- **T2A (Algoritmik & Kuantitatif / PK & PU-03):** *Formula & Trigger Card* + *Visual-First* SVG `360px` sebelum langkah (untuk modul bermodifier `VISUAL_BERAT`). Hitungan vertikal **1 baris = 1 langkah** + alasan singkat. `Jalur Taktis` hanya jika disertai syarat berlaku (sah untuk semua kasus tepi). Zona 3 wajib merotasi **≥ 2 format soal**: khusus **PK** merotasi `PG_5`, `KUANTITAS_PQ`, `KECUKUPAN_DATA`, `PERNYATAAN_1234`, `ISIAN_SINGKAT`; khusus **PU (`pu-03-*`)** **dilarang** memakai `KUANTITAS_PQ`/`KECUKUPAN_DATA` (rotasi cukup `PG_5` + `ISIAN_SINGKAT`/`BENAR_SALAH_TABEL`).
 - **T2B (Simulasi, Grid, & Dekoding):** Tanpa teori panjang (`konsep_inti` ≤ 2 baris aturan main). Gunakan **`trace_table`** (*Safe-Scroll Trace Table / Slot Grid* dengan kolom 1 *sticky* + indikator geser otomatis) + algoritma dekoding 3 langkah + 1 jebakan *backtracking*. Diagram alir wajib **SVG `360px`** (dilarang Mermaid).
-- **T3 (Pemodelan Cerita & Data / PM):** `tabel_garis_besar` sebagai **Peta Translasi** (*Frasa → Model → Jebakan Satuan*). Zona 2: **1 variasi = 1 kasus nyata mandiri** dengan *4-Step Case Timeline* (*1. Data Kunci → 2. Model → 3. Hitung Vertikal → 4. Cek Kewajaran & Pembulatan Praktis*). Zona 3 wajib minimal **1 soal `ISIAN_SINGKAT`**.
+- **T3 (Pemodelan Cerita & Data / PM, `pu-03-05`, `lbi-02-04`):** `tabel_garis_besar` sebagai **Peta Translasi** (*Frasa → Model → Jebakan Satuan*). Zona 2: **1 variasi = 1 kasus nyata mandiri** dengan *4-Step Case Timeline* (*1. Data Kunci → 2. Model → 3. Hitung Vertikal → 4. Cek Kewajaran & Pembulatan Praktis*). Zona 3 wajib minimal **1 soal `ISIAN_SINGKAT`** (pengecualian khusus **`lbi-02-04`**: fokus verifikasi bacaan infografik dengan `BENAR_SALAH_TABEL`/`PG_5` berbasis grafik, tanpa dipaksa pembulatan hitungan PM).
 - **T4 (Playbook Wacana & Pengecoh):** Teori maks 1 kotak 3–4 baris + `tabel_garis_besar` 3–4 pola pengecoh. **~80% isi** berupa bedah bukti teks langsung (`stimulus_utama_bersama` berlabel `[P1]`, `[P2]`, ... wajib untuk LBI/LBE), **Drawer Wacana** dapat dibuka dari setiap V1–Vn & Soal Z3, **`bukti_teks`** (*X-Ray Bukti*: paragraf + kutipan → parafrasa benar), dan autopsi 4 pengecoh.
 
 ### 3 Modifier Lintas Pola
@@ -86,9 +86,10 @@ Referensi struktur JSON aktif: [schema_materi_reference.txt](schema_materi_refer
 ## 4. Protokol Kerja Baku `@Utbk-Mcp` & Alur HP
 
 ### Protokol Kerja Baku `@Utbk-Mcp`
-1. **Baca acuan hemat token:** baca [PROMPT_POLA.md](PROMPT_POLA.md) + panggil `get_module_context(kode)` untuk mengambil isi JSON mentah dan metadata tracker (termasuk `catatan_tambalan` jika ada modul `MERGED`).
-2. **Rancang singkat / eksekusi langsung:** tampilkan ringkasan rancangan singkat jika user meminta konfirmasi, atau langsung tulis bila user meminta eksekusi langsung.
-3. **Tulis & perbarui status dalam 1 commit atomik:** gunakan `multi_patch` untuk sekaligus menulis `content/{subtes}/{kode}.json` dan memperbarui status di `data/tracker_revisi.json` menjadi `revisi_gemini` (`last_editor: "gemini-mcp"`).
+1. **Baca acuan hemat token:** baca [PROMPT_POLA.md](PROMPT_POLA.md) + panggil `get_module_context(kode)` untuk mengambil isi JSON mentah dan metadata tracker (`pola`, `modifiers`, `peran_sampel`, `patokan_rujukan`, dan `catatan_tambalan` jika ada modul `MERGED`).
+2. **Kloning format 100% identik (khusus `peran_sampel: "kloning_patokan"`):** jika `patokan_rujukan` sudah berstatus `cek_hp`/`final`, baca `content/{subtes}/{patokan_rujukan}.json` dan tiru 100% struktur key, komponen UI, jenis visual/tabel, serta rotasi tipe soalnya dengan substansi/angka/konteks baru.
+3. **Rancang singkat / eksekusi langsung:** tampilkan ringkasan rancangan singkat jika user meminta konfirmasi, atau langsung tulis bila user meminta eksekusi langsung.
+4. **Tulis & perbarui status dalam 1 commit atomik:** gunakan `multi_patch` untuk sekaligus menulis `content/{subtes}/{kode}.json` dan memperbarui status di `data/tracker_revisi.json` menjadi `revisi_gemini` (`last_editor: "gemini-mcp"`).
 
 ### Alur Lanjutan di Antigravity Cloud HP
 1. `git pull --rebase`

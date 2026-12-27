@@ -452,7 +452,17 @@ def check_pattern_rules(
                 for s in z3
                 if isinstance(s, dict)
             }
-            if len(distinct_types) < 2:
+            if subtes == "PU":
+                forbidden_pu = distinct_types & {"KUANTITAS_PQ", "KECUKUPAN_DATA"}
+                if forbidden_pu:
+                    target.append(
+                        f"[T2A/PU] [V8] Subtes PU dilarang memakai format khusus PK: {sorted(forbidden_pu)} (gunakan PG_5 + ISIAN_SINGKAT/BENAR_SALAH_TABEL)."
+                    )
+                if len(distinct_types) < 2:
+                    target.append(
+                        f"[T2A/PU] [V8] Zona 3 PU Kuantitatif wajib merotasi >= 2 format sah PU (mis. PG_5 + ISIAN_SINGKAT/BENAR_SALAH_TABEL; ditemukan: {sorted(distinct_types)})."
+                    )
+            elif len(distinct_types) < 2:
                 target.append(f"[T2A] [V8] Zona 3 wajib merotasi >= 2 format soal PK berbeda (ditemukan: {sorted(distinct_types)}).")
         if isinstance(z2, list):
             for idx, v in enumerate(z2, start=1):
@@ -479,26 +489,41 @@ def check_pattern_rules(
             target.append("[T2B] [V8] Zona 2 wajib memuat trace_table / tabel slot / langkah dekoding.")
 
     if pola == "T3":
-        has_isian = False
-        if isinstance(z3, list):
-            for soal in z3:
-                if not isinstance(soal, dict):
-                    continue
-                opsi = soal.get("opsi_jawaban")
-                n_op = len(opsi) if isinstance(opsi, list) else 0
-                if normalize_tipe_soal(str(soal.get("tipe_soal_utbk") or ""), n_op, str(soal.get("pertanyaan_markdown") or "")) == "ISIAN_SINGKAT":
-                    has_isian = True
-                    break
-        if not has_isian:
-            target.append("[T3] [V8] Modul T3 wajib menyertakan minimal 1 soal ISIAN_SINGKAT di zona_3_uji_pemahaman.")
-        if isinstance(z2, list) and z2:
-            v0_text = str(z2[0].get("bedah_pola_markdown") or "").lower() if isinstance(z2[0], dict) else ""
-            markers = sum(
-                1 for kw in ("data", "model", "hitung", ("kewajaran", "pembulatan"))
-                if (any(x in v0_text for x in kw) if isinstance(kw, tuple) else kw in v0_text)
-            )
-            if markers < 3:
-                warnings.append("[T3] [V8] Variasi T3 disarankan memuat 4 langkah (Data Kunci → Model → Hitung → Cek Kewajaran/Pembulatan).")
+        if subtes == "LBI":
+            # Khusus lbi-02-04 (Infografik & Teks Multimodal): verifikasi data grafik tanpa paksaan hitungan/pembulatan PM.
+            if isinstance(z3, list) and len(z3) >= 2:
+                lbi_t3_types = {
+                    normalize_tipe_soal(
+                        str(s.get("tipe_soal_utbk") or ""),
+                        len(s.get("opsi_jawaban") or []) if isinstance(s.get("opsi_jawaban"), list) else 0,
+                        str(s.get("pertanyaan_markdown") or ""),
+                    )
+                    for s in z3
+                    if isinstance(s, dict)
+                }
+                if not (lbi_t3_types & {"PG_5", "BENAR_SALAH_TABEL"}):
+                    target.append("[T3/LBI] [V8] Modul infografik LBI wajib menyertakan soal PG_5/BENAR_SALAH_TABEL berbasis data visual.")
+        else:
+            has_isian = False
+            if isinstance(z3, list):
+                for soal in z3:
+                    if not isinstance(soal, dict):
+                        continue
+                    opsi = soal.get("opsi_jawaban")
+                    n_op = len(opsi) if isinstance(opsi, list) else 0
+                    if normalize_tipe_soal(str(soal.get("tipe_soal_utbk") or ""), n_op, str(soal.get("pertanyaan_markdown") or "")) == "ISIAN_SINGKAT":
+                        has_isian = True
+                        break
+            if not has_isian:
+                target.append("[T3] [V8] Modul T3 wajib menyertakan minimal 1 soal ISIAN_SINGKAT di zona_3_uji_pemahaman.")
+            if isinstance(z2, list) and z2:
+                v0_text = str(z2[0].get("bedah_pola_markdown") or "").lower() if isinstance(z2[0], dict) else ""
+                markers = sum(
+                    1 for kw in ("data", "model", "hitung", ("kewajaran", "pembulatan"))
+                    if (any(x in v0_text for x in kw) if isinstance(kw, tuple) else kw in v0_text)
+                )
+                if markers < 3:
+                    warnings.append("[T3] [V8] Variasi T3 disarankan memuat 4 langkah (Data Kunci → Model → Hitung → Cek Kewajaran/Pembulatan).")
 
     if pola == "T4":
         if subtes in {"LBI", "LBE"}:
