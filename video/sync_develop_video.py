@@ -18,8 +18,14 @@ import shutil
 import sys
 from pathlib import Path
 
-AUDIO_FINAL_ROOT = Path(__file__).resolve().parent.parent
-DEVELOP_VIDEO_ROOT = Path(r"d:\develop\video")
+def _detect_roots() -> tuple[Path, Path]:
+    here = Path(__file__).resolve()
+    if here.parent.name.lower() == "video":
+        return Path(r"d:\audio final"), here.parent
+    return here.parent.parent, Path(r"d:\develop\video")
+
+
+AUDIO_FINAL_ROOT, DEVELOP_VIDEO_ROOT = _detect_roots()
 
 ALLOWED_TEXT_EXTS = frozenset({".json", ".md", ".txt", ".csv", ".yaml", ".yml", ".ts"})
 BLOCKED_BINARY_EXTS = frozenset(
@@ -77,7 +83,7 @@ def _copy_if_different(src: Path, dst: Path, dry_run: bool, stats: dict[str, int
 def _sync_v4_artifacts(src_root: Path, dst_root: Path, dry_run: bool, stats: dict[str, int]) -> None:
     """Sync v4.1 shared text artifacts between src_root and dst_root."""
     # Single root files
-    for fname in ("RANCANGAN_VIDEO_V4.md", "PETA_SAMPEL_VIDEO_IDENTIK.md", "master_produksi_v4.csv"):
+    for fname in ("RANCANGAN_VIDEO_V4.md", "PROMPT_VIDEO.md", "PETA_SAMPEL_VIDEO_IDENTIK.md", "master_produksi_v4.csv"):
         f_src = src_root / fname
         if f_src.is_file():
             _copy_if_different(f_src, dst_root / fname, dry_run, stats)
@@ -104,8 +110,8 @@ def push_to_develop(dry_run: bool) -> dict[str, int]:
 
     # 1. v4.1 doc + csv + scripts/*.v4.json + scenes/*.scene.json
     _sync_v4_artifacts(AUDIO_FINAL_ROOT / "video", DEVELOP_VIDEO_ROOT, dry_run, stats)
-    # Also check root-level master_produksi_v4.csv / RANCANGAN_VIDEO_V4.md / PETA_SAMPEL_VIDEO_IDENTIK.md if stored at root
-    for fname in ("RANCANGAN_VIDEO_V4.md", "PETA_SAMPEL_VIDEO_IDENTIK.md", "master_produksi_v4.csv"):
+    # Also check root-level master_produksi_v4.csv / RANCANGAN_VIDEO_V4.md / PROMPT_VIDEO.md / PETA_SAMPEL_VIDEO_IDENTIK.md if stored at root
+    for fname in ("RANCANGAN_VIDEO_V4.md", "PROMPT_VIDEO.md", "PETA_SAMPEL_VIDEO_IDENTIK.md", "master_produksi_v4.csv"):
         root_file = AUDIO_FINAL_ROOT / fname
         if root_file.is_file():
             _copy_if_different(root_file, DEVELOP_VIDEO_ROOT / fname, dry_run, stats)

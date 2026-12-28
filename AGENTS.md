@@ -1,7 +1,7 @@
 # AGENTS.md — Aturan Kerja Repo `spacetime0291-png/develop`
 
-Acuan utama tunggal materi: [docs/KONTEKS_FINAL.md](docs/KONTEKS_FINAL.md) + peta fokus aktif [docs/PETA_SAMPEL_IDENTIK.md](docs/PETA_SAMPEL_IDENTIK.md) (**27 sampel dasar teks**).
-Acuan utama tunggal video: [docs/KONTEKS_VIDEO_FINAL.md](docs/KONTEKS_VIDEO_FINAL.md) + peta fokus aktif [video/PETA_SAMPEL_VIDEO_IDENTIK.md](video/PETA_SAMPEL_VIDEO_IDENTIK.md) (**25 sampel dasar video**).
+Acuan utama tunggal materi: [docs/KONTEKS_FINAL.md](docs/KONTEKS_FINAL.md) + [docs/PROMPT_POLA.md](docs/PROMPT_POLA.md) + peta fokus aktif [docs/PETA_SAMPEL_IDENTIK.md](docs/PETA_SAMPEL_IDENTIK.md) (**28 sampel dasar teks**).
+Acuan utama tunggal video: [docs/KONTEKS_VIDEO_FINAL.md](docs/KONTEKS_VIDEO_FINAL.md) + [video/PROMPT_VIDEO.md](video/PROMPT_VIDEO.md) + peta fokus aktif [video/PETA_SAMPEL_VIDEO_IDENTIK.md](video/PETA_SAMPEL_VIDEO_IDENTIK.md) (**26 sampel dasar video**).
 Wajib dibaca sebelum menyusun atau merevisi materi/naskah video. **Selama fase review pola dasar aktif, DILARANG menggarap modul/episode `kloning_patokan` sebelum fase produksi massal dibuka.**
 
 ## Aturan Wajib
@@ -15,17 +15,18 @@ Wajib dibaca sebelum menyusun atau merevisi materi/naskah video. **Selama fase r
 
 2. **Revisi Parsial & Perlindungan SVG**
    - Gunakan patch terarah pada `content/{subtes}/{kode}.json`; dilarang *rewrite* penuh untuk revisi parsial.
-   - Pertahankan `<svg>...</svg>` utuh dengan atribut `viewBox`. Jangan pernah meninggalkan `[SVG_STRIPPED:` atau `[SVG_TERLAMPIR:`.
+   - Pertahankan `<svg>...</svg>` utuh dengan atribut `viewBox`. Jangan pernah meninggalkan placeholder SVG terpotong.
 
 3. **Validasi, Preview 360px (Mode Pola Dasar), & Tracker Wajib**
-   - **FASE AKTIF — FOKUS 27 SAMPEL POLA DASAR:** Seluruh pengerjaan materi teks saat ini **HANYA** untuk 27 modul `sampel_prioritas: true` (`18 patokan_klaster` `K01`–`K18` + `9 unik_manual` `U01`–`U09` sesuai [docs/PETA_SAMPEL_IDENTIK.md](docs/PETA_SAMPEL_IDENTIK.md)). **Dilarang** menggarap 72 modul `kloning_patokan` sebelum fase review pola dasar selesai.
+   - **FASE AKTIF — FOKUS 28 SAMPEL TEKS & 26 SAMPEL VIDEO:** Seluruh pengerjaan materi teks saat ini **HANYA** untuk 28 modul `sampel_prioritas: true` (`18 patokan_klaster` `K01`–`K18` + `10 unik_manual` `U01`–`U10`). Seluruh pengerjaan video **HANYA** untuk 26 episode `sampel_video_prioritas: true` (`19 patokan_klaster` `VK01`–`VK19` + `7 unik_manual` `VU01`–`VU07`). **Dilarang** menggarap 71 modul teks / 115 episode video `kloning_patokan` sebelum fase review pola dasar selesai.
    - Selalu `git pull --rebase` sebelum mengedit.
    - Validasi setiap perubahan:
      ```bash
      python3 scripts/validate_content.py --changed
+     python3 scripts/validate_video.py --all
      ```
-     (atau `--file <path>` / `--subtes <kode>` / `--all`).
-   - Build preview HTML HP 360px (auto-deploy Cloudflare Pages memakai `python3 scripts/build_preview.py --all`, output `preview/`; mode default **menyembunyikan** 79 modul non-pola-dasar & otomatis menulis `preview/_headers`; tambahkan `--full` hanya setelah review pola dasar tuntas):
+     (atau `--file <path>` / `--subtes <kode>` / `--all` untuk teks; `--episode <id>` untuk video).
+   - Build preview HTML HP 360px (auto-deploy Cloudflare Pages memakai `python3 scripts/build_preview.py --all`, output `preview/`; mode default **menyembunyikan** 78 modul non-pola-dasar & otomatis menulis `preview/_headers`; tambahkan `--full` hanya setelah review pola dasar tuntas):
      ```bash
      python3 scripts/build_preview.py --all
      ```

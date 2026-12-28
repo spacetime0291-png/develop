@@ -1,7 +1,7 @@
 # Peta Sampel Dasar Video 100% Identik — Rencana Produksi Video SkolAce v4.1
 
-> **FASE AKTIF: FOKUS REVIEW 25 SAMPEL DASAR VIDEO (7 SUDAH `DRAFT_OK` + 18 BARU)**
-> Pekerjaan produksi video ke depan **dikunci HANYA pada 25 sampel dasar di dokumen ini** (`sampel_video_prioritas: true`: **19 `patokan_klaster` `VK01`–`VK19`** + **6 `unik_manual` `VU01`–`VU06`**). Seluruh **116 episode `kloning_patokan`** dibekukan sampai review sampel dasar tuntas agar sisanya bisa langsung produksi massal 100% identik tanpa bongkar ulang komponen Remotion atau pola naskah.
+> **FASE AKTIF: FOKUS REVIEW 26 SAMPEL DASAR VIDEO (7 SUDAH `DRAFT_OK` + 19 BARU)**
+> Pekerjaan produksi video ke depan **dikunci HANYA pada 26 sampel dasar di dokumen ini** (`sampel_video_prioritas: true`: **19 `patokan_klaster` `VK01`–`VK19`** + **7 `unik_manual` `VU01`–`VU07`**). Seluruh **115 episode `kloning_patokan`** dibekukan sampai review sampel dasar tuntas agar sisanya bisa langsung produksi massal 100% identik tanpa bongkar ulang komponen Remotion atau pola naskah.
 
 Dokumen ini mengunci pembagian sampel audit manual untuk seluruh **141 episode** di `video/master_produksi_v4.csv` agar setiap episode sisa memiliki tepat **1 file naskah `*.v4.json` & `*.scene.json` patokan yang 100% identik** `sub_format`, kombinasi komponen Remotion (`12 blok modular`), preset visual `GeoGraphCanvas`/`LiveTraceTable`/`RuleContrastDiff`, gaya `DirectOpener`, `voice`/`style_key`, dan ritme `QuickCheckBar`-nya.
 
@@ -12,13 +12,13 @@ Dokumen ini mengunci pembagian sampel audit manual untuk seluruh **141 episode**
 | Kategori `peran_sampel_video` | Jumlah Ep | Status Saat Ini | Fungsi di Pipeline Produksi |
 | :--- | :---: | :--- | :--- |
 | **`patokan_klaster`** (`VK01`–`VK19`) | **19** | 5 `DRAFT_OK` + 14 `TODO` | Sampel emas wajib audit manual (naskah + render MP4 + cek HP 720p). Menjadi cetakan 100% identik bagi seluruh kembarannya. |
-| **`unik_manual`** (`VU01`–`VU06`) | **6** | 2 `DRAFT_OK` + 4 `TODO` | Episode 1-of-1 bermekanika/mode komponen unik (nol kembaran). Digarap & diaudit manual mandiri tanpa menahan produksi klaster. |
-| **`kloning_patokan`** | **116** | **DIBEKUKAN sementara** | Episode kembar identik. Langsung diproduksi massal meniru 100% struktur `patokan_video_rujukan` setelah sampel dasar lulus review. |
-| **Total** | **141** | **7 sudah jadi, 18 baru** | **25 sampel dasar (19 patokan + 6 unik)** membuka produksi cepat **116 episode kembar**. |
+| **`unik_manual`** (`VU01`–`VU07`) | **7** | 2 `DRAFT_OK` + 5 `TODO` | Episode 1-of-1 bermekanika/mode komponen unik (nol kembaran). Digarap & diaudit manual mandiri tanpa menahan produksi klaster. |
+| **`kloning_patokan`** | **115** | **DIBEKUKAN sementara** | Episode kembar identik. Langsung diproduksi massal meniru 100% struktur `patokan_video_rujukan` setelah sampel dasar lulus review. |
+| **Total** | **141** | **7 sudah jadi, 19 baru** | **26 sampel dasar (19 patokan + 7 unik)** membuka produksi cepat **115 episode kembar**. |
 
 ---
 
-## A. 19 Patokan Klaster Kembar Video (19 Patokan + 116 Kembar Identik = 135 Episode)
+## A. 19 Patokan Klaster Kembar Video (19 Patokan + 115 Kembar Identik = 134 Episode)
 
 | Klaster | Cakupan Format Identik (Komponen & Visual) | Sub-Format & Modifier | Patokan (`sampel_video_prioritas`) | Status | Episode Kembar Identik (`patokan_video_rujukan` = Patokan) | Total |
 | :--- | :--- | :--- | :--- | :---: | :--- | :---: |
@@ -28,12 +28,12 @@ Dokumen ini mengunci pembagian sampel audit manual untuk seluruh **141 episode**
 | **`VK04`** | Filter Katalog Kata, Ejaan & Imbuhan (`RuleContrastDiff(wrong_vs_right)` kata) | `V1B` | `pbm-01-03` | `DRAFT_OK` ✅ | `pbm-01-01`, `pbm-01-02`, `pbm-01-04`, `ppu-01-02`, `ppu-01-03`, `ppu-02-01-p1`, `ppu-02-01-p2`, `ppu-02-02` | **9** |
 | **`VK05`** | Filter Tanda Baca & Konjungsi Kalimat Utuh (`RuleContrastDiff(wrong_vs_right)` kalimat) | `V1B` | `pbm-02-01` | `TODO` 🔴 | `pbm-02-02`, `pbm-02-03`, `pbm-03-01`, `pbm-03-02`, `pbm-03-03` | **6** |
 | **`VK06`** | Aljabar & Hitung KaTeX Murni Non-Visual (`StepMathBoard` full-width) | `V2A` *(Non-Visual)* | `pk-01-02-p1` | `TODO` 🔴 | `pu-03-01`, `pu-03-03`, `pu-03-04`, `pk-01-01-p1`, `pk-01-01-p2`, `pk-01-02-p2`, `pk-01-03-p1`, `pk-01-03-p2`, `pk-01-05-p1`, `pk-02-02-p1`, `pk-02-02-p2`, `pk-02-03`, `pk-02-04-p1`, `pk-02-04-p2`, `pk-03-02-p1`, `pk-03-02-p2`, `pk-03-03-p1`, `pk-03-03-p2`, `pk-03-03-p3` *(+`MINI_MATRIKS`)*, `pk-04-01-p1`, `pk-04-02`, `pk-04-03` | **23** |
-| **`VK07`** | Grafik Kartesius, Kurva, Garis Bilangan & Histogram PK (`GeoGraphCanvas` + `StepMathBoard`) | `V2A` + `VISUAL_FIRST` | `pk-01-05-p3` | `DRAFT_OK` ✅ | `pk-01-04-p1`, `pk-01-04-p2`, `pk-01-05-p2`, `pk-02-01-p1`, `pk-02-01-p2`, `pk-04-01-p2`, `pk-05-04-p1`, `pk-05-04-p2`, `pk-06-01-p1`, `pk-06-01-p2` | **11** |
+| **`VK07`** | Grafik Kartesius, Kurva, Garis Bilangan & Histogram PK (`GeoGraphCanvas` + `StepMathBoard`) | `V2A` + `VISUAL_FIRST` | `pk-01-05-p3` | `DRAFT_OK` ✅ | `pk-01-04-p1`, `pk-01-04-p2`, `pk-01-05-p2`, `pk-02-01-p1`, `pk-02-01-p2`, `pk-04-01-p2` *(histogram rujuk preset `VK14`)*, `pk-05-04-p1`, `pk-05-04-p2`, `pk-06-01-p1`, `pk-06-01-p2` | **11** |
 | **`VK08`** | Geometri 2D Bidang, Sudut, Lingkaran & Trigonometri (`triangle_geo`/`circle_tangent`) | `V2A` + `VISUAL_FIRST` | `pk-05-02-p1` | `TODO` 🔴 | `pk-05-01`, `pk-05-02-p2`, `pk-05-02-p3`, `pk-06-02`, `pk-03-02-p3` | **6** |
 | **`VK09`** | Geometri 3D Isometrik & Proyeksi 2D (`GeoGraphCanvas(solid_3d_2d)`) | `V2A` + `VISUAL_FIRST` | `pk-05-03-p3` | `TODO` 🔴 | `pk-05-03-p1`, `pk-05-03-p2` | **3** |
 | **`VK10`** | Himpunan & Diagram Venn Numerik (`LogicArrowVenn` + `StepMathBoard`) | `V2A` + `VISUAL_FIRST` | `pk-03-01-p1` | `TODO` 🔴 | `pk-03-01-p2` | **2** |
 | **`VK11`** | Simulasi Slot & Matriks Kendala Analitik (`LiveTraceTable(constraint_slots)`) | `V2B` | `pu-02-05-p1` | `TODO` 🔴 | `pu-02-05-p2` | **2** |
-| **`VK12`** | Pemodelan Cerita Non-Visual (`DataFilterCard` → `ThreeStageModel` → `StepMathBoard`) | `V3` *(Non-Visual)* | `pm-01-04` | `TODO` 🔴 | `pm-01-01-p1`, `pm-01-01-p2`, `pm-01-02-p1`, `pm-01-02-p2`, `pm-02-01`, `pm-02-03-p2`, `pm-02-04-p1`, `pm-02-04-p2`, `pm-03-04` *(+`MINI_MATRIKS`)*, `pm-04-01-p1`, `pm-04-02` *(+`MINI_MATRIKS`)*, `pm-04-03` | **13** |
+| **`VK12`** | Pemodelan Cerita Non-Visual (`DataFilterCard` → `ThreeStageModel` → `StepMathBoard`) | `V3` *(Non-Visual)* | `pm-01-04` | `TODO` 🔴 | `pm-01-01-p1`, `pm-01-01-p2`, `pm-01-02-p1`, `pm-01-02-p2`, `pm-02-01`, `pm-02-03-p2`, `pm-02-04-p1`, `pm-02-04-p2`, `pm-04-01-p1`, `pm-04-02` *(+`MINI_MATRIKS`)*, `pm-04-03` | **12** |
 | **`VK13`** | Pemodelan Fisik, Skala & Geometri Terapan (`V3` + `GeoGraphCanvas`) | `V3` + `VISUAL_FIRST` | `pm-01-03-p1` | `DRAFT_OK` ✅ | `pm-01-03-p2`, `pm-02-02-p1`, `pm-02-02-p2`, `pm-02-03-p1`, `pm-03-01-p1`, `pm-03-01-p2`, `pm-03-02-p1`, `pm-03-02-p2`, `pm-03-03` | **10** |
 | **`VK14`** | Interpretasi Grafik, Chart & Data Statistik (`bar_line_chart`/`pie_chart` + `ThreeStageModel`) | `V3` + `VISUAL_FIRST` | `pm-04-01-p2` | `TODO` 🔴 | `pm-02-03-p3`, `pu-03-05-p1`, `pu-03-05-p2` | **4** |
 | **`VK15`** | Argumen Pendek 1 Paragraf PU Induktif (`XRaySnippetBox` + `LogicArrowVenn`, `Varo`) | `V4A` *(PU)* | `pu-01-04-p1` | `TODO` 🔴 | `pu-01-01`, `pu-01-02`, `pu-01-04-p2` | **4** |
@@ -42,9 +42,11 @@ Dokumen ini mengunci pembagian sampel audit manual untuk seluruh **141 episode**
 | **`VK18`** | Perbandingan 2 Teks Paralel (*Paired Passages* / Antarteks) | `V4A` + `BILINGUAL_EN` | `lbe-03-04` | `TODO` 🔴 | `lbi-02-02` *(versi Bahasa Indonesia)* | **2** |
 | **`VK19`** | Infografik & Teks Multimodal (`GeoGraphCanvas` + `XRaySnippetBox` sinkronisasi) | `V4A` + `VISUAL_FIRST` | `lbi-02-04` | `TODO` 🔴 | `lbe-03-01` *(versi `BILINGUAL_EN`)* | **2** |
 
+> **Aturan Modifier Tambahan saat Kloning:** Jika episode kembar membawa modifier `MINI_MATRIKS` (`pu-01-03-p1`, `lbe-02-04-p1`, `pk-03-03-p3`, `pm-04-02`, `lbi-01-02`, `lbe-02-01`), sisipkan tepat 1 blok `RuleContrastDiff(mode: "mini_matrix")` (maks 5 baris) mengikuti contoh `pu-02-02-p2`/`pu-01-05`. Khusus `pk-04-01-p2`, gunakan preset `bar_line_chart`/`raw_svg` histogram dari `VK14` (`pm-04-01-p2`).
+
 ---
 
-## B. 6 Episode Unik 1-of-1 (`unik_manual` — Audit Manual Mandiri)
+## B. 7 Episode Unik 1-of-1 (`unik_manual` — Audit Manual Mandiri)
 
 | ID | Episode | Sub-Format & Modifier | Status | Alasan Audit Mandiri |
 | :--- | :--- | :--- | :---: | :--- |
@@ -54,22 +56,23 @@ Dokumen ini mengunci pembagian sampel audit manual untuk seluruh **141 episode**
 | **`VU04`** | `pu-03-02` | `V2B` + `VISUAL_FIRST` | `TODO` 🔴 | Satu-satunya episode **Pola Gambar & Spasial Numerik** (matriks/bangun angka SVG). |
 | **`VU05`** | `pu-01-05` | `V4B` + `VISUAL_FIRST` | `DRAFT_OK` ✅ | Satu-satunya episode **5 Skala Kepastian** (`RuleContrastDiff(mini_matrix)` 5 status pada 1 premis). |
 | **`VU06`** | `lbi-03-01` | `V4A` | `TODO` 🔴 | Satu-satunya episode **Sastra Prosa & Puisi** (uji jeda baris bait puisi & kutipan watak di `XRaySnippetBox`). |
+| **`VU07`** | `pm-03-04` | `V3` + `MINI_MATRIKS` | `TODO` 🔴 | Satu-satunya episode `V3` hibrida yang memadukan **`LiveTraceTable(constraint_slots)`** (lini masa transit/zona waktu) + `RuleContrastDiff(mini_matrix)`. |
 
 ---
 
 ## C. Urutan Eksekusi Tercepat (Fokus Sampel Dasar — Sinergi Text-First)
 
-Dari **25 sampel dasar video**, **7 sudah berstatus `DRAFT_OK` + `MOCK_OK`** (langsung membuka **40 episode kembar**), sehingga beban baru tinggal **18 sampel** — mayoritas selaras langsung dengan **27 sampel dasar materi teks** (`docs/PETA_SAMPEL_IDENTIK.md`):
+Dari **26 sampel dasar video**, **7 sudah berstatus `DRAFT_OK` + `MOCK_OK`** (langsung membuka **40 episode kembar**), sehingga beban baru tinggal **19 sampel** — mayoritas selaras langsung dengan **28 sampel dasar materi teks** (`docs/PETA_SAMPEL_IDENTIK.md`):
 
 1. **Tahap 1 — Review & Kunci 7 Canary Eksisting di HP (Buka 40 Episode Kembar):**
    - Review 7 MP4/PNG yang sudah ada: `pu-02-02-p2` (`VK01`), `pbm-01-03` (`VK04`), `pk-01-05-p3` (`VK07`), `pm-01-03-p1` (`VK13`), `lbe-01-01` (`VK17`), `pk-02-05` (`VU02`), `pu-01-05` (`VU05`).
-   - Rekam TTS asli & re-render setelah rasa visual/teks 7 sampel ini disetujui.
-2. **Tahap 2 — Garap & Review Gelombang A: 6 Patokan Tergemuk (Buka 65 Episode Kembar!):**
-   - **`pk-01-02-p1`** (`VK06`, buka 22 ep), **`pm-01-04`** (`VK12`, buka 12 ep), **`lbi-03-03`** (`VK16`, buka 12 ep), **`ppu-03-01`** (`VK02`, buka 9 ep), **`pbm-02-01`** (`VK05`, buka 5 ep), **`pk-05-02-p1`** (`VK08`, buka 5 ep).
-   - *Milestone:* Selesai Tahap 1 + Gelombang A (**13 sampel**), format untuk **118 dari 141 episode (84%)** sudah 100% terkunci!
+   - Uji rekam TTS asli + `03b_pace_audio.py` + `04_compile_scene_v4.py` minimal pada 1–2 sampel sebelum gas massal.
+2. **Tahap 2 — Garap & Review Gelombang A: 6 Patokan Tergemuk (Buka 64 Episode Kembar!):**
+   - **`pk-01-02-p1`** (`VK06`, buka 22 ep), **`pm-01-04`** (`VK12`, buka 11 ep), **`lbi-03-03`** (`VK16`, buka 12 ep), **`ppu-03-01`** (`VK02`, buka 9 ep), **`pbm-02-01`** (`VK05`, buka 5 ep), **`pk-05-02-p1`** (`VK08`, buka 5 ep).
+   - *Milestone:* Selesai Tahap 1 + Gelombang A (**13 sampel**), format untuk **117 dari 141 episode (83%)** sudah 100% terkunci!
    - *Catatan Text-First:* `pk-05-02` sudah `revisi_gemini`; 5 lainnya (`pk-01-02`, `pm-01-04`, `lbi-03-03`, `ppu-03-01`, `pbm-02-01`) persis merupakan 5 patokan teks Gelombang A/B — garap teksnya dulu, lalu langsung buat naskah videonya!
-3. **Tahap 3 — Garap & Review Gelombang B (8 Patokan Kecil) + 4 Unik Baru (Buka 11 Ep Kembar Sisanya):**
+3. **Tahap 3 — Garap & Review Gelombang B (8 Patokan Kecil) + 5 Unik Baru (Buka 11 Ep Kembar Sisanya):**
    - Gelombang B: `pu-01-04-p1` (`VK15`), `pm-04-01-p2` (`VK14`), `pk-05-03-p3` (`VK09`), `pu-02-05-p1` (`VK11` — teks sudah `cek_hp`), `lbe-02-03` (`VK03`), `lbe-03-04` (`VK18`), `lbi-02-04` (`VK19`), `pk-03-01-p1` (`VK10`).
-   - 4 Unik baru: `pu-02-04` (`VU01` — teks sudah `cek_hp`), `ppu-04-04` (`VU03`), `pu-03-02` (`VU04`), `lbi-03-01` (`VU06`).
-4. **Tahap 4 — Produksi Massal 116 Episode `kloning_patokan` (Baru Dibuka Setelah 25 Sampel Dasar Lulus Review):**
+   - 5 Unik baru: `pu-02-04` (`VU01` — teks sudah `cek_hp`), `ppu-04-04` (`VU03`), `pu-03-02` (`VU04`), `lbi-03-01` (`VU06`), `pm-03-04` (`VU07`).
+4. **Tahap 4 — Produksi Massal 115 Episode `kloning_patokan` (Baru Dibuka Setelah 26 Sampel Dasar Lulus Review):**
    - Setiap episode `kloning_patokan` diproduksi dengan membaca `video/scripts/{patokan_video_rujukan}.v4.json` & meniru 100% susunan segmen, komponen Remotion, gaya `DirectOpener`, dan `QuickCheckBar`-nya (dengan substansi 100% mengikuti file teks sub-bab target).

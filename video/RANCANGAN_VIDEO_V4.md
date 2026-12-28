@@ -132,11 +132,11 @@ Seluruh 141 episode dirender dari **tepat 12 blok React reusable** berikut — *
 
 ---
 
-## 6. Peta Sampel Dasar Video (25 Sampel: 19 Patokan Klaster + 6 Unik 1-of-1)
+## 6. Peta Sampel Dasar Video (26 Sampel: 19 Patokan Klaster + 7 Unik 1-of-1)
 
-> **Pembaruan Fase Fokus:** Pengujian 7 Episode Canary awal diperluas menjadi **25 Sampel Dasar Video 100% Identik** agar setiap satu dari **116 episode sisanya (`kloning_patokan`)** memiliki tepat **1 file naskah & `scene.json` patokan** dengan kombinasi komponen Remotion, preset visual, dan `style_key` yang identik. Daftar lengkap 19 Klaster (`VK01`–`VK19`), 6 Unik (`VU01`–`VU06`), dan urutan Gelombang A/B dikunci di **`video/PETA_SAMPEL_VIDEO_IDENTIK.md`** serta kolom `klaster_video`, `peran_sampel_video`, `patokan_video_rujukan`, `sampel_video_prioritas` di **`video/master_produksi_v4.csv`**.
+> **Pembaruan Fase Fokus:** Pengujian 7 Episode Canary awal diperluas menjadi **26 Sampel Dasar Video 100% Identik** agar setiap satu dari **115 episode sisanya (`kloning_patokan`)** memiliki tepat **1 file naskah & `scene.json` patokan** dengan kombinasi komponen Remotion, preset visual, dan `style_key` yang identik. Daftar lengkap 19 Klaster (`VK01`–`VK19`), 7 Unik (`VU01`–`VU07`), dan urutan Gelombang A/B dikunci di **`video/PETA_SAMPEL_VIDEO_IDENTIK.md`** serta kolom `klaster_video`, `peran_sampel_video`, `patokan_video_rujukan`, `sampel_video_prioritas` di **`video/master_produksi_v4.csv`**.
 
-**Gate Fase Aktif:** Fokus pekerjaan video ke depan **HANYA pada 25 sampel dasar** (7 sudah `DRAFT_OK` + 18 baru; **13 sampel pertama** = 7 eksisting + 6 Gelombang A sudah mengunci 84% / 118 dari 141 episode). Seluruh 116 episode `kloning_patokan` baru diproduksi massal setelah sampel dasarnya lulus review HP 720p.
+**Gate Fase Aktif:** Fokus pekerjaan video ke depan **HANYA pada 26 sampel dasar** (7 sudah `DRAFT_OK` + 19 baru; **13 sampel pertama** = 7 eksisting + 6 Gelombang A sudah mengunci 83% / 117 dari 141 episode). Seluruh 115 episode `kloning_patokan` baru diproduksi massal setelah sampel dasarnya lulus review HP 720p.
 
 ### 7 Sampel Canary Eksisting (Sudah `DRAFT_OK` + `MOCK_OK` — Membuka 40 Episode Kembar)
 
@@ -150,16 +150,16 @@ Seluruh 141 episode dirender dari **tepat 12 blok React reusable** berikut — *
 | **6** | `lbe-01-01` *(Main Idea & Summary)* | `VK17` *(+5 ep)* | `V4A` + `BILINGUAL_EN` | `TUNTAS` | X-Ray 1–2 kalimat Inggris + `DistractorStrikeList` + audio `LBE_BILINGUAL`. |
 | **7** | `pu-01-05` *(5 Skala Kepastian)* | `VU05` *(Unik)* | `V4B` + `VISUAL_FIRST` | `TUNTAS` | `RuleContrastDiff(mini_matrix)` 5 status pada 1 premis + tabel mini. |
 
-### 18 Sampel Dasar Baru (Menutup 100% Celah Komponen & Membuka 76 Ep Kembar Sisanya)
-- **Gelombang A (6 Patokan Tergemuk — membuka 65 ep kembar):** `pk-01-02-p1` (`VK06`, +22 ep `V2A` KaTeX non-visual), `pm-01-04` (`VK12`, +12 ep `V3` non-visual), `lbi-03-03` (`VK16`, +12 ep `V4A` Wacana ID), `ppu-03-01` (`VK02`, +9 ep `V1A` Sintaksis `Sulafat`), `pbm-02-01` (`VK05`, +5 ep `V1B` Tanda Baca/Konjungsi kalimat utuh), `pk-05-02-p1` (`VK08`, +5 ep `V2A` Geometri 2D).
+### 19 Sampel Dasar Baru (Menutup 100% Celah Komponen & Membuka 75 Ep Kembar Sisanya)
+- **Gelombang A (6 Patokan Tergemuk — membuka 64 ep kembar):** `pk-01-02-p1` (`VK06`, +22 ep `V2A` KaTeX non-visual), `pm-01-04` (`VK12`, +11 ep `V3` non-visual), `lbi-03-03` (`VK16`, +12 ep `V4A` Wacana ID), `ppu-03-01` (`VK02`, +9 ep `V1A` Sintaksis `Sulafat`), `pbm-02-01` (`VK05`, +5 ep `V1B` Tanda Baca/Konjungsi kalimat utuh), `pk-05-02-p1` (`VK08`, +5 ep `V2A` Geometri 2D).
 - **Gelombang B (8 Patokan Kecil — membuka 11 ep kembar):** `pu-01-04-p1` (`VK15`), `pm-04-01-p2` (`VK14`), `pk-05-03-p3` (`VK09`), `pu-02-05-p1` (`VK11`), `lbe-02-03` (`VK03`), `lbe-03-04` (`VK18`), `lbi-02-04` (`VK19`), `pk-03-01-p1` (`VK10`).
-- **4 Unik 1-of-1 Baru:** `pu-02-04` (`VU01`), `ppu-04-04` (`VU03`), `pu-03-02` (`VU04`), `lbi-03-01` (`VU06`).
+- **5 Unik 1-of-1 Baru:** `pu-02-04` (`VU01`), `ppu-04-04` (`VU03`), `pu-03-02` (`VU04`), `lbi-03-01` (`VU06`), `pm-03-04` (`VU07`).
 
 ### Workflow 3 Fase Eksekusi (Fokus Sampel Dasar Dulu)
 1. **Fase 1 — Build `remotion_web/` Modular & 7 Canary Awal:** *(SELESAI — 12 komponen aktif & 7 Canary `DRAFT_OK`/`MOCK_OK`)*.
-2. **Fase 2 — Kunci & Review 25 Sampel Dasar Video (7 Eksisting + 18 Baru via `@Utbk-Mcp` + Render Lokal):**
-   - Patuhi *Text-First Rule* (selaras dengan 27 sampel dasar materi teks di `docs/PETA_SAMPEL_IDENTIK.md`), tulis `video/scripts/{id}.v4.json`, validasi, render MP4 720p lokal, dan review langsung di HP.
-3. **Fase 3 — Produksi Massal 116 Episode `kloning_patokan`:**
+2. **Fase 2 — Kunci & Review 26 Sampel Dasar Video (7 Eksisting + 19 Baru via `@Utbk-Mcp` + Render Lokal):**
+   - Patuhi *Text-First Rule* (selaras dengan 28 sampel dasar materi teks di `docs/PETA_SAMPEL_IDENTIK.md`), tulis `video/scripts/{id}.v4.json` mengacu `video/PROMPT_VIDEO.md`, validasi lewat `scripts/validate_video.py`, render MP4 720p lokal, dan review langsung di HP.
+3. **Fase 3 — Produksi Massal 115 Episode `kloning_patokan`:**
    - Dibuka setelah sampel dasar lulus 8 Gerbang Go/No-Go; setiap episode kloning meniru 100% struktur `video/scripts/{patokan_video_rujukan}.v4.json`.
 
 ### 8 Gerbang Lulus Go/No-Go (Sebelum Skala 141 Episode)
