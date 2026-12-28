@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Preview Pola Materi Dasar UTBK — Preview UTBK</title>
+  <title>Draft Materi — Preview UTBK</title>
   <style>
   :root {
     --font-scale: 1;
@@ -759,7 +759,88 @@
   }
   .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
   .katex { font-size: 1em; }
-  /* Index page */
+  /* Index page (quieter, anti-slop per DESIGN.md) */
+  .topbar-title {
+    color: var(--text-strong);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .is-index .topbar {
+    background: rgba(11, 17, 32, 0.92);
+    border-bottom: 1px solid var(--border);
+    padding: 9px 2px;
+    margin-bottom: 18px;
+  }
+  .is-index .font-ctrl {
+    background: transparent;
+    border-color: var(--border);
+  }
+  .is-index .font-ctrl button {
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 9px;
+  }
+  .is-index .font-ctrl button:hover {
+    color: var(--text-strong);
+    background: var(--surface);
+  }
+  .is-index .font-ctrl button#font-reset {
+    color: var(--text-strong);
+    border-color: var(--border);
+  }
+  .index-head {
+    margin: 0 2px 16px;
+  }
+  .index-head h1 {
+    margin: 0 0 4px;
+    font-size: 1.35em;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--text-strong);
+    line-height: 1.25;
+  }
+  .index-head p {
+    margin: 0;
+    font-size: 0.9em;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 8px;
+  }
+  .filter-bar-sub {
+    margin-bottom: 16px;
+  }
+  .filter-chip {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.78em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+  }
+  .filter-chip:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .filter-chip.active {
+    background: var(--surface-3);
+    border-color: var(--border-strong);
+    color: var(--text-strong);
+  }
+  .index-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
   .index-link {
     display: block;
     text-decoration: none;
@@ -767,39 +848,71 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 12px 13px;
-    margin-bottom: 8px;
+    padding: 13px 14px;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
   }
-  .index-link:hover { border-color: var(--accent); }
-  .index-link.is-todo { opacity: 0.78; }
-  .index-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; align-items: center; }
-  .index-pill {
-    display: inline-block;
-    padding: 1px 7px;
-    border-radius: 999px;
-    font-size: 0.7em;
-    font-weight: 700;
-    border: 1px solid var(--border-strong);
-    background: var(--surface-2);
-    color: var(--accent-soft);
+  .index-link:hover {
+    border-color: var(--border-strong);
+    background: #131c2e;
   }
-  .index-pill.ready { background: var(--ok-soft); border-color: var(--ok); color: var(--ok-text); }
-  .index-pill.todo { background: var(--surface-2); border-color: var(--border-strong); color: var(--text-muted); }
-  .index-pill.unik { background: rgba(167, 139, 250, 0.16); border-color: rgba(167, 139, 250, 0.42); color: #DDD6FE; }
-  .index-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; font-size: 0.95em; }
-  .index-meta { font-size: 0.77em; color: var(--text-muted); }
-  .filter-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
-  .filter-chip {
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
+  .index-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .index-link.is-todo .index-title {
+    color: var(--text);
+  }
+  .index-row-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .index-code {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.75em;
+    font-weight: 500;
+    letter-spacing: 0.02em;
     color: var(--text-muted);
-    border-radius: 999px;
-    padding: 4px 10px;
-    font-size: 0.76em;
-    font-weight: 600;
-    cursor: pointer;
   }
-  .filter-chip.active { background: #0284C7; border-color: var(--accent); color: #fff; }
+  .index-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.75em;
+    font-weight: 500;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .index-status.ready {
+    color: var(--ok-text);
+  }
+  .index-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--ok);
+    flex-shrink: 0;
+  }
+  .index-title {
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: 1.02em;
+    line-height: 1.38;
+    margin: 0 0 4px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .index-meta {
+    font-size: 0.8em;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+  }
   .footer { margin-top: 20px; text-align: center; font-size: 11px; color: #64748B; }
   @media (max-width: 390px) {
     body { padding: 8px 6px 40px; }
@@ -813,15 +926,15 @@
 
 </head>
 <body>
-  <main class="container">
+  <main class="container is-index">
     <div class="topbar">
-      <span class="badge">Daftar Preview</span>
+      <span class="topbar-title">Materi UTBK</span>
       <div class="font-ctrl" aria-label="Ukuran teks"><button type="button" id="font-dec" aria-label="Perkecil teks">A-</button><button type="button" id="font-reset" aria-label="Reset ukuran teks">A</button><button type="button" id="font-inc" aria-label="Perbesar teks">A+</button></div>
     </div>
     <div id="content-root">
-      <div class="card"><h1>Preview Pola Materi Dasar UTBK</h1><p>Fokus review 28 sampel pola dasar (18 Patokan Klaster + 10 Unik Manual; 7 siap review). 78 modul kloning/merged disembunyikan sementara.</p></div><div class="filter-bar"><button type="button" class="filter-chip active" data-focus="ALL">Semua (28)</button><button type="button" class="filter-chip" data-focus="READY">Siap Review (7)</button><button type="button" class="filter-chip" data-focus="KLASTER">Patokan Klaster (18)</button><button type="button" class="filter-chip" data-focus="UNIK">Unik Manual (10)</button><button type="button" class="filter-chip" data-focus="TODO">Todo (21)</button></div><div class="filter-bar"><button type="button" class="filter-chip active" data-subtes="ALL">Semua Subtes</button><button type="button" class="filter-chip" data-subtes="LBE">LBE</button><button type="button" class="filter-chip" data-subtes="LBI">LBI</button><button type="button" class="filter-chip" data-subtes="PBM">PBM</button><button type="button" class="filter-chip" data-subtes="PK">PK</button><button type="button" class="filter-chip" data-subtes="PM">PM</button><button type="button" class="filter-chip" data-subtes="PPU">PPU</button><button type="button" class="filter-chip" data-subtes="PU">PU</button></div><a class="index-link" data-subtes="PU" data-role="patokan_klaster" data-ready="1" href="pu-02-01.html"><div class="index-badges"><span class="index-pill">K01</span><span class="index-pill ready">Siap Review · cek_hp</span><span class="index-pill">T1A</span><span class="index-pill">Patokan &rarr; 3 kembar</span></div><div class="index-title">Logika Proposisi &amp; Struktur Kalimat Syarat</div><div class="index-meta">pu-02-01 &middot; PU</div></a><a class="index-link" data-subtes="PPU" data-role="patokan_klaster" data-ready="1" href="ppu-02-01.html"><div class="index-badges"><span class="index-pill">K03</span><span class="index-pill ready">Siap Review · revisi_gemini</span><span class="index-pill">T1B</span><span class="index-pill">Patokan &rarr; 5 kembar</span></div><div class="index-title">Afiksasi (Imbuhan) dan Maknanya</div><div class="index-meta">ppu-02-01 &middot; PPU &middot; TABEL_LACI</div></a><a class="index-link" data-subtes="PBM" data-role="patokan_klaster" data-ready="1" href="pbm-01-03.html"><div class="index-badges"><span class="index-pill">K04</span><span class="index-pill ready">Siap Review · cek_hp</span><span class="index-pill">T1B</span><span class="index-pill">Patokan &rarr; 3 kembar</span></div><div class="index-title">Penulisan Kata Serapan dan Kata Baku</div><div class="index-meta">pbm-01-03 &middot; PBM &middot; TABEL_LACI</div></a><a class="index-link" data-subtes="PK" data-role="patokan_klaster" data-ready="1" href="pk-05-02.html"><div class="index-badges"><span class="index-pill">K09</span><span class="index-pill ready">Siap Review · revisi_gemini</span><span class="index-pill">T2A</span><span class="index-pill">Patokan &rarr; 3 kembar</span></div><div class="index-title">Bangun Datar (Luas, Keliling, Kesebangunan)</div><div class="index-meta">pk-05-02 &middot; PK &middot; VISUAL_BERAT</div></a><a class="index-link" data-subtes="PM" data-role="patokan_klaster" data-ready="1" href="pm-03-02.html"><div class="index-badges"><span class="index-pill">K12</span><span class="index-pill ready">Siap Review · revisi_gemini</span><span class="index-pill">T3</span><span class="index-pill">Patokan &rarr; 3 kembar</span></div><div class="index-title">Luas dan Volume Bangun Gabungan dalam Konteks Fisik</div><div class="index-meta">pm-03-02 &middot; PM &middot; VISUAL_BERAT</div></a><a class="index-link" data-subtes="LBE" data-role="patokan_klaster" data-ready="1" href="lbe-02-01.html"><div class="index-badges"><span class="index-pill">K17</span><span class="index-pill ready">Siap Review · revisi_gemini</span><span class="index-pill">T4</span><span class="index-pill">Patokan &rarr; 4 kembar</span></div><div class="index-title">Stated &amp; Unstated Detail Questions</div><div class="index-meta">lbe-02-01 &middot; LBE &middot; BILINGUAL_EN</div></a><a class="index-link" data-subtes="PU" data-role="unik_manual" data-ready="1" href="pu-02-05.html"><div class="index-badges"><span class="index-pill unik">U01</span><span class="index-pill ready">Siap Review · cek_hp</span><span class="index-pill">T2B</span><span class="index-pill unik">Unik 1-of-1</span></div><div class="index-title">Penalaran Analitik (Urutan dan Kombinasi Posisi)</div><div class="index-meta">pu-02-05 &middot; PU</div></a><a class="index-link is-todo" data-subtes="PPU" data-role="patokan_klaster" data-ready="0" href="ppu-03-01.html"><div class="index-badges"><span class="index-pill">K02</span><span class="index-pill todo">Belum Revisi · todo</span><span class="index-pill">T1A</span><span class="index-pill">Patokan &rarr; 6 kembar</span></div><div class="index-title">Pola Dasar Kalimat (S-P-O-K-Pel)</div><div class="index-meta">ppu-03-01 &middot; PPU</div></a><a class="index-link is-todo" data-subtes="PBM" data-role="patokan_klaster" data-ready="0" href="pbm-02-01.html"><div class="index-badges"><span class="index-pill">K05</span><span class="index-pill todo">Belum Revisi · todo</span><span class="index-pill">T1B</span><span class="index-pill">Patokan &rarr; 5 kembar</span></div><div class="index-title">Tanda Titik, Koma, dan Titik Koma</div><div class="index-meta">pbm-02-01 &middot; PBM &middot; TABEL_LACI</div></a><a class="index-link is-todo" data-subtes="PK" data-role="patokan_klaster" data-ready="0" href="pk-01-04.html"><div class="index-badges"><span class="index-pill">K06</span><span class="index-pill todo">Belum Revisi · todo</span><span class="index-pill">T2A</span><span class="index-pill">Patokan &rarr; 9 kembar</span></div><div class="index-title">Persamaan dan Pertidaksamaan Linear &amp; Nilai Mutlak</div><div class="index-meta">pk-01-04 &middot; PK</div></a><a class="index-link is-todo" data-subtes="PK" data-role="patokan_klaster" data-ready="0" href="pk-01-02.html"><div class="index-badges"><span class="index-pill">K07</span><span class="index-pill todo">Belum Revisi · todo</span><span class="index-pill">T2A</span><span class="index-pill">Patokan &rarr; 2 kembar</span></div><div class="index-title">Eksponen dan Bentuk Akar</div><div class="index-meta">pk-01-02 &middot; PK &middot; TABEL_LACI</div></a><a class="index-link is-todo" data-subtes="PK" data-role="patokan_klaster" data-ready="0" href="pk-01-05.html"><div class="index-badges"><span class="index-pill">K08</span><span class="index-pill todo">Belum Revisi · todo</span><span class="index-pill">T2A</span><span class="index-pill">Patokan &rarr; 3 kembar</span></div><div class="index-title">Persamaan dan Fungsi Kuadrat</div><div class="index-meta">pk-01-05 &middot; PK &middot; VISUAL_BERAT</div></a><a class="index-link is-todo" data-subtes="PU" data-role="patokan_klaster" data-ready="0" href="pu-03-01.html"><div class="index-badges"><span class="index-pill">K10</span><span class="index-pill todo">Belum Revisi · todo</span><span class="index-pill">T2A</span><span class="index-pill">Patokan &rarr; 2 kembar</span></div><div class="index-title">Pola Bilangan dan Deret</div><div class="index-meta">pu-03-01 &middot; PU</div></a><a class="index-link is-todo" data-subtes="PM" data-role="patokan_klaster" data-ready="0" href="pm-01-04.html"><div class="index-badges"><span class="index-pill">K11</span><span class="index-pill todo">Belum Revisi · todo</span><span class="index-pill">T3</span><span class="index-pill">Patokan &rarr; 9 kembar</span></div><div class="index-title">Optimasi Biaya dan Perencanaan Anggaran</div><div class="index-meta">pm-01-04 &middot; PM</div></a><a class="index-link is-todo" data-subtes="PM" data-role="patokan_klaster" data-ready="0" href="pm-04-01.html"><div class="index-badges"><span class="index-pill">K13</span><span class="index-pill todo">Belum Revisi · todo</span><span class="index-pill">T3</span><span class="index-pill">Patokan &rarr; 1 kembar</span></div><div class="index-title">Interpretasi Grafik, Tabel, dan Statistik Kontekstual</div><div class="index-meta">pm-04-01 &middot; PM &middot; VISUAL_BERAT</div></a><a class="index-link is-todo" data-subtes="PU" data-role="patokan_klaster" data-ready="0" href="pu-01-04.html"><div class="index-badges"><span class="index-pill">K14</span><span class="index-pill todo">Belum Revisi · todo</span><span class="index-pill">T4</span><span class="index-pill">Patokan &rarr; 2 kembar</span></div><div class="index-title">Evaluasi Argumen (Memperkuat dan Memperlemah Pernyataan)</div><div class="index-meta">pu-01-04 &middot; PU</div></a><a class="index-link is-todo" data-subtes="PPU" data-role="patokan_klaster" data-ready="0" href="ppu-04-01.html"><div class="index-badges"><span class="index-pill">K15</span><span class="index-pill todo">Belum Revisi · todo</span><span class="index-pill">T4</span><span class="index-pill">Patokan &rarr; 3 kembar</span></div><div class="index-title">Ide Pokok dan Gagasan Pendukung</div><div class="index-meta">ppu-04-01 &middot; PPU</div></a><a class="index-link is-todo" data-subtes="LBI" data-role="patokan_klaster" data-ready="0" href="lbi-03-03.html"><div class="index-badges"><span class="index-pill">K16</span><span class="index-pill todo">Belum Revisi · todo</span><span class="index-pill">T4</span><span class="index-pill">Patokan &rarr; 7 kembar</span></div><div class="index-title">Literasi Teks Saintek dan Kesehatan (Eksplanasi &amp; Riset)</div><div class="index-meta">lbi-03-03 &middot; LBI &middot; TABEL_LACI</div></a><a class="index-link is-todo" data-subtes="LBE" data-role="patokan_klaster" data-ready="0" href="lbe-03-04.html"><div class="index-badges"><span class="index-pill">K18</span><span class="index-pill todo">Belum Revisi · todo</span><span class="index-pill">T4</span><span class="index-pill">Patokan &rarr; 1 kembar</span></div><div class="index-title">Comparing Two Related Texts (Paired Passages)</div><div class="index-meta">lbe-03-04 &middot; LBE &middot; BILINGUAL_EN</div></a><a class="index-link is-todo" data-subtes="PK" data-role="unik_manual" data-ready="0" href="pk-02-05.html"><div class="index-badges"><span class="index-pill unik">U02</span><span class="index-pill todo">Belum Revisi · todo</span><span class="index-pill">T2B</span><span class="index-pill unik">Unik 1-of-1</span></div><div class="index-title">Algoritma Diagram Alir (Flowchart) Bilangan</div><div class="index-meta">pk-02-05 &middot; PK &middot; VISUAL_BERAT</div></a><a class="index-link is-todo" data-subtes="PPU" data-role="unik_manual" data-ready="0" href="ppu-04-04.html"><div class="index-badges"><span class="index-pill unik">U03</span><span class="index-pill todo">Belum Revisi · todo</span><span class="index-pill">T2B</span><span class="index-pill unik">Unik 1-of-1</span></div><div class="index-title">Bahasa Panda (Analisis Morfologi &amp; Sintaksis Buatan)</div><div class="index-meta">ppu-04-04 &middot; PPU</div></a><a class="index-link is-todo" data-subtes="PU" data-role="unik_manual" data-ready="0" href="pu-01-03.html"><div class="index-badges"><span class="index-pill unik">U04</span><span class="index-pill todo">Belum Revisi · todo</span><span class="index-pill">T4</span><span class="index-pill unik">Unik 1-of-1</span></div><div class="index-title">Hubungan Kausalitas (Sebab-Akibat)</div><div class="index-meta">pu-01-03 &middot; PU</div></a><a class="index-link is-todo" data-subtes="PU" data-role="unik_manual" data-ready="0" href="pu-01-05.html"><div class="index-badges"><span class="index-pill unik">U05</span><span class="index-pill todo">Belum Revisi · todo</span><span class="index-pill">T4</span><span class="index-pill unik">Unik 1-of-1</span></div><div class="index-title">Evaluasi Kesesuaian Pernyataan (Format 5 Skala Kepastian)</div><div class="index-meta">pu-01-05 &middot; PU</div></a><a class="index-link is-todo" data-subtes="PU" data-role="unik_manual" data-ready="0" href="pu-03-02.html"><div class="index-badges"><span class="index-pill unik">U06</span><span class="index-pill todo">Belum Revisi · todo</span><span class="index-pill">T2A</span><span class="index-pill unik">Unik 1-of-1</span></div><div class="index-title">Pola Gambar dan Spasial Numerik</div><div class="index-meta">pu-03-02 &middot; PU &middot; VISUAL_BERAT</div></a><a class="index-link is-todo" data-subtes="LBI" data-role="unik_manual" data-ready="0" href="lbi-03-01.html"><div class="index-badges"><span class="index-pill unik">U07</span><span class="index-pill todo">Belum Revisi · todo</span><span class="index-pill">T4</span><span class="index-pill unik">Unik 1-of-1</span></div><div class="index-title">Unsur Intrinsik, Konflik, dan Pesan Teks Sastra</div><div class="index-meta">lbi-03-01 &middot; LBI</div></a><a class="index-link is-todo" data-subtes="LBE" data-role="unik_manual" data-ready="0" href="lbe-02-03.html"><div class="index-badges"><span class="index-pill unik">U08</span><span class="index-pill todo">Belum Revisi · todo</span><span class="index-pill">T1A</span><span class="index-pill unik">Unik 1-of-1</span></div><div class="index-title">Restating/Paraphrasing Sentences</div><div class="index-meta">lbe-02-03 &middot; LBE &middot; BILINGUAL_EN, TABEL_LACI</div></a><a class="index-link is-todo" data-subtes="LBE" data-role="unik_manual" data-ready="0" href="lbe-02-04.html"><div class="index-badges"><span class="index-pill unik">U09</span><span class="index-pill todo">Belum Revisi · todo</span><span class="index-pill">T1B</span><span class="index-pill unik">Unik 1-of-1</span></div><div class="index-title">Pronoun Reference and Contextual Vocabulary</div><div class="index-meta">lbe-02-04 &middot; LBE &middot; BILINGUAL_EN, TABEL_LACI</div></a><a class="index-link is-todo" data-subtes="LBI" data-role="unik_manual" data-ready="0" href="lbi-02-04.html"><div class="index-badges"><span class="index-pill unik">U10</span><span class="index-pill todo">Belum Revisi · todo</span><span class="index-pill">T3</span><span class="index-pill unik">Unik 1-of-1</span></div><div class="index-title">Analisis Infografik dan Teks Multimodal</div><div class="index-meta">lbi-02-04 &middot; LBI &middot; VISUAL_BERAT</div></a>
+      <div class="index-head"><h1>Draft Materi</h1><p>28 modul dari 7 subtes · 7 siap ditinjau.</p></div><div class="filter-bar" aria-label="Filter status"><button type="button" class="filter-chip active" data-focus="ALL">Semua (28)</button><button type="button" class="filter-chip" data-focus="READY">Siap (7)</button><button type="button" class="filter-chip" data-focus="KLASTER">Klaster (18)</button><button type="button" class="filter-chip" data-focus="UNIK">Unik (10)</button><button type="button" class="filter-chip" data-focus="TODO">Draft (21)</button></div><div class="filter-bar filter-bar-sub" aria-label="Filter subtes"><button type="button" class="filter-chip active" data-subtes="ALL">Semua</button><button type="button" class="filter-chip" data-subtes="LBE">LBE</button><button type="button" class="filter-chip" data-subtes="LBI">LBI</button><button type="button" class="filter-chip" data-subtes="PBM">PBM</button><button type="button" class="filter-chip" data-subtes="PK">PK</button><button type="button" class="filter-chip" data-subtes="PM">PM</button><button type="button" class="filter-chip" data-subtes="PPU">PPU</button><button type="button" class="filter-chip" data-subtes="PU">PU</button></div><div class="index-list"><a class="index-link" data-subtes="PU" data-role="patokan_klaster" data-ready="1" href="pu-02-01.html"><div class="index-row-top"><span class="index-code">PU-02-01</span><span class="index-status ready"><span class="index-status-dot" aria-hidden="true"></span>Siap</span></div><div class="index-title">Logika Proposisi &amp; Struktur Kalimat Syarat</div><div class="index-meta">7 variasi &middot; 3 soal</div></a><a class="index-link" data-subtes="PPU" data-role="patokan_klaster" data-ready="1" href="ppu-02-01.html"><div class="index-row-top"><span class="index-code">PPU-02-01</span><span class="index-status ready"><span class="index-status-dot" aria-hidden="true"></span>Siap</span></div><div class="index-title">Afiksasi (Imbuhan) dan Maknanya</div><div class="index-meta">5 variasi &middot; 3 soal</div></a><a class="index-link" data-subtes="PBM" data-role="patokan_klaster" data-ready="1" href="pbm-01-03.html"><div class="index-row-top"><span class="index-code">PBM-01-03</span><span class="index-status ready"><span class="index-status-dot" aria-hidden="true"></span>Siap</span></div><div class="index-title">Penulisan Kata Serapan dan Kata Baku</div><div class="index-meta">4 variasi &middot; 3 soal</div></a><a class="index-link" data-subtes="PK" data-role="patokan_klaster" data-ready="1" href="pk-05-02.html"><div class="index-row-top"><span class="index-code">PK-05-02</span><span class="index-status ready"><span class="index-status-dot" aria-hidden="true"></span>Siap</span></div><div class="index-title">Bangun Datar (Luas, Keliling, Kesebangunan)</div><div class="index-meta">5 variasi &middot; 3 soal</div></a><a class="index-link" data-subtes="PM" data-role="patokan_klaster" data-ready="1" href="pm-03-02.html"><div class="index-row-top"><span class="index-code">PM-03-02</span><span class="index-status ready"><span class="index-status-dot" aria-hidden="true"></span>Siap</span></div><div class="index-title">Luas dan Volume Bangun Gabungan dalam Konteks Fisik</div><div class="index-meta">4 variasi &middot; 3 soal</div></a><a class="index-link" data-subtes="LBE" data-role="patokan_klaster" data-ready="1" href="lbe-02-01.html"><div class="index-row-top"><span class="index-code">LBE-02-01</span><span class="index-status ready"><span class="index-status-dot" aria-hidden="true"></span>Siap</span></div><div class="index-title">Stated &amp; Unstated Detail Questions</div><div class="index-meta">5 variasi &middot; 3 soal</div></a><a class="index-link" data-subtes="PU" data-role="unik_manual" data-ready="1" href="pu-02-05.html"><div class="index-row-top"><span class="index-code">PU-02-05</span><span class="index-status ready"><span class="index-status-dot" aria-hidden="true"></span>Siap</span></div><div class="index-title">Penalaran Analitik (Urutan dan Kombinasi Posisi)</div><div class="index-meta">6 variasi &middot; 3 soal</div></a><a class="index-link is-todo" data-subtes="PPU" data-role="patokan_klaster" data-ready="0" href="ppu-03-01.html"><div class="index-row-top"><span class="index-code">PPU-03-01</span></div><div class="index-title">Pola Dasar Kalimat (S-P-O-K-Pel)</div><div class="index-meta">5 variasi &middot; 3 soal</div></a><a class="index-link is-todo" data-subtes="PBM" data-role="patokan_klaster" data-ready="0" href="pbm-02-01.html"><div class="index-row-top"><span class="index-code">PBM-02-01</span></div><div class="index-title">Tanda Titik, Koma, dan Titik Koma</div><div class="index-meta">6 variasi &middot; 3 soal</div></a><a class="index-link is-todo" data-subtes="PK" data-role="patokan_klaster" data-ready="0" href="pk-01-04.html"><div class="index-row-top"><span class="index-code">PK-01-04</span></div><div class="index-title">Persamaan dan Pertidaksamaan Linear &amp; Nilai Mutlak</div><div class="index-meta">5 variasi &middot; 3 soal</div></a><a class="index-link is-todo" data-subtes="PK" data-role="patokan_klaster" data-ready="0" href="pk-01-02.html"><div class="index-row-top"><span class="index-code">PK-01-02</span></div><div class="index-title">Eksponen dan Bentuk Akar</div><div class="index-meta">5 variasi &middot; 3 soal</div></a><a class="index-link is-todo" data-subtes="PK" data-role="patokan_klaster" data-ready="0" href="pk-01-05.html"><div class="index-row-top"><span class="index-code">PK-01-05</span></div><div class="index-title">Persamaan dan Fungsi Kuadrat</div><div class="index-meta">6 variasi &middot; 3 soal</div></a><a class="index-link is-todo" data-subtes="PU" data-role="patokan_klaster" data-ready="0" href="pu-03-01.html"><div class="index-row-top"><span class="index-code">PU-03-01</span></div><div class="index-title">Pola Bilangan dan Deret</div><div class="index-meta">5 variasi &middot; 3 soal</div></a><a class="index-link is-todo" data-subtes="PM" data-role="patokan_klaster" data-ready="0" href="pm-01-04.html"><div class="index-row-top"><span class="index-code">PM-01-04</span></div><div class="index-title">Optimasi Biaya dan Perencanaan Anggaran</div><div class="index-meta">4 variasi &middot; 3 soal</div></a><a class="index-link is-todo" data-subtes="PM" data-role="patokan_klaster" data-ready="0" href="pm-04-01.html"><div class="index-row-top"><span class="index-code">PM-04-01</span></div><div class="index-title">Interpretasi Grafik, Tabel, dan Statistik Kontekstual</div><div class="index-meta">5 variasi &middot; 3 soal</div></a><a class="index-link is-todo" data-subtes="PU" data-role="patokan_klaster" data-ready="0" href="pu-01-04.html"><div class="index-row-top"><span class="index-code">PU-01-04</span></div><div class="index-title">Evaluasi Argumen (Memperkuat dan Memperlemah Pernyataan)</div><div class="index-meta">6 variasi &middot; 3 soal</div></a><a class="index-link is-todo" data-subtes="PPU" data-role="patokan_klaster" data-ready="0" href="ppu-04-01.html"><div class="index-row-top"><span class="index-code">PPU-04-01</span></div><div class="index-title">Ide Pokok dan Gagasan Pendukung</div><div class="index-meta">4 variasi &middot; 3 soal</div></a><a class="index-link is-todo" data-subtes="LBI" data-role="patokan_klaster" data-ready="0" href="lbi-03-03.html"><div class="index-row-top"><span class="index-code">LBI-03-03</span></div><div class="index-title">Literasi Teks Saintek dan Kesehatan (Eksplanasi &amp; Riset)</div><div class="index-meta">4 variasi &middot; 3 soal</div></a><a class="index-link is-todo" data-subtes="LBE" data-role="patokan_klaster" data-ready="0" href="lbe-03-04.html"><div class="index-row-top"><span class="index-code">LBE-03-04</span></div><div class="index-title">Comparing Two Related Texts (Paired Passages)</div><div class="index-meta">5 variasi &middot; 3 soal</div></a><a class="index-link is-todo" data-subtes="PK" data-role="unik_manual" data-ready="0" href="pk-02-05.html"><div class="index-row-top"><span class="index-code">PK-02-05</span></div><div class="index-title">Algoritma Diagram Alir (Flowchart) Bilangan</div><div class="index-meta">4 variasi &middot; 3 soal</div></a><a class="index-link is-todo" data-subtes="PPU" data-role="unik_manual" data-ready="0" href="ppu-04-04.html"><div class="index-row-top"><span class="index-code">PPU-04-04</span></div><div class="index-title">Bahasa Panda (Analisis Morfologi &amp; Sintaksis Buatan)</div><div class="index-meta">4 variasi &middot; 3 soal</div></a><a class="index-link is-todo" data-subtes="PU" data-role="unik_manual" data-ready="0" href="pu-01-03.html"><div class="index-row-top"><span class="index-code">PU-01-03</span></div><div class="index-title">Hubungan Kausalitas (Sebab-Akibat)</div><div class="index-meta">6 variasi &middot; 3 soal</div></a><a class="index-link is-todo" data-subtes="PU" data-role="unik_manual" data-ready="0" href="pu-01-05.html"><div class="index-row-top"><span class="index-code">PU-01-05</span></div><div class="index-title">Evaluasi Kesesuaian Pernyataan (Format 5 Skala Kepastian)</div><div class="index-meta">4 variasi &middot; 3 soal</div></a><a class="index-link is-todo" data-subtes="PU" data-role="unik_manual" data-ready="0" href="pu-03-02.html"><div class="index-row-top"><span class="index-code">PU-03-02</span></div><div class="index-title">Pola Gambar dan Spasial Numerik</div><div class="index-meta">4 variasi &middot; 3 soal</div></a><a class="index-link is-todo" data-subtes="LBI" data-role="unik_manual" data-ready="0" href="lbi-03-01.html"><div class="index-row-top"><span class="index-code">LBI-03-01</span></div><div class="index-title">Unsur Intrinsik, Konflik, dan Pesan Teks Sastra</div><div class="index-meta">4 variasi &middot; 3 soal</div></a><a class="index-link is-todo" data-subtes="LBE" data-role="unik_manual" data-ready="0" href="lbe-02-03.html"><div class="index-row-top"><span class="index-code">LBE-02-03</span></div><div class="index-title">Restating/Paraphrasing Sentences</div><div class="index-meta">3 variasi &middot; 3 soal</div></a><a class="index-link is-todo" data-subtes="LBE" data-role="unik_manual" data-ready="0" href="lbe-02-04.html"><div class="index-row-top"><span class="index-code">LBE-02-04</span></div><div class="index-title">Pronoun Reference and Contextual Vocabulary</div><div class="index-meta">5 variasi &middot; 3 soal</div></a><a class="index-link is-todo" data-subtes="LBI" data-role="unik_manual" data-ready="0" href="lbi-02-04.html"><div class="index-row-top"><span class="index-code">LBI-02-04</span></div><div class="index-title">Analisis Infografik dan Teks Multimodal</div><div class="index-meta">4 variasi &middot; 3 soal</div></a></div>
     </div>
-    <div class="footer">preview/index.html &middot; 2026-12-28 09:59 WIB</div>
+    <div class="footer">preview/index.html &middot; 2026-12-28 10:22 WIB</div>
   </main>
   
 <script>

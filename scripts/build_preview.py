@@ -809,7 +809,88 @@ BASE_CSS = """
   }
   .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
   .katex { font-size: 1em; }
-  /* Index page */
+  /* Index page (quieter, anti-slop per DESIGN.md) */
+  .topbar-title {
+    color: var(--text-strong);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .is-index .topbar {
+    background: rgba(11, 17, 32, 0.92);
+    border-bottom: 1px solid var(--border);
+    padding: 9px 2px;
+    margin-bottom: 18px;
+  }
+  .is-index .font-ctrl {
+    background: transparent;
+    border-color: var(--border);
+  }
+  .is-index .font-ctrl button {
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 9px;
+  }
+  .is-index .font-ctrl button:hover {
+    color: var(--text-strong);
+    background: var(--surface);
+  }
+  .is-index .font-ctrl button#font-reset {
+    color: var(--text-strong);
+    border-color: var(--border);
+  }
+  .index-head {
+    margin: 0 2px 16px;
+  }
+  .index-head h1 {
+    margin: 0 0 4px;
+    font-size: 1.35em;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--text-strong);
+    line-height: 1.25;
+  }
+  .index-head p {
+    margin: 0;
+    font-size: 0.9em;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 8px;
+  }
+  .filter-bar-sub {
+    margin-bottom: 16px;
+  }
+  .filter-chip {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.78em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+  }
+  .filter-chip:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .filter-chip.active {
+    background: var(--surface-3);
+    border-color: var(--border-strong);
+    color: var(--text-strong);
+  }
+  .index-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
   .index-link {
     display: block;
     text-decoration: none;
@@ -817,39 +898,71 @@ BASE_CSS = """
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 12px 13px;
-    margin-bottom: 8px;
+    padding: 13px 14px;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
   }
-  .index-link:hover { border-color: var(--accent); }
-  .index-link.is-todo { opacity: 0.78; }
-  .index-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; align-items: center; }
-  .index-pill {
-    display: inline-block;
-    padding: 1px 7px;
-    border-radius: 999px;
-    font-size: 0.7em;
-    font-weight: 700;
-    border: 1px solid var(--border-strong);
-    background: var(--surface-2);
-    color: var(--accent-soft);
+  .index-link:hover {
+    border-color: var(--border-strong);
+    background: #131c2e;
   }
-  .index-pill.ready { background: var(--ok-soft); border-color: var(--ok); color: var(--ok-text); }
-  .index-pill.todo { background: var(--surface-2); border-color: var(--border-strong); color: var(--text-muted); }
-  .index-pill.unik { background: rgba(167, 139, 250, 0.16); border-color: rgba(167, 139, 250, 0.42); color: #DDD6FE; }
-  .index-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; font-size: 0.95em; }
-  .index-meta { font-size: 0.77em; color: var(--text-muted); }
-  .filter-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
-  .filter-chip {
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
+  .index-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .index-link.is-todo .index-title {
+    color: var(--text);
+  }
+  .index-row-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .index-code {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.75em;
+    font-weight: 500;
+    letter-spacing: 0.02em;
     color: var(--text-muted);
-    border-radius: 999px;
-    padding: 4px 10px;
-    font-size: 0.76em;
-    font-weight: 600;
-    cursor: pointer;
   }
-  .filter-chip.active { background: #0284C7; border-color: var(--accent); color: #fff; }
+  .index-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.75em;
+    font-weight: 500;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .index-status.ready {
+    color: var(--ok-text);
+  }
+  .index-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--ok);
+    flex-shrink: 0;
+  }
+  .index-title {
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: 1.02em;
+    line-height: 1.38;
+    margin: 0 0 4px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .index-meta {
+    font-size: 0.8em;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+  }
   .footer { margin-top: 20px; text-align: center; font-size: 11px; color: #64748B; }
   @media (max-width: 390px) {
     body { padding: 8px 6px 40px; }
@@ -1815,10 +1928,11 @@ def render_markdown_page(md_text: str, source_rel: str) -> tuple[str, str]:
 def wrap_html(title: str, body_html: str, source_rel: str, is_index: bool = False) -> str:
     now_str = datetime.now(WIB).strftime("%Y-%m-%d %H:%M WIB")
     left = (
-        '<span class="badge">Daftar Preview</span>'
+        '<span class="topbar-title">Materi UTBK</span>'
         if is_index
         else '<a href="index.html">&larr; Daftar</a>'
     )
+    container_cls = "container is-index" if is_index else "container"
     font_ctrl = (
         '<div class="font-ctrl" aria-label="Ukuran teks">'
         '<button type="button" id="font-dec" aria-label="Perkecil teks">A-</button>'
@@ -1836,7 +1950,7 @@ def wrap_html(title: str, body_html: str, source_rel: str, is_index: bool = Fals
   <style>{BASE_CSS}</style>{KATEX_HEAD}
 </head>
 <body>
-  <main class="container">
+  <main class="{container_cls}">
     <div class="topbar">
       {left}
       {font_ctrl}
@@ -1956,14 +2070,14 @@ def build_index(
 
     focus_chips = [
         f'<button type="button" class="filter-chip active" data-focus="ALL">Semua ({len(visible_entries)})</button>',
-        f'<button type="button" class="filter-chip" data-focus="READY">Siap Review ({ready_count})</button>',
-        f'<button type="button" class="filter-chip" data-focus="KLASTER">Patokan Klaster ({klaster_count})</button>',
-        f'<button type="button" class="filter-chip" data-focus="UNIK">Unik Manual ({unik_count})</button>',
-        f'<button type="button" class="filter-chip" data-focus="TODO">Todo ({todo_count})</button>',
+        f'<button type="button" class="filter-chip" data-focus="READY">Siap ({ready_count})</button>',
+        f'<button type="button" class="filter-chip" data-focus="KLASTER">Klaster ({klaster_count})</button>',
+        f'<button type="button" class="filter-chip" data-focus="UNIK">Unik ({unik_count})</button>',
+        f'<button type="button" class="filter-chip" data-focus="TODO">Draft ({todo_count})</button>',
     ]
 
     subtes_order = sorted({e[3] for e in visible_entries})
-    sub_chips = ['<button type="button" class="filter-chip active" data-subtes="ALL">Semua Subtes</button>']
+    sub_chips = ['<button type="button" class="filter-chip active" data-subtes="ALL">Semua</button>']
     for sub in subtes_order:
         sub_chips.append(
             f'<button type="button" class="filter-chip" data-subtes="{html.escape(sub)}">{html.escape(sub)}</button>'
@@ -1973,59 +2087,72 @@ def build_index(
     for title, out_path, source_rel, sub in visible_entries:
         kode = out_path.stem.lower()
         meta = tracker_index.get(kode) or {}
-        pola = str(meta.get("pola") or "")
         status = str(meta.get("status") or "todo")
         role = str(meta.get("peran_sampel") or "")
-        klaster = str(meta.get("klaster_format") or "")
-        mods = [str(m) for m in (meta.get("modifiers") or [])]
         is_ready = status.lower() in READY_STATUSES
 
-        pills = []
-        if klaster:
-            kl_cls = " unik" if role == "unik_manual" else ""
-            pills.append(f'<span class="index-pill{kl_cls}">{html.escape(klaster)}</span>')
-        st_cls = " ready" if is_ready else " todo"
-        st_label = f"Siap Review · {status}" if is_ready else "Belum Revisi · todo"
-        pills.append(f'<span class="index-pill{st_cls}">{html.escape(st_label)}</span>')
-        if pola:
-            pills.append(f'<span class="index-pill">{html.escape(pola)}</span>')
-        if role == "patokan_klaster":
-            n_clones = clone_counts.get(kode, 0)
-            pills.append(f'<span class="index-pill">Patokan &rarr; {n_clones} kembar</span>')
-        elif role == "unik_manual":
-            pills.append('<span class="index-pill unik">Unik 1-of-1</span>')
+        # Baris atas: kode ringkas (monospace muted) + status tipis (maks. 2 elemen meta)
+        kode_label = kode.upper()
+        if is_ready:
+            status_html = (
+                '<span class="index-status ready">'
+                '<span class="index-status-dot" aria-hidden="true"></span>'
+                "Siap"
+                "</span>"
+            )
+        else:
+            status_html = ""
 
-        mod_part = f" &middot; {', '.join(html.escape(m) for m in mods)}" if mods else ""
+        # Baris bawah opsional: teks polos jumlah variasi & soal
+        meta_parts: list[str] = []
+        src_rel = str(meta.get("file") or source_rel)
+        src_path = Path(src_rel)
+        if not src_path.is_absolute():
+            src_path = REPO_ROOT / src_path
+        if src_path.exists() and src_path.suffix.lower() == ".json":
+            try:
+                mod_data = json.loads(src_path.read_text(encoding="utf-8"))
+                if isinstance(mod_data, dict):
+                    z2 = mod_data.get("zona_2_variasi_inti")
+                    z3 = mod_data.get("zona_3_uji_pemahaman")
+                    n_var = len(z2) if isinstance(z2, list) else 0
+                    n_soal = len(z3) if isinstance(z3, list) else 0
+                    if n_var > 0:
+                        meta_parts.append(f"{n_var} variasi")
+                    if n_soal > 0:
+                        meta_parts.append(f"{n_soal} soal")
+            except (OSError, json.JSONDecodeError):
+                pass
+        meta_html = (
+            f'<div class="index-meta">{" &middot; ".join(html.escape(p) for p in meta_parts)}</div>'
+            if meta_parts
+            else ""
+        )
+
         todo_cls = "" if is_ready else " is-todo"
         cards.append(
             f'<a class="index-link{todo_cls}" data-subtes="{html.escape(sub)}" '
             f'data-role="{html.escape(role)}" data-ready="{"1" if is_ready else "0"}" '
             f'href="{html.escape(out_path.name)}">'
-            f'<div class="index-badges">{"".join(pills)}</div>'
+            f'<div class="index-row-top"><span class="index-code">{html.escape(kode_label)}</span>{status_html}</div>'
             f'<div class="index-title">{html.escape(title)}</div>'
-            f'<div class="index-meta">{html.escape(kode)} &middot; {html.escape(sub)}{mod_part}</div>'
+            f"{meta_html}"
             "</a>"
         )
 
-    hidden_count = max(0, len(tracker_index) - len(visible_entries)) if (tracker_index and not include_full) else 0
     if include_full:
-        header_title = "Preview Materi UTBK (Lengkap)"
-        header_desc = f"Menampilkan seluruh {len(visible_entries)} modul di layar HP 360px (Dark Mode)."
+        header_title = "Materi UTBK"
+        header_desc = f"{len(visible_entries)} modul dari {len(subtes_order)} subtes."
     else:
-        header_title = "Preview Pola Materi Dasar UTBK"
-        header_desc = (
-            f"Fokus review {len(visible_entries)} sampel pola dasar "
-            f"({klaster_count} Patokan Klaster + {unik_count} Unik Manual; "
-            f"{ready_count} siap review). "
-            f"{hidden_count} modul kloning/merged disembunyikan sementara."
-        )
+        header_title = "Draft Materi"
+        header_desc = f"{len(visible_entries)} modul dari {len(subtes_order)} subtes · {ready_count} siap ditinjau."
 
     body = (
-        f'<div class="card"><h1>{html.escape(header_title)}</h1>'
+        f'<div class="index-head"><h1>{html.escape(header_title)}</h1>'
         f"<p>{html.escape(header_desc)}</p></div>"
-        f'<div class="filter-bar">{"".join(focus_chips)}</div>'
-        f'<div class="filter-bar">{"".join(sub_chips)}</div>'
-        + "".join(cards)
+        f'<div class="filter-bar" aria-label="Filter status">{"".join(focus_chips)}</div>'
+        f'<div class="filter-bar filter-bar-sub" aria-label="Filter subtes">{"".join(sub_chips)}</div>'
+        f'<div class="index-list">{"".join(cards)}</div>'
     )
     index_path = PREVIEW_DIR / "index.html"
     index_path.write_text(
