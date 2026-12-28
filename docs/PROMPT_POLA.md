@@ -1,12 +1,12 @@
 # PROMPT POLA v2 — Kartu Eksekusi Materi UTBK (`@Utbk-Mcp`)
 
-Acuan eksekusi ringkas agar setiap utas `@Utbk-Mcp` cukup membaca file ini + memanggil `get_module_context(kode)`, lalu menyimpan materi + tracker dalam 1× `multi_patch`.
+Acuan eksekusi ringkas agar setiap utas `@Utbk-Mcp` cukup membaca file ini + memanggil `repo_read(action: "context", kode: ...)`, lalu menyimpan materi + tracker dalam 1× `repo_write`.
 
 ## 1. Alur Cepat
-1. **Gate Fase Aktif (Wajib Cek):** Panggil **`get_module_context(kode)`** → cek `sampel_prioritas`, `pola`, `modifiers`, `peran_sampel`, `patokan_rujukan`, `catatan_tambalan` (bila ada modul `MERGED`, wajib serap materinya!), silabus, dan draf lama. **Selama fase review pola dasar aktif, HANYA kerjakan 28 modul `sampel_prioritas: true` di [PETA_SAMPEL_IDENTIK.md](PETA_SAMPEL_IDENTIK.md)** — ingatkan user terlebih dulu bila diminta mengedit modul `kloning_patokan`.
-2. **Kunci Format 100% Identik (Fase Produksi Massal Nanti):** setelah fase pola dasar selesai, untuk `peran_sampel == "kloning_patokan"` panggil `read_file` pada file `patokan_rujukan` (`cek_hp`/`final`) lalu tiru **100% struktur key, komponen khas, gaya visual, dan rotasi format soalnya** (substansi & angka 100% baru; modifier mengikuti tracker modul aktif).
+1. **Gate Fase Aktif (Wajib Cek):** Panggil **`repo_read(action: "context", kode: ...)`** → cek `sampel_prioritas`, `pola`, `modifiers`, `peran_sampel`, `patokan_rujukan`, `catatan_tambalan` (bila ada modul `MERGED`, wajib serap materinya!), silabus, dan draf lama. **Selama fase review pola dasar aktif, HANYA kerjakan 28 modul `sampel_prioritas: true` di [PETA_SAMPEL_IDENTIK.md](PETA_SAMPEL_IDENTIK.md)** — ingatkan user terlebih dulu bila diminta mengedit modul `kloning_patokan`.
+2. **Kunci Format 100% Identik (Fase Produksi Massal Nanti):** setelah fase pola dasar selesai, untuk `peran_sampel == "kloning_patokan"` panggil `repo_read(action: "read", path: ...)` pada file `patokan_rujukan` (`cek_hp`/`final`) lalu tiru **100% struktur key, komponen khas, gaya visual, dan rotasi format soalnya** (substansi & angka 100% baru; modifier mengikuti tracker modul aktif).
 3. Ikuti **Kontrak JSON Kanonik**, **Pola Inti**, dan **Modifier** di bawah ini secara ketat.
-4. Panggil **`multi_patch`** 1 kali untuk sekaligus menulis `content/{subtes}/{kode}.json` dan memperbarui `data/tracker_revisi.json` (`status` → `"revisi_gemini"`, `last_editor` → `"gemini-mcp"`).
+4. Panggil **`repo_write`** 1 kali untuk sekaligus menulis `content/{subtes}/{kode}.json` dan memperbarui `data/tracker_revisi.json` (`status` → `"revisi_gemini"`, `last_editor` → `"gemini-mcp"`).
 
 ---
 
@@ -78,7 +78,7 @@ Acuan eksekusi ringkas agar setiap utas `@Utbk-Mcp` cukup membaca file ini + mem
 
 ---
 
-## 5. Checklist Anti-Error (Wajib Cek Sebelum `multi_patch`)
+## 5. Checklist Anti-Error (Wajib Cek Sebelum `repo_write`)
 > Log lengkap temuan error historis & pencegahannya: [DAFTAR_ERROR_MATERI.md](DAFTAR_ERROR_MATERI.md).
 
 - [ ] Tidak ada `kolom_1/2/3` di dalam `tabel_garis_besar.baris[]`.

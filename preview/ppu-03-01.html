@@ -1,0 +1,954 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Pola Dasar Kalimat (S-P-O-K-Pel) — Preview UTBK</title>
+  <style>
+  :root {
+    --font-scale: 1;
+    --bg: #0B1120;
+    --surface: #111827;
+    --surface-2: #0F172A;
+    --surface-3: #162033;
+    --border: #1E293B;
+    --border-strong: #334155;
+    --text: #E2E8F0;
+    --text-muted: #94A3B8;
+    --text-strong: #F8FAFC;
+    --accent: #38BDF8;
+    --accent-soft: #7DD3FC;
+    --ok: #22C55E;
+    --ok-soft: rgba(20, 83, 45, 0.34);
+    --ok-text: #4ADE80;
+    --err: #EF4444;
+    --err-soft: rgba(127, 29, 29, 0.3);
+    --err-text: #FCA5A5;
+    --warn-text: #FCD34D;
+    --warn-soft: rgba(245, 158, 11, 0.14);
+  }
+  * { box-sizing: border-box; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body {
+    margin: 0;
+    padding: 10px 8px 48px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.58;
+  }
+  .container {
+    width: 100%;
+    max-width: 460px;
+    min-width: 0;
+    margin: 0 auto;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    position: sticky;
+    top: 0;
+    z-index: 25;
+    background: rgba(11, 17, 32, 0.96);
+    backdrop-filter: blur(8px);
+    padding: 7px 2px;
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .font-ctrl {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 2px 4px;
+  }
+  .font-ctrl button {
+    background: transparent;
+    border: none;
+    color: var(--text-strong);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    min-width: 30px;
+  }
+  .font-ctrl button:hover { background: #1E293B; }
+  .font-ctrl button#font-reset {
+    color: var(--accent-soft);
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-radius: 0;
+  }
+  #content-root {
+    font-size: calc(15px * var(--font-scale));
+    line-height: 1.58;
+    min-width: 0;
+  }
+  #content-root, .card, .card-soft, .rule-card, .diff-card, .tc-box,
+  .xray-box, .bs-card, .drawer-card, .drawer-item, .opsi-item,
+  p, li, h1, h2, h3, td, th, blockquote {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    min-width: 0;
+  }
+  #content-root h1 {
+    margin: 0 0 6px;
+    font-size: 1.28em;
+    line-height: 1.3;
+    color: var(--text-strong);
+  }
+  #content-root h2 {
+    margin: 0 0 8px;
+    font-size: 1.02em;
+    line-height: 1.35;
+    color: var(--accent-soft);
+  }
+  #content-root h3 {
+    margin: 10px 0 6px;
+    font-size: 0.96em;
+    line-height: 1.38;
+    color: var(--text-strong);
+  }
+  #content-root p { margin: 0 0 8px; font-size: 1em; }
+  #content-root p:last-child { margin-bottom: 0; }
+  #content-root ul, #content-root ol { margin: 6px 0 10px 18px; padding: 0; font-size: 1em; }
+  #content-root li { margin-bottom: 5px; }
+  blockquote {
+    margin: 8px 0;
+    padding: 9px 11px;
+    background: var(--surface-2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    color: var(--text-strong);
+    font-size: 0.95em;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    color: var(--accent-soft);
+    font-size: 0.72em;
+    font-weight: 700;
+  }
+  .badge-freq {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--warn-soft);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: var(--warn-text);
+    font-size: 0.72em;
+    font-weight: 600;
+  }
+  .badge-pola {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.42);
+    color: #BAE6FD;
+    font-size: 0.71em;
+    font-weight: 700;
+  }
+  .badge-en {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(167, 139, 250, 0.16);
+    border: 1px solid rgba(167, 139, 250, 0.42);
+    color: #DDD6FE;
+    font-size: 0.71em;
+    font-weight: 700;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px;
+    margin-bottom: 12px;
+  }
+  .card-soft {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 10px 12px;
+    margin-top: 10px;
+  }
+  .card-intro {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    font-size: 0.94em;
+  }
+  .card-warn {
+    background: rgba(127, 29, 29, 0.25);
+    border: 1px solid rgba(239, 68, 68, 0.55);
+    border-radius: 10px;
+    padding: 10px 12px;
+    color: var(--err-text);
+    font-size: 0.88em;
+    margin: 8px 0;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.86em;
+    background: #1E293B;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #FDE68A;
+  }
+  pre {
+    background: #020617;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    font-size: 0.8em;
+    line-height: 1.48;
+  }
+  .svg-wrap {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px;
+    margin: 10px 0;
+    overflow: hidden;
+    text-align: center;
+  }
+  .svg-wrap svg {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+  .cell-sub {
+    color: var(--text-muted);
+    font-size: 0.88em;
+    line-height: 1.48;
+  }
+  .cell-simbol {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.82em;
+    color: var(--accent-soft);
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  /* Stacked Rule Card (pengganti tabel 3 kolom sempit di HP 360px) */
+  .rule-list { display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }
+  .rule-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 11px;
+    padding: 10px 11px;
+  }
+  .rule-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+  .rule-title { font-weight: 700; color: var(--text-strong); font-size: 0.94em; }
+  .rule-example {
+    font-size: 0.88em;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 9px;
+    margin-bottom: 7px;
+  }
+  .rule-pair { display: flex; flex-direction: column; gap: 6px; }
+  .rule-ok, .rule-err {
+    border-radius: 8px;
+    padding: 7px 9px;
+    font-size: 0.87em;
+    line-height: 1.45;
+  }
+  .rule-ok {
+    background: rgba(20, 83, 45, 0.22);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    border-left: 3px solid var(--ok);
+  }
+  .rule-err {
+    background: rgba(127, 29, 29, 0.22);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    border-left: 3px solid var(--err);
+  }
+  .rule-tag {
+    display: block;
+    font-size: 0.78em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 2px;
+  }
+  .rule-ok .rule-tag { color: var(--ok-text); }
+  .rule-err .rule-tag { color: var(--err-text); }
+  /* Stacked Diff Card (T1B Salah -> Benar) */
+  .diff-list { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+  .diff-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-size: 0.89em;
+  }
+  .diff-label { font-size: 0.76em; font-weight: 700; color: var(--accent-soft); margin-bottom: 5px; }
+  .diff-bad {
+    background: var(--err-soft);
+    border-left: 3px solid var(--err);
+    padding: 6px 8px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+    color: #FEE2E2;
+  }
+  .diff-good {
+    background: var(--ok-soft);
+    border-left: 3px solid var(--ok);
+    padding: 6px 8px;
+    border-radius: 6px;
+    color: #DCFCE7;
+  }
+  .diff-note {
+    margin-top: 5px;
+    font-size: 0.84em;
+    color: var(--text-muted);
+  }
+  /* Safe-Scroll Trace Table (khusus T2B / tabel data) */
+  .scroll-hint {
+    display: none;
+    font-size: 0.74em;
+    color: var(--accent-soft);
+    margin: 2px 0 4px;
+    text-align: right;
+  }
+  .scroll-hint.show { display: block; }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    -webkit-overflow-scrolling: touch;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84em;
+    line-height: 1.42;
+  }
+  th, td {
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    padding: 7px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th:last-child, td:last-child { border-right: none; }
+  tr:last-child td { border-bottom: none; }
+  th {
+    background: #1E293B;
+    color: var(--text-strong);
+    font-weight: 700;
+  }
+  .trace-table-wrap table { min-width: 340px; width: max-content; }
+  .trace-table-wrap th:first-child,
+  .trace-table-wrap td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: #172033;
+    font-weight: 700;
+    color: var(--accent-soft);
+    box-shadow: 2px 0 4px rgba(0, 0, 0, 0.35);
+  }
+  /* Navigasi variasi 1 deret progresif */
+  .var-nav { margin: 8px 0 12px; }
+  .var-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .var-pill {
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.8em;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    min-width: 38px;
+    text-align: center;
+  }
+  .var-pill.active {
+    background: #0284C7;
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+  .var-panel { display: none; }
+  .var-panel.active { display: block; }
+  .legacy-note {
+    font-size: 0.75em;
+    color: var(--warn-text);
+    margin: 0 0 8px;
+    background: var(--warn-soft);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 8px;
+    padding: 5px 8px;
+  }
+  /* Tebak Cepat eksplisit & interaktif */
+  .tc-box {
+    background: var(--surface-3);
+    border: 1px solid var(--border-strong);
+    border-radius: 11px;
+    padding: 10px;
+    margin: 10px 0 6px;
+  }
+  .tc-tag {
+    display: inline-block;
+    font-size: 0.7em;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent-soft);
+    margin-bottom: 4px;
+  }
+  .tc-question {
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: 0.94em;
+    margin-bottom: 8px;
+  }
+  .tc-explain {
+    background: var(--surface-2);
+    border-left: 3px solid var(--ok);
+    border-radius: 0 8px 8px 0;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    font-size: 0.89em;
+  }
+  .opsi-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.92em;
+    font-family: inherit;
+    line-height: 1.46;
+  }
+  button.opsi-item { cursor: pointer; }
+  button.opsi-item:hover { border-color: var(--accent); }
+  .opsi-item:last-child { margin-bottom: 0; }
+  .opsi-item.benar {
+    border-color: var(--ok);
+    background: var(--ok-soft);
+    color: var(--text-strong);
+  }
+  .opsi-item.salah {
+    border-color: var(--err);
+    background: var(--err-soft);
+    color: #FEE2E2;
+  }
+  .opsi-label {
+    font-weight: 800;
+    color: var(--accent);
+    min-width: 20px;
+    flex-shrink: 0;
+  }
+  .opsi-item.benar .opsi-label { color: var(--ok-text); }
+  .opsi-item.salah .opsi-label { color: var(--err-text); }
+  .opsi-text { flex: 1; min-width: 0; }
+  /* X-Ray Bukti (T4) */
+  .xray-box {
+    background: rgba(2, 132, 199, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-left: 3px solid var(--accent);
+    border-radius: 9px;
+    padding: 9px 10px;
+    margin: 8px 0 10px;
+    font-size: 0.89em;
+  }
+  .xray-tag {
+    display: inline-block;
+    font-size: 0.72em;
+    font-weight: 800;
+    color: var(--accent-soft);
+    background: #0F172A;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 1px 7px;
+    margin-bottom: 5px;
+  }
+  .xray-quote {
+    color: var(--text-strong);
+    font-style: italic;
+    margin-bottom: 5px;
+  }
+  .xray-para { color: #BBF7D0; font-size: 0.94em; }
+  /* Drawer Wacana inline (T4) */
+  details.passage-drawer {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    margin: 6px 0 10px;
+    overflow: hidden;
+  }
+  details.passage-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 8px 10px;
+    font-size: 0.84em;
+    font-weight: 700;
+    color: var(--accent-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  details.passage-drawer > summary::-webkit-details-marker { display: none; }
+  details.passage-drawer > summary::after { content: "Buka ▾"; font-size: 0.85em; color: var(--text-muted); }
+  details.passage-drawer[open] > summary::after { content: "Tutup ▴"; }
+  .passage-box {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 10px 12px;
+    max-height: 300px;
+    overflow-y: auto;
+    font-size: 0.9em;
+    line-height: 1.62;
+    -webkit-overflow-scrolling: touch;
+  }
+  .passage-hint {
+    font-size: 0.74em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  /* Format Zona 3: P vs Q, KD, Pernyataan 1-2-3-4, Benar-Salah, Isian Singkat */
+  .pq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 8px 0 10px;
+  }
+  .pq-col {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 8px 10px;
+    text-align: center;
+    min-width: 0;
+  }
+  .pq-head {
+    font-weight: 800;
+    color: var(--accent-soft);
+    font-size: 0.82em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+  .kd-stmt {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-left: 3px solid #A78BFA;
+    border-radius: 8px;
+    padding: 7px 10px;
+    margin: 6px 0;
+    font-size: 0.92em;
+  }
+  .bs-list { display: flex; flex-direction: column; gap: 7px; margin: 8px 0 10px; }
+  .bs-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-size: 0.9em;
+  }
+  .bs-no { font-size: 0.75em; font-weight: 800; color: var(--accent-soft); margin-bottom: 3px; }
+  .bs-ans {
+    display: none;
+    margin-top: 6px;
+    padding-top: 5px;
+    border-top: 1px dashed var(--border-strong);
+    font-size: 0.85em;
+  }
+  .bs-ans.open { display: block; }
+  .bs-pill-true, .bs-pill-false {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.8em;
+    margin-right: 6px;
+  }
+  .bs-pill-true { background: var(--ok-soft); border: 1px solid var(--ok); color: var(--ok-text); }
+  .bs-pill-false { background: var(--err-soft); border: 1px solid var(--err); color: var(--err-text); }
+  .short-answer-box {
+    background: var(--surface-2);
+    border: 1px dashed var(--border-strong);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 8px 0 6px;
+  }
+  .short-answer-label {
+    font-size: 0.75em;
+    font-weight: 700;
+    color: var(--accent-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 5px;
+  }
+  .short-answer-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    color: var(--text-strong);
+    padding: 9px 10px;
+    font-size: 0.94em;
+    font-family: inherit;
+  }
+  .short-answer-input:focus { outline: none; border-color: var(--accent); }
+  .soal-meta-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    color: var(--accent-soft);
+    font-size: 0.7em;
+    font-weight: 700;
+    vertical-align: middle;
+  }
+  .btn-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 8px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: #1E293B;
+    color: var(--accent-soft);
+    font-size: 0.88em;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-toggle:hover { border-color: var(--accent); }
+  .reveal-box {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-strong);
+  }
+  .reveal-box.open { display: block; }
+  /* Laci referensi detail_materi_lengkap (TABEL_LACI) */
+  details.drawer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  details.drawer-card > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 12px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.94em;
+    color: var(--accent-soft);
+  }
+  details.drawer-card > summary::-webkit-details-marker { display: none; }
+  details.drawer-card > summary::after {
+    content: "▸";
+    color: var(--accent);
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+  }
+  details.drawer-card[open] > summary::after { transform: rotate(90deg); }
+  .drawer-body { padding: 0 11px 11px; border-top: 1px solid var(--border); }
+  details.drawer-group {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    margin-top: 8px;
+    overflow: hidden;
+  }
+  details.drawer-group > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 9px 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.88em;
+    color: var(--text-strong);
+  }
+  details.drawer-group > summary::-webkit-details-marker { display: none; }
+  details.drawer-group > summary::after { content: "+"; color: var(--accent-soft); font-weight: 700; }
+  details.drawer-group[open] > summary::after { content: "−"; }
+  .drawer-group-body { padding: 0 10px 10px; border-top: 1px solid var(--border); }
+  .drawer-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 10px;
+    margin-top: 7px;
+    font-size: 0.86em;
+    line-height: 1.46;
+  }
+  .drawer-item-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; }
+  .drawer-field { margin-top: 4px; color: var(--text); }
+  .drawer-field-label {
+    font-size: 0.78em;
+    font-weight: 700;
+    color: var(--text-muted);
+    display: block;
+  }
+  .drawer-field-trap .drawer-field-label { color: var(--err-text); }
+  /* Step timeline (T3 / T2A) */
+  .step-block {
+    border-left: 2px solid var(--accent);
+    padding-left: 10px;
+    margin: 8px 0;
+  }
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+  .katex { font-size: 1em; }
+  /* Index page */
+  .index-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 13px;
+    margin-bottom: 8px;
+  }
+  .index-link:hover { border-color: var(--accent); }
+  .index-link.is-todo { opacity: 0.78; }
+  .index-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; align-items: center; }
+  .index-pill {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 0.7em;
+    font-weight: 700;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--accent-soft);
+  }
+  .index-pill.ready { background: var(--ok-soft); border-color: var(--ok); color: var(--ok-text); }
+  .index-pill.todo { background: var(--surface-2); border-color: var(--border-strong); color: var(--text-muted); }
+  .index-pill.unik { background: rgba(167, 139, 250, 0.16); border-color: rgba(167, 139, 250, 0.42); color: #DDD6FE; }
+  .index-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; font-size: 0.95em; }
+  .index-meta { font-size: 0.77em; color: var(--text-muted); }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+  .filter-chip {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.76em;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-chip.active { background: #0284C7; border-color: var(--accent); color: #fff; }
+  .footer { margin-top: 20px; text-align: center; font-size: 11px; color: #64748B; }
+  @media (max-width: 390px) {
+    body { padding: 8px 6px 40px; }
+    .card { padding: 12px; }
+  }
+</style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+
+</head>
+<body>
+  <main class="container">
+    <div class="topbar">
+      <a href="index.html">&larr; Daftar</a>
+      <div class="font-ctrl" aria-label="Ukuran teks"><button type="button" id="font-dec" aria-label="Perkecil teks">A-</button><button type="button" id="font-reset" aria-label="Reset ukuran teks">A</button><button type="button" id="font-inc" aria-label="Perbesar teks">A+</button></div>
+    </div>
+    <div id="content-root">
+      <div class="card"><div class="meta-row"><span class="badge">Subtes 2: Pengetahuan dan Pemahaman Umum (PPU)</span><span class="badge">INTI</span><span class="badge-freq">&#128293; Sangat Tinggi</span></div><h1>Pola Dasar Kalimat (S-P-O-K-Pel)</h1><div class="cell-sub">Bab 3: Sintaksis dan Kalimat</div></div>
+<div class="card"><h2>Pemantik Cepat</h2><p>Dalam kalimat &#x27;Di kawasan pesisir utara terjadi abrasi cukup parah&#x27;, apakah frasa &#x27;Di kawasan pesisir utara&#x27; berperan sebagai Subjek?</p><div style="margin-top:8px;"><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item" ><div class="opsi-text">Ya, karena berada di awal kalimat</div></div><div class="opsi-item benar" ><div class="opsi-text">Tidak, itu keterangan dan subjeknya di belakang</div></div><p>Kata depan (&#x27;di&#x27;, &#x27;ke&#x27;, &#x27;dari&#x27;, &#x27;dalam&#x27;) otomatis mengubah frasa di belakangnya menjadi Keterangan, bukan Subjek. Karena Predikat (&#x27;terjadi&#x27;) muncul lebih dulu daripada Subjek (&#x27;abrasi cukup parah&#x27;), kalimat ini memakai pola terbalik K-P-S.</p></div></div></div>
+<div class="card"><h2>Ringkasan Konsep</h2><p><strong>Pola dasar kalimat</strong> membantu kamu memetakan peran tiap kata agar kalimatmu efektif dan lolos standar EYD V:</p><ul><li><strong>Subjek [S] &amp; Predikat [P]:</strong> Inti wajib sebuah kalimat. Ingat, [S] tidak boleh diawali kata depan.</li><li><strong>Objek [O] vs Pelengkap [Pel]:</strong> [O] muncul setelah kata kerja aktif dan bisa dipasifkan, sedangkan [Pel] tidak bisa dipasifkan.</li><li><strong>Keterangan [K]:</strong> Informasi tambahan (waktu, tempat, cara) yang posisinya bebas berpindah tanpa merusak makna.</li></ul></div>
+<details class="drawer-card"><summary>Kaidah Lengkap Pola Dasar Kalimat (S-P-O-K-Pel) EYD V</summary><div class="drawer-body"><div class="cell-sub" style="margin-top:8px;">3 kelompok &middot; 11 entri — buka bila perlu. Panduan praktis memetakan peran kata (S-P-O-K-Pel), membedakan Objek vs Pelengkap, pola terbalik, hingga memangkas kalimat panjang.</div><details class="drawer-group"><summary>Fondasi Inti Kalimat &amp; Pola Inversi</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Aturan dasar unsur wajib kalimat, posisi terbalik (inversi), dan cara mengecek kesamaan pola.</div><div class="drawer-item"><div class="drawer-item-title">Subjek Wajib Bebas Kata Depan (Preposisi)</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Subjek berisi pelaku atau topik utama yang dibahas, dan tidak boleh diawali kata depan seperti di, ke, dari, bagi, atau dalam.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span><strong>Penelitian terbaru</strong> [S] membuktikan [P] efektivitas vaksin tersebut [O] secara klinis [K].</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Salah: <em>Dalam penelitian terbaru membuktikan efektivitas vaksin.</em> Kata depan <em>dalam</em> mengubah Subjek menjadi Keterangan sehingga kalimat ini kehilangan Subjek.</div></div><div class="drawer-item"><div class="drawer-item-title">Predikat Tidak Harus Kata Kerja</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Selain kata kerja (verba), posisi Predikat setelah Subjek sah diisi oleh kata benda, kata sifat, bilangan, maupun frasa berkatar depan.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Ayahnya [S] <strong>seorang dosen teknik</strong> [P] di kampus negeri [K].</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Jebakan: Mengira kalimat tanpa kata kerja pasti tidak punya Predikat, padahal kata benda atau sifat setelah Subjek sah menjadi Predikat.</div></div><div class="drawer-item"><div class="drawer-item-title">Pola Kalimat Terbalik / Inversi (P-S)</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Pola inversi menaruh Predikat sebelum Subjek untuk menonjolkan peristiwa atau keberadaan, sering memakai kata <em>ada</em>, <em>terdapat</em>, atau partikel <em>-lah</em>.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span><strong>Terdapat</strong> [P] <strong>tiga kendala utama</strong> [S] dalam distribusi logistik [K].</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Jebakan: Mengira frasa setelah kata <em>terdapat</em> atau <em>ada</em> adalah Objek, padahal frasa itulah Subjek yang posisinya digeser ke belakang.</div></div><div class="drawer-item"><div class="drawer-item-title">Kesamaan Pola &amp; Posisi Keterangan</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Dua kalimat punya pola sama hanya jika urutan perannya identik. Menggeser posisi Keterangan otomatis mengubah urutan rumus polanya.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span><strong>Kemarin</strong> [K], <strong>tim peneliti</strong> [S] <strong>menemukan</strong> [P] <strong>spesies baru</strong> [O] (berpola K-S-P-O).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Jebakan: Pola <em>K-S-P-O</em> tidak sama dengan <em>S-P-O-K</em> meski isinya mirip; selalu cek posisi Keterangan di awal atau akhir.</div></div></div></details><details class="drawer-group"><summary>Pembedaan Objek (O) dan Pelengkap (Pel)</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Cara cepat membedakan Objek dan Pelengkap lewat imbuhan kata kerja dan uji kalimat pasif.</div><div class="drawer-item"><div class="drawer-item-title">Objek Muncul Setelah Kata Kerja Aktif Transitif</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Objek menempel langsung di belakang kata kerja aktif (<em>meN-</em>) dan bisa pindah ke depan menjadi Subjek saat kalimat dipasifkan.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Pemerintah [S] meresmikan [P] <strong>jembatan layang baru</strong> [O] (Pasif: <em>Jembatan layang baru diresmikan pemerintah</em>).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Salah: <em>Rapat itu membahas tentang anggaran.</em> Kata kerja transitif tidak boleh disisipi kata depan; bentuk bakunya <em>membahas anggaran</em>.</div></div><div class="drawer-item"><div class="drawer-item-title">Pelengkap Setelah Kata Kerja ber-, ter-, atau ke-an</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Frasa di belakang kata kerja berimbuhan <em>ber-</em>, <em>ter-</em>, atau <em>ke-an</em> berperan sebagai Pelengkap karena kalimatnya mustahil dipasifkan.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Negara Indonesia [S] berlandaskan [P] <strong>Pancasila dan UUD 1945</strong> [Pel].</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Jebakan: Mengira <em>Pancasila</em> adalah Objek; bentuk pasif **Pancasila diberlandaskan* tidak berterima sehingga fungsinya wajib Pelengkap.</div></div><div class="drawer-item"><div class="drawer-item-title">Pelengkap Setelah Kata Kerja Penghubung (Kopula)</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Unsur di sebelah kanan kata penghubung seperti <em>adalah</em>, <em>merupakan</em>, dan <em>menjadi</em> selalu berperan sebagai Pelengkap, bukan Objek.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Pendidikan karakter [S] merupakan [P] <strong>fondasi kemajuan bangsa</strong> [Pel].</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Jebakan: Kalimat berpredikat <em>adalah</em> atau <em>merupakan</em> tidak bisa dipasifkan, jadi kata benda setelahnya pasti Pelengkap.</div></div><div class="drawer-item"><div class="drawer-item-title">Kalimat Berobjek Ganda / Dwitransitif (S-P-O-Pel)</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Kata kerja berimbuhan <em>meN-kan</em> atau <em>meN-i</em> tertentu mengikat dua kata benda berurutan: yang pertama Objek, yang kedua Pelengkap.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Ibu [S] membelikan [P] <strong>adik</strong> [O] <strong>sepatu sekolah baru</strong> [Pel].</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Jebakan: Saat dipasifkan, hanya Objek (<em>adik</em>) yang maju menjadi Subjek (<em>Adik dibelikan sepatu oleh ibu</em>), sedangkan Pelengkap tetap di belakang.</div></div></div></details><details class="drawer-group"><summary>Perluasan Fungsi &amp; Penyederhanaan Kalimat Kompleks</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Cara membaca peran anak kalimat dan teknik memangkas kalimat superpanjang menjadi inti kalimat.</div><div class="drawer-item"><div class="drawer-item-title">Anak Kalimat Pengganti Subjek atau Objek</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Anak kalimat yang diawali kata <em>bahwa</em> bisa mengisi satu peran utuh sebagai Subjek atau Objek dalam kalimat majemuk.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Hasil survei [S] membuktikan [P] <strong>bahwa literasi digital meningkat</strong> [O].</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Salah: <em>Bahwa literasi meningkat membuktikan keberhasilan.</em> Klausa <em>bahwa</em> di awal lebih baku jika predikatnya dipasifkan (<em>Dibuktikan bahwa...</em>).</div></div><div class="drawer-item"><div class="drawer-item-title">Anak Kalimat Pengganti Keterangan</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Anak kalimat yang diawali kata penghubung seperti <em>ketika</em>, <em>karena</em>, atau <em>meskipun</em> berperan sebagai Keterangan dan bisa dipindah posisinya.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span><strong>Meskipun hujan turun deras</strong> [K], pertandingan [S] tetap berlangsung [P].</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Salah: <em>Meskipun hujan deras, tetapi pertandingan berlangsung.</em> Pemakaian dua kata penghubung sekaligus membuat kalimat kehilangan induknya.</div></div><div class="drawer-item"><div class="drawer-item-title">Memangkas Kalimat Panjang Menjadi Inti Kalimat</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Inti kalimat didapat dengan membuang semua Keterangan dan perluasan berpenanda <em>yang</em>, sehingga tersisa unsur wajib S-P-(O/Pel).</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span><strong>Ilmuwan</strong> asal Jepang itu <strong>menemukan metode baru</strong> (Inti: <strong>Ilmuwan menemukan metode baru</strong> [S-P-O]).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Jebakan: Terkecoh mengambil kata kerja di dalam anak kalimat <em>yang</em> sebagai Predikat utama, padahal bagian itu cuma penjelas Subjek.</div></div></div></details></div></details>
+<div class="card"><h2>Yang Sering Bikin Terkecoh</h2><ul><li>Tertipu frasa berkatar depan di awal kalimat (seperti &#x27;Bagi para peneliti...&#x27; atau &#x27;Dalam laporan itu...&#x27;) dan menganggapnya Subjek, padahal kalimat tersebut justru kehilangan Subjek.</li><li>Menyamakan Pelengkap di belakang kata kerja berimbuhan &#x27;ber-&#x27; atau &#x27;merupakan&#x27; sebagai Objek, padahal posisi keduanya tidak bisa ditukar menjadi kalimat pasif.</li></ul></div>
+<div class="card"><h2>Variasi Soal</h2><div class="legacy-note">Draf pra-revisi: tab variasi diratakan ke 1 deret progresif.</div><div class="var-nav"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button><button type="button" class="var-pill" data-target="var-5">V5</button></div></div><div class="var-panel active" id="var-1"><h3>V1. Mencari Kalimat di Opsi yang Memiliki Pola Dasar Identik dengan Kalimat Acuan</h3><p>Pada kuartal ketiga tahun ini, bank sentral menurunkan suku bunga acuan demi menjaga stabilitas pertumbuhan ekonomi.</p><button type="button" class="btn-toggle" data-reveal="rev-var-1"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><p><strong>Cara Membedah Pola Kalimat:</strong></p><p>Coba penggal kalimat di atas berdasarkan perannya:</p><ul><li>[K] <em>Pada kuartal ketiga tahun ini</em>,</li><li>[S] <em>bank sentral</em></li><li>[P] <em>menurunkan</em></li><li>[O] <em>suku bunga acuan</em></li><li>[K] <em>demi menjaga stabilitas pertumbuhan ekonomi</em></li></ul><p>Jadi, polanya adalah <strong>K-S-P-O-K</strong>. Di soal UTBK, dua kalimat disebut berpola sama jika urutan perannya persis sama—bukan karena topiknya mirip atau kalimatnya sama panjang.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Salah (Before)</th><th>Benar (After - EYD V &amp; KBBI VI)</th></tr><tr><td>Pola <code>K-S-P-O</code> disamakan dengan <code>K-S-P-Pel</code> (<em>menjadi ketua</em>).</td><td>Pola <code>K-S-P-O</code> sejajar dengan <code>K-S-P-O</code> (<em>memperluas pasar</em>).</td></tr><tr><td>Keterangan awal tanpa koma: <em>Kemarin tim merilis laporan</em>.</td><td>Keterangan awal berkoma baku: <em>Kemarin, tim merilis laporan</em>.</td></tr></table></div><p><strong>Langkah Cepat:</strong> Tandai dulu batas [S]-[P]-[O]/[Pel] pada kalimat soal, lalu coret opsi yang jenis predikat atau urutan perannya berbeda.</p><div class="card-soft"><p>Memetakan urutan peran inti [S]-[P]-[O]/[Pel] pada kalimat acuan untuk mencari struktur yang persis sama di opsi jawaban.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Membedakan Objek (O) dan Pelengkap (Pel) setelah Predikat Berimbuhan ber-, meN-, atau ter-</h3><p>Kalimat (1): Pemerintah <strong>menerapkan</strong> regulasi emisi karbon. Kalimat (2): Kebijakan baru tersebut <strong>berlandaskan</strong> prinsip keberlanjutan lingkungan.</p><button type="button" class="btn-toggle" data-reveal="rev-var-2"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><p><strong>Cara Membedakan Objek vs Pelengkap:</strong></p><p>Bandingkan kedua kalimat ini dengan uji kalimat pasif:</p><ul><li>Kalimat (1): [S] <em>Pemerintah</em> + [P] <em>menerapkan</em> + [O] <em>regulasi emisi karbon</em>. Bisa dipasifkan menjadi <em>Regulasi emisi karbon diterapkan pemerintah</em>, jadi frasa di belakang predikat adalah <strong>Objek [O]</strong>.</li><li>Kalimat (2): [S] <em>Kebijakan baru tersebut</em> + [P] <em>berlandaskan</em> + [Pel] <em>prinsip keberlanjutan lingkungan</em>. Tidak bisa dipasifkan (<em>Prinsip keberlanjutan diberlandaskan</em> terdengar janggal), jadi frasa di belakangnya adalah <strong>Pelengkap [Pel]</strong>.</li></ul><p>Aturan praktisnya: unsur di belakang kata kerja berimbuhan <em>ber-</em>, <em>ter-</em>, atau kata penghubung (<em>adalah, merupakan</em>) selalu berperan sebagai Pelengkap.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Salah (Before)</th><th>Benar (After - EYD V &amp; KBBI VI)</th></tr><tr><td><em>Berdiskusi masalah anggaran</em> dianggap berpola <code>S-P-O</code>.</td><td><em>Berdiskusi masalah anggaran</em> berpola <code>S-P-Pel</code> (<em>tak bisa dipasifkan</em>).</td></tr><tr><td><em>Regulasi itu berdasarkan pada undang-undang</em> (<em>kata depan mubazir</em>).</td><td><em>Regulasi itu berdasarkan undang-undang</em> (<code>S-P-Pel</code> baku).</td></tr></table></div><p><strong>Langkah Cepat:</strong> Coba tarik frasa di belakang predikat ke depan untuk membuat kalimat pasif. Jika tidak masuk akal, berarti itu Pelengkap [Pel].</p><div class="card-soft"><p>Menguji apakah unsur di belakang predikat bisa dipindahkan ke depan menjadi subjek kalimat pasif (Objek) atau tetap terkunci di belakang (Pelengkap).</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Identifikasi Subjek dan Predikat pada Kalimat Berpola Terbalik atau Inversi (P-S)</h3><p>Di kawasan lereng gunung api aktif itu <strong>terdapat</strong> puluhan titik pemantauan aktivitas seismik secara waktu nyata.</p><button type="button" class="btn-toggle" data-reveal="rev-var-3"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><p><strong>Cara Membaca Pola Terbalik (Inversi):</strong></p><p>Jangan terkecoh melihat frasa panjang di awal kalimat! Mari kita bedah satu per satu:</p><ul><li>[K] <em>Di kawasan lereng gunung api aktif itu</em> (diawali kata depan <em>di</em>, otomatis jadi Keterangan)</li><li>[P] <em>terdapat</em> (kata kerja yang muncul lebih dulu)</li><li>[S] <em>puluhan titik pemantauan aktivitas seismik</em> (Subjek yang posisinya digeser ke belakang)</li><li>[K] <em>secara waktu nyata</em></li></ul><p>Kalimat inversi sengaja menaruh Predikat [P] sebelum Subjek [S] untuk menonjolkan keberadaan atau peristiwa.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Salah (Before)</th><th>Benar (After - EYD V &amp; KBBI VI)</th></tr><tr><td><em>Dalam rapat itu membahas</em> (<em>tanpa subjek karena berpreposisi</em>).</td><td><em>Dalam rapat itu dibahas</em> [P] <em>anggaran riset</em> [S] (<code>K-P-S</code>).</td></tr><tr><td><em>Telah diterbitkan</em> [P] <em>kebijakan baru oleh kementerian</em> (<code>P-S-O</code>).</td><td><em>Telah diterbitkan</em> [P] <em>kebijakan baru</em> [S] <em>oleh kementerian</em> [K] (<code>P-S-K</code>).</td></tr></table></div><p><strong>Langkah Cepat:</strong> Ajukan pertanyaan <em>apa</em> atau <em>siapa</em> pada kata kerja di awal kalimat untuk menemukan Subjek yang bersembunyi di belakang.</p><div class="card-soft"><p>Menyadari posisi Predikat yang mendahului Subjek (P-S) dan memastikan frasa berkatar depan di awal kalimat tetap dihitung sebagai Keterangan.</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Analisis Fungsi Anak Kalimat (Sebagai Pengganti Subjek, Objek, atau Keterangan)</h3><p>Tim peneliti menyimpulkan <strong>bahwa kenaikan suhu permukaan laut memicu pemutihan terumbu karang secara massal</strong>.</p><button type="button" class="btn-toggle" data-reveal="rev-var-4"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><p><strong>Cara Membaca Peran Anak Kalimat:</strong></p><p>Kalimat panjang di atas sebenarnya cuma punya satu pola inti:</p><ul><li>[S] <em>Tim peneliti</em></li><li>[P] <em>menyimpulkan</em></li><li>[O] <em>bahwa kenaikan suhu permukaan laut memicu pemutihan terumbu karang secara massal</em></li></ul><p>Seluruh anak kalimat yang diawali kata <em>bahwa</em> di atas mengisi satu kotak peran utuh sebagai <strong>Objek [O]</strong>. Buktinya, seluruh bagian yang dicetak tebal itu bisa kamu ganti dengan satu frasa benda: <em>hal itu</em> (<em>Tim peneliti menyimpulkan hal itu</em>).</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Salah (Before)</th><th>Benar (After - EYD V &amp; KBBI VI)</th></tr><tr><td><em>Bahwa riset ini berhasil</em> [S] <em>membuktikan</em> [P] (<em>tanpa objek</em>).</td><td><em>Bahwa riset ini berhasil</em> [S] <em>terbukti</em> [P] <em>secara empiris</em> [K].</td></tr><tr><td><em>Karena hujan deras, sehingga banjir</em> (<em>dua konjungsi sekaligus</em>).</td><td><em>Karena hujan deras</em> [K], <em>permukiman terendam banjir</em> [S-P].</td></tr></table></div><p><strong>Langkah Cepat:</strong> Ganti seluruh anak kalimat dengan satu kata ganti (<em>hal itu</em> untuk S/O atau <em>saat itu</em> untuk K) agar pola induknya langsung kelihatan.</p><div class="card-soft"><p>Meringkas seluruh anak kalimat menjadi satu kata ganti tunggal (&#x27;hal itu&#x27;) untuk melihat apakah perannya sebagai Subjek, Objek, atau Keterangan.</p></div></div></div><div class="var-panel" id="var-5"><h3>V5. Penyederhanaan Kalimat Panjang Beranak-pinak ke dalam Pola Fungsi Utamanya</h3><p>Lembaga meteorologi nasional yang memantau dinamika atmosfer di wilayah khatulistiwa <strong>merilis</strong> peringatan dini cuaca ekstrem sejak kemarin sore.</p><button type="button" class="btn-toggle" data-reveal="rev-var-5"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-5"><p><strong>Cara Memangkas Kalimat Superpanjang:</strong></p><p>Soal UTBK suka menyisipkan penjelas panjang (<em>yang...</em>) di tengah kalimat agar kamu lupa mana Predikat utamanya. Mari kita coret penjelasnya:</p><ul><li>[S] <em>Lembaga meteorologi nasional ~~(yang memantau dinamika atmosfer di wilayah khatulistiwa)~~</em></li><li>[P] <em>merilis</em></li><li>[O] <em>peringatan dini cuaca ekstrem</em></li><li>[K] <em>sejak kemarin sore</em></li></ul><p>Begitu penjelasnya dibuang, langsung terlihat pola dasarnya <strong>S-P-O-K</strong> dengan inti kalimat: <em>Lembaga meteorologi nasional merilis peringatan dini cuaca ekstrem</em>.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Salah (Before)</th><th>Benar (After - EYD V &amp; KBBI VI)</th></tr><tr><td><em>Peneliti yang mengkaji sampel tanah itu</em> (<em>kalimat buntung tanpa predikat</em>).</td><td><em>Peneliti yang mengkaji sampel tanah itu</em> [S] <em>menemukan mikroplastik</em> [P-O].</td></tr><tr><td>Menganggap kata <em>memantau</em> (di dalam <em>yang</em>) sebagai predikat utama.</td><td>Menetapkan <em>merilis</em> sebagai predikat utama di luar perluasan <em>yang</em>.</td></tr></table></div><p><strong>Langkah Cepat:</strong> Kurung semua kata setelah <em>yang</em> sampai kamu menemukan kata kerja utama di luar kurungan untuk mengunci pasangan [S] dan [P].</p><div class="card-soft"><p>Mengurung anak kalimat penjelas berpenanda &#x27;yang&#x27; dan keterangan tambahan agar pasangan inti Subjek-Predikat langsung terbaca.</p></div></div></div></div>
+<h3>Uji Pemahaman (3 Soal)</h3><div class="card"><h3>Soal 1<span class="soal-meta-badge">PG 5 Opsi</span></h3><p>Perhatikan kalimat berikut!</p><blockquote>&quot;Sejak awal tahun ini, perusahaan manufaktur tersebut menerapkan sistem otomasi berbasis kecerdasan buatan.&quot;</blockquote><p>Kalimat yang memiliki pola dasar yang sama dengan kalimat di atas adalah ....</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Pada kuartal kedua, koperasi nelayan tersebut beranggotakan ratusan pelaku usaha mikro.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Dalam rapat koordinasi kemarin, tim peneliti memaparkan temuan lapangan terbaru.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Di kawasan industri terpadu itu terbangun pusat pengolahan limbah berteknologi tinggi.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Kementerian Perhubungan mempercepat pembangunan jalur kereta api antarkota di Pulau Jawa.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Seluruh peserta simposium nasional mendiskusikan strategi mitigasi perubahan iklim global.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: B</strong></p><p>Mari kita bedah pola kalimat soal terlebih dahulu:</p><ul><li>[K] <em>Sejak awal tahun ini</em>,</li><li>[S] <em>perusahaan manufaktur tersebut</em></li><li>[P] <em>menerapkan</em></li><li>[O] <em>sistem otomasi berbasis kecerdasan buatan</em> (bisa dipasifkan)</li></ul><p>Kalimat soal berpola <strong>K-S-P-O</strong>. Pola yang sama persis ada pada <strong>opsi B</strong>: [K] <em>Dalam rapat koordinasi kemarin</em>, [S] <em>tim peneliti</em> + [P] <em>memaparkan</em> + [O] <em>temuan lapangan terbaru</em>.</p><p>Kenapa opsi lain salah?</p><ul><li><strong>Opsi A:</strong> Berpola K-S-P-Pel karena predikat berimbuhan <em>ber-</em> (<em>beranggotakan</em>) diikuti Pelengkap, bukan Objek.</li><li><strong>Opsi C:</strong> Berpola terbalik (K-P-S) dengan Subjek di belakang.</li><li><strong>Opsi D:</strong> Berpola S-P-O-K (Keterangan di akhir).</li><li><strong>Opsi E:</strong> Berpola S-P-O (tanpa Keterangan).</li></ul><p>Jadi, jawaban yang tepat adalah <strong>B</strong>.</p></div></div><div class="card"><h3>Soal 2<span class="soal-meta-badge">PG 5 Opsi</span></h3><p>Bacalah kutipan teks berikut dengan saksama!</p><blockquote>(1) Di balik meningkatnya ekspor komoditas olahan mineral terdapat tantangan besar terkait efisiensi energi industri. (2) Para analis ekonomi menilai bahwa ketergantungan pada pembangkit berbahan bakar fosil dapat menekan daya saing produk nasional di pasar global.</blockquote><p>Manakah pernyataan yang PALING TEPAT mengenai struktur fungsi kalimat dalam kutipan di atas?</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Frasa &#x27;Di balik meningkatnya ekspor komoditas olahan mineral&#x27; pada kalimat (1) menduduki fungsi Subjek.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Kalimat (1) berpola terbalik (K-P-S) dengan frasa &#x27;tantangan besar terkait efisiensi energi industri&#x27; sebagai Subjek.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Klausa setelah kata &#x27;bahwa&#x27; pada kalimat (2) menduduki fungsi Keterangan cara.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Predikat utama pada kalimat (2) adalah frasa &#x27;dapat menekan&#x27; yang menerangkan subjek &#x27;analis ekonomi&#x27;.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Kalimat (1) tidak memiliki unsur Predikat karena diawali oleh kata depan &#x27;di&#x27;.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: B</strong></p><p>Mari kita cek struktur kedua kalimat pada kutipan:</p><ul><li><strong>Kalimat (1):</strong> Diawali kata depan <em>Di balik...</em>, sehingga frasa awal ini berperan sebagai <strong>Keterangan [K]</strong>. Kata kerja <em>terdapat</em> menjadi <strong>Predikat [P]</strong>, diikuti <strong>Subjek [S]</strong> <em>tantangan besar terkait efisiensi energi industri</em>. Susunan terbalik <strong>K-P-S</strong> ini sesuai dengan <strong>opsi B</strong>.</li><li><strong>Kalimat (2):</strong> Subjeknya adalah <em>Para analis ekonomi</em>, Predikat utamanya <em>menilai</em>, dan seluruh anak kalimat berkonjungsi <em>bahwa</em> berperan sebagai <strong>Objek [O]</strong>.</li></ul><p>Kenapa opsi lain keliru?</p><ul><li><strong>Opsi A &amp; E:</strong> Frasa yang diawali kata depan (<em>di balik</em>) selalu menjadi Keterangan, bukan Subjek, dan kalimat (1) tetap punya Predikat (<em>terdapat</em>).</li><li><strong>Opsi C:</strong> Anak kalimat berkonjungsi <em>bahwa</em> setelah verba transitif <em>menilai</em> mengisi posisi Objek, bukan Keterangan cara.</li><li><strong>Opsi D:</strong> Frasa <em>dapat menekan</em> hanyalah predikat di dalam anak kalimat, bukan predikat utama induk kalimat.</li></ul><p>Jadi, jawaban yang tepat adalah <strong>B</strong>.</p></div></div><div class="card"><h3>Soal 3<span class="soal-meta-badge">PG 5 Opsi</span></h3><p>Perhatikan kalimat berikut!</p><blockquote>&quot;Kajian komprehensif yang dilakukan oleh lembaga riset independen selama enam bulan terakhir menghasilkan rekomendasi kebijakan yang berorientasi pada pelestarian ekosistem pesisir.&quot;</blockquote><p>Inti kalimat dari pernyataan panjang di atas adalah ....</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Kajian komprehensif dilakukan oleh lembaga riset independen.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Lembaga riset independen menghasilkan rekomendasi kebijakan.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Kajian komprehensif menghasilkan rekomendasi kebijakan.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Rekomendasi kebijakan berorientasi pada pelestarian ekosistem.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Pelestarian ekosistem pesisir dilakukan selama enam bulan.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: C</strong></p><p>Untuk menemukan inti kalimat panjang, coret semua perluasan yang diawali kata <em>yang</em> beserta keterangan waktunya:</p><ul><li><strong>Subjek [S]:</strong> <em>Kajian komprehensif</em> ~~(yang dilakukan oleh lembaga riset independen selama enam bulan terakhir)~~</li><li><strong>Predikat [P]:</strong> <em>menghasilkan</em></li><li><strong>Objek [O]:</strong> <em>rekomendasi kebijakan</em> ~~(yang berorientasi pada pelestarian ekosistem pesisir)~~</li></ul><p>Jika digabungkan, inti kalimatnya adalah <strong>Kajian komprehensif menghasilkan rekomendasi kebijakan</strong> (<strong>opsi C</strong>). Opsi <strong>A</strong>, <strong>B</strong>, <strong>D</strong>, dan <strong>E</strong> salah karena mengambil kata kerja atau pelaku dari dalam anak kalimat penjelas (<em>yang</em>), bukan dari induk kalimat.</p><p>Jadi, jawaban yang tepat adalah <strong>C</strong>.</p></div></div>
+    </div>
+    <div class="footer">content/ppu/ppu-03-01.json &middot; 2026-12-28 09:59 WIB</div>
+  </main>
+  
+<script>
+  (function () {
+    const scales = [0.88, 0.94, 1, 1.1, 1.2, 1.3];
+    let idx = 2;
+    const root = document.documentElement;
+    function applyScale() {
+      root.style.setProperty('--font-scale', String(scales[idx]));
+    }
+    const btnDec = document.getElementById('font-dec');
+    const btnReset = document.getElementById('font-reset');
+    const btnInc = document.getElementById('font-inc');
+    if (btnDec) btnDec.addEventListener('click', () => { if (idx > 0) { idx--; applyScale(); } });
+    if (btnReset) btnReset.addEventListener('click', () => { idx = 2; applyScale(); });
+    if (btnInc) btnInc.addEventListener('click', () => { if (idx < scales.length - 1) { idx++; applyScale(); } });
+
+    function updateScrollHints() {
+      document.querySelectorAll('.table-wrap').forEach((wrap) => {
+        const hint = wrap.previousElementSibling;
+        if (hint && hint.classList.contains('scroll-hint')) {
+          hint.classList.toggle('show', wrap.scrollWidth > wrap.clientWidth + 4);
+        }
+      });
+    }
+    window.addEventListener('resize', updateScrollHints);
+    setTimeout(updateScrollHints, 120);
+
+    // Tab variasi 1 deret
+    const pills = document.querySelectorAll('.var-pill[data-target]');
+    const panels = document.querySelectorAll('.var-panel');
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const target = pill.getAttribute('data-target');
+        pills.forEach((p) => p.classList.toggle('active', p === pill));
+        panels.forEach((pn) => pn.classList.toggle('active', pn.id === target));
+        setTimeout(updateScrollHints, 50);
+      });
+    });
+
+    function highlightTcGroup(groupId, pickedIdx) {
+      const box = document.getElementById(groupId);
+      if (!box) return;
+      const ans = parseInt(box.getAttribute('data-ans'), 10);
+      box.querySelectorAll('.tc-opt').forEach((opt) => {
+        const oi = parseInt(opt.getAttribute('data-oi'), 10);
+        opt.classList.remove('benar', 'salah');
+        if (oi === ans) opt.classList.add('benar');
+        else if (pickedIdx !== null && oi === pickedIdx) opt.classList.add('salah');
+      });
+    }
+
+    function setRevealState(btn, open) {
+      const revId = btn.getAttribute('data-reveal');
+      const box = document.getElementById(revId);
+      if (!box) return;
+      box.classList.toggle('open', open);
+      const labelClosed = btn.getAttribute('data-label-closed') || 'Lihat Jawaban & Bedah Pola';
+      const labelOpen = btn.getAttribute('data-label-open') || 'Sembunyikan Pembahasan';
+      btn.textContent = open ? labelOpen : labelClosed;
+      const tcId = btn.getAttribute('data-tc');
+      if (tcId && open) highlightTcGroup(tcId, null);
+      const card = btn.closest('.card');
+      if (card) {
+        card.querySelectorAll('.bs-ans').forEach((el) => el.classList.toggle('open', open));
+      }
+      if (open) setTimeout(updateScrollHints, 50);
+    }
+
+    document.querySelectorAll('.tc-opt[data-group]').forEach((opt) => {
+      opt.addEventListener('click', () => {
+        const gid = opt.getAttribute('data-group');
+        const oi = parseInt(opt.getAttribute('data-oi'), 10);
+        highlightTcGroup(gid, oi);
+        const btn = document.querySelector('.btn-toggle[data-tc="' + gid + '"]');
+        if (btn) setRevealState(btn, true);
+      });
+    });
+
+    document.querySelectorAll('.btn-toggle[data-reveal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const box = document.getElementById(btn.getAttribute('data-reveal'));
+        if (!box) return;
+        setRevealState(btn, !box.classList.contains('open'));
+      });
+    });
+
+    let activeFocus = 'ALL';
+    let activeSubtes = 'ALL';
+    function applyIndexFilters() {
+      document.querySelectorAll('.index-link[data-subtes]').forEach((link) => {
+        const sub = link.getAttribute('data-subtes') || '';
+        const role = link.getAttribute('data-role') || '';
+        const ready = link.getAttribute('data-ready') === '1';
+        const matchSub = (activeSubtes === 'ALL' || sub === activeSubtes);
+        let matchFocus = true;
+        if (activeFocus === 'READY') matchFocus = ready;
+        else if (activeFocus === 'TODO') matchFocus = !ready;
+        else if (activeFocus === 'KLASTER') matchFocus = (role === 'patokan_klaster');
+        else if (activeFocus === 'UNIK') matchFocus = (role === 'unik_manual');
+        link.style.display = (matchSub && matchFocus) ? 'block' : 'none';
+      });
+    }
+
+    document.querySelectorAll('.filter-chip[data-focus]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        activeFocus = chip.getAttribute('data-focus') || 'ALL';
+        document.querySelectorAll('.filter-chip[data-focus]').forEach((c) => c.classList.toggle('active', c === chip));
+        applyIndexFilters();
+      });
+    });
+
+    document.querySelectorAll('.filter-chip[data-subtes]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        activeSubtes = chip.getAttribute('data-subtes') || 'ALL';
+        document.querySelectorAll('.filter-chip[data-subtes]').forEach((c) => c.classList.toggle('active', c === chip));
+        applyIndexFilters();
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

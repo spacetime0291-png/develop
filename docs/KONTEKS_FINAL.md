@@ -88,10 +88,10 @@ Referensi struktur JSON aktif: [schema_materi_reference.txt](schema_materi_refer
 > **Kunci Fase Aktif (Fokus Pola Materi Dasar):** Pekerjaan ke depan **HANYA** menggarap **28 sampel pola dasar** (`sampel_prioritas: true`: 18 `patokan_klaster` + 10 `unik_manual` di [PETA_SAMPEL_IDENTIK.md](PETA_SAMPEL_IDENTIK.md)). Seluruh 71 modul `kloning_patokan` dan 7 `merged` **ditahan & disembunyikan** dari preview deploy (`scripts/build_preview.py --all` default mode Pola Dasar; `--full` baru dibuka setelah fase review pola dasar selesai).
 
 ### Protokol Kerja Baku `@Utbk-Mcp`
-1. **Cek Gate Fase Aktif & baca acuan hemat token:** baca [PROMPT_POLA.md](PROMPT_POLA.md) + panggil `get_module_context(kode)`. Pastikan `sampel_prioritas: true` selama fase review pola dasar aktif (jangan garap modul `kloning_patokan` kecuali user secara eksplisit membuka fase produksi massal).
+1. **Cek Gate Fase Aktif & baca acuan hemat token:** baca [PROMPT_POLA.md](PROMPT_POLA.md) + panggil `repo_read(action: "context", kode: ...)`. Pastikan `sampel_prioritas: true` selama fase review pola dasar aktif (jangan garap modul `kloning_patokan` kecuali user secara eksplisit membuka fase produksi massal).
 2. **Kloning format 100% identik (hanya setelah fase produksi massal dibuka):** untuk `peran_sampel: "kloning_patokan"`, baca `content/{subtes}/{patokan_rujukan}.json` yang sudah `cek_hp`/`final` dan tiru 100% struktur key, komponen UI, jenis visual/tabel, serta rotasi tipe soalnya dengan substansi/angka/konteks baru.
 3. **Rancang singkat / eksekusi langsung:** tampilkan ringkasan rancangan singkat jika user meminta konfirmasi, atau langsung tulis bila user meminta eksekusi langsung.
-4. **Tulis & perbarui status dalam 1 commit atomik:** gunakan `multi_patch` untuk sekaligus menulis `content/{subtes}/{kode}.json` dan memperbarui status di `data/tracker_revisi.json` menjadi `revisi_gemini` (`last_editor: "gemini-mcp"`).
+4. **Tulis & perbarui status dalam 1 commit atomik:** gunakan `repo_write` untuk sekaligus menulis `content/{subtes}/{kode}.json` dan memperbarui status di `data/tracker_revisi.json` menjadi `revisi_gemini` (`last_editor: "gemini-mcp"`).
 
 ### Alur Lanjutan di Antigravity Cloud HP & Auto-Deploy Preview
 1. `git pull --rebase`

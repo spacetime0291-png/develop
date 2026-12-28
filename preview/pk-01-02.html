@@ -1,0 +1,954 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Eksponen dan Bentuk Akar — Preview UTBK</title>
+  <style>
+  :root {
+    --font-scale: 1;
+    --bg: #0B1120;
+    --surface: #111827;
+    --surface-2: #0F172A;
+    --surface-3: #162033;
+    --border: #1E293B;
+    --border-strong: #334155;
+    --text: #E2E8F0;
+    --text-muted: #94A3B8;
+    --text-strong: #F8FAFC;
+    --accent: #38BDF8;
+    --accent-soft: #7DD3FC;
+    --ok: #22C55E;
+    --ok-soft: rgba(20, 83, 45, 0.34);
+    --ok-text: #4ADE80;
+    --err: #EF4444;
+    --err-soft: rgba(127, 29, 29, 0.3);
+    --err-text: #FCA5A5;
+    --warn-text: #FCD34D;
+    --warn-soft: rgba(245, 158, 11, 0.14);
+  }
+  * { box-sizing: border-box; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body {
+    margin: 0;
+    padding: 10px 8px 48px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.58;
+  }
+  .container {
+    width: 100%;
+    max-width: 460px;
+    min-width: 0;
+    margin: 0 auto;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    position: sticky;
+    top: 0;
+    z-index: 25;
+    background: rgba(11, 17, 32, 0.96);
+    backdrop-filter: blur(8px);
+    padding: 7px 2px;
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .font-ctrl {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 2px 4px;
+  }
+  .font-ctrl button {
+    background: transparent;
+    border: none;
+    color: var(--text-strong);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    min-width: 30px;
+  }
+  .font-ctrl button:hover { background: #1E293B; }
+  .font-ctrl button#font-reset {
+    color: var(--accent-soft);
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-radius: 0;
+  }
+  #content-root {
+    font-size: calc(15px * var(--font-scale));
+    line-height: 1.58;
+    min-width: 0;
+  }
+  #content-root, .card, .card-soft, .rule-card, .diff-card, .tc-box,
+  .xray-box, .bs-card, .drawer-card, .drawer-item, .opsi-item,
+  p, li, h1, h2, h3, td, th, blockquote {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    min-width: 0;
+  }
+  #content-root h1 {
+    margin: 0 0 6px;
+    font-size: 1.28em;
+    line-height: 1.3;
+    color: var(--text-strong);
+  }
+  #content-root h2 {
+    margin: 0 0 8px;
+    font-size: 1.02em;
+    line-height: 1.35;
+    color: var(--accent-soft);
+  }
+  #content-root h3 {
+    margin: 10px 0 6px;
+    font-size: 0.96em;
+    line-height: 1.38;
+    color: var(--text-strong);
+  }
+  #content-root p { margin: 0 0 8px; font-size: 1em; }
+  #content-root p:last-child { margin-bottom: 0; }
+  #content-root ul, #content-root ol { margin: 6px 0 10px 18px; padding: 0; font-size: 1em; }
+  #content-root li { margin-bottom: 5px; }
+  blockquote {
+    margin: 8px 0;
+    padding: 9px 11px;
+    background: var(--surface-2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    color: var(--text-strong);
+    font-size: 0.95em;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    color: var(--accent-soft);
+    font-size: 0.72em;
+    font-weight: 700;
+  }
+  .badge-freq {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--warn-soft);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: var(--warn-text);
+    font-size: 0.72em;
+    font-weight: 600;
+  }
+  .badge-pola {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.42);
+    color: #BAE6FD;
+    font-size: 0.71em;
+    font-weight: 700;
+  }
+  .badge-en {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(167, 139, 250, 0.16);
+    border: 1px solid rgba(167, 139, 250, 0.42);
+    color: #DDD6FE;
+    font-size: 0.71em;
+    font-weight: 700;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px;
+    margin-bottom: 12px;
+  }
+  .card-soft {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 10px 12px;
+    margin-top: 10px;
+  }
+  .card-intro {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    font-size: 0.94em;
+  }
+  .card-warn {
+    background: rgba(127, 29, 29, 0.25);
+    border: 1px solid rgba(239, 68, 68, 0.55);
+    border-radius: 10px;
+    padding: 10px 12px;
+    color: var(--err-text);
+    font-size: 0.88em;
+    margin: 8px 0;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.86em;
+    background: #1E293B;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #FDE68A;
+  }
+  pre {
+    background: #020617;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    font-size: 0.8em;
+    line-height: 1.48;
+  }
+  .svg-wrap {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px;
+    margin: 10px 0;
+    overflow: hidden;
+    text-align: center;
+  }
+  .svg-wrap svg {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+  .cell-sub {
+    color: var(--text-muted);
+    font-size: 0.88em;
+    line-height: 1.48;
+  }
+  .cell-simbol {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.82em;
+    color: var(--accent-soft);
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  /* Stacked Rule Card (pengganti tabel 3 kolom sempit di HP 360px) */
+  .rule-list { display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }
+  .rule-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 11px;
+    padding: 10px 11px;
+  }
+  .rule-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+  .rule-title { font-weight: 700; color: var(--text-strong); font-size: 0.94em; }
+  .rule-example {
+    font-size: 0.88em;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 9px;
+    margin-bottom: 7px;
+  }
+  .rule-pair { display: flex; flex-direction: column; gap: 6px; }
+  .rule-ok, .rule-err {
+    border-radius: 8px;
+    padding: 7px 9px;
+    font-size: 0.87em;
+    line-height: 1.45;
+  }
+  .rule-ok {
+    background: rgba(20, 83, 45, 0.22);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    border-left: 3px solid var(--ok);
+  }
+  .rule-err {
+    background: rgba(127, 29, 29, 0.22);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    border-left: 3px solid var(--err);
+  }
+  .rule-tag {
+    display: block;
+    font-size: 0.78em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 2px;
+  }
+  .rule-ok .rule-tag { color: var(--ok-text); }
+  .rule-err .rule-tag { color: var(--err-text); }
+  /* Stacked Diff Card (T1B Salah -> Benar) */
+  .diff-list { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+  .diff-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-size: 0.89em;
+  }
+  .diff-label { font-size: 0.76em; font-weight: 700; color: var(--accent-soft); margin-bottom: 5px; }
+  .diff-bad {
+    background: var(--err-soft);
+    border-left: 3px solid var(--err);
+    padding: 6px 8px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+    color: #FEE2E2;
+  }
+  .diff-good {
+    background: var(--ok-soft);
+    border-left: 3px solid var(--ok);
+    padding: 6px 8px;
+    border-radius: 6px;
+    color: #DCFCE7;
+  }
+  .diff-note {
+    margin-top: 5px;
+    font-size: 0.84em;
+    color: var(--text-muted);
+  }
+  /* Safe-Scroll Trace Table (khusus T2B / tabel data) */
+  .scroll-hint {
+    display: none;
+    font-size: 0.74em;
+    color: var(--accent-soft);
+    margin: 2px 0 4px;
+    text-align: right;
+  }
+  .scroll-hint.show { display: block; }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    -webkit-overflow-scrolling: touch;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84em;
+    line-height: 1.42;
+  }
+  th, td {
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    padding: 7px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th:last-child, td:last-child { border-right: none; }
+  tr:last-child td { border-bottom: none; }
+  th {
+    background: #1E293B;
+    color: var(--text-strong);
+    font-weight: 700;
+  }
+  .trace-table-wrap table { min-width: 340px; width: max-content; }
+  .trace-table-wrap th:first-child,
+  .trace-table-wrap td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: #172033;
+    font-weight: 700;
+    color: var(--accent-soft);
+    box-shadow: 2px 0 4px rgba(0, 0, 0, 0.35);
+  }
+  /* Navigasi variasi 1 deret progresif */
+  .var-nav { margin: 8px 0 12px; }
+  .var-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .var-pill {
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.8em;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    min-width: 38px;
+    text-align: center;
+  }
+  .var-pill.active {
+    background: #0284C7;
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+  .var-panel { display: none; }
+  .var-panel.active { display: block; }
+  .legacy-note {
+    font-size: 0.75em;
+    color: var(--warn-text);
+    margin: 0 0 8px;
+    background: var(--warn-soft);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 8px;
+    padding: 5px 8px;
+  }
+  /* Tebak Cepat eksplisit & interaktif */
+  .tc-box {
+    background: var(--surface-3);
+    border: 1px solid var(--border-strong);
+    border-radius: 11px;
+    padding: 10px;
+    margin: 10px 0 6px;
+  }
+  .tc-tag {
+    display: inline-block;
+    font-size: 0.7em;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent-soft);
+    margin-bottom: 4px;
+  }
+  .tc-question {
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: 0.94em;
+    margin-bottom: 8px;
+  }
+  .tc-explain {
+    background: var(--surface-2);
+    border-left: 3px solid var(--ok);
+    border-radius: 0 8px 8px 0;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    font-size: 0.89em;
+  }
+  .opsi-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.92em;
+    font-family: inherit;
+    line-height: 1.46;
+  }
+  button.opsi-item { cursor: pointer; }
+  button.opsi-item:hover { border-color: var(--accent); }
+  .opsi-item:last-child { margin-bottom: 0; }
+  .opsi-item.benar {
+    border-color: var(--ok);
+    background: var(--ok-soft);
+    color: var(--text-strong);
+  }
+  .opsi-item.salah {
+    border-color: var(--err);
+    background: var(--err-soft);
+    color: #FEE2E2;
+  }
+  .opsi-label {
+    font-weight: 800;
+    color: var(--accent);
+    min-width: 20px;
+    flex-shrink: 0;
+  }
+  .opsi-item.benar .opsi-label { color: var(--ok-text); }
+  .opsi-item.salah .opsi-label { color: var(--err-text); }
+  .opsi-text { flex: 1; min-width: 0; }
+  /* X-Ray Bukti (T4) */
+  .xray-box {
+    background: rgba(2, 132, 199, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-left: 3px solid var(--accent);
+    border-radius: 9px;
+    padding: 9px 10px;
+    margin: 8px 0 10px;
+    font-size: 0.89em;
+  }
+  .xray-tag {
+    display: inline-block;
+    font-size: 0.72em;
+    font-weight: 800;
+    color: var(--accent-soft);
+    background: #0F172A;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 1px 7px;
+    margin-bottom: 5px;
+  }
+  .xray-quote {
+    color: var(--text-strong);
+    font-style: italic;
+    margin-bottom: 5px;
+  }
+  .xray-para { color: #BBF7D0; font-size: 0.94em; }
+  /* Drawer Wacana inline (T4) */
+  details.passage-drawer {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    margin: 6px 0 10px;
+    overflow: hidden;
+  }
+  details.passage-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 8px 10px;
+    font-size: 0.84em;
+    font-weight: 700;
+    color: var(--accent-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  details.passage-drawer > summary::-webkit-details-marker { display: none; }
+  details.passage-drawer > summary::after { content: "Buka ▾"; font-size: 0.85em; color: var(--text-muted); }
+  details.passage-drawer[open] > summary::after { content: "Tutup ▴"; }
+  .passage-box {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 10px 12px;
+    max-height: 300px;
+    overflow-y: auto;
+    font-size: 0.9em;
+    line-height: 1.62;
+    -webkit-overflow-scrolling: touch;
+  }
+  .passage-hint {
+    font-size: 0.74em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  /* Format Zona 3: P vs Q, KD, Pernyataan 1-2-3-4, Benar-Salah, Isian Singkat */
+  .pq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 8px 0 10px;
+  }
+  .pq-col {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 8px 10px;
+    text-align: center;
+    min-width: 0;
+  }
+  .pq-head {
+    font-weight: 800;
+    color: var(--accent-soft);
+    font-size: 0.82em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+  .kd-stmt {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-left: 3px solid #A78BFA;
+    border-radius: 8px;
+    padding: 7px 10px;
+    margin: 6px 0;
+    font-size: 0.92em;
+  }
+  .bs-list { display: flex; flex-direction: column; gap: 7px; margin: 8px 0 10px; }
+  .bs-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-size: 0.9em;
+  }
+  .bs-no { font-size: 0.75em; font-weight: 800; color: var(--accent-soft); margin-bottom: 3px; }
+  .bs-ans {
+    display: none;
+    margin-top: 6px;
+    padding-top: 5px;
+    border-top: 1px dashed var(--border-strong);
+    font-size: 0.85em;
+  }
+  .bs-ans.open { display: block; }
+  .bs-pill-true, .bs-pill-false {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.8em;
+    margin-right: 6px;
+  }
+  .bs-pill-true { background: var(--ok-soft); border: 1px solid var(--ok); color: var(--ok-text); }
+  .bs-pill-false { background: var(--err-soft); border: 1px solid var(--err); color: var(--err-text); }
+  .short-answer-box {
+    background: var(--surface-2);
+    border: 1px dashed var(--border-strong);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 8px 0 6px;
+  }
+  .short-answer-label {
+    font-size: 0.75em;
+    font-weight: 700;
+    color: var(--accent-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 5px;
+  }
+  .short-answer-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    color: var(--text-strong);
+    padding: 9px 10px;
+    font-size: 0.94em;
+    font-family: inherit;
+  }
+  .short-answer-input:focus { outline: none; border-color: var(--accent); }
+  .soal-meta-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    color: var(--accent-soft);
+    font-size: 0.7em;
+    font-weight: 700;
+    vertical-align: middle;
+  }
+  .btn-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 8px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: #1E293B;
+    color: var(--accent-soft);
+    font-size: 0.88em;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-toggle:hover { border-color: var(--accent); }
+  .reveal-box {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-strong);
+  }
+  .reveal-box.open { display: block; }
+  /* Laci referensi detail_materi_lengkap (TABEL_LACI) */
+  details.drawer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  details.drawer-card > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 12px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.94em;
+    color: var(--accent-soft);
+  }
+  details.drawer-card > summary::-webkit-details-marker { display: none; }
+  details.drawer-card > summary::after {
+    content: "▸";
+    color: var(--accent);
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+  }
+  details.drawer-card[open] > summary::after { transform: rotate(90deg); }
+  .drawer-body { padding: 0 11px 11px; border-top: 1px solid var(--border); }
+  details.drawer-group {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    margin-top: 8px;
+    overflow: hidden;
+  }
+  details.drawer-group > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 9px 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.88em;
+    color: var(--text-strong);
+  }
+  details.drawer-group > summary::-webkit-details-marker { display: none; }
+  details.drawer-group > summary::after { content: "+"; color: var(--accent-soft); font-weight: 700; }
+  details.drawer-group[open] > summary::after { content: "−"; }
+  .drawer-group-body { padding: 0 10px 10px; border-top: 1px solid var(--border); }
+  .drawer-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 10px;
+    margin-top: 7px;
+    font-size: 0.86em;
+    line-height: 1.46;
+  }
+  .drawer-item-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; }
+  .drawer-field { margin-top: 4px; color: var(--text); }
+  .drawer-field-label {
+    font-size: 0.78em;
+    font-weight: 700;
+    color: var(--text-muted);
+    display: block;
+  }
+  .drawer-field-trap .drawer-field-label { color: var(--err-text); }
+  /* Step timeline (T3 / T2A) */
+  .step-block {
+    border-left: 2px solid var(--accent);
+    padding-left: 10px;
+    margin: 8px 0;
+  }
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+  .katex { font-size: 1em; }
+  /* Index page */
+  .index-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 13px;
+    margin-bottom: 8px;
+  }
+  .index-link:hover { border-color: var(--accent); }
+  .index-link.is-todo { opacity: 0.78; }
+  .index-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; align-items: center; }
+  .index-pill {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 0.7em;
+    font-weight: 700;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--accent-soft);
+  }
+  .index-pill.ready { background: var(--ok-soft); border-color: var(--ok); color: var(--ok-text); }
+  .index-pill.todo { background: var(--surface-2); border-color: var(--border-strong); color: var(--text-muted); }
+  .index-pill.unik { background: rgba(167, 139, 250, 0.16); border-color: rgba(167, 139, 250, 0.42); color: #DDD6FE; }
+  .index-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; font-size: 0.95em; }
+  .index-meta { font-size: 0.77em; color: var(--text-muted); }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+  .filter-chip {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.76em;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-chip.active { background: #0284C7; border-color: var(--accent); color: #fff; }
+  .footer { margin-top: 20px; text-align: center; font-size: 11px; color: #64748B; }
+  @media (max-width: 390px) {
+    body { padding: 8px 6px 40px; }
+    .card { padding: 12px; }
+  }
+</style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+
+</head>
+<body>
+  <main class="container">
+    <div class="topbar">
+      <a href="index.html">&larr; Daftar</a>
+      <div class="font-ctrl" aria-label="Ukuran teks"><button type="button" id="font-dec" aria-label="Perkecil teks">A-</button><button type="button" id="font-reset" aria-label="Reset ukuran teks">A</button><button type="button" id="font-inc" aria-label="Perbesar teks">A+</button></div>
+    </div>
+    <div id="content-root">
+      <div class="card"><div class="meta-row"><span class="badge">Subtes 4: Pengetahuan Kuantitatif (PK)</span><span class="badge">INTI</span><span class="badge-freq">&#128293; Sangat Tinggi</span></div><h1>Eksponen dan Bentuk Akar</h1><div class="cell-sub">Bab 1: Bilangan dan Operasi Aljabar</div></div>
+<div class="card"><h2>Pemantik Cepat</h2><p>Jika diketahui $x^2 = 9$, apakah hasil $\sqrt{x^2}$ selalu sama dengan $x$? Hati-hati, banyak peserta UTBK langsung menjawab Ya tanpa mengecek tanda bilangannya.</p><div style="margin-top:8px;"><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item" ><div class="opsi-text">Ya, selalu sama dengan x</div></div><div class="opsi-item benar" ><div class="opsi-text">Tidak, hasilnya adalah |x|</div></div><p>Hasil akar kuadrat ($\sqrt{a}$) tidak pernah negatif. Jadi saat $x = -3$, nilai $\sqrt{(-3)^2} = \sqrt{9} = 3 = |-3|$. Lupa memasang tanda mutlak adalah jebakan paling klasik di PK UTBK.</p></div></div></div>
+<div class="card"><h2>Ringkasan Konsep</h2><ul><li><strong>Sifat Eksponen:</strong> $a^m \cdot a^n = a^{m+n}$, $\frac{a^m}{a^n} = a^{m-n}$, $(a^m)^n = a^{mn}$, $a^{-n} = \frac{1}{a^n}$, dan $a^0 = 1$ (untuk $a \neq 0$).</li><li><strong>Sifat Akar:</strong> $a^{\frac{m}{n}} = \sqrt[n]{a^m}$ dan selalu ingat $\sqrt{x^2} = |x|$.</li><li><strong>Akar Bersusun:</strong> $\sqrt{(a+b) \pm 2\sqrt{ab}} = \sqrt{a} \pm \sqrt{b}$ dengan syarat $a &gt; b &gt; 0$.</li><li><strong>Strategi PK:</strong> Samakan basis atau pangkatnya, keluarkan pangkat terkecil saat bertemu penjumlahan, lalu pakai pemisalan variabel untuk bentuk kuadrat.</li></ul></div>
+<details class="drawer-card"><summary>Katalog Sifat, Rumus, dan Pola Eksponen serta Bentuk Akar</summary><div class="drawer-body"><div class="cell-sub" style="margin-top:8px;">3 kelompok &middot; 10 entri — buka bila perlu. Ringkasan aturan pangkat, trik bentuk akar, cara membandingkan pangkat raksasa, hingga persamaan eksponen kuadrat yang sering keluar di UTBK.</div><details class="drawer-group"><summary>Sifat Dasar &amp; Manipulasi Eksponen</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Aturan hitung pangkat, teknik mengeluarkan faktor terkecil, dan cara cepat membandingkan pangkat besar.</div><div class="drawer-item"><div class="drawer-item-title">Perkalian, Pembagian, dan Pangkat Berpangkat</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Saat basisnya sama ($a \neq 0$), berlaku $a^m \cdot a^n = a^{m+n}$, $\frac{a^m}{a^n} = a^{m-n}$, dan $(a^m)^n = a^{mn}$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Hitung $\frac{(2^3)^4 \cdot 2^{-2}}{2^5} = \frac{2^{12} \cdot 2^{-2}}{2^5} = 2^{12-2-5} =$ <strong>$2^5 = 32$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Hati-hati: $(a^2)^3 = a^6$, bukan $a^5$. Pangkat di luar kurung dikali dengan pangkat di dalam, bukan ditambah.</div></div><div class="drawer-item"><div class="drawer-item-title">Pangkat Nol, Pangkat Negatif, dan Pangkat Pecahan</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Aturan pangkat khusus: $a^0 = 1$ ($a \neq 0$), $a^{-n} = \frac{1}{a^n}$, dan $a^{\frac{m}{n}} = \sqrt[n]{a^m}$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Hitung $8^{-\frac{2}{3}} = \frac{1}{(\sqrt[3]{8})^2} = \frac{1}{2^2} =$ <strong>$\frac{1}{4}$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Pangkat negatif cuma membalik posisi ke bawah jadi pecahan. Tandanya tidak berubah jadi bilangan negatif.</div></div><div class="drawer-item"><div class="drawer-item-title">Memfaktorkan Penjumlahan dan Pengurangan Eksponen</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Keluarkan suku dengan pangkat paling kecil untuk menyederhanakan: $a^{x+k} \pm a^x = a^x(a^k \pm 1)$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Jika $3^{x+2} - 3^x = 72$, keluarkan $3^x$: $3^x(3^2 - 1) = 72 \rightarrow 8 \cdot 3^x = 72 \rightarrow$ <strong>$3^x = 9 \Rightarrow x = 2$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Jangan pernah menjumlahkan pangkat pada operasi tambah ($2^x + 2^x \neq 2^{2x}$). Hasil benarnya adalah $2 \cdot 2^x = 2^{x+1}$.</div></div><div class="drawer-item"><div class="drawer-item-title">Membandingkan Bilangan Berpangkat Besar</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Samakan pangkat luarnya memakai FPB kedua eksponen: ubah $a^{mk}$ dan $b^{nk}$ menjadi $(a^m)^k$ dan $(b^n)^k$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Bandingkan $2^{300}$ dan $3^{200}$: ubah jadi $(2^3)^{100} = 8^{100}$ dan $(3^2)^{100} = 9^{100}$, jelas <strong>$2^{300} &lt; 3^{200}$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Khusus basis pecahan positif ($0 &lt; a &lt; 1$), makin besar pangkatnya justru makin kecil nilainya.</div></div></div></details><details class="drawer-group"><summary>Bentuk Akar, Rasionalisasi, &amp; Akar Bersusun</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Aturan nilai mutlak akar, cara merasionalkan penyebut, dan penyederhanaan akar bertingkat.</div><div class="drawer-item"><div class="drawer-item-title">Aturan Nilai Mutlak pada Akar Kuadrat</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Hasil akar kuadrat selalu tak negatif: $\sqrt{x^2} = |x|$. Nilainya $x$ jika $x \ge 0$, dan $-x$ jika $x &lt; 0$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Jika $x &lt; 2$, maka $x - 2$ bernilai negatif, sehingga $\sqrt{(x - 2)^2} = |x - 2| =$ <strong>$2 - x$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Jebakan klasik: $\sqrt{(-5)^2} = 5$, bukan $-5$. Biasakan selalu menulis tanda mutlak saat membuka akar kuadrat variabel.</div></div><div class="drawer-item"><div class="drawer-item-title">Merasionalkan Penyebut dengan Akar Sekawan</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Kalikan atas dan bawah dengan akar sekawannya: $\frac{c}{\sqrt{a} \pm \sqrt{b}} \times \frac{\sqrt{a} \mp \sqrt{b}}{\sqrt{a} \mp \sqrt{b}} = \frac{c(\sqrt{a} \mp \sqrt{b})}{a - b}$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Rasionalkan $\frac{6}{\sqrt{5} - \sqrt{2}} \times \frac{\sqrt{5} + \sqrt{2}}{\sqrt{5} + \sqrt{2}} = \frac{6(\sqrt{5} + \sqrt{2})}{5 - 2} =$ <strong>$2(\sqrt{5} + \sqrt{2})$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Pastikan tanda pada sekawan berlawanan dari penyebutnya supaya langsung jadi selisih kuadrat $(a - b)$.</div></div><div class="drawer-item"><div class="drawer-item-title">Menyederhanakan Bentuk Akar Bersusun</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Bentuk $\sqrt{(a+b) \pm 2\sqrt{ab}}$ bisa langsung dipecah jadi $\sqrt{a} \pm \sqrt{b}$ dengan syarat wajib $a &gt; b &gt; 0$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Sederhanakan $\sqrt{8 - \sqrt{60}} = \sqrt{8 - 2\sqrt{15}} = \sqrt{(5+3) - 2\sqrt{5 \cdot 3}} =$ <strong>$\sqrt{5} - \sqrt{3}$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Angka tepat di depan akar bagian dalam wajib bernilai $2$. Jika belum $2$, ubah dulu sebelum mencari pasangan angkanya.</div></div><div class="drawer-item"><div class="drawer-item-title">Menghitung Akar Bersarang Tak Hingga</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Misalkan $x = \sqrt{a + \sqrt{a + \dots}}$ ($a &gt; 0$), lalu kuadratkan kedua ruas hingga terbentuk $x^2 - x - a = 0$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Untuk $x = \sqrt{6 + \sqrt{6 + \dots}}$, didapat $x^2 = 6 + x \rightarrow (x-3)(x+2) = 0$. Ambil yang positif: <strong>$x = 3$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Trik cepat: jika $a = n(n+1)$, tanda tambah ($+$) ambil faktor besar ($n+1$), tanda kurang ($-$) ambil faktor kecil ($n$).</div></div></div></details><details class="drawer-group"><summary>Persamaan Eksponen &amp; Bentuk Kuadrat</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Cara menyelesaikan persamaan eksponen dasar hingga yang harus diubah ke persamaan kuadrat.</div><div class="drawer-item"><div class="drawer-item-title">Persamaan Eksponen Basis Sama dan Basis Berbeda</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Jika $a^{f(x)} = a^{g(x)}$ ($a &gt; 0, a \neq 1$), samakan pangkatnya: $f(x) = g(x)$. Jika $a^{f(x)} = b^{f(x)}$ ($a, b &gt; 0, a \neq b$), maka $f(x) = 0$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Selesaikan $5^{2x-6} = 7^{2x-6}$. Karena basis beda tapi pangkat sama, pangkatnya pasti nol: $2x - 6 = 0 \rightarrow$ <strong>$x = 3$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Jika basisnya mengandung variabel $h(x)^{f(x)} = h(x)^{g(x)}$, jangan lupa uji kasus khusus $h(x) = 1$, $h(x) = 0$, dan $h(x) = -1$.</div></div><div class="drawer-item"><div class="drawer-item-title">Persamaan Eksponen Bentuk Kuadrat</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Ubah $p \cdot a^{2x} + q \cdot a^x + r = 0$ jadi persamaan kuadrat dengan memisalkan $y = a^x$ (syarat wajib $y &gt; 0$).</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Selesaikan $2^{2x} - 6 \cdot 2^x + 8 = 0$. Misal $y = 2^x$, didapat $(y-2)(y-4)=0 \rightarrow y=2$ atau $4$, maka <strong>$x = 1$ atau $x = 2$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Ingat, nilai $y = a^x$ selalu positif ($y &gt; 0$). Jika nanti ketemu akar $y$ yang negatif atau nol, langsung buang.</div></div></div></details></div></details>
+<div class="card"><h2>Yang Sering Bikin Terkecoh</h2><ul><li>Langsung mencoret akar dan kuadrat sehingga menulis $\sqrt{x^2} = x$. Padahal jika $x$ negatif, hasilnya wajib positif: $\sqrt{x^2} = |x|$.</li><li>Menjumlahkan pangkat pada penjumlahan basis sama, misal mengubah $2^{x+2} + 2^x$ menjadi $2^{2x+2}$. Cara benarnya adalah mengeluarkan pangkat terkecil: $2^x(2^2 + 1) = 5 \cdot 2^x$.</li></ul></div>
+<div class="card"><h2>Variasi Soal</h2><div class="legacy-note">Draf pra-revisi: tab variasi diratakan ke 1 deret progresif.</div><div class="var-nav"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button><button type="button" class="var-pill" data-target="var-5">V5</button></div></div><div class="var-panel active" id="var-1"><h3>V1. Membandingkan Nilai Bilangan Berpangkat Besar</h3><p>Urutkan bilangan $A = 2^{300}$, $B = 3^{200}$, dan $C = 5^{100}$ dari yang terkecil hingga yang terbesar.</p><button type="button" class="btn-toggle" data-reveal="rev-var-1"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><p><strong>1. Jalur Konsep Dasar</strong></p><p>Kamu tentu tidak mungkin menghitung $2^{300}$ secara manual. Kuncinya adalah menyamakan basis atau pangkatnya memakai sifat $(a^m)^n = a^{mn}$. Karena basis $2$, $3$, dan $5$ adalah bilangan prima yang tidak bisa disamakan, kita samakan saja pangkat luarnya.</p><p>Cari FPB dari $300$, $200$, dan $100$, yaitu $100$. Ubah semua bilangan agar punya pangkat luar $100$: $A = (2^3)^{100} = 8^{100}$, $B = (3^2)^{100} = 9^{100}$, dan $C = (5^1)^{100} = 5^{100}$. Karena pangkatnya sudah kembar, tinggal bandingkan angka basisnya saja.</p><p><strong>2. Jalur Taktis UTBK</strong></p><p>Langsung coret dua angka nol di belakang tiap pangkat (alias bagi semua pangkat dengan $100$). Kamu tinggal menghitung angka kecil di luar kepala: $2^3 = 8$, $3^2 = 9$, dan $5^1 = 5$. Karena $5 &lt; 8 &lt; 9$, urutannya pasti $C &lt; A &lt; B$. Selesai dalam hitungan detik.</p><div class="card-soft"><p>Bagi semua pangkat dengan FPB-nya supaya berubah jadi angka kecil yang bisa langsung kamu bandingkan.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Manipulasi Penjumlahan dan Pengurangan Eksponen Berbasis Sama</h3><p>Diketahui $3^{x+2} - 3^x = 72$. Tentukan nilai dari $2x + 1$.</p><button type="button" class="btn-toggle" data-reveal="rev-var-2"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><p><strong>1. Jalur Konsep Dasar</strong></p><p>Jangan terjebak mengurangkan pangkatnya! Operasi tambah atau kurang pada eksponen tidak punya rumus penggabungan pangkat. Langkah aman yang harus kamu lakukan adalah memecah $3^{x+2}$ menjadi $3^x \cdot 3^2$.</p><p>Sekarang kedua suku sama-sama punya $3^x$, jadi keluarkan pangkat terkecilnya: $3^x(3^2 - 1) = 72$. Hitung bagian dalam kurung menjadi $3^x(9 - 1) = 72$, lalu $8 \cdot 3^x = 72$. Bagi kedua ruas dengan $8$ agar dapat $3^x = 9 = 3^2$. Ketemu $x = 2$, sehingga nilai $2x + 1 = 2(2) + 1 = 5$.</p><p><strong>2. Jalur Taktis UTBK</strong></p><p>Lihat selisih pangkatnya: $(x+2)$ dan $x$ berselisih $2$, jadi pengali di depan $3^x$ langsung $(3^2 - 1) = 8$. Bagi angka kanan dengan pengali itu ($72 : 8 = 9$). Karena $3^2 = 9$, kamu langsung tahu $x = 2$ dan $2x + 1 = 5$.</p><div class="card-soft"><p>Selalu keluarkan suku berpangkat paling kecil saat bertemu penjumlahan atau pengurangan eksponen.</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Merasionalkan Penyebut dan Menyederhanakan Akar Bersusun</h3><p>Sederhanakan bentuk $\frac{4}{\sqrt{7 + 2\sqrt{10}} - \sqrt{2}}$ ke dalam bentuk paling sederhana.</p><button type="button" class="btn-toggle" data-reveal="rev-var-3"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><p><strong>1. Jalur Konsep Dasar</strong></p><p>Jangan buru-buru merasionalkan penyebut sebelum bentuk akar bersusunnya beres. Fokus dulu ke $\sqrt{7 + 2\sqrt{10}}$ dan pakai pola $\sqrt{(a+b) + 2\sqrt{ab}} = \sqrt{a} + \sqrt{b}$. Cari dua bilangan yang kalau ditambah hasilnya $7$ dan kalau dikali hasilnya $10$. Pasangannya adalah $5$ dan $2$, jadi $\sqrt{7 + 2\sqrt{10}} = \sqrt{5} + \sqrt{2}$.</p><p>Masukkan kembali ke penyebut awal: $(\sqrt{5} + \sqrt{2}) - \sqrt{2} = \sqrt{5}$. Nah, bentuknya jadi jauh lebih ramah, tinggal $\frac{4}{\sqrt{5}}$. Terakhir, rasionalkan dengan mengalikan $\frac{\sqrt{5}}{\sqrt{5}}$ sehingga hasilnya $\frac{4}{5}\sqrt{5}$.</p><p><strong>2. Jalur Taktis UTBK</strong></p><p>Cek dulu angka di depan akar dalam—di sini sudah pas angka $2$. Langsung cari dua faktor dari $10$ yang berjumlah $7$ ($5$ dan $2$). Begitu ditulis $\sqrt{5} + \sqrt{2}$, langsung coret $+\sqrt{2}$ dengan $-\sqrt{2}$ di penyebut supaya kamu tidak perlu capek-capek mengalikan akar sekawan.</p><div class="card-soft"><p>Pastikan koefisien di depan akar bagian dalam sudah bernilai $2$, lalu pecah jadi dua angka dengan pola jumlah dan kali.</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Persamaan Eksponen yang Diubah ke Bentuk Kuadrat</h3><p>Jika $x_1$ dan $x_2$ adalah akar-akar persamaan $2^{2x+1} - 9 \cdot 2^x + 4 = 0$, tentukan nilai $x_1 + x_2$.</p><button type="button" class="btn-toggle" data-reveal="rev-var-4"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><p><strong>1. Jalur Konsep Dasar</strong></p><p>Pecah dulu suku pertama agar bentuk $2^x$ terlihat jelas: $2^{2x+1} = 2^1 \cdot (2^x)^2 = 2(2^x)^2$. Sekarang buat pemisalan $y = 2^x$ dengan syarat wajib $y &gt; 0$ (karena pangkat dari bilangan positif tidak mungkin negatif atau nol).</p><p>Persamaannya berubah rapi menjadi $2y^2 - 9y + 4 = 0$. Faktorkan jadi $(2y - 1)(y - 4) = 0$, sehingga $y_1 = \frac{1}{2}$ dan $y_2 = 4$ (keduanya positif, jadi aman). Kembalikan ke $2^x$: $2^{x_1} = 2^{-1} \Rightarrow x_1 = -1$ dan $2^{x_2} = 2^2 \Rightarrow x_2 = 2$. Jadi, $x_1 + x_2 = -1 + 2 = 1$.</p><p><strong>2. Jalur Taktis UTBK</strong></p><p>Kalau soal cuma menanyakan $x_1 + x_2$, kamu tidak wajib memfaktorkan. Pakai rumus hasil kali akar $y_1 \cdot y_2 = \frac{c}{a}$ (pastikan dulu kedua akar $y$ real dan positif). Karena $y_1 \cdot y_2 = 2^{x_1} \cdot 2^{x_2} = 2^{x_1 + x_2}$, langsung tulis $2^{x_1 + x_2} = \frac{4}{2} = 2^1$, otomatis $x_1 + x_2 = 1$.</p><div class="card-soft"><p>Gunakan rumus $y_1 \cdot y_2 = a^{x_1 + x_2} = \frac{c}{a}$ untuk mencari $x_1 + x_2$ secara instan (syarat: kedua akar $y$ positif).</p></div></div></div><div class="var-panel" id="var-5"><h3>V5. Menghitung Bentuk Akar Bersarang Tak Hingga</h3><p>Tentukan nilai bilangan real positif $x$ yang memenuhi persamaan $x = \sqrt{12 + \sqrt{12 + \sqrt{12 + \dots}}}$.</p><button type="button" class="btn-toggle" data-reveal="rev-var-5"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-5"><p><strong>1. Jalur Konsep Dasar</strong></p><p>Karena akar ini berulang terus tanpa ujung, seluruh bagian di belakang tanda tambah pertama sebenarnya sama persis dengan $x$ itu sendiri. Jadi kita bisa meringkasnya menjadi persamaan sederhana: $x = \sqrt{12 + x}$.</p><p>Kuadratkan kedua ruas untuk membuang akar menjadi $x^2 = 12 + x$, lalu kumpulkan di ruas kiri: $x^2 - x - 12 = 0$. Faktorkan jadi $(x - 4)(x + 3) = 0$, sehingga $x = 4$ atau $x = -3$. Karena hasil akar kuadrat tidak pernah negatif, jawaban yang sah adalah $x = 4$.</p><p><strong>2. Jalur Taktis UTBK</strong></p><p>Pecah angka $12$ menjadi perkalian dua angka berurutan: $12 = 4 \times 3$. Kalau tandanya tambah ($+$), langsung ambil angka yang lebih besar ($4$). Kalau tandanya kurang ($-$), ambil angka yang lebih kecil ($3$).</p><div class="card-soft"><p>Pecah angka di dalam akar jadi perkalian dua bilangan bulat berurutan, lalu pilih faktor terbesar untuk operasi tambah.</p></div></div></div></div>
+<h3>Uji Pemahaman (3 Soal)</h3><div class="card"><h3>Soal 1<span class="soal-meta-badge">P vs Q (A–D)</span></h3><p>Diketahui $x$ memenuhi persamaan $4^{x+1} - 4^x = 192$.</p><p>Berdasarkan informasi di atas, tentukan hubungan yang tepat antara kuantitas $P$ dan $Q$ berikut:</p><div class="pq-grid"><div class="pq-col"><div class="pq-head">$P$</div>$x^{200}$</div><div class="pq-col"><div class="pq-head">$Q$</div>$2^{300}$</div></div><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Kuantitas P lebih besar daripada Q</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Kuantitas P lebih kecil daripada Q</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Kuantitas P sama dengan Q</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: A</strong></p><p>Mulai dengan mencari nilai $x$ lewat pemfaktoran pangkat terkecil: $4^x(4^1 - 1) = 192 \Rightarrow 3 \cdot 4^x = 192$. Bagi kedua ruas dengan $3$, didapat $4^x = 64 = 4^3$, sehingga $x = 3$.</p><p>Masukkan $x = 3$ ke kuantitas $P$ sehingga kita membandingkan $P = 3^{200}$ dan $Q = 2^{300}$. Coret dua nol di belakang pangkat (bagi dengan FPB $= 100$): $P = (3^2)^{100} = 9^{100}$ dan $Q = (2^3)^{100} = 8^{100}$. Karena $9^{100} &gt; 8^{100}$, jelas $P &gt; Q$ (<strong>Opsi A</strong>). Opsi B dan C salah karena membandingkan basis tanpa menyamakan pangkat, sedangkan opsi D salah karena nilai $x$ tunggal dan pasti.</p></div></div><div class="card"><h3>Soal 2<span class="soal-meta-badge">Kecukupan Data</span></h3><p>Diketahui $a$ dan $b$ adalah bilangan bulat positif. Berapakah nilai dari $\sqrt{(a+b) - 2\sqrt{ab}}$?</p><p>Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut.</p><div class="kd-stmt">(1) $a \cdot b = 20$ dan $a + b = 9$</div><div class="kd-stmt">(2) $a - b = 1$ dan $a &gt; b$</div><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: A</strong></p><p>Perhatikan bentuk yang ditanya: $\sqrt{(a+b) - 2\sqrt{ab}}$. Nilainya otomatis ketemu selama kita tahu nilai $(a+b)$ dan $(a \cdot b)$, tanpa perlu tahu mana yang lebih besar antara $a$ atau $b$ (karena hasil akar kuadrat selalu positif).</p><ul><li><strong>Uji Pernyataan (1):</strong> Substitusi $a+b = 9$ dan $ab = 20$ langsung memberi $\sqrt{9 - 2\sqrt{20}} = \sqrt{(5+4) - 2\sqrt{5 \cdot 4}} = \sqrt{5} - \sqrt{4} = \sqrt{5} - 2$. Hasilnya tunggal dan pasti, jadi <strong>(1) SAJA cukup</strong>.</li><li><strong>Uji Pernyataan (2):</strong> Pasangan bulat positif dengan $a - b = 1$ ada banyak sekali. Jika $(a, b) = (2, 1)$, hasilnya $\sqrt{2} - 1$; jika $(a, b) = (5, 4)$, hasilnya $\sqrt{5} - 2$. Karena hasilnya berubah-ubah, <strong>(2) SAJA tidak cukup</strong>.</li></ul><p>Jadi, jawaban yang tepat adalah <strong>A</strong>.</p></div></div><div class="card"><h3>Soal 3<span class="soal-meta-badge">Isian Singkat</span></h3><p>Diketahui $k = \sqrt{6 + \sqrt{6 + \sqrt{6 + \dots}}}$. Jika $x_1$ dan $x_2$ adalah akar-akar persamaan eksponen $k^{2x} - 10 \cdot k^x + 9 = 0$, tentukan nilai dari $x_1 + x_2$.</p><div class="short-answer-box"><div class="short-answer-label">Jawaban Isian Singkat</div><input type="text" class="short-answer-input" placeholder="Tulis jawaban angka/kata singkat sesuai soal." aria-label="Jawaban isian singkat soal 3" /></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: 2</strong></p><p>Selesaikan dulu akar tak hingganya: pecah $6 = 3 \times 2$. Karena tandanya tambah ($+$), ambil faktor yang lebih besar sehingga $k = 3$.</p><p>Masukkan $k = 3$ ke persamaan eksponen menjadi $3^{2x} - 10 \cdot 3^x + 9 = 0$. Misalkan $y = 3^x$ ($y &gt; 0$), sehingga $y^2 - 10y + 9 = 0$. Jika difaktorkan menjadi $(y - 9)(y - 1) = 0$, kedua akarnya positif ($y_1 = 9$ dan $y_2 = 1$). Pakai trik hasil kali akar: $y_1 \cdot y_2 = 3^{x_1 + x_2} = \frac{9}{1} = 3^2$, sehingga langsung didapat $x_1 + x_2 = 2$.</p></div></div>
+    </div>
+    <div class="footer">content/pk/pk-01-02.json &middot; 2026-12-28 09:59 WIB</div>
+  </main>
+  
+<script>
+  (function () {
+    const scales = [0.88, 0.94, 1, 1.1, 1.2, 1.3];
+    let idx = 2;
+    const root = document.documentElement;
+    function applyScale() {
+      root.style.setProperty('--font-scale', String(scales[idx]));
+    }
+    const btnDec = document.getElementById('font-dec');
+    const btnReset = document.getElementById('font-reset');
+    const btnInc = document.getElementById('font-inc');
+    if (btnDec) btnDec.addEventListener('click', () => { if (idx > 0) { idx--; applyScale(); } });
+    if (btnReset) btnReset.addEventListener('click', () => { idx = 2; applyScale(); });
+    if (btnInc) btnInc.addEventListener('click', () => { if (idx < scales.length - 1) { idx++; applyScale(); } });
+
+    function updateScrollHints() {
+      document.querySelectorAll('.table-wrap').forEach((wrap) => {
+        const hint = wrap.previousElementSibling;
+        if (hint && hint.classList.contains('scroll-hint')) {
+          hint.classList.toggle('show', wrap.scrollWidth > wrap.clientWidth + 4);
+        }
+      });
+    }
+    window.addEventListener('resize', updateScrollHints);
+    setTimeout(updateScrollHints, 120);
+
+    // Tab variasi 1 deret
+    const pills = document.querySelectorAll('.var-pill[data-target]');
+    const panels = document.querySelectorAll('.var-panel');
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const target = pill.getAttribute('data-target');
+        pills.forEach((p) => p.classList.toggle('active', p === pill));
+        panels.forEach((pn) => pn.classList.toggle('active', pn.id === target));
+        setTimeout(updateScrollHints, 50);
+      });
+    });
+
+    function highlightTcGroup(groupId, pickedIdx) {
+      const box = document.getElementById(groupId);
+      if (!box) return;
+      const ans = parseInt(box.getAttribute('data-ans'), 10);
+      box.querySelectorAll('.tc-opt').forEach((opt) => {
+        const oi = parseInt(opt.getAttribute('data-oi'), 10);
+        opt.classList.remove('benar', 'salah');
+        if (oi === ans) opt.classList.add('benar');
+        else if (pickedIdx !== null && oi === pickedIdx) opt.classList.add('salah');
+      });
+    }
+
+    function setRevealState(btn, open) {
+      const revId = btn.getAttribute('data-reveal');
+      const box = document.getElementById(revId);
+      if (!box) return;
+      box.classList.toggle('open', open);
+      const labelClosed = btn.getAttribute('data-label-closed') || 'Lihat Jawaban & Bedah Pola';
+      const labelOpen = btn.getAttribute('data-label-open') || 'Sembunyikan Pembahasan';
+      btn.textContent = open ? labelOpen : labelClosed;
+      const tcId = btn.getAttribute('data-tc');
+      if (tcId && open) highlightTcGroup(tcId, null);
+      const card = btn.closest('.card');
+      if (card) {
+        card.querySelectorAll('.bs-ans').forEach((el) => el.classList.toggle('open', open));
+      }
+      if (open) setTimeout(updateScrollHints, 50);
+    }
+
+    document.querySelectorAll('.tc-opt[data-group]').forEach((opt) => {
+      opt.addEventListener('click', () => {
+        const gid = opt.getAttribute('data-group');
+        const oi = parseInt(opt.getAttribute('data-oi'), 10);
+        highlightTcGroup(gid, oi);
+        const btn = document.querySelector('.btn-toggle[data-tc="' + gid + '"]');
+        if (btn) setRevealState(btn, true);
+      });
+    });
+
+    document.querySelectorAll('.btn-toggle[data-reveal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const box = document.getElementById(btn.getAttribute('data-reveal'));
+        if (!box) return;
+        setRevealState(btn, !box.classList.contains('open'));
+      });
+    });
+
+    let activeFocus = 'ALL';
+    let activeSubtes = 'ALL';
+    function applyIndexFilters() {
+      document.querySelectorAll('.index-link[data-subtes]').forEach((link) => {
+        const sub = link.getAttribute('data-subtes') || '';
+        const role = link.getAttribute('data-role') || '';
+        const ready = link.getAttribute('data-ready') === '1';
+        const matchSub = (activeSubtes === 'ALL' || sub === activeSubtes);
+        let matchFocus = true;
+        if (activeFocus === 'READY') matchFocus = ready;
+        else if (activeFocus === 'TODO') matchFocus = !ready;
+        else if (activeFocus === 'KLASTER') matchFocus = (role === 'patokan_klaster');
+        else if (activeFocus === 'UNIK') matchFocus = (role === 'unik_manual');
+        link.style.display = (matchSub && matchFocus) ? 'block' : 'none';
+      });
+    }
+
+    document.querySelectorAll('.filter-chip[data-focus]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        activeFocus = chip.getAttribute('data-focus') || 'ALL';
+        document.querySelectorAll('.filter-chip[data-focus]').forEach((c) => c.classList.toggle('active', c === chip));
+        applyIndexFilters();
+      });
+    });
+
+    document.querySelectorAll('.filter-chip[data-subtes]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        activeSubtes = chip.getAttribute('data-subtes') || 'ALL';
+        document.querySelectorAll('.filter-chip[data-subtes]').forEach((c) => c.classList.toggle('active', c === chip));
+        applyIndexFilters();
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Literasi Teks Saintek dan Kesehatan (Eksplanasi &amp; Riset) — Preview UTBK</title>
+  <style>
+  :root {
+    --font-scale: 1;
+    --bg: #0B1120;
+    --surface: #111827;
+    --surface-2: #0F172A;
+    --surface-3: #162033;
+    --border: #1E293B;
+    --border-strong: #334155;
+    --text: #E2E8F0;
+    --text-muted: #94A3B8;
+    --text-strong: #F8FAFC;
+    --accent: #38BDF8;
+    --accent-soft: #7DD3FC;
+    --ok: #22C55E;
+    --ok-soft: rgba(20, 83, 45, 0.34);
+    --ok-text: #4ADE80;
+    --err: #EF4444;
+    --err-soft: rgba(127, 29, 29, 0.3);
+    --err-text: #FCA5A5;
+    --warn-text: #FCD34D;
+    --warn-soft: rgba(245, 158, 11, 0.14);
+  }
+  * { box-sizing: border-box; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body {
+    margin: 0;
+    padding: 10px 8px 48px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.58;
+  }
+  .container {
+    width: 100%;
+    max-width: 460px;
+    min-width: 0;
+    margin: 0 auto;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    position: sticky;
+    top: 0;
+    z-index: 25;
+    background: rgba(11, 17, 32, 0.96);
+    backdrop-filter: blur(8px);
+    padding: 7px 2px;
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .font-ctrl {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 2px 4px;
+  }
+  .font-ctrl button {
+    background: transparent;
+    border: none;
+    color: var(--text-strong);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    min-width: 30px;
+  }
+  .font-ctrl button:hover { background: #1E293B; }
+  .font-ctrl button#font-reset {
+    color: var(--accent-soft);
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-radius: 0;
+  }
+  #content-root {
+    font-size: calc(15px * var(--font-scale));
+    line-height: 1.58;
+    min-width: 0;
+  }
+  #content-root, .card, .card-soft, .rule-card, .diff-card, .tc-box,
+  .xray-box, .bs-card, .drawer-card, .drawer-item, .opsi-item,
+  p, li, h1, h2, h3, td, th, blockquote {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    min-width: 0;
+  }
+  #content-root h1 {
+    margin: 0 0 6px;
+    font-size: 1.28em;
+    line-height: 1.3;
+    color: var(--text-strong);
+  }
+  #content-root h2 {
+    margin: 0 0 8px;
+    font-size: 1.02em;
+    line-height: 1.35;
+    color: var(--accent-soft);
+  }
+  #content-root h3 {
+    margin: 10px 0 6px;
+    font-size: 0.96em;
+    line-height: 1.38;
+    color: var(--text-strong);
+  }
+  #content-root p { margin: 0 0 8px; font-size: 1em; }
+  #content-root p:last-child { margin-bottom: 0; }
+  #content-root ul, #content-root ol { margin: 6px 0 10px 18px; padding: 0; font-size: 1em; }
+  #content-root li { margin-bottom: 5px; }
+  blockquote {
+    margin: 8px 0;
+    padding: 9px 11px;
+    background: var(--surface-2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    color: var(--text-strong);
+    font-size: 0.95em;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    color: var(--accent-soft);
+    font-size: 0.72em;
+    font-weight: 700;
+  }
+  .badge-freq {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--warn-soft);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: var(--warn-text);
+    font-size: 0.72em;
+    font-weight: 600;
+  }
+  .badge-pola {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.42);
+    color: #BAE6FD;
+    font-size: 0.71em;
+    font-weight: 700;
+  }
+  .badge-en {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(167, 139, 250, 0.16);
+    border: 1px solid rgba(167, 139, 250, 0.42);
+    color: #DDD6FE;
+    font-size: 0.71em;
+    font-weight: 700;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px;
+    margin-bottom: 12px;
+  }
+  .card-soft {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 10px 12px;
+    margin-top: 10px;
+  }
+  .card-intro {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    font-size: 0.94em;
+  }
+  .card-warn {
+    background: rgba(127, 29, 29, 0.25);
+    border: 1px solid rgba(239, 68, 68, 0.55);
+    border-radius: 10px;
+    padding: 10px 12px;
+    color: var(--err-text);
+    font-size: 0.88em;
+    margin: 8px 0;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.86em;
+    background: #1E293B;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #FDE68A;
+  }
+  pre {
+    background: #020617;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    font-size: 0.8em;
+    line-height: 1.48;
+  }
+  .svg-wrap {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px;
+    margin: 10px 0;
+    overflow: hidden;
+    text-align: center;
+  }
+  .svg-wrap svg {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+  .cell-sub {
+    color: var(--text-muted);
+    font-size: 0.88em;
+    line-height: 1.48;
+  }
+  .cell-simbol {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.82em;
+    color: var(--accent-soft);
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  /* Stacked Rule Card (pengganti tabel 3 kolom sempit di HP 360px) */
+  .rule-list { display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }
+  .rule-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 11px;
+    padding: 10px 11px;
+  }
+  .rule-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+  .rule-title { font-weight: 700; color: var(--text-strong); font-size: 0.94em; }
+  .rule-example {
+    font-size: 0.88em;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 9px;
+    margin-bottom: 7px;
+  }
+  .rule-pair { display: flex; flex-direction: column; gap: 6px; }
+  .rule-ok, .rule-err {
+    border-radius: 8px;
+    padding: 7px 9px;
+    font-size: 0.87em;
+    line-height: 1.45;
+  }
+  .rule-ok {
+    background: rgba(20, 83, 45, 0.22);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    border-left: 3px solid var(--ok);
+  }
+  .rule-err {
+    background: rgba(127, 29, 29, 0.22);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    border-left: 3px solid var(--err);
+  }
+  .rule-tag {
+    display: block;
+    font-size: 0.78em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 2px;
+  }
+  .rule-ok .rule-tag { color: var(--ok-text); }
+  .rule-err .rule-tag { color: var(--err-text); }
+  /* Stacked Diff Card (T1B Salah -> Benar) */
+  .diff-list { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+  .diff-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-size: 0.89em;
+  }
+  .diff-label { font-size: 0.76em; font-weight: 700; color: var(--accent-soft); margin-bottom: 5px; }
+  .diff-bad {
+    background: var(--err-soft);
+    border-left: 3px solid var(--err);
+    padding: 6px 8px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+    color: #FEE2E2;
+  }
+  .diff-good {
+    background: var(--ok-soft);
+    border-left: 3px solid var(--ok);
+    padding: 6px 8px;
+    border-radius: 6px;
+    color: #DCFCE7;
+  }
+  .diff-note {
+    margin-top: 5px;
+    font-size: 0.84em;
+    color: var(--text-muted);
+  }
+  /* Safe-Scroll Trace Table (khusus T2B / tabel data) */
+  .scroll-hint {
+    display: none;
+    font-size: 0.74em;
+    color: var(--accent-soft);
+    margin: 2px 0 4px;
+    text-align: right;
+  }
+  .scroll-hint.show { display: block; }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    -webkit-overflow-scrolling: touch;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84em;
+    line-height: 1.42;
+  }
+  th, td {
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    padding: 7px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th:last-child, td:last-child { border-right: none; }
+  tr:last-child td { border-bottom: none; }
+  th {
+    background: #1E293B;
+    color: var(--text-strong);
+    font-weight: 700;
+  }
+  .trace-table-wrap table { min-width: 340px; width: max-content; }
+  .trace-table-wrap th:first-child,
+  .trace-table-wrap td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: #172033;
+    font-weight: 700;
+    color: var(--accent-soft);
+    box-shadow: 2px 0 4px rgba(0, 0, 0, 0.35);
+  }
+  /* Navigasi variasi 1 deret progresif */
+  .var-nav { margin: 8px 0 12px; }
+  .var-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .var-pill {
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.8em;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    min-width: 38px;
+    text-align: center;
+  }
+  .var-pill.active {
+    background: #0284C7;
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+  .var-panel { display: none; }
+  .var-panel.active { display: block; }
+  .legacy-note {
+    font-size: 0.75em;
+    color: var(--warn-text);
+    margin: 0 0 8px;
+    background: var(--warn-soft);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 8px;
+    padding: 5px 8px;
+  }
+  /* Tebak Cepat eksplisit & interaktif */
+  .tc-box {
+    background: var(--surface-3);
+    border: 1px solid var(--border-strong);
+    border-radius: 11px;
+    padding: 10px;
+    margin: 10px 0 6px;
+  }
+  .tc-tag {
+    display: inline-block;
+    font-size: 0.7em;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent-soft);
+    margin-bottom: 4px;
+  }
+  .tc-question {
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: 0.94em;
+    margin-bottom: 8px;
+  }
+  .tc-explain {
+    background: var(--surface-2);
+    border-left: 3px solid var(--ok);
+    border-radius: 0 8px 8px 0;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    font-size: 0.89em;
+  }
+  .opsi-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.92em;
+    font-family: inherit;
+    line-height: 1.46;
+  }
+  button.opsi-item { cursor: pointer; }
+  button.opsi-item:hover { border-color: var(--accent); }
+  .opsi-item:last-child { margin-bottom: 0; }
+  .opsi-item.benar {
+    border-color: var(--ok);
+    background: var(--ok-soft);
+    color: var(--text-strong);
+  }
+  .opsi-item.salah {
+    border-color: var(--err);
+    background: var(--err-soft);
+    color: #FEE2E2;
+  }
+  .opsi-label {
+    font-weight: 800;
+    color: var(--accent);
+    min-width: 20px;
+    flex-shrink: 0;
+  }
+  .opsi-item.benar .opsi-label { color: var(--ok-text); }
+  .opsi-item.salah .opsi-label { color: var(--err-text); }
+  .opsi-text { flex: 1; min-width: 0; }
+  /* X-Ray Bukti (T4) */
+  .xray-box {
+    background: rgba(2, 132, 199, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-left: 3px solid var(--accent);
+    border-radius: 9px;
+    padding: 9px 10px;
+    margin: 8px 0 10px;
+    font-size: 0.89em;
+  }
+  .xray-tag {
+    display: inline-block;
+    font-size: 0.72em;
+    font-weight: 800;
+    color: var(--accent-soft);
+    background: #0F172A;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 1px 7px;
+    margin-bottom: 5px;
+  }
+  .xray-quote {
+    color: var(--text-strong);
+    font-style: italic;
+    margin-bottom: 5px;
+  }
+  .xray-para { color: #BBF7D0; font-size: 0.94em; }
+  /* Drawer Wacana inline (T4) */
+  details.passage-drawer {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    margin: 6px 0 10px;
+    overflow: hidden;
+  }
+  details.passage-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 8px 10px;
+    font-size: 0.84em;
+    font-weight: 700;
+    color: var(--accent-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  details.passage-drawer > summary::-webkit-details-marker { display: none; }
+  details.passage-drawer > summary::after { content: "Buka ▾"; font-size: 0.85em; color: var(--text-muted); }
+  details.passage-drawer[open] > summary::after { content: "Tutup ▴"; }
+  .passage-box {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 10px 12px;
+    max-height: 300px;
+    overflow-y: auto;
+    font-size: 0.9em;
+    line-height: 1.62;
+    -webkit-overflow-scrolling: touch;
+  }
+  .passage-hint {
+    font-size: 0.74em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  /* Format Zona 3: P vs Q, KD, Pernyataan 1-2-3-4, Benar-Salah, Isian Singkat */
+  .pq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 8px 0 10px;
+  }
+  .pq-col {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 8px 10px;
+    text-align: center;
+    min-width: 0;
+  }
+  .pq-head {
+    font-weight: 800;
+    color: var(--accent-soft);
+    font-size: 0.82em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+  .kd-stmt {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-left: 3px solid #A78BFA;
+    border-radius: 8px;
+    padding: 7px 10px;
+    margin: 6px 0;
+    font-size: 0.92em;
+  }
+  .bs-list { display: flex; flex-direction: column; gap: 7px; margin: 8px 0 10px; }
+  .bs-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-size: 0.9em;
+  }
+  .bs-no { font-size: 0.75em; font-weight: 800; color: var(--accent-soft); margin-bottom: 3px; }
+  .bs-ans {
+    display: none;
+    margin-top: 6px;
+    padding-top: 5px;
+    border-top: 1px dashed var(--border-strong);
+    font-size: 0.85em;
+  }
+  .bs-ans.open { display: block; }
+  .bs-pill-true, .bs-pill-false {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.8em;
+    margin-right: 6px;
+  }
+  .bs-pill-true { background: var(--ok-soft); border: 1px solid var(--ok); color: var(--ok-text); }
+  .bs-pill-false { background: var(--err-soft); border: 1px solid var(--err); color: var(--err-text); }
+  .short-answer-box {
+    background: var(--surface-2);
+    border: 1px dashed var(--border-strong);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 8px 0 6px;
+  }
+  .short-answer-label {
+    font-size: 0.75em;
+    font-weight: 700;
+    color: var(--accent-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 5px;
+  }
+  .short-answer-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    color: var(--text-strong);
+    padding: 9px 10px;
+    font-size: 0.94em;
+    font-family: inherit;
+  }
+  .short-answer-input:focus { outline: none; border-color: var(--accent); }
+  .soal-meta-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    color: var(--accent-soft);
+    font-size: 0.7em;
+    font-weight: 700;
+    vertical-align: middle;
+  }
+  .btn-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 8px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: #1E293B;
+    color: var(--accent-soft);
+    font-size: 0.88em;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-toggle:hover { border-color: var(--accent); }
+  .reveal-box {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-strong);
+  }
+  .reveal-box.open { display: block; }
+  /* Laci referensi detail_materi_lengkap (TABEL_LACI) */
+  details.drawer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  details.drawer-card > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 12px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.94em;
+    color: var(--accent-soft);
+  }
+  details.drawer-card > summary::-webkit-details-marker { display: none; }
+  details.drawer-card > summary::after {
+    content: "▸";
+    color: var(--accent);
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+  }
+  details.drawer-card[open] > summary::after { transform: rotate(90deg); }
+  .drawer-body { padding: 0 11px 11px; border-top: 1px solid var(--border); }
+  details.drawer-group {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    margin-top: 8px;
+    overflow: hidden;
+  }
+  details.drawer-group > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 9px 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.88em;
+    color: var(--text-strong);
+  }
+  details.drawer-group > summary::-webkit-details-marker { display: none; }
+  details.drawer-group > summary::after { content: "+"; color: var(--accent-soft); font-weight: 700; }
+  details.drawer-group[open] > summary::after { content: "−"; }
+  .drawer-group-body { padding: 0 10px 10px; border-top: 1px solid var(--border); }
+  .drawer-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 10px;
+    margin-top: 7px;
+    font-size: 0.86em;
+    line-height: 1.46;
+  }
+  .drawer-item-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; }
+  .drawer-field { margin-top: 4px; color: var(--text); }
+  .drawer-field-label {
+    font-size: 0.78em;
+    font-weight: 700;
+    color: var(--text-muted);
+    display: block;
+  }
+  .drawer-field-trap .drawer-field-label { color: var(--err-text); }
+  /* Step timeline (T3 / T2A) */
+  .step-block {
+    border-left: 2px solid var(--accent);
+    padding-left: 10px;
+    margin: 8px 0;
+  }
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+  .katex { font-size: 1em; }
+  /* Index page */
+  .index-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 13px;
+    margin-bottom: 8px;
+  }
+  .index-link:hover { border-color: var(--accent); }
+  .index-link.is-todo { opacity: 0.78; }
+  .index-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; align-items: center; }
+  .index-pill {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 0.7em;
+    font-weight: 700;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--accent-soft);
+  }
+  .index-pill.ready { background: var(--ok-soft); border-color: var(--ok); color: var(--ok-text); }
+  .index-pill.todo { background: var(--surface-2); border-color: var(--border-strong); color: var(--text-muted); }
+  .index-pill.unik { background: rgba(167, 139, 250, 0.16); border-color: rgba(167, 139, 250, 0.42); color: #DDD6FE; }
+  .index-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; font-size: 0.95em; }
+  .index-meta { font-size: 0.77em; color: var(--text-muted); }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+  .filter-chip {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.76em;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-chip.active { background: #0284C7; border-color: var(--accent); color: #fff; }
+  .footer { margin-top: 20px; text-align: center; font-size: 11px; color: #64748B; }
+  @media (max-width: 390px) {
+    body { padding: 8px 6px 40px; }
+    .card { padding: 12px; }
+  }
+</style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+
+</head>
+<body>
+  <main class="container">
+    <div class="topbar">
+      <a href="index.html">&larr; Daftar</a>
+      <div class="font-ctrl" aria-label="Ukuran teks"><button type="button" id="font-dec" aria-label="Perkecil teks">A-</button><button type="button" id="font-reset" aria-label="Reset ukuran teks">A</button><button type="button" id="font-inc" aria-label="Perbesar teks">A+</button></div>
+    </div>
+    <div id="content-root">
+      <div class="card"><div class="meta-row"><span class="badge">Subtes 5: Literasi dalam Bahasa Indonesia (LBI)</span><span class="badge">INTI</span><span class="badge-freq">&#128293; Sangat Tinggi</span></div><h1>Literasi Teks Saintek dan Kesehatan (Eksplanasi &amp; Riset)</h1><div class="cell-sub">Bab 3: Literasi Teks Sastra dan Literasi Ilmu Pengetahuan</div></div>
+<div class="card"><h2>Pemantik Cepat</h2><p>Sebuah teks riset menyebut terapi virus bakteriofag menghasilkan 85% tingkat kelangsungan hidup mencit pada uji infeksi paru. Apakah kesimpulan &#x27;terapi fag pasti ampuh menggantikan antibiotik untuk semua infeksi akut manusia&#x27; bisa dibenarkan?</p><div style="margin-top:8px;"><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item" ><div class="opsi-text">Pasti benar karena angka keberhasilannya jauh melampaui antibiotik</div></div><div class="opsi-item benar" ><div class="opsi-text">Salah, karena baru diuji pada hewan dan kurang praktis untuk infeksi akut</div></div><p>Banyak peserta UTBK terjebak menyamaratakan hasil uji hewan ke manusia. Padahal, teks tegas membatasi riset ini pada tahap uji hewan (praklinis) dan menyebut terapi fag kurang praktis untuk infeksi akut.</p></div></div></div>
+<div class="card"><h2>Ringkasan Konsep</h2><ul><li><strong>Fokus Utama LBI Saintek:</strong> Menguji ketelitianmu membaca alur sebab-akibat proses ilmiah, cara kerja eksperimen, dan batas validitas hasil riset.</li><li><strong>Tiga Lapisan Teks Riset:</strong></li></ul><ol><li><strong>Mekanisme Kerja:</strong> Bagaimana suatu zat atau teknologi bekerja dari awal sampai akhir (pemicu $\rightarrow$ proses $\rightarrow$ hasil).</li><li><strong>Desain Eksperimen:</strong> Apa yang diuji (variabel bebas), apa yang diukur (variabel terikat), dan siapa pembandingnya (kelompok kontrol).</li><li><strong>Batas Temuan:</strong> Sejauh mana hasil riset berlaku (jenis sampel, tahap uji, dan kendala di lapangan).</li></ol><ul><li><strong>Aturan Emas:</strong> Jawaban yang benar selalu berupa parafrasa presisi dari isi teks, bukan tebakan atau pelebaran klaim tanpa bukti.</li></ul></div>
+<details class="drawer-card"><summary>Panduan Membedah Pola Teks Saintek dan Validitas Riset</summary><div class="drawer-body"><div class="cell-sub" style="margin-top:8px;">3 kelompok &middot; 11 entri — buka bila perlu. Kenali penanda proses ilmiah, variabel eksperimen, dan batas klaim agar tidak terjebak soal literasi sains.</div><details class="drawer-group"><summary>Penanda Proses &amp; Alur Sebab-Akibat</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Melacak urutan kejadian, peran zat pemicu, dan syarat terjadinya sebuah reaksi ilmiah.</div><div class="drawer-item"><div class="drawer-item-title">Alur Sebab-Akibat Beruntun ($A \rightarrow B \rightarrow C$)</div><div class="drawer-field"><span class="drawer-field-label">Pola &amp; Penanda Teks</span>Menunjukkan tahapan berurutan saat satu kejadian memicu kejadian berikutnya hingga muncul dampak akhir.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Kalimat di Wacana</span>Paparan sinar UV <strong>merusak DNA sel kulit</strong>, yang <strong>memicu mutasi gen</strong>, sehingga <strong>meningkatkan risiko kanker kulit</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Trik Analisis &amp; Jebakan Soal</span>Opsi pengecoh sering membalik urutan kejadian atau melompati tahap tengah seolah $A$ langsung menciptakan $C$.</div></div><div class="drawer-item"><div class="drawer-item-title">Peran Pemicu &amp; Penghambat Proses</div><div class="drawer-field"><span class="drawer-field-label">Pola &amp; Penanda Teks</span>Menandai zat, mikroorganisme, atau komponen alat yang mempercepat, menghambat, atau menggerakkan proses.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Kalimat di Wacana</span>Enzim amilase <strong>berperan memecah</strong> pati menjadi maltosa, sedangkan inhibitor <strong>menghambat laju</strong> reaksi tersebut.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Trik Analisis &amp; Jebakan Soal</span>Waspadai opsi salah yang menukar fungsi penghambat (inhibitor) menjadi pemicu (aktivator) atau sebaliknya.</div></div><div class="drawer-item"><div class="drawer-item-title">Syarat Mutlak Terjadinya Proses</div><div class="drawer-field"><span class="drawer-field-label">Pola &amp; Penanda Teks</span>Menunjukkan kondisi lingkungan atau batas ukuran tertentu yang wajib terpenuhi agar mekanisme berjalan.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Kalimat di Wacana</span>Reaksi fusi nuklir <strong>hanya terjadi apabila</strong> suhu plasma mencapai <strong>lebih dari $100$ juta derajat Celsius</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Trik Analisis &amp; Jebakan Soal</span>Jebakan UTBK kerap menghapus syarat khusus ini sehingga proses diklaim bisa terjadi dalam kondisi biasa.</div></div></div></details><details class="drawer-group"><summary>Pola Desain Eksperimen &amp; Variabel Riset</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Membedakan perlakuan peneliti, hasil pengukuran, dan kelompok pembanding dalam teks laporan uji.</div><div class="drawer-item"><div class="drawer-item-title">Variabel Bebas (Perlakuan yang Diuji)</div><div class="drawer-field"><span class="drawer-field-label">Pola &amp; Penanda Teks</span>Faktor yang sengaja diatur, diberikan, atau diubah peneliti untuk melihat seberapa besar pengaruhnya.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Kalimat di Wacana</span>Kelompok tikus uji <strong>diberi ekstrak daun kelor</strong> dosis $200\text{ mg/kg}$ berat badan selama empat minggu.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Trik Analisis &amp; Jebakan Soal</span>Jangan tertukar dengan variabel terikat; variabel bebas adalah perlakuan yang diberikan sebelum hasil diukur.</div></div><div class="drawer-item"><div class="drawer-item-title">Variabel Terikat (Hasil yang Diukur)</div><div class="drawer-field"><span class="drawer-field-label">Pola &amp; Penanda Teks</span>Indikator biologis, fisik, atau teknis yang diamati dan diukur perubahannya setelah diberi perlakuan.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Kalimat di Wacana</span>Setelah empat minggu, peneliti <strong>mengukur penurunan kadar gula darah</strong> dan <strong>peningkatan sensitivitas insulin</strong> subjek.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Trik Analisis &amp; Jebakan Soal</span>Opsi salah sering menyebut variabel terikat sebagai penyebab perubahan, padahal ia adalah dampak yang diukur.</div></div><div class="drawer-item"><div class="drawer-item-title">Kelompok Kontrol vs Kelompok Perlakuan</div><div class="drawer-field"><span class="drawer-field-label">Pola &amp; Penanda Teks</span>Memisahkan kelompok pembanding tanpa obat aktif (plasebo) dari kelompok yang menerima terapi eksperimen.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Kalimat di Wacana</span>Kelompok perlakuan menerima vaksin kandidat, <strong>sementara kelompok kontrol hanya diberi cairan salin</strong> tanpa zat aktif.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Trik Analisis &amp; Jebakan Soal</span>Angka pada kelompok kontrol menjadi patokan dasar; selalu bandingkan selisih hasil antarkelompok.</div></div><div class="drawer-item"><div class="drawer-item-title">Perbandingan Data &amp; Hasil Bermakna</div><div class="drawer-field"><span class="drawer-field-label">Pola &amp; Penanda Teks</span>Menunjukkan perbedaan hasil antarperlakuan yang terbukti nyata versus perbedaan yang kebetulan belaka.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Kalimat di Wacana</span>Baterai litium-sulfur <strong>mencatat kenaikan kapasitas sebesar $35\%$</strong> dibandingkan baterai biasa secara bermakna.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Trik Analisis &amp; Jebakan Soal</span>Jika teks menyebut perbedaan hasil tidak bermakna secara statistik, klaim bahwa perlakuan terbukti efektif adalah salah.</div></div></div></details><details class="drawer-group"><summary>Batas Validitas Riset &amp; Cek Fakta Klaim</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Mendeteksi batas generalisasi temuan, beda hubungan dengan sebab-akibat, serta syarat pemakaian di masyarakat.</div><div class="drawer-item"><div class="drawer-item-title">Korelasi (Keterkaitan) vs Kausalitas (Penyebab Langsung)</div><div class="drawer-field"><span class="drawer-field-label">Pola &amp; Penanda Teks</span>Menunjukkan dua kejadian muncul bersamaan tanpa membuktikan bahwa yang satu pasti menyebabkan yang lain.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Kalimat di Wacana</span>Kebiasaan minum kopi tanpa gula <strong>berkorelasi dengan</strong> rendahnya risiko diabetes tipe 2 pada orang dewasa.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Trik Analisis &amp; Jebakan Soal</span>Pengecoh sering mengubah kata <em>berkorelasi</em> menjadi <em>menyebabkan secara langsung</em>; ini pelebaran makna yang salah.</div></div><div class="drawer-item"><div class="drawer-item-title">Batas Sampel &amp; Tahap Pengujian</div><div class="drawer-field"><span class="drawer-field-label">Pola &amp; Penanda Teks</span>Menandai ruang lingkup riset (uji cawan laboratorium, hewan coba, atau sampel kecil) yang membatasi kesimpulan.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Kalimat di Wacana</span>Uji keampuhan senyawa ini <strong>baru dilakukan pada kultur sel (<em>in vitro</em>)</strong> dengan jumlah sampel terbatas.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Trik Analisis &amp; Jebakan Soal</span>Hasil uji laboratorium atau hewan coba belum boleh diklaim pasti ampuh dan aman untuk manusia.</div></div><div class="drawer-item"><div class="drawer-item-title">Kata Peluang &amp; Kehati-hatian Peneliti</div><div class="drawer-field"><span class="drawer-field-label">Pola &amp; Penanda Teks</span>Kata seperti <em>berpotensi</em> atau <em>diduga</em> yang menunjukkan peluang sementara dan perlunya riset lanjutan.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Kalimat di Wacana</span>Terapi gen ini <strong>berpotensi menekan</strong> pertumbuhan tumor, <strong>namun masih memerlukan uji klinis tahap lanjutan</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Trik Analisis &amp; Jebakan Soal</span>Opsi benar mempertahankan nada hati-hati (<em>berpotensi</em>), sedangkan pengecoh mengubahnya menjadi kepastian mutlak (<em>pasti sembuh</em>).</div></div><div class="drawer-item"><div class="drawer-item-title">Syarat Penerapan di Lapangan</div><div class="drawer-field"><span class="drawer-field-label">Pola &amp; Penanda Teks</span>Menunjukkan kendala teknis, biaya, atau fasilitas yang harus dibereskan sebelum teknologi dipakai masyarakat.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Kalimat di Wacana</span>Penyulingan air laut bertenaga surya ini <strong>siap dipakai warga pesisir asalkan</strong> biaya filter membrannya ditekan.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Trik Analisis &amp; Jebakan Soal</span>Cek syarat penerapannya; teknologi yang berhasil di laboratorium belum tentu langsung siap dipakai massal.</div></div></div></details></div></details>
+<div class="card"><h2>Yang Sering Bikin Terkecoh</h2><ul><li><strong>Menyamaratakan hasil uji awal ke manusia:</strong> Menganggap temuan di cawan laboratorium (<em>in vitro</em>) atau hewan coba sudah pasti ampuh dan aman bagi masyarakat luas.</li><li><strong>Menukar peran kelompok uji atau menghapus syarat:</strong> Tertukar antara kelompok kontrol (tanpa obat aktif) dan kelompok perlakuan, atau menghilangkan syarat penting seperti <em>hanya dipakai jika antibiotik gagal</em>.</li></ul></div>
+<div class="card"><h2>Wacana Utama</h2><div class="passage-hint">Geser di dalam kotak untuk membaca. Di Variasi &amp; Soal juga tersedia tombol buka wacana.</div><div class="passage-box"><p>Meningkatnya kasus bakteri kebal antibiotik di seluruh dunia mendorong para ilmuwan mengembangkan terapi bakteriofag. Bakteriofag—atau disingkat fag—adalah virus khusus yang hanya menyerang dan menginfeksi bakteri. Berbeda dengan antibiotik spektrum luas yang ikut memusnahkan bakteri baik di usus, fag bekerja sangat presisi melalui proses litik. Mula-mula, fag menempel pada reseptor khusus di dinding sel bakteri jahat menggunakan serat ekornya. Setelah itu, fag menyuntikkan materi genetiknya ke dalam sel bakteri, lalu membajak ribosom inang untuk mencetak ratusan virus baru hingga sel bakteri pecah (lisis) dalam hitungan menit.</p><p>Untuk menguji keampuhan terapi ini melawan infeksi paru akibat bakteri <em>Pseudomonas aeruginosa</em> yang kebal karbapenem, tim peneliti menggelar uji praklinis pada 60 ekor mencit. Seluruh mencit dibagi rata ke dalam tiga kelompok perlakuan. Kelompok kontrol negatif hanya diberi cairan salin steril, kelompok pembanding menerima antibiotik meropenem dosis standar, sedangkan kelompok perlakuan menghirup semprotan kabut (aerosol) berisi campuran tiga jenis fag selama lima hari. Pada hari ketujuh, tingkat kelangsungan hidup kelompok terapi fag mencapai 85%, jauh melampaui kelompok meropenem (30%) dan kelompok kontrol negatif (10%). Selain itu, jumlah bakteri di paru-paru kelompok terapi fag turun drastis hingga empat logaritma.</p><p>Meskipun menjanjikan sebagai alternatif pengobatan infeksi kronis di rumah sakit, penerapan terapi fag secara luas masih terganjal kendala teknis. Sifat fag yang hanya menyerang satu jenis bakteri tertentu memaksa dokter mengenali galur bakteri pasien secara akurat sebelum memberi terapi. Akibatnya, terapi ini kurang praktis untuk menangani infeksi akut yang butuh tindakan darurat segera. Di samping itu, riset ini baru memakai hewan coba dalam kondisi terkendali dan belum menguji reaksi sistem imun manusia yang berpotensi menetralkan fag jika diberikan berulang kali.</p><p>Sementara itu, sebagian produsen suplemen mulai mengklaim bahwa kapsul fag komersial dapat mencegah seluruh jenis infeksi saluran pernapasan pada orang sehat. Klaim tersebut belum didukung bukti klinis yang memadai. Pasalnya, uji coba pada manusia saat ini masih berada di tahap awal dan hanya ditujukan untuk pasien infeksi berat, bukan untuk pencegahan umum. Para pakar menegaskan bahwa terapi fag baru diposisikan sebagai terapi pendamping atau cadangan ketika antibiotik biasa terbukti gagal.</p></div></div>
+<div class="card"><h2>Variasi Soal</h2><div class="legacy-note">Draf pra-revisi: tab variasi diratakan ke 1 deret progresif.</div><div class="var-nav"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button></div></div><div class="var-panel active" id="var-1"><h3>V1. Pemahaman Mekanisme Proses Alam, Teknologi, Lingkungan, atau Fisiologi Kesehatan dalam Teks Ilmiah Populer</h3><details class="passage-drawer"><summary>&#128214; Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam kotak untuk membaca teks lengkap.</div><p>Meningkatnya kasus bakteri kebal antibiotik di seluruh dunia mendorong para ilmuwan mengembangkan terapi bakteriofag. Bakteriofag—atau disingkat fag—adalah virus khusus yang hanya menyerang dan menginfeksi bakteri. Berbeda dengan antibiotik spektrum luas yang ikut memusnahkan bakteri baik di usus, fag bekerja sangat presisi melalui proses litik. Mula-mula, fag menempel pada reseptor khusus di dinding sel bakteri jahat menggunakan serat ekornya. Setelah itu, fag menyuntikkan materi genetiknya ke dalam sel bakteri, lalu membajak ribosom inang untuk mencetak ratusan virus baru hingga sel bakteri pecah (lisis) dalam hitungan menit.</p><p>Untuk menguji keampuhan terapi ini melawan infeksi paru akibat bakteri <em>Pseudomonas aeruginosa</em> yang kebal karbapenem, tim peneliti menggelar uji praklinis pada 60 ekor mencit. Seluruh mencit dibagi rata ke dalam tiga kelompok perlakuan. Kelompok kontrol negatif hanya diberi cairan salin steril, kelompok pembanding menerima antibiotik meropenem dosis standar, sedangkan kelompok perlakuan menghirup semprotan kabut (aerosol) berisi campuran tiga jenis fag selama lima hari. Pada hari ketujuh, tingkat kelangsungan hidup kelompok terapi fag mencapai 85%, jauh melampaui kelompok meropenem (30%) dan kelompok kontrol negatif (10%). Selain itu, jumlah bakteri di paru-paru kelompok terapi fag turun drastis hingga empat logaritma.</p><p>Meskipun menjanjikan sebagai alternatif pengobatan infeksi kronis di rumah sakit, penerapan terapi fag secara luas masih terganjal kendala teknis. Sifat fag yang hanya menyerang satu jenis bakteri tertentu memaksa dokter mengenali galur bakteri pasien secara akurat sebelum memberi terapi. Akibatnya, terapi ini kurang praktis untuk menangani infeksi akut yang butuh tindakan darurat segera. Di samping itu, riset ini baru memakai hewan coba dalam kondisi terkendali dan belum menguji reaksi sistem imun manusia yang berpotensi menetralkan fag jika diberikan berulang kali.</p><p>Sementara itu, sebagian produsen suplemen mulai mengklaim bahwa kapsul fag komersial dapat mencegah seluruh jenis infeksi saluran pernapasan pada orang sehat. Klaim tersebut belum didukung bukti klinis yang memadai. Pasalnya, uji coba pada manusia saat ini masih berada di tahap awal dan hanya ditujukan untuk pasien infeksi berat, bukan untuk pencegahan umum. Para pakar menegaskan bahwa terapi fag baru diposisikan sebagai terapi pendamping atau cadangan ketika antibiotik biasa terbukti gagal.</p></div></details><p>Rujukan Paragraf 1 Stimulus Utama: Cara kerja litik bakteriofag dalam menghancurkan sel bakteri.</p><button type="button" class="btn-toggle" data-reveal="rev-var-1"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><p><strong>Langkah Coret-Coret di Teks:</strong></p><ol><li>Pindai kata kerja proses dan penanda urutan (<em>mula-mula</em>, <em>setelah itu</em>, <em>lalu</em>, <em>hingga</em>). Di Paragraf 1, alur kerja fag tersusun rapi: menempel di reseptor dinding sel $\rightarrow$ menyuntikkan materi genetik $\rightarrow$ membajak ribosom untuk mencetak virus baru $\rightarrow$ sel bakteri pecah (lisis).</li><li>Perhatikan perbandingan dengan agen lain: antibiotik spektrum luas ikut membunuh bakteri baik di usus, sedangkan fag hanya menyasar bakteri tertentu. Catat juga durasinya (<em>dalam hitungan menit</em>).</li></ol><p><strong>Wujud Jawaban Benar:</strong></p><p>Biasanya memakai kalimat aktif dengan kata ganti yang setara, misalnya: <em>bakteriofag menghancurkan bakteri jahat tertentu dengan memanfaatkan ribosom inang untuk memperbanyak diri</em>.</p><p><strong>Waspadai Jebakan Ini:</strong></p><ul><li>Membalik urutan kejadian (misalnya: sel bakteri pecah dulu sebelum materi genetik masuk).</li><li>Menempelkan efek samping pembanding (membunuh bakteri baik usus) ke subjek utama (bakteriofag).</li></ul><div class="card-soft"><p>Variasi ini fokus membedah cara kerja internal (&#x27;bagaimana dan mengapa suatu proses berjalan&#x27;), bukan angka hasil uji atau pendapat pakar.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Penafsiran Variabel Penelitian, Kelompok Kontrol/Perlakuan, dan Simpulan Hasil Eksperimen</h3><details class="passage-drawer"><summary>&#128214; Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam kotak untuk membaca teks lengkap.</div><p>Meningkatnya kasus bakteri kebal antibiotik di seluruh dunia mendorong para ilmuwan mengembangkan terapi bakteriofag. Bakteriofag—atau disingkat fag—adalah virus khusus yang hanya menyerang dan menginfeksi bakteri. Berbeda dengan antibiotik spektrum luas yang ikut memusnahkan bakteri baik di usus, fag bekerja sangat presisi melalui proses litik. Mula-mula, fag menempel pada reseptor khusus di dinding sel bakteri jahat menggunakan serat ekornya. Setelah itu, fag menyuntikkan materi genetiknya ke dalam sel bakteri, lalu membajak ribosom inang untuk mencetak ratusan virus baru hingga sel bakteri pecah (lisis) dalam hitungan menit.</p><p>Untuk menguji keampuhan terapi ini melawan infeksi paru akibat bakteri <em>Pseudomonas aeruginosa</em> yang kebal karbapenem, tim peneliti menggelar uji praklinis pada 60 ekor mencit. Seluruh mencit dibagi rata ke dalam tiga kelompok perlakuan. Kelompok kontrol negatif hanya diberi cairan salin steril, kelompok pembanding menerima antibiotik meropenem dosis standar, sedangkan kelompok perlakuan menghirup semprotan kabut (aerosol) berisi campuran tiga jenis fag selama lima hari. Pada hari ketujuh, tingkat kelangsungan hidup kelompok terapi fag mencapai 85%, jauh melampaui kelompok meropenem (30%) dan kelompok kontrol negatif (10%). Selain itu, jumlah bakteri di paru-paru kelompok terapi fag turun drastis hingga empat logaritma.</p><p>Meskipun menjanjikan sebagai alternatif pengobatan infeksi kronis di rumah sakit, penerapan terapi fag secara luas masih terganjal kendala teknis. Sifat fag yang hanya menyerang satu jenis bakteri tertentu memaksa dokter mengenali galur bakteri pasien secara akurat sebelum memberi terapi. Akibatnya, terapi ini kurang praktis untuk menangani infeksi akut yang butuh tindakan darurat segera. Di samping itu, riset ini baru memakai hewan coba dalam kondisi terkendali dan belum menguji reaksi sistem imun manusia yang berpotensi menetralkan fag jika diberikan berulang kali.</p><p>Sementara itu, sebagian produsen suplemen mulai mengklaim bahwa kapsul fag komersial dapat mencegah seluruh jenis infeksi saluran pernapasan pada orang sehat. Klaim tersebut belum didukung bukti klinis yang memadai. Pasalnya, uji coba pada manusia saat ini masih berada di tahap awal dan hanya ditujukan untuk pasien infeksi berat, bukan untuk pencegahan umum. Para pakar menegaskan bahwa terapi fag baru diposisikan sebagai terapi pendamping atau cadangan ketika antibiotik biasa terbukti gagal.</p></div></details><p>Rujukan Paragraf 2 Stimulus Utama: Uji praklinis campuran bakteriofag vs meropenem dan salin steril pada 60 mencit.</p><button type="button" class="btn-toggle" data-reveal="rev-var-2"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><p><strong>Langkah Coret-Coret di Teks:</strong></p><ol><li>Lingkari angka sampel, pembagian kelompok, dan hasil ukurnya di Paragraf 2. Petakan tiga komponen riset: subjek uji (60 mencit terinfeksi), perlakuan yang diuji (salin steril sebagai kontrol negatif, meropenem sebagai pembanding, campuran fag sebagai perlakuan), serta hasil yang diukur (tingkat kelangsungan hidup dan jumlah bakteri paru).</li><li>Bandingkan angka hari ketujuh secara berdampingan: kelangsungan hidup terapi fag 85%, jauh di atas meropenem (30%) dan kontrol negatif (10%).</li></ol><p><strong>Wujud Jawaban Benar:</strong></p><p>Menyimpulkan perbandingan hasil antarkelompok secara presisi: <em>hirupan kabut campuran fag menghasilkan tingkat kelangsungan hidup mencit tertinggi sekaligus menekan jumlah bakteri paru jauh lebih baik daripada meropenem</em>.</p><p><strong>Waspadai Jebakan Ini:</strong></p><ul><li>Mengklaim kelompok kontrol menerima obat aktif (padahal cuma cairan salin steril).</li><li>Mengubah selisih angka menjadi klaim mutlak (misalnya: seluruh mencit sembuh 100%).</li></ul><div class="card-soft"><p>Variasi ini selalu membedah struktur eksperimen (perlakuan, hasil ukur, kelompok kontrol) dan membandingkan data antarkelompok.</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Evaluasi Keterbatasan Riset dan Aplikasi Praktis Temuan Sains bagi Masyarakat</h3><details class="passage-drawer"><summary>&#128214; Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam kotak untuk membaca teks lengkap.</div><p>Meningkatnya kasus bakteri kebal antibiotik di seluruh dunia mendorong para ilmuwan mengembangkan terapi bakteriofag. Bakteriofag—atau disingkat fag—adalah virus khusus yang hanya menyerang dan menginfeksi bakteri. Berbeda dengan antibiotik spektrum luas yang ikut memusnahkan bakteri baik di usus, fag bekerja sangat presisi melalui proses litik. Mula-mula, fag menempel pada reseptor khusus di dinding sel bakteri jahat menggunakan serat ekornya. Setelah itu, fag menyuntikkan materi genetiknya ke dalam sel bakteri, lalu membajak ribosom inang untuk mencetak ratusan virus baru hingga sel bakteri pecah (lisis) dalam hitungan menit.</p><p>Untuk menguji keampuhan terapi ini melawan infeksi paru akibat bakteri <em>Pseudomonas aeruginosa</em> yang kebal karbapenem, tim peneliti menggelar uji praklinis pada 60 ekor mencit. Seluruh mencit dibagi rata ke dalam tiga kelompok perlakuan. Kelompok kontrol negatif hanya diberi cairan salin steril, kelompok pembanding menerima antibiotik meropenem dosis standar, sedangkan kelompok perlakuan menghirup semprotan kabut (aerosol) berisi campuran tiga jenis fag selama lima hari. Pada hari ketujuh, tingkat kelangsungan hidup kelompok terapi fag mencapai 85%, jauh melampaui kelompok meropenem (30%) dan kelompok kontrol negatif (10%). Selain itu, jumlah bakteri di paru-paru kelompok terapi fag turun drastis hingga empat logaritma.</p><p>Meskipun menjanjikan sebagai alternatif pengobatan infeksi kronis di rumah sakit, penerapan terapi fag secara luas masih terganjal kendala teknis. Sifat fag yang hanya menyerang satu jenis bakteri tertentu memaksa dokter mengenali galur bakteri pasien secara akurat sebelum memberi terapi. Akibatnya, terapi ini kurang praktis untuk menangani infeksi akut yang butuh tindakan darurat segera. Di samping itu, riset ini baru memakai hewan coba dalam kondisi terkendali dan belum menguji reaksi sistem imun manusia yang berpotensi menetralkan fag jika diberikan berulang kali.</p><p>Sementara itu, sebagian produsen suplemen mulai mengklaim bahwa kapsul fag komersial dapat mencegah seluruh jenis infeksi saluran pernapasan pada orang sehat. Klaim tersebut belum didukung bukti klinis yang memadai. Pasalnya, uji coba pada manusia saat ini masih berada di tahap awal dan hanya ditujukan untuk pasien infeksi berat, bukan untuk pencegahan umum. Para pakar menegaskan bahwa terapi fag baru diposisikan sebagai terapi pendamping atau cadangan ketika antibiotik biasa terbukti gagal.</p></div></details><p>Rujukan Paragraf 3 Stimulus Utama: Kendala penerapan luas terapi fag dan batas model hewan coba.</p><button type="button" class="btn-toggle" data-reveal="rev-var-3"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><p><strong>Langkah Coret-Coret di Teks:</strong></p><ol><li>Cari kata penghubung pertentangan dan pembatas (<em>meskipun</em>, <em>akibatnya</em>, <em>baru memakai</em>, <em>belum menguji</em>) di Paragraf 3.</li><li>Pisahkan dua jenis batasan yang ditulis penulis: (a) kendala di lapangan, yaitu dokter harus mengenali galur bakteri pasien secara akurat dulu sehingga kurang praktis untuk kasus darurat akut; (b) celah riset, yaitu baru diuji pada hewan dan belum menguji reaksi imun manusia pada pemakaian berulang.</li></ol><p><strong>Wujud Jawaban Benar:</strong></p><p>Merangkum syarat atau batas pemakaian secara proporsional: <em>terapi fag belum praktis dipakai untuk penanganan infeksi darurat karena membutuhkan identifikasi galur bakteri pasien secara akurat terlebih dahulu</em>.</p><p><strong>Waspadai Jebakan Ini:</strong></p><ul><li>Menyimpulkan riset gagal total hanya karena masih punya kendala teknis.</li><li>Melewatkan kata <em>belum menguji</em> sehingga menganggap terapi sudah terbukti aman dipakai berulang kali pada manusia.</li></ul><div class="card-soft"><p>Variasi ini menilai &#x27;sejauh mana temuan boleh diterapkan dan apa celah risetnya&#x27;, ditandai kata pertentangan (<em>meskipun</em>) dan kata negatif (<em>belum</em>, <em>kurang</em>).</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Verifikasi Klaim Medis/Teknologi Berdasarkan Bukti Ilmiah yang Dipaparkan dalam Wacana</h3><details class="passage-drawer"><summary>&#128214; Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam kotak untuk membaca teks lengkap.</div><p>Meningkatnya kasus bakteri kebal antibiotik di seluruh dunia mendorong para ilmuwan mengembangkan terapi bakteriofag. Bakteriofag—atau disingkat fag—adalah virus khusus yang hanya menyerang dan menginfeksi bakteri. Berbeda dengan antibiotik spektrum luas yang ikut memusnahkan bakteri baik di usus, fag bekerja sangat presisi melalui proses litik. Mula-mula, fag menempel pada reseptor khusus di dinding sel bakteri jahat menggunakan serat ekornya. Setelah itu, fag menyuntikkan materi genetiknya ke dalam sel bakteri, lalu membajak ribosom inang untuk mencetak ratusan virus baru hingga sel bakteri pecah (lisis) dalam hitungan menit.</p><p>Untuk menguji keampuhan terapi ini melawan infeksi paru akibat bakteri <em>Pseudomonas aeruginosa</em> yang kebal karbapenem, tim peneliti menggelar uji praklinis pada 60 ekor mencit. Seluruh mencit dibagi rata ke dalam tiga kelompok perlakuan. Kelompok kontrol negatif hanya diberi cairan salin steril, kelompok pembanding menerima antibiotik meropenem dosis standar, sedangkan kelompok perlakuan menghirup semprotan kabut (aerosol) berisi campuran tiga jenis fag selama lima hari. Pada hari ketujuh, tingkat kelangsungan hidup kelompok terapi fag mencapai 85%, jauh melampaui kelompok meropenem (30%) dan kelompok kontrol negatif (10%). Selain itu, jumlah bakteri di paru-paru kelompok terapi fag turun drastis hingga empat logaritma.</p><p>Meskipun menjanjikan sebagai alternatif pengobatan infeksi kronis di rumah sakit, penerapan terapi fag secara luas masih terganjal kendala teknis. Sifat fag yang hanya menyerang satu jenis bakteri tertentu memaksa dokter mengenali galur bakteri pasien secara akurat sebelum memberi terapi. Akibatnya, terapi ini kurang praktis untuk menangani infeksi akut yang butuh tindakan darurat segera. Di samping itu, riset ini baru memakai hewan coba dalam kondisi terkendali dan belum menguji reaksi sistem imun manusia yang berpotensi menetralkan fag jika diberikan berulang kali.</p><p>Sementara itu, sebagian produsen suplemen mulai mengklaim bahwa kapsul fag komersial dapat mencegah seluruh jenis infeksi saluran pernapasan pada orang sehat. Klaim tersebut belum didukung bukti klinis yang memadai. Pasalnya, uji coba pada manusia saat ini masih berada di tahap awal dan hanya ditujukan untuk pasien infeksi berat, bukan untuk pencegahan umum. Para pakar menegaskan bahwa terapi fag baru diposisikan sebagai terapi pendamping atau cadangan ketika antibiotik biasa terbukti gagal.</p></div></details><p>Rujukan Paragraf 4 Stimulus Utama: Klaim produsen kapsul fag komersial vs penilaian bukti klinis oleh pakar.</p><button type="button" class="btn-toggle" data-reveal="rev-var-4"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><p><strong>Langkah Coret-Coret di Teks:</strong></p><ol><li>Pisahkan pihak yang melempar klaim (<em>produsen suplemen</em>) dengan fakta bukti ilmiah (<em>bukti klinis</em>, <em>para pakar</em>) di Paragraf 4.</li><li>Adu isi klaim iklan (kapsul fag mencegah seluruh infeksi pernapasan pada orang sehat) dengan bukti nyata di teks: uji manusia masih tahap awal, khusus untuk pasien infeksi berat (bukan pencegahan umum), dan hanya dipakai sebagai cadangan bila antibiotik gagal.</li></ol><p><strong>Wujud Jawaban Benar:</strong></p><p>Menunjukkan ketidakcocokan antara klaim dan bukti teks: <em>klaim pencegahan infeksi oleh kapsul fag komersial tidak didukung bukti karena uji pada manusia baru menyasar pengobatan infeksi berat tahap awal</em>.</p><p><strong>Waspadai Jebakan Ini:</strong></p><ul><li>Membenarkan klaim suplemen hanya karena sama-sama memakai kata <em>fag</em>.</li><li>Terkecoh kata ekstrem (<em>seluruh jenis infeksi</em>, <em>pasti mencegah</em>) yang bertentangan dengan status terapi cadangan.</li></ul><div class="card-soft"><p>Variasi ini mengadu suatu klaim produk atau pernyataan dengan bukti riset di dalam teks untuk menilai apakah klaim tersebut sah atau berlebihan.</p></div></div></div></div>
+<h3>Uji Pemahaman (3 Soal)</h3><div class="card"><h3>Soal 1<span class="soal-meta-badge">PG 5 Opsi</span></h3><details class="passage-drawer"><summary>&#128214; Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam kotak untuk membaca teks lengkap.</div><p>Meningkatnya kasus bakteri kebal antibiotik di seluruh dunia mendorong para ilmuwan mengembangkan terapi bakteriofag. Bakteriofag—atau disingkat fag—adalah virus khusus yang hanya menyerang dan menginfeksi bakteri. Berbeda dengan antibiotik spektrum luas yang ikut memusnahkan bakteri baik di usus, fag bekerja sangat presisi melalui proses litik. Mula-mula, fag menempel pada reseptor khusus di dinding sel bakteri jahat menggunakan serat ekornya. Setelah itu, fag menyuntikkan materi genetiknya ke dalam sel bakteri, lalu membajak ribosom inang untuk mencetak ratusan virus baru hingga sel bakteri pecah (lisis) dalam hitungan menit.</p><p>Untuk menguji keampuhan terapi ini melawan infeksi paru akibat bakteri <em>Pseudomonas aeruginosa</em> yang kebal karbapenem, tim peneliti menggelar uji praklinis pada 60 ekor mencit. Seluruh mencit dibagi rata ke dalam tiga kelompok perlakuan. Kelompok kontrol negatif hanya diberi cairan salin steril, kelompok pembanding menerima antibiotik meropenem dosis standar, sedangkan kelompok perlakuan menghirup semprotan kabut (aerosol) berisi campuran tiga jenis fag selama lima hari. Pada hari ketujuh, tingkat kelangsungan hidup kelompok terapi fag mencapai 85%, jauh melampaui kelompok meropenem (30%) dan kelompok kontrol negatif (10%). Selain itu, jumlah bakteri di paru-paru kelompok terapi fag turun drastis hingga empat logaritma.</p><p>Meskipun menjanjikan sebagai alternatif pengobatan infeksi kronis di rumah sakit, penerapan terapi fag secara luas masih terganjal kendala teknis. Sifat fag yang hanya menyerang satu jenis bakteri tertentu memaksa dokter mengenali galur bakteri pasien secara akurat sebelum memberi terapi. Akibatnya, terapi ini kurang praktis untuk menangani infeksi akut yang butuh tindakan darurat segera. Di samping itu, riset ini baru memakai hewan coba dalam kondisi terkendali dan belum menguji reaksi sistem imun manusia yang berpotensi menetralkan fag jika diberikan berulang kali.</p><p>Sementara itu, sebagian produsen suplemen mulai mengklaim bahwa kapsul fag komersial dapat mencegah seluruh jenis infeksi saluran pernapasan pada orang sehat. Klaim tersebut belum didukung bukti klinis yang memadai. Pasalnya, uji coba pada manusia saat ini masih berada di tahap awal dan hanya ditujukan untuk pasien infeksi berat, bukan untuk pencegahan umum. Para pakar menegaskan bahwa terapi fag baru diposisikan sebagai terapi pendamping atau cadangan ketika antibiotik biasa terbukti gagal.</p></div></details><p>Berdasarkan desain eksperimen dan cara kerja agen dalam bacaan, kesimpulan manakah yang paling tepat mengenai perbandingan efektivitas campuran bakteriofag dan antibiotik meropenem?</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Meropenem lebih unggul daripada campuran bakteriofag karena mampu memusnahkan seluruh bakteri usus sekaligus menekan infeksi paru.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Campuran bakteriofag menghasilkan tingkat kelangsungan hidup mencit 55 poin persentase lebih tinggi daripada meropenem melalui mekanisme pemecahan sel bakteri secara spesifik.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Kelompok kontrol negatif mencatat tingkat kelangsungan hidup terendah karena diberi dosis meropenem yang lebih sedikit dibandingkan kelompok perlakuan.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Pemberian semprotan kabut campuran bakteriofag selama lima hari berhasil menghilangkan 100% bakteri <em>Pseudomonas aeruginosa</em> pada seluruh mencit uji.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Antibiotik meropenem bekerja membajak ribosom bakteri lebih lambat daripada bakteriofag sehingga hanya menyelamatkan 30% mencit uji.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: B</strong></p><p>Mari kita cek angkanya langsung di Paragraf 2: tingkat kelangsungan hidup kelompok terapi fag mencapai 85%, sedangkan kelompok meropenem hanya 30%. Selisih keduanya adalah $85\% - 30\% = 55$ poin persentase, yang dicapai lewat mekanisme pemecahan (lisis) dinding sel bakteri secara presisi (Paragraf 1).</p><ul><li><strong>Kenapa A salah?</strong> Meropenem justru jauh lebih rendah tingkat kelangsungan hidupnya (30% dibanding 85%).</li><li><strong>Kenapa C salah?</strong> Kelompok kontrol negatif hanya diberi cairan salin steril, bukan meropenem.</li><li><strong>Kenapa D salah?</strong> Teks menyebut jumlah bakteri turun hingga empat logaritma, bukan hilang 100%.</li><li><strong>Kenapa E salah?</strong> Cara kerja membajak ribosom dimiliki oleh bakteriofag, bukan antibiotik meropenem.</li></ul></div></div><div class="card"><h3>Soal 2<span class="soal-meta-badge">Benar / Salah</span></h3><details class="passage-drawer"><summary>&#128214; Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam kotak untuk membaca teks lengkap.</div><p>Meningkatnya kasus bakteri kebal antibiotik di seluruh dunia mendorong para ilmuwan mengembangkan terapi bakteriofag. Bakteriofag—atau disingkat fag—adalah virus khusus yang hanya menyerang dan menginfeksi bakteri. Berbeda dengan antibiotik spektrum luas yang ikut memusnahkan bakteri baik di usus, fag bekerja sangat presisi melalui proses litik. Mula-mula, fag menempel pada reseptor khusus di dinding sel bakteri jahat menggunakan serat ekornya. Setelah itu, fag menyuntikkan materi genetiknya ke dalam sel bakteri, lalu membajak ribosom inang untuk mencetak ratusan virus baru hingga sel bakteri pecah (lisis) dalam hitungan menit.</p><p>Untuk menguji keampuhan terapi ini melawan infeksi paru akibat bakteri <em>Pseudomonas aeruginosa</em> yang kebal karbapenem, tim peneliti menggelar uji praklinis pada 60 ekor mencit. Seluruh mencit dibagi rata ke dalam tiga kelompok perlakuan. Kelompok kontrol negatif hanya diberi cairan salin steril, kelompok pembanding menerima antibiotik meropenem dosis standar, sedangkan kelompok perlakuan menghirup semprotan kabut (aerosol) berisi campuran tiga jenis fag selama lima hari. Pada hari ketujuh, tingkat kelangsungan hidup kelompok terapi fag mencapai 85%, jauh melampaui kelompok meropenem (30%) dan kelompok kontrol negatif (10%). Selain itu, jumlah bakteri di paru-paru kelompok terapi fag turun drastis hingga empat logaritma.</p><p>Meskipun menjanjikan sebagai alternatif pengobatan infeksi kronis di rumah sakit, penerapan terapi fag secara luas masih terganjal kendala teknis. Sifat fag yang hanya menyerang satu jenis bakteri tertentu memaksa dokter mengenali galur bakteri pasien secara akurat sebelum memberi terapi. Akibatnya, terapi ini kurang praktis untuk menangani infeksi akut yang butuh tindakan darurat segera. Di samping itu, riset ini baru memakai hewan coba dalam kondisi terkendali dan belum menguji reaksi sistem imun manusia yang berpotensi menetralkan fag jika diberikan berulang kali.</p><p>Sementara itu, sebagian produsen suplemen mulai mengklaim bahwa kapsul fag komersial dapat mencegah seluruh jenis infeksi saluran pernapasan pada orang sehat. Klaim tersebut belum didukung bukti klinis yang memadai. Pasalnya, uji coba pada manusia saat ini masih berada di tahap awal dan hanya ditujukan untuk pasien infeksi berat, bukan untuk pencegahan umum. Para pakar menegaskan bahwa terapi fag baru diposisikan sebagai terapi pendamping atau cadangan ketika antibiotik biasa terbukti gagal.</p></div></details><p>Berdasarkan informasi keterbatasan riset dan bukti klinis dalam bacaan, tentukan apakah setiap pernyataan berikut <strong>BENAR</strong> atau <strong>SALAH</strong>.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>No</th><th>Pernyataan</th><th>Benar</th><th>Salah</th></tr><tr><td>1</td><td>Terapi fag dapat langsung menggantikan antibiotik di unit gawat darurat untuk infeksi akut karena mampu memecah sel bakteri dalam hitungan menit.</td><td></td><td></td></tr><tr><td>2</td><td>Reaksi sistem imun manusia terhadap pemberian terapi fag berulang kali belum diuji dalam penelitian praklinis tersebut.</td><td></td><td></td></tr><tr><td>3</td><td>Klaim bahwa kapsul fag komersial dapat mencegah infeksi saluran pernapasan pada orang sehat belum didukung bukti klinis yang memadai.</td><td></td><td></td></tr></table></div><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Benar - Benar - Salah</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Benar - Salah - Benar</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Salah - Benar - Benar</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Salah - Benar - Salah</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Salah - Salah - Benar</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: C</strong></p><p>Kita cocokan satu per satu kalimat tabel dengan isi Paragraf 3 dan 4:</p><ul><li><strong>Pernyataan 1 (SALAH):</strong> Meskipun proses lisis sel berlangsung dalam hitungan menit (Paragraf 1), Paragraf 3 tegas menyebut terapi fag <em>kurang praktis untuk menangani infeksi akut yang butuh tindakan darurat</em> karena dokter harus mengenali galur bakteri pasien lebih dulu.</li><li><strong>Pernyataan 2 (BENAR):</strong> Sesuai kalimat terakhir Paragraf 3, riset ini baru memakai hewan coba dan <em>belum menguji reaksi sistem imun manusia yang berpotensi menetralkan fag jika diberikan berulang kali</em>.</li><li><strong>Pernyataan 3 (BENAR):</strong> Sesuai Paragraf 4, klaim pencegahan pada orang sehat <em>belum didukung bukti klinis yang memadai</em> karena uji manusia baru tahap awal untuk pasien infeksi berat.</li></ul></div></div><div class="card"><h3>Soal 3<span class="soal-meta-badge">PG 5 Opsi</span></h3><details class="passage-drawer"><summary>&#128214; Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam kotak untuk membaca teks lengkap.</div><p>Meningkatnya kasus bakteri kebal antibiotik di seluruh dunia mendorong para ilmuwan mengembangkan terapi bakteriofag. Bakteriofag—atau disingkat fag—adalah virus khusus yang hanya menyerang dan menginfeksi bakteri. Berbeda dengan antibiotik spektrum luas yang ikut memusnahkan bakteri baik di usus, fag bekerja sangat presisi melalui proses litik. Mula-mula, fag menempel pada reseptor khusus di dinding sel bakteri jahat menggunakan serat ekornya. Setelah itu, fag menyuntikkan materi genetiknya ke dalam sel bakteri, lalu membajak ribosom inang untuk mencetak ratusan virus baru hingga sel bakteri pecah (lisis) dalam hitungan menit.</p><p>Untuk menguji keampuhan terapi ini melawan infeksi paru akibat bakteri <em>Pseudomonas aeruginosa</em> yang kebal karbapenem, tim peneliti menggelar uji praklinis pada 60 ekor mencit. Seluruh mencit dibagi rata ke dalam tiga kelompok perlakuan. Kelompok kontrol negatif hanya diberi cairan salin steril, kelompok pembanding menerima antibiotik meropenem dosis standar, sedangkan kelompok perlakuan menghirup semprotan kabut (aerosol) berisi campuran tiga jenis fag selama lima hari. Pada hari ketujuh, tingkat kelangsungan hidup kelompok terapi fag mencapai 85%, jauh melampaui kelompok meropenem (30%) dan kelompok kontrol negatif (10%). Selain itu, jumlah bakteri di paru-paru kelompok terapi fag turun drastis hingga empat logaritma.</p><p>Meskipun menjanjikan sebagai alternatif pengobatan infeksi kronis di rumah sakit, penerapan terapi fag secara luas masih terganjal kendala teknis. Sifat fag yang hanya menyerang satu jenis bakteri tertentu memaksa dokter mengenali galur bakteri pasien secara akurat sebelum memberi terapi. Akibatnya, terapi ini kurang praktis untuk menangani infeksi akut yang butuh tindakan darurat segera. Di samping itu, riset ini baru memakai hewan coba dalam kondisi terkendali dan belum menguji reaksi sistem imun manusia yang berpotensi menetralkan fag jika diberikan berulang kali.</p><p>Sementara itu, sebagian produsen suplemen mulai mengklaim bahwa kapsul fag komersial dapat mencegah seluruh jenis infeksi saluran pernapasan pada orang sehat. Klaim tersebut belum didukung bukti klinis yang memadai. Pasalnya, uji coba pada manusia saat ini masih berada di tahap awal dan hanya ditujukan untuk pasien infeksi berat, bukan untuk pencegahan umum. Para pakar menegaskan bahwa terapi fag baru diposisikan sebagai terapi pendamping atau cadangan ketika antibiotik biasa terbukti gagal.</p></div></details><p>Apabila sebuah rumah sakit berencana memakai terapi bakteriofag bagi pasien dengan infeksi paru kronis akibat <em>Pseudomonas aeruginosa</em>, langkah manakah yang paling sesuai dengan prinsip kehati-hatian ilmiah dalam bacaan?</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Membagikan kapsul fag komersial kepada seluruh pengunjung rumah sakit untuk mencegah penularan infeksi saluran pernapasan.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Menghentikan seluruh pemakaian antibiotik biasa karena terapi fag sudah terbukti aman diberikan berulang kali pada manusia.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Memakai terapi fag hanya sebagai pilihan cadangan setelah antibiotik biasa gagal, diawali dengan mengenali galur bakteri pasien secara akurat.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Menerapkan terapi hirup campuran fag secara massal tanpa uji laboratorium karena tingkat keberhasilannya pada manusia sudah mencapai 85%.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Memprioritaskan terapi fag untuk pasien gawat darurat akut agar bakteri baik di usus pasien tetap terlindungi selama masa kritis.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: C</strong></p><p>Gabungkan dua rambu kehati-hatian dari Paragraf 3 dan Paragraf 4: pertama, dokter wajib mengenali galur bakteri pasien secara akurat sebelum memberi terapi (Paragraf 3); kedua, terapi fag baru diposisikan sebagai cadangan ketika antibiotik biasa terbukti gagal (Paragraf 4). Pilihan <strong>C</strong> merangkum kedua syarat ini dengan tepat.</p><ul><li><strong>Kenapa A dan D salah?</strong> Tidak ada bukti klinis untuk pencegahan umum, dan angka 85% adalah hasil uji pada mencit, bukan manusia.</li><li><strong>Kenapa B salah?</strong> Keamanan pemakaian berulang pada manusia justru belum diuji.</li><li><strong>Kenapa E salah?</strong> Terapi fag kurang praktis untuk kondisi darurat akut karena perlu identifikasi galur bakteri lebih dulu.</li></ul></div></div>
+    </div>
+    <div class="footer">content/lbi/lbi-03-03.json &middot; 2026-12-28 09:59 WIB</div>
+  </main>
+  
+<script>
+  (function () {
+    const scales = [0.88, 0.94, 1, 1.1, 1.2, 1.3];
+    let idx = 2;
+    const root = document.documentElement;
+    function applyScale() {
+      root.style.setProperty('--font-scale', String(scales[idx]));
+    }
+    const btnDec = document.getElementById('font-dec');
+    const btnReset = document.getElementById('font-reset');
+    const btnInc = document.getElementById('font-inc');
+    if (btnDec) btnDec.addEventListener('click', () => { if (idx > 0) { idx--; applyScale(); } });
+    if (btnReset) btnReset.addEventListener('click', () => { idx = 2; applyScale(); });
+    if (btnInc) btnInc.addEventListener('click', () => { if (idx < scales.length - 1) { idx++; applyScale(); } });
+
+    function updateScrollHints() {
+      document.querySelectorAll('.table-wrap').forEach((wrap) => {
+        const hint = wrap.previousElementSibling;
+        if (hint && hint.classList.contains('scroll-hint')) {
+          hint.classList.toggle('show', wrap.scrollWidth > wrap.clientWidth + 4);
+        }
+      });
+    }
+    window.addEventListener('resize', updateScrollHints);
+    setTimeout(updateScrollHints, 120);
+
+    // Tab variasi 1 deret
+    const pills = document.querySelectorAll('.var-pill[data-target]');
+    const panels = document.querySelectorAll('.var-panel');
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const target = pill.getAttribute('data-target');
+        pills.forEach((p) => p.classList.toggle('active', p === pill));
+        panels.forEach((pn) => pn.classList.toggle('active', pn.id === target));
+        setTimeout(updateScrollHints, 50);
+      });
+    });
+
+    function highlightTcGroup(groupId, pickedIdx) {
+      const box = document.getElementById(groupId);
+      if (!box) return;
+      const ans = parseInt(box.getAttribute('data-ans'), 10);
+      box.querySelectorAll('.tc-opt').forEach((opt) => {
+        const oi = parseInt(opt.getAttribute('data-oi'), 10);
+        opt.classList.remove('benar', 'salah');
+        if (oi === ans) opt.classList.add('benar');
+        else if (pickedIdx !== null && oi === pickedIdx) opt.classList.add('salah');
+      });
+    }
+
+    function setRevealState(btn, open) {
+      const revId = btn.getAttribute('data-reveal');
+      const box = document.getElementById(revId);
+      if (!box) return;
+      box.classList.toggle('open', open);
+      const labelClosed = btn.getAttribute('data-label-closed') || 'Lihat Jawaban & Bedah Pola';
+      const labelOpen = btn.getAttribute('data-label-open') || 'Sembunyikan Pembahasan';
+      btn.textContent = open ? labelOpen : labelClosed;
+      const tcId = btn.getAttribute('data-tc');
+      if (tcId && open) highlightTcGroup(tcId, null);
+      const card = btn.closest('.card');
+      if (card) {
+        card.querySelectorAll('.bs-ans').forEach((el) => el.classList.toggle('open', open));
+      }
+      if (open) setTimeout(updateScrollHints, 50);
+    }
+
+    document.querySelectorAll('.tc-opt[data-group]').forEach((opt) => {
+      opt.addEventListener('click', () => {
+        const gid = opt.getAttribute('data-group');
+        const oi = parseInt(opt.getAttribute('data-oi'), 10);
+        highlightTcGroup(gid, oi);
+        const btn = document.querySelector('.btn-toggle[data-tc="' + gid + '"]');
+        if (btn) setRevealState(btn, true);
+      });
+    });
+
+    document.querySelectorAll('.btn-toggle[data-reveal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const box = document.getElementById(btn.getAttribute('data-reveal'));
+        if (!box) return;
+        setRevealState(btn, !box.classList.contains('open'));
+      });
+    });
+
+    let activeFocus = 'ALL';
+    let activeSubtes = 'ALL';
+    function applyIndexFilters() {
+      document.querySelectorAll('.index-link[data-subtes]').forEach((link) => {
+        const sub = link.getAttribute('data-subtes') || '';
+        const role = link.getAttribute('data-role') || '';
+        const ready = link.getAttribute('data-ready') === '1';
+        const matchSub = (activeSubtes === 'ALL' || sub === activeSubtes);
+        let matchFocus = true;
+        if (activeFocus === 'READY') matchFocus = ready;
+        else if (activeFocus === 'TODO') matchFocus = !ready;
+        else if (activeFocus === 'KLASTER') matchFocus = (role === 'patokan_klaster');
+        else if (activeFocus === 'UNIK') matchFocus = (role === 'unik_manual');
+        link.style.display = (matchSub && matchFocus) ? 'block' : 'none';
+      });
+    }
+
+    document.querySelectorAll('.filter-chip[data-focus]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        activeFocus = chip.getAttribute('data-focus') || 'ALL';
+        document.querySelectorAll('.filter-chip[data-focus]').forEach((c) => c.classList.toggle('active', c === chip));
+        applyIndexFilters();
+      });
+    });
+
+    document.querySelectorAll('.filter-chip[data-subtes]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        activeSubtes = chip.getAttribute('data-subtes') || 'ALL';
+        document.querySelectorAll('.filter-chip[data-subtes]').forEach((c) => c.classList.toggle('active', c === chip));
+        applyIndexFilters();
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Hubungan Kausalitas (Sebab-Akibat) — Preview UTBK</title>
+  <style>
+  :root {
+    --font-scale: 1;
+    --bg: #0B1120;
+    --surface: #111827;
+    --surface-2: #0F172A;
+    --surface-3: #162033;
+    --border: #1E293B;
+    --border-strong: #334155;
+    --text: #E2E8F0;
+    --text-muted: #94A3B8;
+    --text-strong: #F8FAFC;
+    --accent: #38BDF8;
+    --accent-soft: #7DD3FC;
+    --ok: #22C55E;
+    --ok-soft: rgba(20, 83, 45, 0.34);
+    --ok-text: #4ADE80;
+    --err: #EF4444;
+    --err-soft: rgba(127, 29, 29, 0.3);
+    --err-text: #FCA5A5;
+    --warn-text: #FCD34D;
+    --warn-soft: rgba(245, 158, 11, 0.14);
+  }
+  * { box-sizing: border-box; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body {
+    margin: 0;
+    padding: 10px 8px 48px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.58;
+  }
+  .container {
+    width: 100%;
+    max-width: 460px;
+    min-width: 0;
+    margin: 0 auto;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    position: sticky;
+    top: 0;
+    z-index: 25;
+    background: rgba(11, 17, 32, 0.96);
+    backdrop-filter: blur(8px);
+    padding: 7px 2px;
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .font-ctrl {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 2px 4px;
+  }
+  .font-ctrl button {
+    background: transparent;
+    border: none;
+    color: var(--text-strong);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    min-width: 30px;
+  }
+  .font-ctrl button:hover { background: #1E293B; }
+  .font-ctrl button#font-reset {
+    color: var(--accent-soft);
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-radius: 0;
+  }
+  #content-root {
+    font-size: calc(15px * var(--font-scale));
+    line-height: 1.58;
+    min-width: 0;
+  }
+  #content-root, .card, .card-soft, .rule-card, .diff-card, .tc-box,
+  .xray-box, .bs-card, .drawer-card, .drawer-item, .opsi-item,
+  p, li, h1, h2, h3, td, th, blockquote {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    min-width: 0;
+  }
+  #content-root h1 {
+    margin: 0 0 6px;
+    font-size: 1.28em;
+    line-height: 1.3;
+    color: var(--text-strong);
+  }
+  #content-root h2 {
+    margin: 0 0 8px;
+    font-size: 1.02em;
+    line-height: 1.35;
+    color: var(--accent-soft);
+  }
+  #content-root h3 {
+    margin: 10px 0 6px;
+    font-size: 0.96em;
+    line-height: 1.38;
+    color: var(--text-strong);
+  }
+  #content-root p { margin: 0 0 8px; font-size: 1em; }
+  #content-root p:last-child { margin-bottom: 0; }
+  #content-root ul, #content-root ol { margin: 6px 0 10px 18px; padding: 0; font-size: 1em; }
+  #content-root li { margin-bottom: 5px; }
+  blockquote {
+    margin: 8px 0;
+    padding: 9px 11px;
+    background: var(--surface-2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    color: var(--text-strong);
+    font-size: 0.95em;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    color: var(--accent-soft);
+    font-size: 0.72em;
+    font-weight: 700;
+  }
+  .badge-freq {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--warn-soft);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: var(--warn-text);
+    font-size: 0.72em;
+    font-weight: 600;
+  }
+  .badge-pola {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.42);
+    color: #BAE6FD;
+    font-size: 0.71em;
+    font-weight: 700;
+  }
+  .badge-en {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(167, 139, 250, 0.16);
+    border: 1px solid rgba(167, 139, 250, 0.42);
+    color: #DDD6FE;
+    font-size: 0.71em;
+    font-weight: 700;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px;
+    margin-bottom: 12px;
+  }
+  .card-soft {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 10px 12px;
+    margin-top: 10px;
+  }
+  .card-intro {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    font-size: 0.94em;
+  }
+  .card-warn {
+    background: rgba(127, 29, 29, 0.25);
+    border: 1px solid rgba(239, 68, 68, 0.55);
+    border-radius: 10px;
+    padding: 10px 12px;
+    color: var(--err-text);
+    font-size: 0.88em;
+    margin: 8px 0;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.86em;
+    background: #1E293B;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #FDE68A;
+  }
+  pre {
+    background: #020617;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    font-size: 0.8em;
+    line-height: 1.48;
+  }
+  .svg-wrap {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px;
+    margin: 10px 0;
+    overflow: hidden;
+    text-align: center;
+  }
+  .svg-wrap svg {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+  .cell-sub {
+    color: var(--text-muted);
+    font-size: 0.88em;
+    line-height: 1.48;
+  }
+  .cell-simbol {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.82em;
+    color: var(--accent-soft);
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  /* Stacked Rule Card (pengganti tabel 3 kolom sempit di HP 360px) */
+  .rule-list { display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }
+  .rule-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 11px;
+    padding: 10px 11px;
+  }
+  .rule-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+  .rule-title { font-weight: 700; color: var(--text-strong); font-size: 0.94em; }
+  .rule-example {
+    font-size: 0.88em;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 9px;
+    margin-bottom: 7px;
+  }
+  .rule-pair { display: flex; flex-direction: column; gap: 6px; }
+  .rule-ok, .rule-err {
+    border-radius: 8px;
+    padding: 7px 9px;
+    font-size: 0.87em;
+    line-height: 1.45;
+  }
+  .rule-ok {
+    background: rgba(20, 83, 45, 0.22);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    border-left: 3px solid var(--ok);
+  }
+  .rule-err {
+    background: rgba(127, 29, 29, 0.22);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    border-left: 3px solid var(--err);
+  }
+  .rule-tag {
+    display: block;
+    font-size: 0.78em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 2px;
+  }
+  .rule-ok .rule-tag { color: var(--ok-text); }
+  .rule-err .rule-tag { color: var(--err-text); }
+  /* Stacked Diff Card (T1B Salah -> Benar) */
+  .diff-list { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+  .diff-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-size: 0.89em;
+  }
+  .diff-label { font-size: 0.76em; font-weight: 700; color: var(--accent-soft); margin-bottom: 5px; }
+  .diff-bad {
+    background: var(--err-soft);
+    border-left: 3px solid var(--err);
+    padding: 6px 8px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+    color: #FEE2E2;
+  }
+  .diff-good {
+    background: var(--ok-soft);
+    border-left: 3px solid var(--ok);
+    padding: 6px 8px;
+    border-radius: 6px;
+    color: #DCFCE7;
+  }
+  .diff-note {
+    margin-top: 5px;
+    font-size: 0.84em;
+    color: var(--text-muted);
+  }
+  /* Safe-Scroll Trace Table (khusus T2B / tabel data) */
+  .scroll-hint {
+    display: none;
+    font-size: 0.74em;
+    color: var(--accent-soft);
+    margin: 2px 0 4px;
+    text-align: right;
+  }
+  .scroll-hint.show { display: block; }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    -webkit-overflow-scrolling: touch;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84em;
+    line-height: 1.42;
+  }
+  th, td {
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    padding: 7px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th:last-child, td:last-child { border-right: none; }
+  tr:last-child td { border-bottom: none; }
+  th {
+    background: #1E293B;
+    color: var(--text-strong);
+    font-weight: 700;
+  }
+  .trace-table-wrap table { min-width: 340px; width: max-content; }
+  .trace-table-wrap th:first-child,
+  .trace-table-wrap td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: #172033;
+    font-weight: 700;
+    color: var(--accent-soft);
+    box-shadow: 2px 0 4px rgba(0, 0, 0, 0.35);
+  }
+  /* Navigasi variasi 1 deret progresif */
+  .var-nav { margin: 8px 0 12px; }
+  .var-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .var-pill {
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.8em;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    min-width: 38px;
+    text-align: center;
+  }
+  .var-pill.active {
+    background: #0284C7;
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+  .var-panel { display: none; }
+  .var-panel.active { display: block; }
+  .legacy-note {
+    font-size: 0.75em;
+    color: var(--warn-text);
+    margin: 0 0 8px;
+    background: var(--warn-soft);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 8px;
+    padding: 5px 8px;
+  }
+  /* Tebak Cepat eksplisit & interaktif */
+  .tc-box {
+    background: var(--surface-3);
+    border: 1px solid var(--border-strong);
+    border-radius: 11px;
+    padding: 10px;
+    margin: 10px 0 6px;
+  }
+  .tc-tag {
+    display: inline-block;
+    font-size: 0.7em;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent-soft);
+    margin-bottom: 4px;
+  }
+  .tc-question {
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: 0.94em;
+    margin-bottom: 8px;
+  }
+  .tc-explain {
+    background: var(--surface-2);
+    border-left: 3px solid var(--ok);
+    border-radius: 0 8px 8px 0;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    font-size: 0.89em;
+  }
+  .opsi-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.92em;
+    font-family: inherit;
+    line-height: 1.46;
+  }
+  button.opsi-item { cursor: pointer; }
+  button.opsi-item:hover { border-color: var(--accent); }
+  .opsi-item:last-child { margin-bottom: 0; }
+  .opsi-item.benar {
+    border-color: var(--ok);
+    background: var(--ok-soft);
+    color: var(--text-strong);
+  }
+  .opsi-item.salah {
+    border-color: var(--err);
+    background: var(--err-soft);
+    color: #FEE2E2;
+  }
+  .opsi-label {
+    font-weight: 800;
+    color: var(--accent);
+    min-width: 20px;
+    flex-shrink: 0;
+  }
+  .opsi-item.benar .opsi-label { color: var(--ok-text); }
+  .opsi-item.salah .opsi-label { color: var(--err-text); }
+  .opsi-text { flex: 1; min-width: 0; }
+  /* X-Ray Bukti (T4) */
+  .xray-box {
+    background: rgba(2, 132, 199, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-left: 3px solid var(--accent);
+    border-radius: 9px;
+    padding: 9px 10px;
+    margin: 8px 0 10px;
+    font-size: 0.89em;
+  }
+  .xray-tag {
+    display: inline-block;
+    font-size: 0.72em;
+    font-weight: 800;
+    color: var(--accent-soft);
+    background: #0F172A;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 1px 7px;
+    margin-bottom: 5px;
+  }
+  .xray-quote {
+    color: var(--text-strong);
+    font-style: italic;
+    margin-bottom: 5px;
+  }
+  .xray-para { color: #BBF7D0; font-size: 0.94em; }
+  /* Drawer Wacana inline (T4) */
+  details.passage-drawer {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    margin: 6px 0 10px;
+    overflow: hidden;
+  }
+  details.passage-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 8px 10px;
+    font-size: 0.84em;
+    font-weight: 700;
+    color: var(--accent-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  details.passage-drawer > summary::-webkit-details-marker { display: none; }
+  details.passage-drawer > summary::after { content: "Buka ▾"; font-size: 0.85em; color: var(--text-muted); }
+  details.passage-drawer[open] > summary::after { content: "Tutup ▴"; }
+  .passage-box {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 10px 12px;
+    max-height: 300px;
+    overflow-y: auto;
+    font-size: 0.9em;
+    line-height: 1.62;
+    -webkit-overflow-scrolling: touch;
+  }
+  .passage-hint {
+    font-size: 0.74em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  /* Format Zona 3: P vs Q, KD, Pernyataan 1-2-3-4, Benar-Salah, Isian Singkat */
+  .pq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 8px 0 10px;
+  }
+  .pq-col {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 8px 10px;
+    text-align: center;
+    min-width: 0;
+  }
+  .pq-head {
+    font-weight: 800;
+    color: var(--accent-soft);
+    font-size: 0.82em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+  .kd-stmt {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-left: 3px solid #A78BFA;
+    border-radius: 8px;
+    padding: 7px 10px;
+    margin: 6px 0;
+    font-size: 0.92em;
+  }
+  .bs-list { display: flex; flex-direction: column; gap: 7px; margin: 8px 0 10px; }
+  .bs-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-size: 0.9em;
+  }
+  .bs-no { font-size: 0.75em; font-weight: 800; color: var(--accent-soft); margin-bottom: 3px; }
+  .bs-ans {
+    display: none;
+    margin-top: 6px;
+    padding-top: 5px;
+    border-top: 1px dashed var(--border-strong);
+    font-size: 0.85em;
+  }
+  .bs-ans.open { display: block; }
+  .bs-pill-true, .bs-pill-false {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.8em;
+    margin-right: 6px;
+  }
+  .bs-pill-true { background: var(--ok-soft); border: 1px solid var(--ok); color: var(--ok-text); }
+  .bs-pill-false { background: var(--err-soft); border: 1px solid var(--err); color: var(--err-text); }
+  .short-answer-box {
+    background: var(--surface-2);
+    border: 1px dashed var(--border-strong);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 8px 0 6px;
+  }
+  .short-answer-label {
+    font-size: 0.75em;
+    font-weight: 700;
+    color: var(--accent-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 5px;
+  }
+  .short-answer-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    color: var(--text-strong);
+    padding: 9px 10px;
+    font-size: 0.94em;
+    font-family: inherit;
+  }
+  .short-answer-input:focus { outline: none; border-color: var(--accent); }
+  .soal-meta-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    color: var(--accent-soft);
+    font-size: 0.7em;
+    font-weight: 700;
+    vertical-align: middle;
+  }
+  .btn-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 8px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: #1E293B;
+    color: var(--accent-soft);
+    font-size: 0.88em;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-toggle:hover { border-color: var(--accent); }
+  .reveal-box {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-strong);
+  }
+  .reveal-box.open { display: block; }
+  /* Laci referensi detail_materi_lengkap (TABEL_LACI) */
+  details.drawer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  details.drawer-card > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 12px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.94em;
+    color: var(--accent-soft);
+  }
+  details.drawer-card > summary::-webkit-details-marker { display: none; }
+  details.drawer-card > summary::after {
+    content: "▸";
+    color: var(--accent);
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+  }
+  details.drawer-card[open] > summary::after { transform: rotate(90deg); }
+  .drawer-body { padding: 0 11px 11px; border-top: 1px solid var(--border); }
+  details.drawer-group {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    margin-top: 8px;
+    overflow: hidden;
+  }
+  details.drawer-group > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 9px 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.88em;
+    color: var(--text-strong);
+  }
+  details.drawer-group > summary::-webkit-details-marker { display: none; }
+  details.drawer-group > summary::after { content: "+"; color: var(--accent-soft); font-weight: 700; }
+  details.drawer-group[open] > summary::after { content: "−"; }
+  .drawer-group-body { padding: 0 10px 10px; border-top: 1px solid var(--border); }
+  .drawer-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 10px;
+    margin-top: 7px;
+    font-size: 0.86em;
+    line-height: 1.46;
+  }
+  .drawer-item-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; }
+  .drawer-field { margin-top: 4px; color: var(--text); }
+  .drawer-field-label {
+    font-size: 0.78em;
+    font-weight: 700;
+    color: var(--text-muted);
+    display: block;
+  }
+  .drawer-field-trap .drawer-field-label { color: var(--err-text); }
+  /* Step timeline (T3 / T2A) */
+  .step-block {
+    border-left: 2px solid var(--accent);
+    padding-left: 10px;
+    margin: 8px 0;
+  }
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+  .katex { font-size: 1em; }
+  /* Index page */
+  .index-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 13px;
+    margin-bottom: 8px;
+  }
+  .index-link:hover { border-color: var(--accent); }
+  .index-link.is-todo { opacity: 0.78; }
+  .index-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; align-items: center; }
+  .index-pill {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 0.7em;
+    font-weight: 700;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--accent-soft);
+  }
+  .index-pill.ready { background: var(--ok-soft); border-color: var(--ok); color: var(--ok-text); }
+  .index-pill.todo { background: var(--surface-2); border-color: var(--border-strong); color: var(--text-muted); }
+  .index-pill.unik { background: rgba(167, 139, 250, 0.16); border-color: rgba(167, 139, 250, 0.42); color: #DDD6FE; }
+  .index-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; font-size: 0.95em; }
+  .index-meta { font-size: 0.77em; color: var(--text-muted); }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+  .filter-chip {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.76em;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-chip.active { background: #0284C7; border-color: var(--accent); color: #fff; }
+  .footer { margin-top: 20px; text-align: center; font-size: 11px; color: #64748B; }
+  @media (max-width: 390px) {
+    body { padding: 8px 6px 40px; }
+    .card { padding: 12px; }
+  }
+</style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+
+</head>
+<body>
+  <main class="container">
+    <div class="topbar">
+      <a href="index.html">&larr; Daftar</a>
+      <div class="font-ctrl" aria-label="Ukuran teks"><button type="button" id="font-dec" aria-label="Perkecil teks">A-</button><button type="button" id="font-reset" aria-label="Reset ukuran teks">A</button><button type="button" id="font-inc" aria-label="Perbesar teks">A+</button></div>
+    </div>
+    <div id="content-root">
+      <div class="card"><div class="meta-row"><span class="badge">Subtes 1: Penalaran Umum (PU)</span><span class="badge">INTI</span><span class="badge-freq">&#128293; Sangat Tinggi</span></div><h1>Hubungan Kausalitas (Sebab-Akibat)</h1><div class="cell-sub">Bab 1: Penalaran Induktif</div></div>
+<div class="card"><h2>Pemantik Cepat</h2><p>Data kota mencatat penjualan es krim dan angka kasus tenggelam di kolam renang sama-sama melonjak setiap bulan Juli. Apakah makan es krim bikin orang tenggelam?</p><div style="margin-top:8px;"><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item" ><div class="opsi-text">Ya, datanya naik bersamaan</div></div><div class="opsi-item benar" ><div class="opsi-text">Tidak, ada faktor ketiga (cuaca panas)</div></div><p>Dua hal yang naik bareng belum tentu saling menyebabkan (korelasi $\neq$ sebab-akibat). Cuaca panas adalah <strong>penyebab bersama</strong> yang bikin orang beli es krim sekaligus berenang.</p></div></div></div>
+<div class="card"><h2>Ringkasan Konsep</h2><p><strong>Hubungan kausalitas</strong> menguji apakah kejadian $A$ benar-benar memicu kejadian $B$ ($A \rightarrow B$). Ingat, dua hal yang terjadi berurutan atau barengan belum tentu punya hubungan sebab-akibat.</p><ul><li><strong>Syarat Sebab-Akibat:</strong> Sebab harus terjadi lebih dulu dari akibat, punya mekanisme yang masuk akal, dan bebas dari faktor luar.</li><li><strong>Format Khas UTBK:</strong> Kamu akan diminta menilai hubungan dua pernyataan (A dan B)—apakah saling memicu, dipicu faktor luar yang sama, atau tidak nyambung.</li><li><strong>Skala Kepastian:</strong> Tanpa eksperimen laboratorium yang ketat, kesimpulan sebab-akibat dari pengamatan biasa maksimal berstatus <strong>Mungkin Benar</strong>.</li></ul></div>
+<details class="drawer-card"><summary>Katalog Pola, Sinyal, dan Jebakan Hubungan Kausalitas UTBK</summary><div class="drawer-body"><div class="cell-sub" style="margin-top:8px;">3 kelompok &middot; 12 entri — buka bila perlu. Panduan mengenali 5 pola hubungan sebab-akibat, kata kunci dalam teks, dan jebakan logika di soal Penalaran Umum.</div><details class="drawer-group"><summary>Peta Pola Hubungan Pernyataan (Format 5 Opsi)</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Lima kemungkinan hubungan antara pernyataan A dan B yang wajib kamu hafal di UTBK.</div><div class="drawer-item"><div class="drawer-item-title">Sebab-Akibat Langsung ($A \rightarrow B$)</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span>Pernyataan pertama memicu munculnya pernyataan kedua secara langsung tanpa perantara lain.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span>Hujan deras <strong>mengakibatkan</strong> air sungai meluap sehingga rumah di bantaran kali terendam banjir.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Jangan tertukar arah panah; pastikan penyebabnya benar-benar terjadi lebih dulu daripada akibatnya.</div></div><div class="drawer-item"><div class="drawer-item-title">Sebab-Akibat Berantai ($A \rightarrow B \rightarrow C$)</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span>Sebab awal memicu akibat pertama, lalu akibat pertama ini menjadi penyebab baru bagi akibat akhir.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span>Harga BBM naik <strong>memicu</strong> lonjakan ongkos kirim, <strong>yang berdampak pada</strong> mahalnya harga bahan pangan.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Dalam format lima opsi UTBK, pernyataan A dan C tetap dihitung punya hubungan sebab-akibat.</div></div><div class="drawer-item"><div class="drawer-item-title">Akibat dari Satu Penyebab Sama ($X \rightarrow A, B$)</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span>Dua pernyataan terlihat nyambung, padahal keduanya adalah akibat dari satu pemicu luar yang sama.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span>Penjualan jas hujan melonjak dan kasus flu meningkat karena dipicu <strong>datangnya musim hujan</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Siswa sering mengira A memicu B; selalu cari faktor ketiga yang memicu keduanya sekaligus.</div></div><div class="drawer-item"><div class="drawer-item-title">Akibat dari Dua Penyebab Berbeda</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span>Dua kejadian muncul bersamaan, tapi berasal dari penyebab yang terpisah dan tidak saling memengaruhi.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span>Nilai rupiah melemah akibat <strong>inflasi global</strong>, sedangkan panen padi turun akibat <strong>serangan hama wereng</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Terjadi di waktu atau tempat yang sama dalam satu paragraf tidak otomatis bikin dua hal saling memicu.</div></div><div class="drawer-item"><div class="drawer-item-title">Dua Pernyataan Tidak Saling Berhubungan</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span>Kedua pernyataan membahas topik berbeda tanpa jalur sebab-akibat maupun keterkaitan logis.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span>Populasi komodo di habitat aslinya stabil, sementara <strong>harga tiket pesawat</strong> domestik mengalami kenaikan.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Jangan mengarang hubungan pakai asumsi pribadi kalau tidak ada petunjuknya di dalam teks.</div></div></div></details><details class="drawer-group"><summary>Katalog Penanda Bahasa &amp; Sinyal Wacana</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Kata kunci penunjuk sebab-akibat, tingkat pengaruh penyebab, dan pola uji coba dalam teks.</div><div class="drawer-item"><div class="drawer-item-title">Kata Kunci Sebab-Akibat Eksplisit</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span>Kata hubung atau kata kerja yang menunjukkan dengan jelas mana penyebab dan mana akibatnya.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span>Paparan sinar UV berlebih <strong>menyebabkan</strong> kerusakan sel kulit <strong>sehingga</strong> risiko kanker meningkat tajam.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Kalimat tepat setelah kata <em>sehingga</em> atau <em>akibatnya</em> selalu menempati posisi sebagai akibat.</div></div><div class="drawer-item"><div class="drawer-item-title">Sinyal Penyebab Utama vs Penyebab Tambahan</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span>Penanda bobot pengaruh yang membedakan faktor penentu utama dengan faktor pendorong tambahan.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span>Kekurangan zat besi adalah <strong>faktor utama</strong> anemia, <strong>diperparah oleh</strong> pola tidur yang tidak teratur.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Pengecoh sering mengubah frasa <em>faktor utama</em> menjadi <em>satu-satunya penyebab</em> yang bernilai salah.</div></div><div class="drawer-item"><div class="drawer-item-title">Sinyal Syarat-Hasil &amp; Uji Coba Terkontrol</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span>Pola syarat dan hasil yang menguji pengaruh satu perlakuan khusus terhadap kelompok uji.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span><strong>Apabila</strong> dosis pupuk nitrogen ditambah $20\%$, <strong>maka</strong> tinggi tanaman naik dibanding kelompok pembanding.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Tanpa kelompok pembanding yang dikontrol ketat, kesimpulan sebab-akibat maksimal bernilai <strong>Mungkin Benar</strong>.</div></div></div></details><details class="drawer-group"><summary>Deteksi Sesat Pikir &amp; Jebakan Kausalitas</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Kesalahan logika yang sering muncul saat menyimpulkan sebab-akibat dari data pengamatan.</div><div class="drawer-item"><div class="drawer-item-title">Jebakan Urutan Waktu (*Post Hoc*)</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span>Mengira kejadian pertama pasti penyebab kejadian kedua hanya karena terjadi lebih dulu.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span>Setelah dinding kelas dicat biru, nilai ujian naik, lalu disimpulkan <strong>cat biru bikin siswa pintar</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Urutan waktu ($A$ sebelum $B$) memang syarat wajib, tapi belum cukup membuktikan hubungan sebab-akibat.</div></div><div class="drawer-item"><div class="drawer-item-title">Jebakan Kejadian Bersamaan (*Cum Hoc*)</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span>Menyimpulkan dua tren yang naik atau turun bareng sebagai sebab-akibat tanpa bukti mekanisme jelas.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span>Grafik penjualan es krim dan kasus tenggelam di pantai <strong>sama-sama melonjak</strong> setiap bulan Juli.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Angka statistik yang naik bareng tidak membuktikan kejadian pertama memicu kejadian kedua.</div></div><div class="drawer-item"><div class="drawer-item-title">Faktor Pengganggu Tersembunyi (*Confounding*)</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span>Faktor luar yang memicu sebab dan akibat sekaligus sehingga menciptakan ilusi hubungan langsung.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span>Kebiasaan bawa korek api berkaitan erat dengan kanker paru, padahal pemicu aslinya adalah <strong>kebiasaan merokok</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Cek apakah ada faktor ketiga yang jika dihilangkan membuat hubungan dua hal utama ikut lenyap.</div></div><div class="drawer-item"><div class="drawer-item-title">Sebab-Akibat Terbalik (*Reverse Causation*)</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span>Tertukar menempatkan akibat sebagai penyebab karena kedua kondisi diamati pada waktu bersamaan.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span>Peneliti mengira <strong>depresi memicu susah tidur</strong>, padahal faktanya <strong>kurang tidur kronis yang memicu depresi</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Cek ulang mana kondisi yang muncul lebih awal sebelum menentukan arah panah sebab-akibat.</div></div></div></details></div></details>
+<div class="card"><div class="svg-wrap"><svg viewBox='0 0 540 180' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#FFFFFF' rx='10'/><g transform='translate(20, 20)'><rect x='0' y='0' width='150' height='75' rx='8' fill='#EFF6FF' stroke='#3B82F6' stroke-width='2'/><text x='75' y='28' text-anchor='middle' font-family='sans-serif' font-size='11' font-weight='bold' fill='#1E3A8A'>SEBAB (X)</text><text x='75' y='48' text-anchor='middle' font-family='sans-serif' font-size='10' fill='#1E40AF'>Mendahului Waktu</text><text x='75' y='64' text-anchor='middle' font-family='sans-serif' font-size='9.5' fill='#64748B'>(Kausa Primer)</text></g><g transform='translate(180, 50)'><line x1='0' y1='8' x2='35' y2='8' stroke='#3B82F6' stroke-width='2.5'/><polygon points='35,4 42,8 35,12' fill='#3B82F6'/><text x='20' y='-2' text-anchor='middle' font-family='sans-serif' font-size='9.5' font-weight='bold' fill='#2563EB'>Memicu</text></g><g transform='translate(230, 20)'><rect x='0' y='0' width='150' height='75' rx='8' fill='#ECFDF5' stroke='#10B981' stroke-width='2'/><text x='75' y='28' text-anchor='middle' font-family='sans-serif' font-size='11' font-weight='bold' fill='#064E3B'>AKIBAT (Y)</text><text x='75' y='48' text-anchor='middle' font-family='sans-serif' font-size='10' fill='#047857'>Dampak Riil</text><text x='75' y='64' text-anchor='middle' font-family='sans-serif' font-size='9.5' fill='#64748B'>(Efek Konsisten)</text></g><g transform='translate(390, 20)'><rect x='0' y='0' width='130' height='75' rx='8' fill='#FFF1F2' stroke='#F43F5E' stroke-width='1.8'/><text x='65' y='25' text-anchor='middle' font-family='sans-serif' font-size='10' font-weight='bold' fill='#881337'>JEBAKAN UTBK</text><text x='65' y='45' text-anchor='middle' font-family='sans-serif' font-size='9' fill='#E11D48'>Korelasi Semu</text><text x='65' y='60' text-anchor='middle' font-family='sans-serif' font-size='8.5' font-weight='bold' fill='#BE123C'>Post Hoc Fallacy</text></g><rect x='20' y='110' width='500' height='50' rx='6' fill='#F8FAFC' stroke='#CBD5E1' stroke-width='1.2'/><text x='270' y='130' text-anchor='middle' font-family='sans-serif' font-size='10.5' font-weight='bold' fill='#1E293B'>3 Syarat Kausalitas Sahih:</text><text x='270' y='148' text-anchor='middle' font-family='sans-serif' font-size='10' fill='#475569'>1. Urutan Temporal (X dulu baru Y) • 2. Kovariansi Data • 3. Tidak Ada Faktor Ketiga (Z)</text></svg><div class="cell-sub" style="margin-top:6px;">Alur validasi hubungan kausalitas (sebab-akibat) dan pemisahan dari korelasi semu.</div></div></div>
+<div class="card"><h2>Yang Sering Bikin Terkecoh</h2><ul><li>Mengira dua kejadian yang berurutan atau naik bareng otomatis punya hubungan sebab-akibat langsung.</li><li>Tertukar arah panah mana yang penyebab dan mana yang akibat saat membaca pilihan jawaban A dan B.</li></ul></div>
+<div class="card"><h2>Variasi Soal</h2><div class="legacy-note">Draf pra-revisi: tab variasi diratakan ke 1 deret progresif.</div><div class="var-nav"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button><button type="button" class="var-pill" data-target="var-5">V5</button><button type="button" class="var-pill" data-target="var-6">V6</button></div></div><div class="var-panel active" id="var-1"><h3>V1. Format Baku 5 Opsi Hubungan Pernyataan (A dan B Saling Berhubungan/Tidak)</h3><p>Pernyataan A: Hujan ekstrem mengguyur wilayah hulu sungai selama tiga hari berturut-turut sehingga air meluap melewati tanggul. Pernyataan B: Harga sayuran daun di pasar induk melonjak tajam karena pasokan dari desa pertanian terhambat banjir.</p><button type="button" class="btn-toggle" data-reveal="rev-var-1"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><p><strong>Langkah Berpikir:</strong> Pertama, cek urutan waktunya. Hujan di hulu bikin sungai meluap (A), lalu luapan banjir ini menghambat pengiriman sayur hingga harganya naik (B). Artinya, ada rantai logis yang menghubungkan A menuju B.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Fakta di Teks</th><th>Lompatan Asumsi (Jebakan)</th></tr><tr><td>Hujan hulu meluapkan air; banjir menaikkan harga sayur</td><td>Semua bahan pangan pasti ikut langka</td></tr><tr><td>Arah pengaruh bergerak urut dari A ke B</td><td>Kenaikan harga sayur akan berlangsung selamanya</td></tr></table></div><p><strong>Uji Kepastian:</strong> Gambar arah panahnya ($A \rightarrow B$). Karena luapan banjir pada A menjadi pemicu terhambatnya pasokan pada B, maka hubungan $A$ menyebabkan $B$ berstatus <strong>Mungkin Benar</strong> (tinggal ikuti alur teks tanpa menambah asumsi luar).</p><div class="card-soft"><p>Menilai hubungan dua pernyataan terpisah: apakah membentuk sebab-akibat langsung, dua akibat dari satu sebab, atau tidak berhubungan.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Kausalitas Berantai (Chain Causation: A -&gt; B -&gt; C)</h3><p>Kenaikan pajak impor komponen chip mendorong lonjakan biaya perakitan ponsel dalam negeri ($A \rightarrow B$). Akibatnya, produsen menaikkan harga jual ponsel di toko sehingga daya beli masyarakat kelas menengah turun ($B \rightarrow C$).</p><button type="button" class="btn-toggle" data-reveal="rev-var-2"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><p><strong>Langkah Berpikir:</strong> Ikuti efek dominonya dari awal sampai akhir. Pajak impor naik ($A$) bikin biaya produksi bengkak ($B$), lalu biaya bengkak memaksa harga jual naik dan daya beli turun ($C$). Selama tidak ada yang menahan di tengah jalan, ujung awal ($A$) pasti berdampak ke ujung akhir ($C$).</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Fakta di Teks</th><th>Lompatan Asumsi (Jebakan)</th></tr><tr><td>Efek domino berjalan urut dari A ke B lalu ke C</td><td>Penurunan daya beli pasti bikin produsen bangkrut</td></tr><tr><td>Setiap sambungan punya alasan ekonomi yang masuk akal</td><td>Semua pembeli pasti pindah ke ponsel bekas</td></tr></table></div><p><strong>Uji Kepastian:</strong> Pastikan seluruh sambungan rantai tetap utuh. Dalam sebab-akibat berantai, klaim bahwa ujung awal memengaruhi ujung akhir ($A \rightarrow C$) bernilai <strong>Mungkin Benar</strong>, sedangkan klaim yang memutus rantai tanpa alasan baru bernilai <strong>Pasti Salah</strong> karena menabrak fakta teks.</p><div class="card-soft"><p>Menghubungkan penyebab awal (A) dengan akibat akhir (C) lewat satu atau lebih kejadian perantara (B).</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Jebakan Korelasi vs Kausalitas (Cum Hoc Ergo Propter Hoc &amp; Post Hoc)</h3><p>Setelah sekolah memasang papan tulis pintar baru di awal semester, nilai rata-rata ujian matematika siswa naik $12\%$ dibanding semester lalu. Kepala sekolah menyimpulkan bahwa papan tulis baru itu adalah penyebab utama naiknya nilai siswa.</p><button type="button" class="btn-toggle" data-reveal="rev-var-3"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><p><strong>Langkah Berpikir:</strong> Hati-hati dengan jebakan <em>terjadi lebih dulu = pasti penyebab</em>. Papan tulis dipasang lalu nilai naik, tapi apakah cuma itu yang berubah? Bisa saja guru baru menerapkan jam tambahan atau soal ujiannya memang lebih mudah.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Fakta di Teks</th><th>Lompatan Asumsi (Jebakan)</th></tr><tr><td>Pemasangan alat terjadi lebih dulu sebelum nilai naik (<em>Post Hoc</em>)</td><td>Alat baru terbukti secara ilmiah menaikkan nilai</td></tr><tr><td>Kedua hal muncul di semester yang sama (<em>Cum Hoc</em>)</td><td>Sekolah lain pasti naik nilainya kalau pasang alat serupa</td></tr></table></div><p><strong>Uji Kepastian:</strong> Tanpa mengunci faktor lain, kesimpulan kepala sekolah cuma berstatus <strong>Mungkin Benar</strong> (belum pasti). Kesimpulan ini akan langsung <strong>diperlemah</strong> kalau ternyata guru baru saja mengadakan kelas tambahan intensif sebelum ujian.</p><div class="card-soft"><p>Membongkar kesimpulan sebab-akibat yang keliru karena cuma mengandalkan urutan waktu (Post Hoc) atau kejadian bersamaan (Cum Hoc).</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Identifikasi Faktor Penyebab Bersama (Common Cause / Variabel Perancu)</h3><p>Data Dinas Kesehatan menunjukkan wilayah permukiman yang punya banyak apotek juga mencatat angka kasus infeksi saluran pernapasan (ISPA) yang tinggi. Pengamat menyimpulkan bahwa banyaknya apotek memicu tingginya kasus ISPA warga sekitar.</p><button type="button" class="btn-toggle" data-reveal="rev-var-4"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><p><strong>Langkah Berpikir:</strong> Secara logika sehat, apotek menjual obat—bukan menyebarkan penyakit pernapasan. Kalau A (apotek) dan B (ISPA) sama-sama tinggi di satu tempat, pasti ada biang kerok ketiga ($Z$) yang memicu keduanya, yaitu <strong>kepadatan penduduk atau polusi udara kota</strong>.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Fakta di Teks</th><th>Lompatan Asumsi (Jebakan)</th></tr><tr><td>Jumlah apotek dan kasus ISPA sama-sama tinggi</td><td>Keberadaan apotek bikin warga terkena ISPA</td></tr><tr><td>Kedua hal ditemukan di wilayah yang sama</td><td>Menutup apotek akan menurunkan angka kasus ISPA</td></tr></table></div><p><strong>Uji Kepastian:</strong> Cari faktor ketiga ($Z$) yang secara masuk akal memicu $A$ dan $B$ sekaligus ($Z \rightarrow A$ dan $Z \rightarrow B$). Klaim bahwa apotek memicu ISPA berstatus <strong>Mungkin Salah</strong>, sedangkan dugaan bahwa keduanya dipicu polusi udara tinggi berstatus <strong>Mungkin Benar</strong> dan langsung <strong>memperlemah</strong> klaim pengamat.</p><div class="card-soft"><p>Menemukan faktor induk tersembunyi (Z) yang memicu dua kejadian (A dan B) sekaligus.</p></div></div></div><div class="var-panel" id="var-5"><h3>V5. Kausalitas Terbalik (Reverse Causation: Akibat Diklaim Sebagai Sebab)</h3><p>Survei gaya hidup mencatat bahwa pekerja yang rutin minum minuman berenergi setiap malam cenderung mengalami kelelahan kronis lebih tinggi. Peneliti menyimpulkan bahwa minuman berenergi adalah penyebab utama kelelahan kronis pada pekerja.</p><button type="button" class="btn-toggle" data-reveal="rev-var-5"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-5"><p><strong>Langkah Berpikir:</strong> Coba balik arah panahnya! Apakah minuman berenergi bikin lelah, atau justru pekerja yang <strong>sudah kelelahan karena lembur</strong> akhirnya minum minuman berenergi supaya tetap melek? Survei satu waktu tidak bisa membedakan mana yang muncul duluan.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Fakta di Teks</th><th>Lompatan Asumsi (Jebakan)</th></tr><tr><td>Peminum minuman berenergi punya tingkat kelelahan tinggi</td><td>Minuman berenergi adalah penyebab utama kelelahan</td></tr><tr><td>Data diambil dari survei korelasi satu waktu</td><td>Berhenti minum otomatis menghilangkan rasa lelah</td></tr></table></div><p><strong>Uji Kepastian:</strong> Selalu uji arah sebaliknya ($B \rightarrow A$). Karena arah sebab-akibatnya sangat mungkin terbalik, kesimpulan peneliti berstatus <strong>Mungkin Salah</strong> dan akan <strong>diperlemah</strong> telak jika data lanjutan menunjukkan pekerja baru mulai minum setelah mengalami kurang tidur berat.</p><div class="card-soft"><p>Membalik arah panah sebab-akibat (B -&gt; A) saat hal yang dituduh sebagai akibat justru merupakan pemicu awalnya.</p></div></div></div><div class="var-panel" id="var-6"><h3>V6. Analisis Penyebab Utama vs Penyebab Tambahan dalam Wacana Eksperimen</h3><p>Dalam uji coba pertanian, lahan A diberi pupuk hayati dan irigasi tetes sehingga panen naik $40\%$, sedangkan lahan B hanya diberi irigasi tetes dan panen naik $32\%$. Peneliti menyimpulkan bahwa irigasi tetes berperan sebagai penyebab utama lonjakan panen.</p><button type="button" class="btn-toggle" data-reveal="rev-var-6"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-6"><p><strong>Langkah Berpikir:</strong> Kita hitung selisih kontribusinya. Irigasi tetes sendirian sudah menyumbang kenaikan $32\%$. Saat ditambah pupuk hayati, totalnya jadi $40\%$—artinya pupuk hayati cuma menambah selisih $40\% - 32\% = 8\%$. Jelas irigasi tetes punya porsi pengaruh jauh lebih besar.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Fakta di Teks</th><th>Lompatan Asumsi (Jebakan)</th></tr><tr><td>Irigasi tetes menyumbang $32\%$ dari total kenaikan $40\%$</td><td>Pupuk hayati tidak ada gunanya sama sekali</td></tr><tr><td>Pupuk hayati memberi tambahan sebesar $8\%$</td><td>Gabungan keduanya pasti cocok untuk semua tanaman</td></tr></table></div><p><strong>Uji Kepastian:</strong> Bandingkan selisih angka antar kelompok uji. Klaim bahwa pupuk hayati tidak berguna bernilai <strong>Pasti Salah</strong> karena terbukti menyumbang kenaikan $8\%$, sedangkan klaim bahwa irigasi tetes adalah penyebab utama berstatus <strong>Mungkin Benar</strong> untuk tanaman uji tersebut.</p><div class="card-soft"><p>Memisahkan bobot pengaruh penyebab utama dan penyebab tambahan dengan menghitung selisih hasil antar kelompok uji.</p></div></div></div></div>
+<h3>Uji Pemahaman (3 Soal)</h3><div class="card"><h3>Soal 1<span class="soal-meta-badge">PG 5 Opsi</span></h3><p>Perhatikan dua pernyataan berikut!</p><ul><li><strong>Pernyataan A:</strong> Tingkat penjualan jas hujan dan payung di kota pesisir meningkat sebesar $65\%$ selama bulan Januari.</li><li><strong>Pernyataan B:</strong> Jumlah keluhan kerusakan jalan berlubang di jalan protokol kota pesisir melonjak dua kali lipat pada bulan yang sama.</li></ul><p>Manakah pilihan berikut yang PALING TEPAT menggambarkan hubungan antara Pernyataan A dan Pernyataan B?</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Pernyataan A adalah penyebab dan Pernyataan B adalah akibat.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Pernyataan B adalah penyebab dan Pernyataan A adalah akibat.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Pernyataan A dan B adalah penyebab, namun tidak saling berhubungan.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Pernyataan A dan B adalah akibat dari dua penyebab yang tidak sama.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Pernyataan A dan B adalah akibat dari suatu penyebab yang sama.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: E</strong></p><p>Orang beli jas hujan (<strong>Pernyataan A</strong>) jelas tidak bikin jalanan aspal berlubang (<strong>Pernyataan B</strong>), begitu pula sebaliknya. Keduanya muncul bareng di bulan Januari karena dipicu satu biang kerok yang sama (<em>common cause</em>), yaitu <strong>tingginya curah hujan</strong> di kota pesisir itu. Jadi, kedua pernyataan adalah akibat dari suatu penyebab yang sama (<strong>Opsi E</strong> benar). <strong>Opsi A</strong> dan <strong>B</strong> salah arah panah, sedangkan <strong>Opsi C</strong> dan <strong>D</strong> gagal melihat pemicu bersama di balik keduanya.</p></div></div><div class="card"><h3>Soal 2<span class="soal-meta-badge">PG 5 Opsi</span></h3><p>Kemarau panjang menurunkan debit air waduk pembangkit listrik tenaga air sehingga pasokan listrik ke kawasan industri berkurang. Berkurangnya pasokan listrik memaksa pabrik membatasi jam kerja mesin dan menurunkan jumlah produksi harian. Berdasarkan rantai sebab-akibat tersebut, pernyataan: <em>&#x27;Kemarau panjang tidak memiliki pengaruh apa pun terhadap jumlah produksi harian pabrik di kawasan industri&#x27;</em> bernilai ....</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Pasti Benar</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Mungkin Benar</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Pasti Salah</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Mungkin Salah</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Tidak Relevan</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: C</strong></p><p>Teks menyusun efek domino yang utuh dari awal sampai akhir: kemarau panjang ($A$) $\rightarrow$ debit waduk dan listrik turun ($B$) $\rightarrow$ jam mesin dibatasi dan produksi pabrik turun ($C$). Pernyataan bahwa kemarau panjang <em>tidak memiliki pengaruh apa pun</em> terhadap jumlah produksi menabrak langsung rantai sebab-akibat yang sudah tertulis jelas di teks, sehingga nilainya <strong>Pasti Salah</strong> (<strong>Opsi C</strong>).</p></div></div><div class="card"><h3>Soal 3<span class="soal-meta-badge">PG 5 Opsi</span></h3><p>Sebuah survei menemukan bahwa mahasiswa yang sering mengonsumsi suplemen vitamin fokus punya tingkat stres akademik jauh lebih tinggi dibanding mahasiswa yang tidak mengonsumsinya. Tim peneliti menyimpulkan bahwa konsumsi suplemen vitamin fokus memicu munculnya stres akademik berat pada mahasiswa. Manakah temuan berikut yang PALING MENUNJUKKAN kelemahan kesimpulan peneliti tersebut?</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Sebagian besar suplemen vitamin fokus dijual bebas di apotek sekitar kampus dengan harga terjangkau.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Mahasiswa yang sudah mengalami tekanan ujian dan stres akademik tinggi justru terdorong membeli suplemen agar tetap fokus belajar.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Mahasiswa yang tidak mengonsumsi suplemen vitamin cenderung memiliki jam tidur malam yang lebih teratur.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Kandungan vitamin B kompleks di dalam suplemen terbukti aman dikonsumsi sesuai dosis harian yang dianjurkan.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Tingkat stres akademik mahasiswa cenderung meningkat tajam menjelang pekan ujian akhir semester di seluruh fakultas.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: B</strong></p><p>Peneliti terjebak pada <strong>sebab-akibat terbalik</strong> (<em>reverse causation</em>) dengan menuduh suplemen ($A$) sebagai penyebab stres ($B$). <strong>Opsi B</strong> membalik arah panah ke posisi yang masuk akal ($B \rightarrow A$): mahasiswa yang sudah duluan stres menghadapi ujian justru membeli suplemen supaya kuat belajar. Jadi, stres adalah penyebabnya, bukan akibatnya. <strong>Opsi A</strong> dan <strong>D</strong> cuma bahas harga dan keamanan obat, <strong>Opsi C</strong> membandingkan jam tidur kelompok lain, dan <strong>Opsi E</strong> hanya menyebut waktu munculnya stres tanpa membantah arah sebab-akibatnya.</p></div></div>
+    </div>
+    <div class="footer">content/pu/pu-01-03.json &middot; 2026-12-28 09:59 WIB</div>
+  </main>
+  
+<script>
+  (function () {
+    const scales = [0.88, 0.94, 1, 1.1, 1.2, 1.3];
+    let idx = 2;
+    const root = document.documentElement;
+    function applyScale() {
+      root.style.setProperty('--font-scale', String(scales[idx]));
+    }
+    const btnDec = document.getElementById('font-dec');
+    const btnReset = document.getElementById('font-reset');
+    const btnInc = document.getElementById('font-inc');
+    if (btnDec) btnDec.addEventListener('click', () => { if (idx > 0) { idx--; applyScale(); } });
+    if (btnReset) btnReset.addEventListener('click', () => { idx = 2; applyScale(); });
+    if (btnInc) btnInc.addEventListener('click', () => { if (idx < scales.length - 1) { idx++; applyScale(); } });
+
+    function updateScrollHints() {
+      document.querySelectorAll('.table-wrap').forEach((wrap) => {
+        const hint = wrap.previousElementSibling;
+        if (hint && hint.classList.contains('scroll-hint')) {
+          hint.classList.toggle('show', wrap.scrollWidth > wrap.clientWidth + 4);
+        }
+      });
+    }
+    window.addEventListener('resize', updateScrollHints);
+    setTimeout(updateScrollHints, 120);
+
+    // Tab variasi 1 deret
+    const pills = document.querySelectorAll('.var-pill[data-target]');
+    const panels = document.querySelectorAll('.var-panel');
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const target = pill.getAttribute('data-target');
+        pills.forEach((p) => p.classList.toggle('active', p === pill));
+        panels.forEach((pn) => pn.classList.toggle('active', pn.id === target));
+        setTimeout(updateScrollHints, 50);
+      });
+    });
+
+    function highlightTcGroup(groupId, pickedIdx) {
+      const box = document.getElementById(groupId);
+      if (!box) return;
+      const ans = parseInt(box.getAttribute('data-ans'), 10);
+      box.querySelectorAll('.tc-opt').forEach((opt) => {
+        const oi = parseInt(opt.getAttribute('data-oi'), 10);
+        opt.classList.remove('benar', 'salah');
+        if (oi === ans) opt.classList.add('benar');
+        else if (pickedIdx !== null && oi === pickedIdx) opt.classList.add('salah');
+      });
+    }
+
+    function setRevealState(btn, open) {
+      const revId = btn.getAttribute('data-reveal');
+      const box = document.getElementById(revId);
+      if (!box) return;
+      box.classList.toggle('open', open);
+      const labelClosed = btn.getAttribute('data-label-closed') || 'Lihat Jawaban & Bedah Pola';
+      const labelOpen = btn.getAttribute('data-label-open') || 'Sembunyikan Pembahasan';
+      btn.textContent = open ? labelOpen : labelClosed;
+      const tcId = btn.getAttribute('data-tc');
+      if (tcId && open) highlightTcGroup(tcId, null);
+      const card = btn.closest('.card');
+      if (card) {
+        card.querySelectorAll('.bs-ans').forEach((el) => el.classList.toggle('open', open));
+      }
+      if (open) setTimeout(updateScrollHints, 50);
+    }
+
+    document.querySelectorAll('.tc-opt[data-group]').forEach((opt) => {
+      opt.addEventListener('click', () => {
+        const gid = opt.getAttribute('data-group');
+        const oi = parseInt(opt.getAttribute('data-oi'), 10);
+        highlightTcGroup(gid, oi);
+        const btn = document.querySelector('.btn-toggle[data-tc="' + gid + '"]');
+        if (btn) setRevealState(btn, true);
+      });
+    });
+
+    document.querySelectorAll('.btn-toggle[data-reveal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const box = document.getElementById(btn.getAttribute('data-reveal'));
+        if (!box) return;
+        setRevealState(btn, !box.classList.contains('open'));
+      });
+    });
+
+    let activeFocus = 'ALL';
+    let activeSubtes = 'ALL';
+    function applyIndexFilters() {
+      document.querySelectorAll('.index-link[data-subtes]').forEach((link) => {
+        const sub = link.getAttribute('data-subtes') || '';
+        const role = link.getAttribute('data-role') || '';
+        const ready = link.getAttribute('data-ready') === '1';
+        const matchSub = (activeSubtes === 'ALL' || sub === activeSubtes);
+        let matchFocus = true;
+        if (activeFocus === 'READY') matchFocus = ready;
+        else if (activeFocus === 'TODO') matchFocus = !ready;
+        else if (activeFocus === 'KLASTER') matchFocus = (role === 'patokan_klaster');
+        else if (activeFocus === 'UNIK') matchFocus = (role === 'unik_manual');
+        link.style.display = (matchSub && matchFocus) ? 'block' : 'none';
+      });
+    }
+
+    document.querySelectorAll('.filter-chip[data-focus]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        activeFocus = chip.getAttribute('data-focus') || 'ALL';
+        document.querySelectorAll('.filter-chip[data-focus]').forEach((c) => c.classList.toggle('active', c === chip));
+        applyIndexFilters();
+      });
+    });
+
+    document.querySelectorAll('.filter-chip[data-subtes]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        activeSubtes = chip.getAttribute('data-subtes') || 'ALL';
+        document.querySelectorAll('.filter-chip[data-subtes]').forEach((c) => c.classList.toggle('active', c === chip));
+        applyIndexFilters();
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

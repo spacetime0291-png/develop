@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Optimasi Biaya dan Perencanaan Anggaran — Preview UTBK</title>
+  <style>
+  :root {
+    --font-scale: 1;
+    --bg: #0B1120;
+    --surface: #111827;
+    --surface-2: #0F172A;
+    --surface-3: #162033;
+    --border: #1E293B;
+    --border-strong: #334155;
+    --text: #E2E8F0;
+    --text-muted: #94A3B8;
+    --text-strong: #F8FAFC;
+    --accent: #38BDF8;
+    --accent-soft: #7DD3FC;
+    --ok: #22C55E;
+    --ok-soft: rgba(20, 83, 45, 0.34);
+    --ok-text: #4ADE80;
+    --err: #EF4444;
+    --err-soft: rgba(127, 29, 29, 0.3);
+    --err-text: #FCA5A5;
+    --warn-text: #FCD34D;
+    --warn-soft: rgba(245, 158, 11, 0.14);
+  }
+  * { box-sizing: border-box; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body {
+    margin: 0;
+    padding: 10px 8px 48px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.58;
+  }
+  .container {
+    width: 100%;
+    max-width: 460px;
+    min-width: 0;
+    margin: 0 auto;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    position: sticky;
+    top: 0;
+    z-index: 25;
+    background: rgba(11, 17, 32, 0.96);
+    backdrop-filter: blur(8px);
+    padding: 7px 2px;
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .font-ctrl {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 2px 4px;
+  }
+  .font-ctrl button {
+    background: transparent;
+    border: none;
+    color: var(--text-strong);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    min-width: 30px;
+  }
+  .font-ctrl button:hover { background: #1E293B; }
+  .font-ctrl button#font-reset {
+    color: var(--accent-soft);
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-radius: 0;
+  }
+  #content-root {
+    font-size: calc(15px * var(--font-scale));
+    line-height: 1.58;
+    min-width: 0;
+  }
+  #content-root, .card, .card-soft, .rule-card, .diff-card, .tc-box,
+  .xray-box, .bs-card, .drawer-card, .drawer-item, .opsi-item,
+  p, li, h1, h2, h3, td, th, blockquote {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    min-width: 0;
+  }
+  #content-root h1 {
+    margin: 0 0 6px;
+    font-size: 1.28em;
+    line-height: 1.3;
+    color: var(--text-strong);
+  }
+  #content-root h2 {
+    margin: 0 0 8px;
+    font-size: 1.02em;
+    line-height: 1.35;
+    color: var(--accent-soft);
+  }
+  #content-root h3 {
+    margin: 10px 0 6px;
+    font-size: 0.96em;
+    line-height: 1.38;
+    color: var(--text-strong);
+  }
+  #content-root p { margin: 0 0 8px; font-size: 1em; }
+  #content-root p:last-child { margin-bottom: 0; }
+  #content-root ul, #content-root ol { margin: 6px 0 10px 18px; padding: 0; font-size: 1em; }
+  #content-root li { margin-bottom: 5px; }
+  blockquote {
+    margin: 8px 0;
+    padding: 9px 11px;
+    background: var(--surface-2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    color: var(--text-strong);
+    font-size: 0.95em;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    color: var(--accent-soft);
+    font-size: 0.72em;
+    font-weight: 700;
+  }
+  .badge-freq {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--warn-soft);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: var(--warn-text);
+    font-size: 0.72em;
+    font-weight: 600;
+  }
+  .badge-pola {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.42);
+    color: #BAE6FD;
+    font-size: 0.71em;
+    font-weight: 700;
+  }
+  .badge-en {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(167, 139, 250, 0.16);
+    border: 1px solid rgba(167, 139, 250, 0.42);
+    color: #DDD6FE;
+    font-size: 0.71em;
+    font-weight: 700;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px;
+    margin-bottom: 12px;
+  }
+  .card-soft {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 10px 12px;
+    margin-top: 10px;
+  }
+  .card-intro {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    font-size: 0.94em;
+  }
+  .card-warn {
+    background: rgba(127, 29, 29, 0.25);
+    border: 1px solid rgba(239, 68, 68, 0.55);
+    border-radius: 10px;
+    padding: 10px 12px;
+    color: var(--err-text);
+    font-size: 0.88em;
+    margin: 8px 0;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.86em;
+    background: #1E293B;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #FDE68A;
+  }
+  pre {
+    background: #020617;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    font-size: 0.8em;
+    line-height: 1.48;
+  }
+  .svg-wrap {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px;
+    margin: 10px 0;
+    overflow: hidden;
+    text-align: center;
+  }
+  .svg-wrap svg {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+  .cell-sub {
+    color: var(--text-muted);
+    font-size: 0.88em;
+    line-height: 1.48;
+  }
+  .cell-simbol {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.82em;
+    color: var(--accent-soft);
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  /* Stacked Rule Card (pengganti tabel 3 kolom sempit di HP 360px) */
+  .rule-list { display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }
+  .rule-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 11px;
+    padding: 10px 11px;
+  }
+  .rule-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+  .rule-title { font-weight: 700; color: var(--text-strong); font-size: 0.94em; }
+  .rule-example {
+    font-size: 0.88em;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 9px;
+    margin-bottom: 7px;
+  }
+  .rule-pair { display: flex; flex-direction: column; gap: 6px; }
+  .rule-ok, .rule-err {
+    border-radius: 8px;
+    padding: 7px 9px;
+    font-size: 0.87em;
+    line-height: 1.45;
+  }
+  .rule-ok {
+    background: rgba(20, 83, 45, 0.22);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    border-left: 3px solid var(--ok);
+  }
+  .rule-err {
+    background: rgba(127, 29, 29, 0.22);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    border-left: 3px solid var(--err);
+  }
+  .rule-tag {
+    display: block;
+    font-size: 0.78em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 2px;
+  }
+  .rule-ok .rule-tag { color: var(--ok-text); }
+  .rule-err .rule-tag { color: var(--err-text); }
+  /* Stacked Diff Card (T1B Salah -> Benar) */
+  .diff-list { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+  .diff-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-size: 0.89em;
+  }
+  .diff-label { font-size: 0.76em; font-weight: 700; color: var(--accent-soft); margin-bottom: 5px; }
+  .diff-bad {
+    background: var(--err-soft);
+    border-left: 3px solid var(--err);
+    padding: 6px 8px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+    color: #FEE2E2;
+  }
+  .diff-good {
+    background: var(--ok-soft);
+    border-left: 3px solid var(--ok);
+    padding: 6px 8px;
+    border-radius: 6px;
+    color: #DCFCE7;
+  }
+  .diff-note {
+    margin-top: 5px;
+    font-size: 0.84em;
+    color: var(--text-muted);
+  }
+  /* Safe-Scroll Trace Table (khusus T2B / tabel data) */
+  .scroll-hint {
+    display: none;
+    font-size: 0.74em;
+    color: var(--accent-soft);
+    margin: 2px 0 4px;
+    text-align: right;
+  }
+  .scroll-hint.show { display: block; }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    -webkit-overflow-scrolling: touch;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84em;
+    line-height: 1.42;
+  }
+  th, td {
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    padding: 7px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th:last-child, td:last-child { border-right: none; }
+  tr:last-child td { border-bottom: none; }
+  th {
+    background: #1E293B;
+    color: var(--text-strong);
+    font-weight: 700;
+  }
+  .trace-table-wrap table { min-width: 340px; width: max-content; }
+  .trace-table-wrap th:first-child,
+  .trace-table-wrap td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: #172033;
+    font-weight: 700;
+    color: var(--accent-soft);
+    box-shadow: 2px 0 4px rgba(0, 0, 0, 0.35);
+  }
+  /* Navigasi variasi 1 deret progresif */
+  .var-nav { margin: 8px 0 12px; }
+  .var-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .var-pill {
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.8em;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    min-width: 38px;
+    text-align: center;
+  }
+  .var-pill.active {
+    background: #0284C7;
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+  .var-panel { display: none; }
+  .var-panel.active { display: block; }
+  .legacy-note {
+    font-size: 0.75em;
+    color: var(--warn-text);
+    margin: 0 0 8px;
+    background: var(--warn-soft);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 8px;
+    padding: 5px 8px;
+  }
+  /* Tebak Cepat eksplisit & interaktif */
+  .tc-box {
+    background: var(--surface-3);
+    border: 1px solid var(--border-strong);
+    border-radius: 11px;
+    padding: 10px;
+    margin: 10px 0 6px;
+  }
+  .tc-tag {
+    display: inline-block;
+    font-size: 0.7em;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent-soft);
+    margin-bottom: 4px;
+  }
+  .tc-question {
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: 0.94em;
+    margin-bottom: 8px;
+  }
+  .tc-explain {
+    background: var(--surface-2);
+    border-left: 3px solid var(--ok);
+    border-radius: 0 8px 8px 0;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    font-size: 0.89em;
+  }
+  .opsi-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.92em;
+    font-family: inherit;
+    line-height: 1.46;
+  }
+  button.opsi-item { cursor: pointer; }
+  button.opsi-item:hover { border-color: var(--accent); }
+  .opsi-item:last-child { margin-bottom: 0; }
+  .opsi-item.benar {
+    border-color: var(--ok);
+    background: var(--ok-soft);
+    color: var(--text-strong);
+  }
+  .opsi-item.salah {
+    border-color: var(--err);
+    background: var(--err-soft);
+    color: #FEE2E2;
+  }
+  .opsi-label {
+    font-weight: 800;
+    color: var(--accent);
+    min-width: 20px;
+    flex-shrink: 0;
+  }
+  .opsi-item.benar .opsi-label { color: var(--ok-text); }
+  .opsi-item.salah .opsi-label { color: var(--err-text); }
+  .opsi-text { flex: 1; min-width: 0; }
+  /* X-Ray Bukti (T4) */
+  .xray-box {
+    background: rgba(2, 132, 199, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-left: 3px solid var(--accent);
+    border-radius: 9px;
+    padding: 9px 10px;
+    margin: 8px 0 10px;
+    font-size: 0.89em;
+  }
+  .xray-tag {
+    display: inline-block;
+    font-size: 0.72em;
+    font-weight: 800;
+    color: var(--accent-soft);
+    background: #0F172A;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 1px 7px;
+    margin-bottom: 5px;
+  }
+  .xray-quote {
+    color: var(--text-strong);
+    font-style: italic;
+    margin-bottom: 5px;
+  }
+  .xray-para { color: #BBF7D0; font-size: 0.94em; }
+  /* Drawer Wacana inline (T4) */
+  details.passage-drawer {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    margin: 6px 0 10px;
+    overflow: hidden;
+  }
+  details.passage-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 8px 10px;
+    font-size: 0.84em;
+    font-weight: 700;
+    color: var(--accent-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  details.passage-drawer > summary::-webkit-details-marker { display: none; }
+  details.passage-drawer > summary::after { content: "Buka ▾"; font-size: 0.85em; color: var(--text-muted); }
+  details.passage-drawer[open] > summary::after { content: "Tutup ▴"; }
+  .passage-box {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 10px 12px;
+    max-height: 300px;
+    overflow-y: auto;
+    font-size: 0.9em;
+    line-height: 1.62;
+    -webkit-overflow-scrolling: touch;
+  }
+  .passage-hint {
+    font-size: 0.74em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  /* Format Zona 3: P vs Q, KD, Pernyataan 1-2-3-4, Benar-Salah, Isian Singkat */
+  .pq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 8px 0 10px;
+  }
+  .pq-col {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 8px 10px;
+    text-align: center;
+    min-width: 0;
+  }
+  .pq-head {
+    font-weight: 800;
+    color: var(--accent-soft);
+    font-size: 0.82em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+  .kd-stmt {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-left: 3px solid #A78BFA;
+    border-radius: 8px;
+    padding: 7px 10px;
+    margin: 6px 0;
+    font-size: 0.92em;
+  }
+  .bs-list { display: flex; flex-direction: column; gap: 7px; margin: 8px 0 10px; }
+  .bs-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-size: 0.9em;
+  }
+  .bs-no { font-size: 0.75em; font-weight: 800; color: var(--accent-soft); margin-bottom: 3px; }
+  .bs-ans {
+    display: none;
+    margin-top: 6px;
+    padding-top: 5px;
+    border-top: 1px dashed var(--border-strong);
+    font-size: 0.85em;
+  }
+  .bs-ans.open { display: block; }
+  .bs-pill-true, .bs-pill-false {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.8em;
+    margin-right: 6px;
+  }
+  .bs-pill-true { background: var(--ok-soft); border: 1px solid var(--ok); color: var(--ok-text); }
+  .bs-pill-false { background: var(--err-soft); border: 1px solid var(--err); color: var(--err-text); }
+  .short-answer-box {
+    background: var(--surface-2);
+    border: 1px dashed var(--border-strong);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 8px 0 6px;
+  }
+  .short-answer-label {
+    font-size: 0.75em;
+    font-weight: 700;
+    color: var(--accent-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 5px;
+  }
+  .short-answer-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    color: var(--text-strong);
+    padding: 9px 10px;
+    font-size: 0.94em;
+    font-family: inherit;
+  }
+  .short-answer-input:focus { outline: none; border-color: var(--accent); }
+  .soal-meta-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    color: var(--accent-soft);
+    font-size: 0.7em;
+    font-weight: 700;
+    vertical-align: middle;
+  }
+  .btn-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 8px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: #1E293B;
+    color: var(--accent-soft);
+    font-size: 0.88em;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-toggle:hover { border-color: var(--accent); }
+  .reveal-box {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-strong);
+  }
+  .reveal-box.open { display: block; }
+  /* Laci referensi detail_materi_lengkap (TABEL_LACI) */
+  details.drawer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  details.drawer-card > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 12px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.94em;
+    color: var(--accent-soft);
+  }
+  details.drawer-card > summary::-webkit-details-marker { display: none; }
+  details.drawer-card > summary::after {
+    content: "▸";
+    color: var(--accent);
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+  }
+  details.drawer-card[open] > summary::after { transform: rotate(90deg); }
+  .drawer-body { padding: 0 11px 11px; border-top: 1px solid var(--border); }
+  details.drawer-group {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    margin-top: 8px;
+    overflow: hidden;
+  }
+  details.drawer-group > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 9px 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.88em;
+    color: var(--text-strong);
+  }
+  details.drawer-group > summary::-webkit-details-marker { display: none; }
+  details.drawer-group > summary::after { content: "+"; color: var(--accent-soft); font-weight: 700; }
+  details.drawer-group[open] > summary::after { content: "−"; }
+  .drawer-group-body { padding: 0 10px 10px; border-top: 1px solid var(--border); }
+  .drawer-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 10px;
+    margin-top: 7px;
+    font-size: 0.86em;
+    line-height: 1.46;
+  }
+  .drawer-item-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; }
+  .drawer-field { margin-top: 4px; color: var(--text); }
+  .drawer-field-label {
+    font-size: 0.78em;
+    font-weight: 700;
+    color: var(--text-muted);
+    display: block;
+  }
+  .drawer-field-trap .drawer-field-label { color: var(--err-text); }
+  /* Step timeline (T3 / T2A) */
+  .step-block {
+    border-left: 2px solid var(--accent);
+    padding-left: 10px;
+    margin: 8px 0;
+  }
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+  .katex { font-size: 1em; }
+  /* Index page */
+  .index-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 13px;
+    margin-bottom: 8px;
+  }
+  .index-link:hover { border-color: var(--accent); }
+  .index-link.is-todo { opacity: 0.78; }
+  .index-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; align-items: center; }
+  .index-pill {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 0.7em;
+    font-weight: 700;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--accent-soft);
+  }
+  .index-pill.ready { background: var(--ok-soft); border-color: var(--ok); color: var(--ok-text); }
+  .index-pill.todo { background: var(--surface-2); border-color: var(--border-strong); color: var(--text-muted); }
+  .index-pill.unik { background: rgba(167, 139, 250, 0.16); border-color: rgba(167, 139, 250, 0.42); color: #DDD6FE; }
+  .index-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; font-size: 0.95em; }
+  .index-meta { font-size: 0.77em; color: var(--text-muted); }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+  .filter-chip {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.76em;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-chip.active { background: #0284C7; border-color: var(--accent); color: #fff; }
+  .footer { margin-top: 20px; text-align: center; font-size: 11px; color: #64748B; }
+  @media (max-width: 390px) {
+    body { padding: 8px 6px 40px; }
+    .card { padding: 12px; }
+  }
+</style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+
+</head>
+<body>
+  <main class="container">
+    <div class="topbar">
+      <a href="index.html">&larr; Daftar</a>
+      <div class="font-ctrl" aria-label="Ukuran teks"><button type="button" id="font-dec" aria-label="Perkecil teks">A-</button><button type="button" id="font-reset" aria-label="Reset ukuran teks">A</button><button type="button" id="font-inc" aria-label="Perbesar teks">A+</button></div>
+    </div>
+    <div id="content-root">
+      <div class="card"><div class="meta-row"><span class="badge">Subtes 7: Penalaran Matematika (PM)</span><span class="badge">INTI</span><span class="badge-freq">&#128293; Sangat Tinggi</span></div><h1>Optimasi Biaya dan Perencanaan Anggaran</h1><div class="cell-sub">Bab 1: Aritmetika Sosial dan Keuangan</div></div>
+<div class="card"><h2>Pemantik Cepat</h2><p>Panitia butuh 66 kursi dengan pilihan sewa Minibus A (12 kursi, Rp1,35 juta) dan Minibus B (18 kursi, Rp1,9 juta). Jika memilih 4 Minibus B karena tarif per kursinya lebih murah, apakah biayanya sudah paling hemat?</p><div style="margin-top:8px;"><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item" ><div class="opsi-text">Ya, karena tarif per kursi Minibus B paling murah</div></div><div class="opsi-item benar" ><div class="opsi-text">Belum tentu, campuran 3 Minibus B dan 1 Minibus A lebih murah</div></div><p>Tarif satuan termurah sering menyisakan kursi kosong yang tetap harus dibayar. Campuran 3 Minibus B dan 1 Minibus A pas memuat 66 kursi seharga Rp7,05 juta, lebih hemat Rp550 ribu daripada 4 Minibus B (Rp7,6 juta).</p></div></div></div>
+<div class="card"><h2>Ringkasan Konsep</h2><p>Soal optimasi biaya di UTBK menguji cara mengambil keputusan paling hemat saat dibatasi kapasitas, aturan tarif, dan pagu dana:</p><ul><li><strong>Campuran Paket:</strong> Cari total biaya terkecil $\sum (n_i \times P_i)$ asalkan kapasitasnya cukup, yaitu $\sum (n_i \times K_i) \ge K_{\text{target}}$.</li><li><strong>Tarif Berjenjang (Progresif):</strong> Hitung tagihan per lapisan pemakaian dari bawah ke atas, jangan langsung dikali tarif tertinggi.</li><li><strong>Batas Anggaran:</strong> Untuk memaksimalkan satu pos fleksibel, tekan semua pos wajib lainnya ke batas minimum.</li><li><strong>Sewa vs Beli:</strong> Bandingkan biaya sewa $C_{\text{sewa}} = v_1 t$ dengan biaya beli bersih $C_{\text{beli}} = (F - S) + v_2 t$.</li></ul></div>
+<details class="drawer-card"><summary>Katalog Rumus &amp; Strategi Optimasi Biaya dan Perencanaan Anggaran</summary><div class="drawer-body"><div class="cell-sub" style="margin-top:8px;">4 kelompok &middot; 12 entri — buka bila perlu. Ringkasan rumus praktis, contoh hitung cepat, dan jebakan yang paling sering muncul di UTBK-SNBT.</div><details class="drawer-group"><summary>Memilih Campuran Paket Paling Hemat</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Menentukan kombinasi paket termurah agar kuota minimal terpenuhi tanpa banyak sisa terbuang.</div><div class="drawer-item"><div class="drawer-item-title">Cek Harga per Satuan (Unit Cost)</div><div class="drawer-field"><span class="drawer-field-label">Konsep / Rumus &amp; Syarat</span>Bagi harga paket dengan kapasitasnya, $r_i = \frac{P_i}{K_i}$, agar kamu tahu paket mana yang paling irit secara satuan.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Paket A (10 GB, Rp40.000) biayanya <strong>Rp4.000/GB</strong>, lebih hemat daripada Paket B (6 GB, Rp30.000) yang <strong>Rp5.000/GB</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Paket dengan harga per satuan termurah belum tentu jadi pemenang jika menyisakan banyak kapasitas kosong.</div></div><div class="drawer-item"><div class="drawer-item-title">Uji Campuran Paket Bilangan Bulat</div><div class="drawer-field"><span class="drawer-field-label">Konsep / Rumus &amp; Syarat</span>Cari jumlah paket $(n_1, n_2)$ berupa bilangan cacah yang meminimalkan $P_1 n_1 + P_2 n_2$ dengan syarat $K_1 n_1 + K_2 n_2 \ge K_{\text{target}}$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Butuh 13 kursi; pilihan SUV 5 kursi (Rp200.000) dan sedan 4 kursi (Rp170.000) paling hemat di <strong>1 SUV + 2 sedan = Rp540.000</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Siswa sering langsung ambil 3 SUV (15 kursi = Rp600.000) tanpa mengecek opsi campuran yang pas di 13 kursi.</div></div><div class="drawer-item"><div class="drawer-item-title">Bandingkan Paket Besar Tunggal vs Campuran</div><div class="drawer-field"><span class="drawer-field-label">Konsep / Rumus &amp; Syarat</span>Bandingkan biaya membulatkan paket besar ke atas, $\lceil \frac{K_{\text{target}}}{K_{\text{besar}}} \rceil \times P_{\text{besar}}$, dengan campuran paket besar ditambah paket kecil.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Butuh 22 porsi katering dengan Paket 10 porsi (Rp180.000) dan Paket 5 porsi (Rp120.000): 2 paket besar + 1 paket kecil (<strong>Rp480.000</strong>) lebih murah daripada 3 paket besar (<strong>Rp540.000</strong>).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Jangan malas mengecek apakah menambah 1 paket kecil lebih murah daripada menambah 1 paket besar.</div></div></div></details><details class="drawer-group"><summary>Menghitung Tarif Progresif &amp; Berjenjang</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Memecah pemakaian atau penghasilan ke tiap lapisan tarif secara bertahap.</div><div class="drawer-item"><div class="drawer-item-title">Pecah Pemakaian per Lapisan (Blok Tarif)</div><div class="drawer-field"><span class="drawer-field-label">Konsep / Rumus &amp; Syarat</span>Bagi total pemakaian $Q$ ke tiap lapisan $\Delta Q_i$, lalu jumlahkan hasilnya: $\sum (\Delta Q_i \times T_i)$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Pakai air $25\text{ m}^3$: $10\text{ m}^3$ pertama $\times$ Rp2.000 + $10\text{ m}^3$ kedua $\times$ Rp3.000 + sisa $5\text{ m}^3 \times$ Rp5.000 = <strong>Rp75.000</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Jebakan klasik: mengalikan seluruh $25\text{ m}^3$ langsung dengan tarif tertinggi Rp5.000.</div></div><div class="drawer-item"><div class="drawer-item-title">Tarif Parkir dengan Pembulatan Jam ke Atas</div><div class="drawer-field"><span class="drawer-field-label">Konsep / Rumus &amp; Syarat</span>Bulatkan total waktu parkir $t$ ke atas dalam satuan jam ($\lceil t \rceil$), lalu hitung tarif jam pertama ditambah sisa jam berikutnya.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Parkir 3 jam 15 menit dihitung <strong>4 jam</strong>; tarif Rp5.000 (jam pertama) + $3 \times$ Rp3.000 = <strong>Rp14.000</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Jangan hitung menit sisa secara pecahan; aturan parkir UTBK biasanya membulatkan kelebihan menit jadi 1 jam penuh.</div></div><div class="drawer-item"><div class="drawer-item-title">Pajak Progresif Setelah Batas Bebas Pajak</div><div class="drawer-field"><span class="drawer-field-label">Konsep / Rumus &amp; Syarat</span>Kurangi dulu penghasilan kotor dengan batas bebas pajak ($\text{PKP} = Y - \text{PTKP}$) sebelum dikalikan persen pajak.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Penghasilan Rp70 juta, batas bebas pajak Rp54 juta; pajak $5\%$ hanya dikenakan pada selisihnya, yaitu <strong>Rp16 juta = Rp800.000</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Kesalahan paling sering adalah langsung mengalikan persen pajak dengan penghasilan Rp70 juta.</div></div></div></details><details class="drawer-group"><summary>Mengatur Anggaran dengan Batas Pos</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Membagi dana terbatas agar semua syarat minimum dan maksimum tiap pos terpenuhi.</div><div class="drawer-item"><div class="drawer-item-title">Trik Kunci Pos Lain di Batas Minimum</div><div class="drawer-field"><span class="drawer-field-label">Konsep / Rumus &amp; Syarat</span>Agar dana untuk pos target $X$ maksimal, tekan semua pos wajib lain ke batas minimumnya: $X_{\text{maks}} = B_{\text{total}} - \sum M_{\text{min}, i}$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Dana Rp10 juta, wajib konsumsi minimal Rp3 juta dan sewa minimal Rp2 juta; dana maksimal dekorasi adalah <strong>Rp5 juta</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Jangan ambil nilai tengah di pos wajib saat soal meminta nilai maksimum untuk pos target.</div></div><div class="drawer-item"><div class="drawer-item-title">Ubah Batas Persen ke Rupiah di Awal</div><div class="drawer-field"><span class="drawer-field-label">Konsep / Rumus &amp; Syarat</span>Konversi dulu semua syarat persen menjadi nominal rupiah ($p_{\text{min}} \cdot B \le X_i \le p_{\text{maks}} \cdot B$) supaya lebih mudah dikurangi.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Anggaran Rp20 juta dengan pos logistik $25\% - 40\%$ berarti dana logistik harus di rentang <strong>Rp5 juta sampai Rp8 juta</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Hati-hati, persen tiap pos selalu mengacu ke total anggaran awal, bukan ke sisa dana.</div></div><div class="drawer-item"><div class="drawer-item-title">Hitung Jumlah Barang Maksimal (Bulatkan ke Bawah)</div><div class="drawer-field"><span class="drawer-field-label">Konsep / Rumus &amp; Syarat</span>Bagi sisa dana maksimal dengan harga satu barang, lalu bulatkan ke bawah: $n_{\text{maks}} = \lfloor \frac{X_{\text{maks}}}{P_{\text{unit}}} \rfloor$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Sisa dana suvenir Rp1.450.000 dengan harga Rp60.000/buah menghasilkan $\lfloor 24,16 \rfloor =$ <strong>24 buah</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Membulatkan ke atas jadi 25 buah akan membuat anggaran jebol melewati pagu.</div></div></div></details><details class="drawer-group"><summary>Membandingkan Sewa vs Beli (Biaya Tetap &amp; Variabel)</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Menghitung titik impas (BEP) dua opsi biaya linear untuk memilih yang paling untung.</div><div class="drawer-item"><div class="drawer-item-title">Rumus Biaya Total Linear ($C(t)$)</div><div class="drawer-field"><span class="drawer-field-label">Konsep / Rumus &amp; Syarat</span>Susun total biaya dari biaya tetap $F$ ditambah biaya variabel $v$ dikali jumlah pemakaian $t$: $C(t) = F + v \cdot t$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Cetak buku butuh biaya desain tetap Rp500.000 plus Rp20.000/buku; untuk 100 buku totalnya <strong>Rp2.500.000</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Jangan sampai tertukar antara angka yang cuma dibayar sekali ($F$) dan angka yang ikut bertambah ($v$).</div></div><div class="drawer-item"><div class="drawer-item-title">Cari Titik Impas (Break-Even Point)</div><div class="drawer-field"><span class="drawer-field-label">Konsep / Rumus &amp; Syarat</span>Samakan kedua fungsi biaya ($F_1 + v_1 t = F_2 + v_2 t$) untuk menemukan waktu impas: $t_{\text{BEP}} = \frac{F_2 - F_1}{v_1 - v_2}$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Sewa Rp50.000/hari vs beli Rp600.000 plus rawat Rp10.000/hari impas pada $t = \frac{600.000}{40.000} =$ <strong>15 hari</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Jika $t_{\text{BEP}}$ berupa pecahan, opsi dengan biaya harian lebih murah baru menang di bilangan bulat setelahnya.</div></div><div class="drawer-item"><div class="drawer-item-title">Kurangi Harga Beli dengan Nilai Jual Kembali</div><div class="drawer-field"><span class="drawer-field-label">Konsep / Rumus &amp; Syarat</span>Jika barang dijual lagi seharga $S$ di akhir acara, biaya modal bersihnya tinggal $(F - S)$, jadi $C_{\text{beli}} = (F - S) + v_2 t$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Beli alat Rp5 juta lalu dijual lagi Rp3 juta setelah dipakai berarti biaya modal bersihnya cuma <strong>Rp2 juta</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Lupa mengurangkan nilai jual kembali akan membuat opsi beli terlihat jauh lebih boros dari aslinya.</div></div></div></details></div></details>
+<div class="card"><h2>Yang Sering Bikin Terkecoh</h2><ul><li>Mengalikan seluruh total pemakaian langsung dengan tarif lapisan tertinggi pada soal tarif berjenjang.</li><li>Lupa mengurangi harga beli dengan nilai jual kembali (resale value), atau mengabaikan kursi/kapasitas kosong yang ikut terbayar.</li></ul></div>
+<div class="card"><h2>Wacana Utama</h2><div class="passage-hint">Geser di dalam kotak untuk membaca. Di Variasi &amp; Soal juga tersedia tombol buka wacana.</div><div class="passage-box"><p>Panitia Ekspedisi Riset &amp; Bakti Sosial Mahasiswa Universitas Nusantara merancang kegiatan lapangan selama 4 hari untuk 66 peserta. Total pagu anggaran operasional yang tersedia adalah Rp30.000.000,00. Berikut rincian biaya dan aturan dari kampus:</p><ol><li><strong>Transportasi Rombongan (Paket 4 Hari):</strong></li></ol><ul><li>Minibus Tipe A (kapasitas 12 penumpang): Rp1.350.000,00 per unit.</li><li>Minibus Tipe B (kapasitas 18 penumpang): Rp1.900.000,00 per unit.</li></ul><ol><li><strong>Tarif Air Bersih Posko (Berjenjang per Total Pemakaian Kegiatan):</strong></li></ol><ul><li>Blok I ($0 - 50\text{ m}^3$, maksimal $50\text{ m}^3$ pertama): Rp4.000,00 per $\text{m}^3$.</li><li>Blok II ($51 - 120\text{ m}^3$, maksimal $70\text{ m}^3$ berikutnya): Rp6.500,00 per $\text{m}^3$.</li><li>Blok III (di atas $120\text{ m}^3$): Rp9.000,00 per $\text{m}^3$.</li><li>Biaya beban tetap meteran: Rp50.000,00 (sekali bayar untuk seluruh kegiatan).</li></ul><ol><li><strong>Aturan Pembagian Pagu Anggaran (Rp30.000.000,00):</strong></li></ol><ul><li>Pos Konsumsi: minimal $35\%$ dan maksimal $45\%$ dari pagu.</li><li>Pos Logistik &amp; Kesehatan: minimal $20\%$ dan maksimal $30\%$ dari pagu.</li><li>Pos Transportasi &amp; Utilitas: sesuai tagihan riil, tetapi maksimal $30\%$ dari pagu.</li><li>Pos Dana Cadangan: minimal $10\%$ dari pagu.</li></ul><ol><li><strong>Pengadaan 1 Unit Drone Pemetaan Lapangan ($t$ Hari):</strong></li></ol><ul><li><strong>Opsi Sewa:</strong> Rp650.000,00 per hari (sudah termasuk baterai cadangan dan perawatan).</li><li><strong>Opsi Beli:</strong> Harga beli Rp4.200.000,00 ditambah biaya operasional dan asuransi Rp150.000,00 per hari. Setelah kegiatan selesai, drone bisa dijual kembali seharga Rp2.200.000,00.</li></ul></div></div>
+<div class="card"><h2>Variasi Soal</h2><div class="legacy-note">Draf pra-revisi: tab variasi diratakan ke 1 deret progresif.</div><div class="var-nav"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button></div></div><div class="var-panel active" id="var-1"><h3>V1. Kombinasi Paket Termurah untuk Target Kapasitas</h3><p>Merujuk pada poin 1 stimulus utama, panitia harus mengangkut 66 peserta memakai campuran Minibus Tipe A (12 kursi, Rp1.350.000,00) dan Tipe B (18 kursi, Rp1.900.000,00) dengan biaya sehemat mungkin.</p><button type="button" class="btn-toggle" data-reveal="rev-var-1"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><div class="step-block"><p><strong>1. Tangkap Masalahnya</strong></p><p>Kita perlu menampung minimal 66 orang. Kalau dicek sekilas, Minibus B memang lebih murah per kursinya, tapi kita tidak boleh langsung pakai Minibus B semua tanpa cek sisa kursi kosongnya.</p><p><strong>2. Susun Modelnya</strong></p><p>Misalkan $x$ adalah jumlah Minibus A dan $y$ adalah jumlah Minibus B ($x, y$ bilangan cacah). Target kita adalah menekan biaya $Z = 1.350.000x + 1.900.000y$ dengan syarat kapasitas $12x + 18y \ge 66$. Supaya gampang dihitung, bagi syarat itu dengan 6 menjadi $2x + 3y \ge 11$.</p><p><strong>3. Uji Kombinasi Terdekat</strong></p><p>Mulai dari paket yang tarif per kursinya paling murah (Minibus B), lalu turunkan satu per satu:</p><ul><li><strong>Pakai 4 Tipe B ($y = 4, x = 0$):</strong> Kapasitas 72 kursi, biaya $4 \times \text{Rp}1.900.000,00 = \text{Rp}7.600.000,00$.</li><li><strong>Pakai 3 Tipe B + 1 Tipe A ($y = 3, x = 1$):</strong> Kapasitas pas 66 kursi, biaya $3(\text{Rp}1.900.000,00) + \text{Rp}1.350.000,00 = \text{Rp}7.050.000,00$.</li><li><strong>Pakai 2 Tipe B + 3 Tipe A ($y = 2, x = 3$):</strong> Kapasitas 72 kursi, biaya $2(\text{Rp}1.900.000,00) + 3(\text{Rp}1.350.000,00) = \text{Rp}7.850.000,00$.</li></ul><p>Terlihat jelas, kombinasi <strong>1 Minibus A dan 3 Minibus B</strong> paling hemat karena tidak membuang satu pun kursi kosong.</p></div><div class="card-soft"><p>Selalu uji 2–3 kombinasi bilangan bulat di sekitar target kapasitas. Paket satuan termurah sering kalah gara-gara menyisakan kursi kosong.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Menghitung Tagihan Tarif Berjenjang (Progresif)</h3><p>Merujuk pada poin 2 stimulus utama, total pemakaian air bersih posko selama 4 hari tercatat sebesar 140 meter kubik.</p><button type="button" class="btn-toggle" data-reveal="rev-var-2"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><div class="step-block"><p><strong>1. Tangkap Masalahnya</strong></p><p>Total air yang terpakai adalah $140\text{ m}^3$. Ingat aturan tarif berjenjang: kita harus memecah volume ini ke tiga blok tarif secara berurutan, lalu tambahkan biaya beban tetap Rp50.000,00 di akhir.</p><p><strong>2. Pecah Volume per Blok</strong></p><p>Isi penuh dulu blok terbawah sebelum naik ke blok berikutnya:</p><ul><li><strong>Blok I ($0 - 50\text{ m}^3$):</strong> Terisi penuh $V_1 = 50\text{ m}^3$.</li><li><strong>Blok II ($51 - 120\text{ m}^3$):</strong> Lebar bloknya $120 - 50 = 70\text{ m}^3$, terisi penuh $V_2 = 70\text{ m}^3$.</li><li><strong>Blok III (di atas $120\text{ m}^3$):</strong> Sisanya masuk ke sini, yaitu $V_3 = 140 - 120 = 20\text{ m}^3$.</li></ul><p><strong>3. Hitung Total Tagihan</strong></p><p>Kalikan tiap lapisan dengan tarifnya masing-masing:</p><ul><li>Blok I: $50 \times \text{Rp}4.000,00 = \text{Rp}200.000,00$</li><li>Blok II: $70 \times \text{Rp}6.500,00 = \text{Rp}455.000,00$</li><li>Blok III: $20 \times \text{Rp}9.000,00 = \text{Rp}180.000,00$</li></ul><p>Tambahkan biaya beban tetap: $\text{Rp}50.000,00 + \text{Rp}200.000,00 + \text{Rp}455.000,00 + \text{Rp}180.000,00 = \text{Rp}885.000,00$.</p></div><div class="card-soft"><p>Pecah pemakaian dari lapisan paling bawah sampai habis. Jangan pernah mengalikan langsung $140\text{ m}^3$ dengan tarif tertinggi Rp9.000,00.</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Alokasi Anggaran dengan Batas Minimum dan Maksimum Pos</h3><p>Merujuk pada poin 3 stimulus utama, biaya riil Transportasi dan Utilitas Air terpakai Rp7.935.000,00 dari pagu Rp30.000.000,00. Panitia ingin memaksimalkan dana untuk pos Logistik dan Kesehatan.</p><button type="button" class="btn-toggle" data-reveal="rev-var-3"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><div class="step-block"><p><strong>1. Tangkap Masalahnya</strong></p><p>Dari total dana Rp30.000.000,00, pos Transportasi &amp; Utilitas sudah mengambil Rp7.935.000,00. Agar pos Logistik &amp; Kesehatan ($L$) mendapat dana sebesar mungkin, semua pos lain yang tersisa harus kita tekan ke batas minimumnya.</p><p><strong>2. Ubah Batas Persen ke Rupiah</strong></p><p>Hitung dulu sisa dana setelah dipotong Transportasi &amp; Utilitas: $\text{Rp}30.000.000,00 - \text{Rp}7.935.000,00 = \text{Rp}22.065.000,00$. Lalu kunci dua pos wajib lainnya di batas paling bawah:</p><ul><li><strong>Konsumsi minimal ($35\%$):</strong> $0,35 \times \text{Rp}30.000.000,00 = \text{Rp}10.500.000,00$.</li><li><strong>Dana Cadangan minimal ($10\%$):</strong> $0,10 \times \text{Rp}30.000.000,00 = \text{Rp}3.000.000,00$.</li></ul><p><strong>3. Hitung Sisa &amp; Cek Plafon Maksimum</strong></p><p>Sisa dana untuk pos Logistik menjadi $\text{Rp}22.065.000,00 - \text{Rp}10.500.000,00 - \text{Rp}3.000.000,00 = \text{Rp}8.565.000,00$. Jangan langsung berhenti! Cek dulu apakah angka ini menabrak batas atas Logistik ($30\% = \text{Rp}9.000.000,00$). Karena Rp8.565.000,00 masih di bawah Rp9.000.000,00, nilai tersebut sah sebagai anggaran maksimumnya.</p></div><div class="card-soft"><p>Kunci semua pos lain di batas minimum, hitung sisanya, lalu wajib cek apakah hasil akhirnya melewati plafon maksimum pos target.</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Keputusan Sewa vs Beli dengan Nilai Jual Kembali</h3><p>Merujuk pada poin 4 stimulus utama, panitia membandingkan opsi sewa atau beli 1 unit drone pemetaan berdasarkan lama kegiatan t hari.</p><button type="button" class="btn-toggle" data-reveal="rev-var-4"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><div class="step-block"><p><strong>1. Tangkap Masalahnya</strong></p><p>Kita membandingkan dua skema biaya untuk durasi $t$ hari: sewa Rp650.000,00/hari vs beli Rp4.200.000,00 plus operasional Rp150.000,00/hari. Kuncinya, drone yang dibeli bisa dijual lagi seharga Rp2.200.000,00 di akhir acara.</p><p><strong>2. Susun Fungsi Biaya Keduanya</strong></p><ul><li><strong>Opsi Sewa:</strong> $C_{\text{sewa}}(t) = 650.000t$.</li><li><strong>Opsi Beli Bersih:</strong> Modal yang benar-benar hangus hanyalah selisih harga beli dan harga jual kembali, yaitu $\text{Rp}4.200.000,00 - \text{Rp}2.200.000,00 = \text{Rp}2.000.000,00$. Jadi, $C_{\text{beli}}(t) = 2.000.000 + 150.000t$.</li></ul><p><strong>3. Cari Titik Impasnya</strong></p><p>Samakan kedua biaya untuk melihat kapan keduanya seimbang:</p><p>$$650.000t = 2.000.000 + 150.000t \Rightarrow 500.000t = 2.000.000 \Rightarrow t = 4\text{ hari}$$</p><p>Saat kegiatan berlangsung 4 hari, kedua opsi sama persis (Rp2.600.000,00). Jika kegiatan diperpanjang jadi 5 hari atau lebih, <strong>Opsi Beli</strong> langsung lebih hemat karena biaya hariannya jauh lebih kecil.</p></div><div class="card-soft"><p>Pada opsi beli, biaya tetap bersih adalah harga beli dikurangi nilai jual kembali, bukan harga beli utuhnya.</p></div></div></div></div>
+<h3>Uji Pemahaman (3 Soal)</h3><div class="card"><h3>Soal 1<span class="soal-meta-badge">PG 5 Opsi</span></h3><p>Merujuk pada rincian biaya transportasi (Minibus A: 12 kursi, Rp1.350.000,00; Minibus B: 18 kursi, Rp1.900.000,00) dan tarif air berjenjang di stimulus utama, pada hari keberangkatan peserta bertambah 4 orang menjadi total 70 peserta. Sementara itu, pemakaian air bersih posko selama 4 hari tercatat sebesar $135\text{ m}^3$. Berapakah total biaya minimum gabungan untuk pos Transportasi dan Utilitas Air?</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Rp7.890.000,00</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Rp8.440.000,00</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Rp8.690.000,00</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Rp8.865.000,00</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Rp9.240.000,00</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: B</strong></p><p>Hitung satu per satu agar rapi:</p><ol><li><strong>Transportasi (70 peserta):</strong> Campuran 3 Tipe B + 1 Tipe A (66 kursi) sudah tidak muat. Mari uji dua opsi terdekat: 4 Tipe B (72 kursi) seharga $4 \times \text{Rp}1.900.000,00 = \text{Rp}7.600.000,00$, sedangkan 2 Tipe B + 3 Tipe A (72 kursi) seharga $\text{Rp}3.800.000,00 + \text{Rp}4.050.000,00 = \text{Rp}7.850.000,00$. Jadi, termurah adalah <strong>Rp7.600.000,00</strong>.</li><li><strong>Air Bersih ($135\text{ m}^3$):</strong> Pecah ke tiga blok ditambah beban tetap Rp50.000,00: $\text{Rp}50.000,00 + (50 \times \text{Rp}4.000,00) + (70 \times \text{Rp}6.500,00) + (15 \times \text{Rp}9.000,00) = \text{Rp}50.000,00 + \text{Rp}200.000,00 + \text{Rp}455.000,00 + \text{Rp}135.000,00 = \text{Rp}840.000,00$.</li></ol><p>Total gabungan = $\text{Rp}7.600.000,00 + \text{Rp}840.000,00 =$ <strong>Rp8.440.000,00</strong> (Opsi B). Opsi D adalah jebakan jika seluruh $135\text{ m}^3$ langsung dikali tarif tertinggi Rp9.000,00.</p></div></div><div class="card"><h3>Soal 2<span class="soal-meta-badge">Isian Singkat</span></h3><p>Menggunakan realisasi biaya gabungan Transportasi dan Utilitas Air pada Soal 1 sebesar Rp8.440.000,00 (dari pagu anggaran Rp30.000.000,00), panitia menetapkan pos Konsumsi tepat sebesar $38\%$ dari pagu. Dengan tetap mematuhi batas aturan pos di stimulus utama (Logistik $20\% - 30\%$, Dana Cadangan minimal $10\%$, Transportasi &amp; Utilitas maksimal $30\%$), berapa rupiah anggaran maksimum yang masih bisa dialokasikan untuk pos Logistik &amp; Kesehatan? <em>(Tuliskan angka bulat penuh tanpa titik dan tanpa simbol mata uang)</em>.</p><div class="short-answer-box"><div class="short-answer-label">Jawaban Isian Singkat</div><input type="text" class="short-answer-input" placeholder="Tulis jawaban angka/kata singkat sesuai soal." aria-label="Jawaban isian singkat soal 2" /></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: 7160000</strong></p><p>Cek dulu batas pos Transportasi &amp; Utilitas: plafon $30\%$ adalah Rp9.000.000,00, sehingga tagihan Rp8.440.000,00 masih aman. Selanjutnya, ubah semua pos lain ke rupiah:</p><ul><li><strong>Konsumsi ($38\%$):</strong> $0,38 \times \text{Rp}30.000.000,00 = \text{Rp}11.400.000,00$.</li><li><strong>Dana Cadangan (kunci di batas minimum $10\%$):</strong> $0,10 \times \text{Rp}30.000.000,00 = \text{Rp}3.000.000,00$.</li></ul><p>Sisa dana untuk Logistik &amp; Kesehatan = $\text{Rp}30.000.000,00 - (\text{Rp}8.440.000,00 + \text{Rp}11.400.000,00 + \text{Rp}3.000.000,00) = \text{Rp}30.000.000,00 - \text{Rp}22.840.000,00 =$ <strong>Rp7.160.000,00</strong>. Angka ini valid karena berada di dalam rentang $20\% - 30\%$ (Rp6.000.000,00 hingga Rp9.000.000,00).</p></div></div><div class="card"><h3>Soal 3<span class="soal-meta-badge">PG 5 Opsi</span></h3><p>Karena cuaca buruk, kegiatan lapangan diperpanjang dari 4 hari menjadi 6 hari. Pada pengadaan drone (tarif sewa normal Rp650.000,00/hari; beli Rp4.200.000,00 dengan operasional Rp150.000,00/hari dan nilai jual kembali awal Rp2.200.000,00), vendor sewa memberi diskon $10\%$ khusus untuk hari ke-5 dan seterusnya. Sementara itu, nilai jual kembali pada Opsi Beli turun Rp200.000,00 karena pemakaian ekstra. Manakah pernyataan yang benar untuk biaya drone selama 6 hari?</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Opsi Sewa lebih hemat Rp670.000,00 dibandingkan Opsi Beli.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Opsi Beli lebih hemat Rp670.000,00 dibandingkan Opsi Sewa.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Opsi Beli lebih hemat Rp800.000,00 dibandingkan Opsi Sewa.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Opsi Sewa lebih hemat Rp130.000,00 dibandingkan Opsi Beli.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Kedua opsi menghasilkan total biaya bersih yang sama besar.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: B</strong></p><p>Bandingkan langsung total biaya bersih kedua opsi selama 6 hari:</p><ol><li><strong>Opsi Sewa:</strong> 4 hari pertama bertarif normal ($4 \times \text{Rp}650.000,00 = \text{Rp}2.600.000,00$). Untuk hari ke-5 dan ke-6, diskon $10\%$ membuat tarif harian jadi $90\% \times \text{Rp}650.000,00 = \text{Rp}585.000,00$, sehingga 2 hari tambahannya $2 \times \text{Rp}585.000,00 = \text{Rp}1.170.000,00$. Total Sewa = <strong>Rp3.770.000,00</strong>.</li><li><strong>Opsi Beli:</strong> Nilai jual kembali turun menjadi $\text{Rp}2.200.000,00 - \text{Rp}200.000,00 = \text{Rp}2.000.000,00$. Biaya modal bersihnya $\text{Rp}4.200.000,00 - \text{Rp}2.000.000,00 = \text{Rp}2.200.000,00$, lalu tambah operasional 6 hari ($6 \times \text{Rp}150.000,00 = \text{Rp}900.000,00$). Total Beli = <strong>Rp3.100.000,00</strong>.</li></ol><p>Selisihnya $\text{Rp}3.770.000,00 - \text{Rp}3.100.000,00 = \text{Rp}670.000,00$, jadi <strong>Opsi Beli lebih hemat Rp670.000,00</strong> (Opsi B). Opsi C adalah jebakan jika kamu lupa menghitung diskon $10\%$ pada 2 hari terakhir.</p></div></div>
+    </div>
+    <div class="footer">content/pm/pm-01-04.json &middot; 2026-12-28 09:59 WIB</div>
+  </main>
+  
+<script>
+  (function () {
+    const scales = [0.88, 0.94, 1, 1.1, 1.2, 1.3];
+    let idx = 2;
+    const root = document.documentElement;
+    function applyScale() {
+      root.style.setProperty('--font-scale', String(scales[idx]));
+    }
+    const btnDec = document.getElementById('font-dec');
+    const btnReset = document.getElementById('font-reset');
+    const btnInc = document.getElementById('font-inc');
+    if (btnDec) btnDec.addEventListener('click', () => { if (idx > 0) { idx--; applyScale(); } });
+    if (btnReset) btnReset.addEventListener('click', () => { idx = 2; applyScale(); });
+    if (btnInc) btnInc.addEventListener('click', () => { if (idx < scales.length - 1) { idx++; applyScale(); } });
+
+    function updateScrollHints() {
+      document.querySelectorAll('.table-wrap').forEach((wrap) => {
+        const hint = wrap.previousElementSibling;
+        if (hint && hint.classList.contains('scroll-hint')) {
+          hint.classList.toggle('show', wrap.scrollWidth > wrap.clientWidth + 4);
+        }
+      });
+    }
+    window.addEventListener('resize', updateScrollHints);
+    setTimeout(updateScrollHints, 120);
+
+    // Tab variasi 1 deret
+    const pills = document.querySelectorAll('.var-pill[data-target]');
+    const panels = document.querySelectorAll('.var-panel');
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const target = pill.getAttribute('data-target');
+        pills.forEach((p) => p.classList.toggle('active', p === pill));
+        panels.forEach((pn) => pn.classList.toggle('active', pn.id === target));
+        setTimeout(updateScrollHints, 50);
+      });
+    });
+
+    function highlightTcGroup(groupId, pickedIdx) {
+      const box = document.getElementById(groupId);
+      if (!box) return;
+      const ans = parseInt(box.getAttribute('data-ans'), 10);
+      box.querySelectorAll('.tc-opt').forEach((opt) => {
+        const oi = parseInt(opt.getAttribute('data-oi'), 10);
+        opt.classList.remove('benar', 'salah');
+        if (oi === ans) opt.classList.add('benar');
+        else if (pickedIdx !== null && oi === pickedIdx) opt.classList.add('salah');
+      });
+    }
+
+    function setRevealState(btn, open) {
+      const revId = btn.getAttribute('data-reveal');
+      const box = document.getElementById(revId);
+      if (!box) return;
+      box.classList.toggle('open', open);
+      const labelClosed = btn.getAttribute('data-label-closed') || 'Lihat Jawaban & Bedah Pola';
+      const labelOpen = btn.getAttribute('data-label-open') || 'Sembunyikan Pembahasan';
+      btn.textContent = open ? labelOpen : labelClosed;
+      const tcId = btn.getAttribute('data-tc');
+      if (tcId && open) highlightTcGroup(tcId, null);
+      const card = btn.closest('.card');
+      if (card) {
+        card.querySelectorAll('.bs-ans').forEach((el) => el.classList.toggle('open', open));
+      }
+      if (open) setTimeout(updateScrollHints, 50);
+    }
+
+    document.querySelectorAll('.tc-opt[data-group]').forEach((opt) => {
+      opt.addEventListener('click', () => {
+        const gid = opt.getAttribute('data-group');
+        const oi = parseInt(opt.getAttribute('data-oi'), 10);
+        highlightTcGroup(gid, oi);
+        const btn = document.querySelector('.btn-toggle[data-tc="' + gid + '"]');
+        if (btn) setRevealState(btn, true);
+      });
+    });
+
+    document.querySelectorAll('.btn-toggle[data-reveal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const box = document.getElementById(btn.getAttribute('data-reveal'));
+        if (!box) return;
+        setRevealState(btn, !box.classList.contains('open'));
+      });
+    });
+
+    let activeFocus = 'ALL';
+    let activeSubtes = 'ALL';
+    function applyIndexFilters() {
+      document.querySelectorAll('.index-link[data-subtes]').forEach((link) => {
+        const sub = link.getAttribute('data-subtes') || '';
+        const role = link.getAttribute('data-role') || '';
+        const ready = link.getAttribute('data-ready') === '1';
+        const matchSub = (activeSubtes === 'ALL' || sub === activeSubtes);
+        let matchFocus = true;
+        if (activeFocus === 'READY') matchFocus = ready;
+        else if (activeFocus === 'TODO') matchFocus = !ready;
+        else if (activeFocus === 'KLASTER') matchFocus = (role === 'patokan_klaster');
+        else if (activeFocus === 'UNIK') matchFocus = (role === 'unik_manual');
+        link.style.display = (matchSub && matchFocus) ? 'block' : 'none';
+      });
+    }
+
+    document.querySelectorAll('.filter-chip[data-focus]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        activeFocus = chip.getAttribute('data-focus') || 'ALL';
+        document.querySelectorAll('.filter-chip[data-focus]').forEach((c) => c.classList.toggle('active', c === chip));
+        applyIndexFilters();
+      });
+    });
+
+    document.querySelectorAll('.filter-chip[data-subtes]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        activeSubtes = chip.getAttribute('data-subtes') || 'ALL';
+        document.querySelectorAll('.filter-chip[data-subtes]').forEach((c) => c.classList.toggle('active', c === chip));
+        applyIndexFilters();
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

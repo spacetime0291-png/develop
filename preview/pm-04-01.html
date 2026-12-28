@@ -1,0 +1,956 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Interpretasi Grafik, Tabel, dan Statistik Kontekstual — Preview UTBK</title>
+  <style>
+  :root {
+    --font-scale: 1;
+    --bg: #0B1120;
+    --surface: #111827;
+    --surface-2: #0F172A;
+    --surface-3: #162033;
+    --border: #1E293B;
+    --border-strong: #334155;
+    --text: #E2E8F0;
+    --text-muted: #94A3B8;
+    --text-strong: #F8FAFC;
+    --accent: #38BDF8;
+    --accent-soft: #7DD3FC;
+    --ok: #22C55E;
+    --ok-soft: rgba(20, 83, 45, 0.34);
+    --ok-text: #4ADE80;
+    --err: #EF4444;
+    --err-soft: rgba(127, 29, 29, 0.3);
+    --err-text: #FCA5A5;
+    --warn-text: #FCD34D;
+    --warn-soft: rgba(245, 158, 11, 0.14);
+  }
+  * { box-sizing: border-box; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body {
+    margin: 0;
+    padding: 10px 8px 48px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.58;
+  }
+  .container {
+    width: 100%;
+    max-width: 460px;
+    min-width: 0;
+    margin: 0 auto;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    position: sticky;
+    top: 0;
+    z-index: 25;
+    background: rgba(11, 17, 32, 0.96);
+    backdrop-filter: blur(8px);
+    padding: 7px 2px;
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .font-ctrl {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 2px 4px;
+  }
+  .font-ctrl button {
+    background: transparent;
+    border: none;
+    color: var(--text-strong);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    min-width: 30px;
+  }
+  .font-ctrl button:hover { background: #1E293B; }
+  .font-ctrl button#font-reset {
+    color: var(--accent-soft);
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-radius: 0;
+  }
+  #content-root {
+    font-size: calc(15px * var(--font-scale));
+    line-height: 1.58;
+    min-width: 0;
+  }
+  #content-root, .card, .card-soft, .rule-card, .diff-card, .tc-box,
+  .xray-box, .bs-card, .drawer-card, .drawer-item, .opsi-item,
+  p, li, h1, h2, h3, td, th, blockquote {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    min-width: 0;
+  }
+  #content-root h1 {
+    margin: 0 0 6px;
+    font-size: 1.28em;
+    line-height: 1.3;
+    color: var(--text-strong);
+  }
+  #content-root h2 {
+    margin: 0 0 8px;
+    font-size: 1.02em;
+    line-height: 1.35;
+    color: var(--accent-soft);
+  }
+  #content-root h3 {
+    margin: 10px 0 6px;
+    font-size: 0.96em;
+    line-height: 1.38;
+    color: var(--text-strong);
+  }
+  #content-root p { margin: 0 0 8px; font-size: 1em; }
+  #content-root p:last-child { margin-bottom: 0; }
+  #content-root ul, #content-root ol { margin: 6px 0 10px 18px; padding: 0; font-size: 1em; }
+  #content-root li { margin-bottom: 5px; }
+  blockquote {
+    margin: 8px 0;
+    padding: 9px 11px;
+    background: var(--surface-2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    color: var(--text-strong);
+    font-size: 0.95em;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    color: var(--accent-soft);
+    font-size: 0.72em;
+    font-weight: 700;
+  }
+  .badge-freq {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--warn-soft);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: var(--warn-text);
+    font-size: 0.72em;
+    font-weight: 600;
+  }
+  .badge-pola {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.42);
+    color: #BAE6FD;
+    font-size: 0.71em;
+    font-weight: 700;
+  }
+  .badge-en {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(167, 139, 250, 0.16);
+    border: 1px solid rgba(167, 139, 250, 0.42);
+    color: #DDD6FE;
+    font-size: 0.71em;
+    font-weight: 700;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px;
+    margin-bottom: 12px;
+  }
+  .card-soft {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 10px 12px;
+    margin-top: 10px;
+  }
+  .card-intro {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    font-size: 0.94em;
+  }
+  .card-warn {
+    background: rgba(127, 29, 29, 0.25);
+    border: 1px solid rgba(239, 68, 68, 0.55);
+    border-radius: 10px;
+    padding: 10px 12px;
+    color: var(--err-text);
+    font-size: 0.88em;
+    margin: 8px 0;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.86em;
+    background: #1E293B;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #FDE68A;
+  }
+  pre {
+    background: #020617;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    font-size: 0.8em;
+    line-height: 1.48;
+  }
+  .svg-wrap {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px;
+    margin: 10px 0;
+    overflow: hidden;
+    text-align: center;
+  }
+  .svg-wrap svg {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+  .cell-sub {
+    color: var(--text-muted);
+    font-size: 0.88em;
+    line-height: 1.48;
+  }
+  .cell-simbol {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.82em;
+    color: var(--accent-soft);
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  /* Stacked Rule Card (pengganti tabel 3 kolom sempit di HP 360px) */
+  .rule-list { display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }
+  .rule-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 11px;
+    padding: 10px 11px;
+  }
+  .rule-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+  .rule-title { font-weight: 700; color: var(--text-strong); font-size: 0.94em; }
+  .rule-example {
+    font-size: 0.88em;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 9px;
+    margin-bottom: 7px;
+  }
+  .rule-pair { display: flex; flex-direction: column; gap: 6px; }
+  .rule-ok, .rule-err {
+    border-radius: 8px;
+    padding: 7px 9px;
+    font-size: 0.87em;
+    line-height: 1.45;
+  }
+  .rule-ok {
+    background: rgba(20, 83, 45, 0.22);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    border-left: 3px solid var(--ok);
+  }
+  .rule-err {
+    background: rgba(127, 29, 29, 0.22);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    border-left: 3px solid var(--err);
+  }
+  .rule-tag {
+    display: block;
+    font-size: 0.78em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 2px;
+  }
+  .rule-ok .rule-tag { color: var(--ok-text); }
+  .rule-err .rule-tag { color: var(--err-text); }
+  /* Stacked Diff Card (T1B Salah -> Benar) */
+  .diff-list { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+  .diff-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-size: 0.89em;
+  }
+  .diff-label { font-size: 0.76em; font-weight: 700; color: var(--accent-soft); margin-bottom: 5px; }
+  .diff-bad {
+    background: var(--err-soft);
+    border-left: 3px solid var(--err);
+    padding: 6px 8px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+    color: #FEE2E2;
+  }
+  .diff-good {
+    background: var(--ok-soft);
+    border-left: 3px solid var(--ok);
+    padding: 6px 8px;
+    border-radius: 6px;
+    color: #DCFCE7;
+  }
+  .diff-note {
+    margin-top: 5px;
+    font-size: 0.84em;
+    color: var(--text-muted);
+  }
+  /* Safe-Scroll Trace Table (khusus T2B / tabel data) */
+  .scroll-hint {
+    display: none;
+    font-size: 0.74em;
+    color: var(--accent-soft);
+    margin: 2px 0 4px;
+    text-align: right;
+  }
+  .scroll-hint.show { display: block; }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    -webkit-overflow-scrolling: touch;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84em;
+    line-height: 1.42;
+  }
+  th, td {
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    padding: 7px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th:last-child, td:last-child { border-right: none; }
+  tr:last-child td { border-bottom: none; }
+  th {
+    background: #1E293B;
+    color: var(--text-strong);
+    font-weight: 700;
+  }
+  .trace-table-wrap table { min-width: 340px; width: max-content; }
+  .trace-table-wrap th:first-child,
+  .trace-table-wrap td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: #172033;
+    font-weight: 700;
+    color: var(--accent-soft);
+    box-shadow: 2px 0 4px rgba(0, 0, 0, 0.35);
+  }
+  /* Navigasi variasi 1 deret progresif */
+  .var-nav { margin: 8px 0 12px; }
+  .var-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .var-pill {
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.8em;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    min-width: 38px;
+    text-align: center;
+  }
+  .var-pill.active {
+    background: #0284C7;
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+  .var-panel { display: none; }
+  .var-panel.active { display: block; }
+  .legacy-note {
+    font-size: 0.75em;
+    color: var(--warn-text);
+    margin: 0 0 8px;
+    background: var(--warn-soft);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 8px;
+    padding: 5px 8px;
+  }
+  /* Tebak Cepat eksplisit & interaktif */
+  .tc-box {
+    background: var(--surface-3);
+    border: 1px solid var(--border-strong);
+    border-radius: 11px;
+    padding: 10px;
+    margin: 10px 0 6px;
+  }
+  .tc-tag {
+    display: inline-block;
+    font-size: 0.7em;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent-soft);
+    margin-bottom: 4px;
+  }
+  .tc-question {
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: 0.94em;
+    margin-bottom: 8px;
+  }
+  .tc-explain {
+    background: var(--surface-2);
+    border-left: 3px solid var(--ok);
+    border-radius: 0 8px 8px 0;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    font-size: 0.89em;
+  }
+  .opsi-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.92em;
+    font-family: inherit;
+    line-height: 1.46;
+  }
+  button.opsi-item { cursor: pointer; }
+  button.opsi-item:hover { border-color: var(--accent); }
+  .opsi-item:last-child { margin-bottom: 0; }
+  .opsi-item.benar {
+    border-color: var(--ok);
+    background: var(--ok-soft);
+    color: var(--text-strong);
+  }
+  .opsi-item.salah {
+    border-color: var(--err);
+    background: var(--err-soft);
+    color: #FEE2E2;
+  }
+  .opsi-label {
+    font-weight: 800;
+    color: var(--accent);
+    min-width: 20px;
+    flex-shrink: 0;
+  }
+  .opsi-item.benar .opsi-label { color: var(--ok-text); }
+  .opsi-item.salah .opsi-label { color: var(--err-text); }
+  .opsi-text { flex: 1; min-width: 0; }
+  /* X-Ray Bukti (T4) */
+  .xray-box {
+    background: rgba(2, 132, 199, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-left: 3px solid var(--accent);
+    border-radius: 9px;
+    padding: 9px 10px;
+    margin: 8px 0 10px;
+    font-size: 0.89em;
+  }
+  .xray-tag {
+    display: inline-block;
+    font-size: 0.72em;
+    font-weight: 800;
+    color: var(--accent-soft);
+    background: #0F172A;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 1px 7px;
+    margin-bottom: 5px;
+  }
+  .xray-quote {
+    color: var(--text-strong);
+    font-style: italic;
+    margin-bottom: 5px;
+  }
+  .xray-para { color: #BBF7D0; font-size: 0.94em; }
+  /* Drawer Wacana inline (T4) */
+  details.passage-drawer {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    margin: 6px 0 10px;
+    overflow: hidden;
+  }
+  details.passage-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 8px 10px;
+    font-size: 0.84em;
+    font-weight: 700;
+    color: var(--accent-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  details.passage-drawer > summary::-webkit-details-marker { display: none; }
+  details.passage-drawer > summary::after { content: "Buka ▾"; font-size: 0.85em; color: var(--text-muted); }
+  details.passage-drawer[open] > summary::after { content: "Tutup ▴"; }
+  .passage-box {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 10px 12px;
+    max-height: 300px;
+    overflow-y: auto;
+    font-size: 0.9em;
+    line-height: 1.62;
+    -webkit-overflow-scrolling: touch;
+  }
+  .passage-hint {
+    font-size: 0.74em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  /* Format Zona 3: P vs Q, KD, Pernyataan 1-2-3-4, Benar-Salah, Isian Singkat */
+  .pq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 8px 0 10px;
+  }
+  .pq-col {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 8px 10px;
+    text-align: center;
+    min-width: 0;
+  }
+  .pq-head {
+    font-weight: 800;
+    color: var(--accent-soft);
+    font-size: 0.82em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+  .kd-stmt {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-left: 3px solid #A78BFA;
+    border-radius: 8px;
+    padding: 7px 10px;
+    margin: 6px 0;
+    font-size: 0.92em;
+  }
+  .bs-list { display: flex; flex-direction: column; gap: 7px; margin: 8px 0 10px; }
+  .bs-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-size: 0.9em;
+  }
+  .bs-no { font-size: 0.75em; font-weight: 800; color: var(--accent-soft); margin-bottom: 3px; }
+  .bs-ans {
+    display: none;
+    margin-top: 6px;
+    padding-top: 5px;
+    border-top: 1px dashed var(--border-strong);
+    font-size: 0.85em;
+  }
+  .bs-ans.open { display: block; }
+  .bs-pill-true, .bs-pill-false {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.8em;
+    margin-right: 6px;
+  }
+  .bs-pill-true { background: var(--ok-soft); border: 1px solid var(--ok); color: var(--ok-text); }
+  .bs-pill-false { background: var(--err-soft); border: 1px solid var(--err); color: var(--err-text); }
+  .short-answer-box {
+    background: var(--surface-2);
+    border: 1px dashed var(--border-strong);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 8px 0 6px;
+  }
+  .short-answer-label {
+    font-size: 0.75em;
+    font-weight: 700;
+    color: var(--accent-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 5px;
+  }
+  .short-answer-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    color: var(--text-strong);
+    padding: 9px 10px;
+    font-size: 0.94em;
+    font-family: inherit;
+  }
+  .short-answer-input:focus { outline: none; border-color: var(--accent); }
+  .soal-meta-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    color: var(--accent-soft);
+    font-size: 0.7em;
+    font-weight: 700;
+    vertical-align: middle;
+  }
+  .btn-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 8px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: #1E293B;
+    color: var(--accent-soft);
+    font-size: 0.88em;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-toggle:hover { border-color: var(--accent); }
+  .reveal-box {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-strong);
+  }
+  .reveal-box.open { display: block; }
+  /* Laci referensi detail_materi_lengkap (TABEL_LACI) */
+  details.drawer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  details.drawer-card > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 12px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.94em;
+    color: var(--accent-soft);
+  }
+  details.drawer-card > summary::-webkit-details-marker { display: none; }
+  details.drawer-card > summary::after {
+    content: "▸";
+    color: var(--accent);
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+  }
+  details.drawer-card[open] > summary::after { transform: rotate(90deg); }
+  .drawer-body { padding: 0 11px 11px; border-top: 1px solid var(--border); }
+  details.drawer-group {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    margin-top: 8px;
+    overflow: hidden;
+  }
+  details.drawer-group > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 9px 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.88em;
+    color: var(--text-strong);
+  }
+  details.drawer-group > summary::-webkit-details-marker { display: none; }
+  details.drawer-group > summary::after { content: "+"; color: var(--accent-soft); font-weight: 700; }
+  details.drawer-group[open] > summary::after { content: "−"; }
+  .drawer-group-body { padding: 0 10px 10px; border-top: 1px solid var(--border); }
+  .drawer-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 10px;
+    margin-top: 7px;
+    font-size: 0.86em;
+    line-height: 1.46;
+  }
+  .drawer-item-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; }
+  .drawer-field { margin-top: 4px; color: var(--text); }
+  .drawer-field-label {
+    font-size: 0.78em;
+    font-weight: 700;
+    color: var(--text-muted);
+    display: block;
+  }
+  .drawer-field-trap .drawer-field-label { color: var(--err-text); }
+  /* Step timeline (T3 / T2A) */
+  .step-block {
+    border-left: 2px solid var(--accent);
+    padding-left: 10px;
+    margin: 8px 0;
+  }
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+  .katex { font-size: 1em; }
+  /* Index page */
+  .index-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 13px;
+    margin-bottom: 8px;
+  }
+  .index-link:hover { border-color: var(--accent); }
+  .index-link.is-todo { opacity: 0.78; }
+  .index-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; align-items: center; }
+  .index-pill {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 0.7em;
+    font-weight: 700;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--accent-soft);
+  }
+  .index-pill.ready { background: var(--ok-soft); border-color: var(--ok); color: var(--ok-text); }
+  .index-pill.todo { background: var(--surface-2); border-color: var(--border-strong); color: var(--text-muted); }
+  .index-pill.unik { background: rgba(167, 139, 250, 0.16); border-color: rgba(167, 139, 250, 0.42); color: #DDD6FE; }
+  .index-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; font-size: 0.95em; }
+  .index-meta { font-size: 0.77em; color: var(--text-muted); }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+  .filter-chip {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.76em;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-chip.active { background: #0284C7; border-color: var(--accent); color: #fff; }
+  .footer { margin-top: 20px; text-align: center; font-size: 11px; color: #64748B; }
+  @media (max-width: 390px) {
+    body { padding: 8px 6px 40px; }
+    .card { padding: 12px; }
+  }
+</style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+
+</head>
+<body>
+  <main class="container">
+    <div class="topbar">
+      <a href="index.html">&larr; Daftar</a>
+      <div class="font-ctrl" aria-label="Ukuran teks"><button type="button" id="font-dec" aria-label="Perkecil teks">A-</button><button type="button" id="font-reset" aria-label="Reset ukuran teks">A</button><button type="button" id="font-inc" aria-label="Perbesar teks">A+</button></div>
+    </div>
+    <div id="content-root">
+      <div class="card"><div class="meta-row"><span class="badge">Subtes 7: Penalaran Matematika (PM)</span><span class="badge">INTI</span><span class="badge-freq">&#128293; Sangat Tinggi</span></div><h1>Interpretasi Grafik, Tabel, dan Statistik Kontekstual</h1><div class="cell-sub">Bab 4: Analisis Data dan Probabilitas Terapan</div></div>
+<div class="card"><h2>Pemantik Cepat</h2><p>Lima wilayah punya rata-rata omzet per gerai: Rp3,0 M; Rp2,5 M; Rp4,0 M; Rp5,0 M; dan Rp4,5 M. Apakah rata-rata omzet seluruh gerai perusahaan pasti Rp3,80 miliar?</p><div style="margin-top:8px;"><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item" ><div class="opsi-text">Ya, tinggal rata-ratakan kelima angkanya</div></div><div class="opsi-item benar" ><div class="opsi-text">Belum tentu, harus dikali jumlah gerai tiap wilayah</div></div><p>Kamu tidak boleh langsung merata-ratakan nilai rata-rata. Tiap wilayah punya jumlah gerai berbeda, jadi wajib pakai rata-rata gabungan (berbobot frekuensi).</p></div></div></div>
+<div class="card"><div class="svg-wrap"><svg viewBox='0 0 420 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><text x='210' y='20' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Data Demografi Tenaga Kerja Wilayah Operasional</text><rect x='44' y='24' width='10' height='10' fill='#38BDF8' rx='2'/><text x='58' y='32' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='start'>Penduduk Usia Kerja (Ribu Jiwa)</text><line x1='184' y1='29' x2='200' y2='29' stroke='#FBBF24' stroke-width='2.5'/><circle cx='192.0' cy='29' r='3' fill='#FBBF24'/><text x='376' y='32' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>Tingkat Partisipasi Kerja (%)</text><text x='38' y='208.0' fill='#38BDF8' font-family='sans-serif' font-size='10' text-anchor='end'>0</text><text x='382' y='208.0' fill='#FBBF24' font-family='sans-serif' font-size='10' text-anchor='start'>0</text><line x1='44' y1='152.0' x2='376' y2='152.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='156.0' fill='#38BDF8' font-family='sans-serif' font-size='10' text-anchor='end'>200</text><text x='382' y='156.0' fill='#FBBF24' font-family='sans-serif' font-size='10' text-anchor='start'>20</text><line x1='44' y1='100.0' x2='376' y2='100.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='104.0' fill='#38BDF8' font-family='sans-serif' font-size='10' text-anchor='end'>400</text><text x='382' y='104.0' fill='#FBBF24' font-family='sans-serif' font-size='10' text-anchor='start'>40</text><line x1='44' y1='48.0' x2='376' y2='48.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='52.0' fill='#38BDF8' font-family='sans-serif' font-size='10' text-anchor='end'>600</text><text x='382' y='52.0' fill='#FBBF24' font-family='sans-serif' font-size='10' text-anchor='start'>60</text><line x1='44' y1='204' x2='376' y2='204' stroke='#94A3B8' stroke-width='1.5'/><line x1='44' y1='48' x2='44' y2='204' stroke='#38BDF8' stroke-width='1.5'/><line x1='376' y1='48' x2='376' y2='204' stroke='#FBBF24' stroke-width='1.5'/><rect x='62.3' y='100.0' width='29.9' height='104.0' fill='#38BDF8' rx='3' fill-opacity='0.85'/><text x='77.2' y='219' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>Wilayah A</text><text x='77.2' y='96.0' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>400</text><rect x='128.7' y='48.0' width='29.9' height='156.0' fill='#38BDF8' rx='3' fill-opacity='0.85'/><text x='143.6' y='219' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>Wilayah B</text><text x='143.6' y='44.0' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>600</text><rect x='195.1' y='74.0' width='29.9' height='130.0' fill='#38BDF8' rx='3' fill-opacity='0.85'/><text x='210.0' y='219' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>Wilayah C</text><text x='210.0' y='70.0' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>500</text><rect x='261.5' y='126.0' width='29.9' height='78.0' fill='#38BDF8' rx='3' fill-opacity='0.85'/><text x='276.4' y='219' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>Wilayah D</text><text x='276.4' y='122.0' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>300</text><rect x='327.9' y='152.0' width='29.9' height='52.0' fill='#38BDF8' rx='3' fill-opacity='0.85'/><text x='342.8' y='219' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>Wilayah E</text><text x='342.8' y='148.0' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>200</text><polyline points='77.2,67.5 143.6,87.0 210.0,77.2 276.4,48.0 342.8,57.8' fill='none' stroke='#FBBF24' stroke-width='2.5'/><circle cx='77.2' cy='67.5' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='77.2' y='60.5' fill='#FBBF24' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>70</text><circle cx='143.6' cy='87.0' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='143.6' y='80.0' fill='#FBBF24' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>60</text><circle cx='210.0' cy='77.2' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='210.0' y='70.2' fill='#FBBF24' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>65</text><circle cx='276.4' cy='48.0' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='276.4' y='41.0' fill='#FBBF24' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>80</text><circle cx='342.8' cy='57.8' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='342.8' y='50.8' fill='#FBBF24' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>75</text></svg><div class="cell-sub" style="margin-top:6px;">Perbandingan jumlah penduduk usia kerja (ribu jiwa) dan tingkat partisipasi kerja (%) pada Wilayah A hingga E.</div></div></div>
+<div class="card"><h2>Ringkasan Konsep</h2><ul><li><strong>Rata-Rata Gabungan:</strong> $\bar{x} = \frac{\sum f_i x_i}{\sum f_i}$. Selalu kalikan nilai tiap kelompok dengan jumlah anggotanya.</li><li><strong>Median ($Q_2$) &amp; Kuartil ($Q_1, Q_3$):</strong> Urutkan $n$ data dari kecil ke besar dulu; posisi median ada di data ke-$\frac{n+1}{2}$.</li><li><strong>Skor Berbobot:</strong> $\text{Skor} = \sum (w_i \times s_i)$ dengan total bobot $\sum w_i = 100\%$.</li><li><strong>Persen vs Jumlah Asli:</strong> Jangan tertipu persentase tinggi; hitung nilai aslinya lewat $\text{Persentase} \times \text{Basis}$.</li><li><strong>Anggota Masuk/Keluar:</strong> $\bar{x}_{\text{baru}} = \frac{n_{\text{lama}}\bar{x}_{\text{lama}} \pm \Delta \text{Total}}{n_{\text{baru}}}$.</li></ul></div>
+<details class="drawer-card"><summary>Katalog Rumus &amp; Kaidah Statistik Kontekstual</summary><div class="drawer-body"><div class="cell-sub" style="margin-top:8px;">3 kelompok &middot; 11 entri — buka bila perlu. Rumus inti statistik, skor berbobot, cara menguji klaim tabel, dan trik membaca grafik UTBK.</div><details class="drawer-group"><summary>Ukuran Pemusatan, Letak, dan Pembobotan</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Cara menghitung rata-rata gabungan, letak kuartil, sebaran data, dan skor berbobot.</div><div class="drawer-item"><div class="drawer-item-title">Rata-Rata Gabungan dan Data Berfrekuensi</div><div class="drawer-field"><span class="drawer-field-label">Rumus &amp; Aturan Main</span>Kalikan tiap nilai atau rata-rata kelompok dengan jumlah anggotanya: $\bar{x} = \frac{\sum f_i x_i}{\sum f_i}$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Kelas A ($20$ siswa, rata-rata $80$) dan Kelas B ($30$ siswa, rata-rata $70$) punya rata-rata gabungan <strong>$\frac{20(80)+30(70)}{50} = 74$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan &amp; Trik Cepat</span>Jebakan: langsung merata-ratakan $80$ dan $70$ jadi $75$ tanpa melihat jumlah siswanya.</div><div class="svg-wrap"><svg viewBox='0 0 240 135' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='8'/><text x='120' y='16' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>Pembobotan Mean Gabungan Kelas A dan B</text><rect x='34' y='16' width='8' height='8' fill='#38BDF8' rx='2'/><text x='46' y='24' fill='#94A3B8' font-family='sans-serif' font-size='9' text-anchor='start'>Jumlah Siswa</text><line x1='34' y1='32' x2='46' y2='32' stroke='#FBBF24' stroke-width='2'/><circle cx='40' cy='32' r='2.5' fill='#FBBF24'/><text x='50' y='35' fill='#94A3B8' font-family='sans-serif' font-size='9' text-anchor='start'>Mean Nilai</text><text x='28' y='111.0' fill='#38BDF8' font-family='sans-serif' font-size='9' text-anchor='end'>0</text><text x='212' y='111.0' fill='#FBBF24' font-family='sans-serif' font-size='9' text-anchor='start'>0</text><line x1='34' y1='87.3' x2='206' y2='87.3' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='28' y='91.3' fill='#38BDF8' font-family='sans-serif' font-size='9' text-anchor='end'>10</text><text x='212' y='91.3' fill='#FBBF24' font-family='sans-serif' font-size='9' text-anchor='start'>20</text><line x1='34' y1='67.7' x2='206' y2='67.7' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='28' y='71.7' fill='#38BDF8' font-family='sans-serif' font-size='9' text-anchor='end'>20</text><text x='212' y='71.7' fill='#FBBF24' font-family='sans-serif' font-size='9' text-anchor='start'>40</text><line x1='34' y1='48.0' x2='206' y2='48.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='28' y='52.0' fill='#38BDF8' font-family='sans-serif' font-size='9' text-anchor='end'>30</text><text x='212' y='52.0' fill='#FBBF24' font-family='sans-serif' font-size='9' text-anchor='start'>60</text><line x1='34' y1='107' x2='206' y2='107' stroke='#94A3B8' stroke-width='1.5'/><line x1='34' y1='48' x2='34' y2='107' stroke='#38BDF8' stroke-width='1.5'/><line x1='206' y1='48' x2='206' y2='107' stroke='#FBBF24' stroke-width='1.5'/><rect x='57.6' y='67.7' width='38.7' height='39.3' fill='#38BDF8' rx='3' fill-opacity='0.85'/><text x='77.0' y='121' fill='#E2E8F0' font-family='sans-serif' font-size='10' text-anchor='middle'>Kelas A</text><text x='77.0' y='63.7' fill='#E2E8F0' font-family='sans-serif' font-size='9' font-weight='bold' text-anchor='middle'>20</text><rect x='143.7' y='48.0' width='38.7' height='59.0' fill='#38BDF8' rx='3' fill-opacity='0.85'/><text x='163.0' y='121' fill='#E2E8F0' font-family='sans-serif' font-size='10' text-anchor='middle'>Kelas B</text><text x='163.0' y='44.0' fill='#E2E8F0' font-family='sans-serif' font-size='9' font-weight='bold' text-anchor='middle'>30</text><polyline points='77.0,48.0 163.0,55.4' fill='none' stroke='#FBBF24' stroke-width='2.5'/><circle cx='77.0' cy='48.0' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='77.0' y='41.0' fill='#FBBF24' font-family='sans-serif' font-size='9' font-weight='bold' text-anchor='middle'>80</text><circle cx='163.0' cy='55.4' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='163.0' y='48.4' fill='#FBBF24' font-family='sans-serif' font-size='9' font-weight='bold' text-anchor='middle'>70</text></svg><div class="cell-sub" style="margin-top:6px;">Ilustrasi pembobotan jumlah siswa dan nilai rata-rata pada Kelas A dan Kelas B untuk menghitung mean gabungan 74.</div></div></div><div class="drawer-item"><div class="drawer-item-title">Posisi Median ($Q_2$) dan Kuartil ($Q_1, Q_3$)</div><div class="drawer-field"><span class="drawer-field-label">Rumus &amp; Aturan Main</span>Urutkan dulu $n$ data dari paling kecil. Letak $Q_k$ ada di data ke-$\frac{k(n+1)}{4}$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Dari $11$ data terurut, $Q_1$ ada di data ke-$\frac{1(12)}{4} = 3$, sedangkan median di <strong>data ke-$6$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan &amp; Trik Cepat</span>Jebakan: langsung ambil baris tengah pada tabel frekuensi tanpa menghitung frekuensi kumulatifnya.</div><div class="svg-wrap"><svg viewBox='0 0 240 135' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='8'/><defs><marker id='nl-arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#E2E8F0'/></marker><marker id='sol-arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#38BDF8'/></marker></defs><text x='120' y='4' fill='#E2E8F0' font-family='sans-serif' font-size='9' font-weight='bold' text-anchor='middle'><tspan x='120' dy='0'>Posisi Q1 dan Median</tspan><tspan x='120' dy='12'>(Q2) pada 11 Data Terurut</tspan></text><line x1='36.0' y1='71.7' x2='204.0' y2='71.7' stroke='#38BDF8' stroke-width='3.5'/><line x1='21' y1='83.7' x2='219' y2='83.7' stroke='#E2E8F0' stroke-width='2' marker-start='url(#nl-arrow)' marker-end='url(#nl-arrow)'/><line x1='36.0' y1='79.7' x2='36.0' y2='87.7' stroke='#94A3B8' stroke-width='1.5'/><text x='36.0' y='98.7' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>1</text><line x1='52.8' y1='79.7' x2='52.8' y2='87.7' stroke='#94A3B8' stroke-width='1.5'/><text x='52.8' y='98.7' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>2</text><line x1='69.6' y1='79.7' x2='69.6' y2='87.7' stroke='#94A3B8' stroke-width='1.5'/><text x='69.6' y='98.7' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>3</text><line x1='86.4' y1='79.7' x2='86.4' y2='87.7' stroke='#94A3B8' stroke-width='1.5'/><text x='86.4' y='98.7' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>4</text><line x1='103.2' y1='79.7' x2='103.2' y2='87.7' stroke='#94A3B8' stroke-width='1.5'/><text x='103.2' y='98.7' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>5</text><line x1='120.0' y1='79.7' x2='120.0' y2='87.7' stroke='#94A3B8' stroke-width='1.5'/><text x='120.0' y='98.7' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>6</text><line x1='136.8' y1='79.7' x2='136.8' y2='87.7' stroke='#94A3B8' stroke-width='1.5'/><text x='136.8' y='98.7' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>7</text><line x1='153.6' y1='79.7' x2='153.6' y2='87.7' stroke='#94A3B8' stroke-width='1.5'/><text x='153.6' y='98.7' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>8</text><line x1='170.4' y1='79.7' x2='170.4' y2='87.7' stroke='#94A3B8' stroke-width='1.5'/><text x='170.4' y='98.7' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>9</text><line x1='187.2' y1='79.7' x2='187.2' y2='87.7' stroke='#94A3B8' stroke-width='1.5'/><text x='187.2' y='98.7' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>10</text><line x1='204.0' y1='79.7' x2='204.0' y2='87.7' stroke='#94A3B8' stroke-width='1.5'/><text x='204.0' y='98.7' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>11</text><circle cx='69.6' cy='83.7' r='5.5' fill='#38BDF8' stroke='#E2E8F0' stroke-width='1.5'/><text x='69.6' y='65.7' fill='#FBBF24' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>Q1 (ke-3)</text><circle cx='120.0' cy='83.7' r='5.5' fill='#38BDF8' stroke='#E2E8F0' stroke-width='1.5'/><text x='120.0' y='65.7' fill='#FBBF24' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>Q2 (ke-6)</text></svg><div class="cell-sub" style="margin-top:6px;">Letak posisi kuartil bawah (data ke-3) dan median (data ke-6) pada susunan 11 data terurut.</div></div></div><div class="drawer-item"><div class="drawer-item-title">Jangkauan ($R$) dan Jangkauan Interkuartil ($IQR$)</div><div class="drawer-field"><span class="drawer-field-label">Rumus &amp; Aturan Main</span>Sebaran total dihitung lewat $R = x_{\text{maks}} - x_{\text{min}}$, sedangkan sebaran $50\%$ data tengah lewat $IQR = Q_3 - Q_1$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Jika $Q_1 = 62$ dan $Q_3 = 84$, maka <strong>jangkauan interkuartilnya $84 - 62 = 22$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan &amp; Trik Cepat</span>Trik cepat: $IQR$ tidak goyah oleh nilai ekstrem (pencilan), sedangkan $R$ langsung berubah drastis.</div><div class="svg-wrap"><svg viewBox='0 0 240 135' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='8'/><defs><marker id='nl-arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#E2E8F0'/></marker><marker id='sol-arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#38BDF8'/></marker></defs><text x='120' y='16' fill='#E2E8F0' font-family='sans-serif' font-size='9' font-weight='bold' text-anchor='middle'>Sebaran Jangkauan Interkuartil (IQR = 22)</text><line x1='48.9' y1='71.7' x2='191.1' y2='71.7' stroke='#38BDF8' stroke-width='3.5'/><line x1='21' y1='83.7' x2='219' y2='83.7' stroke='#E2E8F0' stroke-width='2' marker-start='url(#nl-arrow)' marker-end='url(#nl-arrow)'/><line x1='36.0' y1='79.7' x2='36.0' y2='87.7' stroke='#94A3B8' stroke-width='1.5'/><text x='36.0' y='98.7' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>60</text><line x1='48.9' y1='79.7' x2='48.9' y2='87.7' stroke='#94A3B8' stroke-width='1.5'/><text x='48.9' y='98.7' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>62</text><line x1='61.8' y1='79.7' x2='61.8' y2='87.7' stroke='#94A3B8' stroke-width='1.5'/><text x='61.8' y='98.7' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>64</text><line x1='74.8' y1='79.7' x2='74.8' y2='87.7' stroke='#94A3B8' stroke-width='1.5'/><text x='74.8' y='98.7' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>66</text><line x1='87.7' y1='79.7' x2='87.7' y2='87.7' stroke='#94A3B8' stroke-width='1.5'/><text x='87.7' y='98.7' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>68</text><line x1='100.6' y1='79.7' x2='100.6' y2='87.7' stroke='#94A3B8' stroke-width='1.5'/><text x='100.6' y='98.7' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>70</text><line x1='113.5' y1='79.7' x2='113.5' y2='87.7' stroke='#94A3B8' stroke-width='1.5'/><text x='113.5' y='98.7' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>72</text><line x1='126.5' y1='79.7' x2='126.5' y2='87.7' stroke='#94A3B8' stroke-width='1.5'/><text x='126.5' y='98.7' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>74</text><line x1='139.4' y1='79.7' x2='139.4' y2='87.7' stroke='#94A3B8' stroke-width='1.5'/><text x='139.4' y='98.7' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>76</text><line x1='152.3' y1='79.7' x2='152.3' y2='87.7' stroke='#94A3B8' stroke-width='1.5'/><text x='152.3' y='98.7' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>78</text><line x1='165.2' y1='79.7' x2='165.2' y2='87.7' stroke='#94A3B8' stroke-width='1.5'/><text x='165.2' y='98.7' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>80</text><line x1='178.2' y1='79.7' x2='178.2' y2='87.7' stroke='#94A3B8' stroke-width='1.5'/><text x='178.2' y='98.7' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>82</text><line x1='191.1' y1='79.7' x2='191.1' y2='87.7' stroke='#94A3B8' stroke-width='1.5'/><text x='191.1' y='98.7' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>84</text><line x1='204.0' y1='79.7' x2='204.0' y2='87.7' stroke='#94A3B8' stroke-width='1.5'/><text x='204.0' y='98.7' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>86</text><circle cx='48.9' cy='83.7' r='5.5' fill='#38BDF8' stroke='#E2E8F0' stroke-width='1.5'/><text x='48.9' y='65.7' fill='#FBBF24' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>Q1 = 62</text><circle cx='191.1' cy='83.7' r='5.5' fill='#38BDF8' stroke='#E2E8F0' stroke-width='1.5'/><text x='191.1' y='65.7' fill='#FBBF24' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>Q3 = 84</text></svg><div class="cell-sub" style="margin-top:6px;">Rentang sebaran 50% data tengah antara Q1 = 62 dan Q3 = 84 dengan jangkauan interkuartil (IQR) sebesar 22.</div></div></div><div class="drawer-item"><div class="drawer-item-title">Indeks dan Skor Penilaian Berbobot</div><div class="drawer-field"><span class="drawer-field-label">Rumus &amp; Aturan Main</span>Kalikan tiap skor dengan bobotnya lalu jumlahkan: $\text{Skor} = \frac{\sum (w_i \times s_i)}{\sum w_i}$. Biasanya $\sum w_i = 100\%$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Tes tulis $80$ (bobot $60\%$) dan wawancara $90$ (bobot $40\%$) menghasilkan skor <strong>$0,6(80) + 0,4(90) = 84$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan &amp; Trik Cepat</span>Catatan: kalau total bobot tidak pas $100\%$ atau $1$, wajib bagi hasilnya dengan $\sum w_i$.</div><div class="svg-wrap"><svg viewBox='0 0 240 135' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='8'/><text x='120' y='14' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>Skor Penilaian Tertimbang</text><defs><marker id='arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#94A3B8'/></marker></defs><text x='28' y='103.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>0</text><line x1='34' y1='79.8' x2='222' y2='79.8' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='28' y='83.8' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>25</text><line x1='34' y1='60.5' x2='222' y2='60.5' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='28' y='64.5' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>50</text><line x1='34' y1='41.2' x2='222' y2='41.2' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='28' y='45.2' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>75</text><line x1='34' y1='22.0' x2='222' y2='22.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='28' y='26.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>100</text><line x1='34' y1='99' x2='222' y2='99' stroke='#94A3B8' stroke-width='1.5'/><line x1='34' y1='99' x2='34' y2='22' stroke='#94A3B8' stroke-width='1.5'/><text x='65.3' y='113' fill='#E2E8F0' font-family='sans-serif' font-size='9' text-anchor='middle'><tspan x='65.3' dy='0'>Tes</tspan><tspan x='65.3' dy='11'>Tulis (60%)</tspan></text><rect x='46.5' y='37.4' width='35.6' height='61.6' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='64.3' y='33.4' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>80</text><text x='128.0' y='113' fill='#E2E8F0' font-family='sans-serif' font-size='9' text-anchor='middle'><tspan x='128.0' dy='0'>Wawancara</tspan><tspan x='128.0' dy='11'>(40%)</tspan></text><rect x='109.2' y='29.7' width='35.6' height='69.3' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='127.0' y='25.7' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>90</text><text x='190.7' y='113' fill='#E2E8F0' font-family='sans-serif' font-size='10' text-anchor='middle'>Skor Akhir</text><rect x='171.9' y='34.3' width='35.6' height='64.7' fill='#FBBF24' rx='3' fill-opacity='0.9'/><text x='189.7' y='30.3' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>84</text></svg><div class="cell-sub" style="margin-top:6px;">Perbandingan nilai komponen tes tulis (bobot 60%) dan wawancara (bobot 40%) terhadap skor akhir tertimbang 84.</div></div></div></div></details><details class="drawer-group"><summary>Dinamika Perubahan Data dan Evaluasi Klaim</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Efek keluar-masuk anggota pada rata-rata serta cara menguji klaim berita dari tabel.</div><div class="drawer-item"><div class="drawer-item-title">Perubahan Rata-Rata Saat Anggota Masuk atau Keluar</div><div class="drawer-field"><span class="drawer-field-label">Rumus &amp; Aturan Main</span>Cari total nilai lama dulu, lalu sesuaikan: $\bar{x}_{\text{baru}} = \frac{n_{\text{lama}}\bar{x}_{\text{lama}} \pm \Delta \text{Total}}{n_{\text{baru}}}$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Rata-rata $4$ anak adalah $75$. Masuk $1$ anak bernilai $90$, maka rata-rata baru <strong>$\frac{4(75)+90}{5} = 78$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan &amp; Trik Cepat</span>Trik cepat: selisih nilai baru terhadap rata-rata lama dibagi jumlah anggota baru: $\frac{90-75}{5} = +3$.</div><div class="svg-wrap"><svg viewBox='0 0 240 135' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='8'/><text x='120' y='14' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>Perubahan Mean Saat Anggota Masuk</text><defs><marker id='arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#94A3B8'/></marker></defs><text x='28' y='103.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>0</text><line x1='34' y1='79.8' x2='222' y2='79.8' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='28' y='83.8' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>25</text><line x1='34' y1='60.5' x2='222' y2='60.5' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='28' y='64.5' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>50</text><line x1='34' y1='41.2' x2='222' y2='41.2' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='28' y='45.2' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>75</text><line x1='34' y1='22.0' x2='222' y2='22.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='28' y='26.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>100</text><line x1='34' y1='99' x2='222' y2='99' stroke='#94A3B8' stroke-width='1.5'/><line x1='34' y1='99' x2='34' y2='22' stroke='#94A3B8' stroke-width='1.5'/><text x='65.3' y='113' fill='#E2E8F0' font-family='sans-serif' font-size='9' text-anchor='middle'><tspan x='65.3' dy='0'>Mean Lama</tspan><tspan x='65.3' dy='11'>(4 Anak)</tspan></text><rect x='46.5' y='41.2' width='35.6' height='57.8' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='64.3' y='37.2' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>75</text><text x='128.0' y='113' fill='#E2E8F0' font-family='sans-serif' font-size='9' text-anchor='middle'><tspan x='128.0' dy='0'>Nilai</tspan><tspan x='128.0' dy='11'>Anak Baru</tspan></text><rect x='109.2' y='29.7' width='35.6' height='69.3' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='127.0' y='25.7' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>90</text><text x='190.7' y='113' fill='#E2E8F0' font-family='sans-serif' font-size='9' text-anchor='middle'><tspan x='190.7' dy='0'>Mean Baru</tspan><tspan x='190.7' dy='11'>(5 Anak)</tspan></text><rect x='171.9' y='38.9' width='35.6' height='60.1' fill='#FBBF24' rx='3' fill-opacity='0.9'/><text x='189.7' y='34.9' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>78</text></svg><div class="cell-sub" style="margin-top:6px;">Masuknya 1 anak dengan nilai 90 menarik rata-rata lama 4 anak (75) naik menjadi 78.</div></div></div><div class="drawer-item"><div class="drawer-item-title">Dampak Data Baru terhadap Median dan Modus</div><div class="drawer-field"><span class="drawer-field-label">Rumus &amp; Aturan Main</span>Menambah satu data hanya menggeser posisi median maksimal setengah langkah. Modus baru berubah jika frekuensi tertingginya tersalip.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Data $\{4, 6, 8\}$ (median $6$) ditambah angka $100$ jadi $\{4, 6, 8, 100\}$; <strong>median cuma bergeser ke $7$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan &amp; Trik Cepat</span>Catatan: angka ekstrem langsung menarik rata-rata jauh, tetapi hampir tidak menggoyahkan median.</div><div class="svg-wrap"><svg viewBox='0 0 240 135' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='8'/><text x='120' y='14' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>Dampak Data Baru terhadap Median</text><defs><marker id='arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#94A3B8'/></marker></defs><text x='28' y='103.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>0</text><line x1='34' y1='79.8' x2='222' y2='79.8' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='28' y='83.8' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>25</text><line x1='34' y1='60.5' x2='222' y2='60.5' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='28' y='64.5' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>50</text><line x1='34' y1='41.2' x2='222' y2='41.2' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='28' y='45.2' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>75</text><line x1='34' y1='22.0' x2='222' y2='22.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='28' y='26.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>100</text><line x1='34' y1='99' x2='222' y2='99' stroke='#94A3B8' stroke-width='1.5'/><line x1='34' y1='99' x2='34' y2='22' stroke='#94A3B8' stroke-width='1.5'/><text x='52.8' y='113' fill='#E2E8F0' font-family='sans-serif' font-size='9' text-anchor='middle'>Data 1</text><rect x='41.5' y='95.9' width='20.6' height='3.1' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='51.8' y='91.9' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>4</text><text x='90.4' y='113' fill='#E2E8F0' font-family='sans-serif' font-size='9' text-anchor='middle'><tspan x='90.4' dy='0'>Data 2</tspan><tspan x='90.4' dy='11'>(Median Awal)</tspan></text><rect x='79.1' y='94.4' width='20.6' height='4.6' fill='#FBBF24' rx='3' fill-opacity='0.9'/><text x='89.4' y='90.4' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>6</text><text x='128.0' y='113' fill='#E2E8F0' font-family='sans-serif' font-size='9' text-anchor='middle'><tspan x='128.0' dy='0'>Median</tspan><tspan x='128.0' dy='11'>Baru</tspan></text><rect x='116.7' y='93.6' width='20.6' height='5.4' fill='#FBBF24' rx='3' fill-opacity='0.9'/><text x='127.0' y='89.6' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>7</text><text x='165.6' y='113' fill='#E2E8F0' font-family='sans-serif' font-size='9' text-anchor='middle'>Data 3</text><rect x='154.3' y='92.8' width='20.6' height='6.2' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='164.6' y='88.8' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>8</text><text x='203.2' y='113' fill='#E2E8F0' font-family='sans-serif' font-size='9' text-anchor='middle'><tspan x='203.2' dy='0'>Data</tspan><tspan x='203.2' dy='11'>4 (Baru)</tspan></text><rect x='191.9' y='22.0' width='20.6' height='77.0' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='202.2' y='18.0' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>100</text></svg><div class="cell-sub" style="margin-top:6px;">Penambahan data ekstrem 100 hanya menggeser nilai median dari 6 menjadi 7.</div></div></div><div class="drawer-item"><div class="drawer-item-title">Persentase vs Jumlah Asli pada Tabel</div><div class="drawer-field"><span class="drawer-field-label">Rumus &amp; Aturan Main</span>Persen besar dari basis kecil bisa kalah dari persen kecil pada basis besar: $\text{Nilai} = \text{Persentase} \times \text{Basis}$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Kenaikan $20\%$ dari omzet $\text{Rp}10\text{ juta}$ (<strong>$\text{Rp}2\text{ juta}$</strong>) lebih kecil daripada $5\%$ dari $\text{Rp}100\text{ juta}$ (<strong>$\text{Rp}5\text{ juta}$</strong>).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan &amp; Trik Cepat</span>Jebakan: mengira wilayah dengan persentase tertinggi otomatis punya jumlah penduduk atau kasus terbanyak.</div><div class="svg-wrap"><svg viewBox='0 0 240 135' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='8'/><text x='120' y='4' fill='#E2E8F0' font-family='sans-serif' font-size='9' font-weight='bold' text-anchor='middle'><tspan x='120' dy='0'>Laju Persentase vs</tspan><tspan x='120' dy='12'>Nilai Absolut Pertumbuhan</tspan></text><rect x='34' y='32' width='8' height='8' fill='#38BDF8' rx='2'/><text x='46' y='40' fill='#94A3B8' font-family='sans-serif' font-size='9' text-anchor='start'>Nilai Absolut (Rp Ju…</text><line x1='34' y1='48' x2='46' y2='48' stroke='#FBBF24' stroke-width='2'/><circle cx='40' cy='48' r='2.5' fill='#FBBF24'/><text x='50' y='51' fill='#94A3B8' font-family='sans-serif' font-size='9' text-anchor='start'>Laju Pertumbuhan (%)</text><text x='28' y='103.0' fill='#38BDF8' font-family='sans-serif' font-size='9' text-anchor='end'>0</text><text x='212' y='103.0' fill='#FBBF24' font-family='sans-serif' font-size='9' text-anchor='start'>0</text><line x1='34' y1='87.3' x2='206' y2='87.3' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='28' y='91.3' fill='#38BDF8' font-family='sans-serif' font-size='9' text-anchor='end'>2</text><text x='212' y='91.3' fill='#FBBF24' font-family='sans-serif' font-size='9' text-anchor='start'>5</text><line x1='34' y1='75.7' x2='206' y2='75.7' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='28' y='79.7' fill='#38BDF8' font-family='sans-serif' font-size='9' text-anchor='end'>4</text><text x='212' y='79.7' fill='#FBBF24' font-family='sans-serif' font-size='9' text-anchor='start'>10</text><line x1='34' y1='64.0' x2='206' y2='64.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='28' y='68.0' fill='#38BDF8' font-family='sans-serif' font-size='9' text-anchor='end'>6</text><text x='212' y='68.0' fill='#FBBF24' font-family='sans-serif' font-size='9' text-anchor='start'>15</text><line x1='34' y1='99' x2='206' y2='99' stroke='#94A3B8' stroke-width='1.5'/><line x1='34' y1='64' x2='34' y2='99' stroke='#38BDF8' stroke-width='1.5'/><line x1='206' y1='64' x2='206' y2='99' stroke='#FBBF24' stroke-width='1.5'/><rect x='57.6' y='87.3' width='38.7' height='11.7' fill='#38BDF8' rx='3' fill-opacity='0.85'/><text x='77.0' y='113' fill='#E2E8F0' font-family='sans-serif' font-size='9' text-anchor='middle'><tspan x='77.0' dy='0'>Basis Omzet</tspan><tspan x='77.0' dy='11'>Rp10 Juta</tspan></text><text x='77.0' y='83.3' fill='#E2E8F0' font-family='sans-serif' font-size='9' font-weight='bold' text-anchor='middle'>2</text><rect x='143.7' y='69.8' width='38.7' height='29.2' fill='#38BDF8' rx='3' fill-opacity='0.85'/><text x='163.0' y='113' fill='#E2E8F0' font-family='sans-serif' font-size='9' text-anchor='middle'><tspan x='163.0' dy='0'>Basis Omzet</tspan><tspan x='163.0' dy='11'>Rp100 Juta</tspan></text><text x='163.0' y='65.8' fill='#E2E8F0' font-family='sans-serif' font-size='9' font-weight='bold' text-anchor='middle'>5</text><polyline points='77.0,64.0 163.0,90.2' fill='none' stroke='#FBBF24' stroke-width='2.5'/><circle cx='77.0' cy='64.0' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='77.0' y='57.0' fill='#FBBF24' font-family='sans-serif' font-size='9' font-weight='bold' text-anchor='middle'>20</text><circle cx='163.0' cy='90.2' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='163.0' y='83.2' fill='#FBBF24' font-family='sans-serif' font-size='9' font-weight='bold' text-anchor='middle'>5</text></svg><div class="cell-sub" style="margin-top:6px;">Pertumbuhan 20% pada basis omzet Rp10 juta (Rp2 juta) lebih kecil daripada 5% pada basis Rp100 juta (Rp5 juta).</div></div></div><div class="drawer-item"><div class="drawer-item-title">Persentase Perubahan dan Nilai Awal</div><div class="drawer-field"><span class="drawer-field-label">Rumus &amp; Aturan Main</span>Penyebut perubahan persentase selalu nilai awal, bukan nilai akhir: $\Delta\% = \frac{\text{Akhir} - \text{Awal}}{\text{Awal}} \times 100\%$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Harga naik dari $\text{Rp}80.000$ ke $\text{Rp}100.000$ berarti naik <strong>$\frac{20.000}{80.000} \times 100\% = 25\%$</strong>, bukan $20\%$.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan &amp; Trik Cepat</span>Jebakan: naik $25\%$ lalu turun $25\%$ tidak balik ke harga semula, melainkan jadi $0,9375$ kali harga awal.</div><div class="svg-wrap"><svg viewBox='0 0 240 135' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='8'/><text x='120' y='14' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>Perubahan Harga (Rp)</text><defs><marker id='arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#94A3B8'/></marker></defs><text x='34' y='103.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>0</text><line x1='40' y1='79.8' x2='222' y2='79.8' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='34' y='83.8' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>25k</text><line x1='40' y1='60.5' x2='222' y2='60.5' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='34' y='64.5' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>50k</text><line x1='40' y1='41.2' x2='222' y2='41.2' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='34' y='45.2' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>75k</text><line x1='40' y1='22.0' x2='222' y2='22.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='34' y='26.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>100k</text><line x1='40' y1='99' x2='222' y2='99' stroke='#94A3B8' stroke-width='1.5'/><line x1='40' y1='99' x2='40' y2='22' stroke='#94A3B8' stroke-width='1.5'/><text x='85.5' y='113' fill='#E2E8F0' font-family='sans-serif' font-size='10' text-anchor='middle'>Harga Awal</text><rect x='58.2' y='37.4' width='52.6' height='61.6' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='84.5' y='33.4' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>80000</text><text x='176.5' y='113' fill='#E2E8F0' font-family='sans-serif' font-size='9' text-anchor='middle'><tspan x='176.5' dy='0'>Harga</tspan><tspan x='176.5' dy='11'>Akhir (+25%)</tspan></text><rect x='149.2' y='22.0' width='52.6' height='77.0' fill='#FBBF24' rx='3' fill-opacity='0.9'/><text x='175.5' y='18.0' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>100000</text></svg><div class="cell-sub" style="margin-top:6px;">Perubahan harga dari basis awal Rp80.000 menjadi Rp100.000 menghasilkan kenaikan sebesar 25%.</div></div></div></div></details><details class="drawer-group"><summary>Pembacaan Grafik Kompleks dan Pengambilan Keputusan</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Cara cepat membaca diagram pencar, boxplot, histogram, dan grafik dua sumbu.</div><div class="drawer-item"><div class="drawer-item-title">Diagram Pencar (Scatter Plot) dan Arah Korelasi</div><div class="drawer-field"><span class="drawer-field-label">Rumus &amp; Aturan Main</span>Titik yang naik ke kanan menandakan korelasi positif, turun berarti negatif. Makin rapat titiknya, makin kuat hubungannya.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Titik biaya iklan vs penjualan membentuk jalur naik yang rapat, tandanya <strong>korelasi positif kuat</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan &amp; Trik Cepat</span>Jebakan: korelasi kuat hanya menunjukkan pola bersamaan, belum tentu membuktikan sebab-akibat langsung.</div><div class="svg-wrap"><svg viewBox='0 0 240 135' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='8'/><text x='120' y='14' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>Biaya Iklan vs Penjualan</text><text x='28' y='111.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>0</text><line x1='34' y1='92.8' x2='220' y2='92.8' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='28' y='96.8' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>2</text><line x1='34' y1='78.7' x2='220' y2='78.7' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='28' y='82.7' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>4</text><line x1='34' y1='64.5' x2='220' y2='64.5' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='28' y='68.5' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>6</text><line x1='34' y1='50.3' x2='220' y2='50.3' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='28' y='54.3' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>8</text><line x1='34' y1='36.2' x2='220' y2='36.2' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='28' y='40.2' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>10</text><line x1='34' y1='22.0' x2='220' y2='22.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='28' y='26.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>12</text><line x1='34.0' y1='107' x2='34.0' y2='112' stroke='#94A3B8' stroke-width='1.5'/><text x='34.0' y='122' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>0</text><line x1='96.0' y1='107' x2='96.0' y2='112' stroke='#94A3B8' stroke-width='1.5'/><text x='96.0' y='122' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>2</text><line x1='158.0' y1='107' x2='158.0' y2='112' stroke='#94A3B8' stroke-width='1.5'/><text x='158.0' y='122' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>4</text><line x1='220.0' y1='107' x2='220.0' y2='112' stroke='#94A3B8' stroke-width='1.5'/><text x='220.0' y='122' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>6</text><line x1='34' y1='107' x2='220' y2='107' stroke='#94A3B8' stroke-width='1.5'/><line x1='34' y1='22' x2='34' y2='107' stroke='#94A3B8' stroke-width='1.5'/><line x1='34.0' y1='105.6' x2='220.0' y2='29.1' stroke='#FBBF24' stroke-width='2' stroke-dasharray='5 4'/><circle cx='65.0' cy='92.8' r='4.5' fill='#38BDF8' stroke='#0B1120' stroke-width='1.5'/><circle cx='96.0' cy='78.7' r='4.5' fill='#38BDF8' stroke='#0B1120' stroke-width='1.5'/><circle cx='127.0' cy='71.6' r='4.5' fill='#38BDF8' stroke='#0B1120' stroke-width='1.5'/><circle cx='158.0' cy='50.3' r='4.5' fill='#38BDF8' stroke='#0B1120' stroke-width='1.5'/><circle cx='189.0' cy='43.2' r='4.5' fill='#38BDF8' stroke='#0B1120' stroke-width='1.5'/><circle cx='220.0' cy='29.1' r='4.5' fill='#38BDF8' stroke='#0B1120' stroke-width='1.5'/></svg><div class="cell-sub" style="margin-top:6px;">Sebaran titik biaya iklan terhadap penjualan yang rapat dan naik ke kanan menunjukkan korelasi positif kuat.</div></div></div><div class="drawer-item"><div class="drawer-item-title">Diagram Kotak-Garis (Boxplot) dan Lima Ukuran Ringkasan</div><div class="drawer-field"><span class="drawer-field-label">Rumus &amp; Aturan Main</span>Ujung garis adalah $x_{\text{min}}$ dan $x_{\text{maks}}$; pinggir kotak adalah $Q_1$ dan $Q_3$; garis di dalam kotak adalah median ($Q_2$).</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Jika garis median bergeser ke kiri (dekat $Q_1$), artinya <strong>separuh data bawah lebih rapat</strong> (sebaran miring kanan).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan &amp; Trik Cepat</span>Jebakan: kotak yang lebih panjang berarti datanya lebih menyebar ($IQR$ besar), bukan jumlah datanya lebih banyak.</div><div class="svg-wrap"><svg viewBox='0 0 240 135' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='8'/><text x='120' y='14' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>Ringkasan Lima Ukuran (Miring Kanan)</text><line x1='26' y1='103' x2='214' y2='103' stroke='#94A3B8' stroke-width='1.5'/><line x1='26.0' y1='103' x2='26.0' y2='108' stroke='#94A3B8' stroke-width='1.5'/><text x='26.0' y='117' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>0</text><line x1='63.6' y1='103' x2='63.6' y2='108' stroke='#94A3B8' stroke-width='1.5'/><text x='63.6' y='117' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>20</text><line x1='101.2' y1='103' x2='101.2' y2='108' stroke='#94A3B8' stroke-width='1.5'/><text x='101.2' y='117' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>40</text><line x1='138.8' y1='103' x2='138.8' y2='108' stroke='#94A3B8' stroke-width='1.5'/><text x='138.8' y='117' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>60</text><line x1='176.4' y1='103' x2='176.4' y2='108' stroke='#94A3B8' stroke-width='1.5'/><text x='176.4' y='117' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>80</text><line x1='214.0' y1='103' x2='214.0' y2='108' stroke='#94A3B8' stroke-width='1.5'/><text x='214.0' y='117' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>100</text><text x='120' y='43.5' fill='#FBBF24' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>Distribusi Data</text><line x1='63.6' y1='62.5' x2='91.8' y2='62.5' stroke='#E2E8F0' stroke-width='1.5'/><line x1='157.6' y1='62.5' x2='195.2' y2='62.5' stroke='#E2E8F0' stroke-width='1.5'/><line x1='63.6' y1='54.7' x2='63.6' y2='70.3' stroke='#E2E8F0' stroke-width='2'/><line x1='195.2' y1='54.7' x2='195.2' y2='70.3' stroke='#E2E8F0' stroke-width='2'/><rect x='91.8' y='49.5' width='65.8' height='26.0' fill='#38BDF8' fill-opacity='0.22' stroke='#38BDF8' stroke-width='2' rx='2'/><line x1='105.0' y1='49.5' x2='105.0' y2='75.5' stroke='#FBBF24' stroke-width='2.5'/><text x='105.0' y='86.5' fill='#FBBF24' font-family='sans-serif' font-size='9' font-weight='bold' text-anchor='middle'>42</text></svg><div class="cell-sub" style="margin-top:6px;">Garis median (Q2) yang bergeser mendekati Q1 menunjukkan 50% data bawah lebih rapat (distribusi miring kanan).</div></div></div><div class="drawer-item"><div class="drawer-item-title">Histogram dan Grafik Dua Sumbu (Dual-Axis)</div><div class="drawer-field"><span class="drawer-field-label">Rumus &amp; Aturan Main</span>Pada histogram, tinggi batang menunjukkan frekuensi interval. Pada grafik dua sumbu, baca tiap garis sesuai skala sumbunya sendiri.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Garis laba (sumbu kiri, jutaan) berpotongan dengan garis margin (sumbu kanan, persen) <strong>bukan berarti nilainya sama</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan &amp; Trik Cepat</span>Jebakan: membandingkan tinggi dua garis langsung lewat mata tanpa mengecek satuan sumbu kiri dan kanan.</div><div class="svg-wrap"><svg viewBox='0 0 240 135' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='8'/><text x='120' y='16' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>Laba (Jutaan Rp) vs Margin (%)</text><rect x='34' y='16' width='8' height='8' fill='#38BDF8' rx='2'/><text x='46' y='24' fill='#94A3B8' font-family='sans-serif' font-size='9' text-anchor='start'>Laba (Jutaan Rp)</text><line x1='34' y1='32' x2='46' y2='32' stroke='#FBBF24' stroke-width='2'/><circle cx='40' cy='32' r='2.5' fill='#FBBF24'/><text x='50' y='35' fill='#94A3B8' font-family='sans-serif' font-size='9' text-anchor='start'>Margin (%)</text><text x='28' y='111.0' fill='#38BDF8' font-family='sans-serif' font-size='9' text-anchor='end'>0</text><text x='212' y='111.0' fill='#FBBF24' font-family='sans-serif' font-size='9' text-anchor='start'>0</text><line x1='34' y1='87.3' x2='206' y2='87.3' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='28' y='91.3' fill='#38BDF8' font-family='sans-serif' font-size='9' text-anchor='end'>100</text><text x='212' y='91.3' fill='#FBBF24' font-family='sans-serif' font-size='9' text-anchor='start'>10</text><line x1='34' y1='67.7' x2='206' y2='67.7' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='28' y='71.7' fill='#38BDF8' font-family='sans-serif' font-size='9' text-anchor='end'>200</text><text x='212' y='71.7' fill='#FBBF24' font-family='sans-serif' font-size='9' text-anchor='start'>20</text><line x1='34' y1='48.0' x2='206' y2='48.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='28' y='52.0' fill='#38BDF8' font-family='sans-serif' font-size='9' text-anchor='end'>300</text><text x='212' y='52.0' fill='#FBBF24' font-family='sans-serif' font-size='9' text-anchor='start'>30</text><line x1='34' y1='107' x2='206' y2='107' stroke='#94A3B8' stroke-width='1.5'/><line x1='34' y1='48' x2='34' y2='107' stroke='#38BDF8' stroke-width='1.5'/><line x1='206' y1='48' x2='206' y2='107' stroke='#FBBF24' stroke-width='1.5'/><rect x='45.8' y='83.4' width='19.4' height='23.6' fill='#38BDF8' rx='3' fill-opacity='0.85'/><text x='55.5' y='121' fill='#E2E8F0' font-family='sans-serif' font-size='10' text-anchor='middle'>Q1</text><text x='55.5' y='79.4' fill='#E2E8F0' font-family='sans-serif' font-size='9' font-weight='bold' text-anchor='middle'>120</text><rect x='88.8' y='77.5' width='19.4' height='29.5' fill='#38BDF8' rx='3' fill-opacity='0.85'/><text x='98.5' y='121' fill='#E2E8F0' font-family='sans-serif' font-size='10' text-anchor='middle'>Q2</text><text x='98.5' y='73.5' fill='#E2E8F0' font-family='sans-serif' font-size='9' font-weight='bold' text-anchor='middle'>150</text><rect x='131.8' y='71.6' width='19.4' height='35.4' fill='#38BDF8' rx='3' fill-opacity='0.85'/><text x='141.5' y='121' fill='#E2E8F0' font-family='sans-serif' font-size='10' text-anchor='middle'>Q3</text><text x='141.5' y='67.6' fill='#E2E8F0' font-family='sans-serif' font-size='9' font-weight='bold' text-anchor='middle'>180</text><rect x='174.8' y='65.7' width='19.4' height='41.3' fill='#38BDF8' rx='3' fill-opacity='0.85'/><text x='184.5' y='121' fill='#E2E8F0' font-family='sans-serif' font-size='10' text-anchor='middle'>Q4</text><text x='184.5' y='61.7' fill='#E2E8F0' font-family='sans-serif' font-size='9' font-weight='bold' text-anchor='middle'>210</text><polyline points='55.5,59.8 98.5,65.7 141.5,71.6 184.5,77.5' fill='none' stroke='#FBBF24' stroke-width='2.5'/><circle cx='55.5' cy='59.8' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='55.5' y='52.8' fill='#FBBF24' font-family='sans-serif' font-size='9' font-weight='bold' text-anchor='middle'>24</text><circle cx='98.5' cy='65.7' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='98.5' y='58.7' fill='#FBBF24' font-family='sans-serif' font-size='9' font-weight='bold' text-anchor='middle'>21</text><circle cx='141.5' cy='71.6' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='141.5' y='64.6' fill='#FBBF24' font-family='sans-serif' font-size='9' font-weight='bold' text-anchor='middle'>18</text><circle cx='184.5' cy='77.5' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='184.5' y='70.5' fill='#FBBF24' font-family='sans-serif' font-size='9' font-weight='bold' text-anchor='middle'>15</text></svg><div class="cell-sub" style="margin-top:6px;">Perpotongan grafik laba (jutaan Rp) dan margin (%) bukan berarti nilainya sama karena skala sumbu vertikal berbeda.</div></div></div></div></details></div></details>
+<div class="card"><h2>Yang Sering Bikin Terkecoh</h2><ul><li>Langsung merata-ratakan angka rata-rata antarkelompok tanpa mengalikan jumlah anggota (frekuensi) masing-masing kelompok.</li><li>Terkecoh persentase paling tinggi di tabel tanpa mengalikan total populasinya untuk mencari jumlah asli terbesar.</li></ul></div>
+<div class="card"><h2>Wacana Utama</h2><div class="passage-hint">Geser di dalam kotak untuk membaca. Di Variasi &amp; Soal juga tersedia tombol buka wacana.</div><div class="passage-box"><p>Laporan Kuartal III PT Karya Mandiri mencatat kinerja 20 gerai di lima wilayah (Wilayah A sampai E). Di tiap wilayah, omzet bulanan setiap gerai besarnya seragam:</p><ul><li>Wilayah A: 4 gerai, omzet Rp3,0 miliar/gerai</li><li>Wilayah B: 6 gerai, omzet Rp2,5 miliar/gerai</li><li>Wilayah C: 5 gerai, omzet Rp4,0 miliar/gerai</li><li>Wilayah D: 3 gerai, omzet Rp5,0 miliar/gerai</li><li>Wilayah E: 2 gerai, omzet Rp4,5 miliar/gerai</li></ul><p>Untuk ekspansi Kuartal IV, manajemen menyiapkan dua data tambahan:</p><ol><li>Seleksi Manajer Regional dengan bobot: Pertumbuhan Omzet (50%), Efisiensi Biaya (30%), dan Kepuasan Pelanggan (20%). Skor tiga kandidat:</li></ol><ul><li>Raka: Pertumbuhan 76, Efisiensi 95, Kepuasan 90</li><li>Sinta: Pertumbuhan 92, Efisiensi 80, Kepuasan 80</li><li>Tari: Pertumbuhan 84, Efisiensi 85, Kepuasan 85</li></ul><ol><li>Data Tenaga Kerja per Wilayah (juga ditampilkan pada grafik):</li></ol><ul><li>Wilayah A: Penduduk usia kerja 400 ribu jiwa, tingkat partisipasi kerja 70%</li><li>Wilayah B: Penduduk usia kerja 600 ribu jiwa, tingkat partisipasi kerja 60%</li><li>Wilayah C: Penduduk usia kerja 500 ribu jiwa, tingkat partisipasi kerja 65%</li><li>Wilayah D: Penduduk usia kerja 300 ribu jiwa, tingkat partisipasi kerja 80%</li><li>Wilayah E: Penduduk usia kerja 200 ribu jiwa, tingkat partisipasi kerja 75%</li></ul></div></div>
+<div class="card"><h2>Variasi Soal</h2><div class="legacy-note">Draf pra-revisi: tab variasi diratakan ke 1 deret progresif.</div><div class="var-nav"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button><button type="button" class="var-pill" data-target="var-5">V5</button></div></div><div class="var-panel active" id="var-1"><h3>V1. Analisis Statistik Deskriptif (Mean, Median, Kuartil) dari Data Survei, Skor Ujian, atau Laporan Keuangan Perusahaan</h3><div class="svg-wrap"><svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><text x='200' y='18' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Distribusi Frekuensi Omzet Bulanan 20 Gerai (Miliar Rp)</text><defs><marker id='arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#94A3B8'/></marker></defs><text x='38' y='208.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>0</text><line x1='44' y1='146.0' x2='376' y2='146.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='150.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>2</text><line x1='44' y1='88.0' x2='376' y2='88.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='92.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>4</text><line x1='44' y1='30.0' x2='376' y2='30.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='34.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>6</text><line x1='44' y1='204' x2='376' y2='204' stroke='#94A3B8' stroke-width='1.5'/><line x1='44' y1='204' x2='44' y2='30' stroke='#94A3B8' stroke-width='1.5'/><text x='77.2' y='219' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>2,5 M (B)</text><rect x='57.3' y='30.0' width='37.8' height='174.0' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='76.2' y='26.0' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>6</text><text x='143.6' y='219' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>3,0 M (A)</text><rect x='123.7' y='88.0' width='37.8' height='116.0' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='142.6' y='84.0' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>4</text><text x='210.0' y='219' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>4,0 M (C)</text><rect x='190.1' y='59.0' width='37.8' height='145.0' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='209.0' y='55.0' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>5</text><text x='276.4' y='219' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>4,5 M (E)</text><rect x='256.5' y='146.0' width='37.8' height='58.0' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='275.4' y='142.0' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>2</text><text x='342.8' y='219' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>5,0 M (D)</text><rect x='322.9' y='117.0' width='37.8' height='87.0' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='341.8' y='113.0' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>3</text></svg><div class="cell-sub" style="margin-top:6px;">Distribusi frekuensi omzet bulanan 20 gerai PT Karya Mandiri yang telah diurutkan naik dari Rp2,5 miliar hingga Rp5,0 miliar.</div></div><p>Dari data 20 gerai PT Karya Mandiri di Wilayah A sampai E pada stimulus utama (omzet tiap gerai dalam satu wilayah seragam), hitung rata-rata (mean), median ($Q_2$), dan kuartil atas ($Q_3$) omzet bulanan per gerai.</p><button type="button" class="btn-toggle" data-reveal="rev-var-1"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><div class="step-block"><p><strong>1. Pahami Datanya Dulu</strong></p><p>Karena kita mau mencari median dan kuartil, urutkan dulu $n = 20$ gerai dari omzet terkecil ke terbesar:</p><ul><li>Rp2,5 miliar: 6 gerai (Wilayah B) — urutan ke-1 s.d. 6</li><li>Rp3,0 miliar: 4 gerai (Wilayah A) — urutan ke-7 s.d. 10</li><li>Rp4,0 miliar: 5 gerai (Wilayah C) — urutan ke-11 s.d. 15</li><li>Rp4,5 miliar: 2 gerai (Wilayah E) — urutan ke-16 s.d. 17</li><li>Rp5,0 miliar: 3 gerai (Wilayah D) — urutan ke-18 s.d. 20</li></ul><p><strong>2. Susun Strategi Hitung</strong></p><p>Untuk rata-rata, pakai rumus berbobot $\bar{x} = \frac{\sum f_i x_i}{20}$. Karena $n = 20$ genap, median ($Q_2$) ada di tengah data ke-10 dan ke-11. Sementara itu, kuartil atas ($Q_3$) adalah median dari 10 data teratas (data ke-11 s.d. 20), yaitu rata-rata data ke-15 dan ke-16.</p><p><strong>3. Eksekusi Cepat</strong></p><ul><li>Total omzet $= 6(2,5) + 4(3,0) + 5(4,0) + 2(4,5) + 3(5,0) = 15 + 12 + 20 + 9 + 15 = 71,0$ miliar.</li><li><strong>Mean:</strong> $\bar{x} = \frac{71,0}{20} = 3,55$ miliar.</li><li><strong>Median ($Q_2$):</strong> data ke-10 ($3,0$) dan ke-11 ($4,0$) $\rightarrow \frac{3,0 + 4,0}{2} = 3,50$ miliar.</li><li><strong>Kuartil atas ($Q_3$):</strong> data ke-15 ($4,0$) dan ke-16 ($4,5$) $\rightarrow \frac{4,0 + 4,5}{2} = 4,25$ miliar.</li></ul></div><div class="card-soft"><p>Selalu urutkan data beserta frekuensi kumulatifnya sebelum mencari kuartil, dan jangan pernah merata-ratakan nilai rata-rata kelompok secara langsung.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Membaca Grafik Kompleks (Diagram Pencar/Scatter Plot, Boxplot, Histogram, atau Grafik Dua Sumbu) untuk Pengambilan Keputusan</h3><div class="svg-wrap"><svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><text x='200' y='20' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Jumlah Gerai dan Rata-rata Omzet per Wilayah</text><rect x='44' y='24' width='10' height='10' fill='#38BDF8' rx='2'/><text x='58' y='32' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='start'>Jumlah Gerai</text><line x1='176' y1='29' x2='192' y2='29' stroke='#FBBF24' stroke-width='2.5'/><circle cx='184.0' cy='29' r='3' fill='#FBBF24'/><text x='356' y='32' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>Rata-rata Omzet (Miliar Rp)</text><text x='38' y='208.0' fill='#38BDF8' font-family='sans-serif' font-size='10' text-anchor='end'>0</text><text x='362' y='208.0' fill='#FBBF24' font-family='sans-serif' font-size='10' text-anchor='start'>0</text><line x1='44' y1='152.0' x2='356' y2='152.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='156.0' fill='#38BDF8' font-family='sans-serif' font-size='10' text-anchor='end'>2</text><text x='362' y='156.0' fill='#FBBF24' font-family='sans-serif' font-size='10' text-anchor='start'>2</text><line x1='44' y1='100.0' x2='356' y2='100.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='104.0' fill='#38BDF8' font-family='sans-serif' font-size='10' text-anchor='end'>4</text><text x='362' y='104.0' fill='#FBBF24' font-family='sans-serif' font-size='10' text-anchor='start'>4</text><line x1='44' y1='48.0' x2='356' y2='48.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='52.0' fill='#38BDF8' font-family='sans-serif' font-size='10' text-anchor='end'>6</text><text x='362' y='52.0' fill='#FBBF24' font-family='sans-serif' font-size='10' text-anchor='start'>6</text><line x1='44' y1='204' x2='356' y2='204' stroke='#94A3B8' stroke-width='1.5'/><line x1='44' y1='48' x2='44' y2='204' stroke='#38BDF8' stroke-width='1.5'/><line x1='356' y1='48' x2='356' y2='204' stroke='#FBBF24' stroke-width='1.5'/><rect x='61.2' y='100.0' width='28.1' height='104.0' fill='#38BDF8' rx='3' fill-opacity='0.85'/><text x='75.2' y='219' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>Wilayah A</text><text x='75.2' y='96.0' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>4</text><rect x='123.6' y='48.0' width='28.1' height='156.0' fill='#38BDF8' rx='3' fill-opacity='0.85'/><text x='137.6' y='219' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>Wilayah B</text><text x='137.6' y='44.0' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>6</text><rect x='186.0' y='74.0' width='28.1' height='130.0' fill='#38BDF8' rx='3' fill-opacity='0.85'/><text x='200.0' y='219' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>Wilayah C</text><text x='200.0' y='70.0' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>5</text><rect x='248.4' y='126.0' width='28.1' height='78.0' fill='#38BDF8' rx='3' fill-opacity='0.85'/><text x='262.4' y='219' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>Wilayah D</text><text x='262.4' y='122.0' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>3</text><rect x='310.8' y='152.0' width='28.1' height='52.0' fill='#38BDF8' rx='3' fill-opacity='0.85'/><text x='324.8' y='219' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>Wilayah E</text><text x='324.8' y='148.0' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>2</text><polyline points='75.2,126.0 137.6,139.0 200.0,100.0 262.4,74.0 324.8,87.0' fill='none' stroke='#FBBF24' stroke-width='2.5'/><circle cx='75.2' cy='126.0' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='75.2' y='119.0' fill='#FBBF24' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>3</text><circle cx='137.6' cy='139.0' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='137.6' y='132.0' fill='#FBBF24' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>2.5</text><circle cx='200.0' cy='100.0' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='200.0' y='93.0' fill='#FBBF24' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>4</text><circle cx='262.4' cy='74.0' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='262.4' y='67.0' fill='#FBBF24' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>5</text><circle cx='324.8' cy='87.0' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='324.8' y='80.0' fill='#FBBF24' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>4.5</text></svg><div class="cell-sub" style="margin-top:6px;">Grafik dua sumbu yang memadukan jumlah gerai per wilayah (batang) dan rata-rata omzet per gerai dalam miliar rupiah (garis).</div></div><p>Perhatikan grafik dua sumbu yang memadukan jumlah gerai (batang) dan rata-rata omzet per gerai (garis) di Wilayah A sampai E. Wilayah mana yang menyumbang total omzet tertinggi?</p><button type="button" class="btn-toggle" data-reveal="rev-var-2"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><div class="step-block"><p><strong>1. Pahami Dua Sumbunya</strong></p><p>Grafik ini memuat dua info berbeda sekaligus. Sumbu kiri membaca jumlah gerai (batang), sedangkan sumbu kanan membaca rata-rata omzet per gerai dalam miliar rupiah (garis).</p><p><strong>2. Susun Strategi Hitung</strong></p><p>Soal menanyakan <strong>total omzet</strong>, bukan gerai terbanyak atau omzet rata-rata tertinggi. Artinya, kita harus mengalikan kedua data di tiap wilayah:</p><p>$$\text{Total Omzet} = \text{Jumlah Gerai} \times \text{Rata-rata Omzet}$$</p><p><strong>3. Eksekusi Cepat</strong></p><p>Hitung satu per satu:</p><ul><li>Wilayah A: $4 \times 3,0 = 12,0$ miliar</li><li>Wilayah B: $6 \times 2,5 = 15,0$ miliar</li><li>Wilayah C: $5 \times 4,0 = 20,0$ miliar</li><li>Wilayah D: $3 \times 5,0 = 15,0$ miliar</li><li>Wilayah E: $2 \times 4,5 = 9,0$ miliar</li></ul><p>Jadi, <strong>Wilayah C</strong> menyumbang total omzet tertinggi (Rp20,0 miliar). Wilayah B memang punya gerai terbanyak dan Wilayah D punya rata-rata tertinggi, tetapi hasil kalinya tetap kalah dari Wilayah C.</p></div><div class="card-soft"><p>Di grafik dua sumbu, cek satuan sumbu kiri dan kanan secara terpisah, lalu kalikan atau olah sesuai target pertanyaan.</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Perhitungan Indeks Tertimbang (IPK Mahasiswa, Skor Penilaian Seleksi Karyawan dengan Bobot Kriteria Berbeda)</h3><div class="svg-wrap"><svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><text x='200' y='18' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Skor Seleksi Kandidat Manajer Regional per Kriteria</text><rect x='44' y='20' width='10' height='10' fill='#38BDF8' rx='2'/><text x='58' y='28' fill='#94A3B8' font-family='sans-serif' font-size='10'>Pertumbuhan Omzet (50%)</text><rect x='203' y='20' width='10' height='10' fill='#FBBF24' rx='2'/><text x='217' y='28' fill='#94A3B8' font-family='sans-serif' font-size='10'>Efisiensi Biaya (30%)</text><rect x='350' y='20' width='10' height='10' fill='#34D399' rx='2'/><text x='364' y='28' fill='#94A3B8' font-family='sans-serif' font-size='10'>Kepuasan Pelanggan (20%)</text><defs><marker id='arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#94A3B8'/></marker></defs><text x='38' y='208.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>0</text><line x1='44' y1='165.0' x2='376' y2='165.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='169.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>25</text><line x1='44' y1='126.0' x2='376' y2='126.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='130.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>50</text><line x1='44' y1='87.0' x2='376' y2='87.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='91.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>75</text><line x1='44' y1='48.0' x2='376' y2='48.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='52.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>100</text><line x1='44' y1='204' x2='376' y2='204' stroke='#94A3B8' stroke-width='1.5'/><line x1='44' y1='204' x2='44' y2='48' stroke='#94A3B8' stroke-width='1.5'/><text x='99.3' y='219' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>Raka</text><rect x='66.1' y='85.4' width='20.1' height='118.6' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='76.2' y='81.4' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>76</text><rect x='88.3' y='55.8' width='20.1' height='148.2' fill='#FBBF24' rx='3' fill-opacity='0.9'/><text x='98.3' y='51.8' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>95</text><rect x='110.4' y='63.6' width='20.1' height='140.4' fill='#34D399' rx='3' fill-opacity='0.9'/><text x='120.5' y='59.6' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>90</text><text x='210.0' y='219' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>Sinta</text><rect x='176.8' y='60.5' width='20.1' height='143.5' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='186.9' y='56.5' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>92</text><rect x='198.9' y='79.2' width='20.1' height='124.8' fill='#FBBF24' rx='3' fill-opacity='0.9'/><text x='209.0' y='75.2' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>80</text><rect x='221.1' y='79.2' width='20.1' height='124.8' fill='#34D399' rx='3' fill-opacity='0.9'/><text x='231.1' y='75.2' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>80</text><text x='320.7' y='219' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>Tari</text><rect x='287.5' y='73.0' width='20.1' height='131.0' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='297.5' y='69.0' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>84</text><rect x='309.6' y='71.4' width='20.1' height='132.6' fill='#FBBF24' rx='3' fill-opacity='0.9'/><text x='319.7' y='67.4' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>85</text><rect x='331.7' y='71.4' width='20.1' height='132.6' fill='#34D399' rx='3' fill-opacity='0.9'/><text x='341.8' y='67.4' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>85</text></svg><div class="cell-sub" style="margin-top:6px;">Perbandingan skor tiga kandidat Manajer Regional pada tiga kriteria seleksi berbobot 50%, 30%, dan 20%.</div></div><p>Gunakan data seleksi Manajer Regional PT Karya Mandiri pada stimulus utama untuk menentukan kandidat dengan skor akhir tertinggi.</p><button type="button" class="btn-toggle" data-reveal="rev-var-3"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><div class="step-block"><p><strong>1. Pahami Bobotnya</strong></p><p>Tiga kriteria seleksi tidak sama pentingnya: Pertumbuhan Omzet ($50\%$), Efisiensi Biaya ($30\%$), dan Kepuasan Pelanggan ($20\%$). Total bobotnya sudah pas $100\%$.</p><p><strong>2. Susun Strategi Hitung</strong></p><p>Pakai rumus skor berbobot:</p><p>$$\text{Indeks} = 0,5 S_{\text{pertumbuhan}} + 0,3 S_{\text{efisiensi}} + 0,2 S_{\text{kepuasan}}$$</p><p>Kalau kamu asal menjumlahkan skor lalu dibagi tiga, hasilnya akan menipu karena mengabaikan prioritas perusahaan.</p><p><strong>3. Eksekusi Cepat</strong></p><ul><li><strong>Raka:</strong> $0,5(76) + 0,3(95) + 0,2(90) = 38 + 28,5 + 18 = 84,5$</li><li><strong>Sinta:</strong> $0,5(92) + 0,3(80) + 0,2(80) = 46 + 24 + 16 = 86,0$</li><li><strong>Tari:</strong> $0,5(84) + 0,3(85) + 0,2(85) = 42 + 25,5 + 17 = 84,5$</li></ul><p>Hasilnya, <strong>Sinta</strong> menang dengan skor $86,0$. Menariknya, kalau tanpa bobot, rata-rata Raka ($87,0$) sebenarnya lebih tinggi—tetapi Sinta unggul telak di kriteria paling berat ($50\%$).</p></div><div class="card-soft"><p>Kalikan setiap skor dengan persentase bobotnya dulu baru dijumlahkan, jangan pernah langsung merata-ratakan nilai mentah.</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Evaluasi Kebenaran Klaim Berita Berdasarkan Data Tabel Demografi dan Ekonomi</h3><div class="svg-wrap"><svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><text x='200' y='20' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Penduduk Usia Kerja dan Tingkat Partisipasi Kerja</text><rect x='44' y='24' width='10' height='10' fill='#38BDF8' rx='2'/><text x='58' y='32' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='start'>Penduduk Usia Kerja (Ribu Jiwa)</text><line x1='164' y1='29' x2='180' y2='29' stroke='#FBBF24' stroke-width='2.5'/><circle cx='172.0' cy='29' r='3' fill='#FBBF24'/><text x='356' y='32' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>Tingkat Partisipasi Kerja (%)</text><text x='38' y='208.0' fill='#38BDF8' font-family='sans-serif' font-size='10' text-anchor='end'>0</text><text x='362' y='208.0' fill='#FBBF24' font-family='sans-serif' font-size='10' text-anchor='start'>0</text><line x1='44' y1='152.0' x2='356' y2='152.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='156.0' fill='#38BDF8' font-family='sans-serif' font-size='10' text-anchor='end'>200</text><text x='362' y='156.0' fill='#FBBF24' font-family='sans-serif' font-size='10' text-anchor='start'>20</text><line x1='44' y1='100.0' x2='356' y2='100.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='104.0' fill='#38BDF8' font-family='sans-serif' font-size='10' text-anchor='end'>400</text><text x='362' y='104.0' fill='#FBBF24' font-family='sans-serif' font-size='10' text-anchor='start'>40</text><line x1='44' y1='48.0' x2='356' y2='48.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='52.0' fill='#38BDF8' font-family='sans-serif' font-size='10' text-anchor='end'>600</text><text x='362' y='52.0' fill='#FBBF24' font-family='sans-serif' font-size='10' text-anchor='start'>60</text><line x1='44' y1='204' x2='356' y2='204' stroke='#94A3B8' stroke-width='1.5'/><line x1='44' y1='48' x2='44' y2='204' stroke='#38BDF8' stroke-width='1.5'/><line x1='356' y1='48' x2='356' y2='204' stroke='#FBBF24' stroke-width='1.5'/><rect x='65.5' y='100.0' width='35.1' height='104.0' fill='#38BDF8' rx='3' fill-opacity='0.85'/><text x='83.0' y='219' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>Wilayah A</text><text x='83.0' y='96.0' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>400</text><rect x='143.4' y='48.0' width='35.1' height='156.0' fill='#38BDF8' rx='3' fill-opacity='0.85'/><text x='161.0' y='219' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>Wilayah B</text><text x='161.0' y='44.0' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>600</text><rect x='221.4' y='74.0' width='35.1' height='130.0' fill='#38BDF8' rx='3' fill-opacity='0.85'/><text x='239.0' y='219' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>Wilayah C</text><text x='239.0' y='70.0' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>500</text><rect x='299.4' y='126.0' width='35.1' height='78.0' fill='#38BDF8' rx='3' fill-opacity='0.85'/><text x='317.0' y='219' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>Wilayah D</text><text x='317.0' y='122.0' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>300</text><polyline points='83.0,67.5 161.0,87.0 239.0,77.2 317.0,48.0' fill='none' stroke='#FBBF24' stroke-width='2.5'/><circle cx='83.0' cy='67.5' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='83.0' y='60.5' fill='#FBBF24' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>70</text><circle cx='161.0' cy='87.0' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='161.0' y='80.0' fill='#FBBF24' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>60</text><circle cx='239.0' cy='77.2' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='239.0' y='70.2' fill='#FBBF24' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>65</text><circle cx='317.0' cy='48.0' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='317.0' y='41.0' fill='#FBBF24' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>80</text></svg><div class="cell-sub" style="margin-top:6px;">Perbandingan basis penduduk usia kerja (ribu jiwa) dan tingkat partisipasi kerja (%) di Wilayah A hingga D.</div></div><p>Sebuah berita mengklaim Wilayah D punya jumlah angkatan kerja terbanyak karena tingkat partisipasi kerjanya paling tinggi (80%). Benarkah klaim ini menurut data stimulus utama?</p><button type="button" class="btn-toggle" data-reveal="rev-var-4"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><div class="step-block"><p><strong>1. Cek Jebakan Klaimnya</strong></p><p>Berita itu menyimpulkan jumlah orang (nilai asli) hanya bermodal angka persentase ($80\%$). Padahal, ukuran penduduk usia kerja di tiap wilayah berbeda jauh.</p><p><strong>2. Susun Strategi Hitung</strong></p><p>Ubah persentase menjadi jumlah orang sebenarnya:</p><p>$$\text{Angkatan Kerja} = \text{Penduduk Usia Kerja} \times \text{Tingkat Partisipasi}$$</p><p><strong>3. Eksekusi Cepat</strong></p><p>Bandingkan hasil kalinya (dalam ribu jiwa):</p><ul><li><strong>Wilayah D:</strong> $300 \times 80\% = 240$ ribu</li><li><strong>Wilayah A:</strong> $400 \times 70\% = 280$ ribu</li><li><strong>Wilayah C:</strong> $500 \times 65\% = 325$ ribu</li><li><strong>Wilayah B:</strong> $600 \times 60\% = 360$ ribu</li></ul><p>Klaim berita <strong>salah</strong>. Meski persentasenya tertinggi, basis penduduk Wilayah D terlalu kecil sehingga jumlah angkatan kerjanya justru kalah dari Wilayah A, B, dan C.</p></div><div class="card-soft"><p>Persentase tinggi pada populasi kecil sering kali menghasilkan jumlah asli lebih rendah daripada persentase sedang pada populasi besar.</p></div></div></div><div class="var-panel" id="var-5"><h3>V5. Perubahan Statistik Kelompok Akibat Masuk atau Keluarnya Anggota Baru dalam Skenario Nyata</h3><div class="svg-wrap"><svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><text x='200' y='5' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'><tspan x='200' dy='0'>Dampak Penutupan 2 Gerai Wilayah B</tspan><tspan x='200' dy='13'>terhadap Rata-Rata Omzet (Miliar Rp)</tspan></text><defs><marker id='arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#94A3B8'/></marker></defs><text x='38' y='196.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>0</text><line x1='44' y1='155.8' x2='376' y2='155.8' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='159.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>1</text><line x1='44' y1='119.5' x2='376' y2='119.5' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='123.5' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>2</text><line x1='44' y1='83.2' x2='376' y2='83.2' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='87.2' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>3</text><line x1='44' y1='47.0' x2='376' y2='47.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='51.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>4</text><line x1='44' y1='192' x2='376' y2='192' stroke='#94A3B8' stroke-width='1.5'/><line x1='44' y1='192' x2='44' y2='47' stroke='#94A3B8' stroke-width='1.5'/><text x='99.3' y='207' fill='#E2E8F0' font-family='sans-serif' font-size='10' text-anchor='middle'><tspan x='99.3' dy='0'>Rata-Rata</tspan><tspan x='99.3' dy='12'>Awal (20 Gerai)</tspan></text><rect x='66.1' y='63.3' width='64.4' height='128.7' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='98.3' y='59.3' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>3.55</text><text x='210.0' y='207' fill='#E2E8F0' font-family='sans-serif' font-size='10' text-anchor='middle'><tspan x='210.0' dy='0'>Gerai Tutup</tspan><tspan x='210.0' dy='12'>(Wilayah B)</tspan></text><rect x='176.8' y='101.4' width='64.4' height='90.6' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='209.0' y='97.4' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>2.5</text><text x='320.7' y='207' fill='#E2E8F0' font-family='sans-serif' font-size='10' text-anchor='middle'><tspan x='320.7' dy='0'>Rata-Rata</tspan><tspan x='320.7' dy='12'>Baru (18 Gerai)</tspan></text><rect x='287.5' y='59.0' width='64.4' height='133.0' fill='#FBBF24' rx='3' fill-opacity='0.9'/><text x='319.7' y='55.0' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>3.67</text></svg><div class="cell-sub" style="margin-top:6px;">Perbandingan rata-rata omzet bulanan sebelum dan sesudah penutupan 2 gerai beromzet Rp2,5 miliar di Wilayah B.</div></div><p>Jika perusahaan menutup 2 gerai di Wilayah B (masing-masing beromzet Rp2,5 miliar/bulan), berapa rata-rata omzet bulanan dari 18 gerai yang tersisa?</p><button type="button" class="btn-toggle" data-reveal="rev-var-5"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-5"><div class="step-block"><p><strong>1. Pahami Kondisi Awal &amp; Perubahan</strong></p><p>Awalnya ada $20$ gerai dengan total omzet $71,0$ miliar rupiah ($\bar{x}_{\text{lama}} = 3,55$ miliar). Sekarang, $2$ gerai beromzet $2,5$ miliar ditutup.</p><p><strong>2. Susun Strategi Hitung</strong></p><p>Pakai prinsip perubahan total: kurangi total omzetnya, lalu bagi dengan sisa gerainya.</p><p>$$\bar{x}_{\text{baru}} = \frac{\text{Total Awal} - \text{Total Keluar}}{n_{\text{lama}} - n_{\text{keluar}}}$$</p><p>Secara logika, karena gerai yang ditutup omzetnya di bawah rata-rata ($2,5 &lt; 3,55$), rata-rata baru pasti naik.</p><p><strong>3. Eksekusi Cepat</strong></p><ul><li>Total baru $= 71,0 - 2(2,5) = 71,0 - 5,0 = 66,0$ miliar.</li><li>Sisa gerai $= 20 - 2 = 18$ gerai.</li><li>Rata-rata baru $= \frac{66,0}{18} = \frac{11}{3} \approx 3,67$ miliar.</li></ul><p>Rata-rata omzet naik sekitar Rp0,12 miliar karena dua gerai dengan omzet terendah sudah tidak dihitung lagi.</p></div><div class="card-soft"><p>Saat anggota keluar atau masuk, selalu perbarui total nilai sekaligus jumlah anggotanya. Mengeluarkan nilai di bawah rata-rata otomatis menaikkan rata-rata baru.</p></div></div></div></div>
+<h3>Uji Pemahaman (3 Soal)</h3><div class="card"><h3>Soal 1<span class="soal-meta-badge">PG 5 Opsi</span></h3><div class="svg-wrap"><svg viewBox='0 0 380 230' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><defs><marker id='nl-arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#E2E8F0'/></marker><marker id='sol-arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#38BDF8'/></marker></defs><text x='190' y='22' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>Acuan Rata-Rata Omzet 20 Gerai Kuartal III (Miliar Rp)</text><line x1='27' y1='142.6' x2='353' y2='142.6' stroke='#E2E8F0' stroke-width='2' marker-start='url(#nl-arrow)' marker-end='url(#nl-arrow)'/><line x1='116.0' y1='138.6' x2='116.0' y2='146.6' stroke='#94A3B8' stroke-width='1.5'/><text x='116.0' y='158.6' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>3</text><line x1='264.0' y1='138.6' x2='264.0' y2='146.6' stroke='#94A3B8' stroke-width='1.5'/><text x='264.0' y='158.6' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>4</text><circle cx='197.4' cy='142.6' r='5.5' fill='#38BDF8' stroke='#E2E8F0' stroke-width='1.5'/><text x='197.4' y='124.6' fill='#FBBF24' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>Mean = 3,55</text></svg><div class="cell-sub" style="margin-top:6px;">Posisi acuan rata-rata (mean) omzet bulanan 20 gerai pada laporan Kuartal III sebelum dibandingkan dengan median.</div></div><p>Laporan Kuartal III PT Karya Mandiri mencatat 20 gerai dengan omzet bulanan seragam di tiap wilayah: Wilayah A (4 gerai, Rp3,0 M/gerai), Wilayah B (6 gerai, Rp2,5 M/gerai), Wilayah C (5 gerai, Rp4,0 M/gerai), Wilayah D (3 gerai, Rp5,0 M/gerai), dan Wilayah E (2 gerai, Rp4,5 M/gerai). Selisih antara rata-rata (mean) dan median omzet bulanan seluruh 20 gerai tersebut adalah ....</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Rp25.000.000,00</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Rp50.000.000,00</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Rp150.000.000,00</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Rp250.000.000,00</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Rp300.000.000,00</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: B</strong></p><p>Pertama, cari rata-rata gabungannya. Total omzet $20$ gerai $= 4(3,0) + 6(2,5) + 5(4,0) + 3(5,0) + 2(4,5) = 71,0$ miliar, jadi $\text{mean} = \frac{71,0}{20} = 3,55$ miliar. Kedua, urutkan data dari kecil ke besar: 6 gerai pertama $2,5$, lalu 4 gerai berikutnya (urutan ke-7 s.d. 10) adalah $3,0$, dan urutan ke-11 s.d. 15 adalah $4,0$. Maka $\text{median} = \frac{3,0 + 4,0}{2} = 3,50$ miliar. Selisihnya $3,55 - 3,50 = 0,05$ miliar = <strong>Rp50.000.000,00</strong> (B). Opsi E adalah jebakan kalau kamu lupa mengalikan jumlah gerai (memakai rata-rata mentah $3,80$ miliar).</p></div></div><div class="card"><h3>Soal 2<span class="soal-meta-badge">PG 5 Opsi</span></h3><div class="svg-wrap"><svg viewBox='0 0 380 230' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><defs><marker id='nl-arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#E2E8F0'/></marker><marker id='sol-arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#38BDF8'/></marker></defs><text x='190' y='22' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Ambang Batas Indeks Tertimbang Manajer Regional</text><line x1='190.0' y1='130.6' x2='338.0' y2='130.6' stroke='#38BDF8' stroke-width='3.5'/><line x1='27' y1='142.6' x2='353' y2='142.6' stroke='#E2E8F0' stroke-width='2' marker-start='url(#nl-arrow)' marker-end='url(#nl-arrow)'/><line x1='42.0' y1='138.6' x2='42.0' y2='146.6' stroke='#94A3B8' stroke-width='1.5'/><text x='42.0' y='158.6' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>70</text><line x1='61.7' y1='138.6' x2='61.7' y2='146.6' stroke='#94A3B8' stroke-width='1.5'/><text x='61.7' y='158.6' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>72</text><line x1='81.5' y1='138.6' x2='81.5' y2='146.6' stroke='#94A3B8' stroke-width='1.5'/><text x='81.5' y='158.6' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>74</text><line x1='101.2' y1='138.6' x2='101.2' y2='146.6' stroke='#94A3B8' stroke-width='1.5'/><text x='101.2' y='158.6' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>76</text><line x1='120.9' y1='138.6' x2='120.9' y2='146.6' stroke='#94A3B8' stroke-width='1.5'/><text x='120.9' y='158.6' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>78</text><line x1='140.7' y1='138.6' x2='140.7' y2='146.6' stroke='#94A3B8' stroke-width='1.5'/><text x='140.7' y='158.6' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>80</text><line x1='160.4' y1='138.6' x2='160.4' y2='146.6' stroke='#94A3B8' stroke-width='1.5'/><text x='160.4' y='158.6' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>82</text><line x1='180.1' y1='138.6' x2='180.1' y2='146.6' stroke='#94A3B8' stroke-width='1.5'/><text x='180.1' y='158.6' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>84</text><line x1='199.9' y1='138.6' x2='199.9' y2='146.6' stroke='#94A3B8' stroke-width='1.5'/><text x='199.9' y='158.6' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>86</text><line x1='219.6' y1='138.6' x2='219.6' y2='146.6' stroke='#94A3B8' stroke-width='1.5'/><text x='219.6' y='158.6' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>88</text><line x1='239.3' y1='138.6' x2='239.3' y2='146.6' stroke='#94A3B8' stroke-width='1.5'/><text x='239.3' y='158.6' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>90</text><line x1='259.1' y1='138.6' x2='259.1' y2='146.6' stroke='#94A3B8' stroke-width='1.5'/><text x='259.1' y='158.6' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>92</text><line x1='278.8' y1='138.6' x2='278.8' y2='146.6' stroke='#94A3B8' stroke-width='1.5'/><text x='278.8' y='158.6' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>94</text><line x1='298.5' y1='138.6' x2='298.5' y2='146.6' stroke='#94A3B8' stroke-width='1.5'/><text x='298.5' y='158.6' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>96</text><line x1='318.3' y1='138.6' x2='318.3' y2='146.6' stroke='#94A3B8' stroke-width='1.5'/><text x='318.3' y='158.6' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>98</text><line x1='338.0' y1='138.6' x2='338.0' y2='146.6' stroke='#94A3B8' stroke-width='1.5'/><text x='338.0' y='158.6' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>100</text><circle cx='190.0' cy='142.6' r='5.5' fill='#38BDF8' stroke='#E2E8F0' stroke-width='1.5'/><text x='190.0' y='124.6' fill='#FBBF24' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>Min: 85,0</text></svg><div class="cell-sub" style="margin-top:6px;">Batas syarat kelulusan indeks tertimbang minimal 85,0 untuk seleksi kandidat Manajer Regional.</div></div><p>Manajemen mensyaratkan Manajer Regional terpilih memiliki skor berbobot minimal $85,0$ (bobot Pertumbuhan $50\%$, Efisiensi $30\%$, Kepuasan $20\%$) dan akan ditempatkan di wilayah dengan jumlah angkatan kerja terbesar kedua. Skor kandidat: Raka ($76, 95, 90$), Sinta ($92, 80, 80$), dan Tari ($84, 85, 85$). Data tenaga kerja (usia kerja; partisipasi): A ($400$ ribu; $70\%$), B ($600$ ribu; $60\%$), C ($500$ ribu; $65\%$), D ($300$ ribu; $80\%$), dan E ($200$ ribu; $75\%$). Kandidat dan wilayah penempatan yang sesuai adalah ....</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Raka di Wilayah D</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Raka di Wilayah C</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Sinta di Wilayah D</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Sinta di Wilayah C</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Tari di Wilayah B</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: D</strong></p><p>Hitung skor berbobot tiap kandidat: Raka $= 0,5(76) + 0,3(95) + 0,2(90) = 84,5$; Sinta $= 0,5(92) + 0,3(80) + 0,2(80) = 86,0$; Tari $= 0,5(84) + 0,3(85) + 0,2(85) = 84,5$. Hanya <strong>Sinta</strong> yang tembus $\ge 85,0$. Lalu hitung jumlah angkatan kerja (dalam ribu): Wilayah B $= 600 \times 60\% = 360$ (ke-1), Wilayah C $= 500 \times 65\% = 325$ (ke-2), Wilayah A $= 280$, Wilayah D $= 240$, dan Wilayah E $= 150$. Posisi kedua adalah <strong>Wilayah C</strong>, jadi jawabannya <strong>D</strong>. Opsi A dan C adalah jebakan bagi yang tergiur persentase $80\%$ milik Wilayah D.</p></div></div><div class="card"><h3>Soal 3<span class="soal-meta-badge">Isian Singkat</span></h3><div class="svg-wrap"><svg viewBox='0 0 380 230' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><text x='190' y='7' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'><tspan x='190' dy='0'>Jumlah Gerai &amp; Rata-Rata Omzet</tspan><tspan x='190' dy='13'>Bulanan (Kuartal III vs Kuartal IV)</tspan></text><rect x='44' y='41' width='10' height='10' fill='#38BDF8' rx='2'/><text x='58' y='49' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='start'>Jumlah Gerai</text><line x1='156' y1='46' x2='172' y2='46' stroke='#FBBF24' stroke-width='2.5'/><circle cx='164.0' cy='46' r='3' fill='#FBBF24'/><text x='336' y='49' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>Rata-Rata Omzet (Miliar Rp)</text><text x='38' y='198.0' fill='#38BDF8' font-family='sans-serif' font-size='10' text-anchor='end'>0</text><text x='342' y='198.0' fill='#FBBF24' font-family='sans-serif' font-size='10' text-anchor='start'>0</text><line x1='44' y1='151.0' x2='336' y2='151.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='155.0' fill='#38BDF8' font-family='sans-serif' font-size='10' text-anchor='end'>10</text><text x='342' y='155.0' fill='#FBBF24' font-family='sans-serif' font-size='10' text-anchor='start'>1</text><line x1='44' y1='108.0' x2='336' y2='108.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='112.0' fill='#38BDF8' font-family='sans-serif' font-size='10' text-anchor='end'>20</text><text x='342' y='112.0' fill='#FBBF24' font-family='sans-serif' font-size='10' text-anchor='start'>2</text><line x1='44' y1='65.0' x2='336' y2='65.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='69.0' fill='#38BDF8' font-family='sans-serif' font-size='10' text-anchor='end'>30</text><text x='342' y='69.0' fill='#FBBF24' font-family='sans-serif' font-size='10' text-anchor='start'>3</text><line x1='44' y1='194' x2='336' y2='194' stroke='#94A3B8' stroke-width='1.5'/><line x1='44' y1='65' x2='44' y2='194' stroke='#38BDF8' stroke-width='1.5'/><line x1='336' y1='65' x2='336' y2='194' stroke='#FBBF24' stroke-width='1.5'/><rect x='84.2' y='108.0' width='65.7' height='86.0' fill='#38BDF8' rx='3' fill-opacity='0.85'/><text x='117.0' y='209' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>Kuartal III</text><text x='117.0' y='104.0' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>20</text><rect x='230.2' y='86.5' width='65.7' height='107.5' fill='#38BDF8' rx='3' fill-opacity='0.85'/><text x='263.0' y='209' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>Kuartal IV</text><text x='263.0' y='82.5' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>25</text><polyline points='117.0,79.5 263.0,73.1' fill='none' stroke='#FBBF24' stroke-width='2.5'/><circle cx='117.0' cy='79.5' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='117.0' y='72.5' fill='#FBBF24' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>3.55</text><circle cx='263.0' cy='73.1' r='4' fill='#FBBF24' stroke='#0B1120' stroke-width='1.5'/><text x='263.0' y='66.1' fill='#FBBF24' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>3.75</text></svg><div class="cell-sub" style="margin-top:6px;">Perubahan total jumlah gerai dan rata-rata omzet bulanan perusahaan dari Kuartal III (20 gerai) ke Kuartal IV (25 gerai).</div></div><p>Pada Kuartal III, total omzet bulanan $20$ gerai PT Karya Mandiri adalah Rp71,0 miliar (rata-rata Rp3,55 miliar per gerai). Memasuki Kuartal IV, perusahaan membuka $5$ gerai baru sehingga rata-rata omzet bulanan seluruh $25$ gerai naik menjadi Rp3,75 miliar. Rata-rata omzet bulanan dari $5$ gerai baru tersebut adalah ... miliar rupiah. (Tuliskan angka desimal menggunakan tanda koma, misalnya: 4,25)</p><div class="short-answer-box"><div class="short-answer-label">Jawaban Isian Singkat</div><input type="text" class="short-answer-input" placeholder="Tulis jawaban angka/kata singkat sesuai soal." aria-label="Jawaban isian singkat soal 3" /></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: 4,55</strong></p><p>Cari dulu total omzet baru untuk $25$ gerai: $25 \times 3,75 = 93,75$ miliar rupiah (hitung cepat: $25 \times 3 = 75$ ditambah $25 \times 0,75 = 18,75$). Selisihnya dengan total omzet lama adalah sumbangan $5$ gerai baru: $93,75 - 71,0 = 22,75$ miliar rupiah. Tinggal bagi $5$, diperoleh rata-rata omzet gerai baru $= \frac{22,75}{5} = 4,55$ miliar rupiah.</p></div></div>
+    </div>
+    <div class="footer">content/pm/pm-04-01.json &middot; 2026-12-28 09:59 WIB</div>
+  </main>
+  
+<script>
+  (function () {
+    const scales = [0.88, 0.94, 1, 1.1, 1.2, 1.3];
+    let idx = 2;
+    const root = document.documentElement;
+    function applyScale() {
+      root.style.setProperty('--font-scale', String(scales[idx]));
+    }
+    const btnDec = document.getElementById('font-dec');
+    const btnReset = document.getElementById('font-reset');
+    const btnInc = document.getElementById('font-inc');
+    if (btnDec) btnDec.addEventListener('click', () => { if (idx > 0) { idx--; applyScale(); } });
+    if (btnReset) btnReset.addEventListener('click', () => { idx = 2; applyScale(); });
+    if (btnInc) btnInc.addEventListener('click', () => { if (idx < scales.length - 1) { idx++; applyScale(); } });
+
+    function updateScrollHints() {
+      document.querySelectorAll('.table-wrap').forEach((wrap) => {
+        const hint = wrap.previousElementSibling;
+        if (hint && hint.classList.contains('scroll-hint')) {
+          hint.classList.toggle('show', wrap.scrollWidth > wrap.clientWidth + 4);
+        }
+      });
+    }
+    window.addEventListener('resize', updateScrollHints);
+    setTimeout(updateScrollHints, 120);
+
+    // Tab variasi 1 deret
+    const pills = document.querySelectorAll('.var-pill[data-target]');
+    const panels = document.querySelectorAll('.var-panel');
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const target = pill.getAttribute('data-target');
+        pills.forEach((p) => p.classList.toggle('active', p === pill));
+        panels.forEach((pn) => pn.classList.toggle('active', pn.id === target));
+        setTimeout(updateScrollHints, 50);
+      });
+    });
+
+    function highlightTcGroup(groupId, pickedIdx) {
+      const box = document.getElementById(groupId);
+      if (!box) return;
+      const ans = parseInt(box.getAttribute('data-ans'), 10);
+      box.querySelectorAll('.tc-opt').forEach((opt) => {
+        const oi = parseInt(opt.getAttribute('data-oi'), 10);
+        opt.classList.remove('benar', 'salah');
+        if (oi === ans) opt.classList.add('benar');
+        else if (pickedIdx !== null && oi === pickedIdx) opt.classList.add('salah');
+      });
+    }
+
+    function setRevealState(btn, open) {
+      const revId = btn.getAttribute('data-reveal');
+      const box = document.getElementById(revId);
+      if (!box) return;
+      box.classList.toggle('open', open);
+      const labelClosed = btn.getAttribute('data-label-closed') || 'Lihat Jawaban & Bedah Pola';
+      const labelOpen = btn.getAttribute('data-label-open') || 'Sembunyikan Pembahasan';
+      btn.textContent = open ? labelOpen : labelClosed;
+      const tcId = btn.getAttribute('data-tc');
+      if (tcId && open) highlightTcGroup(tcId, null);
+      const card = btn.closest('.card');
+      if (card) {
+        card.querySelectorAll('.bs-ans').forEach((el) => el.classList.toggle('open', open));
+      }
+      if (open) setTimeout(updateScrollHints, 50);
+    }
+
+    document.querySelectorAll('.tc-opt[data-group]').forEach((opt) => {
+      opt.addEventListener('click', () => {
+        const gid = opt.getAttribute('data-group');
+        const oi = parseInt(opt.getAttribute('data-oi'), 10);
+        highlightTcGroup(gid, oi);
+        const btn = document.querySelector('.btn-toggle[data-tc="' + gid + '"]');
+        if (btn) setRevealState(btn, true);
+      });
+    });
+
+    document.querySelectorAll('.btn-toggle[data-reveal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const box = document.getElementById(btn.getAttribute('data-reveal'));
+        if (!box) return;
+        setRevealState(btn, !box.classList.contains('open'));
+      });
+    });
+
+    let activeFocus = 'ALL';
+    let activeSubtes = 'ALL';
+    function applyIndexFilters() {
+      document.querySelectorAll('.index-link[data-subtes]').forEach((link) => {
+        const sub = link.getAttribute('data-subtes') || '';
+        const role = link.getAttribute('data-role') || '';
+        const ready = link.getAttribute('data-ready') === '1';
+        const matchSub = (activeSubtes === 'ALL' || sub === activeSubtes);
+        let matchFocus = true;
+        if (activeFocus === 'READY') matchFocus = ready;
+        else if (activeFocus === 'TODO') matchFocus = !ready;
+        else if (activeFocus === 'KLASTER') matchFocus = (role === 'patokan_klaster');
+        else if (activeFocus === 'UNIK') matchFocus = (role === 'unik_manual');
+        link.style.display = (matchSub && matchFocus) ? 'block' : 'none';
+      });
+    }
+
+    document.querySelectorAll('.filter-chip[data-focus]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        activeFocus = chip.getAttribute('data-focus') || 'ALL';
+        document.querySelectorAll('.filter-chip[data-focus]').forEach((c) => c.classList.toggle('active', c === chip));
+        applyIndexFilters();
+      });
+    });
+
+    document.querySelectorAll('.filter-chip[data-subtes]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        activeSubtes = chip.getAttribute('data-subtes') || 'ALL';
+        document.querySelectorAll('.filter-chip[data-subtes]').forEach((c) => c.classList.toggle('active', c === chip));
+        applyIndexFilters();
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

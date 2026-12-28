@@ -1,0 +1,956 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Analisis Infografik dan Teks Multimodal — Preview UTBK</title>
+  <style>
+  :root {
+    --font-scale: 1;
+    --bg: #0B1120;
+    --surface: #111827;
+    --surface-2: #0F172A;
+    --surface-3: #162033;
+    --border: #1E293B;
+    --border-strong: #334155;
+    --text: #E2E8F0;
+    --text-muted: #94A3B8;
+    --text-strong: #F8FAFC;
+    --accent: #38BDF8;
+    --accent-soft: #7DD3FC;
+    --ok: #22C55E;
+    --ok-soft: rgba(20, 83, 45, 0.34);
+    --ok-text: #4ADE80;
+    --err: #EF4444;
+    --err-soft: rgba(127, 29, 29, 0.3);
+    --err-text: #FCA5A5;
+    --warn-text: #FCD34D;
+    --warn-soft: rgba(245, 158, 11, 0.14);
+  }
+  * { box-sizing: border-box; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body {
+    margin: 0;
+    padding: 10px 8px 48px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.58;
+  }
+  .container {
+    width: 100%;
+    max-width: 460px;
+    min-width: 0;
+    margin: 0 auto;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    position: sticky;
+    top: 0;
+    z-index: 25;
+    background: rgba(11, 17, 32, 0.96);
+    backdrop-filter: blur(8px);
+    padding: 7px 2px;
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .font-ctrl {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 2px 4px;
+  }
+  .font-ctrl button {
+    background: transparent;
+    border: none;
+    color: var(--text-strong);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    min-width: 30px;
+  }
+  .font-ctrl button:hover { background: #1E293B; }
+  .font-ctrl button#font-reset {
+    color: var(--accent-soft);
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-radius: 0;
+  }
+  #content-root {
+    font-size: calc(15px * var(--font-scale));
+    line-height: 1.58;
+    min-width: 0;
+  }
+  #content-root, .card, .card-soft, .rule-card, .diff-card, .tc-box,
+  .xray-box, .bs-card, .drawer-card, .drawer-item, .opsi-item,
+  p, li, h1, h2, h3, td, th, blockquote {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    min-width: 0;
+  }
+  #content-root h1 {
+    margin: 0 0 6px;
+    font-size: 1.28em;
+    line-height: 1.3;
+    color: var(--text-strong);
+  }
+  #content-root h2 {
+    margin: 0 0 8px;
+    font-size: 1.02em;
+    line-height: 1.35;
+    color: var(--accent-soft);
+  }
+  #content-root h3 {
+    margin: 10px 0 6px;
+    font-size: 0.96em;
+    line-height: 1.38;
+    color: var(--text-strong);
+  }
+  #content-root p { margin: 0 0 8px; font-size: 1em; }
+  #content-root p:last-child { margin-bottom: 0; }
+  #content-root ul, #content-root ol { margin: 6px 0 10px 18px; padding: 0; font-size: 1em; }
+  #content-root li { margin-bottom: 5px; }
+  blockquote {
+    margin: 8px 0;
+    padding: 9px 11px;
+    background: var(--surface-2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    color: var(--text-strong);
+    font-size: 0.95em;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    color: var(--accent-soft);
+    font-size: 0.72em;
+    font-weight: 700;
+  }
+  .badge-freq {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--warn-soft);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: var(--warn-text);
+    font-size: 0.72em;
+    font-weight: 600;
+  }
+  .badge-pola {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.42);
+    color: #BAE6FD;
+    font-size: 0.71em;
+    font-weight: 700;
+  }
+  .badge-en {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(167, 139, 250, 0.16);
+    border: 1px solid rgba(167, 139, 250, 0.42);
+    color: #DDD6FE;
+    font-size: 0.71em;
+    font-weight: 700;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px;
+    margin-bottom: 12px;
+  }
+  .card-soft {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 10px 12px;
+    margin-top: 10px;
+  }
+  .card-intro {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    font-size: 0.94em;
+  }
+  .card-warn {
+    background: rgba(127, 29, 29, 0.25);
+    border: 1px solid rgba(239, 68, 68, 0.55);
+    border-radius: 10px;
+    padding: 10px 12px;
+    color: var(--err-text);
+    font-size: 0.88em;
+    margin: 8px 0;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.86em;
+    background: #1E293B;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #FDE68A;
+  }
+  pre {
+    background: #020617;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    font-size: 0.8em;
+    line-height: 1.48;
+  }
+  .svg-wrap {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px;
+    margin: 10px 0;
+    overflow: hidden;
+    text-align: center;
+  }
+  .svg-wrap svg {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+  .cell-sub {
+    color: var(--text-muted);
+    font-size: 0.88em;
+    line-height: 1.48;
+  }
+  .cell-simbol {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.82em;
+    color: var(--accent-soft);
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  /* Stacked Rule Card (pengganti tabel 3 kolom sempit di HP 360px) */
+  .rule-list { display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }
+  .rule-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 11px;
+    padding: 10px 11px;
+  }
+  .rule-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+  .rule-title { font-weight: 700; color: var(--text-strong); font-size: 0.94em; }
+  .rule-example {
+    font-size: 0.88em;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 9px;
+    margin-bottom: 7px;
+  }
+  .rule-pair { display: flex; flex-direction: column; gap: 6px; }
+  .rule-ok, .rule-err {
+    border-radius: 8px;
+    padding: 7px 9px;
+    font-size: 0.87em;
+    line-height: 1.45;
+  }
+  .rule-ok {
+    background: rgba(20, 83, 45, 0.22);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    border-left: 3px solid var(--ok);
+  }
+  .rule-err {
+    background: rgba(127, 29, 29, 0.22);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    border-left: 3px solid var(--err);
+  }
+  .rule-tag {
+    display: block;
+    font-size: 0.78em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 2px;
+  }
+  .rule-ok .rule-tag { color: var(--ok-text); }
+  .rule-err .rule-tag { color: var(--err-text); }
+  /* Stacked Diff Card (T1B Salah -> Benar) */
+  .diff-list { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+  .diff-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-size: 0.89em;
+  }
+  .diff-label { font-size: 0.76em; font-weight: 700; color: var(--accent-soft); margin-bottom: 5px; }
+  .diff-bad {
+    background: var(--err-soft);
+    border-left: 3px solid var(--err);
+    padding: 6px 8px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+    color: #FEE2E2;
+  }
+  .diff-good {
+    background: var(--ok-soft);
+    border-left: 3px solid var(--ok);
+    padding: 6px 8px;
+    border-radius: 6px;
+    color: #DCFCE7;
+  }
+  .diff-note {
+    margin-top: 5px;
+    font-size: 0.84em;
+    color: var(--text-muted);
+  }
+  /* Safe-Scroll Trace Table (khusus T2B / tabel data) */
+  .scroll-hint {
+    display: none;
+    font-size: 0.74em;
+    color: var(--accent-soft);
+    margin: 2px 0 4px;
+    text-align: right;
+  }
+  .scroll-hint.show { display: block; }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    -webkit-overflow-scrolling: touch;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84em;
+    line-height: 1.42;
+  }
+  th, td {
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    padding: 7px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th:last-child, td:last-child { border-right: none; }
+  tr:last-child td { border-bottom: none; }
+  th {
+    background: #1E293B;
+    color: var(--text-strong);
+    font-weight: 700;
+  }
+  .trace-table-wrap table { min-width: 340px; width: max-content; }
+  .trace-table-wrap th:first-child,
+  .trace-table-wrap td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: #172033;
+    font-weight: 700;
+    color: var(--accent-soft);
+    box-shadow: 2px 0 4px rgba(0, 0, 0, 0.35);
+  }
+  /* Navigasi variasi 1 deret progresif */
+  .var-nav { margin: 8px 0 12px; }
+  .var-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .var-pill {
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.8em;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    min-width: 38px;
+    text-align: center;
+  }
+  .var-pill.active {
+    background: #0284C7;
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+  .var-panel { display: none; }
+  .var-panel.active { display: block; }
+  .legacy-note {
+    font-size: 0.75em;
+    color: var(--warn-text);
+    margin: 0 0 8px;
+    background: var(--warn-soft);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 8px;
+    padding: 5px 8px;
+  }
+  /* Tebak Cepat eksplisit & interaktif */
+  .tc-box {
+    background: var(--surface-3);
+    border: 1px solid var(--border-strong);
+    border-radius: 11px;
+    padding: 10px;
+    margin: 10px 0 6px;
+  }
+  .tc-tag {
+    display: inline-block;
+    font-size: 0.7em;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent-soft);
+    margin-bottom: 4px;
+  }
+  .tc-question {
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: 0.94em;
+    margin-bottom: 8px;
+  }
+  .tc-explain {
+    background: var(--surface-2);
+    border-left: 3px solid var(--ok);
+    border-radius: 0 8px 8px 0;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    font-size: 0.89em;
+  }
+  .opsi-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.92em;
+    font-family: inherit;
+    line-height: 1.46;
+  }
+  button.opsi-item { cursor: pointer; }
+  button.opsi-item:hover { border-color: var(--accent); }
+  .opsi-item:last-child { margin-bottom: 0; }
+  .opsi-item.benar {
+    border-color: var(--ok);
+    background: var(--ok-soft);
+    color: var(--text-strong);
+  }
+  .opsi-item.salah {
+    border-color: var(--err);
+    background: var(--err-soft);
+    color: #FEE2E2;
+  }
+  .opsi-label {
+    font-weight: 800;
+    color: var(--accent);
+    min-width: 20px;
+    flex-shrink: 0;
+  }
+  .opsi-item.benar .opsi-label { color: var(--ok-text); }
+  .opsi-item.salah .opsi-label { color: var(--err-text); }
+  .opsi-text { flex: 1; min-width: 0; }
+  /* X-Ray Bukti (T4) */
+  .xray-box {
+    background: rgba(2, 132, 199, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-left: 3px solid var(--accent);
+    border-radius: 9px;
+    padding: 9px 10px;
+    margin: 8px 0 10px;
+    font-size: 0.89em;
+  }
+  .xray-tag {
+    display: inline-block;
+    font-size: 0.72em;
+    font-weight: 800;
+    color: var(--accent-soft);
+    background: #0F172A;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 1px 7px;
+    margin-bottom: 5px;
+  }
+  .xray-quote {
+    color: var(--text-strong);
+    font-style: italic;
+    margin-bottom: 5px;
+  }
+  .xray-para { color: #BBF7D0; font-size: 0.94em; }
+  /* Drawer Wacana inline (T4) */
+  details.passage-drawer {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    margin: 6px 0 10px;
+    overflow: hidden;
+  }
+  details.passage-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 8px 10px;
+    font-size: 0.84em;
+    font-weight: 700;
+    color: var(--accent-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  details.passage-drawer > summary::-webkit-details-marker { display: none; }
+  details.passage-drawer > summary::after { content: "Buka ▾"; font-size: 0.85em; color: var(--text-muted); }
+  details.passage-drawer[open] > summary::after { content: "Tutup ▴"; }
+  .passage-box {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 10px 12px;
+    max-height: 300px;
+    overflow-y: auto;
+    font-size: 0.9em;
+    line-height: 1.62;
+    -webkit-overflow-scrolling: touch;
+  }
+  .passage-hint {
+    font-size: 0.74em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  /* Format Zona 3: P vs Q, KD, Pernyataan 1-2-3-4, Benar-Salah, Isian Singkat */
+  .pq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 8px 0 10px;
+  }
+  .pq-col {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 8px 10px;
+    text-align: center;
+    min-width: 0;
+  }
+  .pq-head {
+    font-weight: 800;
+    color: var(--accent-soft);
+    font-size: 0.82em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+  .kd-stmt {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-left: 3px solid #A78BFA;
+    border-radius: 8px;
+    padding: 7px 10px;
+    margin: 6px 0;
+    font-size: 0.92em;
+  }
+  .bs-list { display: flex; flex-direction: column; gap: 7px; margin: 8px 0 10px; }
+  .bs-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-size: 0.9em;
+  }
+  .bs-no { font-size: 0.75em; font-weight: 800; color: var(--accent-soft); margin-bottom: 3px; }
+  .bs-ans {
+    display: none;
+    margin-top: 6px;
+    padding-top: 5px;
+    border-top: 1px dashed var(--border-strong);
+    font-size: 0.85em;
+  }
+  .bs-ans.open { display: block; }
+  .bs-pill-true, .bs-pill-false {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.8em;
+    margin-right: 6px;
+  }
+  .bs-pill-true { background: var(--ok-soft); border: 1px solid var(--ok); color: var(--ok-text); }
+  .bs-pill-false { background: var(--err-soft); border: 1px solid var(--err); color: var(--err-text); }
+  .short-answer-box {
+    background: var(--surface-2);
+    border: 1px dashed var(--border-strong);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 8px 0 6px;
+  }
+  .short-answer-label {
+    font-size: 0.75em;
+    font-weight: 700;
+    color: var(--accent-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 5px;
+  }
+  .short-answer-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    color: var(--text-strong);
+    padding: 9px 10px;
+    font-size: 0.94em;
+    font-family: inherit;
+  }
+  .short-answer-input:focus { outline: none; border-color: var(--accent); }
+  .soal-meta-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    color: var(--accent-soft);
+    font-size: 0.7em;
+    font-weight: 700;
+    vertical-align: middle;
+  }
+  .btn-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 8px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: #1E293B;
+    color: var(--accent-soft);
+    font-size: 0.88em;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-toggle:hover { border-color: var(--accent); }
+  .reveal-box {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-strong);
+  }
+  .reveal-box.open { display: block; }
+  /* Laci referensi detail_materi_lengkap (TABEL_LACI) */
+  details.drawer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  details.drawer-card > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 12px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.94em;
+    color: var(--accent-soft);
+  }
+  details.drawer-card > summary::-webkit-details-marker { display: none; }
+  details.drawer-card > summary::after {
+    content: "▸";
+    color: var(--accent);
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+  }
+  details.drawer-card[open] > summary::after { transform: rotate(90deg); }
+  .drawer-body { padding: 0 11px 11px; border-top: 1px solid var(--border); }
+  details.drawer-group {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    margin-top: 8px;
+    overflow: hidden;
+  }
+  details.drawer-group > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 9px 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.88em;
+    color: var(--text-strong);
+  }
+  details.drawer-group > summary::-webkit-details-marker { display: none; }
+  details.drawer-group > summary::after { content: "+"; color: var(--accent-soft); font-weight: 700; }
+  details.drawer-group[open] > summary::after { content: "−"; }
+  .drawer-group-body { padding: 0 10px 10px; border-top: 1px solid var(--border); }
+  .drawer-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 10px;
+    margin-top: 7px;
+    font-size: 0.86em;
+    line-height: 1.46;
+  }
+  .drawer-item-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; }
+  .drawer-field { margin-top: 4px; color: var(--text); }
+  .drawer-field-label {
+    font-size: 0.78em;
+    font-weight: 700;
+    color: var(--text-muted);
+    display: block;
+  }
+  .drawer-field-trap .drawer-field-label { color: var(--err-text); }
+  /* Step timeline (T3 / T2A) */
+  .step-block {
+    border-left: 2px solid var(--accent);
+    padding-left: 10px;
+    margin: 8px 0;
+  }
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+  .katex { font-size: 1em; }
+  /* Index page */
+  .index-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 13px;
+    margin-bottom: 8px;
+  }
+  .index-link:hover { border-color: var(--accent); }
+  .index-link.is-todo { opacity: 0.78; }
+  .index-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; align-items: center; }
+  .index-pill {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 0.7em;
+    font-weight: 700;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--accent-soft);
+  }
+  .index-pill.ready { background: var(--ok-soft); border-color: var(--ok); color: var(--ok-text); }
+  .index-pill.todo { background: var(--surface-2); border-color: var(--border-strong); color: var(--text-muted); }
+  .index-pill.unik { background: rgba(167, 139, 250, 0.16); border-color: rgba(167, 139, 250, 0.42); color: #DDD6FE; }
+  .index-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; font-size: 0.95em; }
+  .index-meta { font-size: 0.77em; color: var(--text-muted); }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+  .filter-chip {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.76em;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-chip.active { background: #0284C7; border-color: var(--accent); color: #fff; }
+  .footer { margin-top: 20px; text-align: center; font-size: 11px; color: #64748B; }
+  @media (max-width: 390px) {
+    body { padding: 8px 6px 40px; }
+    .card { padding: 12px; }
+  }
+</style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+
+</head>
+<body>
+  <main class="container">
+    <div class="topbar">
+      <a href="index.html">&larr; Daftar</a>
+      <div class="font-ctrl" aria-label="Ukuran teks"><button type="button" id="font-dec" aria-label="Perkecil teks">A-</button><button type="button" id="font-reset" aria-label="Reset ukuran teks">A</button><button type="button" id="font-inc" aria-label="Perbesar teks">A+</button></div>
+    </div>
+    <div id="content-root">
+      <div class="card"><div class="meta-row"><span class="badge">Subtes 5: Literasi dalam Bahasa Indonesia (LBI)</span><span class="badge">INTI</span><span class="badge-freq">&#128293; Sangat Tinggi</span></div><h1>Analisis Infografik dan Teks Multimodal</h1><div class="cell-sub">Bab 2: Inferensi dan Evaluasi Teks</div></div>
+<div class="card"><h2>Pemantik Cepat</h2><p>Sebuah laporan mengklaim bauran energi bersih kawasan industri naik konsisten selama lima tahun. Namun, grafik batangnya justru turun tipis dari $22\%$ (2023) menjadi $21\%$ (2024). Rujukan mana yang lebih sah untuk menguji fakta angka tersebut?</p><div style="margin-top:8px;"><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item" ><div class="opsi-text">Klaim narasi ringkasan eksekutif</div></div><div class="opsi-item benar" ><div class="opsi-text">Angka eksplisit pada grafik batang</div></div><p>Dalam soal teks multimodal UTBK, angka pada grafik atau tabel adalah bukti utama. Klaim umum di paragraf sering dipakai sebagai jebakan kontradiksi yang sengaja menguji ketelitianmu.</p></div></div></div>
+<div class="card"><div class="svg-wrap"><svg viewBox='0 0 420 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><text x='210' y='18' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Bauran Energi Terbarukan KIT Dwipantara (%)</text><defs><marker id='arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#94A3B8'/></marker></defs><text x='38' y='208.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>0</text><line x1='44' y1='146.0' x2='396' y2='146.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='150.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>10</text><line x1='44' y1='88.0' x2='396' y2='88.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='92.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>20</text><line x1='44' y1='30.0' x2='396' y2='30.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='34.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>30</text><line x1='44' y1='204' x2='396' y2='204' stroke='#94A3B8' stroke-width='1.5'/><line x1='44' y1='204' x2='44' y2='30' stroke='#94A3B8' stroke-width='1.5'/><text x='79.2' y='219' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>2021</text><rect x='58.1' y='146.0' width='40.2' height='58.0' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='78.2' y='142.0' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>10</text><text x='149.6' y='219' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>2022</text><rect x='128.5' y='117.0' width='40.2' height='87.0' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='148.6' y='113.0' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>15</text><text x='220.0' y='219' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>2023</text><rect x='198.9' y='76.4' width='40.2' height='127.6' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='219.0' y='72.4' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>22</text><text x='290.4' y='219' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>2024</text><rect x='269.3' y='82.2' width='40.2' height='121.8' fill='#FBBF24' rx='3' fill-opacity='0.9'/><text x='289.4' y='78.2' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>21</text><text x='360.8' y='219' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>2025</text><rect x='339.7' y='30.0' width='40.2' height='174.0' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='359.8' y='26.0' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>30</text></svg><div class="cell-sub" style="margin-top:6px;">Capaian bauran energi terbarukan KIT Dwipantara (2021–2025) yang memperlihatkan fluktuasi penurunan tipis pada 2024 sebelum mencapai puncak 30% di tahun 2025.</div></div></div>
+<div class="card"><h2>Ringkasan Konsep</h2><p><strong>Teks multimodal UTBK</strong> menggabungkan paragraf bacaan dengan infografik, tabel, atau diagram untuk menguji ketelitianmu membaca data.</p><ul><li><strong>Cek Silang Teks dan Angka:</strong> Cocokkan pernyataan umum di paragraf dengan angka spesifik pada label grafik atau tabel.</li><li><strong>Tangkap Kejanggalan Data:</strong> Waspadai kata mutlak (<em>konsisten</em>, <em>selalu</em>, <em>seluruh</em>) di bacaan yang terbantahkan oleh naik-turunnya grafik.</li><li><strong>Gabungkan dan Prediksi:</strong> Padukan alasan sebab-akibat di teks dengan tren angka di grafik, lalu terapkan aturan bersyarat (<em>jika-maka</em>) secara disiplin.</li></ul></div>
+<details class="drawer-card"><summary>Panduan Lengkap Analisis Infografik, Tabel, dan Teks Multimodal</summary><div class="drawer-body"><div class="cell-sub" style="margin-top:8px;">4 kelompok &middot; 12 entri — buka bila perlu. Cara membaca petunjuk kata dan angka visual untuk cek silang, cari kejanggalan, gabungkan informasi, dan prediksi data.</div><details class="drawer-group"><summary>1. Mencocokkan Teks dengan Data Visual</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Memastikan pernyataan di paragraf sesuai dengan satuan, persentase, dan kategori pada tabel atau grafik.</div><div class="drawer-item"><div class="drawer-item-title">Cek Satuan dan Skala Angka</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span>Cocokkan angka di paragraf dengan keterangan satuan pada judul tabel, sumbu grafik, atau catatan kaki.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span>Teks menyebut produksi <strong>12.000 ton</strong>, sedangkan sumbu grafik tertulis <strong>dalam ribuan ton</strong> sehingga batang menunjuk angka <strong>12</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Opsi jebakan sering menyamakan angka mentah grafik tanpa mengalikan satuan ribuan, jutaan, atau persen pada sumbu.</div></div><div class="drawer-item"><div class="drawer-item-title">Ubah Kata Jumlah Jadi Persentase</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span>Terjemahkan kata jumlah di teks menjadi angka pecahan atau persen untuk diuji dengan diagram visual.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span>Klaim <strong>lebih dari separuh</strong> responden setuju terbukti benar jika bagian diagram lingkaran menunjukkan angka <strong>$52\%$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Kata <strong>mayoritas</strong> berarti lebih dari $50\%$, sedangkan <strong>paling banyak</strong> cukup bagian terbesar meski di bawah $50\%$.</div></div><div class="drawer-item"><div class="drawer-item-title">Cocokkan Istilah Teks dengan Legenda Grafik</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span>Hubungkan istilah kelompok di bacaan dengan kode warna, arsiran, atau kolom spesifik pada grafik bertumpuk.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span>Bacaan membahas <strong>sektor informal kota</strong>, jadi kamu wajib menjumlahkan segmen batang <strong>abu-abu</strong> saja sesuai legenda.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Siswa sering keliru menjumlahkan seluruh tinggi batang, padahal teks hanya membahas satu kategori legenda.</div></div></div></details><details class="drawer-group"><summary>2. Menemukan Data yang Bertolak Belakang</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Mendeteksi ketidaksesuaian antara klaim mutlak di bacaan dengan angka nyata pada grafik atau tabel.</div><div class="drawer-item"><div class="drawer-item-title">Kata Mutlak vs. Naik-Turunnya Grafik</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span>Uji kata bermakna total di teks terhadap setiap titik data tahunan pada grafik garis atau batang.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span>Klaim ekspor <strong>terus naik setiap tahun</strong> gugur jika grafik menunjukkan penurunan dari <strong>$40$ ton</strong> menjadi <strong>$38$ ton</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Satu titik stagnan atau turun tipis saja sudah cukup menggugurkan klaim <strong>konsisten</strong>, <strong>selalu</strong>, atau <strong>tanpa kecuali</strong>.</div></div><div class="drawer-item"><div class="drawer-item-title">Klaim Peringkat Tertinggi dan Terendah</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span>Bandingkan kata superlatif (<em>tertinggi</em>, <em>terendah</em>) di bacaan dengan urutan seluruh baris atau kolom angka di tabel.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span>Pernyataan <strong>Kota A punya polusi terendah</strong> salah jika tabel mencantumkan <strong>Kota D</strong> dengan angka lebih kecil.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Waspadai tabel yang angkanya belum urut; jangan langsung menganggap baris paling atas atau bawah sebagai nilai ekstrem.</div></div><div class="drawer-item"><div class="drawer-item-title">Beda Selisih Angka vs. Persentase Kenaikan</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span>Bedakan selisih kenaikan nominal dengan persentase pertumbuhan saat membandingkan dua kelompok berbeda.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span>Kenaikan <strong>$100$ ke $150$</strong> tumbuh <strong>$50\%$</strong>, lebih pesat daripada kenaikan <strong>$500$ ke $600$</strong> yang cuma tumbuh <strong>$20\%$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Opsi pengecoh kerap menyebut kelompok dengan selisih angka terbesar otomatis punya persentase pertumbuhan tertinggi.</div></div></div></details><details class="drawer-group"><summary>3. Menggabungkan Sebab-Akibat Teks dengan Tren Visual</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Memadukan alasan di paragraf dengan pola lonjakan atau hubungan antar-kolom pada data visual.</div><div class="drawer-item"><div class="drawer-item-title">Hubungkan Kata Sebab-Akibat dengan Titik Balik Grafik</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span>Tautkan kata hubung sebab-akibat di teks dengan tahun terjadinya lonjakan tajam atau penurunan kurva grafik.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span>Frasa <strong>akibat kebijakan subsidi baru</strong> menjelaskan mengapa garis penjualan melonjak tajam mulai kuartal <strong>III</strong> pada grafik.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Simpulan yang tepat wajib memuat alasan dari teks sekaligus bukti perubahan tren dari grafik secara bersamaan.</div></div><div class="drawer-item"><div class="drawer-item-title">Gabungkan Cerita Masalah dengan Angka Dampaknya</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span>Padukan penjelasan hambatan di paragraf dengan angka kerugian atau cakupan wilayah pada kotak infografik.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span>Teks menjelaskan <strong>kelangkaan pupuk</strong>, sementara infografik mencatat <strong>panen turun $30\%$</strong>, sehingga simpulannya gagal panen akibat distribusi.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Hindari opsi yang hanya mengulang isi teks tanpa angka infografik, atau hanya menyalin angka tanpa alasan teks.</div></div><div class="drawer-item"><div class="drawer-item-title">Baca Hubungan Antar-Kolom di Tabel</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span>Amati pola searah atau berlawanan antara dua kolom variabel yang dibahas terpisah di dalam bacaan.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span>Saat kolom <strong>jam belajar</strong> naik dari <strong>$2$ ke $6$ jam</strong>, kolom <strong>skor ujian</strong> ikut naik secara konsisten.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Dua kolom yang naik bersamaan belum tentu saling menyebabkan jika bacaan tidak menjelaskan mekanismenya.</div></div></div></details><details class="drawer-group"><summary>4. Memprediksi Data Berdasarkan Aturan Bacaan</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Menentukan kategori atau menghitung nilai baru pada tabel berdasarkan syarat dan rumus di dalam teks.</div><div class="drawer-item"><div class="drawer-item-title">Kelompokkan Data Sesuai Batas Angka</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span>Cocokkan angka tiap baris tabel dengan batas minimal atau maksimal yang ditetapkan pada aturan bacaan.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span>Aturan <strong>skor minimal $75$ lulus</strong> menempatkan peserta berskor <strong>$75$</strong> ke kategori <strong>Lulus</strong>, sedangkan <strong>$74$</strong> tidak lulus.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Perhatikan kata batas yang ikut dihitung (<strong>minimal</strong>, <strong>paling sedikit</strong>) versus tidak ikut (<strong>lebih dari</strong>, <strong>di atas</strong>).</div></div><div class="drawer-item"><div class="drawer-item-title">Cek Syarat Ganda (&quot;Dan/Atau&quot;) serta Pengecualian</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span>Periksa seluruh syarat gabungan (<strong>dan/atau</strong>) serta kata <strong>kecuali</strong> di teks sebelum menentukan status baris tabel.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span>Syarat bantuan <strong>warga miskin dan lansia, kecuali penerima pensiun</strong> menggugurkan warga lansia yang berstatus <strong>pensiunan</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Jangan buru-buru meloloskan data setelah syarat pertama terpenuhi tanpa memeriksa kolom pengecualian.</div></div><div class="drawer-item"><div class="drawer-item-title">Hitung Prediksi Angka Berikutnya dari Pola Tetap</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span>Hitung nilai periode berikutnya pada tabel dengan menerapkan selisih atau kelipatan tetap dari penjelasan teks.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span>Jika teks menyebut kuota <strong>bertambah $15$ kursi per tahun</strong>, nilai setelah <strong>$120$</strong> diprediksi menjadi <strong>$135$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Pastikan pola pertambahannya berupa penjumlahan tetap (<strong>ditambah</strong> angka sama) atau perkalian (<strong>dikali</strong> persen tetap).</div></div></div></details></div></details>
+<div class="card"><h2>Yang Sering Bikin Terkecoh</h2><ul><li>Langsung percaya pada klaim umum di paragraf tanpa mengecek naik-turunnya angka tiap tahun pada grafik atau tabel.</li><li>Melewatkan syarat ganda (&#x27;dan&#x27; vs &#x27;atau&#x27;) serta aturan penurunan peringkat saat menentukan kategori data di tabel.</li></ul></div>
+<div class="card"><h2>Wacana Utama</h2><div class="passage-hint">Geser di dalam kotak untuk membaca. Di Variasi &amp; Soal juga tersedia tombol buka wacana.</div><div class="passage-box"><p>Peralihan energi di kawasan industri menjadi langkah penting untuk menekan emisi karbon tanpa menghambat produksi pabrik. Laporan evaluasi Kementerian Perindustrian mencatat bahwa pengelola Kawasan Industri Terpadu (KIT) Dwipantara mulai memasang pembangkit listrik tenaga surya (PLTS) atap dan biomassa sejak 2021. Dalam ringkasan eksekutifnya, pengelola mengklaim bahwa bauran energi terbarukan di kawasan ini naik secara konsisten setiap tahun hingga mencapai puncaknya pada 2025.</p><p>Lonjakan penggunaan energi bersih pada 2023 dipicu oleh beroperasinya pabrik pengolahan limbah sawit menjadi pelet biomassa. Selain itu, pengelola juga memberi potongan tarif sewa lahan bagi perusahaan penyewa (<em>tenant</em>) yang memasang panel surya. Namun, gangguan pasokan komponen inverter impor dan kemarau panjang melanda pada 2024 sehingga stok bahan baku biomassa lokal menyusut. Akibatnya, sejumlah pabrik terpaksa memakai kembali generator berbahan bakar fosil selama kuartal ketiga. Pemulihan baru terjadi pada 2025 setelah jaringan listrik mikro (<em>microgrid</em>) rampung dibangun dan menyalurkan listrik surya antarblok pabrik secara optimal.</p><p>Untuk menilai kinerja lingkungan tiap <em>tenant</em>, otoritas kawasan menetapkan empat predikat hijau berdasarkan bauran energi terbarukan tahunan dan efisiensi pemakaian air. Predikat <strong>Utama</strong> diberikan jika bauran energi terbarukan minimal $30\%$ dan efisiensi air minimal $15\%$. Predikat <strong>Madya</strong> diberikan jika bauran energi terbarukan berada di rentang $20\%\text{--}29\%$ dengan efisiensi air minimal $10\%$. Predikat <strong>Pratama</strong> diberikan apabila bauran energi terbarukan mencapai $10\%\text{--}19\%$ tanpa syarat batas minimum efisiensi air. Sementara itu, <em>tenant</em> dengan bauran energi terbarukan di bawah $10\%$ masuk kategori <strong>Pembinaan</strong> dan dikenai tambahan tarif pengelolaan lingkungan sebesar $12\%$ dari iuran dasar.</p><p>Otoritas kawasan juga menerapkan aturan penurunan peringkat berjenjang. Jika capaian energi terbarukan suatu <em>tenant</em> memenuhi syarat kategori tertentu tetapi efisiensi airnya kurang, predikatnya otomatis turun satu tingkat ke kategori tepat di bawahnya. Kebijakan ini dirancang agar pelaku industri menjaga keseimbangan antara penghematan energi dan pengelolaan sumber daya air.</p></div></div>
+<div class="card"><h2>Variasi Soal</h2><div class="legacy-note">Draf pra-revisi: tab variasi diratakan ke 1 deret progresif.</div><div class="var-nav"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button></div></div><div class="var-panel active" id="var-1"><h3>V1. Mencocokkan Informasi Teks dengan Tabel atau Grafik Pendamping</h3><div class="svg-wrap"><svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><text x='200' y='18' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Bauran Energi Terbarukan KIT Dwipantara (%)</text><defs><marker id='arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#94A3B8'/></marker></defs><text x='38' y='196.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>0</text><line x1='44' y1='138.0' x2='376' y2='138.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='142.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>10</text><line x1='44' y1='84.0' x2='376' y2='84.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='88.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>20</text><line x1='44' y1='30.0' x2='376' y2='30.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='34.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>30</text><line x1='44' y1='192' x2='376' y2='192' stroke='#94A3B8' stroke-width='1.5'/><line x1='44' y1='192' x2='44' y2='30' stroke='#94A3B8' stroke-width='1.5'/><text x='77.2' y='207' fill='#E2E8F0' font-family='sans-serif' font-size='10' text-anchor='middle'><tspan x='77.2' dy='0'>2021</tspan><tspan x='77.2' dy='12'>(Integrasi Awal)</tspan></text><rect x='57.3' y='138.0' width='37.8' height='54.0' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='76.2' y='134.0' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>10</text><text x='143.6' y='207' fill='#E2E8F0' font-family='sans-serif' font-size='10' text-anchor='middle'><tspan x='143.6' dy='0'>2022</tspan><tspan x='143.6' dy='12'>(Ekspansi PLTS)</tspan></text><rect x='123.7' y='111.0' width='37.8' height='81.0' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='142.6' y='107.0' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>15</text><text x='210.0' y='207' fill='#E2E8F0' font-family='sans-serif' font-size='10' text-anchor='middle'><tspan x='210.0' dy='0'>2023 (Pelet</tspan><tspan x='210.0' dy='12'>Biomassa)</tspan></text><rect x='190.1' y='73.2' width='37.8' height='118.8' fill='#FBBF24' rx='3' fill-opacity='0.9'/><text x='209.0' y='69.2' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>22</text><text x='276.4' y='207' fill='#E2E8F0' font-family='sans-serif' font-size='10' text-anchor='middle'><tspan x='276.4' dy='0'>2024</tspan><tspan x='276.4' dy='12'>(Gangguan Pasok)</tspan></text><rect x='256.5' y='78.6' width='37.8' height='113.4' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='275.4' y='74.6' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>21</text><text x='342.8' y='207' fill='#E2E8F0' font-family='sans-serif' font-size='10' text-anchor='middle'><tspan x='342.8' dy='0'>2025</tspan><tspan x='342.8' dy='12'>(Microgrid)</tspan></text><rect x='322.9' y='30.0' width='37.8' height='162.0' fill='#FBBF24' rx='3' fill-opacity='0.9'/><text x='341.8' y='26.0' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>30</text></svg><div class="cell-sub" style="margin-top:6px;">Sinkronisasi data kuantitatif bauran energi terbarukan 2021–2025 dengan pemicu teknis operasional pada tiap tahun.</div></div><p>Rujuk paragraf pertama dan kedua teks stimulus utama beserta grafik batang bauran energi terbarukan KIT Dwipantara (2021–2025).</p><button type="button" class="btn-toggle" data-reveal="rev-var-1"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><div class="step-block"><p><strong>Langkah Berpikir:</strong> Pindai tahun dan kata kunci penyebab pada paragraf kedua (<em>lonjakan 2023</em>, <em>pelet biomassa</em>, <em>pemulihan 2025</em>, <em>microgrid</em>), lalu cocokkan langsung dengan angka pada grafik batang.</p><ul><li><strong>Jangkar Teks dan Grafik:</strong> Paragraf kedua menyebut kenaikan energi bersih pada 2023 dipicu oleh pabrik pelet biomassa dan potongan sewa lahan. Angka ini cocok dengan grafik yang melonjak dari $15\%$ (2022) menjadi $22\%$ (2023).</li><li><strong>Wujud Opsi Benar:</strong> Gabungkan fakta kejadian di teks dengan angkanya secara tepat, misalnya <em>&#x27;Capaian bauran energi terbarukan sebesar $22\%$ pada 2023 didukung oleh potongan tarif sewa lahan&#x27;</em>.</li><li><strong>Ciri Opsi Jebakan:</strong> Menukar penyebab antar-tahun (<em>microgrid</em> diklaim memicu kenaikan 2023), memakai kata ekstrem (<em>seluruh pabrik</em>), atau menambah info di luar teks dan grafik.</li></ul></div><div class="card-soft"><p>Fokus memadankan alasan atau kejadian di paragraf dengan angka tahun yang tepat pada grafik.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Menemukan Kejanggalan antara Klaim Teks dengan Angka Visual</h3><div class="svg-wrap"><svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><text x='200' y='18' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Deteksi Anomali Bauran Energi 2021–2025 (%)</text><defs><marker id='arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#94A3B8'/></marker></defs><text x='38' y='196.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>0</text><line x1='44' y1='138.0' x2='376' y2='138.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='142.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>10</text><line x1='44' y1='84.0' x2='376' y2='84.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='88.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>20</text><line x1='44' y1='30.0' x2='376' y2='30.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='34.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>30</text><line x1='44' y1='192' x2='376' y2='192' stroke='#94A3B8' stroke-width='1.5'/><line x1='44' y1='192' x2='44' y2='30' stroke='#94A3B8' stroke-width='1.5'/><text x='77.2' y='207' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>2021</text><rect x='57.3' y='138.0' width='37.8' height='54.0' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='76.2' y='134.0' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>10</text><text x='143.6' y='207' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>2022</text><rect x='123.7' y='111.0' width='37.8' height='81.0' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='142.6' y='107.0' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>15</text><text x='210.0' y='207' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>2023</text><rect x='190.1' y='73.2' width='37.8' height='118.8' fill='#FBBF24' rx='3' fill-opacity='0.9'/><text x='209.0' y='69.2' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>22</text><text x='276.4' y='207' fill='#E2E8F0' font-family='sans-serif' font-size='10' text-anchor='middle'><tspan x='276.4' dy='0'>2024</tspan><tspan x='276.4' dy='12'>(Anomali)</tspan></text><rect x='256.5' y='78.6' width='37.8' height='113.4' fill='#FBBF24' rx='3' fill-opacity='0.9'/><text x='275.4' y='74.6' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>21</text><text x='342.8' y='207' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>2025</text><rect x='322.9' y='30.0' width='37.8' height='162.0' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='341.8' y='26.0' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>30</text></svg><div class="cell-sub" style="margin-top:6px;">Deteksi anomali penurunan bauran energi dari 22% (2023) menjadi 21% (2024) yang membantah klaim tren kenaikan konsisten setiap tahun.</div></div><p>Rujuk kalimat terakhir paragraf pertama teks stimulus utama dan bandingkan dengan pergerakan batang tahun 2023–2024 pada grafik.</p><button type="button" class="btn-toggle" data-reveal="rev-var-2"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><div class="step-block"><p><strong>Langkah Berpikir:</strong> Cari klaim mutlak atau pernyataan tren di paragraf (<em>naik konsisten setiap tahun</em>, <em>selalu meningkat</em>), lalu cek apakah ada satu titik saja di grafik yang melanggarnya.</p><ul><li><strong>Jangkar Teks dan Grafik:</strong> Paragraf pertama memuat klaim pengelola bahwa bauran energi terbarukan <em>naik secara konsisten setiap tahun</em>. Padahal, grafik batang turun dari $22\%$ (2023) menjadi $21\%$ (2024).</li><li><strong>Wujud Opsi Benar:</strong> Nyatakan pertentangan tersebut apa adanya, misalnya <em>&#x27;Klaim kenaikan konsisten setiap tahun terbantahkan karena bauran energi justru turun $1$ poin persen pada 2024&#x27;</em>.</li><li><strong>Ciri Opsi Jebakan:</strong> Menyalahkan seluruh laporan pemerintah, menganggap penurunan tipis 2024 sebagai kegagalan total, atau menyebut penurunannya drastis.</li></ul></div><div class="card-soft"><p>Membenturkan pernyataan mutlak di teks dengan satu titik data penyangkal pada grafik.</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Menarik Simpulan Utuh dari Gabungan Data Visual dan Penjelasan Teks</h3><div class="svg-wrap"><svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><text x='200' y='18' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Tren Dinamika Bauran Energi Terbarukan 2021–2025 (%)</text><text x='38' y='208.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>0</text><line x1='44' y1='146.0' x2='372' y2='146.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='150.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>10</text><line x1='44' y1='88.0' x2='372' y2='88.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='92.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>20</text><line x1='44' y1='30.0' x2='372' y2='30.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='34.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>30</text><line x1='44' y1='204' x2='372' y2='204' stroke='#94A3B8' stroke-width='1.5'/><line x1='44' y1='204' x2='44' y2='30' stroke='#94A3B8' stroke-width='1.5'/><text x='44.0' y='220' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>2021</text><text x='126.0' y='220' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>2022</text><text x='208.0' y='220' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>2023</text><text x='290.0' y='220' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>2024</text><text x='372.0' y='220' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>2025</text><polyline points='44.0,146.0 126.0,117.0 208.0,76.4 290.0,82.2 372.0,30.0' fill='none' stroke='#38BDF8' stroke-width='2.5'/><circle cx='44.0' cy='146.0' r='4' fill='#38BDF8' stroke='#0B1120' stroke-width='1.5'/><text x='44.0' y='139.0' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>10</text><circle cx='126.0' cy='117.0' r='4' fill='#38BDF8' stroke='#0B1120' stroke-width='1.5'/><text x='126.0' y='110.0' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>15</text><circle cx='208.0' cy='76.4' r='4' fill='#38BDF8' stroke='#0B1120' stroke-width='1.5'/><text x='208.0' y='69.4' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>22</text><circle cx='290.0' cy='82.2' r='4' fill='#38BDF8' stroke='#0B1120' stroke-width='1.5'/><text x='290.0' y='75.2' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>21</text><circle cx='372.0' cy='30.0' r='4' fill='#38BDF8' stroke='#0B1120' stroke-width='1.5'/><text x='372.0' y='23.0' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>30</text></svg><div class="cell-sub" style="margin-top:6px;">Dinamika menyeluruh bauran energi terbarukan 2021–2025 dari fase pertumbuhan, koreksi akibat kemarau 2024, hingga pemulihan puncak 30% pasca-microgrid.</div></div><p>Rujuk keseluruhan tren grafik (2021–2025) beserta penjelasan gangguan 2024 dan pemulihan 2025 pada paragraf kedua teks stimulus.</p><button type="button" class="btn-toggle" data-reveal="rev-var-3"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><div class="step-block"><p><strong>Langkah Berpikir:</strong> Baca alur besar grafik dari awal sampai akhir (naik, turun sebentar, lalu melonjak), kemudian lacak kata hubung sebab-akibat (<em>namun</em>, <em>akibatnya</em>, <em>setelah</em>) di teks untuk merangkai ceritanya.</p><ul><li><strong>Jangkar Teks dan Grafik:</strong> Grafik turun ke $21\%$ pada 2024 lalu melonjak ke puncak $30\%$ pada 2025. Teks menjelaskan pemakaian generator fosil pada 2024 teratasi setelah <em>microgrid</em> beroperasi pada 2025.</li><li><strong>Wujud Opsi Benar:</strong> Rangkum pola grafik beserta penyebabnya sekaligus, misalnya <em>&#x27;Pembangunan microgrid berhasil mengatasi gangguan pasokan 2024 sekaligus mendorong capaian energi bersih tertinggi sebesar $30\%$ pada 2025&#x27;</em>.</li><li><strong>Ciri Opsi Jebakan:</strong> Hanya menyebutkan angka grafik tanpa penyebab dari teks (terlalu sempit) atau menyimpulkan kemarau tidak akan berdampak lagi selamanya (berlebihan).</li></ul></div><div class="card-soft"><p>Menyatukan arah tren angka di grafik dengan alasan sebab-akibat di teks menjadi satu simpulan utuh.</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Memprediksi Nilai atau Kategori Tabel Berdasarkan Aturan Bacaan</h3><div class="svg-wrap"><svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><text x='200' y='18' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Simulasi Evaluasi Predikat Hijau Tenant (2025)</text><rect x='44' y='20' width='10' height='10' fill='#38BDF8' rx='2'/><text x='58' y='28' fill='#94A3B8' font-family='sans-serif' font-size='10'>Capaian Tenant Contoh</text><rect x='191' y='20' width='10' height='10' fill='#FBBF24' rx='2'/><text x='205' y='28' fill='#94A3B8' font-family='sans-serif' font-size='10'>Ambang Minimal Predikat Utama</text><defs><marker id='arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#94A3B8'/></marker></defs><text x='38' y='196.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>0</text><line x1='44' y1='144.0' x2='376' y2='144.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='148.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>10</text><line x1='44' y1='96.0' x2='376' y2='96.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='100.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>20</text><line x1='44' y1='48.0' x2='376' y2='48.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='52.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>30</text><line x1='44' y1='192' x2='376' y2='192' stroke='#94A3B8' stroke-width='1.5'/><line x1='44' y1='192' x2='44' y2='48' stroke='#94A3B8' stroke-width='1.5'/><text x='127.0' y='207' fill='#E2E8F0' font-family='sans-serif' font-size='10' text-anchor='middle'>Bauran Energi Terbarukan (%)</text><rect x='77.2' y='48.0' width='47.8' height='144.0' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='101.1' y='44.0' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>30</text><rect x='127.0' y='48.0' width='47.8' height='144.0' fill='#FBBF24' rx='3' fill-opacity='0.9'/><text x='150.9' y='44.0' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>30</text><text x='293.0' y='207' fill='#E2E8F0' font-family='sans-serif' font-size='10' text-anchor='middle'>Efisiensi Konsumsi Air (%)</text><rect x='243.2' y='134.4' width='47.8' height='57.6' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='267.1' y='130.4' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>12</text><rect x='293.0' y='120.0' width='47.8' height='72.0' fill='#FBBF24' rx='3' fill-opacity='0.9'/><text x='316.9' y='116.0' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>15</text></svg><div class="cell-sub" style="margin-top:6px;">Perbandingan capaian indikator hijau contoh tenant terhadap ambang batas minimal Predikat Utama.</div></div><p>Rujuk paragraf ketiga dan keempat teks stimulus utama mengenai syarat predikat hijau tenant (Utama, Madya, Pratama, Pembinaan) serta aturan penurunan peringkat.</p><button type="button" class="btn-toggle" data-reveal="rev-var-4"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><div class="step-block"><p><strong>Langkah Berpikir:</strong> Tandai kata kunci syarat mutlak (<em>minimal</em>, <em>dan</em>, <em>tanpa syarat</em>) serta aturan penurunan peringkat di paragraf ketiga dan keempat sebelum menilai angka di tabel.</p><ul><li><strong>Jangkar Teks dan Grafik:</strong> Misalkan ada <em>tenant</em> dengan bauran energi $30\%$ tetapi efisiensi airnya hanya $12\%$. Karena syarat air predikat Utama minimal $15\%$, peringkatnya otomatis turun satu tingkat menjadi <strong>Madya</strong>.</li><li><strong>Wujud Opsi Benar:</strong> Uji kedua kolom indikator secara berurutan tanpa melompati aturan penurunan tingkat maupun ketentuan tambahan tarif.</li><li><strong>Ciri Opsi Jebakan:</strong> Hanya melihat angka energi tertinggi (langsung memilih <em>Utama</em> karena energinya $30\%$) atau mengenakan tambahan tarif $12\%$ pada kategori selain <em>Pembinaan</em>.</li></ul></div><div class="card-soft"><p>Menerapkan aturan syarat ganda dan penurunan peringkat dari teks secara berurutan pada data baru di tabel.</p></div></div></div></div>
+<h3>Uji Pemahaman (3 Soal)</h3><div class="card"><h3>Soal 1<span class="soal-meta-badge">Benar / Salah</span></h3><div class="svg-wrap"><svg viewBox='0 0 380 230' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><text x='190' y='18' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Bauran Energi Terbarukan KIT Dwipantara (%)</text><text x='38' y='198.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>0</text><line x1='44' y1='139.3' x2='352' y2='139.3' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='143.3' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>10</text><line x1='44' y1='84.7' x2='352' y2='84.7' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='88.7' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>20</text><line x1='44' y1='30.0' x2='352' y2='30.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='34.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>30</text><line x1='44' y1='194' x2='352' y2='194' stroke='#94A3B8' stroke-width='1.5'/><line x1='44' y1='194' x2='44' y2='30' stroke='#94A3B8' stroke-width='1.5'/><text x='44.0' y='210' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>2021</text><text x='121.0' y='210' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>2022</text><text x='198.0' y='210' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>2023</text><text x='275.0' y='210' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>2024</text><text x='352.0' y='210' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>2025</text><polyline points='44.0,128.4 121.0,106.5 198.0,68.3 275.0,79.2 352.0,30.0' fill='none' stroke='#38BDF8' stroke-width='2.5'/><circle cx='44.0' cy='128.4' r='4' fill='#38BDF8' stroke='#0B1120' stroke-width='1.5'/><text x='44.0' y='121.4' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>12</text><circle cx='121.0' cy='106.5' r='4' fill='#38BDF8' stroke='#0B1120' stroke-width='1.5'/><text x='121.0' y='99.5' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>16</text><circle cx='198.0' cy='68.3' r='4' fill='#38BDF8' stroke='#0B1120' stroke-width='1.5'/><text x='198.0' y='61.3' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>23</text><circle cx='275.0' cy='79.2' r='4' fill='#38BDF8' stroke='#0B1120' stroke-width='1.5'/><text x='275.0' y='72.2' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>21</text><circle cx='352.0' cy='30.0' r='4' fill='#38BDF8' stroke='#0B1120' stroke-width='1.5'/><text x='352.0' y='23.0' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>30</text></svg><div class="cell-sub" style="margin-top:6px;">Tren bauran energi terbarukan KIT Dwipantara periode 2021–2025.</div></div><p>Berdasarkan teks bacaan dan grafik bauran energi terbarukan KIT Dwipantara, tentukan apakah setiap pernyataan berikut <strong>BENAR</strong> atau <strong>SALAH</strong>!</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>No.</th><th>Pernyataan</th><th>Benar</th><th>Salah</th></tr><tr><td>1</td><td>Pernyataan pengelola mengenai kenaikan konsisten bauran energi terbarukan setiap tahun terbantahkan oleh data tahun 2024.</td><td></td><td></td></tr><tr><td>2</td><td>Peningkatan bauran energi terbarukan sebesar $7$ poin persen pada 2023 dipicu oleh selesainya pembangunan jaringan <em>microgrid</em>.</td><td></td><td></td></tr><tr><td>3</td><td>Penurunan porsi energi terbarukan menjadi $21\%$ pada 2024 berkaitan dengan gangguan pasokan inverter impor dan kemarau panjang.</td><td></td><td></td></tr></table></div><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Benar - Benar - Benar</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Benar - Salah - Benar</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Benar - Salah - Salah</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Salah - Benar - Benar</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Salah - Salah - Benar</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: B</strong></p><p>Mari kita cek satu per satu pernyataan di tabel:</p><ol><li><strong>Pernyataan 1 (Benar):</strong> Grafik turun dari $22\%$ (2023) menjadi $21\%$ (2024). Penurunan tipis ini langsung membantah klaim pengelola bahwa bauran energi <em>naik secara konsisten setiap tahun</em>.</li><li><strong>Pernyataan 2 (Salah):</strong> Kenaikan sebesar $7$ poin persen pada 2023 (dari $15\%$ ke $22\%$) dipicu oleh pabrik pelet biomassa dan potongan sewa lahan. Jaringan <em>microgrid</em> baru selesai pada 2025.</li><li><strong>Pernyataan 3 (Benar):</strong> Paragraf kedua menjelaskan bahwa gangguan inverter impor dan kemarau panjang pada 2024 memaksa pabrik memakai generator fosil, sehingga bauran energi bersih turun menjadi $21\%$.</li></ol><p>Urutan yang tepat adalah <strong>Benar - Salah - Benar</strong> (<strong>B</strong>).</p></div></div><div class="card"><h3>Soal 2<span class="soal-meta-badge">PG 5 Opsi</span></h3><div class="svg-wrap"><svg viewBox='0 0 380 230' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><text x='190' y='18' fill='#E2E8F0' font-family='sans-serif' font-size='10' font-weight='bold' text-anchor='middle'>Capaian Bauran Energi Terbarukan KIT Dwipantara (2021–2025)</text><defs><marker id='arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#94A3B8'/></marker></defs><text x='38' y='198.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>0</text><line x1='44' y1='139.3' x2='356' y2='139.3' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='143.3' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>10</text><line x1='44' y1='84.7' x2='356' y2='84.7' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='88.7' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>20</text><line x1='44' y1='30.0' x2='356' y2='30.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='34.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>30</text><line x1='44' y1='194' x2='356' y2='194' stroke='#94A3B8' stroke-width='1.5'/><line x1='44' y1='194' x2='44' y2='30' stroke='#94A3B8' stroke-width='1.5'/><text x='75.2' y='209' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>2021</text><rect x='56.5' y='128.4' width='35.4' height='65.6' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='74.2' y='124.4' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>12</text><text x='137.6' y='209' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>2022</text><rect x='118.9' y='106.5' width='35.4' height='87.5' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='136.6' y='102.5' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>16</text><text x='200.0' y='209' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>2023</text><rect x='181.3' y='68.3' width='35.4' height='125.7' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='199.0' y='64.3' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>23</text><text x='262.4' y='209' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>2024</text><rect x='243.7' y='79.2' width='35.4' height='114.8' fill='#FBBF24' rx='3' fill-opacity='0.9'/><text x='261.4' y='75.2' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>21</text><text x='324.8' y='209' fill='#E2E8F0' font-family='sans-serif' font-size='11' text-anchor='middle'>2025</text><rect x='306.1' y='30.0' width='35.4' height='164.0' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='323.8' y='26.0' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>30</text></svg><div class="cell-sub" style="margin-top:6px;">Dinamika capaian bauran energi terbarukan di KIT Dwipantara tahun 2021–2025.</div></div><p>Berdasarkan gabungan data grafik dan penjelasan dalam bacaan, manakah simpulan yang PALING TEPAT menggambarkan dinamika transisi energi di KIT Dwipantara selama periode 2021–2025?</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Keberhasilan mencapai bauran energi terbarukan $30\%$ pada 2025 membuktikan bahwa operasional kawasan industri telah sepenuhnya bebas dari bahan bakar fosil.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Hambatan rantai pasok komponen dan faktor iklim sempat menahan laju transisi energi pada 2024 sebelum infrastruktur interkoneksi mendorong lonjakan tertinggi di akhir periode.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Insentif pemotongan tarif sewa lahan merupakan satu-satunya faktor yang menjaga bauran energi terbarukan tetap berada di atas $20\%$ sejak 2022 hingga 2025.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Peningkatan bauran energi terbarukan dari $12\%$ pada 2021 menjadi $30\%$ pada 2025 menyebabkan seluruh tenant otomatis memperoleh keringanan tarif pengelolaan lingkungan.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Penggunaan generator berbahan bakar fosil pada kuartal ketiga 2024 menurunkan porsi energi terbarukan hingga lebih rendah daripada capaian awal tahun 2021.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: B</strong></p><p>Kita cari opsi yang merangkum pola grafik sekaligus alasan di bacaan:</p><ul><li><strong>Opsi B (Tepat):</strong> Menyatukan dua fakta kunci secara utuh, yaitu gangguan pasokan inverter serta kemarau pada 2024 (turun ke $21\%$) dan peran <em>microgrid</em> yang mendorong lonjakan tertinggi ke $30\%$ pada 2025.</li><li><strong>Opsi A (Salah):</strong> Bauran energi terbarukan $30\%$ berarti $70\%$ sisanya masih berasal dari energi nonterbarukan.</li><li><strong>Opsi C (Salah):</strong> Capaian 2022 masih $15\%$ (di bawah $20\%$) dan potongan sewa lahan bukan satu-satunya pemicu.</li><li><strong>Opsi D (Salah):</strong> Angka $30\%$ adalah rata-rata kawasan, bukan jaminan seluruh <em>tenant</em> mendapat keringanan tarif.</li><li><strong>Opsi E (Salah):</strong> Pada grafik, capaian 2024 ($21\%$) masih lebih tinggi daripada tahun 2021 ($12\%$).</li></ul></div></div><div class="card"><h3>Soal 3<span class="soal-meta-badge">PG 5 Opsi</span></h3><div class="svg-wrap"><svg viewBox='0 0 380 230' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><text x='190' y='18' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Kinerja Lingkungan Tenant KIT Dwipantara (2025)</text><rect x='44' y='20' width='10' height='10' fill='#38BDF8' rx='2'/><text x='58' y='28' fill='#94A3B8' font-family='sans-serif' font-size='10'>Bauran Energi Terbarukan (%)</text><rect x='232' y='20' width='10' height='10' fill='#FBBF24' rx='2'/><text x='246' y='28' fill='#94A3B8' font-family='sans-serif' font-size='10'>Efisiensi Konsumsi Air (%)</text><defs><marker id='arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#94A3B8'/></marker></defs><text x='38' y='186.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>0</text><line x1='44' y1='148.5' x2='356' y2='148.5' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='152.5' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>10</text><line x1='44' y1='115.0' x2='356' y2='115.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='119.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>20</text><line x1='44' y1='81.5' x2='356' y2='81.5' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='85.5' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>30</text><line x1='44' y1='48.0' x2='356' y2='48.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><text x='38' y='52.0' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='end'>40</text><line x1='44' y1='182' x2='356' y2='182' stroke='#94A3B8' stroke-width='1.5'/><line x1='44' y1='182' x2='44' y2='48' stroke='#94A3B8' stroke-width='1.5'/><text x='83.0' y='197' fill='#E2E8F0' font-family='sans-serif' font-size='10' text-anchor='middle'><tspan x='83.0' dy='0'>PT</tspan><tspan x='83.0' dy='12'>Surya Baja</tspan></text><rect x='59.6' y='74.8' width='21.4' height='107.2' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='70.3' y='70.8' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>32</text><rect x='83.0' y='145.2' width='21.4' height='36.9' fill='#FBBF24' rx='3' fill-opacity='0.9'/><text x='93.7' y='141.2' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>11</text><text x='161.0' y='197' fill='#E2E8F0' font-family='sans-serif' font-size='10' text-anchor='middle'><tspan x='161.0' dy='0'>PT Tirta</tspan><tspan x='161.0' dy='12'>Kemasan</tspan></text><rect x='137.6' y='101.6' width='21.4' height='80.4' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='148.3' y='97.6' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>24</text><rect x='161.0' y='128.4' width='21.4' height='53.6' fill='#FBBF24' rx='3' fill-opacity='0.9'/><text x='171.7' y='124.4' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>16</text><text x='239.0' y='197' fill='#E2E8F0' font-family='sans-serif' font-size='10' text-anchor='middle'><tspan x='239.0' dy='0'>PT Agro</tspan><tspan x='239.0' dy='12'>Lestari</tspan></text><rect x='215.6' y='121.7' width='21.4' height='60.3' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='226.3' y='117.7' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>18</text><rect x='239.0' y='161.9' width='21.4' height='20.1' fill='#FBBF24' rx='3' fill-opacity='0.9'/><text x='249.7' y='157.9' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>6</text><text x='317.0' y='197' fill='#E2E8F0' font-family='sans-serif' font-size='10' text-anchor='middle'><tspan x='317.0' dy='0'>PT</tspan><tspan x='317.0' dy='12'>Logam Jaya</tspan></text><rect x='293.6' y='151.8' width='21.4' height='30.2' fill='#38BDF8' rx='3' fill-opacity='0.9'/><text x='304.3' y='147.8' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>9</text><rect x='317.0' y='121.7' width='21.4' height='60.3' fill='#FBBF24' rx='3' fill-opacity='0.9'/><text x='327.7' y='117.7' fill='#E2E8F0' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>18</text></svg><div class="cell-sub" style="margin-top:6px;">Data kinerja bauran energi terbarukan dan efisiensi konsumsi air empat tenant pada tahun 2025.</div></div><p>Perhatikan tabel kinerja lingkungan empat perusahaan penyewa lahan (<em>tenant</em>) di KIT Dwipantara pada tahun 2025 berikut!</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Nama Tenant</th><th>Bauran Energi Terbarukan</th><th>Efisiensi Konsumsi Air</th></tr><tr><td>PT Surya Baja</td><td>$32\%$</td><td>$11\%$</td></tr><tr><td>PT Tirta Kemasan</td><td>$24\%$</td><td>$16\%$</td></tr><tr><td>PT Agro Lestari</td><td>$18\%$</td><td>$6\%$</td></tr><tr><td>PT Logam Jaya</td><td>$9\%$</td><td>$18\%$</td></tr></table></div><p>Berdasarkan aturan penetapan predikat hijau dalam bacaan, kombinasi prediksi predikat dan konsekuensi tarif yang PALING TEPAT adalah ....</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">PT Surya Baja meraih predikat Utama karena bauran energi terbarukannya melampaui ambang batas $30\%$.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">PT Tirta Kemasan memperoleh predikat Utama karena efisiensi konsumsi airnya mencapai $16\%$.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">PT Agro Lestari masuk kategori Pembinaan dan dikenai disinsentif tarif sebesar $12\%$ karena efisiensi airnya di bawah $10\%$.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">PT Logam Jaya memperoleh predikat Pratama karena tingginya efisiensi air mengompensasi rendahnya bauran energi terbarukan.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">PT Surya Baja dan PT Tirta Kemasan sama-sama memperoleh predikat Madya tanpa dikenai disinsentif tarif pengelolaan lingkungan.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: E</strong></p><p>Mari kita evaluasi status tiap <em>tenant</em> berdasarkan aturan di paragraf ketiga dan keempat:</p><ul><li><strong>PT Surya Baja:</strong> Energi terbarukannya $32\%$ ($\ge 30\%$), tetapi efisiensi airnya cuma $11\%$ (kurang dari syarat Utama $15\%$). Sesuai aturan penurunan peringkat, predikatnya turun satu tingkat menjadi <strong>Madya</strong> (dan $11\% \ge 10\%$, jadi aman di Madya).</li><li><strong>PT Tirta Kemasan:</strong> Energi terbarukannya $24\%$ (rentang $20\%\text{--}29\%$) dan efisiensi airnya $16\%$ ($\ge 10\%$), sehingga meraih predikat <strong>Madya</strong>.</li><li><strong>PT Agro Lestari:</strong> Energi terbarukannya $18\%$ (rentang $10\%\text{--}19\%$). Karena predikat <strong>Pratama</strong> tidak mensyaratkan batas minimum air, predikatnya tetap <strong>Pratama</strong>.</li><li><strong>PT Logam Jaya:</strong> Energi terbarukannya hanya $9\%$ ($&lt; 10\%$), sehingga masuk kategori <strong>Pembinaan</strong> dan dikenai tambahan tarif $12\%$ (efisiensi air tinggi tidak bisa menaikkan peringkat).</li></ul><p>Jadi, <strong>PT Surya Baja dan PT Tirta Kemasan sama-sama meraih predikat Madya</strong> tanpa dikenai tambahan tarif (<strong>E</strong>).</p></div></div>
+    </div>
+    <div class="footer">content/lbi/lbi-02-04.json &middot; 2026-12-28 09:59 WIB</div>
+  </main>
+  
+<script>
+  (function () {
+    const scales = [0.88, 0.94, 1, 1.1, 1.2, 1.3];
+    let idx = 2;
+    const root = document.documentElement;
+    function applyScale() {
+      root.style.setProperty('--font-scale', String(scales[idx]));
+    }
+    const btnDec = document.getElementById('font-dec');
+    const btnReset = document.getElementById('font-reset');
+    const btnInc = document.getElementById('font-inc');
+    if (btnDec) btnDec.addEventListener('click', () => { if (idx > 0) { idx--; applyScale(); } });
+    if (btnReset) btnReset.addEventListener('click', () => { idx = 2; applyScale(); });
+    if (btnInc) btnInc.addEventListener('click', () => { if (idx < scales.length - 1) { idx++; applyScale(); } });
+
+    function updateScrollHints() {
+      document.querySelectorAll('.table-wrap').forEach((wrap) => {
+        const hint = wrap.previousElementSibling;
+        if (hint && hint.classList.contains('scroll-hint')) {
+          hint.classList.toggle('show', wrap.scrollWidth > wrap.clientWidth + 4);
+        }
+      });
+    }
+    window.addEventListener('resize', updateScrollHints);
+    setTimeout(updateScrollHints, 120);
+
+    // Tab variasi 1 deret
+    const pills = document.querySelectorAll('.var-pill[data-target]');
+    const panels = document.querySelectorAll('.var-panel');
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const target = pill.getAttribute('data-target');
+        pills.forEach((p) => p.classList.toggle('active', p === pill));
+        panels.forEach((pn) => pn.classList.toggle('active', pn.id === target));
+        setTimeout(updateScrollHints, 50);
+      });
+    });
+
+    function highlightTcGroup(groupId, pickedIdx) {
+      const box = document.getElementById(groupId);
+      if (!box) return;
+      const ans = parseInt(box.getAttribute('data-ans'), 10);
+      box.querySelectorAll('.tc-opt').forEach((opt) => {
+        const oi = parseInt(opt.getAttribute('data-oi'), 10);
+        opt.classList.remove('benar', 'salah');
+        if (oi === ans) opt.classList.add('benar');
+        else if (pickedIdx !== null && oi === pickedIdx) opt.classList.add('salah');
+      });
+    }
+
+    function setRevealState(btn, open) {
+      const revId = btn.getAttribute('data-reveal');
+      const box = document.getElementById(revId);
+      if (!box) return;
+      box.classList.toggle('open', open);
+      const labelClosed = btn.getAttribute('data-label-closed') || 'Lihat Jawaban & Bedah Pola';
+      const labelOpen = btn.getAttribute('data-label-open') || 'Sembunyikan Pembahasan';
+      btn.textContent = open ? labelOpen : labelClosed;
+      const tcId = btn.getAttribute('data-tc');
+      if (tcId && open) highlightTcGroup(tcId, null);
+      const card = btn.closest('.card');
+      if (card) {
+        card.querySelectorAll('.bs-ans').forEach((el) => el.classList.toggle('open', open));
+      }
+      if (open) setTimeout(updateScrollHints, 50);
+    }
+
+    document.querySelectorAll('.tc-opt[data-group]').forEach((opt) => {
+      opt.addEventListener('click', () => {
+        const gid = opt.getAttribute('data-group');
+        const oi = parseInt(opt.getAttribute('data-oi'), 10);
+        highlightTcGroup(gid, oi);
+        const btn = document.querySelector('.btn-toggle[data-tc="' + gid + '"]');
+        if (btn) setRevealState(btn, true);
+      });
+    });
+
+    document.querySelectorAll('.btn-toggle[data-reveal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const box = document.getElementById(btn.getAttribute('data-reveal'));
+        if (!box) return;
+        setRevealState(btn, !box.classList.contains('open'));
+      });
+    });
+
+    let activeFocus = 'ALL';
+    let activeSubtes = 'ALL';
+    function applyIndexFilters() {
+      document.querySelectorAll('.index-link[data-subtes]').forEach((link) => {
+        const sub = link.getAttribute('data-subtes') || '';
+        const role = link.getAttribute('data-role') || '';
+        const ready = link.getAttribute('data-ready') === '1';
+        const matchSub = (activeSubtes === 'ALL' || sub === activeSubtes);
+        let matchFocus = true;
+        if (activeFocus === 'READY') matchFocus = ready;
+        else if (activeFocus === 'TODO') matchFocus = !ready;
+        else if (activeFocus === 'KLASTER') matchFocus = (role === 'patokan_klaster');
+        else if (activeFocus === 'UNIK') matchFocus = (role === 'unik_manual');
+        link.style.display = (matchSub && matchFocus) ? 'block' : 'none';
+      });
+    }
+
+    document.querySelectorAll('.filter-chip[data-focus]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        activeFocus = chip.getAttribute('data-focus') || 'ALL';
+        document.querySelectorAll('.filter-chip[data-focus]').forEach((c) => c.classList.toggle('active', c === chip));
+        applyIndexFilters();
+      });
+    });
+
+    document.querySelectorAll('.filter-chip[data-subtes]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        activeSubtes = chip.getAttribute('data-subtes') || 'ALL';
+        document.querySelectorAll('.filter-chip[data-subtes]').forEach((c) => c.classList.toggle('active', c === chip));
+        applyIndexFilters();
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

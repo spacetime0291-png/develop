@@ -1180,13 +1180,15 @@ def render_block_md(text: str, trace_mode: bool = False) -> str:
                 flush_list()
                 out.append("<ul>")
                 list_tag = "ul"
-            out.append(f"<li>{render_inline_md(re.sub(r'^[-*•]\s+', '', s))}</li>")
+            item_txt = re.sub(r"^[-*•]\s+", "", s)
+            out.append(f"<li>{render_inline_md(item_txt)}</li>")
         elif re.match(r"^\d+\.\s+", s):
             if list_tag != "ol":
                 flush_list()
                 out.append("<ol>")
                 list_tag = "ol"
-            out.append(f"<li>{render_inline_md(re.sub(r'^\d+\.\s+', '', s))}</li>")
+            item_txt = re.sub(r"^\d+\.\s+", "", s)
+            out.append(f"<li>{render_inline_md(item_txt)}</li>")
         else:
             flush_list()
             out.append(f"<p>{render_inline_md(s)}</p>")
