@@ -1,6 +1,7 @@
 # AGENTS.md — Aturan Kerja Repo `spacetime0291-png/develop`
 
 Acuan utama tunggal materi: [docs/KONTEKS_FINAL.md](docs/KONTEKS_FINAL.md) + [docs/PROMPT_POLA.md](docs/PROMPT_POLA.md) + peta fokus aktif [docs/PETA_SAMPEL_IDENTIK.md](docs/PETA_SAMPEL_IDENTIK.md) (**28 sampel dasar teks**).
+Acuan desain UI anti-slop (preview & web): [DESIGN.md](DESIGN.md) — wajib diikuti sebelum mengubah layout, CSS, atau copy antarmuka. Skill `agy`: `impeccable` di `.agent/skills/impeccable`, `frontend-design` di `.agents/skills/frontend-design` (jangan aktifkan bersamaan dalam 1 perintah).
 Acuan utama tunggal video: [docs/KONTEKS_VIDEO_FINAL.md](docs/KONTEKS_VIDEO_FINAL.md) + [video/PROMPT_VIDEO.md](video/PROMPT_VIDEO.md) + peta fokus aktif [video/PETA_SAMPEL_VIDEO_IDENTIK.md](video/PETA_SAMPEL_VIDEO_IDENTIK.md) (**26 sampel dasar video**).
 Wajib dibaca sebelum menyusun atau merevisi materi/naskah video. **Selama fase review pola dasar aktif, DILARANG menggarap modul/episode `kloning_patokan` sebelum fase produksi massal dibuka.**
 

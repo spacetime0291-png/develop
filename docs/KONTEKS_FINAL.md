@@ -36,7 +36,7 @@ Sumber dasar: [final_silabus_106.md](final_silabus_106.md) (7 subtes, 106 sub-ba
 
 ## 3. Standar Konten v2 (Mobile-First 360px & 6 Pola Terdiferensiasi)
 
-Referensi struktur JSON aktif: [schema_materi_reference.txt](schema_materi_reference.txt). SSOT penugasan `pola`, `modifiers`, `catatan_tambalan`, `klaster_format`, `peran_sampel`, `patokan_rujukan`, dan `sampel_prioritas` untuk seluruh 106 modul dikunci di `data/tracker_revisi.json` (dibaca oleh `scripts/build_preview.py` **dan** `scripts/validate_content.py`). Rincian pembagian **18 Patokan Klaster + 10 Modul Unik 1-of-1 + 71 Modul Kloning Identik** dikunci di [PETA_SAMPEL_IDENTIK.md](PETA_SAMPEL_IDENTIK.md).
+Referensi struktur JSON aktif: [schema_materi_reference.txt](schema_materi_reference.txt). Referensi UI anti-slop (token warna `#0B1120`, larangan kebocoran teks internal/badge soup di indeks & preview 360px): [DESIGN.md](../DESIGN.md). SSOT penugasan `pola`, `modifiers`, `catatan_tambalan`, `klaster_format`, `peran_sampel`, `patokan_rujukan`, dan `sampel_prioritas` untuk seluruh 106 modul dikunci di `data/tracker_revisi.json` (dibaca oleh `scripts/build_preview.py` **dan** `scripts/validate_content.py`). Rincian pembagian **18 Patokan Klaster + 10 Modul Unik 1-of-1 + 71 Modul Kloning Identik** dikunci di [PETA_SAMPEL_IDENTIK.md](PETA_SAMPEL_IDENTIK.md).
 
 **Prinsip Utama:** Dilarang memaksa 1 cetakan tabel 3 kolom untuk semua pola. Lebar baca efektif layar HP `360px` adalah `~312px`; seluruh pola wajib tampil tanpa teks terpotong dan tanpa tumpang tindih antar-zona.
 
