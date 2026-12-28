@@ -759,7 +759,88 @@
   }
   .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
   .katex { font-size: 1em; }
-  /* Index page */
+  /* Index page (quieter, anti-slop per DESIGN.md) */
+  .topbar-title {
+    color: var(--text-strong);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .is-index .topbar {
+    background: rgba(11, 17, 32, 0.92);
+    border-bottom: 1px solid var(--border);
+    padding: 9px 2px;
+    margin-bottom: 18px;
+  }
+  .is-index .font-ctrl {
+    background: transparent;
+    border-color: var(--border);
+  }
+  .is-index .font-ctrl button {
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 9px;
+  }
+  .is-index .font-ctrl button:hover {
+    color: var(--text-strong);
+    background: var(--surface);
+  }
+  .is-index .font-ctrl button#font-reset {
+    color: var(--text-strong);
+    border-color: var(--border);
+  }
+  .index-head {
+    margin: 0 2px 16px;
+  }
+  .index-head h1 {
+    margin: 0 0 4px;
+    font-size: 1.35em;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--text-strong);
+    line-height: 1.25;
+  }
+  .index-head p {
+    margin: 0;
+    font-size: 0.9em;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 8px;
+  }
+  .filter-bar-sub {
+    margin-bottom: 16px;
+  }
+  .filter-chip {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.78em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+  }
+  .filter-chip:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .filter-chip.active {
+    background: var(--surface-3);
+    border-color: var(--border-strong);
+    color: var(--text-strong);
+  }
+  .index-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
   .index-link {
     display: block;
     text-decoration: none;
@@ -767,43 +848,874 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 12px 13px;
-    margin-bottom: 8px;
+    padding: 13px 14px;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
   }
-  .index-link:hover { border-color: var(--accent); }
-  .index-link.is-todo { opacity: 0.78; }
-  .index-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; align-items: center; }
-  .index-pill {
-    display: inline-block;
-    padding: 1px 7px;
-    border-radius: 999px;
-    font-size: 0.7em;
-    font-weight: 700;
-    border: 1px solid var(--border-strong);
-    background: var(--surface-2);
-    color: var(--accent-soft);
+  .index-link:hover {
+    border-color: var(--border-strong);
+    background: #131c2e;
   }
-  .index-pill.ready { background: var(--ok-soft); border-color: var(--ok); color: var(--ok-text); }
-  .index-pill.todo { background: var(--surface-2); border-color: var(--border-strong); color: var(--text-muted); }
-  .index-pill.unik { background: rgba(167, 139, 250, 0.16); border-color: rgba(167, 139, 250, 0.42); color: #DDD6FE; }
-  .index-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; font-size: 0.95em; }
-  .index-meta { font-size: 0.77em; color: var(--text-muted); }
-  .filter-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
-  .filter-chip {
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
+  .index-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .index-link.is-todo .index-title {
+    color: var(--text);
+  }
+  .index-row-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .index-code {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.75em;
+    font-weight: 500;
+    letter-spacing: 0.02em;
     color: var(--text-muted);
-    border-radius: 999px;
-    padding: 4px 10px;
-    font-size: 0.76em;
-    font-weight: 600;
-    cursor: pointer;
   }
-  .filter-chip.active { background: #0284C7; border-color: var(--accent); color: #fff; }
+  .index-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.75em;
+    font-weight: 500;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .index-status.ready {
+    color: var(--ok-text);
+  }
+  .index-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--ok);
+    flex-shrink: 0;
+  }
+  .index-title {
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: 1.02em;
+    line-height: 1.38;
+    margin: 0 0 4px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .index-meta {
+    font-size: 0.8em;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+  }
   .footer { margin-top: 20px; text-align: center; font-size: 11px; color: #64748B; }
   @media (max-width: 390px) {
     body { padding: 8px 6px 40px; }
     .card { padding: 12px; }
+  }
+
+  /* Module content page (quieter, anti-slop per DESIGN.md — scoped to .is-module) */
+  .is-module {
+    padding: 0 4px;
+  }
+  .is-module .topbar {
+    background: rgba(11, 17, 32, 0.94);
+    border-bottom: 1px solid var(--border);
+    padding: 9px 2px;
+    margin-bottom: 18px;
+  }
+  .is-module .topbar a {
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 13px;
+    transition: color 0.15s ease;
+  }
+  .is-module .topbar a:hover {
+    color: var(--text-strong);
+  }
+  .is-module .font-ctrl {
+    background: transparent;
+    border-color: var(--border);
+  }
+  .is-module .font-ctrl button {
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 9px;
+  }
+  .is-module .font-ctrl button:hover {
+    color: var(--text-strong);
+    background: var(--surface);
+  }
+  .is-module .font-ctrl button#font-reset {
+    color: var(--text-strong);
+    border-color: var(--border);
+  }
+  .is-module #content-root {
+    line-height: 1.64;
+  }
+  .is-module #content-root h1 {
+    margin: 0 0 6px;
+    font-size: 1.32em;
+    font-weight: 600;
+    line-height: 1.28;
+    letter-spacing: -0.018em;
+    color: var(--text-strong);
+  }
+  .is-module #content-root h2 {
+    margin: 0 0 10px;
+    font-size: 1.08em;
+    font-weight: 600;
+    line-height: 1.34;
+    letter-spacing: -0.012em;
+    color: var(--text-strong);
+  }
+  .is-module #content-root h3 {
+    margin: 0 0 8px;
+    font-size: 1em;
+    font-weight: 600;
+    line-height: 1.38;
+    color: var(--text-strong);
+  }
+  .is-module #content-root p {
+    margin: 0 0 10px;
+    color: var(--text);
+  }
+  .is-module #content-root ul,
+  .is-module #content-root ol {
+    margin: 6px 0 10px 18px;
+  }
+  .is-module #content-root li {
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .is-module blockquote {
+    margin: 10px 0;
+    padding: 4px 0 4px 12px;
+    background: transparent;
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0;
+    color: var(--text);
+    font-size: 0.95em;
+  }
+  .is-module code {
+    background: var(--surface-3);
+    color: var(--text-strong);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.85em;
+  }
+  .is-module .footer {
+    margin-top: 32px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: #64748B;
+  }
+
+  /* Module Header — max 2 quiet text markers, no badge soup */
+  .mod-header {
+    padding: 2px 0 4px;
+  }
+  .mod-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 0.78em;
+    color: var(--text-muted);
+    line-height: 1.3;
+  }
+  .mod-code {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--text-muted);
+  }
+  .mod-meta-sep {
+    color: var(--border-strong);
+  }
+  .mod-sub {
+    margin-top: 4px;
+    font-size: 0.86em;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  /* Main Sections — strong top dividers & clear reading flow */
+  .mod-section {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border-strong);
+  }
+  .mod-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .mod-section-head .mod-sec-title {
+    margin: 0;
+  }
+  .mod-kicker {
+    display: block;
+    font-size: 0.76em;
+    font-weight: 500;
+    color: var(--accent-soft);
+    margin-bottom: 4px;
+    letter-spacing: 0.01em;
+  }
+  .mod-count {
+    font-size: 0.78em;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .mod-intro {
+    margin: 0 0 14px;
+    padding-left: 12px;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.94em;
+  }
+  .mod-intro p { margin-bottom: 6px; }
+  .mod-intro p:last-child { margin-bottom: 0; }
+
+  /* Visuals & Diagrams — keep SVG clean without stacked frames */
+  .is-module .svg-wrap {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    margin: 12px 0;
+    overflow: hidden;
+    text-align: center;
+  }
+  .is-module .svg-wrap svg {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* Flattened Rule List (Konsep Inti) — hairlines & border-left, zero nested cards */
+  .is-module .rule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 6px;
+  }
+  .is-module .rule-card {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    padding: 15px 0;
+  }
+  .is-module .rule-card:first-child {
+    border-top: none;
+    padding-top: 6px;
+  }
+  .is-module .rule-card:last-child {
+    padding-bottom: 2px;
+  }
+  .is-module .rule-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .is-module .rule-title {
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: 0.98em;
+    line-height: 1.38;
+  }
+  .is-module .cell-simbol {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78em;
+    color: var(--text-muted);
+    background: transparent;
+    border: none;
+    padding: 0;
+    border-radius: 0;
+    font-weight: 500;
+  }
+  .is-module .rule-example {
+    font-size: 0.91em;
+    color: var(--text);
+    background: transparent;
+    border: none;
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0;
+    padding: 2px 0 2px 11px;
+    margin: 0 0 10px;
+  }
+  .is-module .rule-pair {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .is-module .rule-ok,
+  .is-module .rule-err {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 1px 0 1px 11px;
+    font-size: 0.89em;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .is-module .rule-ok {
+    border-left: 2px solid rgba(34, 197, 94, 0.55);
+  }
+  .is-module .rule-err {
+    border-left: 2px solid rgba(239, 68, 68, 0.48);
+  }
+  .is-module .rule-tag {
+    display: inline;
+    font-size: 0.88em;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    margin-right: 5px;
+    margin-bottom: 0;
+  }
+  .is-module .rule-ok .rule-tag { color: var(--ok-text); }
+  .is-module .rule-err .rule-tag { color: var(--err-text); }
+  .is-module .rule-err .rule-tag::after,
+  .is-module .rule-ok .rule-tag::after {
+    content: ":";
+  }
+
+  /* Laci Referensi — single quiet outer surface, flat hairline groups & items */
+  .is-module details.drawer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin: 0;
+    overflow: hidden;
+  }
+  .is-module details.drawer-card > summary {
+    padding: 13px 14px;
+    font-weight: 600;
+    font-size: 0.94em;
+    color: var(--text-strong);
+    line-height: 1.38;
+  }
+  .is-module details.drawer-card > summary::after {
+    color: var(--text-muted);
+    font-size: 0.9em;
+  }
+  .is-module .drawer-body {
+    padding: 0 14px 12px;
+    border-top: 1px solid var(--border);
+  }
+  .drawer-meta {
+    margin: 10px 0 4px;
+    font-size: 0.81em;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .drawer-legend {
+    margin: 4px 0 10px;
+    font-size: 0.76em;
+    color: #64748B;
+    line-height: 1.4;
+  }
+  .is-module details.drawer-group {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    margin-top: 0;
+    overflow: visible;
+  }
+  .is-module details.drawer-group > summary {
+    padding: 11px 0;
+    font-weight: 600;
+    font-size: 0.89em;
+    color: var(--text-strong);
+  }
+  .is-module details.drawer-group > summary::after {
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .is-module .drawer-group-body {
+    padding: 0 0 12px;
+    border-top: none;
+  }
+  .drawer-group-desc {
+    margin: 0 0 6px;
+    font-size: 0.82em;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .is-module .drawer-item {
+    background: transparent;
+    border: none;
+    border-top: 1px solid rgba(30, 41, 59, 0.75);
+    border-radius: 0;
+    padding: 10px 0;
+    margin-top: 0;
+    font-size: 0.87em;
+    line-height: 1.5;
+  }
+  .is-module .drawer-item:first-of-type {
+    border-top: none;
+    padding-top: 4px;
+  }
+  .is-module .drawer-item:last-of-type {
+    padding-bottom: 2px;
+  }
+  .is-module .drawer-item-title {
+    font-weight: 600;
+    color: var(--text-strong);
+    margin-bottom: 3px;
+  }
+  .is-module .drawer-field {
+    margin-top: 4px;
+    color: var(--text);
+  }
+  .is-module .drawer-field-ex {
+    padding-left: 9px;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.96em;
+  }
+  .is-module .drawer-field-trap {
+    padding-left: 9px;
+    border-left: 2px solid rgba(252, 211, 77, 0.42);
+    color: var(--text-muted);
+    font-size: 0.94em;
+  }
+  .is-module .drawer-field-label {
+    display: inline;
+    font-size: 0.9em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-right: 4px;
+  }
+  .is-module .drawer-field-trap .drawer-field-label {
+    color: var(--warn-text);
+  }
+  .is-module .drawer-item .svg-wrap {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 8px 0 2px;
+    padding: 6px;
+  }
+
+  /* Trap list (Yang Sering Bikin Terkecoh) */
+  .trap-list {
+    margin: 4px 0 0;
+    padding: 0 0 0 12px;
+    list-style: none;
+    border-left: 2px solid rgba(252, 211, 77, 0.42);
+  }
+  .trap-list li {
+    margin-bottom: 8px;
+    font-size: 0.93em;
+    line-height: 1.54;
+    color: var(--text);
+  }
+  .trap-list li:last-child { margin-bottom: 0; }
+
+  /* Wacana Drawer & Box */
+  .is-module details.passage-drawer {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 8px 0 12px;
+  }
+  .is-module details.passage-drawer > summary {
+    padding: 9px 12px;
+    font-size: 0.85em;
+    font-weight: 500;
+    color: var(--text-strong);
+  }
+  .is-module details.passage-drawer > summary::after {
+    font-size: 0.85em;
+    color: var(--text-muted);
+  }
+  .is-module .passage-box {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 12px;
+    max-height: 300px;
+    font-size: 0.91em;
+    line-height: 1.65;
+  }
+  .passage-standalone {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    max-height: 320px;
+    overflow-y: auto;
+    font-size: 0.91em;
+    line-height: 1.65;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Variasi Navigation — quiet single progressive strip */
+  .is-module .var-nav { margin: 2px 0 14px; }
+  .is-module .var-pills { gap: 6px; }
+  .is-module .var-pill {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    border-radius: 8px;
+    padding: 5px 11px;
+    font-size: 0.8em;
+    font-weight: 500;
+    min-width: 38px;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  }
+  .is-module .var-pill:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .is-module .var-pill.active {
+    background: var(--surface-3);
+    border-color: var(--accent);
+    color: var(--accent-soft);
+    font-weight: 600;
+  }
+
+  /* Tebak Cepat — single calm surface directly on bg */
+  .is-module .tc-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0 8px;
+  }
+  .is-module .tc-tag {
+    display: block;
+    font-size: 0.76em;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    color: var(--accent-soft);
+    margin-bottom: 5px;
+  }
+  .is-module .tc-question {
+    font-weight: 500;
+    color: var(--text-strong);
+    font-size: 0.94em;
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  .is-module .tc-explain {
+    background: transparent;
+    border-left: 2px solid rgba(34, 197, 94, 0.6);
+    border-radius: 0;
+    padding: 2px 0 2px 11px;
+    margin: 0 0 12px;
+    font-size: 0.91em;
+    color: var(--text);
+  }
+  .is-module .opsi-item {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 11px;
+    margin-bottom: 7px;
+    font-size: 0.92em;
+    line-height: 1.48;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .is-module .tc-box .opsi-item {
+    background: var(--bg);
+  }
+  .is-module button.opsi-item:not(.benar):not(.salah):hover {
+    border-color: var(--border-strong);
+    background: var(--surface-2);
+  }
+  .is-module .opsi-item.benar,
+  .is-module .tc-box .opsi-item.benar {
+    border-color: rgba(34, 197, 94, 0.65);
+    background: rgba(20, 83, 45, 0.24);
+    color: var(--text-strong);
+  }
+  .is-module .opsi-item.salah,
+  .is-module .tc-box .opsi-item.salah {
+    border-color: rgba(239, 68, 68, 0.55);
+    background: rgba(127, 29, 29, 0.22);
+    color: #FEE2E2;
+  }
+  .is-module .opsi-label {
+    font-weight: 600;
+    color: var(--text-muted);
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.9em;
+    min-width: 22px;
+  }
+  .is-module .opsi-item.benar .opsi-label { color: var(--ok-text); }
+  .is-module .opsi-item.salah .opsi-label { color: var(--err-text); }
+
+  /* Diff Cards (Salah -> Benar) — flattened hairlines */
+  .is-module .diff-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 10px 0;
+  }
+  .is-module .diff-card {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    padding: 12px 0;
+    font-size: 0.9em;
+  }
+  .is-module .diff-card:first-child { border-top: none; padding-top: 4px; }
+  .is-module .diff-label {
+    font-size: 0.8em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .is-module .diff-bad,
+  .is-module .diff-good {
+    background: transparent;
+    border-radius: 0;
+    padding: 2px 0 2px 10px;
+    margin-bottom: 6px;
+    font-size: 0.95em;
+  }
+  .is-module .diff-bad {
+    border-left: 2px solid rgba(239, 68, 68, 0.55);
+    color: #FECACA;
+  }
+  .is-module .diff-good {
+    border-left: 2px solid rgba(34, 197, 94, 0.6);
+    color: #DCFCE7;
+  }
+  .is-module .diff-note {
+    margin-top: 4px;
+    font-size: 0.86em;
+    color: var(--text-muted);
+  }
+
+  /* X-Ray Bukti — quiet left-accent note, no bordered pill */
+  .is-module .xray-box {
+    background: transparent;
+    border: none;
+    border-left: 2px solid rgba(56, 189, 248, 0.6);
+    border-radius: 0;
+    padding: 2px 0 2px 12px;
+    margin: 10px 0 12px;
+    font-size: 0.9em;
+  }
+  .is-module .xray-tag {
+    display: block;
+    font-size: 0.82em;
+    font-weight: 600;
+    color: var(--accent-soft);
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin-bottom: 4px;
+  }
+  .is-module .xray-quote {
+    color: var(--text-strong);
+    font-style: italic;
+    margin-bottom: 4px;
+  }
+  .is-module .xray-para {
+    color: var(--ok-text);
+    font-size: 0.94em;
+  }
+
+  /* Kunci Pembeda callout inside reveal box */
+  .kunci-note {
+    margin-top: 12px;
+    padding: 2px 0 2px 11px;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.91em;
+  }
+  .kunci-note p:last-child { margin-bottom: 0; }
+
+  /* Uji Pemahaman — separated by clean horizontal dividers */
+  .soal-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .soal-item {
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+  }
+  .soal-item:first-child {
+    border-top: none;
+    padding-top: 6px;
+  }
+  .soal-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .soal-head h3 {
+    margin: 0 !important;
+    font-size: 0.98em;
+    font-weight: 600;
+    color: var(--text-strong);
+  }
+  .soal-meta-text {
+    font-size: 0.78em;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  /* Format soal — flattened P vs Q, KD, BS, Isian Singkat */
+  .is-module .pq-grid {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    gap: 0;
+    margin: 10px 0 12px;
+    overflow: hidden;
+  }
+  .is-module .pq-col {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 10px 12px;
+  }
+  .is-module .pq-col + .pq-col {
+    border-left: 1px solid var(--border);
+  }
+  .is-module .pq-head {
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 0.8em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+  .is-module .kd-stmt {
+    background: transparent;
+    border: none;
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0;
+    padding: 2px 0 2px 11px;
+    margin: 8px 0;
+    font-size: 0.93em;
+  }
+  .is-module .bs-list {
+    gap: 0;
+    margin: 10px 0 12px;
+    border-top: 1px solid var(--border);
+  }
+  .is-module .bs-card {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    padding: 10px 0;
+    font-size: 0.91em;
+  }
+  .is-module .bs-no {
+    font-size: 0.78em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+  }
+  .is-module .bs-ans {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(30, 41, 59, 0.7);
+    font-size: 0.88em;
+    color: var(--text-muted);
+  }
+  .is-module .bs-pill-true,
+  .is-module .bs-pill-false {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin-right: 6px;
+    font-size: 0.94em;
+    font-weight: 600;
+  }
+  .is-module .bs-pill-true { color: var(--ok-text); }
+  .is-module .bs-pill-false { color: var(--err-text); }
+  .is-module .short-answer-box {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 10px 0 6px;
+  }
+  .is-module .short-answer-label {
+    font-size: 0.78em;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: none;
+    letter-spacing: 0;
+    margin-bottom: 6px;
+  }
+  .is-module .short-answer-input {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    padding: 10px 12px;
+  }
+
+  /* Buttons & Reveal */
+  .is-module .btn-toggle {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--accent-soft);
+    font-size: 0.87em;
+    font-weight: 500;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .is-module .btn-toggle:hover {
+    border-color: var(--accent);
+    background: var(--surface-3);
+  }
+  .is-module .reveal-box {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .is-module .step-block {
+    border-left: 2px solid var(--border-strong);
+    padding-left: 12px;
+    margin: 8px 0;
+  }
+  .is-module .table-wrap {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .is-module th {
+    background: var(--surface-3);
+    font-weight: 600;
+  }
+  @media (max-width: 390px) {
+    body { padding: 8px 10px 44px; }
+    .is-module { padding: 0 2px; }
   }
 </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
@@ -813,22 +1725,22 @@
 
 </head>
 <body>
-  <main class="container">
+  <main class="container is-module">
     <div class="topbar">
       <a href="index.html">&larr; Daftar</a>
       <div class="font-ctrl" aria-label="Ukuran teks"><button type="button" id="font-dec" aria-label="Perkecil teks">A-</button><button type="button" id="font-reset" aria-label="Reset ukuran teks">A</button><button type="button" id="font-inc" aria-label="Perbesar teks">A+</button></div>
     </div>
     <div id="content-root">
-      <div class="card"><div class="meta-row"><span class="badge">Subtes 6: Literasi dalam Bahasa Inggris (LBE)</span><span class="badge">INTI</span><span class="badge-en">EN/ID</span><span class="badge-freq">&#128293; Sangat Tinggi</span></div><h1>Pronoun Reference and Contextual Vocabulary</h1><div class="cell-sub">Bab 2: Detailed Information &amp; Paraphrasing</div></div>
-<div class="card"><h2>Pemantik Cepat</h2><p>Dalam kalimat: &#x27;New coastal regulations aim to arrest rapid shoreline erosion,&#x27; apakah kata &#x27;arrest&#x27; bermakna menangkap penjahat?</p><div style="margin-top:8px;"><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Menangkap pelaku pelanggaran</div></div><div class="opsi-item benar" ><span class="opsi-label">B.</span><div class="opsi-text">Menghentikan atau menahan laju</div></div><p>Dalam konteks lingkungan dan sains, <em>arrest</em> berarti menghentikan atau menahan laju (<em>stop</em> atau <em>halt</em>), bukan menangkap penjahat seperti di berita kriminal.</p></div></div></div>
-<div class="card"><h2>Ringkasan Konsep</h2><ul><li><strong>Konteks Mengalahkan Kamus:</strong> Kata punya banyak arti (<em>polysemy</em>), ditambah <em>idiom</em> dan <em>phrasal verb</em>. Arti aslinya selalu dikunci oleh kata-kata di sekitarnya, bukan arti kamus yang paling populer.</li><li><strong>Uji Ganti Kata Ganti (<em>Pronoun</em>):</strong> Saat bertemu <em>they</em>, <em>it</em>, atau <em>this phenomenon</em>, langsung ganti kata itu dengan frasa rujukan sebelumnya. Pastikan jumlah (tunggal atau jamak) dan logikanya nyambung.</li><li><strong>Jaga Nada &amp; Tingkat Kepastian:</strong> Sinonim pengganti dan <em>modal verbs</em> (<em>must, might, should</em>) wajib menjaga derajat keyakinan penulis—jangan mengubah dugaan menjadi fakta pasti.</li></ul></div>
-<details class="drawer-card"><summary>Katalog Pola Kosakata Kontekstual, Rujukan Pronomina, dan Nuansa Pragmatik</summary><div class="drawer-body"><div class="cell-sub" style="margin-top:8px;">3 kelompok &middot; 11 entri — buka bila perlu. Panduan praktis membaca sinyal konteks untuk menaklukkan soal kosakata, rujukan kata ganti, sinonim bernuansa, dan modal verbs.</div><details class="drawer-group"><summary>Katalog Konteks Kosakata, Polisemi &amp; Idiom</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Cara menentukan arti kata bermakna ganda, phrasal verb, dan idiom lewat petunjuk di sekitar kalimat.</div><div class="drawer-item"><div class="drawer-item-title">Kata Bermakna Ganda (Polysemy) di Teks Akademik</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span>Kata umum sering punya arti khusus di bidang sains atau sosial. Cek kata benda pasangannya untuk mengunci arti yang tepat.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span>Early intervention can <strong>arrest</strong> the progression of the disease. Di sini <em>arrest</em> berarti menghentikan (<em>halt</em>), bukan menangkap.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Opsi pengecoh selalu memasang arti kamus paling populer (<em>capture</em>) yang tidak nyambung dengan konteks penyakit.</div></div><div class="drawer-item"><div class="drawer-item-title">Petunjuk Definisi dan Kontras dalam Satu Kalimat</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span>Cari kata sambung berlawanan (<em>yet, unlike</em>) atau tanda baca (<em>em-dash</em>, koma) yang langsung menerjemahkan kata sulit.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span>The policy proved <strong>ubiquitous</strong>—appearing in virtually every district. Penjelasan setelah tanda pisah membocorkan artinya: tersebar luas (<em>widespread</em>).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Jangan menebak arti cuma dari kemiripan bunyi kata. Baca klausa penjelas tepat sebelum atau sesudah kata target.</div></div><div class="drawer-item"><div class="drawer-item-title">Phrasal Verbs dalam Diskusi dan Forum</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span>Gabungan kata kerja dan preposisi melahirkan arti baru yang jauh berbeda dari makna kata dasarnya.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span>User12: Don&#x27;t <strong>write off</strong> solar panels yet; costs are dropping. Frasa <em>write off</em> di sini berarti meremehkan (<em>dismiss</em>).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Pengecoh menerjemahkan kata secara harfiah (<em>write</em> = menulis). Uji dengan mengganti frasa itu memakai satu kata kerja sinonim.</div></div><div class="drawer-item"><div class="drawer-item-title">Idiom dan Ungkapan Kiasan di Forum Thread</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span>Ungkapan kiasan menunjukkan sikap penulis setuju atau menolak. Baca nada komentar sebelumnya agar arah maknanya tidak meleset.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span>Opponents argue the new tax <strong>misses the mark</strong> on inflation. Idiom ini berarti gagal mencapai sasaran.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Menerjemahkan kata per kata pasti menjebak. Tentukan dulu apakah ungkapan itu bernada positif atau negatif dalam argumen.</div></div></div></details><details class="drawer-group"><summary>Pola Rujukan Pronomina &amp; Demonstrativa</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Strategi melacak benda, orang, atau seluruh gagasan yang dirujuk oleh kata ganti secara tepat.</div><div class="drawer-item"><div class="drawer-item-title">Kata Ganti Personal dan Kecocokan Jumlah</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span>Kata <em>they, them, their</em> wajib merujuk benda jamak sebelumnya, sedangkan <em>it, its</em> khusus untuk benda tunggal.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span>Researchers tested three <strong>vaccines</strong>, but <strong>they</strong> showed uneven efficacy. Kata <em>they</em> merujuk pada <em>three vaccines</em>, bukan <em>researchers</em>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Subjek di awal kalimat sering dipakai sebagai pengecoh. Masukkan kandidat rujukan ke posisi <em>they</em> untuk menguji kelogisannya.</div></div><div class="drawer-item"><div class="drawer-item-title">Kata Tunjuk Perangkum Gagasan (This / These + Noun)</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span>Frasa seperti <em>this phenomenon</em> atau <em>such measures</em> merangkum seluruh kejadian di kalimat sebelumnya, bukan satu kata benda saja.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span>Coral reefs bleach when oceans warm. <strong>This phenomenon</strong> threatens biodiversity. <em>This phenomenon</em> merujuk pada peristiwa memutihnya karang akibat laut memanas.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Pengecoh cuma mengambil satu kata benda terakhir (<em>oceans</em>), padahal rujukannya adalah keseluruhan proses pada kalimat sebelumnya.</div></div><div class="drawer-item"><div class="drawer-item-title">Rujukan Perbandingan (The Former vs. The Latter)</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span>Saat membandingkan dua hal, <em>the former</em> merujuk hal pertama yang disebut, sedangkan <em>the latter</em> merujuk hal kedua.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span>Between wind and <strong>solar energy</strong>, <strong>the latter</strong> is easier to install. <em>The latter</em> merujuk pada <em>solar energy</em>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Siswa sering tertukar urutannya. Biasakan memberi label angka 1 dan 2 pada dua hal yang dibandingkan sebelum memilih.</div></div><div class="drawer-item"><div class="drawer-item-title">Kata Ganti Penghubung (Which / That / Where)</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span>Kata <em>which</em> tanpa koma merujuk benda tepat di depannya, tetapi <em>which</em> setelah koma merujuk seluruh kejadian sebelumnya.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span>Emissions fell by 10%, <strong>which</strong> surprised many economists. Kata <em>which</em> merujuk fakta turunnya emisi sebesar 10%.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Perhatikan tanda koma! Tanpa koma rujukannya cuma objek terdekat, sedangkan dengan koma rujukannya adalah satu peristiwa utuh.</div></div></div></details><details class="drawer-group"><summary>Presisi Pragmatik Sinonim &amp; Modal Verbs</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Menjaga tingkat kepastian, nada penulis, dan maksud tersembunyi di balik pemilihan kata.</div><div class="drawer-item"><div class="drawer-item-title">Kekuatan Makna dan Gaya Bahasa Sinonim</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span>Kata pengganti harus punya tingkat keyakinan dan gaya bahasa formal yang setara dengan kata asli di teks.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span>The study <strong>suggests</strong> a link between diet and sleep. Padanan yang pas adalah <em>indicates</em>, bukan <em>proves</em> yang terlalu mutlak.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Pengecoh sering menaikkan level klaim (mengganti <em>suggests</em> menjadi <em>guarantees</em>) atau memakai bahasa gaul yang tidak nyambung.</div></div><div class="drawer-item"><div class="drawer-item-title">Modal Verbs Dugaan: Yakin vs. Ragu-Ragu</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span>Kata <em>must</em> menandakan kesimpulan logis yang kuat, sedangkan <em>may, might, could</em> menunjukkan kemungkinan yang belum pasti.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span>The city had no walls, so it <strong>must</strong> have been peaceful. Di sini <em>must</em> adalah tebakan logis penulis berdasarkan bukti.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Bedakan <em>must</em> untuk tebakan logis dengan aturan wajib. Di opsi jawaban, <em>must</em> dugaan diparafrasa menjadi <em>logically concluded</em>, sedangkan <em>might</em> menjadi <em>possibly</em>.</div></div><div class="drawer-item"><div class="drawer-item-title">Modal Verbs Tindakan: Saran, Wajib dan Kemampuan</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Penanda Teks</span><em>Should/ought to</em> berisi saran, <em>have to/must</em> menyatakan kewajiban mutlak, dan <em>can</em> menunjukkan kemampuan atau potensi nyata.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Sinyal</span>Governments <strong>should</strong> subsidize public transit to cut congestion. Kata <em>should</em> menunjukkan saran kebijakan (<em>recommendation</em>), bukan fakta.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Pengecoh sering mengubah saran (<em>should</em>) menjadi aturan hukum wajib (<em>mandatory</em>) atau menganggapnya sudah terjadi di lapangan.</div></div></div></details></div></details>
-<div class="card"><h2>Yang Sering Bikin Terkecoh</h2><ul><li>Terjebak arti kamus paling umum—misalnya mengartikan <em>harbor</em> sebagai &#x27;pelabuhan&#x27;, padahal di teks biologi atau medis artinya &#x27;menyimpan/menampung&#x27;.</li><li>Asal tunjuk satu kata benda terdekat sebagai rujukan <em>this/these</em>, padahal kata itu merangkum seluruh kejadian di kalimat sebelumnya.</li></ul></div>
-<div class="card"><h2>Wacana Utama</h2><div class="passage-hint">Geser di dalam kotak untuk membaca. Di Variasi &amp; Soal juga tersedia tombol buka wacana.</div><div class="passage-box"><p><strong>Forum Thread: Urban Microclimate &amp; Green Roof Initiatives</strong></p><p><strong>@Dr_Aris (Urban Ecologist):</strong> Recent telemetry from Jakarta&#x27;s central business district confirms that conventional asphalt roofs exacerbate the urban heat island effect. Deploying extensive green roofs can <strong>arrest</strong> daytime thermal spikes by up to $4^\circ\text{C}$. However, critics argue that structural retrofitting costs <strong>put a damper on</strong> widespread municipal adoption. If cities subsidize initial installation, developers <strong>must</strong> recognize the long-term cooling dividends.</p><p><strong>@Siska_Arch (Sustainable Architect):</strong> Valid point, Aris. In our pilot project, retrofitting older warehouses initially seemed prohibitive, yet <strong>this hurdle</strong> was overcome using lightweight modular substrates. Moreover, native drought-tolerant sedums <strong>harbor</strong> local pollinators without requiring intensive irrigation. Municipalities <strong>might</strong> mandate green roofs for commercial buildings exceeding $5,000\text{ m}^2$, though voluntary tax incentives currently <strong>hold more water</strong> among private stakeholders.</p><p><strong>@Bima_Econ (Policy Analyst):</strong> While ecological benefits are indisputable, financial feasibility remains pivotal. A poorly maintained green roof <strong>can</strong> turn into a costly liability if drainage membranes fail. Therefore, policymakers <strong>should</strong> pair installation grants with mandatory maintenance audits rather than relying solely on upfront subsidies.</p></div></div>
-<div class="card"><h2>Variasi Soal</h2><div class="legacy-note">Draf pra-revisi: tab variasi diratakan ke 1 deret progresif.</div><div class="var-nav"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button><button type="button" class="var-pill" data-target="var-5">V5</button></div></div><div class="var-panel active" id="var-1"><h3>V1. Contextual Synonym of Academic/Polysemous Words</h3><p>Rujukan Post 1 (@Dr_Aris): &quot;Deploying extensive green roofs can <strong>arrest</strong> daytime thermal spikes by up to $4^\circ\text{C}$.&quot;</p><button type="button" class="btn-toggle" data-reveal="rev-var-1"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><p><strong>Cara Mikir Cepat:</strong></p><ol><li><strong>Baca Konteks Satu Kalimat Penuh:</strong> Cari kata target (<em>arrest</em>) lalu baca kalimatnya dari awal sampai akhir. Topiknya tentang atap hijau yang menurunkan suhu panas kota.</li><li><strong>Cek Pasangan Kata Benda (<em>Object</em>):</strong> Kata kerja <em>arrest</em> menempel pada objek <em>daytime thermal spikes</em> (lonjakan suhu siang hari). Masuk akal tidak kalau suhu &quot;ditangkap polisi&quot;? Tentu tidak.</li><li><strong>Uji Ganti Kata:</strong> Ganti <em>arrest</em> dengan kata lain yang cocok untuk suhu, misalnya <em>halt</em> atau <em>curb</em> (menahan atau menghentikan). Kalimatnya langsung klop dengan penurunan suhu $4^\circ\text{C}$.</li></ol><p><strong>Waspada Opsi Jebakan UTBK:</strong></p><ul><li><strong>Arti Kamus Paling Umum:</strong> <em>Detain</em> atau <em>apprehend</em> (menangkap tersangka) — jebakan klasik bagi yang cuma hafal arti dasar.</li><li><strong>Makna Berlawanan:</strong> <em>Accelerate</em> (mempercepat) — bertolak belakang dengan fungsi pendinginan atap hijau.</li></ul><div class="card-soft"><p>Selalu pasangkan kandidat sinonim dengan kata benda di sebelah kanannya untuk menguji apakah maknanya logis.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Interpreting Idiomatic Expressions and Phrasal Verbs in Context</h3><p>Rujukan Post 1 &amp; 2: &quot;...retrofitting costs <strong>put a damper on</strong> widespread municipal adoption&quot; dan &quot;...tax incentives currently <strong>hold more water</strong> among private stakeholders.&quot;</p><button type="button" class="btn-toggle" data-reveal="rev-var-2"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><p><strong>Cara Mikir Cepat:</strong></p><ol><li><strong>Deteksi Kata Sambung Kontras:</strong> Di Post 1, kata <em>However</em> membalikkan suasana dari manfaat atap hijau ke masalah biaya. Jadi, <em>put a damper on</em> pasti bernada negatif (menghambat atau meredam antusiasme). Di Post 2, kata <em>though</em> mengontraskan aturan wajib dengan insentif pajak yang lebih masuk akal (<em>hold more water</em> = lebih meyakinkan atau valid).</li><li><strong>Terjemahkan ke Bahasa Lugas:</strong> Sebelum melirik opsi, ubah dulu idiom itu menjadi kata kerja biasa: <em>put a damper on</em> berarti <em>discourage</em> (menghambat), sedangkan <em>hold more water</em> berarti <em>seem more convincing</em> (lebih masuk akal).</li></ol><p><strong>Waspada Opsi Jebakan UTBK:</strong></p><ul><li><strong>Terjemahan Kata per Kata:</strong> Mengartikan <em>damper</em> sebagai alat peredam fisik atau <em>hold water</em> sebagai atap hijau yang menampung air hujan.</li></ul><div class="card-soft"><p>Gunakan kata sambung seperti <em>however</em>, <em>though</em>, atau <em>yet</em> di sekitar idiom untuk menebak apakah nadanya positif atau negatif.</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Pronoun &amp; Demonstrative Reference</h3><p>Rujukan Post 2 (@Siska_Arch): &quot;In our pilot project, retrofitting older warehouses initially seemed prohibitive, yet <strong>this hurdle</strong> was overcome using lightweight modular substrates.&quot;</p><button type="button" class="btn-toggle" data-reveal="rev-var-3"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><p><strong>Cara Mikir Cepat:</strong></p><ol><li><strong>Cek Tunggal atau Jamak:</strong> Frasa <em>this hurdle</em> (rintangan ini) berbentuk tunggal. Artinya, ia merujuk pada satu masalah spesifik yang baru saja diceritakan.</li><li><strong>Tarik Garis Mundur ke Klausa Sebelumnya:</strong> Baca bagian sebelum kata <em>yet</em>: <em>retrofitting older warehouses initially seemed prohibitive</em>. Masalahnya bukan cuma gudang tuanya, melainkan biaya dan kerumitan merenovasi gudang tua yang awalnya terasa memberatkan.</li><li><strong>Uji Tempel Ulang:</strong> Ganti <em>this hurdle</em> dengan frasa &quot;kerumitan merenovasi gudang tua&quot; lalu baca ulang kalimatnya. Alurnya langsung nyambung!</li></ol><p><strong>Waspada Opsi Jebakan UTBK:</strong></p><ul><li><strong>Terlalu Sempit:</strong> Opsi cuma menyebut <em>older warehouses</em> (gudang tuanya saja, padahal gudang tua bukan rintangan kalau tidak direnovasi).</li><li><strong>Lintas Komentar:</strong> Mengambil masalah dari Post 1 milik @Dr_Aris, padahal kata <em>this</em> merujuk konteks internal Post 2.</li></ul><div class="card-soft"><p>Frasa <em>this/these + kata benda umum</em> (<em>this hurdle, these findings</em>) merangkum keseluruhan situasi sebelumnya, bukan cuma satu kata benda terdekat.</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Word Replacement Without Altering the Pragmatic Nuance of the Sentence</h3><p>Rujukan Post 1 (@Dr_Aris): &quot;...conventional asphalt roofs <strong>exacerbate</strong> the urban heat island effect.&quot;</p><button type="button" class="btn-toggle" data-reveal="rev-var-4"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><p><strong>Cara Mikir Cepat:</strong></p><ol><li><strong>Bedah Arah &amp; Kekuatan Makna:</strong> Kata <em>exacerbate</em> bukan sekadar &quot;menyebabkan&quot; (<em>cause</em>), melainkan &quot;memperparah kondisi buruk yang sudah ada&quot; (<em>aggravate</em> atau <em>worsen</em>).</li><li><strong>Cocokkan Gaya Bahasa:</strong> Pilih sinonim yang sama-sama formal dan mempertahankan bobot negatifnya.</li><li><strong>Cek Ulang Nuansa Kalimat:</strong> Jika <em>exacerbate</em> diganti <em>aggravate</em>, pesan bahwa efek pulau panas sudah terjadi lalu makin parah akibat atap aspal tetap utuh 100%.</li></ol><p><strong>Waspada Opsi Jebakan UTBK:</strong></p><ul><li><strong>Menggeser Sebab-Akibat:</strong> Opsi <em>initiate</em> atau <em>trigger</em> (memicu dari nol), yang menghilangkan fakta bahwa masalah panas kota sudah ada sebelumnya.</li><li><strong>Terlalu Ekstrem:</strong> Opsi <em>eradicate</em> (memusnahkan) atau <em>maximize</em> (memaksimalkan secara mutlak).</li></ul><div class="card-soft"><p>Cek apakah kata target bermakna &#x27;memulai dari nol&#x27; atau &#x27;mengubah tingkat keparahan sesuatu yang sudah ada&#x27;.</p></div></div></div><div class="var-panel" id="var-5"><h3>V5. Pragmatic Function of Modal Verbs in Context</h3><p>Rujukan Post 2 &amp; 3: &quot;Municipalities <strong>might</strong> mandate green roofs...&quot; (Post 2) vs &quot;...policymakers <strong>should</strong> pair installation grants with mandatory maintenance audits...&quot; (Post 3).</p><button type="button" class="btn-toggle" data-reveal="rev-var-5"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-5"><p><strong>Cara Mikir Cepat:</strong></p><ol><li><strong>Lihat Konteks &amp; Kata Sambung:</strong> Pada Post 2, kata <em>might</em> muncul dalam kalimat perbandingan (<em>though...</em>). Ini menunjukkan rencana kebijakan yang masih berupa kemungkinan belum pasti (<em>tentative possibility</em>).</li><li><strong>Bedakan Saran vs. Kewajiban:</strong> Pada Post 3, kalimat diawali kata <em>Therefore</em> (oleh karena itu). Kata <em>should</em> di sini berfungsi sebagai saran kebijakan terbaik (<em>recommendation</em>), sedangkan <em>can</em> di kalimat sebelumnya menyatakan potensi risiko (<em>theoretical possibility</em>).</li></ol><p><strong>Waspada Opsi Jebakan UTBK:</strong></p><ul><li><strong>Melebih-lebihkan Kepastian:</strong> Mengartikan <em>might</em> atau <em>can</em> sebagai kepastian mutlak (<em>certainty</em>) atau aturan hukum yang sudah wajib dijalankan (<em>strict obligation</em>).</li></ul><div class="card-soft"><p>Cocokkan <em>modal verb</em> dengan sinyal kalimatnya: <em>Therefore</em> memicu fungsi saran (<em>should</em>), sedangkan <em>though</em> memicu kemungkinan tentatif (<em>might</em>).</p></div></div></div></div>
-<h3>Uji Pemahaman (3 Soal)</h3><div class="card"><h3>Soal 1<span class="soal-meta-badge">PG 5 Opsi</span></h3><p>In @Dr_Aris&#x27;s post, the word <strong>&quot;arrest&quot;</strong> in the sentence <em>&quot;Deploying extensive green roofs can arrest daytime thermal spikes by up to $4^\circ\text{C}$&quot;</em> could best be replaced without altering the pragmatic nuance by which of the following?</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Apprehend</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Curb</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Trigger</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Escalate</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Eliminate</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: B</strong></p><p>Kalimat ini membahas kemampuan atap hijau menekan lonjakan suhu siang hari hingga $4^\circ\text{C}$. Kata <strong>Curb</strong> (menahan atau mengendalikan laju) paling pas karena menjaga makna sekaligus batas penurunannya (<em>up to $4^\circ\text{C}$</em>). Opsi <strong>A</strong> adalah jebakan arti hukum (menangkap pelaku); <strong>C</strong> dan <strong>D</strong> justru berlawanan arah (memicu atau menaikkan); sedangkan <strong>E</strong> terlalu ekstrem karena suhu hanya turun hingga $4^\circ\text{C}$, bukan hilang total.</p></div></div><div class="card"><h3>Soal 2<span class="soal-meta-badge">PG 5 Opsi</span></h3><p>Based on @Siska_Arch&#x27;s response in the forum thread, what does the phrase <strong>&quot;this hurdle&quot;</strong> refer to, and what is implied by her statement that tax incentives <strong>&quot;hold more water&quot;</strong>?</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">The lack of native sedums; tax incentives retain more rainwater for irrigation.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">The daunting expense of modifying older warehouses; tax incentives are more persuasive to private owners.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">The $5,000\text{ m}^2$ building limit; tax incentives are legally mandatory for municipalities.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">The failure of drainage membranes; tax incentives prevent structural water leaks.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">The urban heat island effect; tax incentives completely replace modular substrates.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: B</strong></p><p>Frasa <strong>&quot;this hurdle&quot;</strong> merujuk pada masalah tepat di klausa sebelumnya: <em>retrofitting older warehouses initially seemed prohibitive</em> (biaya renovasi gudang tua yang awalnya terasa terlalu mahal atau memberatkan). Sementara itu, idiom <strong>&quot;hold more water&quot;</strong> berarti lebih masuk akal atau lebih meyakinkan (<em>more persuasive</em>) di mata pemilik gedung swasta dibanding aturan wajib. Opsi <strong>A</strong> dan <strong>D</strong> adalah jebakan klasik yang mengartikan kata <em>water</em> secara harfiah.</p></div></div><div class="card"><h3>Soal 3<span class="soal-meta-badge">Benar / Salah</span></h3><p>Evaluate the pragmatic function of the modal verbs used across the three forum posts. Determine whether each statement below is <strong>TRUE</strong> or <strong>FALSE</strong> based on the text.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Statement</th><th>TRUE</th><th>FALSE</th></tr><tr><td>1. In @Siska_Arch&#x27;s post, the modal <strong>&quot;might&quot;</strong> indicates that municipalities are already legally forced to mandate green roofs.</td><td></td><td></td></tr><tr><td>2. In @Bima_Econ&#x27;s post, the modal <strong>&quot;can&quot;</strong> expresses a potential financial risk if drainage maintenance is neglected.</td><td></td><td></td></tr><tr><td>3. In @Bima_Econ&#x27;s post, the modal <strong>&quot;should&quot;</strong> functions as a policy recommendation derived from the maintenance risk.</td><td></td><td></td></tr></table></div><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">TRUE - TRUE - TRUE</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">FALSE - TRUE - TRUE</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">FALSE - FALSE - TRUE</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">TRUE - FALSE - FALSE</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">FALSE - TRUE - FALSE</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: B</strong></p><ul><li><strong>Pernyataan 1 (FALSE):</strong> Kata <em>might</em> menunjukkan kemungkinan yang belum pasti terjadi (<em>tentative possibility</em>), bukan kewajiban hukum yang sudah berlaku.</li><li><strong>Pernyataan 2 (TRUE):</strong> Kata <em>can</em> pada frasa <em>&quot;can turn into a costly liability&quot;</em> menyatakan potensi kerugian finansial jika saluran air rusak.</li><li><strong>Pernyataan 3 (TRUE):</strong> Diawali kata <em>Therefore</em>, <em>should</em> berfungsi sebagai saran kebijakan (<em>policy recommendation</em>) untuk mencegah risiko kerugian tadi.</li></ul></div></div>
+      <header class="mod-header"><div class="mod-meta"><span class="mod-code">LBE-02-04</span><span class="mod-meta-sep">&middot;</span><span>EN/ID</span></div><h1>Pronoun Reference and Contextual Vocabulary</h1><div class="mod-sub">Bab 2: Detailed Information &amp; Paraphrasing</div></header>
+<section class="mod-section" id="pemantik"><span class="mod-kicker">Pemantik</span><h2 class="mod-sec-title">Pemantik Cepat</h2><p>Dalam kalimat: &#x27;New coastal regulations aim to arrest rapid shoreline erosion,&#x27; apakah kata &#x27;arrest&#x27; bermakna menangkap penjahat?</p><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Menangkap pelaku pelanggaran</div></div><div class="opsi-item benar" ><span class="opsi-label">B.</span><div class="opsi-text">Menghentikan atau menahan laju</div></div><p>Dalam konteks lingkungan dan sains, <em>arrest</em> berarti menghentikan atau menahan laju (<em>stop</em> atau <em>halt</em>), bukan menangkap penjahat seperti di berita kriminal.</p></div></section>
+<section class="mod-section" id="konsep-inti"><span class="mod-kicker">Konsep Inti</span><h2 class="mod-sec-title">Ringkasan Konsep</h2><ul><li><strong>Konteks Mengalahkan Kamus:</strong> Kata punya banyak arti (<em>polysemy</em>), ditambah <em>idiom</em> dan <em>phrasal verb</em>. Arti aslinya selalu dikunci oleh kata-kata di sekitarnya, bukan arti kamus yang paling populer.</li><li><strong>Uji Ganti Kata Ganti (<em>Pronoun</em>):</strong> Saat bertemu <em>they</em>, <em>it</em>, atau <em>this phenomenon</em>, langsung ganti kata itu dengan frasa rujukan sebelumnya. Pastikan jumlah (tunggal atau jamak) dan logikanya nyambung.</li><li><strong>Jaga Nada &amp; Tingkat Kepastian:</strong> Sinonim pengganti dan <em>modal verbs</em> (<em>must, might, should</em>) wajib menjaga derajat keyakinan penulis—jangan mengubah dugaan menjadi fakta pasti.</li></ul></section>
+<section class="mod-section" id="laci-referensi"><span class="mod-kicker">Laci Referensi</span><details class="drawer-card"><summary>Katalog Pola Kosakata Kontekstual, Rujukan Pronomina, dan Nuansa Pragmatik</summary><div class="drawer-body"><div class="drawer-meta">3 kelompok &middot; 11 entri — buka bila perlu. Panduan praktis membaca sinyal konteks untuk menaklukkan soal kosakata, rujukan kata ganti, sinonim bernuansa, dan modal verbs.</div><div class="drawer-legend">Format butir: Kategori / Penanda Teks &middot; Contoh (Contoh Potongan / Sinyal) &middot; Jebakan (Cara Bedakan / Jebakan)</div><details class="drawer-group"><summary>Katalog Konteks Kosakata, Polisemi &amp; Idiom</summary><div class="drawer-group-body"><div class="drawer-group-desc">Cara menentukan arti kata bermakna ganda, phrasal verb, dan idiom lewat petunjuk di sekitar kalimat.</div><div class="drawer-item"><div class="drawer-item-title">Kata Bermakna Ganda (Polysemy) di Teks Akademik</div><div class="drawer-field">Kata umum sering punya arti khusus di bidang sains atau sosial. Cek kata benda pasangannya untuk mengunci arti yang tepat.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Early intervention can <strong>arrest</strong> the progression of the disease. Di sini <em>arrest</em> berarti menghentikan (<em>halt</em>), bukan menangkap.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Opsi pengecoh selalu memasang arti kamus paling populer (<em>capture</em>) yang tidak nyambung dengan konteks penyakit.</div></div><div class="drawer-item"><div class="drawer-item-title">Petunjuk Definisi dan Kontras dalam Satu Kalimat</div><div class="drawer-field">Cari kata sambung berlawanan (<em>yet, unlike</em>) atau tanda baca (<em>em-dash</em>, koma) yang langsung menerjemahkan kata sulit.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>The policy proved <strong>ubiquitous</strong>—appearing in virtually every district. Penjelasan setelah tanda pisah membocorkan artinya: tersebar luas (<em>widespread</em>).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jangan menebak arti cuma dari kemiripan bunyi kata. Baca klausa penjelas tepat sebelum atau sesudah kata target.</div></div><div class="drawer-item"><div class="drawer-item-title">Phrasal Verbs dalam Diskusi dan Forum</div><div class="drawer-field">Gabungan kata kerja dan preposisi melahirkan arti baru yang jauh berbeda dari makna kata dasarnya.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>User12: Don&#x27;t <strong>write off</strong> solar panels yet; costs are dropping. Frasa <em>write off</em> di sini berarti meremehkan (<em>dismiss</em>).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Pengecoh menerjemahkan kata secara harfiah (<em>write</em> = menulis). Uji dengan mengganti frasa itu memakai satu kata kerja sinonim.</div></div><div class="drawer-item"><div class="drawer-item-title">Idiom dan Ungkapan Kiasan di Forum Thread</div><div class="drawer-field">Ungkapan kiasan menunjukkan sikap penulis setuju atau menolak. Baca nada komentar sebelumnya agar arah maknanya tidak meleset.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Opponents argue the new tax <strong>misses the mark</strong> on inflation. Idiom ini berarti gagal mencapai sasaran.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Menerjemahkan kata per kata pasti menjebak. Tentukan dulu apakah ungkapan itu bernada positif atau negatif dalam argumen.</div></div></div></details><details class="drawer-group"><summary>Pola Rujukan Pronomina &amp; Demonstrativa</summary><div class="drawer-group-body"><div class="drawer-group-desc">Strategi melacak benda, orang, atau seluruh gagasan yang dirujuk oleh kata ganti secara tepat.</div><div class="drawer-item"><div class="drawer-item-title">Kata Ganti Personal dan Kecocokan Jumlah</div><div class="drawer-field">Kata <em>they, them, their</em> wajib merujuk benda jamak sebelumnya, sedangkan <em>it, its</em> khusus untuk benda tunggal.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Researchers tested three <strong>vaccines</strong>, but <strong>they</strong> showed uneven efficacy. Kata <em>they</em> merujuk pada <em>three vaccines</em>, bukan <em>researchers</em>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Subjek di awal kalimat sering dipakai sebagai pengecoh. Masukkan kandidat rujukan ke posisi <em>they</em> untuk menguji kelogisannya.</div></div><div class="drawer-item"><div class="drawer-item-title">Kata Tunjuk Perangkum Gagasan (This / These + Noun)</div><div class="drawer-field">Frasa seperti <em>this phenomenon</em> atau <em>such measures</em> merangkum seluruh kejadian di kalimat sebelumnya, bukan satu kata benda saja.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Coral reefs bleach when oceans warm. <strong>This phenomenon</strong> threatens biodiversity. <em>This phenomenon</em> merujuk pada peristiwa memutihnya karang akibat laut memanas.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Pengecoh cuma mengambil satu kata benda terakhir (<em>oceans</em>), padahal rujukannya adalah keseluruhan proses pada kalimat sebelumnya.</div></div><div class="drawer-item"><div class="drawer-item-title">Rujukan Perbandingan (The Former vs. The Latter)</div><div class="drawer-field">Saat membandingkan dua hal, <em>the former</em> merujuk hal pertama yang disebut, sedangkan <em>the latter</em> merujuk hal kedua.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Between wind and <strong>solar energy</strong>, <strong>the latter</strong> is easier to install. <em>The latter</em> merujuk pada <em>solar energy</em>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Siswa sering tertukar urutannya. Biasakan memberi label angka 1 dan 2 pada dua hal yang dibandingkan sebelum memilih.</div></div><div class="drawer-item"><div class="drawer-item-title">Kata Ganti Penghubung (Which / That / Where)</div><div class="drawer-field">Kata <em>which</em> tanpa koma merujuk benda tepat di depannya, tetapi <em>which</em> setelah koma merujuk seluruh kejadian sebelumnya.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Emissions fell by 10%, <strong>which</strong> surprised many economists. Kata <em>which</em> merujuk fakta turunnya emisi sebesar 10%.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Perhatikan tanda koma! Tanpa koma rujukannya cuma objek terdekat, sedangkan dengan koma rujukannya adalah satu peristiwa utuh.</div></div></div></details><details class="drawer-group"><summary>Presisi Pragmatik Sinonim &amp; Modal Verbs</summary><div class="drawer-group-body"><div class="drawer-group-desc">Menjaga tingkat kepastian, nada penulis, dan maksud tersembunyi di balik pemilihan kata.</div><div class="drawer-item"><div class="drawer-item-title">Kekuatan Makna dan Gaya Bahasa Sinonim</div><div class="drawer-field">Kata pengganti harus punya tingkat keyakinan dan gaya bahasa formal yang setara dengan kata asli di teks.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>The study <strong>suggests</strong> a link between diet and sleep. Padanan yang pas adalah <em>indicates</em>, bukan <em>proves</em> yang terlalu mutlak.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Pengecoh sering menaikkan level klaim (mengganti <em>suggests</em> menjadi <em>guarantees</em>) atau memakai bahasa gaul yang tidak nyambung.</div></div><div class="drawer-item"><div class="drawer-item-title">Modal Verbs Dugaan: Yakin vs. Ragu-Ragu</div><div class="drawer-field">Kata <em>must</em> menandakan kesimpulan logis yang kuat, sedangkan <em>may, might, could</em> menunjukkan kemungkinan yang belum pasti.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>The city had no walls, so it <strong>must</strong> have been peaceful. Di sini <em>must</em> adalah tebakan logis penulis berdasarkan bukti.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Bedakan <em>must</em> untuk tebakan logis dengan aturan wajib. Di opsi jawaban, <em>must</em> dugaan diparafrasa menjadi <em>logically concluded</em>, sedangkan <em>might</em> menjadi <em>possibly</em>.</div></div><div class="drawer-item"><div class="drawer-item-title">Modal Verbs Tindakan: Saran, Wajib dan Kemampuan</div><div class="drawer-field"><em>Should/ought to</em> berisi saran, <em>have to/must</em> menyatakan kewajiban mutlak, dan <em>can</em> menunjukkan kemampuan atau potensi nyata.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Governments <strong>should</strong> subsidize public transit to cut congestion. Kata <em>should</em> menunjukkan saran kebijakan (<em>recommendation</em>), bukan fakta.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Pengecoh sering mengubah saran (<em>should</em>) menjadi aturan hukum wajib (<em>mandatory</em>) atau menganggapnya sudah terjadi di lapangan.</div></div></div></details></div></details></section>
+<section class="mod-section"><span class="mod-kicker">Catatan Jebakan</span><h2 class="mod-sec-title">Yang Sering Bikin Terkecoh</h2><ul class="trap-list"><li>Terjebak arti kamus paling umum—misalnya mengartikan <em>harbor</em> sebagai &#x27;pelabuhan&#x27;, padahal di teks biologi atau medis artinya &#x27;menyimpan/menampung&#x27;.</li><li>Asal tunjuk satu kata benda terdekat sebagai rujukan <em>this/these</em>, padahal kata itu merangkum seluruh kejadian di kalimat sebelumnya.</li></ul></section>
+<section class="mod-section"><span class="mod-kicker">Wacana</span><h2 class="mod-sec-title">Wacana Utama</h2><div class="passage-hint">Geser di dalam area ini untuk membaca. Di Variasi &amp; Soal juga tersedia tombol buka wacana.</div><div class="passage-standalone"><p><strong>Forum Thread: Urban Microclimate &amp; Green Roof Initiatives</strong></p><p><strong>@Dr_Aris (Urban Ecologist):</strong> Recent telemetry from Jakarta&#x27;s central business district confirms that conventional asphalt roofs exacerbate the urban heat island effect. Deploying extensive green roofs can <strong>arrest</strong> daytime thermal spikes by up to $4^\circ\text{C}$. However, critics argue that structural retrofitting costs <strong>put a damper on</strong> widespread municipal adoption. If cities subsidize initial installation, developers <strong>must</strong> recognize the long-term cooling dividends.</p><p><strong>@Siska_Arch (Sustainable Architect):</strong> Valid point, Aris. In our pilot project, retrofitting older warehouses initially seemed prohibitive, yet <strong>this hurdle</strong> was overcome using lightweight modular substrates. Moreover, native drought-tolerant sedums <strong>harbor</strong> local pollinators without requiring intensive irrigation. Municipalities <strong>might</strong> mandate green roofs for commercial buildings exceeding $5,000\text{ m}^2$, though voluntary tax incentives currently <strong>hold more water</strong> among private stakeholders.</p><p><strong>@Bima_Econ (Policy Analyst):</strong> While ecological benefits are indisputable, financial feasibility remains pivotal. A poorly maintained green roof <strong>can</strong> turn into a costly liability if drainage membranes fail. Therefore, policymakers <strong>should</strong> pair installation grants with mandatory maintenance audits rather than relying solely on upfront subsidies.</p></div></section>
+<section class="mod-section" id="variasi"><div class="mod-section-head"><div><span class="mod-kicker">Variasi</span><h2 class="mod-sec-title">Variasi Soal</h2></div><span class="mod-count">5 variasi</span></div><div class="var-nav"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button><button type="button" class="var-pill" data-target="var-5">V5</button></div></div><div class="var-panel active" id="var-1"><h3>V1. Contextual Synonym of Academic/Polysemous Words</h3><p>Rujukan Post 1 (@Dr_Aris): &quot;Deploying extensive green roofs can <strong>arrest</strong> daytime thermal spikes by up to $4^\circ\text{C}$.&quot;</p><button type="button" class="btn-toggle" data-reveal="rev-var-1"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><p><strong>Cara Mikir Cepat:</strong></p><ol><li><strong>Baca Konteks Satu Kalimat Penuh:</strong> Cari kata target (<em>arrest</em>) lalu baca kalimatnya dari awal sampai akhir. Topiknya tentang atap hijau yang menurunkan suhu panas kota.</li><li><strong>Cek Pasangan Kata Benda (<em>Object</em>):</strong> Kata kerja <em>arrest</em> menempel pada objek <em>daytime thermal spikes</em> (lonjakan suhu siang hari). Masuk akal tidak kalau suhu &quot;ditangkap polisi&quot;? Tentu tidak.</li><li><strong>Uji Ganti Kata:</strong> Ganti <em>arrest</em> dengan kata lain yang cocok untuk suhu, misalnya <em>halt</em> atau <em>curb</em> (menahan atau menghentikan). Kalimatnya langsung klop dengan penurunan suhu $4^\circ\text{C}$.</li></ol><p><strong>Waspada Opsi Jebakan UTBK:</strong></p><ul><li><strong>Arti Kamus Paling Umum:</strong> <em>Detain</em> atau <em>apprehend</em> (menangkap tersangka) — jebakan klasik bagi yang cuma hafal arti dasar.</li><li><strong>Makna Berlawanan:</strong> <em>Accelerate</em> (mempercepat) — bertolak belakang dengan fungsi pendinginan atap hijau.</li></ul><div class="kunci-note"><p>Selalu pasangkan kandidat sinonim dengan kata benda di sebelah kanannya untuk menguji apakah maknanya logis.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Interpreting Idiomatic Expressions and Phrasal Verbs in Context</h3><p>Rujukan Post 1 &amp; 2: &quot;...retrofitting costs <strong>put a damper on</strong> widespread municipal adoption&quot; dan &quot;...tax incentives currently <strong>hold more water</strong> among private stakeholders.&quot;</p><button type="button" class="btn-toggle" data-reveal="rev-var-2"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><p><strong>Cara Mikir Cepat:</strong></p><ol><li><strong>Deteksi Kata Sambung Kontras:</strong> Di Post 1, kata <em>However</em> membalikkan suasana dari manfaat atap hijau ke masalah biaya. Jadi, <em>put a damper on</em> pasti bernada negatif (menghambat atau meredam antusiasme). Di Post 2, kata <em>though</em> mengontraskan aturan wajib dengan insentif pajak yang lebih masuk akal (<em>hold more water</em> = lebih meyakinkan atau valid).</li><li><strong>Terjemahkan ke Bahasa Lugas:</strong> Sebelum melirik opsi, ubah dulu idiom itu menjadi kata kerja biasa: <em>put a damper on</em> berarti <em>discourage</em> (menghambat), sedangkan <em>hold more water</em> berarti <em>seem more convincing</em> (lebih masuk akal).</li></ol><p><strong>Waspada Opsi Jebakan UTBK:</strong></p><ul><li><strong>Terjemahan Kata per Kata:</strong> Mengartikan <em>damper</em> sebagai alat peredam fisik atau <em>hold water</em> sebagai atap hijau yang menampung air hujan.</li></ul><div class="kunci-note"><p>Gunakan kata sambung seperti <em>however</em>, <em>though</em>, atau <em>yet</em> di sekitar idiom untuk menebak apakah nadanya positif atau negatif.</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Pronoun &amp; Demonstrative Reference</h3><p>Rujukan Post 2 (@Siska_Arch): &quot;In our pilot project, retrofitting older warehouses initially seemed prohibitive, yet <strong>this hurdle</strong> was overcome using lightweight modular substrates.&quot;</p><button type="button" class="btn-toggle" data-reveal="rev-var-3"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><p><strong>Cara Mikir Cepat:</strong></p><ol><li><strong>Cek Tunggal atau Jamak:</strong> Frasa <em>this hurdle</em> (rintangan ini) berbentuk tunggal. Artinya, ia merujuk pada satu masalah spesifik yang baru saja diceritakan.</li><li><strong>Tarik Garis Mundur ke Klausa Sebelumnya:</strong> Baca bagian sebelum kata <em>yet</em>: <em>retrofitting older warehouses initially seemed prohibitive</em>. Masalahnya bukan cuma gudang tuanya, melainkan biaya dan kerumitan merenovasi gudang tua yang awalnya terasa memberatkan.</li><li><strong>Uji Tempel Ulang:</strong> Ganti <em>this hurdle</em> dengan frasa &quot;kerumitan merenovasi gudang tua&quot; lalu baca ulang kalimatnya. Alurnya langsung nyambung!</li></ol><p><strong>Waspada Opsi Jebakan UTBK:</strong></p><ul><li><strong>Terlalu Sempit:</strong> Opsi cuma menyebut <em>older warehouses</em> (gudang tuanya saja, padahal gudang tua bukan rintangan kalau tidak direnovasi).</li><li><strong>Lintas Komentar:</strong> Mengambil masalah dari Post 1 milik @Dr_Aris, padahal kata <em>this</em> merujuk konteks internal Post 2.</li></ul><div class="kunci-note"><p>Frasa <em>this/these + kata benda umum</em> (<em>this hurdle, these findings</em>) merangkum keseluruhan situasi sebelumnya, bukan cuma satu kata benda terdekat.</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Word Replacement Without Altering the Pragmatic Nuance of the Sentence</h3><p>Rujukan Post 1 (@Dr_Aris): &quot;...conventional asphalt roofs <strong>exacerbate</strong> the urban heat island effect.&quot;</p><button type="button" class="btn-toggle" data-reveal="rev-var-4"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><p><strong>Cara Mikir Cepat:</strong></p><ol><li><strong>Bedah Arah &amp; Kekuatan Makna:</strong> Kata <em>exacerbate</em> bukan sekadar &quot;menyebabkan&quot; (<em>cause</em>), melainkan &quot;memperparah kondisi buruk yang sudah ada&quot; (<em>aggravate</em> atau <em>worsen</em>).</li><li><strong>Cocokkan Gaya Bahasa:</strong> Pilih sinonim yang sama-sama formal dan mempertahankan bobot negatifnya.</li><li><strong>Cek Ulang Nuansa Kalimat:</strong> Jika <em>exacerbate</em> diganti <em>aggravate</em>, pesan bahwa efek pulau panas sudah terjadi lalu makin parah akibat atap aspal tetap utuh 100%.</li></ol><p><strong>Waspada Opsi Jebakan UTBK:</strong></p><ul><li><strong>Menggeser Sebab-Akibat:</strong> Opsi <em>initiate</em> atau <em>trigger</em> (memicu dari nol), yang menghilangkan fakta bahwa masalah panas kota sudah ada sebelumnya.</li><li><strong>Terlalu Ekstrem:</strong> Opsi <em>eradicate</em> (memusnahkan) atau <em>maximize</em> (memaksimalkan secara mutlak).</li></ul><div class="kunci-note"><p>Cek apakah kata target bermakna &#x27;memulai dari nol&#x27; atau &#x27;mengubah tingkat keparahan sesuatu yang sudah ada&#x27;.</p></div></div></div><div class="var-panel" id="var-5"><h3>V5. Pragmatic Function of Modal Verbs in Context</h3><p>Rujukan Post 2 &amp; 3: &quot;Municipalities <strong>might</strong> mandate green roofs...&quot; (Post 2) vs &quot;...policymakers <strong>should</strong> pair installation grants with mandatory maintenance audits...&quot; (Post 3).</p><button type="button" class="btn-toggle" data-reveal="rev-var-5"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-5"><p><strong>Cara Mikir Cepat:</strong></p><ol><li><strong>Lihat Konteks &amp; Kata Sambung:</strong> Pada Post 2, kata <em>might</em> muncul dalam kalimat perbandingan (<em>though...</em>). Ini menunjukkan rencana kebijakan yang masih berupa kemungkinan belum pasti (<em>tentative possibility</em>).</li><li><strong>Bedakan Saran vs. Kewajiban:</strong> Pada Post 3, kalimat diawali kata <em>Therefore</em> (oleh karena itu). Kata <em>should</em> di sini berfungsi sebagai saran kebijakan terbaik (<em>recommendation</em>), sedangkan <em>can</em> di kalimat sebelumnya menyatakan potensi risiko (<em>theoretical possibility</em>).</li></ol><p><strong>Waspada Opsi Jebakan UTBK:</strong></p><ul><li><strong>Melebih-lebihkan Kepastian:</strong> Mengartikan <em>might</em> atau <em>can</em> sebagai kepastian mutlak (<em>certainty</em>) atau aturan hukum yang sudah wajib dijalankan (<em>strict obligation</em>).</li></ul><div class="kunci-note"><p>Cocokkan <em>modal verb</em> dengan sinyal kalimatnya: <em>Therefore</em> memicu fungsi saran (<em>should</em>), sedangkan <em>though</em> memicu kemungkinan tentatif (<em>might</em>).</p></div></div></div></section>
+<section class="mod-section" id="uji-pemahaman"><div class="mod-section-head"><div><span class="mod-kicker">Latihan</span><h2 class="mod-sec-title">Uji Pemahaman</h2></div><span class="mod-count">3 soal</span></div><div class="soal-list"><article class="soal-item"><div class="soal-head"><h3>Soal 1</h3><span class="soal-meta-text">PG 5 Opsi</span></div><p>In @Dr_Aris&#x27;s post, the word <strong>&quot;arrest&quot;</strong> in the sentence <em>&quot;Deploying extensive green roofs can arrest daytime thermal spikes by up to $4^\circ\text{C}$&quot;</em> could best be replaced without altering the pragmatic nuance by which of the following?</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Apprehend</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Curb</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Trigger</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Escalate</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Eliminate</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: B</strong></p><p>Kalimat ini membahas kemampuan atap hijau menekan lonjakan suhu siang hari hingga $4^\circ\text{C}$. Kata <strong>Curb</strong> (menahan atau mengendalikan laju) paling pas karena menjaga makna sekaligus batas penurunannya (<em>up to $4^\circ\text{C}$</em>). Opsi <strong>A</strong> adalah jebakan arti hukum (menangkap pelaku); <strong>C</strong> dan <strong>D</strong> justru berlawanan arah (memicu atau menaikkan); sedangkan <strong>E</strong> terlalu ekstrem karena suhu hanya turun hingga $4^\circ\text{C}$, bukan hilang total.</p></div></article><article class="soal-item"><div class="soal-head"><h3>Soal 2</h3><span class="soal-meta-text">PG 5 Opsi</span></div><p>Based on @Siska_Arch&#x27;s response in the forum thread, what does the phrase <strong>&quot;this hurdle&quot;</strong> refer to, and what is implied by her statement that tax incentives <strong>&quot;hold more water&quot;</strong>?</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">The lack of native sedums; tax incentives retain more rainwater for irrigation.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">The daunting expense of modifying older warehouses; tax incentives are more persuasive to private owners.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">The $5,000\text{ m}^2$ building limit; tax incentives are legally mandatory for municipalities.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">The failure of drainage membranes; tax incentives prevent structural water leaks.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">The urban heat island effect; tax incentives completely replace modular substrates.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: B</strong></p><p>Frasa <strong>&quot;this hurdle&quot;</strong> merujuk pada masalah tepat di klausa sebelumnya: <em>retrofitting older warehouses initially seemed prohibitive</em> (biaya renovasi gudang tua yang awalnya terasa terlalu mahal atau memberatkan). Sementara itu, idiom <strong>&quot;hold more water&quot;</strong> berarti lebih masuk akal atau lebih meyakinkan (<em>more persuasive</em>) di mata pemilik gedung swasta dibanding aturan wajib. Opsi <strong>A</strong> dan <strong>D</strong> adalah jebakan klasik yang mengartikan kata <em>water</em> secara harfiah.</p></div></article><article class="soal-item"><div class="soal-head"><h3>Soal 3</h3><span class="soal-meta-text">Benar / Salah</span></div><p>Evaluate the pragmatic function of the modal verbs used across the three forum posts. Determine whether each statement below is <strong>TRUE</strong> or <strong>FALSE</strong> based on the text.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Statement</th><th>TRUE</th><th>FALSE</th></tr><tr><td>1. In @Siska_Arch&#x27;s post, the modal <strong>&quot;might&quot;</strong> indicates that municipalities are already legally forced to mandate green roofs.</td><td></td><td></td></tr><tr><td>2. In @Bima_Econ&#x27;s post, the modal <strong>&quot;can&quot;</strong> expresses a potential financial risk if drainage maintenance is neglected.</td><td></td><td></td></tr><tr><td>3. In @Bima_Econ&#x27;s post, the modal <strong>&quot;should&quot;</strong> functions as a policy recommendation derived from the maintenance risk.</td><td></td><td></td></tr></table></div><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">TRUE - TRUE - TRUE</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">FALSE - TRUE - TRUE</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">FALSE - FALSE - TRUE</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">TRUE - FALSE - FALSE</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">FALSE - TRUE - FALSE</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: B</strong></p><ul><li><strong>Pernyataan 1 (FALSE):</strong> Kata <em>might</em> menunjukkan kemungkinan yang belum pasti terjadi (<em>tentative possibility</em>), bukan kewajiban hukum yang sudah berlaku.</li><li><strong>Pernyataan 2 (TRUE):</strong> Kata <em>can</em> pada frasa <em>&quot;can turn into a costly liability&quot;</em> menyatakan potensi kerugian finansial jika saluran air rusak.</li><li><strong>Pernyataan 3 (TRUE):</strong> Diawali kata <em>Therefore</em>, <em>should</em> berfungsi sebagai saran kebijakan (<em>policy recommendation</em>) untuk mencegah risiko kerugian tadi.</li></ul></div></article></div></section>
     </div>
-    <div class="footer">content/lbe/lbe-02-04.json &middot; 2026-12-28 09:59 WIB</div>
+    <div class="footer">content/lbe/lbe-02-04.json &middot; 2026-12-28 12:58 WIB</div>
   </main>
   
 <script>
@@ -881,7 +1793,7 @@
       });
     }
 
-    function setRevealState(btn, open) {
+    function setRevealState(btn, open, pickedIdx = null) {
       const revId = btn.getAttribute('data-reveal');
       const box = document.getElementById(revId);
       if (!box) return;
@@ -890,8 +1802,8 @@
       const labelOpen = btn.getAttribute('data-label-open') || 'Sembunyikan Pembahasan';
       btn.textContent = open ? labelOpen : labelClosed;
       const tcId = btn.getAttribute('data-tc');
-      if (tcId && open) highlightTcGroup(tcId, null);
-      const card = btn.closest('.card');
+      if (tcId && open) highlightTcGroup(tcId, pickedIdx);
+      const card = btn.closest('.card, .soal-item');
       if (card) {
         card.querySelectorAll('.bs-ans').forEach((el) => el.classList.toggle('open', open));
       }
@@ -902,9 +1814,9 @@
       opt.addEventListener('click', () => {
         const gid = opt.getAttribute('data-group');
         const oi = parseInt(opt.getAttribute('data-oi'), 10);
-        highlightTcGroup(gid, oi);
         const btn = document.querySelector('.btn-toggle[data-tc="' + gid + '"]');
-        if (btn) setRevealState(btn, true);
+        if (btn) setRevealState(btn, true, oi);
+        else highlightTcGroup(gid, oi);
       });
     });
 

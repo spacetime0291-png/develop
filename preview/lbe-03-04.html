@@ -759,7 +759,88 @@
   }
   .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
   .katex { font-size: 1em; }
-  /* Index page */
+  /* Index page (quieter, anti-slop per DESIGN.md) */
+  .topbar-title {
+    color: var(--text-strong);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .is-index .topbar {
+    background: rgba(11, 17, 32, 0.92);
+    border-bottom: 1px solid var(--border);
+    padding: 9px 2px;
+    margin-bottom: 18px;
+  }
+  .is-index .font-ctrl {
+    background: transparent;
+    border-color: var(--border);
+  }
+  .is-index .font-ctrl button {
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 9px;
+  }
+  .is-index .font-ctrl button:hover {
+    color: var(--text-strong);
+    background: var(--surface);
+  }
+  .is-index .font-ctrl button#font-reset {
+    color: var(--text-strong);
+    border-color: var(--border);
+  }
+  .index-head {
+    margin: 0 2px 16px;
+  }
+  .index-head h1 {
+    margin: 0 0 4px;
+    font-size: 1.35em;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--text-strong);
+    line-height: 1.25;
+  }
+  .index-head p {
+    margin: 0;
+    font-size: 0.9em;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 8px;
+  }
+  .filter-bar-sub {
+    margin-bottom: 16px;
+  }
+  .filter-chip {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.78em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+  }
+  .filter-chip:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .filter-chip.active {
+    background: var(--surface-3);
+    border-color: var(--border-strong);
+    color: var(--text-strong);
+  }
+  .index-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
   .index-link {
     display: block;
     text-decoration: none;
@@ -767,43 +848,874 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 12px 13px;
-    margin-bottom: 8px;
+    padding: 13px 14px;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
   }
-  .index-link:hover { border-color: var(--accent); }
-  .index-link.is-todo { opacity: 0.78; }
-  .index-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; align-items: center; }
-  .index-pill {
-    display: inline-block;
-    padding: 1px 7px;
-    border-radius: 999px;
-    font-size: 0.7em;
-    font-weight: 700;
-    border: 1px solid var(--border-strong);
-    background: var(--surface-2);
-    color: var(--accent-soft);
+  .index-link:hover {
+    border-color: var(--border-strong);
+    background: #131c2e;
   }
-  .index-pill.ready { background: var(--ok-soft); border-color: var(--ok); color: var(--ok-text); }
-  .index-pill.todo { background: var(--surface-2); border-color: var(--border-strong); color: var(--text-muted); }
-  .index-pill.unik { background: rgba(167, 139, 250, 0.16); border-color: rgba(167, 139, 250, 0.42); color: #DDD6FE; }
-  .index-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; font-size: 0.95em; }
-  .index-meta { font-size: 0.77em; color: var(--text-muted); }
-  .filter-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
-  .filter-chip {
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
+  .index-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .index-link.is-todo .index-title {
+    color: var(--text);
+  }
+  .index-row-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .index-code {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.75em;
+    font-weight: 500;
+    letter-spacing: 0.02em;
     color: var(--text-muted);
-    border-radius: 999px;
-    padding: 4px 10px;
-    font-size: 0.76em;
-    font-weight: 600;
-    cursor: pointer;
   }
-  .filter-chip.active { background: #0284C7; border-color: var(--accent); color: #fff; }
+  .index-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.75em;
+    font-weight: 500;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .index-status.ready {
+    color: var(--ok-text);
+  }
+  .index-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--ok);
+    flex-shrink: 0;
+  }
+  .index-title {
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: 1.02em;
+    line-height: 1.38;
+    margin: 0 0 4px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .index-meta {
+    font-size: 0.8em;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+  }
   .footer { margin-top: 20px; text-align: center; font-size: 11px; color: #64748B; }
   @media (max-width: 390px) {
     body { padding: 8px 6px 40px; }
     .card { padding: 12px; }
+  }
+
+  /* Module content page (quieter, anti-slop per DESIGN.md — scoped to .is-module) */
+  .is-module {
+    padding: 0 4px;
+  }
+  .is-module .topbar {
+    background: rgba(11, 17, 32, 0.94);
+    border-bottom: 1px solid var(--border);
+    padding: 9px 2px;
+    margin-bottom: 18px;
+  }
+  .is-module .topbar a {
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 13px;
+    transition: color 0.15s ease;
+  }
+  .is-module .topbar a:hover {
+    color: var(--text-strong);
+  }
+  .is-module .font-ctrl {
+    background: transparent;
+    border-color: var(--border);
+  }
+  .is-module .font-ctrl button {
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 9px;
+  }
+  .is-module .font-ctrl button:hover {
+    color: var(--text-strong);
+    background: var(--surface);
+  }
+  .is-module .font-ctrl button#font-reset {
+    color: var(--text-strong);
+    border-color: var(--border);
+  }
+  .is-module #content-root {
+    line-height: 1.64;
+  }
+  .is-module #content-root h1 {
+    margin: 0 0 6px;
+    font-size: 1.32em;
+    font-weight: 600;
+    line-height: 1.28;
+    letter-spacing: -0.018em;
+    color: var(--text-strong);
+  }
+  .is-module #content-root h2 {
+    margin: 0 0 10px;
+    font-size: 1.08em;
+    font-weight: 600;
+    line-height: 1.34;
+    letter-spacing: -0.012em;
+    color: var(--text-strong);
+  }
+  .is-module #content-root h3 {
+    margin: 0 0 8px;
+    font-size: 1em;
+    font-weight: 600;
+    line-height: 1.38;
+    color: var(--text-strong);
+  }
+  .is-module #content-root p {
+    margin: 0 0 10px;
+    color: var(--text);
+  }
+  .is-module #content-root ul,
+  .is-module #content-root ol {
+    margin: 6px 0 10px 18px;
+  }
+  .is-module #content-root li {
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .is-module blockquote {
+    margin: 10px 0;
+    padding: 4px 0 4px 12px;
+    background: transparent;
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0;
+    color: var(--text);
+    font-size: 0.95em;
+  }
+  .is-module code {
+    background: var(--surface-3);
+    color: var(--text-strong);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.85em;
+  }
+  .is-module .footer {
+    margin-top: 32px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: #64748B;
+  }
+
+  /* Module Header — max 2 quiet text markers, no badge soup */
+  .mod-header {
+    padding: 2px 0 4px;
+  }
+  .mod-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 0.78em;
+    color: var(--text-muted);
+    line-height: 1.3;
+  }
+  .mod-code {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--text-muted);
+  }
+  .mod-meta-sep {
+    color: var(--border-strong);
+  }
+  .mod-sub {
+    margin-top: 4px;
+    font-size: 0.86em;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  /* Main Sections — strong top dividers & clear reading flow */
+  .mod-section {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border-strong);
+  }
+  .mod-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .mod-section-head .mod-sec-title {
+    margin: 0;
+  }
+  .mod-kicker {
+    display: block;
+    font-size: 0.76em;
+    font-weight: 500;
+    color: var(--accent-soft);
+    margin-bottom: 4px;
+    letter-spacing: 0.01em;
+  }
+  .mod-count {
+    font-size: 0.78em;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .mod-intro {
+    margin: 0 0 14px;
+    padding-left: 12px;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.94em;
+  }
+  .mod-intro p { margin-bottom: 6px; }
+  .mod-intro p:last-child { margin-bottom: 0; }
+
+  /* Visuals & Diagrams — keep SVG clean without stacked frames */
+  .is-module .svg-wrap {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    margin: 12px 0;
+    overflow: hidden;
+    text-align: center;
+  }
+  .is-module .svg-wrap svg {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* Flattened Rule List (Konsep Inti) — hairlines & border-left, zero nested cards */
+  .is-module .rule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 6px;
+  }
+  .is-module .rule-card {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    padding: 15px 0;
+  }
+  .is-module .rule-card:first-child {
+    border-top: none;
+    padding-top: 6px;
+  }
+  .is-module .rule-card:last-child {
+    padding-bottom: 2px;
+  }
+  .is-module .rule-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .is-module .rule-title {
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: 0.98em;
+    line-height: 1.38;
+  }
+  .is-module .cell-simbol {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78em;
+    color: var(--text-muted);
+    background: transparent;
+    border: none;
+    padding: 0;
+    border-radius: 0;
+    font-weight: 500;
+  }
+  .is-module .rule-example {
+    font-size: 0.91em;
+    color: var(--text);
+    background: transparent;
+    border: none;
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0;
+    padding: 2px 0 2px 11px;
+    margin: 0 0 10px;
+  }
+  .is-module .rule-pair {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .is-module .rule-ok,
+  .is-module .rule-err {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 1px 0 1px 11px;
+    font-size: 0.89em;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .is-module .rule-ok {
+    border-left: 2px solid rgba(34, 197, 94, 0.55);
+  }
+  .is-module .rule-err {
+    border-left: 2px solid rgba(239, 68, 68, 0.48);
+  }
+  .is-module .rule-tag {
+    display: inline;
+    font-size: 0.88em;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    margin-right: 5px;
+    margin-bottom: 0;
+  }
+  .is-module .rule-ok .rule-tag { color: var(--ok-text); }
+  .is-module .rule-err .rule-tag { color: var(--err-text); }
+  .is-module .rule-err .rule-tag::after,
+  .is-module .rule-ok .rule-tag::after {
+    content: ":";
+  }
+
+  /* Laci Referensi — single quiet outer surface, flat hairline groups & items */
+  .is-module details.drawer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin: 0;
+    overflow: hidden;
+  }
+  .is-module details.drawer-card > summary {
+    padding: 13px 14px;
+    font-weight: 600;
+    font-size: 0.94em;
+    color: var(--text-strong);
+    line-height: 1.38;
+  }
+  .is-module details.drawer-card > summary::after {
+    color: var(--text-muted);
+    font-size: 0.9em;
+  }
+  .is-module .drawer-body {
+    padding: 0 14px 12px;
+    border-top: 1px solid var(--border);
+  }
+  .drawer-meta {
+    margin: 10px 0 4px;
+    font-size: 0.81em;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .drawer-legend {
+    margin: 4px 0 10px;
+    font-size: 0.76em;
+    color: #64748B;
+    line-height: 1.4;
+  }
+  .is-module details.drawer-group {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    margin-top: 0;
+    overflow: visible;
+  }
+  .is-module details.drawer-group > summary {
+    padding: 11px 0;
+    font-weight: 600;
+    font-size: 0.89em;
+    color: var(--text-strong);
+  }
+  .is-module details.drawer-group > summary::after {
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .is-module .drawer-group-body {
+    padding: 0 0 12px;
+    border-top: none;
+  }
+  .drawer-group-desc {
+    margin: 0 0 6px;
+    font-size: 0.82em;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .is-module .drawer-item {
+    background: transparent;
+    border: none;
+    border-top: 1px solid rgba(30, 41, 59, 0.75);
+    border-radius: 0;
+    padding: 10px 0;
+    margin-top: 0;
+    font-size: 0.87em;
+    line-height: 1.5;
+  }
+  .is-module .drawer-item:first-of-type {
+    border-top: none;
+    padding-top: 4px;
+  }
+  .is-module .drawer-item:last-of-type {
+    padding-bottom: 2px;
+  }
+  .is-module .drawer-item-title {
+    font-weight: 600;
+    color: var(--text-strong);
+    margin-bottom: 3px;
+  }
+  .is-module .drawer-field {
+    margin-top: 4px;
+    color: var(--text);
+  }
+  .is-module .drawer-field-ex {
+    padding-left: 9px;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.96em;
+  }
+  .is-module .drawer-field-trap {
+    padding-left: 9px;
+    border-left: 2px solid rgba(252, 211, 77, 0.42);
+    color: var(--text-muted);
+    font-size: 0.94em;
+  }
+  .is-module .drawer-field-label {
+    display: inline;
+    font-size: 0.9em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-right: 4px;
+  }
+  .is-module .drawer-field-trap .drawer-field-label {
+    color: var(--warn-text);
+  }
+  .is-module .drawer-item .svg-wrap {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 8px 0 2px;
+    padding: 6px;
+  }
+
+  /* Trap list (Yang Sering Bikin Terkecoh) */
+  .trap-list {
+    margin: 4px 0 0;
+    padding: 0 0 0 12px;
+    list-style: none;
+    border-left: 2px solid rgba(252, 211, 77, 0.42);
+  }
+  .trap-list li {
+    margin-bottom: 8px;
+    font-size: 0.93em;
+    line-height: 1.54;
+    color: var(--text);
+  }
+  .trap-list li:last-child { margin-bottom: 0; }
+
+  /* Wacana Drawer & Box */
+  .is-module details.passage-drawer {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 8px 0 12px;
+  }
+  .is-module details.passage-drawer > summary {
+    padding: 9px 12px;
+    font-size: 0.85em;
+    font-weight: 500;
+    color: var(--text-strong);
+  }
+  .is-module details.passage-drawer > summary::after {
+    font-size: 0.85em;
+    color: var(--text-muted);
+  }
+  .is-module .passage-box {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 12px;
+    max-height: 300px;
+    font-size: 0.91em;
+    line-height: 1.65;
+  }
+  .passage-standalone {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    max-height: 320px;
+    overflow-y: auto;
+    font-size: 0.91em;
+    line-height: 1.65;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Variasi Navigation — quiet single progressive strip */
+  .is-module .var-nav { margin: 2px 0 14px; }
+  .is-module .var-pills { gap: 6px; }
+  .is-module .var-pill {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    border-radius: 8px;
+    padding: 5px 11px;
+    font-size: 0.8em;
+    font-weight: 500;
+    min-width: 38px;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  }
+  .is-module .var-pill:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .is-module .var-pill.active {
+    background: var(--surface-3);
+    border-color: var(--accent);
+    color: var(--accent-soft);
+    font-weight: 600;
+  }
+
+  /* Tebak Cepat — single calm surface directly on bg */
+  .is-module .tc-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0 8px;
+  }
+  .is-module .tc-tag {
+    display: block;
+    font-size: 0.76em;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    color: var(--accent-soft);
+    margin-bottom: 5px;
+  }
+  .is-module .tc-question {
+    font-weight: 500;
+    color: var(--text-strong);
+    font-size: 0.94em;
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  .is-module .tc-explain {
+    background: transparent;
+    border-left: 2px solid rgba(34, 197, 94, 0.6);
+    border-radius: 0;
+    padding: 2px 0 2px 11px;
+    margin: 0 0 12px;
+    font-size: 0.91em;
+    color: var(--text);
+  }
+  .is-module .opsi-item {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 11px;
+    margin-bottom: 7px;
+    font-size: 0.92em;
+    line-height: 1.48;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .is-module .tc-box .opsi-item {
+    background: var(--bg);
+  }
+  .is-module button.opsi-item:not(.benar):not(.salah):hover {
+    border-color: var(--border-strong);
+    background: var(--surface-2);
+  }
+  .is-module .opsi-item.benar,
+  .is-module .tc-box .opsi-item.benar {
+    border-color: rgba(34, 197, 94, 0.65);
+    background: rgba(20, 83, 45, 0.24);
+    color: var(--text-strong);
+  }
+  .is-module .opsi-item.salah,
+  .is-module .tc-box .opsi-item.salah {
+    border-color: rgba(239, 68, 68, 0.55);
+    background: rgba(127, 29, 29, 0.22);
+    color: #FEE2E2;
+  }
+  .is-module .opsi-label {
+    font-weight: 600;
+    color: var(--text-muted);
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.9em;
+    min-width: 22px;
+  }
+  .is-module .opsi-item.benar .opsi-label { color: var(--ok-text); }
+  .is-module .opsi-item.salah .opsi-label { color: var(--err-text); }
+
+  /* Diff Cards (Salah -> Benar) — flattened hairlines */
+  .is-module .diff-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 10px 0;
+  }
+  .is-module .diff-card {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    padding: 12px 0;
+    font-size: 0.9em;
+  }
+  .is-module .diff-card:first-child { border-top: none; padding-top: 4px; }
+  .is-module .diff-label {
+    font-size: 0.8em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .is-module .diff-bad,
+  .is-module .diff-good {
+    background: transparent;
+    border-radius: 0;
+    padding: 2px 0 2px 10px;
+    margin-bottom: 6px;
+    font-size: 0.95em;
+  }
+  .is-module .diff-bad {
+    border-left: 2px solid rgba(239, 68, 68, 0.55);
+    color: #FECACA;
+  }
+  .is-module .diff-good {
+    border-left: 2px solid rgba(34, 197, 94, 0.6);
+    color: #DCFCE7;
+  }
+  .is-module .diff-note {
+    margin-top: 4px;
+    font-size: 0.86em;
+    color: var(--text-muted);
+  }
+
+  /* X-Ray Bukti — quiet left-accent note, no bordered pill */
+  .is-module .xray-box {
+    background: transparent;
+    border: none;
+    border-left: 2px solid rgba(56, 189, 248, 0.6);
+    border-radius: 0;
+    padding: 2px 0 2px 12px;
+    margin: 10px 0 12px;
+    font-size: 0.9em;
+  }
+  .is-module .xray-tag {
+    display: block;
+    font-size: 0.82em;
+    font-weight: 600;
+    color: var(--accent-soft);
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin-bottom: 4px;
+  }
+  .is-module .xray-quote {
+    color: var(--text-strong);
+    font-style: italic;
+    margin-bottom: 4px;
+  }
+  .is-module .xray-para {
+    color: var(--ok-text);
+    font-size: 0.94em;
+  }
+
+  /* Kunci Pembeda callout inside reveal box */
+  .kunci-note {
+    margin-top: 12px;
+    padding: 2px 0 2px 11px;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.91em;
+  }
+  .kunci-note p:last-child { margin-bottom: 0; }
+
+  /* Uji Pemahaman — separated by clean horizontal dividers */
+  .soal-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .soal-item {
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+  }
+  .soal-item:first-child {
+    border-top: none;
+    padding-top: 6px;
+  }
+  .soal-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .soal-head h3 {
+    margin: 0 !important;
+    font-size: 0.98em;
+    font-weight: 600;
+    color: var(--text-strong);
+  }
+  .soal-meta-text {
+    font-size: 0.78em;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  /* Format soal — flattened P vs Q, KD, BS, Isian Singkat */
+  .is-module .pq-grid {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    gap: 0;
+    margin: 10px 0 12px;
+    overflow: hidden;
+  }
+  .is-module .pq-col {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 10px 12px;
+  }
+  .is-module .pq-col + .pq-col {
+    border-left: 1px solid var(--border);
+  }
+  .is-module .pq-head {
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 0.8em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+  .is-module .kd-stmt {
+    background: transparent;
+    border: none;
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0;
+    padding: 2px 0 2px 11px;
+    margin: 8px 0;
+    font-size: 0.93em;
+  }
+  .is-module .bs-list {
+    gap: 0;
+    margin: 10px 0 12px;
+    border-top: 1px solid var(--border);
+  }
+  .is-module .bs-card {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    padding: 10px 0;
+    font-size: 0.91em;
+  }
+  .is-module .bs-no {
+    font-size: 0.78em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+  }
+  .is-module .bs-ans {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(30, 41, 59, 0.7);
+    font-size: 0.88em;
+    color: var(--text-muted);
+  }
+  .is-module .bs-pill-true,
+  .is-module .bs-pill-false {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin-right: 6px;
+    font-size: 0.94em;
+    font-weight: 600;
+  }
+  .is-module .bs-pill-true { color: var(--ok-text); }
+  .is-module .bs-pill-false { color: var(--err-text); }
+  .is-module .short-answer-box {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 10px 0 6px;
+  }
+  .is-module .short-answer-label {
+    font-size: 0.78em;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: none;
+    letter-spacing: 0;
+    margin-bottom: 6px;
+  }
+  .is-module .short-answer-input {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    padding: 10px 12px;
+  }
+
+  /* Buttons & Reveal */
+  .is-module .btn-toggle {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--accent-soft);
+    font-size: 0.87em;
+    font-weight: 500;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .is-module .btn-toggle:hover {
+    border-color: var(--accent);
+    background: var(--surface-3);
+  }
+  .is-module .reveal-box {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .is-module .step-block {
+    border-left: 2px solid var(--border-strong);
+    padding-left: 12px;
+    margin: 8px 0;
+  }
+  .is-module .table-wrap {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .is-module th {
+    background: var(--surface-3);
+    font-weight: 600;
+  }
+  @media (max-width: 390px) {
+    body { padding: 8px 10px 44px; }
+    .is-module { padding: 0 2px; }
   }
 </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
@@ -813,22 +1725,22 @@
 
 </head>
 <body>
-  <main class="container">
+  <main class="container is-module">
     <div class="topbar">
       <a href="index.html">&larr; Daftar</a>
       <div class="font-ctrl" aria-label="Ukuran teks"><button type="button" id="font-dec" aria-label="Perkecil teks">A-</button><button type="button" id="font-reset" aria-label="Reset ukuran teks">A</button><button type="button" id="font-inc" aria-label="Perbesar teks">A+</button></div>
     </div>
     <div id="content-root">
-      <div class="card"><div class="meta-row"><span class="badge">Subtes 6: Literasi dalam Bahasa Inggris (LBE)</span><span class="badge">INTI</span><span class="badge-en">EN/ID</span><span class="badge-freq">&#128293; Sangat Tinggi</span></div><h1>Comparing Two Related Texts (Paired Passages)</h1><div class="cell-sub">Bab 3: Inference, Tone, &amp; Multi-Text</div></div>
-<div class="card"><h2>Pemantik Cepat</h2><p>Text 1 memuji vertical forest karena menurunkan suhu lokal $2,5^{\circ}\text{C}$, sedangkan Text 2 mengkritik emisi karbon konstruksinya. Apakah penulis Text 2 menolak seluruh manfaat penghijauan kota?</p><div style="margin-top:8px;"><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item" ><div class="opsi-text">Ya, Text 2 menolak penghijauan karena mahal</div></div><div class="opsi-item benar" ><div class="opsi-text">Tidak, Text 2 tetap setuju urgensi penghijauan kota</div></div><p>Jangan terkecoh menganggap dua teks yang berdebat pasti bertolak belakang 100%. Kalimat pertama Text 2 justru mengakui bahwa menanam vegetasi di kota tetap sangat penting (undeniably vital)—mereka hanya beda pendapat soal caranya.</p></div></div></div>
-<div class="card"><h2>Ringkasan Konsep</h2><ul><li><strong>Target Soal:</strong> Menguji kemampuanmu membandingkan dua wacana bertopik sama—mulai dari titik temu, perbedaan sikap, hingga kesimpulan gabungan.</li><li><strong>Taktik Baca 30 Detik:</strong></li></ul><ol><li>Tangkap gagasan utama dan sikap penulis Text 1 (biasanya pro, optimis, atau memaparkan fenomena).</li><li>Langsung baca kalimat pertama dan terakhir Text 2 untuk menangkap kata transisi kunci (<em>While..., However..., Rather than...</em>).</li><li>Petakan irisannya: <strong>Sepakat</strong> di bagian mana (masalah/tujuan) vs. <strong>Beda</strong> di bagian mana (solusi/metode/dampak).</li></ol><ul><li><strong>Aturan Emas:</strong> Untuk soal kesimpulan gabungan, jawaban benar wajib didukung bukti dari <strong>kedua teks sekaligus</strong>, bukan cuma satu teks.</li></ul></div>
-<details class="drawer-card"><summary>Peta Pola Hubungan &amp; Analisis Paired Passages LBE</summary><div class="drawer-body"><div class="cell-sub" style="margin-top:8px;">4 kelompok &middot; 12 entri — buka bila perlu. Panduan praktis membaca hubungan antar-teks, mencari titik temu, menebak respons penulis, dan menarik kesimpulan gabungan.</div><details class="drawer-group"><summary>Pola Hubungan Text 1 dan Text 2</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Mengenali cara Text 2 merespons gagasan utama pada Text 1—apakah mendukung, membantah, atau memberi catatan.</div><div class="drawer-item"><div class="drawer-item-title">Bantahan atau Kontra-Argumen (Refutation)</div><div class="drawer-field"><span class="drawer-field-label">Pola / Fokus Soal</span>Text 2 menolak klaim utama Text 1 dengan membawa bukti tandingan atau menunjukkan kelemahan logikanya.</div><div class="drawer-field"><span class="drawer-field-label">Sinyal &amp; Contoh di Teks</span>Text 1 memuji mobil listrik; Text 2 langsung membantah: <strong>&quot;However, battery mining severely damages ecosystems.&quot;</strong></div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan &amp; Jebakan</span>Jangan pilih opsi &#x27;memperluas topik&#x27; kalau tujuan utama Text 2 jelas mematahkan kesimpulan Text 1.</div></div><div class="drawer-item"><div class="drawer-item-title">Studi Kasus Spesifik (Exemplification)</div><div class="drawer-field"><span class="drawer-field-label">Pola / Fokus Soal</span>Text 1 membahas konsep atau teori umum, lalu Text 2 mengujinya lewat contoh nyata di lapangan.</div><div class="drawer-field"><span class="drawer-field-label">Sinyal &amp; Contoh di Teks</span>Text 1 menjelaskan efek panas perkotaan; Text 2 memaparkan <strong>&quot;A 2023 study in Tokyo measured...&quot;</strong></div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan &amp; Jebakan</span>Bedakan dengan bantahan: studi kasus di sini berfungsi memperjelas atau menguji teori Text 1, bukan menolaknya.</div></div><div class="drawer-item"><div class="drawer-item-title">Catatan Tambahan &amp; Batasan (Qualification)</div><div class="drawer-field"><span class="drawer-field-label">Pola / Fokus Soal</span>Text 2 setuju pada poin dasar Text 1, tetapi menambahkan syarat, batasan, atau efek samping yang terlewat.</div><div class="drawer-field"><span class="drawer-field-label">Sinyal &amp; Contoh di Teks</span>Text 1 memuji akurasi AI medis; Text 2 menimpali: <strong>&quot;While accurate, AI still requires human oversight.&quot;</strong></div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan &amp; Jebakan</span>Opsi pengecoh sering melabeli hubungan ini sebagai penolakan total, padahal Text 2 mengakui manfaat awalnya.</div></div><div class="drawer-item"><div class="drawer-item-title">Masalah dan Solusi (Problem-Solution)</div><div class="drawer-field"><span class="drawer-field-label">Pola / Fokus Soal</span>Text 1 memaparkan krisis atau hambatan teknis, sedangkan Text 2 menawarkan cara penyelesaiannya.</div><div class="drawer-field"><span class="drawer-field-label">Sinyal &amp; Contoh di Teks</span>Text 1 menguraikan krisis sampah plastik laut; Text 2 mengusulkan <strong>&quot;Enzymatic recycling offers a scalable remedy.&quot;</strong></div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan &amp; Jebakan</span>Pastikan Text 2 benar-benar menawarkan solusi konkret, bukan sekadar menambah daftar dampak buruk.</div></div></div></details><details class="drawer-group"><summary>Titik Temu, Kontras, dan Prediksi Respons Penulis</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Memetakan di mana kedua penulis sepakat, di mana mereka berseberangan, dan bagaimana reaksi mereka jika berdialog.</div><div class="drawer-item"><div class="drawer-item-title">Kesepakatan Masalah Dasar (Shared Ground)</div><div class="drawer-field"><span class="drawer-field-label">Pola / Fokus Soal</span>Kedua penulis mengakui fenomena atau urgensi masalah yang sama, meski beda pendapat soal jalan keluarnya.</div><div class="drawer-field"><span class="drawer-field-label">Sinyal &amp; Contoh di Teks</span>Keduanya sepakat <strong>&quot;Global temperatures have risen steadily&quot;</strong> sebelum berdebat soal efektivitas pajak karbon.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan &amp; Jebakan</span>Jebakan klasik: opsi pengecoh hanya disebut di satu teks saja, bukan disetujui kedua penulis.</div></div><div class="drawer-item"><div class="drawer-item-title">Titik Konflik Inti (Point of Disagreement)</div><div class="drawer-field"><span class="drawer-field-label">Pola / Fokus Soal</span>Kedua teks bertentangan langsung soal penyebab utama, efektivitas solusi, atau prioritas tindakan.</div><div class="drawer-field"><span class="drawer-field-label">Sinyal &amp; Contoh di Teks</span>Text 1 menilai subsidi efektif; Text 2 menegaskan <strong>&quot;Subsidies merely distort market prices without cutting emissions.&quot;</strong></div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan &amp; Jebakan</span>Waspadai opsi yang menukar posisi: mengklaim Penulis 1 setuju pada ide Penulis 2.</div></div><div class="drawer-item"><div class="drawer-item-title">Prediksi Respons Penulis Text 2 (Likely Response)</div><div class="drawer-field"><span class="drawer-field-label">Pola / Fokus Soal</span>Tebak reaksi Penulis 2 terhadap kutipan spesifik Text 1 berdasarkan prinsip argumen utamanya.</div><div class="drawer-field"><span class="drawer-field-label">Sinyal &amp; Contoh di Teks</span>Menanggapi klaim efisiensi Text 1, Penulis 2 berargumen <strong>&quot;Such gains are unsustainable without labor protections.&quot;</strong></div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan &amp; Jebakan</span>Hindari respons ekstrem (menolak mentah-mentah) jika nada Text 2 sebenarnya hati-hati dan bersyarat.</div></div></div></details><details class="drawer-group"><summary>Sinyal Kesimpulan Gabungan Lintas Teks</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Menggabungkan fakta dari kedua wacana untuk menarik kesimpulan baru yang logis dan akurat.</div><div class="drawer-item"><div class="drawer-item-title">Kesimpulan Gabungan Lintas Teks (Cross-Text Inference)</div><div class="drawer-field"><span class="drawer-field-label">Pola / Fokus Soal</span>Gabungkan fakta spesifik dari Text 1 dengan kondisi umum di Text 2 untuk menemukan kesimpulan baru yang sah.</div><div class="drawer-field"><span class="drawer-field-label">Sinyal &amp; Contoh di Teks</span>Text 1: <strong>&quot;Species X nests only in mangroves.&quot;</strong> Text 2: <strong>&quot;Mangroves declined 40%.&quot;</strong> Simpulan: habitat Species X menyusut.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan &amp; Jebakan</span>Kesimpulan wajib memakai potongan info dari kedua teks. Jika cukup pakai satu teks saja, opsi itu salah.</div></div><div class="drawer-item"><div class="drawer-item-title">Arah Kebijakan yang Sama (Shared Implication)</div><div class="drawer-field"><span class="drawer-field-label">Pola / Fokus Soal</span>Walau beda sudut pandang, kedua teks secara tidak langsung mengarah pada rekomendasi tindakan serupa.</div><div class="drawer-field"><span class="drawer-field-label">Sinyal &amp; Contoh di Teks</span>Text 1 dan Text 2 sama-sama menyiratkan perlunya <strong>&quot;stricter regulatory frameworks&quot;</strong> untuk teknologi rekayasa genetika.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan &amp; Jebakan</span>Tolak opsi yang memakai kata mutlak seperti <em>always</em>, <em>only</em>, atau <em>prove</em> karena melampaui bukti teks.</div></div></div></details><details class="drawer-group"><summary>Perbandingan Metode, Nada (Tone), dan Cakupan (Scope)</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Membedakan cara penulis membuktikan argumen, sikap emosionalnya, serta luas bahasan tiap teks.</div><div class="drawer-item"><div class="drawer-item-title">Beda Cara Pembuktian (Data Lapangan vs. Teori)</div><div class="drawer-field"><span class="drawer-field-label">Pola / Fokus Soal</span>Cek apakah teks bertumpu pada angka hasil eksperimen lapangan atau analisis konsep dan sejarah.</div><div class="drawer-field"><span class="drawer-field-label">Sinyal &amp; Contoh di Teks</span>Text 1 memakai <strong>&quot;randomized controlled trials (n=500)&quot;</strong>, sedangkan Text 2 menganalisis <strong>&quot;philosophical frameworks of ethics.&quot;</strong></div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan &amp; Jebakan</span>Jangan anggap teks berbasis teori itu &#x27;tidak ilmiah&#x27; atau &#x27;bias&#x27;; keduanya hanya memakai jenis bukti yang berbeda.</div></div><div class="drawer-item"><div class="drawer-item-title">Beda Nada Sikap Penulis (Netral vs. Kritis)</div><div class="drawer-field"><span class="drawer-field-label">Pola / Fokus Soal</span>Perhatikan pilihan kata penilaian penulis untuk membedakan laporan netral dengan kritik tajam.</div><div class="drawer-field"><span class="drawer-field-label">Sinyal &amp; Contoh di Teks</span>Text 1 netral (<strong>&quot;Data indicate a shift&quot;</strong>); Text 2 kritis (<strong>&quot;This reckless policy ignores communities.&quot;</strong>).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan &amp; Jebakan</span>Pengecoh sering melabeli kritik akademis sebagai <em>hostile</em> (bermusuhan) atau <em>cynical</em> yang terlalu emosional.</div></div><div class="drawer-item"><div class="drawer-item-title">Beda Cakupan Bahasan (Makro vs. Mikro)</div><div class="drawer-field"><span class="drawer-field-label">Pola / Fokus Soal</span>Identifikasi skala bahasan: tren global jangka panjang versus dampak lokal pada kelompok tertentu.</div><div class="drawer-field"><span class="drawer-field-label">Sinyal &amp; Contoh di Teks</span>Text 1 memotret <strong>&quot;worldwide supply chain trends&quot;</strong>, sementara Text 2 menyoroti <strong>&quot;smallholder farmers in Java.&quot;</strong></div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan &amp; Jebakan</span>Fokus lokal di Text 2 tidak otomatis berarti Text 2 membantah tren global yang dibahas Text 1.</div></div></div></details></div></details>
-<div class="card"><h2>Yang Sering Bikin Terkecoh</h2><ul><li>Tukar Klaim (Cross-Text Attribution): Menukar fakta atau argumen—data milik Text 1 seolah-olah diucapkan penulis Text 2, atau sebaliknya.</li><li>Kontradiksi Total (False Dichotomy): Menganggap kedua penulis bertentangan 100%, padahal mereka sepakat pada masalah dasarnya.</li></ul></div>
-<div class="card"><h2>Wacana Utama</h2><div class="passage-hint">Geser di dalam kotak untuk membaca. Di Variasi &amp; Soal juga tersedia tombol buka wacana.</div><div class="passage-box"><p><strong>Text 1</strong></p><p>Rapid urbanization has severely intensified the urban heat island effect, prompting architects to integrate living vegetation directly into high-rise structures. Known as vertical forests, these residential buildings feature reinforced cantilevered balconies planted with thousands of trees and native shrubs. Proponents argue that vertical forests capture atmospheric carbon dioxide, filter fine particulate matter, and reduce indoor cooling energy costs by up to 30 percent during peak summer months. In a 2023 longitudinal field study of three high-rise towers in Milan, environmental engineers recorded a localized ambient temperature drop of 2.5 degrees Celsius immediately surrounding the foliage-covered facades compared to adjacent concrete structures. Furthermore, acoustic sensors confirmed that dense exterior greenery dampens street-level traffic noise by nearly 15 decibels. Consequently, urban planners increasingly view vertical forests not merely as luxury aesthetic landmarks, but as essential, scalable infrastructure for climate resilience in densely populated metropolises where ground-level park space is scarce.</p><p><strong>Text 2</strong></p><p>While integrating greenery into dense cityscapes is undeniably vital for mitigating urban heat, celebrating vertical forests as a scalable climate solution overlooks substantial ecological and socioeconomic trade-offs. A lifecycle carbon audit conducted by sustainability researchers across twelve global green-building projects revealed that supporting mature trees dozens of stories above ground requires heavily reinforced steel and concrete slabs. Manufacturing this extra structural material generates embodied carbon emissions that can take over four decades of tree growth to offset. Additionally, elevated plantings demand automated high-pressure irrigation pumps, specialized arborist maintenance, and synthetic fertilizers, driving up operational costs and restricting residency to affluent buyers. Rather than investing millions into exclusive botanical skyscrapers, municipal governments would achieve far broader cooling and air-quality benefits by expanding ground-level street canopies and converting underutilized asphalt lots into accessible neighborhood parks, which require minimal structural reinforcement and serve entire urban communities equitably.</p></div></div>
-<div class="card"><h2>Variasi Soal</h2><div class="legacy-note">Draf pra-revisi: tab variasi diratakan ke 1 deret progresif.</div><div class="var-nav"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button><button type="button" class="var-pill" data-target="var-5">V5</button></div></div><div class="var-panel active" id="var-1"><h3>V1. Relationship Between Text 1 and Text 2</h3><details class="passage-drawer"><summary>&#128214; Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam kotak untuk membaca teks lengkap.</div><p><strong>Text 1</strong></p><p>Rapid urbanization has severely intensified the urban heat island effect, prompting architects to integrate living vegetation directly into high-rise structures. Known as vertical forests, these residential buildings feature reinforced cantilevered balconies planted with thousands of trees and native shrubs. Proponents argue that vertical forests capture atmospheric carbon dioxide, filter fine particulate matter, and reduce indoor cooling energy costs by up to 30 percent during peak summer months. In a 2023 longitudinal field study of three high-rise towers in Milan, environmental engineers recorded a localized ambient temperature drop of 2.5 degrees Celsius immediately surrounding the foliage-covered facades compared to adjacent concrete structures. Furthermore, acoustic sensors confirmed that dense exterior greenery dampens street-level traffic noise by nearly 15 decibels. Consequently, urban planners increasingly view vertical forests not merely as luxury aesthetic landmarks, but as essential, scalable infrastructure for climate resilience in densely populated metropolises where ground-level park space is scarce.</p><p><strong>Text 2</strong></p><p>While integrating greenery into dense cityscapes is undeniably vital for mitigating urban heat, celebrating vertical forests as a scalable climate solution overlooks substantial ecological and socioeconomic trade-offs. A lifecycle carbon audit conducted by sustainability researchers across twelve global green-building projects revealed that supporting mature trees dozens of stories above ground requires heavily reinforced steel and concrete slabs. Manufacturing this extra structural material generates embodied carbon emissions that can take over four decades of tree growth to offset. Additionally, elevated plantings demand automated high-pressure irrigation pumps, specialized arborist maintenance, and synthetic fertilizers, driving up operational costs and restricting residency to affluent buyers. Rather than investing millions into exclusive botanical skyscrapers, municipal governments would achieve far broader cooling and air-quality benefits by expanding ground-level street canopies and converting underutilized asphalt lots into accessible neighborhood parks, which require minimal structural reinforcement and serve entire urban communities equitably.</p></div></details><p>How does Text 2 primarily relate to the argument presented in Text 1 regarding vertical forests?</p><button type="button" class="btn-toggle" data-reveal="rev-var-1"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><p><strong>Langkah Berpikir:</strong></p><ul><li><strong>Cek kesimpulan Text 1:</strong> Lihat kalimat terakhirnya: <em>&quot;urban planners increasingly view vertical forests... as essential, scalable infrastructure for climate resilience.&quot;</em> Intinya, Text 1 optimis hutan vertikal bisa jadi solusi massal perubahan iklim.</li><li><strong>Lompat ke pembuka Text 2:</strong> Perhatikan pivot kontrasnya: <em>&quot;While integrating greenery... is undeniably vital... celebrating vertical forests as a scalable climate solution overlooks substantial ecological and socioeconomic trade-offs.&quot;</em> Di bagian akhir, Text 2 juga menyarankan taman permukaan tanah (<em>ground-level street canopies</em>).</li></ul><p><strong>Cara Menemukan Opsi Benar:</strong></p><p>Cari parafrasa yang menangkap dua aksi Text 2 sekaligus: mengkritisi kelayakan solusi Text 1 dan menawarkan alternatif. Contohnya: <em>challenges the scalability of vertical forests by highlighting hidden costs and proposing an alternative</em>.</p><p><strong>Jebakan yang Harus Dihindari:</strong></p><ul><li><strong>Terlalu Ekstrem:</strong> Menyebut Text 2 membantah total data penurunan suhu $2,5^{\circ}\text{C}$ di Text 1 (<em>completely refutes the empirical measurements</em>).</li><li><strong>Salah Arah:</strong> Menyebut Text 2 memberi studi kasus yang mendukung kesimpulan Text 1 (<em>provides additional supporting evidence</em>).</li></ul><div class="card-soft"><p>Fokus pada peran Text 2 terhadap kesimpulan utama Text 1—apakah mendukung, memberi catatan kritis, atau menawarkan solusi tandingan.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Points of Agreement and Disagreement Between Both Authors</h3><details class="passage-drawer"><summary>&#128214; Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam kotak untuk membaca teks lengkap.</div><p><strong>Text 1</strong></p><p>Rapid urbanization has severely intensified the urban heat island effect, prompting architects to integrate living vegetation directly into high-rise structures. Known as vertical forests, these residential buildings feature reinforced cantilevered balconies planted with thousands of trees and native shrubs. Proponents argue that vertical forests capture atmospheric carbon dioxide, filter fine particulate matter, and reduce indoor cooling energy costs by up to 30 percent during peak summer months. In a 2023 longitudinal field study of three high-rise towers in Milan, environmental engineers recorded a localized ambient temperature drop of 2.5 degrees Celsius immediately surrounding the foliage-covered facades compared to adjacent concrete structures. Furthermore, acoustic sensors confirmed that dense exterior greenery dampens street-level traffic noise by nearly 15 decibels. Consequently, urban planners increasingly view vertical forests not merely as luxury aesthetic landmarks, but as essential, scalable infrastructure for climate resilience in densely populated metropolises where ground-level park space is scarce.</p><p><strong>Text 2</strong></p><p>While integrating greenery into dense cityscapes is undeniably vital for mitigating urban heat, celebrating vertical forests as a scalable climate solution overlooks substantial ecological and socioeconomic trade-offs. A lifecycle carbon audit conducted by sustainability researchers across twelve global green-building projects revealed that supporting mature trees dozens of stories above ground requires heavily reinforced steel and concrete slabs. Manufacturing this extra structural material generates embodied carbon emissions that can take over four decades of tree growth to offset. Additionally, elevated plantings demand automated high-pressure irrigation pumps, specialized arborist maintenance, and synthetic fertilizers, driving up operational costs and restricting residency to affluent buyers. Rather than investing millions into exclusive botanical skyscrapers, municipal governments would achieve far broader cooling and air-quality benefits by expanding ground-level street canopies and converting underutilized asphalt lots into accessible neighborhood parks, which require minimal structural reinforcement and serve entire urban communities equitably.</p></div></details><p>On which point do the authors of Text 1 and Text 2 most clearly agree, and where do they diverge?</p><button type="button" class="btn-toggle" data-reveal="rev-var-2"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><p><strong>Langkah Berpikir:</strong></p><ul><li><strong>Cari Titik Sepakat (Agreement):</strong> Kunci jawaban ada di anak kalimat <em>While...</em> pada awal Text 2: <em>&quot;integrating greenery into dense cityscapes is undeniably vital for mitigating urban heat.&quot;</em> Pernyataan ini langsung nyambung dengan ide awal Text 1 tentang memakai vegetasi untuk meredam <em>urban heat island effect</em>.</li><li><strong>Cari Titik Beda (Disagreement):</strong> Text 1 menganggap hutan vertikal adalah infrastruktur iklim yang layak diperluas (<em>scalable</em>), sedangkan Text 2 menilainya boros emisi konstruksi, mahal dirawat, dan cuma bisa dinikmati warga kaya (<em>affluent buyers</em>).</li></ul><p><strong>Cara Menemukan Opsi Benar:</strong></p><p>Untuk <em>Agreement</em>, pilih opsi yang merangkum kesamaan premis tadi: <em>incorporating vegetation into urban areas helps combat rising city temperatures</em>. Untuk <em>Disagreement</em>, pilih opsi yang menyoroti perbedaan kelayakan ekonomi dan efisiensi lingkungan.</p><p><strong>Jebakan yang Harus Dihindari:</strong></p><ul><li><strong>Tidak Ada di Teks:</strong> Mengklaim kedua penulis setuju pemerintah harus memberi subsidi apartemen hijau.</li><li><strong>Cuma Ada di Satu Teks:</strong> Menganggap mereka sepakat soal penghematan biaya listrik 30% (angka ini hanya muncul di Text 1).</li></ul><div class="card-soft"><p>Petakan sikap kedua penulis pada satu topik yang sama: apakah keduanya setuju, keduanya menolak, atau satu pro dan satu kontra.</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. How the Author of Text 2 Would Most Likely Respond to a Specific Claim in Text 1</h3><details class="passage-drawer"><summary>&#128214; Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam kotak untuk membaca teks lengkap.</div><p><strong>Text 1</strong></p><p>Rapid urbanization has severely intensified the urban heat island effect, prompting architects to integrate living vegetation directly into high-rise structures. Known as vertical forests, these residential buildings feature reinforced cantilevered balconies planted with thousands of trees and native shrubs. Proponents argue that vertical forests capture atmospheric carbon dioxide, filter fine particulate matter, and reduce indoor cooling energy costs by up to 30 percent during peak summer months. In a 2023 longitudinal field study of three high-rise towers in Milan, environmental engineers recorded a localized ambient temperature drop of 2.5 degrees Celsius immediately surrounding the foliage-covered facades compared to adjacent concrete structures. Furthermore, acoustic sensors confirmed that dense exterior greenery dampens street-level traffic noise by nearly 15 decibels. Consequently, urban planners increasingly view vertical forests not merely as luxury aesthetic landmarks, but as essential, scalable infrastructure for climate resilience in densely populated metropolises where ground-level park space is scarce.</p><p><strong>Text 2</strong></p><p>While integrating greenery into dense cityscapes is undeniably vital for mitigating urban heat, celebrating vertical forests as a scalable climate solution overlooks substantial ecological and socioeconomic trade-offs. A lifecycle carbon audit conducted by sustainability researchers across twelve global green-building projects revealed that supporting mature trees dozens of stories above ground requires heavily reinforced steel and concrete slabs. Manufacturing this extra structural material generates embodied carbon emissions that can take over four decades of tree growth to offset. Additionally, elevated plantings demand automated high-pressure irrigation pumps, specialized arborist maintenance, and synthetic fertilizers, driving up operational costs and restricting residency to affluent buyers. Rather than investing millions into exclusive botanical skyscrapers, municipal governments would achieve far broader cooling and air-quality benefits by expanding ground-level street canopies and converting underutilized asphalt lots into accessible neighborhood parks, which require minimal structural reinforcement and serve entire urban communities equitably.</p></div></details><p>How would the author of Text 2 most likely respond to Text 1&#x27;s claim that vertical forests capture atmospheric carbon dioxide?</p><button type="button" class="btn-toggle" data-reveal="rev-var-3"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><p><strong>Langkah Berpikir:</strong></p><ul><li><strong>Kunci kutipan di Text 1:</strong> Soal menanyakan klaim <em>capture atmospheric carbon dioxide</em> di kalimat ketiga Text 1.</li><li><strong>Cari fakta pembanding di Text 2:</strong> Pindai kata <em>carbon</em> di Text 2. Kita menemukan fakta: <em>&quot;reinforced steel and concrete slabs... generates embodied carbon emissions that can take over four decades of tree growth to offset.&quot;</em></li></ul><p><strong>Cara Menemukan Opsi Benar:</strong></p><p>Penulis Text 2 tidak menyangkal bahwa pohon menyerap karbon, tetapi ia menghitung <strong>neraca karbon bersihnya</strong>. Opsi benar akan memparafrasakan hal ini: <em>while the trees absorb carbon, the building&#x27;s structural materials produce massive upfront emissions that delay net climate benefits</em>.</p><p><strong>Jebakan yang Harus Dihindari:</strong></p><ul><li><strong>Memelintir Fakta:</strong> Menyebut pohon di gedung tinggi tidak bisa berfotosintesis atau menyerap karbon sama sekali.</li><li><strong>Melenceng dari Topik:</strong> Menjawab pakai argumen polusi suara (<em>noise pollution</em>), padahal soal mengunci isu karbon.</li></ul><div class="card-soft"><p>Bayangkan kedua penulis berdebat: kunci satu klaim spesifik dari Text 1, lalu balas memakai bukti langsung dari Text 2.</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Synthesizing Shared Conclusions from Both Texts</h3><details class="passage-drawer"><summary>&#128214; Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam kotak untuk membaca teks lengkap.</div><p><strong>Text 1</strong></p><p>Rapid urbanization has severely intensified the urban heat island effect, prompting architects to integrate living vegetation directly into high-rise structures. Known as vertical forests, these residential buildings feature reinforced cantilevered balconies planted with thousands of trees and native shrubs. Proponents argue that vertical forests capture atmospheric carbon dioxide, filter fine particulate matter, and reduce indoor cooling energy costs by up to 30 percent during peak summer months. In a 2023 longitudinal field study of three high-rise towers in Milan, environmental engineers recorded a localized ambient temperature drop of 2.5 degrees Celsius immediately surrounding the foliage-covered facades compared to adjacent concrete structures. Furthermore, acoustic sensors confirmed that dense exterior greenery dampens street-level traffic noise by nearly 15 decibels. Consequently, urban planners increasingly view vertical forests not merely as luxury aesthetic landmarks, but as essential, scalable infrastructure for climate resilience in densely populated metropolises where ground-level park space is scarce.</p><p><strong>Text 2</strong></p><p>While integrating greenery into dense cityscapes is undeniably vital for mitigating urban heat, celebrating vertical forests as a scalable climate solution overlooks substantial ecological and socioeconomic trade-offs. A lifecycle carbon audit conducted by sustainability researchers across twelve global green-building projects revealed that supporting mature trees dozens of stories above ground requires heavily reinforced steel and concrete slabs. Manufacturing this extra structural material generates embodied carbon emissions that can take over four decades of tree growth to offset. Additionally, elevated plantings demand automated high-pressure irrigation pumps, specialized arborist maintenance, and synthetic fertilizers, driving up operational costs and restricting residency to affluent buyers. Rather than investing millions into exclusive botanical skyscrapers, municipal governments would achieve far broader cooling and air-quality benefits by expanding ground-level street canopies and converting underutilized asphalt lots into accessible neighborhood parks, which require minimal structural reinforcement and serve entire urban communities equitably.</p></div></details><p>Which conclusion is most strongly supported by the combined information in Text 1 and Text 2?</p><button type="button" class="btn-toggle" data-reveal="rev-var-4"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><p><strong>Langkah Berpikir:</strong></p><ul><li><strong>Ambil inti Text 1:</strong> Vegetasi di gedung memang efektif menurunkan suhu sekitar ($2,5^{\circ}\text{C}$) serta meredam polusi udara dan kebisingan.</li><li><strong>Gabungkan dengan inti Text 2:</strong> Namun, membangun hutan di gedung bertingkat butuh beton/baja ekstra dan biaya perawatan tinggi, sehingga taman kota biasa jauh lebih masuk akal.</li></ul><p><strong>Cara Menemukan Opsi Benar:</strong></p><p>Jembatani kedua fakta itu dalam satu kalimat utuh tanpa menyalahi salah satu teks: <em>although urban vegetation effectively improves local microclimates, the structural and financial demands of high-rise installations limit their practicality compared to ground-level greening</em>.</p><p><strong>Jebakan yang Harus Dihindari:</strong></p><ul><li><strong>Hanya Pakai Satu Teks:</strong> Memilih pernyataan yang benar menurut Text 1 saja (misalnya <em>noise drops by 15 decibels</em>), tanpa menyambungkannya dengan Text 2.</li><li><strong>Kesimpulan Berlebihan:</strong> Menyimpulkan bahwa pembangunan semua gedung pencakar langit modern harus dilarang total.</li></ul><div class="card-soft"><p>Buat kesimpulan baru yang menggabungkan bukti Text 1 dan Text 2 secara seimbang tanpa melanggar fakta di salah satu teks.</p></div></div></div><div class="var-panel" id="var-5"><h3>V5. Comparing Methodologies, Tone, or Scope Between Text 1 and Text 2</h3><details class="passage-drawer"><summary>&#128214; Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam kotak untuk membaca teks lengkap.</div><p><strong>Text 1</strong></p><p>Rapid urbanization has severely intensified the urban heat island effect, prompting architects to integrate living vegetation directly into high-rise structures. Known as vertical forests, these residential buildings feature reinforced cantilevered balconies planted with thousands of trees and native shrubs. Proponents argue that vertical forests capture atmospheric carbon dioxide, filter fine particulate matter, and reduce indoor cooling energy costs by up to 30 percent during peak summer months. In a 2023 longitudinal field study of three high-rise towers in Milan, environmental engineers recorded a localized ambient temperature drop of 2.5 degrees Celsius immediately surrounding the foliage-covered facades compared to adjacent concrete structures. Furthermore, acoustic sensors confirmed that dense exterior greenery dampens street-level traffic noise by nearly 15 decibels. Consequently, urban planners increasingly view vertical forests not merely as luxury aesthetic landmarks, but as essential, scalable infrastructure for climate resilience in densely populated metropolises where ground-level park space is scarce.</p><p><strong>Text 2</strong></p><p>While integrating greenery into dense cityscapes is undeniably vital for mitigating urban heat, celebrating vertical forests as a scalable climate solution overlooks substantial ecological and socioeconomic trade-offs. A lifecycle carbon audit conducted by sustainability researchers across twelve global green-building projects revealed that supporting mature trees dozens of stories above ground requires heavily reinforced steel and concrete slabs. Manufacturing this extra structural material generates embodied carbon emissions that can take over four decades of tree growth to offset. Additionally, elevated plantings demand automated high-pressure irrigation pumps, specialized arborist maintenance, and synthetic fertilizers, driving up operational costs and restricting residency to affluent buyers. Rather than investing millions into exclusive botanical skyscrapers, municipal governments would achieve far broader cooling and air-quality benefits by expanding ground-level street canopies and converting underutilized asphalt lots into accessible neighborhood parks, which require minimal structural reinforcement and serve entire urban communities equitably.</p></div></details><p>How do Text 1 and Text 2 differ in terms of their analytical scope and evidentiary approach?</p><button type="button" class="btn-toggle" data-reveal="rev-var-5"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-5"><p><strong>Langkah Berpikir:</strong></p><ul><li><strong>Bedah cara kerja Text 1:</strong> Lihat frasa <em>longitudinal field study of three high-rise towers in Milan</em> dan <em>acoustic sensors</em>. Cakupannya sempit pada performa operasional gedung lokal (suhu mikro dan kebisingan), dengan nada optimis (<em>optimistic/advocating</em>).</li><li><strong>Bedah cara kerja Text 2:</strong> Lihat frasa <em>lifecycle carbon audit... across twelve global green-building projects</em> dan <em>socioeconomic trade-offs</em>. Cakupannya jauh lebih luas—menghitung emisi konstruksi jangka panjang, biaya operasional, hingga keadilan akses warga—dengan nada kritis-evaluatif (<em>skeptical/analytical</em>).</li></ul><p><strong>Cara Menemukan Opsi Benar:</strong></p><p>Pilih opsi yang mengontraskan dua pendekatan tersebut secara tepat, misalnya: <em>localized operational measurements</em> (Text 1) melawan <em>broader lifecycle and socioeconomic evaluation</em> (Text 2).</p><p><strong>Jebakan yang Harus Dihindari:</strong></p><ul><li><strong>Salah Tebak Nada (Tone):</strong> Menyebut nada Text 2 marah atau sarkastik (<em>hostile/sarcastic</em>), padahal bahasanya tetap objektif dan berbasis data.</li><li><strong>Tukar Cakupan:</strong> Mengklaim Text 1 membahas proyek global sementara Text 2 cuma studi kasus satu kota.</li></ul><div class="card-soft"><p>Fokus pada <em>cara</em> penulis membuktikan argumennya, seberapa luas ruang lingkup datanya, dan bagaimana sikap emosional penulis.</p></div></div></div></div>
-<h3>Uji Pemahaman (3 Soal)</h3><div class="card"><h3>Soal 1<span class="soal-meta-badge">PG 5 Opsi</span></h3><details class="passage-drawer"><summary>&#128214; Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam kotak untuk membaca teks lengkap.</div><p><strong>Text 1</strong></p><p>Rapid urbanization has severely intensified the urban heat island effect, prompting architects to integrate living vegetation directly into high-rise structures. Known as vertical forests, these residential buildings feature reinforced cantilevered balconies planted with thousands of trees and native shrubs. Proponents argue that vertical forests capture atmospheric carbon dioxide, filter fine particulate matter, and reduce indoor cooling energy costs by up to 30 percent during peak summer months. In a 2023 longitudinal field study of three high-rise towers in Milan, environmental engineers recorded a localized ambient temperature drop of 2.5 degrees Celsius immediately surrounding the foliage-covered facades compared to adjacent concrete structures. Furthermore, acoustic sensors confirmed that dense exterior greenery dampens street-level traffic noise by nearly 15 decibels. Consequently, urban planners increasingly view vertical forests not merely as luxury aesthetic landmarks, but as essential, scalable infrastructure for climate resilience in densely populated metropolises where ground-level park space is scarce.</p><p><strong>Text 2</strong></p><p>While integrating greenery into dense cityscapes is undeniably vital for mitigating urban heat, celebrating vertical forests as a scalable climate solution overlooks substantial ecological and socioeconomic trade-offs. A lifecycle carbon audit conducted by sustainability researchers across twelve global green-building projects revealed that supporting mature trees dozens of stories above ground requires heavily reinforced steel and concrete slabs. Manufacturing this extra structural material generates embodied carbon emissions that can take over four decades of tree growth to offset. Additionally, elevated plantings demand automated high-pressure irrigation pumps, specialized arborist maintenance, and synthetic fertilizers, driving up operational costs and restricting residency to affluent buyers. Rather than investing millions into exclusive botanical skyscrapers, municipal governments would achieve far broader cooling and air-quality benefits by expanding ground-level street canopies and converting underutilized asphalt lots into accessible neighborhood parks, which require minimal structural reinforcement and serve entire urban communities equitably.</p></div></details><p>Based on Text 2, how would its author most likely respond to the assertion in Text 1 that vertical forests serve as &quot;essential, scalable infrastructure for climate resilience&quot;?</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">By arguing that vertical forests completely fail to reduce ambient temperatures or filter urban air pollutants.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">By contending that high embodied carbon emissions and prohibitive maintenance costs prevent them from being a practical, large-scale solution.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">By suggesting that environmental engineers in Milan falsified acoustic and thermal sensor readings to attract wealthy investors.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">By agreeing that vertical forests are the only viable greening method in densely populated cities lacking ground-level park space.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">By claiming that automated irrigation pumps and synthetic fertilizers eliminate the need for specialized arborist maintenance.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: B</strong></p><ul><li><strong>Kenapa B benar:</strong> Di kalimat pembuka Text 2, penulis langsung mengkritik klaim <em>scalable climate solution</em> dengan menyoroti <em>substantial ecological and socioeconomic trade-offs</em>—yakni emisi karbon beton/baja yang butuh lebih dari 40 tahun untuk impas serta biaya perawatan mahal.</li><li><strong>Kenapa opsi lain salah:</strong></li><li><strong>A salah:</strong> Text 2 tidak pernah menyangkal kemampuan tanaman menurunkan suhu lokal.</li><li><strong>C salah:</strong> Tidak ada tuduhan pemalsuan data riset Milan di dalam teks.</li><li><strong>D salah:</strong> Bertentangan dengan usulan Text 2 yang justru memilih taman permukaan tanah (<em>ground-level street canopies</em>).</li><li><strong>E salah:</strong> Membalik fakta teks; pompa irigasi, pupuk sintetis, dan perawatan ahli justru sama-sama dibutuhkan dan membengkakkan biaya.</li></ul></div></div><div class="card"><h3>Soal 2<span class="soal-meta-badge">Benar / Salah</span></h3><details class="passage-drawer"><summary>&#128214; Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam kotak untuk membaca teks lengkap.</div><p><strong>Text 1</strong></p><p>Rapid urbanization has severely intensified the urban heat island effect, prompting architects to integrate living vegetation directly into high-rise structures. Known as vertical forests, these residential buildings feature reinforced cantilevered balconies planted with thousands of trees and native shrubs. Proponents argue that vertical forests capture atmospheric carbon dioxide, filter fine particulate matter, and reduce indoor cooling energy costs by up to 30 percent during peak summer months. In a 2023 longitudinal field study of three high-rise towers in Milan, environmental engineers recorded a localized ambient temperature drop of 2.5 degrees Celsius immediately surrounding the foliage-covered facades compared to adjacent concrete structures. Furthermore, acoustic sensors confirmed that dense exterior greenery dampens street-level traffic noise by nearly 15 decibels. Consequently, urban planners increasingly view vertical forests not merely as luxury aesthetic landmarks, but as essential, scalable infrastructure for climate resilience in densely populated metropolises where ground-level park space is scarce.</p><p><strong>Text 2</strong></p><p>While integrating greenery into dense cityscapes is undeniably vital for mitigating urban heat, celebrating vertical forests as a scalable climate solution overlooks substantial ecological and socioeconomic trade-offs. A lifecycle carbon audit conducted by sustainability researchers across twelve global green-building projects revealed that supporting mature trees dozens of stories above ground requires heavily reinforced steel and concrete slabs. Manufacturing this extra structural material generates embodied carbon emissions that can take over four decades of tree growth to offset. Additionally, elevated plantings demand automated high-pressure irrigation pumps, specialized arborist maintenance, and synthetic fertilizers, driving up operational costs and restricting residency to affluent buyers. Rather than investing millions into exclusive botanical skyscrapers, municipal governments would achieve far broader cooling and air-quality benefits by expanding ground-level street canopies and converting underutilized asphalt lots into accessible neighborhood parks, which require minimal structural reinforcement and serve entire urban communities equitably.</p></div></details><p>Evaluate the following synthesized statements based on both Text 1 and Text 2. Determine whether each statement is <strong>TRUE</strong> or <strong>FALSE</strong> according to the combined passages.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>No.</th><th>Synthesized Statement</th></tr><tr><td>1</td><td>Both authors acknowledge that incorporating vegetation into urban environments is beneficial for mitigating city heat.</td></tr><tr><td>2</td><td>Both texts conclude that high-rise residential towers are more cost-effective than converting asphalt lots into street-level parks.</td></tr><tr><td>3</td><td>While exterior greenery can improve immediate building microclimates, structural reinforcement requirements complicate the overall carbon benefit of vertical forests.</td></tr></table></div><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">TRUE - TRUE - FALSE</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">TRUE - FALSE - TRUE</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">FALSE - TRUE - TRUE</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">TRUE - FALSE - FALSE</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">FALSE - FALSE - TRUE</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: B</strong></p><ul><li><strong>Pernyataan 1 (TRUE):</strong> Text 1 membuktikan penurunan suhu lokal $2,5^{\circ}\text{C}$, dan kalimat pertama Text 2 mengakui bahwa menanam vegetasi di kota sangat penting untuk meredam panas (<em>undeniably vital for mitigating urban heat</em>).</li><li><strong>Pernyataan 2 (FALSE):</strong> Perbandingan dengan lahan aspal (<em>asphalt lots</em>) hanya muncul di Text 2, dan kesimpulannya justru kebalikannya: taman jalanan jauh lebih hemat dan merata dibanding apartemen bertingkat.</li><li><strong>Pernyataan 3 (TRUE):</strong> Sintesis yang pas antara manfaat pendinginan lokal di Text 1 dan beban emisi karbon dari struktur baja/beton di Text 2.</li></ul></div></div><div class="card"><h3>Soal 3<span class="soal-meta-badge">PG 5 Opsi</span></h3><details class="passage-drawer"><summary>&#128214; Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam kotak untuk membaca teks lengkap.</div><p><strong>Text 1</strong></p><p>Rapid urbanization has severely intensified the urban heat island effect, prompting architects to integrate living vegetation directly into high-rise structures. Known as vertical forests, these residential buildings feature reinforced cantilevered balconies planted with thousands of trees and native shrubs. Proponents argue that vertical forests capture atmospheric carbon dioxide, filter fine particulate matter, and reduce indoor cooling energy costs by up to 30 percent during peak summer months. In a 2023 longitudinal field study of three high-rise towers in Milan, environmental engineers recorded a localized ambient temperature drop of 2.5 degrees Celsius immediately surrounding the foliage-covered facades compared to adjacent concrete structures. Furthermore, acoustic sensors confirmed that dense exterior greenery dampens street-level traffic noise by nearly 15 decibels. Consequently, urban planners increasingly view vertical forests not merely as luxury aesthetic landmarks, but as essential, scalable infrastructure for climate resilience in densely populated metropolises where ground-level park space is scarce.</p><p><strong>Text 2</strong></p><p>While integrating greenery into dense cityscapes is undeniably vital for mitigating urban heat, celebrating vertical forests as a scalable climate solution overlooks substantial ecological and socioeconomic trade-offs. A lifecycle carbon audit conducted by sustainability researchers across twelve global green-building projects revealed that supporting mature trees dozens of stories above ground requires heavily reinforced steel and concrete slabs. Manufacturing this extra structural material generates embodied carbon emissions that can take over four decades of tree growth to offset. Additionally, elevated plantings demand automated high-pressure irrigation pumps, specialized arborist maintenance, and synthetic fertilizers, driving up operational costs and restricting residency to affluent buyers. Rather than investing millions into exclusive botanical skyscrapers, municipal governments would achieve far broader cooling and air-quality benefits by expanding ground-level street canopies and converting underutilized asphalt lots into accessible neighborhood parks, which require minimal structural reinforcement and serve entire urban communities equitably.</p></div></details><p>Which statement best contrasts the analytical scope and evidentiary approach of Text 1 with those of Text 2?</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Text 1 relies on theoretical economic projections, whereas Text 2 presents localized sensor measurements from a single European city.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Text 1 evaluates long-term construction emissions across global projects, whereas Text 2 focuses exclusively on residential housing affordability.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Text 1 examines localized operational benefits using field sensor data, whereas Text 2 adopts a broader lifecycle and socioeconomic evaluation across multiple projects.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Text 1 adopts a deeply skeptical tone toward urban architecture, whereas Text 2 enthusiastically endorses luxury botanical skyscrapers.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Text 1 investigates groundwater depletion caused by urban trees, whereas Text 2 measures street-level noise reduction in decibels.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: C</strong></p><ul><li><strong>Kenapa C benar:</strong> Text 1 memakai studi lapangan di Milan dengan sensor suhu dan akustik untuk mengukur manfaat operasional di sekitar gedung. Sebaliknya, Text 2 memakai audit karbon siklus hidup (<em>lifecycle carbon audit</em>) pada 12 proyek global plus analisis biaya dan keadilan akses warga.</li><li><strong>Kenapa opsi lain salah:</strong></li><li><strong>A &amp; D salah:</strong> Keduanya menukar karakteristik Text 1 dan Text 2 secara terbalik.</li><li><strong>B salah:</strong> Menyempitkan fokus Text 2 seolah-olah hanya membahas harga rumah.</li><li><strong>E salah:</strong> Isu penyusutan air tanah (<em>groundwater depletion</em>) tidak ada di teks, dan data kebisingan desibel milik Text 1 justru dipindahkan ke Text 2.</li></ul></div></div>
+      <header class="mod-header"><div class="mod-meta"><span class="mod-code">LBE-03-04</span><span class="mod-meta-sep">&middot;</span><span>EN/ID</span></div><h1>Comparing Two Related Texts (Paired Passages)</h1><div class="mod-sub">Bab 3: Inference, Tone, &amp; Multi-Text</div></header>
+<section class="mod-section" id="pemantik"><span class="mod-kicker">Pemantik</span><h2 class="mod-sec-title">Pemantik Cepat</h2><p>Text 1 memuji vertical forest karena menurunkan suhu lokal $2,5^{\circ}\text{C}$, sedangkan Text 2 mengkritik emisi karbon konstruksinya. Apakah penulis Text 2 menolak seluruh manfaat penghijauan kota?</p><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item" ><div class="opsi-text">Ya, Text 2 menolak penghijauan karena mahal</div></div><div class="opsi-item benar" ><div class="opsi-text">Tidak, Text 2 tetap setuju urgensi penghijauan kota</div></div><p>Jangan terkecoh menganggap dua teks yang berdebat pasti bertolak belakang 100%. Kalimat pertama Text 2 justru mengakui bahwa menanam vegetasi di kota tetap sangat penting (undeniably vital)—mereka hanya beda pendapat soal caranya.</p></div></section>
+<section class="mod-section" id="konsep-inti"><span class="mod-kicker">Konsep Inti</span><h2 class="mod-sec-title">Ringkasan Konsep</h2><ul><li><strong>Target Soal:</strong> Menguji kemampuanmu membandingkan dua wacana bertopik sama—mulai dari titik temu, perbedaan sikap, hingga kesimpulan gabungan.</li><li><strong>Taktik Baca 30 Detik:</strong></li></ul><ol><li>Tangkap gagasan utama dan sikap penulis Text 1 (biasanya pro, optimis, atau memaparkan fenomena).</li><li>Langsung baca kalimat pertama dan terakhir Text 2 untuk menangkap kata transisi kunci (<em>While..., However..., Rather than...</em>).</li><li>Petakan irisannya: <strong>Sepakat</strong> di bagian mana (masalah/tujuan) vs. <strong>Beda</strong> di bagian mana (solusi/metode/dampak).</li></ol><ul><li><strong>Aturan Emas:</strong> Untuk soal kesimpulan gabungan, jawaban benar wajib didukung bukti dari <strong>kedua teks sekaligus</strong>, bukan cuma satu teks.</li></ul></section>
+<section class="mod-section" id="laci-referensi"><span class="mod-kicker">Laci Referensi</span><details class="drawer-card"><summary>Peta Pola Hubungan &amp; Analisis Paired Passages LBE</summary><div class="drawer-body"><div class="drawer-meta">4 kelompok &middot; 12 entri — buka bila perlu. Panduan praktis membaca hubungan antar-teks, mencari titik temu, menebak respons penulis, dan menarik kesimpulan gabungan.</div><div class="drawer-legend">Format butir: Pola / Fokus Soal &middot; Contoh (Sinyal &amp; Contoh di Teks) &middot; Jebakan (Cara Bedakan &amp; Jebakan)</div><details class="drawer-group"><summary>Pola Hubungan Text 1 dan Text 2</summary><div class="drawer-group-body"><div class="drawer-group-desc">Mengenali cara Text 2 merespons gagasan utama pada Text 1—apakah mendukung, membantah, atau memberi catatan.</div><div class="drawer-item"><div class="drawer-item-title">Bantahan atau Kontra-Argumen (Refutation)</div><div class="drawer-field">Text 2 menolak klaim utama Text 1 dengan membawa bukti tandingan atau menunjukkan kelemahan logikanya.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Text 1 memuji mobil listrik; Text 2 langsung membantah: <strong>&quot;However, battery mining severely damages ecosystems.&quot;</strong></div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jangan pilih opsi &#x27;memperluas topik&#x27; kalau tujuan utama Text 2 jelas mematahkan kesimpulan Text 1.</div></div><div class="drawer-item"><div class="drawer-item-title">Studi Kasus Spesifik (Exemplification)</div><div class="drawer-field">Text 1 membahas konsep atau teori umum, lalu Text 2 mengujinya lewat contoh nyata di lapangan.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Text 1 menjelaskan efek panas perkotaan; Text 2 memaparkan <strong>&quot;A 2023 study in Tokyo measured...&quot;</strong></div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Bedakan dengan bantahan: studi kasus di sini berfungsi memperjelas atau menguji teori Text 1, bukan menolaknya.</div></div><div class="drawer-item"><div class="drawer-item-title">Catatan Tambahan &amp; Batasan (Qualification)</div><div class="drawer-field">Text 2 setuju pada poin dasar Text 1, tetapi menambahkan syarat, batasan, atau efek samping yang terlewat.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Text 1 memuji akurasi AI medis; Text 2 menimpali: <strong>&quot;While accurate, AI still requires human oversight.&quot;</strong></div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Opsi pengecoh sering melabeli hubungan ini sebagai penolakan total, padahal Text 2 mengakui manfaat awalnya.</div></div><div class="drawer-item"><div class="drawer-item-title">Masalah dan Solusi (Problem-Solution)</div><div class="drawer-field">Text 1 memaparkan krisis atau hambatan teknis, sedangkan Text 2 menawarkan cara penyelesaiannya.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Text 1 menguraikan krisis sampah plastik laut; Text 2 mengusulkan <strong>&quot;Enzymatic recycling offers a scalable remedy.&quot;</strong></div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Pastikan Text 2 benar-benar menawarkan solusi konkret, bukan sekadar menambah daftar dampak buruk.</div></div></div></details><details class="drawer-group"><summary>Titik Temu, Kontras, dan Prediksi Respons Penulis</summary><div class="drawer-group-body"><div class="drawer-group-desc">Memetakan di mana kedua penulis sepakat, di mana mereka berseberangan, dan bagaimana reaksi mereka jika berdialog.</div><div class="drawer-item"><div class="drawer-item-title">Kesepakatan Masalah Dasar (Shared Ground)</div><div class="drawer-field">Kedua penulis mengakui fenomena atau urgensi masalah yang sama, meski beda pendapat soal jalan keluarnya.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Keduanya sepakat <strong>&quot;Global temperatures have risen steadily&quot;</strong> sebelum berdebat soal efektivitas pajak karbon.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jebakan klasik: opsi pengecoh hanya disebut di satu teks saja, bukan disetujui kedua penulis.</div></div><div class="drawer-item"><div class="drawer-item-title">Titik Konflik Inti (Point of Disagreement)</div><div class="drawer-field">Kedua teks bertentangan langsung soal penyebab utama, efektivitas solusi, atau prioritas tindakan.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Text 1 menilai subsidi efektif; Text 2 menegaskan <strong>&quot;Subsidies merely distort market prices without cutting emissions.&quot;</strong></div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Waspadai opsi yang menukar posisi: mengklaim Penulis 1 setuju pada ide Penulis 2.</div></div><div class="drawer-item"><div class="drawer-item-title">Prediksi Respons Penulis Text 2 (Likely Response)</div><div class="drawer-field">Tebak reaksi Penulis 2 terhadap kutipan spesifik Text 1 berdasarkan prinsip argumen utamanya.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Menanggapi klaim efisiensi Text 1, Penulis 2 berargumen <strong>&quot;Such gains are unsustainable without labor protections.&quot;</strong></div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Hindari respons ekstrem (menolak mentah-mentah) jika nada Text 2 sebenarnya hati-hati dan bersyarat.</div></div></div></details><details class="drawer-group"><summary>Sinyal Kesimpulan Gabungan Lintas Teks</summary><div class="drawer-group-body"><div class="drawer-group-desc">Menggabungkan fakta dari kedua wacana untuk menarik kesimpulan baru yang logis dan akurat.</div><div class="drawer-item"><div class="drawer-item-title">Kesimpulan Gabungan Lintas Teks (Cross-Text Inference)</div><div class="drawer-field">Gabungkan fakta spesifik dari Text 1 dengan kondisi umum di Text 2 untuk menemukan kesimpulan baru yang sah.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Text 1: <strong>&quot;Species X nests only in mangroves.&quot;</strong> Text 2: <strong>&quot;Mangroves declined 40%.&quot;</strong> Simpulan: habitat Species X menyusut.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Kesimpulan wajib memakai potongan info dari kedua teks. Jika cukup pakai satu teks saja, opsi itu salah.</div></div><div class="drawer-item"><div class="drawer-item-title">Arah Kebijakan yang Sama (Shared Implication)</div><div class="drawer-field">Walau beda sudut pandang, kedua teks secara tidak langsung mengarah pada rekomendasi tindakan serupa.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Text 1 dan Text 2 sama-sama menyiratkan perlunya <strong>&quot;stricter regulatory frameworks&quot;</strong> untuk teknologi rekayasa genetika.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Tolak opsi yang memakai kata mutlak seperti <em>always</em>, <em>only</em>, atau <em>prove</em> karena melampaui bukti teks.</div></div></div></details><details class="drawer-group"><summary>Perbandingan Metode, Nada (Tone), dan Cakupan (Scope)</summary><div class="drawer-group-body"><div class="drawer-group-desc">Membedakan cara penulis membuktikan argumen, sikap emosionalnya, serta luas bahasan tiap teks.</div><div class="drawer-item"><div class="drawer-item-title">Beda Cara Pembuktian (Data Lapangan vs. Teori)</div><div class="drawer-field">Cek apakah teks bertumpu pada angka hasil eksperimen lapangan atau analisis konsep dan sejarah.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Text 1 memakai <strong>&quot;randomized controlled trials (n=500)&quot;</strong>, sedangkan Text 2 menganalisis <strong>&quot;philosophical frameworks of ethics.&quot;</strong></div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jangan anggap teks berbasis teori itu &#x27;tidak ilmiah&#x27; atau &#x27;bias&#x27;; keduanya hanya memakai jenis bukti yang berbeda.</div></div><div class="drawer-item"><div class="drawer-item-title">Beda Nada Sikap Penulis (Netral vs. Kritis)</div><div class="drawer-field">Perhatikan pilihan kata penilaian penulis untuk membedakan laporan netral dengan kritik tajam.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Text 1 netral (<strong>&quot;Data indicate a shift&quot;</strong>); Text 2 kritis (<strong>&quot;This reckless policy ignores communities.&quot;</strong>).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Pengecoh sering melabeli kritik akademis sebagai <em>hostile</em> (bermusuhan) atau <em>cynical</em> yang terlalu emosional.</div></div><div class="drawer-item"><div class="drawer-item-title">Beda Cakupan Bahasan (Makro vs. Mikro)</div><div class="drawer-field">Identifikasi skala bahasan: tren global jangka panjang versus dampak lokal pada kelompok tertentu.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Text 1 memotret <strong>&quot;worldwide supply chain trends&quot;</strong>, sementara Text 2 menyoroti <strong>&quot;smallholder farmers in Java.&quot;</strong></div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Fokus lokal di Text 2 tidak otomatis berarti Text 2 membantah tren global yang dibahas Text 1.</div></div></div></details></div></details></section>
+<section class="mod-section"><span class="mod-kicker">Catatan Jebakan</span><h2 class="mod-sec-title">Yang Sering Bikin Terkecoh</h2><ul class="trap-list"><li>Tukar Klaim (Cross-Text Attribution): Menukar fakta atau argumen—data milik Text 1 seolah-olah diucapkan penulis Text 2, atau sebaliknya.</li><li>Kontradiksi Total (False Dichotomy): Menganggap kedua penulis bertentangan 100%, padahal mereka sepakat pada masalah dasarnya.</li></ul></section>
+<section class="mod-section"><span class="mod-kicker">Wacana</span><h2 class="mod-sec-title">Wacana Utama</h2><div class="passage-hint">Geser di dalam area ini untuk membaca. Di Variasi &amp; Soal juga tersedia tombol buka wacana.</div><div class="passage-standalone"><p><strong>Text 1</strong></p><p>Rapid urbanization has severely intensified the urban heat island effect, prompting architects to integrate living vegetation directly into high-rise structures. Known as vertical forests, these residential buildings feature reinforced cantilevered balconies planted with thousands of trees and native shrubs. Proponents argue that vertical forests capture atmospheric carbon dioxide, filter fine particulate matter, and reduce indoor cooling energy costs by up to 30 percent during peak summer months. In a 2023 longitudinal field study of three high-rise towers in Milan, environmental engineers recorded a localized ambient temperature drop of 2.5 degrees Celsius immediately surrounding the foliage-covered facades compared to adjacent concrete structures. Furthermore, acoustic sensors confirmed that dense exterior greenery dampens street-level traffic noise by nearly 15 decibels. Consequently, urban planners increasingly view vertical forests not merely as luxury aesthetic landmarks, but as essential, scalable infrastructure for climate resilience in densely populated metropolises where ground-level park space is scarce.</p><p><strong>Text 2</strong></p><p>While integrating greenery into dense cityscapes is undeniably vital for mitigating urban heat, celebrating vertical forests as a scalable climate solution overlooks substantial ecological and socioeconomic trade-offs. A lifecycle carbon audit conducted by sustainability researchers across twelve global green-building projects revealed that supporting mature trees dozens of stories above ground requires heavily reinforced steel and concrete slabs. Manufacturing this extra structural material generates embodied carbon emissions that can take over four decades of tree growth to offset. Additionally, elevated plantings demand automated high-pressure irrigation pumps, specialized arborist maintenance, and synthetic fertilizers, driving up operational costs and restricting residency to affluent buyers. Rather than investing millions into exclusive botanical skyscrapers, municipal governments would achieve far broader cooling and air-quality benefits by expanding ground-level street canopies and converting underutilized asphalt lots into accessible neighborhood parks, which require minimal structural reinforcement and serve entire urban communities equitably.</p></div></section>
+<section class="mod-section" id="variasi"><div class="mod-section-head"><div><span class="mod-kicker">Variasi</span><h2 class="mod-sec-title">Variasi Soal</h2></div><span class="mod-count">5 variasi</span></div><div class="var-nav"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button><button type="button" class="var-pill" data-target="var-5">V5</button></div></div><div class="var-panel active" id="var-1"><h3>V1. Relationship Between Text 1 and Text 2</h3><details class="passage-drawer"><summary>Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam area ini untuk membaca teks lengkap.</div><p><strong>Text 1</strong></p><p>Rapid urbanization has severely intensified the urban heat island effect, prompting architects to integrate living vegetation directly into high-rise structures. Known as vertical forests, these residential buildings feature reinforced cantilevered balconies planted with thousands of trees and native shrubs. Proponents argue that vertical forests capture atmospheric carbon dioxide, filter fine particulate matter, and reduce indoor cooling energy costs by up to 30 percent during peak summer months. In a 2023 longitudinal field study of three high-rise towers in Milan, environmental engineers recorded a localized ambient temperature drop of 2.5 degrees Celsius immediately surrounding the foliage-covered facades compared to adjacent concrete structures. Furthermore, acoustic sensors confirmed that dense exterior greenery dampens street-level traffic noise by nearly 15 decibels. Consequently, urban planners increasingly view vertical forests not merely as luxury aesthetic landmarks, but as essential, scalable infrastructure for climate resilience in densely populated metropolises where ground-level park space is scarce.</p><p><strong>Text 2</strong></p><p>While integrating greenery into dense cityscapes is undeniably vital for mitigating urban heat, celebrating vertical forests as a scalable climate solution overlooks substantial ecological and socioeconomic trade-offs. A lifecycle carbon audit conducted by sustainability researchers across twelve global green-building projects revealed that supporting mature trees dozens of stories above ground requires heavily reinforced steel and concrete slabs. Manufacturing this extra structural material generates embodied carbon emissions that can take over four decades of tree growth to offset. Additionally, elevated plantings demand automated high-pressure irrigation pumps, specialized arborist maintenance, and synthetic fertilizers, driving up operational costs and restricting residency to affluent buyers. Rather than investing millions into exclusive botanical skyscrapers, municipal governments would achieve far broader cooling and air-quality benefits by expanding ground-level street canopies and converting underutilized asphalt lots into accessible neighborhood parks, which require minimal structural reinforcement and serve entire urban communities equitably.</p></div></details><p>How does Text 2 primarily relate to the argument presented in Text 1 regarding vertical forests?</p><button type="button" class="btn-toggle" data-reveal="rev-var-1"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><p><strong>Langkah Berpikir:</strong></p><ul><li><strong>Cek kesimpulan Text 1:</strong> Lihat kalimat terakhirnya: <em>&quot;urban planners increasingly view vertical forests... as essential, scalable infrastructure for climate resilience.&quot;</em> Intinya, Text 1 optimis hutan vertikal bisa jadi solusi massal perubahan iklim.</li><li><strong>Lompat ke pembuka Text 2:</strong> Perhatikan pivot kontrasnya: <em>&quot;While integrating greenery... is undeniably vital... celebrating vertical forests as a scalable climate solution overlooks substantial ecological and socioeconomic trade-offs.&quot;</em> Di bagian akhir, Text 2 juga menyarankan taman permukaan tanah (<em>ground-level street canopies</em>).</li></ul><p><strong>Cara Menemukan Opsi Benar:</strong></p><p>Cari parafrasa yang menangkap dua aksi Text 2 sekaligus: mengkritisi kelayakan solusi Text 1 dan menawarkan alternatif. Contohnya: <em>challenges the scalability of vertical forests by highlighting hidden costs and proposing an alternative</em>.</p><p><strong>Jebakan yang Harus Dihindari:</strong></p><ul><li><strong>Terlalu Ekstrem:</strong> Menyebut Text 2 membantah total data penurunan suhu $2,5^{\circ}\text{C}$ di Text 1 (<em>completely refutes the empirical measurements</em>).</li><li><strong>Salah Arah:</strong> Menyebut Text 2 memberi studi kasus yang mendukung kesimpulan Text 1 (<em>provides additional supporting evidence</em>).</li></ul><div class="kunci-note"><p>Fokus pada peran Text 2 terhadap kesimpulan utama Text 1—apakah mendukung, memberi catatan kritis, atau menawarkan solusi tandingan.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Points of Agreement and Disagreement Between Both Authors</h3><details class="passage-drawer"><summary>Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam area ini untuk membaca teks lengkap.</div><p><strong>Text 1</strong></p><p>Rapid urbanization has severely intensified the urban heat island effect, prompting architects to integrate living vegetation directly into high-rise structures. Known as vertical forests, these residential buildings feature reinforced cantilevered balconies planted with thousands of trees and native shrubs. Proponents argue that vertical forests capture atmospheric carbon dioxide, filter fine particulate matter, and reduce indoor cooling energy costs by up to 30 percent during peak summer months. In a 2023 longitudinal field study of three high-rise towers in Milan, environmental engineers recorded a localized ambient temperature drop of 2.5 degrees Celsius immediately surrounding the foliage-covered facades compared to adjacent concrete structures. Furthermore, acoustic sensors confirmed that dense exterior greenery dampens street-level traffic noise by nearly 15 decibels. Consequently, urban planners increasingly view vertical forests not merely as luxury aesthetic landmarks, but as essential, scalable infrastructure for climate resilience in densely populated metropolises where ground-level park space is scarce.</p><p><strong>Text 2</strong></p><p>While integrating greenery into dense cityscapes is undeniably vital for mitigating urban heat, celebrating vertical forests as a scalable climate solution overlooks substantial ecological and socioeconomic trade-offs. A lifecycle carbon audit conducted by sustainability researchers across twelve global green-building projects revealed that supporting mature trees dozens of stories above ground requires heavily reinforced steel and concrete slabs. Manufacturing this extra structural material generates embodied carbon emissions that can take over four decades of tree growth to offset. Additionally, elevated plantings demand automated high-pressure irrigation pumps, specialized arborist maintenance, and synthetic fertilizers, driving up operational costs and restricting residency to affluent buyers. Rather than investing millions into exclusive botanical skyscrapers, municipal governments would achieve far broader cooling and air-quality benefits by expanding ground-level street canopies and converting underutilized asphalt lots into accessible neighborhood parks, which require minimal structural reinforcement and serve entire urban communities equitably.</p></div></details><p>On which point do the authors of Text 1 and Text 2 most clearly agree, and where do they diverge?</p><button type="button" class="btn-toggle" data-reveal="rev-var-2"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><p><strong>Langkah Berpikir:</strong></p><ul><li><strong>Cari Titik Sepakat (Agreement):</strong> Kunci jawaban ada di anak kalimat <em>While...</em> pada awal Text 2: <em>&quot;integrating greenery into dense cityscapes is undeniably vital for mitigating urban heat.&quot;</em> Pernyataan ini langsung nyambung dengan ide awal Text 1 tentang memakai vegetasi untuk meredam <em>urban heat island effect</em>.</li><li><strong>Cari Titik Beda (Disagreement):</strong> Text 1 menganggap hutan vertikal adalah infrastruktur iklim yang layak diperluas (<em>scalable</em>), sedangkan Text 2 menilainya boros emisi konstruksi, mahal dirawat, dan cuma bisa dinikmati warga kaya (<em>affluent buyers</em>).</li></ul><p><strong>Cara Menemukan Opsi Benar:</strong></p><p>Untuk <em>Agreement</em>, pilih opsi yang merangkum kesamaan premis tadi: <em>incorporating vegetation into urban areas helps combat rising city temperatures</em>. Untuk <em>Disagreement</em>, pilih opsi yang menyoroti perbedaan kelayakan ekonomi dan efisiensi lingkungan.</p><p><strong>Jebakan yang Harus Dihindari:</strong></p><ul><li><strong>Tidak Ada di Teks:</strong> Mengklaim kedua penulis setuju pemerintah harus memberi subsidi apartemen hijau.</li><li><strong>Cuma Ada di Satu Teks:</strong> Menganggap mereka sepakat soal penghematan biaya listrik 30% (angka ini hanya muncul di Text 1).</li></ul><div class="kunci-note"><p>Petakan sikap kedua penulis pada satu topik yang sama: apakah keduanya setuju, keduanya menolak, atau satu pro dan satu kontra.</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. How the Author of Text 2 Would Most Likely Respond to a Specific Claim in Text 1</h3><details class="passage-drawer"><summary>Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam area ini untuk membaca teks lengkap.</div><p><strong>Text 1</strong></p><p>Rapid urbanization has severely intensified the urban heat island effect, prompting architects to integrate living vegetation directly into high-rise structures. Known as vertical forests, these residential buildings feature reinforced cantilevered balconies planted with thousands of trees and native shrubs. Proponents argue that vertical forests capture atmospheric carbon dioxide, filter fine particulate matter, and reduce indoor cooling energy costs by up to 30 percent during peak summer months. In a 2023 longitudinal field study of three high-rise towers in Milan, environmental engineers recorded a localized ambient temperature drop of 2.5 degrees Celsius immediately surrounding the foliage-covered facades compared to adjacent concrete structures. Furthermore, acoustic sensors confirmed that dense exterior greenery dampens street-level traffic noise by nearly 15 decibels. Consequently, urban planners increasingly view vertical forests not merely as luxury aesthetic landmarks, but as essential, scalable infrastructure for climate resilience in densely populated metropolises where ground-level park space is scarce.</p><p><strong>Text 2</strong></p><p>While integrating greenery into dense cityscapes is undeniably vital for mitigating urban heat, celebrating vertical forests as a scalable climate solution overlooks substantial ecological and socioeconomic trade-offs. A lifecycle carbon audit conducted by sustainability researchers across twelve global green-building projects revealed that supporting mature trees dozens of stories above ground requires heavily reinforced steel and concrete slabs. Manufacturing this extra structural material generates embodied carbon emissions that can take over four decades of tree growth to offset. Additionally, elevated plantings demand automated high-pressure irrigation pumps, specialized arborist maintenance, and synthetic fertilizers, driving up operational costs and restricting residency to affluent buyers. Rather than investing millions into exclusive botanical skyscrapers, municipal governments would achieve far broader cooling and air-quality benefits by expanding ground-level street canopies and converting underutilized asphalt lots into accessible neighborhood parks, which require minimal structural reinforcement and serve entire urban communities equitably.</p></div></details><p>How would the author of Text 2 most likely respond to Text 1&#x27;s claim that vertical forests capture atmospheric carbon dioxide?</p><button type="button" class="btn-toggle" data-reveal="rev-var-3"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><p><strong>Langkah Berpikir:</strong></p><ul><li><strong>Kunci kutipan di Text 1:</strong> Soal menanyakan klaim <em>capture atmospheric carbon dioxide</em> di kalimat ketiga Text 1.</li><li><strong>Cari fakta pembanding di Text 2:</strong> Pindai kata <em>carbon</em> di Text 2. Kita menemukan fakta: <em>&quot;reinforced steel and concrete slabs... generates embodied carbon emissions that can take over four decades of tree growth to offset.&quot;</em></li></ul><p><strong>Cara Menemukan Opsi Benar:</strong></p><p>Penulis Text 2 tidak menyangkal bahwa pohon menyerap karbon, tetapi ia menghitung <strong>neraca karbon bersihnya</strong>. Opsi benar akan memparafrasakan hal ini: <em>while the trees absorb carbon, the building&#x27;s structural materials produce massive upfront emissions that delay net climate benefits</em>.</p><p><strong>Jebakan yang Harus Dihindari:</strong></p><ul><li><strong>Memelintir Fakta:</strong> Menyebut pohon di gedung tinggi tidak bisa berfotosintesis atau menyerap karbon sama sekali.</li><li><strong>Melenceng dari Topik:</strong> Menjawab pakai argumen polusi suara (<em>noise pollution</em>), padahal soal mengunci isu karbon.</li></ul><div class="kunci-note"><p>Bayangkan kedua penulis berdebat: kunci satu klaim spesifik dari Text 1, lalu balas memakai bukti langsung dari Text 2.</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Synthesizing Shared Conclusions from Both Texts</h3><details class="passage-drawer"><summary>Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam area ini untuk membaca teks lengkap.</div><p><strong>Text 1</strong></p><p>Rapid urbanization has severely intensified the urban heat island effect, prompting architects to integrate living vegetation directly into high-rise structures. Known as vertical forests, these residential buildings feature reinforced cantilevered balconies planted with thousands of trees and native shrubs. Proponents argue that vertical forests capture atmospheric carbon dioxide, filter fine particulate matter, and reduce indoor cooling energy costs by up to 30 percent during peak summer months. In a 2023 longitudinal field study of three high-rise towers in Milan, environmental engineers recorded a localized ambient temperature drop of 2.5 degrees Celsius immediately surrounding the foliage-covered facades compared to adjacent concrete structures. Furthermore, acoustic sensors confirmed that dense exterior greenery dampens street-level traffic noise by nearly 15 decibels. Consequently, urban planners increasingly view vertical forests not merely as luxury aesthetic landmarks, but as essential, scalable infrastructure for climate resilience in densely populated metropolises where ground-level park space is scarce.</p><p><strong>Text 2</strong></p><p>While integrating greenery into dense cityscapes is undeniably vital for mitigating urban heat, celebrating vertical forests as a scalable climate solution overlooks substantial ecological and socioeconomic trade-offs. A lifecycle carbon audit conducted by sustainability researchers across twelve global green-building projects revealed that supporting mature trees dozens of stories above ground requires heavily reinforced steel and concrete slabs. Manufacturing this extra structural material generates embodied carbon emissions that can take over four decades of tree growth to offset. Additionally, elevated plantings demand automated high-pressure irrigation pumps, specialized arborist maintenance, and synthetic fertilizers, driving up operational costs and restricting residency to affluent buyers. Rather than investing millions into exclusive botanical skyscrapers, municipal governments would achieve far broader cooling and air-quality benefits by expanding ground-level street canopies and converting underutilized asphalt lots into accessible neighborhood parks, which require minimal structural reinforcement and serve entire urban communities equitably.</p></div></details><p>Which conclusion is most strongly supported by the combined information in Text 1 and Text 2?</p><button type="button" class="btn-toggle" data-reveal="rev-var-4"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><p><strong>Langkah Berpikir:</strong></p><ul><li><strong>Ambil inti Text 1:</strong> Vegetasi di gedung memang efektif menurunkan suhu sekitar ($2,5^{\circ}\text{C}$) serta meredam polusi udara dan kebisingan.</li><li><strong>Gabungkan dengan inti Text 2:</strong> Namun, membangun hutan di gedung bertingkat butuh beton/baja ekstra dan biaya perawatan tinggi, sehingga taman kota biasa jauh lebih masuk akal.</li></ul><p><strong>Cara Menemukan Opsi Benar:</strong></p><p>Jembatani kedua fakta itu dalam satu kalimat utuh tanpa menyalahi salah satu teks: <em>although urban vegetation effectively improves local microclimates, the structural and financial demands of high-rise installations limit their practicality compared to ground-level greening</em>.</p><p><strong>Jebakan yang Harus Dihindari:</strong></p><ul><li><strong>Hanya Pakai Satu Teks:</strong> Memilih pernyataan yang benar menurut Text 1 saja (misalnya <em>noise drops by 15 decibels</em>), tanpa menyambungkannya dengan Text 2.</li><li><strong>Kesimpulan Berlebihan:</strong> Menyimpulkan bahwa pembangunan semua gedung pencakar langit modern harus dilarang total.</li></ul><div class="kunci-note"><p>Buat kesimpulan baru yang menggabungkan bukti Text 1 dan Text 2 secara seimbang tanpa melanggar fakta di salah satu teks.</p></div></div></div><div class="var-panel" id="var-5"><h3>V5. Comparing Methodologies, Tone, or Scope Between Text 1 and Text 2</h3><details class="passage-drawer"><summary>Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam area ini untuk membaca teks lengkap.</div><p><strong>Text 1</strong></p><p>Rapid urbanization has severely intensified the urban heat island effect, prompting architects to integrate living vegetation directly into high-rise structures. Known as vertical forests, these residential buildings feature reinforced cantilevered balconies planted with thousands of trees and native shrubs. Proponents argue that vertical forests capture atmospheric carbon dioxide, filter fine particulate matter, and reduce indoor cooling energy costs by up to 30 percent during peak summer months. In a 2023 longitudinal field study of three high-rise towers in Milan, environmental engineers recorded a localized ambient temperature drop of 2.5 degrees Celsius immediately surrounding the foliage-covered facades compared to adjacent concrete structures. Furthermore, acoustic sensors confirmed that dense exterior greenery dampens street-level traffic noise by nearly 15 decibels. Consequently, urban planners increasingly view vertical forests not merely as luxury aesthetic landmarks, but as essential, scalable infrastructure for climate resilience in densely populated metropolises where ground-level park space is scarce.</p><p><strong>Text 2</strong></p><p>While integrating greenery into dense cityscapes is undeniably vital for mitigating urban heat, celebrating vertical forests as a scalable climate solution overlooks substantial ecological and socioeconomic trade-offs. A lifecycle carbon audit conducted by sustainability researchers across twelve global green-building projects revealed that supporting mature trees dozens of stories above ground requires heavily reinforced steel and concrete slabs. Manufacturing this extra structural material generates embodied carbon emissions that can take over four decades of tree growth to offset. Additionally, elevated plantings demand automated high-pressure irrigation pumps, specialized arborist maintenance, and synthetic fertilizers, driving up operational costs and restricting residency to affluent buyers. Rather than investing millions into exclusive botanical skyscrapers, municipal governments would achieve far broader cooling and air-quality benefits by expanding ground-level street canopies and converting underutilized asphalt lots into accessible neighborhood parks, which require minimal structural reinforcement and serve entire urban communities equitably.</p></div></details><p>How do Text 1 and Text 2 differ in terms of their analytical scope and evidentiary approach?</p><button type="button" class="btn-toggle" data-reveal="rev-var-5"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-5"><p><strong>Langkah Berpikir:</strong></p><ul><li><strong>Bedah cara kerja Text 1:</strong> Lihat frasa <em>longitudinal field study of three high-rise towers in Milan</em> dan <em>acoustic sensors</em>. Cakupannya sempit pada performa operasional gedung lokal (suhu mikro dan kebisingan), dengan nada optimis (<em>optimistic/advocating</em>).</li><li><strong>Bedah cara kerja Text 2:</strong> Lihat frasa <em>lifecycle carbon audit... across twelve global green-building projects</em> dan <em>socioeconomic trade-offs</em>. Cakupannya jauh lebih luas—menghitung emisi konstruksi jangka panjang, biaya operasional, hingga keadilan akses warga—dengan nada kritis-evaluatif (<em>skeptical/analytical</em>).</li></ul><p><strong>Cara Menemukan Opsi Benar:</strong></p><p>Pilih opsi yang mengontraskan dua pendekatan tersebut secara tepat, misalnya: <em>localized operational measurements</em> (Text 1) melawan <em>broader lifecycle and socioeconomic evaluation</em> (Text 2).</p><p><strong>Jebakan yang Harus Dihindari:</strong></p><ul><li><strong>Salah Tebak Nada (Tone):</strong> Menyebut nada Text 2 marah atau sarkastik (<em>hostile/sarcastic</em>), padahal bahasanya tetap objektif dan berbasis data.</li><li><strong>Tukar Cakupan:</strong> Mengklaim Text 1 membahas proyek global sementara Text 2 cuma studi kasus satu kota.</li></ul><div class="kunci-note"><p>Fokus pada <em>cara</em> penulis membuktikan argumennya, seberapa luas ruang lingkup datanya, dan bagaimana sikap emosional penulis.</p></div></div></div></section>
+<section class="mod-section" id="uji-pemahaman"><div class="mod-section-head"><div><span class="mod-kicker">Latihan</span><h2 class="mod-sec-title">Uji Pemahaman</h2></div><span class="mod-count">3 soal</span></div><div class="soal-list"><article class="soal-item"><div class="soal-head"><h3>Soal 1</h3><span class="soal-meta-text">PG 5 Opsi</span></div><details class="passage-drawer"><summary>Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam area ini untuk membaca teks lengkap.</div><p><strong>Text 1</strong></p><p>Rapid urbanization has severely intensified the urban heat island effect, prompting architects to integrate living vegetation directly into high-rise structures. Known as vertical forests, these residential buildings feature reinforced cantilevered balconies planted with thousands of trees and native shrubs. Proponents argue that vertical forests capture atmospheric carbon dioxide, filter fine particulate matter, and reduce indoor cooling energy costs by up to 30 percent during peak summer months. In a 2023 longitudinal field study of three high-rise towers in Milan, environmental engineers recorded a localized ambient temperature drop of 2.5 degrees Celsius immediately surrounding the foliage-covered facades compared to adjacent concrete structures. Furthermore, acoustic sensors confirmed that dense exterior greenery dampens street-level traffic noise by nearly 15 decibels. Consequently, urban planners increasingly view vertical forests not merely as luxury aesthetic landmarks, but as essential, scalable infrastructure for climate resilience in densely populated metropolises where ground-level park space is scarce.</p><p><strong>Text 2</strong></p><p>While integrating greenery into dense cityscapes is undeniably vital for mitigating urban heat, celebrating vertical forests as a scalable climate solution overlooks substantial ecological and socioeconomic trade-offs. A lifecycle carbon audit conducted by sustainability researchers across twelve global green-building projects revealed that supporting mature trees dozens of stories above ground requires heavily reinforced steel and concrete slabs. Manufacturing this extra structural material generates embodied carbon emissions that can take over four decades of tree growth to offset. Additionally, elevated plantings demand automated high-pressure irrigation pumps, specialized arborist maintenance, and synthetic fertilizers, driving up operational costs and restricting residency to affluent buyers. Rather than investing millions into exclusive botanical skyscrapers, municipal governments would achieve far broader cooling and air-quality benefits by expanding ground-level street canopies and converting underutilized asphalt lots into accessible neighborhood parks, which require minimal structural reinforcement and serve entire urban communities equitably.</p></div></details><p>Based on Text 2, how would its author most likely respond to the assertion in Text 1 that vertical forests serve as &quot;essential, scalable infrastructure for climate resilience&quot;?</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">By arguing that vertical forests completely fail to reduce ambient temperatures or filter urban air pollutants.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">By contending that high embodied carbon emissions and prohibitive maintenance costs prevent them from being a practical, large-scale solution.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">By suggesting that environmental engineers in Milan falsified acoustic and thermal sensor readings to attract wealthy investors.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">By agreeing that vertical forests are the only viable greening method in densely populated cities lacking ground-level park space.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">By claiming that automated irrigation pumps and synthetic fertilizers eliminate the need for specialized arborist maintenance.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: B</strong></p><ul><li><strong>Kenapa B benar:</strong> Di kalimat pembuka Text 2, penulis langsung mengkritik klaim <em>scalable climate solution</em> dengan menyoroti <em>substantial ecological and socioeconomic trade-offs</em>—yakni emisi karbon beton/baja yang butuh lebih dari 40 tahun untuk impas serta biaya perawatan mahal.</li><li><strong>Kenapa opsi lain salah:</strong></li><li><strong>A salah:</strong> Text 2 tidak pernah menyangkal kemampuan tanaman menurunkan suhu lokal.</li><li><strong>C salah:</strong> Tidak ada tuduhan pemalsuan data riset Milan di dalam teks.</li><li><strong>D salah:</strong> Bertentangan dengan usulan Text 2 yang justru memilih taman permukaan tanah (<em>ground-level street canopies</em>).</li><li><strong>E salah:</strong> Membalik fakta teks; pompa irigasi, pupuk sintetis, dan perawatan ahli justru sama-sama dibutuhkan dan membengkakkan biaya.</li></ul></div></article><article class="soal-item"><div class="soal-head"><h3>Soal 2</h3><span class="soal-meta-text">Benar / Salah</span></div><details class="passage-drawer"><summary>Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam area ini untuk membaca teks lengkap.</div><p><strong>Text 1</strong></p><p>Rapid urbanization has severely intensified the urban heat island effect, prompting architects to integrate living vegetation directly into high-rise structures. Known as vertical forests, these residential buildings feature reinforced cantilevered balconies planted with thousands of trees and native shrubs. Proponents argue that vertical forests capture atmospheric carbon dioxide, filter fine particulate matter, and reduce indoor cooling energy costs by up to 30 percent during peak summer months. In a 2023 longitudinal field study of three high-rise towers in Milan, environmental engineers recorded a localized ambient temperature drop of 2.5 degrees Celsius immediately surrounding the foliage-covered facades compared to adjacent concrete structures. Furthermore, acoustic sensors confirmed that dense exterior greenery dampens street-level traffic noise by nearly 15 decibels. Consequently, urban planners increasingly view vertical forests not merely as luxury aesthetic landmarks, but as essential, scalable infrastructure for climate resilience in densely populated metropolises where ground-level park space is scarce.</p><p><strong>Text 2</strong></p><p>While integrating greenery into dense cityscapes is undeniably vital for mitigating urban heat, celebrating vertical forests as a scalable climate solution overlooks substantial ecological and socioeconomic trade-offs. A lifecycle carbon audit conducted by sustainability researchers across twelve global green-building projects revealed that supporting mature trees dozens of stories above ground requires heavily reinforced steel and concrete slabs. Manufacturing this extra structural material generates embodied carbon emissions that can take over four decades of tree growth to offset. Additionally, elevated plantings demand automated high-pressure irrigation pumps, specialized arborist maintenance, and synthetic fertilizers, driving up operational costs and restricting residency to affluent buyers. Rather than investing millions into exclusive botanical skyscrapers, municipal governments would achieve far broader cooling and air-quality benefits by expanding ground-level street canopies and converting underutilized asphalt lots into accessible neighborhood parks, which require minimal structural reinforcement and serve entire urban communities equitably.</p></div></details><p>Evaluate the following synthesized statements based on both Text 1 and Text 2. Determine whether each statement is <strong>TRUE</strong> or <strong>FALSE</strong> according to the combined passages.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>No.</th><th>Synthesized Statement</th></tr><tr><td>1</td><td>Both authors acknowledge that incorporating vegetation into urban environments is beneficial for mitigating city heat.</td></tr><tr><td>2</td><td>Both texts conclude that high-rise residential towers are more cost-effective than converting asphalt lots into street-level parks.</td></tr><tr><td>3</td><td>While exterior greenery can improve immediate building microclimates, structural reinforcement requirements complicate the overall carbon benefit of vertical forests.</td></tr></table></div><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">TRUE - TRUE - FALSE</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">TRUE - FALSE - TRUE</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">FALSE - TRUE - TRUE</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">TRUE - FALSE - FALSE</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">FALSE - FALSE - TRUE</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: B</strong></p><ul><li><strong>Pernyataan 1 (TRUE):</strong> Text 1 membuktikan penurunan suhu lokal $2,5^{\circ}\text{C}$, dan kalimat pertama Text 2 mengakui bahwa menanam vegetasi di kota sangat penting untuk meredam panas (<em>undeniably vital for mitigating urban heat</em>).</li><li><strong>Pernyataan 2 (FALSE):</strong> Perbandingan dengan lahan aspal (<em>asphalt lots</em>) hanya muncul di Text 2, dan kesimpulannya justru kebalikannya: taman jalanan jauh lebih hemat dan merata dibanding apartemen bertingkat.</li><li><strong>Pernyataan 3 (TRUE):</strong> Sintesis yang pas antara manfaat pendinginan lokal di Text 1 dan beban emisi karbon dari struktur baja/beton di Text 2.</li></ul></div></article><article class="soal-item"><div class="soal-head"><h3>Soal 3</h3><span class="soal-meta-text">PG 5 Opsi</span></div><details class="passage-drawer"><summary>Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam area ini untuk membaca teks lengkap.</div><p><strong>Text 1</strong></p><p>Rapid urbanization has severely intensified the urban heat island effect, prompting architects to integrate living vegetation directly into high-rise structures. Known as vertical forests, these residential buildings feature reinforced cantilevered balconies planted with thousands of trees and native shrubs. Proponents argue that vertical forests capture atmospheric carbon dioxide, filter fine particulate matter, and reduce indoor cooling energy costs by up to 30 percent during peak summer months. In a 2023 longitudinal field study of three high-rise towers in Milan, environmental engineers recorded a localized ambient temperature drop of 2.5 degrees Celsius immediately surrounding the foliage-covered facades compared to adjacent concrete structures. Furthermore, acoustic sensors confirmed that dense exterior greenery dampens street-level traffic noise by nearly 15 decibels. Consequently, urban planners increasingly view vertical forests not merely as luxury aesthetic landmarks, but as essential, scalable infrastructure for climate resilience in densely populated metropolises where ground-level park space is scarce.</p><p><strong>Text 2</strong></p><p>While integrating greenery into dense cityscapes is undeniably vital for mitigating urban heat, celebrating vertical forests as a scalable climate solution overlooks substantial ecological and socioeconomic trade-offs. A lifecycle carbon audit conducted by sustainability researchers across twelve global green-building projects revealed that supporting mature trees dozens of stories above ground requires heavily reinforced steel and concrete slabs. Manufacturing this extra structural material generates embodied carbon emissions that can take over four decades of tree growth to offset. Additionally, elevated plantings demand automated high-pressure irrigation pumps, specialized arborist maintenance, and synthetic fertilizers, driving up operational costs and restricting residency to affluent buyers. Rather than investing millions into exclusive botanical skyscrapers, municipal governments would achieve far broader cooling and air-quality benefits by expanding ground-level street canopies and converting underutilized asphalt lots into accessible neighborhood parks, which require minimal structural reinforcement and serve entire urban communities equitably.</p></div></details><p>Which statement best contrasts the analytical scope and evidentiary approach of Text 1 with those of Text 2?</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Text 1 relies on theoretical economic projections, whereas Text 2 presents localized sensor measurements from a single European city.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Text 1 evaluates long-term construction emissions across global projects, whereas Text 2 focuses exclusively on residential housing affordability.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Text 1 examines localized operational benefits using field sensor data, whereas Text 2 adopts a broader lifecycle and socioeconomic evaluation across multiple projects.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Text 1 adopts a deeply skeptical tone toward urban architecture, whereas Text 2 enthusiastically endorses luxury botanical skyscrapers.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Text 1 investigates groundwater depletion caused by urban trees, whereas Text 2 measures street-level noise reduction in decibels.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: C</strong></p><ul><li><strong>Kenapa C benar:</strong> Text 1 memakai studi lapangan di Milan dengan sensor suhu dan akustik untuk mengukur manfaat operasional di sekitar gedung. Sebaliknya, Text 2 memakai audit karbon siklus hidup (<em>lifecycle carbon audit</em>) pada 12 proyek global plus analisis biaya dan keadilan akses warga.</li><li><strong>Kenapa opsi lain salah:</strong></li><li><strong>A &amp; D salah:</strong> Keduanya menukar karakteristik Text 1 dan Text 2 secara terbalik.</li><li><strong>B salah:</strong> Menyempitkan fokus Text 2 seolah-olah hanya membahas harga rumah.</li><li><strong>E salah:</strong> Isu penyusutan air tanah (<em>groundwater depletion</em>) tidak ada di teks, dan data kebisingan desibel milik Text 1 justru dipindahkan ke Text 2.</li></ul></div></article></div></section>
     </div>
-    <div class="footer">content/lbe/lbe-03-04.json &middot; 2026-12-28 09:59 WIB</div>
+    <div class="footer">content/lbe/lbe-03-04.json &middot; 2026-12-28 12:58 WIB</div>
   </main>
   
 <script>
@@ -881,7 +1793,7 @@
       });
     }
 
-    function setRevealState(btn, open) {
+    function setRevealState(btn, open, pickedIdx = null) {
       const revId = btn.getAttribute('data-reveal');
       const box = document.getElementById(revId);
       if (!box) return;
@@ -890,8 +1802,8 @@
       const labelOpen = btn.getAttribute('data-label-open') || 'Sembunyikan Pembahasan';
       btn.textContent = open ? labelOpen : labelClosed;
       const tcId = btn.getAttribute('data-tc');
-      if (tcId && open) highlightTcGroup(tcId, null);
-      const card = btn.closest('.card');
+      if (tcId && open) highlightTcGroup(tcId, pickedIdx);
+      const card = btn.closest('.card, .soal-item');
       if (card) {
         card.querySelectorAll('.bs-ans').forEach((el) => el.classList.toggle('open', open));
       }
@@ -902,9 +1814,9 @@
       opt.addEventListener('click', () => {
         const gid = opt.getAttribute('data-group');
         const oi = parseInt(opt.getAttribute('data-oi'), 10);
-        highlightTcGroup(gid, oi);
         const btn = document.querySelector('.btn-toggle[data-tc="' + gid + '"]');
-        if (btn) setRevealState(btn, true);
+        if (btn) setRevealState(btn, true, oi);
+        else highlightTcGroup(gid, oi);
       });
     });
 

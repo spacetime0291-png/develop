@@ -759,7 +759,88 @@
   }
   .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
   .katex { font-size: 1em; }
-  /* Index page */
+  /* Index page (quieter, anti-slop per DESIGN.md) */
+  .topbar-title {
+    color: var(--text-strong);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .is-index .topbar {
+    background: rgba(11, 17, 32, 0.92);
+    border-bottom: 1px solid var(--border);
+    padding: 9px 2px;
+    margin-bottom: 18px;
+  }
+  .is-index .font-ctrl {
+    background: transparent;
+    border-color: var(--border);
+  }
+  .is-index .font-ctrl button {
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 9px;
+  }
+  .is-index .font-ctrl button:hover {
+    color: var(--text-strong);
+    background: var(--surface);
+  }
+  .is-index .font-ctrl button#font-reset {
+    color: var(--text-strong);
+    border-color: var(--border);
+  }
+  .index-head {
+    margin: 0 2px 16px;
+  }
+  .index-head h1 {
+    margin: 0 0 4px;
+    font-size: 1.35em;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--text-strong);
+    line-height: 1.25;
+  }
+  .index-head p {
+    margin: 0;
+    font-size: 0.9em;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 8px;
+  }
+  .filter-bar-sub {
+    margin-bottom: 16px;
+  }
+  .filter-chip {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.78em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+  }
+  .filter-chip:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .filter-chip.active {
+    background: var(--surface-3);
+    border-color: var(--border-strong);
+    color: var(--text-strong);
+  }
+  .index-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
   .index-link {
     display: block;
     text-decoration: none;
@@ -767,43 +848,874 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 12px 13px;
-    margin-bottom: 8px;
+    padding: 13px 14px;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
   }
-  .index-link:hover { border-color: var(--accent); }
-  .index-link.is-todo { opacity: 0.78; }
-  .index-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; align-items: center; }
-  .index-pill {
-    display: inline-block;
-    padding: 1px 7px;
-    border-radius: 999px;
-    font-size: 0.7em;
-    font-weight: 700;
-    border: 1px solid var(--border-strong);
-    background: var(--surface-2);
-    color: var(--accent-soft);
+  .index-link:hover {
+    border-color: var(--border-strong);
+    background: #131c2e;
   }
-  .index-pill.ready { background: var(--ok-soft); border-color: var(--ok); color: var(--ok-text); }
-  .index-pill.todo { background: var(--surface-2); border-color: var(--border-strong); color: var(--text-muted); }
-  .index-pill.unik { background: rgba(167, 139, 250, 0.16); border-color: rgba(167, 139, 250, 0.42); color: #DDD6FE; }
-  .index-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; font-size: 0.95em; }
-  .index-meta { font-size: 0.77em; color: var(--text-muted); }
-  .filter-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
-  .filter-chip {
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
+  .index-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .index-link.is-todo .index-title {
+    color: var(--text);
+  }
+  .index-row-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .index-code {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.75em;
+    font-weight: 500;
+    letter-spacing: 0.02em;
     color: var(--text-muted);
-    border-radius: 999px;
-    padding: 4px 10px;
-    font-size: 0.76em;
-    font-weight: 600;
-    cursor: pointer;
   }
-  .filter-chip.active { background: #0284C7; border-color: var(--accent); color: #fff; }
+  .index-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.75em;
+    font-weight: 500;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .index-status.ready {
+    color: var(--ok-text);
+  }
+  .index-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--ok);
+    flex-shrink: 0;
+  }
+  .index-title {
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: 1.02em;
+    line-height: 1.38;
+    margin: 0 0 4px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .index-meta {
+    font-size: 0.8em;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+  }
   .footer { margin-top: 20px; text-align: center; font-size: 11px; color: #64748B; }
   @media (max-width: 390px) {
     body { padding: 8px 6px 40px; }
     .card { padding: 12px; }
+  }
+
+  /* Module content page (quieter, anti-slop per DESIGN.md — scoped to .is-module) */
+  .is-module {
+    padding: 0 4px;
+  }
+  .is-module .topbar {
+    background: rgba(11, 17, 32, 0.94);
+    border-bottom: 1px solid var(--border);
+    padding: 9px 2px;
+    margin-bottom: 18px;
+  }
+  .is-module .topbar a {
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 13px;
+    transition: color 0.15s ease;
+  }
+  .is-module .topbar a:hover {
+    color: var(--text-strong);
+  }
+  .is-module .font-ctrl {
+    background: transparent;
+    border-color: var(--border);
+  }
+  .is-module .font-ctrl button {
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 9px;
+  }
+  .is-module .font-ctrl button:hover {
+    color: var(--text-strong);
+    background: var(--surface);
+  }
+  .is-module .font-ctrl button#font-reset {
+    color: var(--text-strong);
+    border-color: var(--border);
+  }
+  .is-module #content-root {
+    line-height: 1.64;
+  }
+  .is-module #content-root h1 {
+    margin: 0 0 6px;
+    font-size: 1.32em;
+    font-weight: 600;
+    line-height: 1.28;
+    letter-spacing: -0.018em;
+    color: var(--text-strong);
+  }
+  .is-module #content-root h2 {
+    margin: 0 0 10px;
+    font-size: 1.08em;
+    font-weight: 600;
+    line-height: 1.34;
+    letter-spacing: -0.012em;
+    color: var(--text-strong);
+  }
+  .is-module #content-root h3 {
+    margin: 0 0 8px;
+    font-size: 1em;
+    font-weight: 600;
+    line-height: 1.38;
+    color: var(--text-strong);
+  }
+  .is-module #content-root p {
+    margin: 0 0 10px;
+    color: var(--text);
+  }
+  .is-module #content-root ul,
+  .is-module #content-root ol {
+    margin: 6px 0 10px 18px;
+  }
+  .is-module #content-root li {
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .is-module blockquote {
+    margin: 10px 0;
+    padding: 4px 0 4px 12px;
+    background: transparent;
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0;
+    color: var(--text);
+    font-size: 0.95em;
+  }
+  .is-module code {
+    background: var(--surface-3);
+    color: var(--text-strong);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.85em;
+  }
+  .is-module .footer {
+    margin-top: 32px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: #64748B;
+  }
+
+  /* Module Header — max 2 quiet text markers, no badge soup */
+  .mod-header {
+    padding: 2px 0 4px;
+  }
+  .mod-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 0.78em;
+    color: var(--text-muted);
+    line-height: 1.3;
+  }
+  .mod-code {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--text-muted);
+  }
+  .mod-meta-sep {
+    color: var(--border-strong);
+  }
+  .mod-sub {
+    margin-top: 4px;
+    font-size: 0.86em;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  /* Main Sections — strong top dividers & clear reading flow */
+  .mod-section {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border-strong);
+  }
+  .mod-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .mod-section-head .mod-sec-title {
+    margin: 0;
+  }
+  .mod-kicker {
+    display: block;
+    font-size: 0.76em;
+    font-weight: 500;
+    color: var(--accent-soft);
+    margin-bottom: 4px;
+    letter-spacing: 0.01em;
+  }
+  .mod-count {
+    font-size: 0.78em;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .mod-intro {
+    margin: 0 0 14px;
+    padding-left: 12px;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.94em;
+  }
+  .mod-intro p { margin-bottom: 6px; }
+  .mod-intro p:last-child { margin-bottom: 0; }
+
+  /* Visuals & Diagrams — keep SVG clean without stacked frames */
+  .is-module .svg-wrap {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    margin: 12px 0;
+    overflow: hidden;
+    text-align: center;
+  }
+  .is-module .svg-wrap svg {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* Flattened Rule List (Konsep Inti) — hairlines & border-left, zero nested cards */
+  .is-module .rule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 6px;
+  }
+  .is-module .rule-card {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    padding: 15px 0;
+  }
+  .is-module .rule-card:first-child {
+    border-top: none;
+    padding-top: 6px;
+  }
+  .is-module .rule-card:last-child {
+    padding-bottom: 2px;
+  }
+  .is-module .rule-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .is-module .rule-title {
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: 0.98em;
+    line-height: 1.38;
+  }
+  .is-module .cell-simbol {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78em;
+    color: var(--text-muted);
+    background: transparent;
+    border: none;
+    padding: 0;
+    border-radius: 0;
+    font-weight: 500;
+  }
+  .is-module .rule-example {
+    font-size: 0.91em;
+    color: var(--text);
+    background: transparent;
+    border: none;
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0;
+    padding: 2px 0 2px 11px;
+    margin: 0 0 10px;
+  }
+  .is-module .rule-pair {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .is-module .rule-ok,
+  .is-module .rule-err {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 1px 0 1px 11px;
+    font-size: 0.89em;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .is-module .rule-ok {
+    border-left: 2px solid rgba(34, 197, 94, 0.55);
+  }
+  .is-module .rule-err {
+    border-left: 2px solid rgba(239, 68, 68, 0.48);
+  }
+  .is-module .rule-tag {
+    display: inline;
+    font-size: 0.88em;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    margin-right: 5px;
+    margin-bottom: 0;
+  }
+  .is-module .rule-ok .rule-tag { color: var(--ok-text); }
+  .is-module .rule-err .rule-tag { color: var(--err-text); }
+  .is-module .rule-err .rule-tag::after,
+  .is-module .rule-ok .rule-tag::after {
+    content: ":";
+  }
+
+  /* Laci Referensi — single quiet outer surface, flat hairline groups & items */
+  .is-module details.drawer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin: 0;
+    overflow: hidden;
+  }
+  .is-module details.drawer-card > summary {
+    padding: 13px 14px;
+    font-weight: 600;
+    font-size: 0.94em;
+    color: var(--text-strong);
+    line-height: 1.38;
+  }
+  .is-module details.drawer-card > summary::after {
+    color: var(--text-muted);
+    font-size: 0.9em;
+  }
+  .is-module .drawer-body {
+    padding: 0 14px 12px;
+    border-top: 1px solid var(--border);
+  }
+  .drawer-meta {
+    margin: 10px 0 4px;
+    font-size: 0.81em;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .drawer-legend {
+    margin: 4px 0 10px;
+    font-size: 0.76em;
+    color: #64748B;
+    line-height: 1.4;
+  }
+  .is-module details.drawer-group {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    margin-top: 0;
+    overflow: visible;
+  }
+  .is-module details.drawer-group > summary {
+    padding: 11px 0;
+    font-weight: 600;
+    font-size: 0.89em;
+    color: var(--text-strong);
+  }
+  .is-module details.drawer-group > summary::after {
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .is-module .drawer-group-body {
+    padding: 0 0 12px;
+    border-top: none;
+  }
+  .drawer-group-desc {
+    margin: 0 0 6px;
+    font-size: 0.82em;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .is-module .drawer-item {
+    background: transparent;
+    border: none;
+    border-top: 1px solid rgba(30, 41, 59, 0.75);
+    border-radius: 0;
+    padding: 10px 0;
+    margin-top: 0;
+    font-size: 0.87em;
+    line-height: 1.5;
+  }
+  .is-module .drawer-item:first-of-type {
+    border-top: none;
+    padding-top: 4px;
+  }
+  .is-module .drawer-item:last-of-type {
+    padding-bottom: 2px;
+  }
+  .is-module .drawer-item-title {
+    font-weight: 600;
+    color: var(--text-strong);
+    margin-bottom: 3px;
+  }
+  .is-module .drawer-field {
+    margin-top: 4px;
+    color: var(--text);
+  }
+  .is-module .drawer-field-ex {
+    padding-left: 9px;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.96em;
+  }
+  .is-module .drawer-field-trap {
+    padding-left: 9px;
+    border-left: 2px solid rgba(252, 211, 77, 0.42);
+    color: var(--text-muted);
+    font-size: 0.94em;
+  }
+  .is-module .drawer-field-label {
+    display: inline;
+    font-size: 0.9em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-right: 4px;
+  }
+  .is-module .drawer-field-trap .drawer-field-label {
+    color: var(--warn-text);
+  }
+  .is-module .drawer-item .svg-wrap {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 8px 0 2px;
+    padding: 6px;
+  }
+
+  /* Trap list (Yang Sering Bikin Terkecoh) */
+  .trap-list {
+    margin: 4px 0 0;
+    padding: 0 0 0 12px;
+    list-style: none;
+    border-left: 2px solid rgba(252, 211, 77, 0.42);
+  }
+  .trap-list li {
+    margin-bottom: 8px;
+    font-size: 0.93em;
+    line-height: 1.54;
+    color: var(--text);
+  }
+  .trap-list li:last-child { margin-bottom: 0; }
+
+  /* Wacana Drawer & Box */
+  .is-module details.passage-drawer {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 8px 0 12px;
+  }
+  .is-module details.passage-drawer > summary {
+    padding: 9px 12px;
+    font-size: 0.85em;
+    font-weight: 500;
+    color: var(--text-strong);
+  }
+  .is-module details.passage-drawer > summary::after {
+    font-size: 0.85em;
+    color: var(--text-muted);
+  }
+  .is-module .passage-box {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 12px;
+    max-height: 300px;
+    font-size: 0.91em;
+    line-height: 1.65;
+  }
+  .passage-standalone {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    max-height: 320px;
+    overflow-y: auto;
+    font-size: 0.91em;
+    line-height: 1.65;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Variasi Navigation — quiet single progressive strip */
+  .is-module .var-nav { margin: 2px 0 14px; }
+  .is-module .var-pills { gap: 6px; }
+  .is-module .var-pill {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    border-radius: 8px;
+    padding: 5px 11px;
+    font-size: 0.8em;
+    font-weight: 500;
+    min-width: 38px;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  }
+  .is-module .var-pill:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .is-module .var-pill.active {
+    background: var(--surface-3);
+    border-color: var(--accent);
+    color: var(--accent-soft);
+    font-weight: 600;
+  }
+
+  /* Tebak Cepat — single calm surface directly on bg */
+  .is-module .tc-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0 8px;
+  }
+  .is-module .tc-tag {
+    display: block;
+    font-size: 0.76em;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    color: var(--accent-soft);
+    margin-bottom: 5px;
+  }
+  .is-module .tc-question {
+    font-weight: 500;
+    color: var(--text-strong);
+    font-size: 0.94em;
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  .is-module .tc-explain {
+    background: transparent;
+    border-left: 2px solid rgba(34, 197, 94, 0.6);
+    border-radius: 0;
+    padding: 2px 0 2px 11px;
+    margin: 0 0 12px;
+    font-size: 0.91em;
+    color: var(--text);
+  }
+  .is-module .opsi-item {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 11px;
+    margin-bottom: 7px;
+    font-size: 0.92em;
+    line-height: 1.48;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .is-module .tc-box .opsi-item {
+    background: var(--bg);
+  }
+  .is-module button.opsi-item:not(.benar):not(.salah):hover {
+    border-color: var(--border-strong);
+    background: var(--surface-2);
+  }
+  .is-module .opsi-item.benar,
+  .is-module .tc-box .opsi-item.benar {
+    border-color: rgba(34, 197, 94, 0.65);
+    background: rgba(20, 83, 45, 0.24);
+    color: var(--text-strong);
+  }
+  .is-module .opsi-item.salah,
+  .is-module .tc-box .opsi-item.salah {
+    border-color: rgba(239, 68, 68, 0.55);
+    background: rgba(127, 29, 29, 0.22);
+    color: #FEE2E2;
+  }
+  .is-module .opsi-label {
+    font-weight: 600;
+    color: var(--text-muted);
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.9em;
+    min-width: 22px;
+  }
+  .is-module .opsi-item.benar .opsi-label { color: var(--ok-text); }
+  .is-module .opsi-item.salah .opsi-label { color: var(--err-text); }
+
+  /* Diff Cards (Salah -> Benar) — flattened hairlines */
+  .is-module .diff-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 10px 0;
+  }
+  .is-module .diff-card {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    padding: 12px 0;
+    font-size: 0.9em;
+  }
+  .is-module .diff-card:first-child { border-top: none; padding-top: 4px; }
+  .is-module .diff-label {
+    font-size: 0.8em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .is-module .diff-bad,
+  .is-module .diff-good {
+    background: transparent;
+    border-radius: 0;
+    padding: 2px 0 2px 10px;
+    margin-bottom: 6px;
+    font-size: 0.95em;
+  }
+  .is-module .diff-bad {
+    border-left: 2px solid rgba(239, 68, 68, 0.55);
+    color: #FECACA;
+  }
+  .is-module .diff-good {
+    border-left: 2px solid rgba(34, 197, 94, 0.6);
+    color: #DCFCE7;
+  }
+  .is-module .diff-note {
+    margin-top: 4px;
+    font-size: 0.86em;
+    color: var(--text-muted);
+  }
+
+  /* X-Ray Bukti — quiet left-accent note, no bordered pill */
+  .is-module .xray-box {
+    background: transparent;
+    border: none;
+    border-left: 2px solid rgba(56, 189, 248, 0.6);
+    border-radius: 0;
+    padding: 2px 0 2px 12px;
+    margin: 10px 0 12px;
+    font-size: 0.9em;
+  }
+  .is-module .xray-tag {
+    display: block;
+    font-size: 0.82em;
+    font-weight: 600;
+    color: var(--accent-soft);
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin-bottom: 4px;
+  }
+  .is-module .xray-quote {
+    color: var(--text-strong);
+    font-style: italic;
+    margin-bottom: 4px;
+  }
+  .is-module .xray-para {
+    color: var(--ok-text);
+    font-size: 0.94em;
+  }
+
+  /* Kunci Pembeda callout inside reveal box */
+  .kunci-note {
+    margin-top: 12px;
+    padding: 2px 0 2px 11px;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.91em;
+  }
+  .kunci-note p:last-child { margin-bottom: 0; }
+
+  /* Uji Pemahaman — separated by clean horizontal dividers */
+  .soal-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .soal-item {
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+  }
+  .soal-item:first-child {
+    border-top: none;
+    padding-top: 6px;
+  }
+  .soal-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .soal-head h3 {
+    margin: 0 !important;
+    font-size: 0.98em;
+    font-weight: 600;
+    color: var(--text-strong);
+  }
+  .soal-meta-text {
+    font-size: 0.78em;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  /* Format soal — flattened P vs Q, KD, BS, Isian Singkat */
+  .is-module .pq-grid {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    gap: 0;
+    margin: 10px 0 12px;
+    overflow: hidden;
+  }
+  .is-module .pq-col {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 10px 12px;
+  }
+  .is-module .pq-col + .pq-col {
+    border-left: 1px solid var(--border);
+  }
+  .is-module .pq-head {
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 0.8em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+  .is-module .kd-stmt {
+    background: transparent;
+    border: none;
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0;
+    padding: 2px 0 2px 11px;
+    margin: 8px 0;
+    font-size: 0.93em;
+  }
+  .is-module .bs-list {
+    gap: 0;
+    margin: 10px 0 12px;
+    border-top: 1px solid var(--border);
+  }
+  .is-module .bs-card {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    padding: 10px 0;
+    font-size: 0.91em;
+  }
+  .is-module .bs-no {
+    font-size: 0.78em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+  }
+  .is-module .bs-ans {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(30, 41, 59, 0.7);
+    font-size: 0.88em;
+    color: var(--text-muted);
+  }
+  .is-module .bs-pill-true,
+  .is-module .bs-pill-false {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin-right: 6px;
+    font-size: 0.94em;
+    font-weight: 600;
+  }
+  .is-module .bs-pill-true { color: var(--ok-text); }
+  .is-module .bs-pill-false { color: var(--err-text); }
+  .is-module .short-answer-box {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 10px 0 6px;
+  }
+  .is-module .short-answer-label {
+    font-size: 0.78em;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: none;
+    letter-spacing: 0;
+    margin-bottom: 6px;
+  }
+  .is-module .short-answer-input {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    padding: 10px 12px;
+  }
+
+  /* Buttons & Reveal */
+  .is-module .btn-toggle {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--accent-soft);
+    font-size: 0.87em;
+    font-weight: 500;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .is-module .btn-toggle:hover {
+    border-color: var(--accent);
+    background: var(--surface-3);
+  }
+  .is-module .reveal-box {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .is-module .step-block {
+    border-left: 2px solid var(--border-strong);
+    padding-left: 12px;
+    margin: 8px 0;
+  }
+  .is-module .table-wrap {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .is-module th {
+    background: var(--surface-3);
+    font-weight: 600;
+  }
+  @media (max-width: 390px) {
+    body { padding: 8px 10px 44px; }
+    .is-module { padding: 0 2px; }
   }
 </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
@@ -813,21 +1725,21 @@
 
 </head>
 <body>
-  <main class="container">
+  <main class="container is-module">
     <div class="topbar">
       <a href="index.html">&larr; Daftar</a>
       <div class="font-ctrl" aria-label="Ukuran teks"><button type="button" id="font-dec" aria-label="Perkecil teks">A-</button><button type="button" id="font-reset" aria-label="Reset ukuran teks">A</button><button type="button" id="font-inc" aria-label="Perbesar teks">A+</button></div>
     </div>
     <div id="content-root">
-      <div class="card"><div class="meta-row"><span class="badge">Subtes 2: Pengetahuan dan Pemahaman Umum (PPU)</span><span class="badge">INTI</span><span class="badge-freq">&#128293; Sangat Tinggi</span></div><h1>Ide Pokok dan Gagasan Pendukung</h1><div class="cell-sub">Bab 4: Wacana dan Pragmatik</div></div>
-<div class="card"><h2>Pemantik Cepat</h2><p>Sebuah paragraf dibuka dengan sederet angka survei, lalu ditutup kalimat umum berawalan &#x27;dengan demikian&#x27;. Di mana letak gagasan utamanya?</p><div style="margin-top:8px;"><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item" ><div class="opsi-text">Di kalimat pertama karena memuat data penting</div></div><div class="opsi-item benar" ><div class="opsi-text">Di kalimat terakhir sebagai kesimpulan umum</div></div><p>Data survei bersifat khusus sehingga hanya berperan sebagai penjelas. Kata penyimpul seperti &#x27;dengan demikian&#x27; di akhir paragraf menjadi penanda gagasan utama induktif.</p></div></div></div>
-<div class="card"><h2>Ringkasan Konsep</h2><p>Saat membaca teks panjang di UTBK, kamu tidak perlu menghafal seluruh isi bacaan. Kuncinya adalah membedakan mana <strong>inti pembicaraan</strong> dan mana <strong>sekadar penjelas</strong>:</p><ul><li><strong>Gagasan Utama:</strong> Payung besar yang bersifat umum dan merangkum seluruh kalimat dalam satu paragraf.</li><li><strong>Gagasan Pendukung:</strong> Rincian data, contoh kasus, atau alasan khusus yang menjelaskan gagasan utama.</li><li><strong>Kepaduan Lintas Paragraf:</strong> Topik utama mengikat irisan bahasan dua paragraf berurutan, sementara kata transisi memberi petunjuk arah paragraf sebelum atau sesudahnya.</li></ul></div>
-<details class="drawer-card"><summary>Peta Sinyal Ide Pokok dan Transisi Wacana UTBK</summary><div class="drawer-body"><div class="cell-sub" style="margin-top:8px;">4 kelompok &middot; 12 entri — buka bila perlu. Cara cepat menemukan kalimat utama, menyaring penjelas, merangkum dua paragraf, dan menebak kelanjutan teks.</div><details class="drawer-group"><summary>Menemukan Letak Gagasan Utama</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Mengenali posisi inti paragraf lewat pernyataan payung dan kata penanda simpulan.</div><div class="drawer-item"><div class="drawer-item-title">Gagasan Utama di Awal (Pola Deduktif)</div><div class="drawer-field"><span class="drawer-field-label">Pola / Penanda Teks</span>Kalimat pertama berisi pernyataan umum yang menaungi seluruh paragraf, lalu diikuti rincian di kalimat berikutnya.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan Teks</span><strong>Perubahan iklim mengancam ketahanan pangan nasional.</strong> Tahun lalu, gagal panen padi meningkat lima belas persen akibat kekeringan panjang.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Trik Bedakan &amp; Jebakan</span>Jebakan UTBK sering menyodorkan rincian angka pada kalimat kedua sebagai pengecoh opsi ide pokok.</div></div><div class="drawer-item"><div class="drawer-item-title">Gagasan Utama di Akhir (Pola Induktif)</div><div class="drawer-field"><span class="drawer-field-label">Pola / Penanda Teks</span>Paragraf dibuka dengan fakta-fakta khusus, lalu ditutup kalimat simpulan yang merangkum semuanya.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan Teks</span>Suhu laut menghangat, terumbu karang memutih, dan tangkapan ikan menyusut. <strong>Dengan demikian, ekosistem pesisir mengalami kerusakan serius.</strong></div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Trik Bedakan &amp; Jebakan</span>Tangkap sinyal kata penyimpul di kalimat terakhir, seperti <strong>jadi</strong>, <strong>oleh karena itu</strong>, dan <strong>dengan demikian</strong>.</div></div><div class="drawer-item"><div class="drawer-item-title">Gagasan Utama di Awal &amp; Akhir (Pola Campuran)</div><div class="drawer-field"><span class="drawer-field-label">Pola / Penanda Teks</span>Inti pembicaraan muncul di kalimat pertama, lalu ditegaskan kembali di kalimat terakhir dengan pilihan kata berbeda.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan Teks</span><strong>Literasi digital wajib dikuasai pelajar.</strong> Tanpa kemampuan menyaring informasi, siswa mudah termakan hoaks. <strong>Kecakapan digital kini menjadi kebutuhan mendesak.</strong></div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Trik Bedakan &amp; Jebakan</span>Jangan terkecoh memilih salah satu sisi saja; padukan inti pernyataan awal dan penegasan di akhir.</div></div><div class="drawer-item"><div class="drawer-item-title">Gagasan Utama di Tengah (Pola Ineratif)</div><div class="drawer-field"><span class="drawer-field-label">Pola / Penanda Teks</span>Kalimat pertama hanya menjadi pengantar ringan, lalu inti utamanya muncul di tengah sebelum dijelaskan lebih lanjut.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan Teks</span>Warga ibu kota kerap mengeluhkan kemacetan pagi. <strong>Integrasi transportasi publik menjadi solusi utama kepadatan kota.</strong> Armada bus listrik pun mulai diperbanyak.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Trik Bedakan &amp; Jebakan</span>Cek apakah kalimat pertama masih terlalu khusus atau sekadar latar belakang; jika ya, geser fokusmu ke kalimat kedua.</div></div></div></details><details class="drawer-group"><summary>Menyaring Kalimat Penjelas Khusus</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Memisahkan detail pendukung agar tidak tertukar dengan gagasan utama paragraf.</div><div class="drawer-item"><div class="drawer-item-title">Penanda Contoh dan Ilustrasi</div><div class="drawer-field"><span class="drawer-field-label">Pola / Penanda Teks</span>Kalimat yang menyebut contoh konkret hanya bertugas memperjelas konsep dan tidak pernah menjadi gagasan utama.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan Teks</span>Transportasi ramah lingkungan terus diperluas, <strong>misalnya</strong> bus listrik, kereta ringan, dan sepeda sewa berbasis aplikasi.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Trik Bedakan &amp; Jebakan</span>Coret opsi jawaban yang menyebut contoh spesifik setelah kata <strong>seperti</strong>, <strong>misalnya</strong>, <strong>contohnya</strong>, atau <strong>antara lain</strong>.</div></div><div class="drawer-item"><div class="drawer-item-title">Data Angka dan Kutipan Ahli</div><div class="drawer-field"><span class="drawer-field-label">Pola / Penanda Teks</span>Angka statistik, tahun kejadian, atau kutipan lembaga berfungsi sebagai bukti untuk menguatkan gagasan utama.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan Teks</span><strong>Menurut laporan BPS tahun 2025</strong>, tingkat pengangguran terbuka turun sebesar 0,4 persen dibandingkan tahun sebelumnya.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Trik Bedakan &amp; Jebakan</span>Opsi ide pokok yang tepat jarang memuat angka rinci, kecuali seluruh isi paragraf memang membahas data tersebut.</div></div><div class="drawer-item"><div class="drawer-item-title">Penanda Alasan atau Proses</div><div class="drawer-field"><span class="drawer-field-label">Pola / Penanda Teks</span>Kalimat yang menjelaskan sebab atau cara terjadinya kalimat sebelumnya pasti berstatus sebagai gagasan pendukung.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan Teks</span>Kualitas udara perkotaan memburuk. <strong>Kondisi ini dipicu oleh</strong> tingginya emisi kendaraan bermotor dan pembakaran sampah terbuka.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Trik Bedakan &amp; Jebakan</span>Kata rujukan seperti <strong>hal ini</strong>, <strong>kondisi ini</strong>, atau <strong>fenomena tersebut</strong> selalu menunjuk kalimat sebelumnya sebagai induk gagasan.</div></div></div></details><details class="drawer-group"><summary>Merangkum Topik Utama Dua Paragraf</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Mencari titik temu gagasan yang mengikat dua paragraf berurutan secara utuh.</div><div class="drawer-item"><div class="drawer-item-title">Kata Kunci Berulang di Kedua Paragraf</div><div class="drawer-field"><span class="drawer-field-label">Pola / Penanda Teks</span>Topik utama gabungan wajib memuat subjek atau kata kunci yang muncul di paragraf pertama sekaligus kedua.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan Teks</span>Paragraf 1 mengulas manfaat <strong>mikroalga</strong> sebagai sumber pangan; Paragraf 2 membahas potensi <strong>mikroalga</strong> untuk bahan bakar hayati.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Trik Bedakan &amp; Jebakan</span>Opsi pengecoh biasanya terlalu sempit karena hanya mengambil bahasan dari salah satu paragraf.</div></div><div class="drawer-item"><div class="drawer-item-title">Pola Masalah dan Solusi</div><div class="drawer-field"><span class="drawer-field-label">Pola / Penanda Teks</span>Paragraf pertama memaparkan suatu masalah, sedangkan paragraf kedua menguraikan langkah penyelesaiannya.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan Teks</span>Paragraf 1: <strong>Krisis air bersih</strong> melanda wilayah pesisir. Paragraf 2: <strong>Teknologi desalinasi</strong> diterapkan untuk mengolah air laut menjadi air tawar.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Trik Bedakan &amp; Jebakan</span>Topik utamanya harus merangkul kedua sisi, seperti &#x27;penanganan krisis air bersih pesisir melalui teknologi desalinasi&#x27;.</div></div></div></details><details class="drawer-group"><summary>Menebak Paragraf Sebelum dan Sesudah</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Membaca sinyal transisi di awal dan akhir teks untuk melacak alur wacana.</div><div class="drawer-item"><div class="drawer-item-title">Kata Pertentangan di Awal (Paragraf Sebelumnya)</div><div class="drawer-field"><span class="drawer-field-label">Pola / Penanda Teks</span>Konjungsi pertentangan di kalimat pertama menandakan paragraf sebelumnya membahas sisi yang berlawanan.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan Teks</span><strong>Namun</strong>, pengembangan energi surya di wilayah tropis masih terkendala mahalnya biaya penyimpanan baterai.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Trik Bedakan &amp; Jebakan</span>Kata <strong>namun</strong> atau <strong>akan tetapi</strong> menjadi petunjuk kuat bahwa paragraf sebelumnya membahas keunggulan energi surya.</div></div><div class="drawer-item"><div class="drawer-item-title">Frasa Penambahan di Awal (Paragraf Sebelumnya)</div><div class="drawer-field"><span class="drawer-field-label">Pola / Penanda Teks</span>Penanda penambahan di awal paragraf menunjukkan bahwa paragraf sebelumnya membahas faktor lain yang setara.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan Teks</span><strong>Selain faktor genetik</strong>, pola makan tinggi gula turut meningkatkan risiko diabetes pada usia muda.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Trik Bedakan &amp; Jebakan</span>Frasa <strong>selain...</strong> mengisyaratkan paragraf sebelumnya sudah mengupas peran faktor genetik secara khusus.</div></div><div class="drawer-item"><div class="drawer-item-title">Istilah Baru di Akhir (Paragraf Berikutnya)</div><div class="drawer-field"><span class="drawer-field-label">Pola / Penanda Teks</span>Konsep atau solusi baru yang muncul di kalimat penutup tanpa penjelasan detail akan dibahas pada paragraf selanjutnya.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan Teks</span>Metode konservasi konvensional mulai menemui batas, sehingga para peneliti kini beralih pada pendekatan <strong>rewilding</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Trik Bedakan &amp; Jebakan</span>Abaikan topik yang sudah tuntas dijelaskan di tengah paragraf; kunci istilah baru yang menggantung di kalimat akhir.</div></div></div></details></div></details>
-<div class="card"><h2>Yang Sering Bikin Terkecoh</h2><ul><li>Terburu-buru memilih kalimat pertama sebagai gagasan utama, padahal isinya cuma contoh kasus atau data angka, sedangkan simpulannya ada di akhir.</li><li>Memilih opsi topik yang terlalu sempit (cuma mewakili satu paragraf) atau terlalu melebar (keluar dari bahasan teks) saat merangkum dua paragraf.</li></ul></div>
-<div class="card"><h2>Variasi Soal</h2><div class="legacy-note">Draf pra-revisi: tab variasi diratakan ke 1 deret progresif.</div><div class="var-nav"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button></div></div><div class="var-panel active" id="var-1"><h3>V1. Menentukan Gagasan Utama Paragraf (Deduktif, Induktif, dan Campuran)</h3><p>(1) Penurunan muka tanah di pesisir utara Jawa terus meningkat akibat penyedotan air tanah berlebihan. (2) Di beberapa kawasan industri, laju penurunan mencapai sepuluh sentimeter per tahun. (3) Oleh karena itu, pembatasan pengambilan air tanah menjadi langkah mendesak.</p><button type="button" class="btn-toggle" data-reveal="rev-var-1"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><p><strong>Cara Berpikir Tutor:</strong></p><p>Jangan langsung terpaku pada kalimat yang memuat angka. Mari kita bedah fungsi tiap kalimat dari awal sampai akhir:</p><ol><li><strong>Kalimat (1)</strong> memperkenalkan masalah besarnya: <em>penurunan muka tanah terus meningkat</em>.</li><li><strong>Kalimat (2)</strong> memberikan bukti angka spesifik (<em>sepuluh sentimeter per tahun</em>). Ini murni gagasan pendukung.</li><li><strong>Kalimat (3)</strong> ditutup dengan konjungsi penyimpul <em>oleh karena itu</em> yang menegaskan inti solusinya.</li></ol><p>Karena inti pembicaraan dibuka di awal dan ditegaskan kembali di akhir, paragraf ini berpola <strong>campuran</strong>.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Jebakan Pikir Umum</th><th>Cara Berpikir Tepat</th></tr><tr><td>Mengambil kalimat (2) karena merasa angka <em>sepuluh sentimeter</em> adalah informasi paling penting.</td><td>Menggabungkan inti kalimat (1) dan kalimat (3) sebagai payung utama paragraf.</td></tr><tr><td>Hanya membaca kalimat pertama tanpa mengecek apakah ada simpulan di kalimat terakhir.</td><td>Selalu mengecek kalimat pertama dan terakhir sebelum memutuskan letak gagasan utama.</td></tr></table></div><p><strong>Langkah Cepat di UTBK:</strong> Baca kalimat pertama dan kalimat terakhir terlebih dahulu. Jika kalimat terakhir diawali kata penyimpul (<em>oleh karena itu</em>, <em>dengan demikian</em>), padukan intinya dengan kalimat pertama.</p><div class="card-soft"><p>Menemukan pernyataan paling umum—baik di awal, di akhir, maupun keduanya—yang menaungi seluruh rincian dalam paragraf.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Memisahkan Kalimat Utama dari Kalimat Penjelas atau Contoh</h3><p>(1) Pemanfaatan kecerdasan buatan mempercepat deteksi dini penyakit jantung. (2) Sebagai contoh, algoritma pemindai elektrokardiogram mampu mengenali gangguan irama jantung dalam hitungan detik. (3) Teknologi ini juga menekan kesalahan diagnosis hingga dua puluh persen.</p><button type="button" class="btn-toggle" data-reveal="rev-var-2"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><p><strong>Cara Berpikir Tutor:</strong></p><p>Dalam satu paragraf, hanya ada satu gagasan payung, sementara sisanya bertugas mendukung. Perhatikan alur pembuktian di atas:</p><ol><li><strong>Kalimat (1)</strong> menyatakan klaim utama secara luas: <em>kecerdasan buatan mempercepat deteksi dini penyakit jantung</em>.</li><li><strong>Kalimat (2)</strong> diawali frasa <em>sebagai contoh</em>, yang langsung menandakan bahwa <em>pemindai elektrokardiogram</em> hanyalah ilustrasi kasus.</li><li><strong>Kalimat (3)</strong> menambahkan bukti persentase (<em>dua puluh persen</em>) untuk menguatkan klaim pada kalimat pertama.</li></ol><p>Artinya, kalimat (2) dan (3) otomatis gugur sebagai calon gagasan utama.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Jebakan Pikir Umum</th><th>Cara Berpikir Tepat</th></tr><tr><td>Memilih ilustrasi teknis (<em>pemindai elektrokardiogram</em>) karena terdengar paling spesifik.</td><td>Memilih kalimat (1) yang lingkupnya paling luas dan menaungi seluruh contoh.</td></tr><tr><td>Terkecoh oleh kata rujukan <em>teknologi ini</em> di kalimat (3) seolah-olah kalimat mandiri.</td><td>Menyadari bahwa <em>teknologi ini</em> merujuk balik pada subjek di kalimat (1).</td></tr></table></div><p><strong>Langkah Cepat di UTBK:</strong> Coret kalimat yang berisi angka rinci, kata rujukan (<em>ini</em>, <em>tersebut</em>), atau penanda contoh (<em>misalnya</em>, <em>sebagai contoh</em>). Kalimat yang tersisa itulah gagasan utamanya.</p><div class="card-soft"><p>Menyaring pernyataan payung yang umum dari kalimat rincian yang ditandai angka statistik, ilustrasi, atau kata rujukan.</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Merangkum Topik Utama Dua Paragraf Berurutan</h3><p>Paragraf 1: Program penghijauan bantaran sungai mengurangi risiko banjir bandang saat curah hujan tinggi. Paragraf 2: Selain mencegah banjir, ruang terbuka hijau di sepanjang sungai juga menurunkan suhu udara perkotaan secara signifikan.</p><button type="button" class="btn-toggle" data-reveal="rev-var-3"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><p><strong>Cara Berpikir Tutor:</strong></p><p>Soal topik lintas paragraf menuntutmu mencari benang merah yang mengikat dua paragraf sekaligus. Mari kita tarik inti masing-masing paragraf:</p><ol><li><strong>Paragraf 1</strong> membahas peran <em>penghijauan bantaran sungai</em> dalam mencegah banjir.</li><li><strong>Paragraf 2</strong> menambah peran <em>ruang terbuka hijau sungai</em> dalam menurunkan suhu kota.</li><li><strong>Irisan Keduanya:</strong> Subjeknya sama-sama <em>penghijauan bantaran sungai</em>, dan isinya sama-sama mengulas <em>manfaat bagi lingkungan kota</em>.</li></ol><p>Maka, topik utamanya harus merangkum kedua manfaat tersebut dalam satu frasa netral: <strong>manfaat ekologis penghijauan bantaran sungai</strong>.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Jebakan Pikir Umum</th><th>Cara Berpikir Tepat</th></tr><tr><td>Memilih topik yang terlalu sempit: <em>pencegahan banjir di bantaran sungai</em> (melupakan Paragraf 2).</td><td>Mencari payung kata yang mencakup pencegahan banjir sekaligus penurunan suhu udara.</td></tr><tr><td>Memilih topik yang terlalu luas: <em>tata kelola lingkungan perkotaan</em> (melebar ke luar teks).</td><td>Mengunci subjek yang berulang di kedua paragraf (<em>penghijauan bantaran sungai</em>).</td></tr></table></div><p><strong>Langkah Cepat di UTBK:</strong> Tulis inti Paragraf 1 dan Paragraf 2 dalam dua kata kunci, lalu pilih opsi jawaban yang memuat kedua unsur tersebut secara seimbang.</p><div class="card-soft"><p>Menggabungkan irisan gagasan dua paragraf berurutan menjadi satu topik yang tidak terlalu sempit maupun terlalu melebar.</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Memprediksi Gagasan Paragraf Sebelum atau Sesudah Teks</h3><p>Selain memicu gangguan pernapasan akut, paparan polusi udara jangka panjang ternyata juga berdampak serius pada penurunan fungsi kognitif anak usia sekolah.</p><button type="button" class="btn-toggle" data-reveal="rev-var-4"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><p><strong>Cara Berpikir Tutor:</strong></p><p>Penulis artikel yang baik selalu memasang jembatan penghubung antarparagraf. Tugasmu adalah membaca sinyal transisi di tepi teks:</p><ol><li><strong>Untuk menebak paragraf sebelumnya</strong>, lihat kalimat pertama teks. Frasa <em>selain memicu gangguan pernapasan akut</em> membuktikan bahwa gangguan pernapasan sudah dibahas tuntas di paragraf tepat sebelum teks ini.</li><li><strong>Untuk menebak paragraf berikutnya</strong>, lihat kalimat terakhir teks. Jika ada istilah baru atau rencana solusi yang belum dijelaskan detailnya, topik itulah yang akan dibahas selanjutnya.</li></ol><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Jebakan Pikir Umum</th><th>Cara Berpikir Tepat</th></tr><tr><td>Menebak paragraf sebelumnya membahas <em>solusi polusi udara</em> (melompat ke topik lain).</td><td>Mengunci kata kunci tepat di dalam frasa transisi awal (<em>gangguan pernapasan</em>).</td></tr><tr><td>Mengabaikan konjungsi awal seperti <em>namun</em>, <em>selain itu</em>, atau <em>akibatnya</em>.</td><td>Menjadikan konjungsi pertama sebagai kompas untuk melacak isi paragraf sebelumnya.</td></tr></table></div><p><strong>Langkah Cepat di UTBK:</strong> Cek kalimat pertama untuk melacak masa lalu teks (paragraf sebelumnya), dan cek kalimat terakhir untuk melihat masa depan teks (paragraf berikutnya).</p><div class="card-soft"><p>Membaca petunjuk transisi di kalimat pertama untuk melacak paragraf sebelumnya dan kalimat terakhir untuk memprediksi paragraf berikutnya.</p></div></div></div></div>
-<h3>Uji Pemahaman (3 Soal)</h3><div class="card"><h3>Soal 1<span class="soal-meta-badge">PG 5 Opsi</span></h3><p>Bacalah paragraf berikut dengan saksama!</p><blockquote>(1) Penerapan sistem pertanian hidroponik di lahan perkotaan semakin diminati masyarakat dalam lima tahun terakhir. (2) Di sejumlah wilayah padat penduduk, warga memanfaatkan atap rumah untuk menanam sayuran hijau tanpa media tanah. (3) Selain menghemat penggunaan air hingga delapan puluh persen, metode ini juga mampu menghasilkan panen lebih cepat dibandingkan pertanian konvensional. (4) Dengan demikian, pertanian hidroponik menjadi solusi efektif untuk memperkuat ketahanan pangan rumah tangga di perkotaan.</blockquote><p>Gagasan utama paragraf tersebut adalah ....</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">minat masyarakat perkotaan terhadap pertanian hidroponik terus meningkat</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">warga perkotaan memanfaatkan atap rumah sebagai lahan tanam sayuran hijau</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">sistem hidroponik mampu menghemat penggunaan air hingga delapan puluh persen</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">pertanian hidroponik merupakan solusi efektif bagi ketahanan pangan perkotaan</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">waktu panen pertanian hidroponik jauh lebih cepat daripada pertanian konvensional</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: D</strong></p><p>Mari kita lacak alur paragraf ini dari awal sampai akhir:</p><ol><li><strong>Kalimat (1) hingga (3)</strong> masih berisi fakta-fakta pendukung: meningkatnya minat warga, contoh pemanfaatan atap rumah, serta rincian hemat air dan kecepatan panen.</li><li><strong>Kalimat (4)</strong> ditutup dengan kata penyimpul <em>dengan demikian</em> yang merangkum seluruh manfaat tadi menjadi satu kesimpulan besar: pertanian hidroponik adalah solusi efektif untuk ketahanan pangan perkotaan.</li></ol><p>Karena gagasan utamanya berada di akhir (pola induktif), jawaban yang paling tepat adalah <strong>D</strong>. Sementara itu, <strong>opsi A</strong>, <strong>B</strong>, <strong>C</strong>, dan <strong>E</strong> keliru karena hanya mengambil potongan rincian dari satu kalimat saja.</p></div></div><div class="card"><h3>Soal 2<span class="soal-meta-badge">PG 5 Opsi</span></h3><p>Bacalah dua paragraf berikut dengan saksama!</p><blockquote><strong>Paragraf 1:</strong> Digitalisasi layanan perbankan mendorong peningkatan transaksi nontunai di kalangan pelaku usaha mikro. Kemudahan pembayaran melalui kode respons cepat membuat pencatatan arus kas harian menjadi lebih rapi dan transparan.<br /><br /><strong>Paragraf 2:</strong> Di sisi lain, pesatnya adopsi layanan keuangan digital tersebut turut meningkatkan risiko kejahatan siber berupa pencurian data nasabah. Oleh karena itu, literasi keamanan digital perlu diperkuat agar pelaku usaha terhindar dari kerugian finansial.</blockquote><p>Topik utama yang paling tepat untuk merangkum kedua paragraf di atas adalah ....</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">kemudahan pencatatan arus kas melalui sistem pembayaran kode respons cepat</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">ancaman kejahatan siber terhadap keamanan data nasabah perbankan digital</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">manfaat dan tantangan penggunaan layanan keuangan digital bagi pelaku usaha</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">kewajiban peningkatan literasi keamanan siber bagi seluruh nasabah bank</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">percepatan transaksi nontunai di sektor usaha mikro dan menengah</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: C</strong></p><p>Untuk merangkum dua paragraf sekaligus, kita harus mencari payung kata yang mewakili keduanya:</p><ol><li><strong>Paragraf 1</strong> menyoroti sisi positif (<em>manfaat</em>) layanan keuangan digital, yakni transaksi lebih mudah dan pencatatan arus kas lebih rapi.</li><li><strong>Paragraf 2</strong> dibuka dengan frasa <em>di sisi lain</em> yang memunculkan sisi negatif (<em>tantangan</em>), yakni meningkatnya risiko kejahatan siber bagi pelaku usaha.</li></ol><p>Gabungan kedua sisi tersebut dirangkum secara utuh oleh <strong>opsi C</strong> (<em>manfaat dan tantangan penggunaan layanan keuangan digital bagi pelaku usaha</em>). <strong>Opsi A</strong> dan <strong>E</strong> terlalu sempit karena hanya mewakili Paragraf 1, sedangkan <strong>opsi B</strong> dan <strong>D</strong> hanya mengambil sebagian isi Paragraf 2.</p></div></div><div class="card"><h3>Soal 3<span class="soal-meta-badge">PG 5 Opsi</span></h3><p>Bacalah paragraf berikut!</p><blockquote>(1) Kendati pembangunan jalur kereta cepat berhasil memangkas waktu tempuh antarkota secara signifikan, tingkat keterisian penumpang pada hari kerja masih belum mencapai target optimal. (2) Salah satu penyebab utamanya adalah terbatasnya integrasi moda transportasi lanjutan dari stasiun menuju pusat aktivitas ekonomi. (3) Guna mengatasi hambatan konektivitas tersebut, operator transportasi mulai merancang skema angkutan pengumpan terpadu berbasis bus listrik.</blockquote><p>Berdasarkan transisi wacana pada paragraf di atas, gagasan utama yang paling mungkin dibahas pada paragraf <strong>selanjutnya</strong> adalah ....</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">sejarah pembangunan jalur kereta cepat di berbagai negara maju</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">rincian rancangan layanan angkutan pengumpan yang terintegrasi dengan stasiun</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">perbandingan tarif tiket kereta cepat dengan moda transportasi udara</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">evaluasi penyebab rendahnya minat penumpang pada akhir pekan</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">dampak ekonomi pembangunan stasiun baru di kawasan pinggiran kota</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: B</strong></p><p>Untuk menebak arah paragraf selanjutnya, fokuslah pada bagian paling ujung dari paragraf ini:</p><ol><li><strong>Kalimat (1) dan (2)</strong> sudah tuntas menjelaskan masalah tingkat keterisian penumpang dan penyebabnya.</li><li><strong>Kalimat (3)</strong> memunculkan gagasan baru di akhir paragraf—yakni <em>skema angkutan pengumpan terpadu</em>—yang belum dijelaskan cara kerjanya.</li></ol><p>Dalam alur penulisan artikel yang padu, konsep baru yang menggantung di kalimat penutup akan langsung diuraikan pada paragraf berikutnya. Oleh karena itu, <strong>opsi B</strong> adalah kelanjutan yang paling logis, sedangkan <strong>opsi A</strong>, <strong>C</strong>, <strong>D</strong>, dan <strong>E</strong> melenceng dari petunjuk kalimat terakhir.</p></div></div>
+      <header class="mod-header"><div class="mod-meta"><span class="mod-code">PPU-04-01</span><span class="mod-meta-sep">&middot;</span><span>Sangat Tinggi</span></div><h1>Ide Pokok dan Gagasan Pendukung</h1><div class="mod-sub">Bab 4: Wacana dan Pragmatik</div></header>
+<section class="mod-section" id="pemantik"><span class="mod-kicker">Pemantik</span><h2 class="mod-sec-title">Pemantik Cepat</h2><p>Sebuah paragraf dibuka dengan sederet angka survei, lalu ditutup kalimat umum berawalan &#x27;dengan demikian&#x27;. Di mana letak gagasan utamanya?</p><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item" ><div class="opsi-text">Di kalimat pertama karena memuat data penting</div></div><div class="opsi-item benar" ><div class="opsi-text">Di kalimat terakhir sebagai kesimpulan umum</div></div><p>Data survei bersifat khusus sehingga hanya berperan sebagai penjelas. Kata penyimpul seperti &#x27;dengan demikian&#x27; di akhir paragraf menjadi penanda gagasan utama induktif.</p></div></section>
+<section class="mod-section" id="konsep-inti"><span class="mod-kicker">Konsep Inti</span><h2 class="mod-sec-title">Ringkasan Konsep</h2><p>Saat membaca teks panjang di UTBK, kamu tidak perlu menghafal seluruh isi bacaan. Kuncinya adalah membedakan mana <strong>inti pembicaraan</strong> dan mana <strong>sekadar penjelas</strong>:</p><ul><li><strong>Gagasan Utama:</strong> Payung besar yang bersifat umum dan merangkum seluruh kalimat dalam satu paragraf.</li><li><strong>Gagasan Pendukung:</strong> Rincian data, contoh kasus, atau alasan khusus yang menjelaskan gagasan utama.</li><li><strong>Kepaduan Lintas Paragraf:</strong> Topik utama mengikat irisan bahasan dua paragraf berurutan, sementara kata transisi memberi petunjuk arah paragraf sebelum atau sesudahnya.</li></ul></section>
+<section class="mod-section" id="laci-referensi"><span class="mod-kicker">Laci Referensi</span><details class="drawer-card"><summary>Peta Sinyal Ide Pokok dan Transisi Wacana UTBK</summary><div class="drawer-body"><div class="drawer-meta">4 kelompok &middot; 12 entri — buka bila perlu. Cara cepat menemukan kalimat utama, menyaring penjelas, merangkum dua paragraf, dan menebak kelanjutan teks.</div><div class="drawer-legend">Format butir: Pola / Penanda Teks &middot; Contoh (Contoh Potongan Teks) &middot; Jebakan (Trik Bedakan &amp; Jebakan)</div><details class="drawer-group"><summary>Menemukan Letak Gagasan Utama</summary><div class="drawer-group-body"><div class="drawer-group-desc">Mengenali posisi inti paragraf lewat pernyataan payung dan kata penanda simpulan.</div><div class="drawer-item"><div class="drawer-item-title">Gagasan Utama di Awal (Pola Deduktif)</div><div class="drawer-field">Kalimat pertama berisi pernyataan umum yang menaungi seluruh paragraf, lalu diikuti rincian di kalimat berikutnya.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span><strong>Perubahan iklim mengancam ketahanan pangan nasional.</strong> Tahun lalu, gagal panen padi meningkat lima belas persen akibat kekeringan panjang.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jebakan UTBK sering menyodorkan rincian angka pada kalimat kedua sebagai pengecoh opsi ide pokok.</div></div><div class="drawer-item"><div class="drawer-item-title">Gagasan Utama di Akhir (Pola Induktif)</div><div class="drawer-field">Paragraf dibuka dengan fakta-fakta khusus, lalu ditutup kalimat simpulan yang merangkum semuanya.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Suhu laut menghangat, terumbu karang memutih, dan tangkapan ikan menyusut. <strong>Dengan demikian, ekosistem pesisir mengalami kerusakan serius.</strong></div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Tangkap sinyal kata penyimpul di kalimat terakhir, seperti <strong>jadi</strong>, <strong>oleh karena itu</strong>, dan <strong>dengan demikian</strong>.</div></div><div class="drawer-item"><div class="drawer-item-title">Gagasan Utama di Awal &amp; Akhir (Pola Campuran)</div><div class="drawer-field">Inti pembicaraan muncul di kalimat pertama, lalu ditegaskan kembali di kalimat terakhir dengan pilihan kata berbeda.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span><strong>Literasi digital wajib dikuasai pelajar.</strong> Tanpa kemampuan menyaring informasi, siswa mudah termakan hoaks. <strong>Kecakapan digital kini menjadi kebutuhan mendesak.</strong></div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jangan terkecoh memilih salah satu sisi saja; padukan inti pernyataan awal dan penegasan di akhir.</div></div><div class="drawer-item"><div class="drawer-item-title">Gagasan Utama di Tengah (Pola Ineratif)</div><div class="drawer-field">Kalimat pertama hanya menjadi pengantar ringan, lalu inti utamanya muncul di tengah sebelum dijelaskan lebih lanjut.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Warga ibu kota kerap mengeluhkan kemacetan pagi. <strong>Integrasi transportasi publik menjadi solusi utama kepadatan kota.</strong> Armada bus listrik pun mulai diperbanyak.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Cek apakah kalimat pertama masih terlalu khusus atau sekadar latar belakang; jika ya, geser fokusmu ke kalimat kedua.</div></div></div></details><details class="drawer-group"><summary>Menyaring Kalimat Penjelas Khusus</summary><div class="drawer-group-body"><div class="drawer-group-desc">Memisahkan detail pendukung agar tidak tertukar dengan gagasan utama paragraf.</div><div class="drawer-item"><div class="drawer-item-title">Penanda Contoh dan Ilustrasi</div><div class="drawer-field">Kalimat yang menyebut contoh konkret hanya bertugas memperjelas konsep dan tidak pernah menjadi gagasan utama.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Transportasi ramah lingkungan terus diperluas, <strong>misalnya</strong> bus listrik, kereta ringan, dan sepeda sewa berbasis aplikasi.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Coret opsi jawaban yang menyebut contoh spesifik setelah kata <strong>seperti</strong>, <strong>misalnya</strong>, <strong>contohnya</strong>, atau <strong>antara lain</strong>.</div></div><div class="drawer-item"><div class="drawer-item-title">Data Angka dan Kutipan Ahli</div><div class="drawer-field">Angka statistik, tahun kejadian, atau kutipan lembaga berfungsi sebagai bukti untuk menguatkan gagasan utama.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span><strong>Menurut laporan BPS tahun 2025</strong>, tingkat pengangguran terbuka turun sebesar 0,4 persen dibandingkan tahun sebelumnya.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Opsi ide pokok yang tepat jarang memuat angka rinci, kecuali seluruh isi paragraf memang membahas data tersebut.</div></div><div class="drawer-item"><div class="drawer-item-title">Penanda Alasan atau Proses</div><div class="drawer-field">Kalimat yang menjelaskan sebab atau cara terjadinya kalimat sebelumnya pasti berstatus sebagai gagasan pendukung.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Kualitas udara perkotaan memburuk. <strong>Kondisi ini dipicu oleh</strong> tingginya emisi kendaraan bermotor dan pembakaran sampah terbuka.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Kata rujukan seperti <strong>hal ini</strong>, <strong>kondisi ini</strong>, atau <strong>fenomena tersebut</strong> selalu menunjuk kalimat sebelumnya sebagai induk gagasan.</div></div></div></details><details class="drawer-group"><summary>Merangkum Topik Utama Dua Paragraf</summary><div class="drawer-group-body"><div class="drawer-group-desc">Mencari titik temu gagasan yang mengikat dua paragraf berurutan secara utuh.</div><div class="drawer-item"><div class="drawer-item-title">Kata Kunci Berulang di Kedua Paragraf</div><div class="drawer-field">Topik utama gabungan wajib memuat subjek atau kata kunci yang muncul di paragraf pertama sekaligus kedua.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Paragraf 1 mengulas manfaat <strong>mikroalga</strong> sebagai sumber pangan; Paragraf 2 membahas potensi <strong>mikroalga</strong> untuk bahan bakar hayati.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Opsi pengecoh biasanya terlalu sempit karena hanya mengambil bahasan dari salah satu paragraf.</div></div><div class="drawer-item"><div class="drawer-item-title">Pola Masalah dan Solusi</div><div class="drawer-field">Paragraf pertama memaparkan suatu masalah, sedangkan paragraf kedua menguraikan langkah penyelesaiannya.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Paragraf 1: <strong>Krisis air bersih</strong> melanda wilayah pesisir. Paragraf 2: <strong>Teknologi desalinasi</strong> diterapkan untuk mengolah air laut menjadi air tawar.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Topik utamanya harus merangkul kedua sisi, seperti &#x27;penanganan krisis air bersih pesisir melalui teknologi desalinasi&#x27;.</div></div></div></details><details class="drawer-group"><summary>Menebak Paragraf Sebelum dan Sesudah</summary><div class="drawer-group-body"><div class="drawer-group-desc">Membaca sinyal transisi di awal dan akhir teks untuk melacak alur wacana.</div><div class="drawer-item"><div class="drawer-item-title">Kata Pertentangan di Awal (Paragraf Sebelumnya)</div><div class="drawer-field">Konjungsi pertentangan di kalimat pertama menandakan paragraf sebelumnya membahas sisi yang berlawanan.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span><strong>Namun</strong>, pengembangan energi surya di wilayah tropis masih terkendala mahalnya biaya penyimpanan baterai.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Kata <strong>namun</strong> atau <strong>akan tetapi</strong> menjadi petunjuk kuat bahwa paragraf sebelumnya membahas keunggulan energi surya.</div></div><div class="drawer-item"><div class="drawer-item-title">Frasa Penambahan di Awal (Paragraf Sebelumnya)</div><div class="drawer-field">Penanda penambahan di awal paragraf menunjukkan bahwa paragraf sebelumnya membahas faktor lain yang setara.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span><strong>Selain faktor genetik</strong>, pola makan tinggi gula turut meningkatkan risiko diabetes pada usia muda.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Frasa <strong>selain...</strong> mengisyaratkan paragraf sebelumnya sudah mengupas peran faktor genetik secara khusus.</div></div><div class="drawer-item"><div class="drawer-item-title">Istilah Baru di Akhir (Paragraf Berikutnya)</div><div class="drawer-field">Konsep atau solusi baru yang muncul di kalimat penutup tanpa penjelasan detail akan dibahas pada paragraf selanjutnya.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Metode konservasi konvensional mulai menemui batas, sehingga para peneliti kini beralih pada pendekatan <strong>rewilding</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Abaikan topik yang sudah tuntas dijelaskan di tengah paragraf; kunci istilah baru yang menggantung di kalimat akhir.</div></div></div></details></div></details></section>
+<section class="mod-section"><span class="mod-kicker">Catatan Jebakan</span><h2 class="mod-sec-title">Yang Sering Bikin Terkecoh</h2><ul class="trap-list"><li>Terburu-buru memilih kalimat pertama sebagai gagasan utama, padahal isinya cuma contoh kasus atau data angka, sedangkan simpulannya ada di akhir.</li><li>Memilih opsi topik yang terlalu sempit (cuma mewakili satu paragraf) atau terlalu melebar (keluar dari bahasan teks) saat merangkum dua paragraf.</li></ul></section>
+<section class="mod-section" id="variasi"><div class="mod-section-head"><div><span class="mod-kicker">Variasi</span><h2 class="mod-sec-title">Variasi Soal</h2></div><span class="mod-count">4 variasi</span></div><div class="var-nav"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button></div></div><div class="var-panel active" id="var-1"><h3>V1. Menentukan Gagasan Utama Paragraf (Deduktif, Induktif, dan Campuran)</h3><p>(1) Penurunan muka tanah di pesisir utara Jawa terus meningkat akibat penyedotan air tanah berlebihan. (2) Di beberapa kawasan industri, laju penurunan mencapai sepuluh sentimeter per tahun. (3) Oleh karena itu, pembatasan pengambilan air tanah menjadi langkah mendesak.</p><button type="button" class="btn-toggle" data-reveal="rev-var-1"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><p><strong>Cara Berpikir Tutor:</strong></p><p>Jangan langsung terpaku pada kalimat yang memuat angka. Mari kita bedah fungsi tiap kalimat dari awal sampai akhir:</p><ol><li><strong>Kalimat (1)</strong> memperkenalkan masalah besarnya: <em>penurunan muka tanah terus meningkat</em>.</li><li><strong>Kalimat (2)</strong> memberikan bukti angka spesifik (<em>sepuluh sentimeter per tahun</em>). Ini murni gagasan pendukung.</li><li><strong>Kalimat (3)</strong> ditutup dengan konjungsi penyimpul <em>oleh karena itu</em> yang menegaskan inti solusinya.</li></ol><p>Karena inti pembicaraan dibuka di awal dan ditegaskan kembali di akhir, paragraf ini berpola <strong>campuran</strong>.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Jebakan Pikir Umum</th><th>Cara Berpikir Tepat</th></tr><tr><td>Mengambil kalimat (2) karena merasa angka <em>sepuluh sentimeter</em> adalah informasi paling penting.</td><td>Menggabungkan inti kalimat (1) dan kalimat (3) sebagai payung utama paragraf.</td></tr><tr><td>Hanya membaca kalimat pertama tanpa mengecek apakah ada simpulan di kalimat terakhir.</td><td>Selalu mengecek kalimat pertama dan terakhir sebelum memutuskan letak gagasan utama.</td></tr></table></div><p><strong>Langkah Cepat di UTBK:</strong> Baca kalimat pertama dan kalimat terakhir terlebih dahulu. Jika kalimat terakhir diawali kata penyimpul (<em>oleh karena itu</em>, <em>dengan demikian</em>), padukan intinya dengan kalimat pertama.</p><div class="kunci-note"><p>Menemukan pernyataan paling umum—baik di awal, di akhir, maupun keduanya—yang menaungi seluruh rincian dalam paragraf.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Memisahkan Kalimat Utama dari Kalimat Penjelas atau Contoh</h3><p>(1) Pemanfaatan kecerdasan buatan mempercepat deteksi dini penyakit jantung. (2) Sebagai contoh, algoritma pemindai elektrokardiogram mampu mengenali gangguan irama jantung dalam hitungan detik. (3) Teknologi ini juga menekan kesalahan diagnosis hingga dua puluh persen.</p><button type="button" class="btn-toggle" data-reveal="rev-var-2"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><p><strong>Cara Berpikir Tutor:</strong></p><p>Dalam satu paragraf, hanya ada satu gagasan payung, sementara sisanya bertugas mendukung. Perhatikan alur pembuktian di atas:</p><ol><li><strong>Kalimat (1)</strong> menyatakan klaim utama secara luas: <em>kecerdasan buatan mempercepat deteksi dini penyakit jantung</em>.</li><li><strong>Kalimat (2)</strong> diawali frasa <em>sebagai contoh</em>, yang langsung menandakan bahwa <em>pemindai elektrokardiogram</em> hanyalah ilustrasi kasus.</li><li><strong>Kalimat (3)</strong> menambahkan bukti persentase (<em>dua puluh persen</em>) untuk menguatkan klaim pada kalimat pertama.</li></ol><p>Artinya, kalimat (2) dan (3) otomatis gugur sebagai calon gagasan utama.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Jebakan Pikir Umum</th><th>Cara Berpikir Tepat</th></tr><tr><td>Memilih ilustrasi teknis (<em>pemindai elektrokardiogram</em>) karena terdengar paling spesifik.</td><td>Memilih kalimat (1) yang lingkupnya paling luas dan menaungi seluruh contoh.</td></tr><tr><td>Terkecoh oleh kata rujukan <em>teknologi ini</em> di kalimat (3) seolah-olah kalimat mandiri.</td><td>Menyadari bahwa <em>teknologi ini</em> merujuk balik pada subjek di kalimat (1).</td></tr></table></div><p><strong>Langkah Cepat di UTBK:</strong> Coret kalimat yang berisi angka rinci, kata rujukan (<em>ini</em>, <em>tersebut</em>), atau penanda contoh (<em>misalnya</em>, <em>sebagai contoh</em>). Kalimat yang tersisa itulah gagasan utamanya.</p><div class="kunci-note"><p>Menyaring pernyataan payung yang umum dari kalimat rincian yang ditandai angka statistik, ilustrasi, atau kata rujukan.</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Merangkum Topik Utama Dua Paragraf Berurutan</h3><p>Paragraf 1: Program penghijauan bantaran sungai mengurangi risiko banjir bandang saat curah hujan tinggi. Paragraf 2: Selain mencegah banjir, ruang terbuka hijau di sepanjang sungai juga menurunkan suhu udara perkotaan secara signifikan.</p><button type="button" class="btn-toggle" data-reveal="rev-var-3"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><p><strong>Cara Berpikir Tutor:</strong></p><p>Soal topik lintas paragraf menuntutmu mencari benang merah yang mengikat dua paragraf sekaligus. Mari kita tarik inti masing-masing paragraf:</p><ol><li><strong>Paragraf 1</strong> membahas peran <em>penghijauan bantaran sungai</em> dalam mencegah banjir.</li><li><strong>Paragraf 2</strong> menambah peran <em>ruang terbuka hijau sungai</em> dalam menurunkan suhu kota.</li><li><strong>Irisan Keduanya:</strong> Subjeknya sama-sama <em>penghijauan bantaran sungai</em>, dan isinya sama-sama mengulas <em>manfaat bagi lingkungan kota</em>.</li></ol><p>Maka, topik utamanya harus merangkum kedua manfaat tersebut dalam satu frasa netral: <strong>manfaat ekologis penghijauan bantaran sungai</strong>.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Jebakan Pikir Umum</th><th>Cara Berpikir Tepat</th></tr><tr><td>Memilih topik yang terlalu sempit: <em>pencegahan banjir di bantaran sungai</em> (melupakan Paragraf 2).</td><td>Mencari payung kata yang mencakup pencegahan banjir sekaligus penurunan suhu udara.</td></tr><tr><td>Memilih topik yang terlalu luas: <em>tata kelola lingkungan perkotaan</em> (melebar ke luar teks).</td><td>Mengunci subjek yang berulang di kedua paragraf (<em>penghijauan bantaran sungai</em>).</td></tr></table></div><p><strong>Langkah Cepat di UTBK:</strong> Tulis inti Paragraf 1 dan Paragraf 2 dalam dua kata kunci, lalu pilih opsi jawaban yang memuat kedua unsur tersebut secara seimbang.</p><div class="kunci-note"><p>Menggabungkan irisan gagasan dua paragraf berurutan menjadi satu topik yang tidak terlalu sempit maupun terlalu melebar.</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Memprediksi Gagasan Paragraf Sebelum atau Sesudah Teks</h3><p>Selain memicu gangguan pernapasan akut, paparan polusi udara jangka panjang ternyata juga berdampak serius pada penurunan fungsi kognitif anak usia sekolah.</p><button type="button" class="btn-toggle" data-reveal="rev-var-4"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><p><strong>Cara Berpikir Tutor:</strong></p><p>Penulis artikel yang baik selalu memasang jembatan penghubung antarparagraf. Tugasmu adalah membaca sinyal transisi di tepi teks:</p><ol><li><strong>Untuk menebak paragraf sebelumnya</strong>, lihat kalimat pertama teks. Frasa <em>selain memicu gangguan pernapasan akut</em> membuktikan bahwa gangguan pernapasan sudah dibahas tuntas di paragraf tepat sebelum teks ini.</li><li><strong>Untuk menebak paragraf berikutnya</strong>, lihat kalimat terakhir teks. Jika ada istilah baru atau rencana solusi yang belum dijelaskan detailnya, topik itulah yang akan dibahas selanjutnya.</li></ol><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Jebakan Pikir Umum</th><th>Cara Berpikir Tepat</th></tr><tr><td>Menebak paragraf sebelumnya membahas <em>solusi polusi udara</em> (melompat ke topik lain).</td><td>Mengunci kata kunci tepat di dalam frasa transisi awal (<em>gangguan pernapasan</em>).</td></tr><tr><td>Mengabaikan konjungsi awal seperti <em>namun</em>, <em>selain itu</em>, atau <em>akibatnya</em>.</td><td>Menjadikan konjungsi pertama sebagai kompas untuk melacak isi paragraf sebelumnya.</td></tr></table></div><p><strong>Langkah Cepat di UTBK:</strong> Cek kalimat pertama untuk melacak masa lalu teks (paragraf sebelumnya), dan cek kalimat terakhir untuk melihat masa depan teks (paragraf berikutnya).</p><div class="kunci-note"><p>Membaca petunjuk transisi di kalimat pertama untuk melacak paragraf sebelumnya dan kalimat terakhir untuk memprediksi paragraf berikutnya.</p></div></div></div></section>
+<section class="mod-section" id="uji-pemahaman"><div class="mod-section-head"><div><span class="mod-kicker">Latihan</span><h2 class="mod-sec-title">Uji Pemahaman</h2></div><span class="mod-count">3 soal</span></div><div class="soal-list"><article class="soal-item"><div class="soal-head"><h3>Soal 1</h3><span class="soal-meta-text">PG 5 Opsi</span></div><p>Bacalah paragraf berikut dengan saksama!</p><blockquote>(1) Penerapan sistem pertanian hidroponik di lahan perkotaan semakin diminati masyarakat dalam lima tahun terakhir. (2) Di sejumlah wilayah padat penduduk, warga memanfaatkan atap rumah untuk menanam sayuran hijau tanpa media tanah. (3) Selain menghemat penggunaan air hingga delapan puluh persen, metode ini juga mampu menghasilkan panen lebih cepat dibandingkan pertanian konvensional. (4) Dengan demikian, pertanian hidroponik menjadi solusi efektif untuk memperkuat ketahanan pangan rumah tangga di perkotaan.</blockquote><p>Gagasan utama paragraf tersebut adalah ....</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">minat masyarakat perkotaan terhadap pertanian hidroponik terus meningkat</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">warga perkotaan memanfaatkan atap rumah sebagai lahan tanam sayuran hijau</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">sistem hidroponik mampu menghemat penggunaan air hingga delapan puluh persen</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">pertanian hidroponik merupakan solusi efektif bagi ketahanan pangan perkotaan</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">waktu panen pertanian hidroponik jauh lebih cepat daripada pertanian konvensional</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: D</strong></p><p>Mari kita lacak alur paragraf ini dari awal sampai akhir:</p><ol><li><strong>Kalimat (1) hingga (3)</strong> masih berisi fakta-fakta pendukung: meningkatnya minat warga, contoh pemanfaatan atap rumah, serta rincian hemat air dan kecepatan panen.</li><li><strong>Kalimat (4)</strong> ditutup dengan kata penyimpul <em>dengan demikian</em> yang merangkum seluruh manfaat tadi menjadi satu kesimpulan besar: pertanian hidroponik adalah solusi efektif untuk ketahanan pangan perkotaan.</li></ol><p>Karena gagasan utamanya berada di akhir (pola induktif), jawaban yang paling tepat adalah <strong>D</strong>. Sementara itu, <strong>opsi A</strong>, <strong>B</strong>, <strong>C</strong>, dan <strong>E</strong> keliru karena hanya mengambil potongan rincian dari satu kalimat saja.</p></div></article><article class="soal-item"><div class="soal-head"><h3>Soal 2</h3><span class="soal-meta-text">PG 5 Opsi</span></div><p>Bacalah dua paragraf berikut dengan saksama!</p><blockquote><strong>Paragraf 1:</strong> Digitalisasi layanan perbankan mendorong peningkatan transaksi nontunai di kalangan pelaku usaha mikro. Kemudahan pembayaran melalui kode respons cepat membuat pencatatan arus kas harian menjadi lebih rapi dan transparan.<br /><br /><strong>Paragraf 2:</strong> Di sisi lain, pesatnya adopsi layanan keuangan digital tersebut turut meningkatkan risiko kejahatan siber berupa pencurian data nasabah. Oleh karena itu, literasi keamanan digital perlu diperkuat agar pelaku usaha terhindar dari kerugian finansial.</blockquote><p>Topik utama yang paling tepat untuk merangkum kedua paragraf di atas adalah ....</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">kemudahan pencatatan arus kas melalui sistem pembayaran kode respons cepat</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">ancaman kejahatan siber terhadap keamanan data nasabah perbankan digital</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">manfaat dan tantangan penggunaan layanan keuangan digital bagi pelaku usaha</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">kewajiban peningkatan literasi keamanan siber bagi seluruh nasabah bank</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">percepatan transaksi nontunai di sektor usaha mikro dan menengah</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: C</strong></p><p>Untuk merangkum dua paragraf sekaligus, kita harus mencari payung kata yang mewakili keduanya:</p><ol><li><strong>Paragraf 1</strong> menyoroti sisi positif (<em>manfaat</em>) layanan keuangan digital, yakni transaksi lebih mudah dan pencatatan arus kas lebih rapi.</li><li><strong>Paragraf 2</strong> dibuka dengan frasa <em>di sisi lain</em> yang memunculkan sisi negatif (<em>tantangan</em>), yakni meningkatnya risiko kejahatan siber bagi pelaku usaha.</li></ol><p>Gabungan kedua sisi tersebut dirangkum secara utuh oleh <strong>opsi C</strong> (<em>manfaat dan tantangan penggunaan layanan keuangan digital bagi pelaku usaha</em>). <strong>Opsi A</strong> dan <strong>E</strong> terlalu sempit karena hanya mewakili Paragraf 1, sedangkan <strong>opsi B</strong> dan <strong>D</strong> hanya mengambil sebagian isi Paragraf 2.</p></div></article><article class="soal-item"><div class="soal-head"><h3>Soal 3</h3><span class="soal-meta-text">PG 5 Opsi</span></div><p>Bacalah paragraf berikut!</p><blockquote>(1) Kendati pembangunan jalur kereta cepat berhasil memangkas waktu tempuh antarkota secara signifikan, tingkat keterisian penumpang pada hari kerja masih belum mencapai target optimal. (2) Salah satu penyebab utamanya adalah terbatasnya integrasi moda transportasi lanjutan dari stasiun menuju pusat aktivitas ekonomi. (3) Guna mengatasi hambatan konektivitas tersebut, operator transportasi mulai merancang skema angkutan pengumpan terpadu berbasis bus listrik.</blockquote><p>Berdasarkan transisi wacana pada paragraf di atas, gagasan utama yang paling mungkin dibahas pada paragraf <strong>selanjutnya</strong> adalah ....</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">sejarah pembangunan jalur kereta cepat di berbagai negara maju</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">rincian rancangan layanan angkutan pengumpan yang terintegrasi dengan stasiun</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">perbandingan tarif tiket kereta cepat dengan moda transportasi udara</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">evaluasi penyebab rendahnya minat penumpang pada akhir pekan</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">dampak ekonomi pembangunan stasiun baru di kawasan pinggiran kota</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: B</strong></p><p>Untuk menebak arah paragraf selanjutnya, fokuslah pada bagian paling ujung dari paragraf ini:</p><ol><li><strong>Kalimat (1) dan (2)</strong> sudah tuntas menjelaskan masalah tingkat keterisian penumpang dan penyebabnya.</li><li><strong>Kalimat (3)</strong> memunculkan gagasan baru di akhir paragraf—yakni <em>skema angkutan pengumpan terpadu</em>—yang belum dijelaskan cara kerjanya.</li></ol><p>Dalam alur penulisan artikel yang padu, konsep baru yang menggantung di kalimat penutup akan langsung diuraikan pada paragraf berikutnya. Oleh karena itu, <strong>opsi B</strong> adalah kelanjutan yang paling logis, sedangkan <strong>opsi A</strong>, <strong>C</strong>, <strong>D</strong>, dan <strong>E</strong> melenceng dari petunjuk kalimat terakhir.</p></div></article></div></section>
     </div>
-    <div class="footer">content/ppu/ppu-04-01.json &middot; 2026-12-28 09:59 WIB</div>
+    <div class="footer">content/ppu/ppu-04-01.json &middot; 2026-12-28 12:58 WIB</div>
   </main>
   
 <script>
@@ -880,7 +1792,7 @@
       });
     }
 
-    function setRevealState(btn, open) {
+    function setRevealState(btn, open, pickedIdx = null) {
       const revId = btn.getAttribute('data-reveal');
       const box = document.getElementById(revId);
       if (!box) return;
@@ -889,8 +1801,8 @@
       const labelOpen = btn.getAttribute('data-label-open') || 'Sembunyikan Pembahasan';
       btn.textContent = open ? labelOpen : labelClosed;
       const tcId = btn.getAttribute('data-tc');
-      if (tcId && open) highlightTcGroup(tcId, null);
-      const card = btn.closest('.card');
+      if (tcId && open) highlightTcGroup(tcId, pickedIdx);
+      const card = btn.closest('.card, .soal-item');
       if (card) {
         card.querySelectorAll('.bs-ans').forEach((el) => el.classList.toggle('open', open));
       }
@@ -901,9 +1813,9 @@
       opt.addEventListener('click', () => {
         const gid = opt.getAttribute('data-group');
         const oi = parseInt(opt.getAttribute('data-oi'), 10);
-        highlightTcGroup(gid, oi);
         const btn = document.querySelector('.btn-toggle[data-tc="' + gid + '"]');
-        if (btn) setRevealState(btn, true);
+        if (btn) setRevealState(btn, true, oi);
+        else highlightTcGroup(gid, oi);
       });
     });
 

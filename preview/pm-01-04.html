@@ -759,7 +759,88 @@
   }
   .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
   .katex { font-size: 1em; }
-  /* Index page */
+  /* Index page (quieter, anti-slop per DESIGN.md) */
+  .topbar-title {
+    color: var(--text-strong);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .is-index .topbar {
+    background: rgba(11, 17, 32, 0.92);
+    border-bottom: 1px solid var(--border);
+    padding: 9px 2px;
+    margin-bottom: 18px;
+  }
+  .is-index .font-ctrl {
+    background: transparent;
+    border-color: var(--border);
+  }
+  .is-index .font-ctrl button {
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 9px;
+  }
+  .is-index .font-ctrl button:hover {
+    color: var(--text-strong);
+    background: var(--surface);
+  }
+  .is-index .font-ctrl button#font-reset {
+    color: var(--text-strong);
+    border-color: var(--border);
+  }
+  .index-head {
+    margin: 0 2px 16px;
+  }
+  .index-head h1 {
+    margin: 0 0 4px;
+    font-size: 1.35em;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--text-strong);
+    line-height: 1.25;
+  }
+  .index-head p {
+    margin: 0;
+    font-size: 0.9em;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 8px;
+  }
+  .filter-bar-sub {
+    margin-bottom: 16px;
+  }
+  .filter-chip {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.78em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+  }
+  .filter-chip:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .filter-chip.active {
+    background: var(--surface-3);
+    border-color: var(--border-strong);
+    color: var(--text-strong);
+  }
+  .index-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
   .index-link {
     display: block;
     text-decoration: none;
@@ -767,43 +848,874 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 12px 13px;
-    margin-bottom: 8px;
+    padding: 13px 14px;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
   }
-  .index-link:hover { border-color: var(--accent); }
-  .index-link.is-todo { opacity: 0.78; }
-  .index-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; align-items: center; }
-  .index-pill {
-    display: inline-block;
-    padding: 1px 7px;
-    border-radius: 999px;
-    font-size: 0.7em;
-    font-weight: 700;
-    border: 1px solid var(--border-strong);
-    background: var(--surface-2);
-    color: var(--accent-soft);
+  .index-link:hover {
+    border-color: var(--border-strong);
+    background: #131c2e;
   }
-  .index-pill.ready { background: var(--ok-soft); border-color: var(--ok); color: var(--ok-text); }
-  .index-pill.todo { background: var(--surface-2); border-color: var(--border-strong); color: var(--text-muted); }
-  .index-pill.unik { background: rgba(167, 139, 250, 0.16); border-color: rgba(167, 139, 250, 0.42); color: #DDD6FE; }
-  .index-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; font-size: 0.95em; }
-  .index-meta { font-size: 0.77em; color: var(--text-muted); }
-  .filter-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
-  .filter-chip {
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
+  .index-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .index-link.is-todo .index-title {
+    color: var(--text);
+  }
+  .index-row-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .index-code {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.75em;
+    font-weight: 500;
+    letter-spacing: 0.02em;
     color: var(--text-muted);
-    border-radius: 999px;
-    padding: 4px 10px;
-    font-size: 0.76em;
-    font-weight: 600;
-    cursor: pointer;
   }
-  .filter-chip.active { background: #0284C7; border-color: var(--accent); color: #fff; }
+  .index-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.75em;
+    font-weight: 500;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .index-status.ready {
+    color: var(--ok-text);
+  }
+  .index-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--ok);
+    flex-shrink: 0;
+  }
+  .index-title {
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: 1.02em;
+    line-height: 1.38;
+    margin: 0 0 4px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .index-meta {
+    font-size: 0.8em;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+  }
   .footer { margin-top: 20px; text-align: center; font-size: 11px; color: #64748B; }
   @media (max-width: 390px) {
     body { padding: 8px 6px 40px; }
     .card { padding: 12px; }
+  }
+
+  /* Module content page (quieter, anti-slop per DESIGN.md — scoped to .is-module) */
+  .is-module {
+    padding: 0 4px;
+  }
+  .is-module .topbar {
+    background: rgba(11, 17, 32, 0.94);
+    border-bottom: 1px solid var(--border);
+    padding: 9px 2px;
+    margin-bottom: 18px;
+  }
+  .is-module .topbar a {
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 13px;
+    transition: color 0.15s ease;
+  }
+  .is-module .topbar a:hover {
+    color: var(--text-strong);
+  }
+  .is-module .font-ctrl {
+    background: transparent;
+    border-color: var(--border);
+  }
+  .is-module .font-ctrl button {
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 9px;
+  }
+  .is-module .font-ctrl button:hover {
+    color: var(--text-strong);
+    background: var(--surface);
+  }
+  .is-module .font-ctrl button#font-reset {
+    color: var(--text-strong);
+    border-color: var(--border);
+  }
+  .is-module #content-root {
+    line-height: 1.64;
+  }
+  .is-module #content-root h1 {
+    margin: 0 0 6px;
+    font-size: 1.32em;
+    font-weight: 600;
+    line-height: 1.28;
+    letter-spacing: -0.018em;
+    color: var(--text-strong);
+  }
+  .is-module #content-root h2 {
+    margin: 0 0 10px;
+    font-size: 1.08em;
+    font-weight: 600;
+    line-height: 1.34;
+    letter-spacing: -0.012em;
+    color: var(--text-strong);
+  }
+  .is-module #content-root h3 {
+    margin: 0 0 8px;
+    font-size: 1em;
+    font-weight: 600;
+    line-height: 1.38;
+    color: var(--text-strong);
+  }
+  .is-module #content-root p {
+    margin: 0 0 10px;
+    color: var(--text);
+  }
+  .is-module #content-root ul,
+  .is-module #content-root ol {
+    margin: 6px 0 10px 18px;
+  }
+  .is-module #content-root li {
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .is-module blockquote {
+    margin: 10px 0;
+    padding: 4px 0 4px 12px;
+    background: transparent;
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0;
+    color: var(--text);
+    font-size: 0.95em;
+  }
+  .is-module code {
+    background: var(--surface-3);
+    color: var(--text-strong);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.85em;
+  }
+  .is-module .footer {
+    margin-top: 32px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: #64748B;
+  }
+
+  /* Module Header — max 2 quiet text markers, no badge soup */
+  .mod-header {
+    padding: 2px 0 4px;
+  }
+  .mod-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 0.78em;
+    color: var(--text-muted);
+    line-height: 1.3;
+  }
+  .mod-code {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--text-muted);
+  }
+  .mod-meta-sep {
+    color: var(--border-strong);
+  }
+  .mod-sub {
+    margin-top: 4px;
+    font-size: 0.86em;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  /* Main Sections — strong top dividers & clear reading flow */
+  .mod-section {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border-strong);
+  }
+  .mod-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .mod-section-head .mod-sec-title {
+    margin: 0;
+  }
+  .mod-kicker {
+    display: block;
+    font-size: 0.76em;
+    font-weight: 500;
+    color: var(--accent-soft);
+    margin-bottom: 4px;
+    letter-spacing: 0.01em;
+  }
+  .mod-count {
+    font-size: 0.78em;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .mod-intro {
+    margin: 0 0 14px;
+    padding-left: 12px;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.94em;
+  }
+  .mod-intro p { margin-bottom: 6px; }
+  .mod-intro p:last-child { margin-bottom: 0; }
+
+  /* Visuals & Diagrams — keep SVG clean without stacked frames */
+  .is-module .svg-wrap {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    margin: 12px 0;
+    overflow: hidden;
+    text-align: center;
+  }
+  .is-module .svg-wrap svg {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* Flattened Rule List (Konsep Inti) — hairlines & border-left, zero nested cards */
+  .is-module .rule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 6px;
+  }
+  .is-module .rule-card {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    padding: 15px 0;
+  }
+  .is-module .rule-card:first-child {
+    border-top: none;
+    padding-top: 6px;
+  }
+  .is-module .rule-card:last-child {
+    padding-bottom: 2px;
+  }
+  .is-module .rule-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .is-module .rule-title {
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: 0.98em;
+    line-height: 1.38;
+  }
+  .is-module .cell-simbol {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78em;
+    color: var(--text-muted);
+    background: transparent;
+    border: none;
+    padding: 0;
+    border-radius: 0;
+    font-weight: 500;
+  }
+  .is-module .rule-example {
+    font-size: 0.91em;
+    color: var(--text);
+    background: transparent;
+    border: none;
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0;
+    padding: 2px 0 2px 11px;
+    margin: 0 0 10px;
+  }
+  .is-module .rule-pair {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .is-module .rule-ok,
+  .is-module .rule-err {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 1px 0 1px 11px;
+    font-size: 0.89em;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .is-module .rule-ok {
+    border-left: 2px solid rgba(34, 197, 94, 0.55);
+  }
+  .is-module .rule-err {
+    border-left: 2px solid rgba(239, 68, 68, 0.48);
+  }
+  .is-module .rule-tag {
+    display: inline;
+    font-size: 0.88em;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    margin-right: 5px;
+    margin-bottom: 0;
+  }
+  .is-module .rule-ok .rule-tag { color: var(--ok-text); }
+  .is-module .rule-err .rule-tag { color: var(--err-text); }
+  .is-module .rule-err .rule-tag::after,
+  .is-module .rule-ok .rule-tag::after {
+    content: ":";
+  }
+
+  /* Laci Referensi — single quiet outer surface, flat hairline groups & items */
+  .is-module details.drawer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin: 0;
+    overflow: hidden;
+  }
+  .is-module details.drawer-card > summary {
+    padding: 13px 14px;
+    font-weight: 600;
+    font-size: 0.94em;
+    color: var(--text-strong);
+    line-height: 1.38;
+  }
+  .is-module details.drawer-card > summary::after {
+    color: var(--text-muted);
+    font-size: 0.9em;
+  }
+  .is-module .drawer-body {
+    padding: 0 14px 12px;
+    border-top: 1px solid var(--border);
+  }
+  .drawer-meta {
+    margin: 10px 0 4px;
+    font-size: 0.81em;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .drawer-legend {
+    margin: 4px 0 10px;
+    font-size: 0.76em;
+    color: #64748B;
+    line-height: 1.4;
+  }
+  .is-module details.drawer-group {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    margin-top: 0;
+    overflow: visible;
+  }
+  .is-module details.drawer-group > summary {
+    padding: 11px 0;
+    font-weight: 600;
+    font-size: 0.89em;
+    color: var(--text-strong);
+  }
+  .is-module details.drawer-group > summary::after {
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .is-module .drawer-group-body {
+    padding: 0 0 12px;
+    border-top: none;
+  }
+  .drawer-group-desc {
+    margin: 0 0 6px;
+    font-size: 0.82em;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .is-module .drawer-item {
+    background: transparent;
+    border: none;
+    border-top: 1px solid rgba(30, 41, 59, 0.75);
+    border-radius: 0;
+    padding: 10px 0;
+    margin-top: 0;
+    font-size: 0.87em;
+    line-height: 1.5;
+  }
+  .is-module .drawer-item:first-of-type {
+    border-top: none;
+    padding-top: 4px;
+  }
+  .is-module .drawer-item:last-of-type {
+    padding-bottom: 2px;
+  }
+  .is-module .drawer-item-title {
+    font-weight: 600;
+    color: var(--text-strong);
+    margin-bottom: 3px;
+  }
+  .is-module .drawer-field {
+    margin-top: 4px;
+    color: var(--text);
+  }
+  .is-module .drawer-field-ex {
+    padding-left: 9px;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.96em;
+  }
+  .is-module .drawer-field-trap {
+    padding-left: 9px;
+    border-left: 2px solid rgba(252, 211, 77, 0.42);
+    color: var(--text-muted);
+    font-size: 0.94em;
+  }
+  .is-module .drawer-field-label {
+    display: inline;
+    font-size: 0.9em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-right: 4px;
+  }
+  .is-module .drawer-field-trap .drawer-field-label {
+    color: var(--warn-text);
+  }
+  .is-module .drawer-item .svg-wrap {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 8px 0 2px;
+    padding: 6px;
+  }
+
+  /* Trap list (Yang Sering Bikin Terkecoh) */
+  .trap-list {
+    margin: 4px 0 0;
+    padding: 0 0 0 12px;
+    list-style: none;
+    border-left: 2px solid rgba(252, 211, 77, 0.42);
+  }
+  .trap-list li {
+    margin-bottom: 8px;
+    font-size: 0.93em;
+    line-height: 1.54;
+    color: var(--text);
+  }
+  .trap-list li:last-child { margin-bottom: 0; }
+
+  /* Wacana Drawer & Box */
+  .is-module details.passage-drawer {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 8px 0 12px;
+  }
+  .is-module details.passage-drawer > summary {
+    padding: 9px 12px;
+    font-size: 0.85em;
+    font-weight: 500;
+    color: var(--text-strong);
+  }
+  .is-module details.passage-drawer > summary::after {
+    font-size: 0.85em;
+    color: var(--text-muted);
+  }
+  .is-module .passage-box {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 12px;
+    max-height: 300px;
+    font-size: 0.91em;
+    line-height: 1.65;
+  }
+  .passage-standalone {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    max-height: 320px;
+    overflow-y: auto;
+    font-size: 0.91em;
+    line-height: 1.65;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Variasi Navigation — quiet single progressive strip */
+  .is-module .var-nav { margin: 2px 0 14px; }
+  .is-module .var-pills { gap: 6px; }
+  .is-module .var-pill {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    border-radius: 8px;
+    padding: 5px 11px;
+    font-size: 0.8em;
+    font-weight: 500;
+    min-width: 38px;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  }
+  .is-module .var-pill:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .is-module .var-pill.active {
+    background: var(--surface-3);
+    border-color: var(--accent);
+    color: var(--accent-soft);
+    font-weight: 600;
+  }
+
+  /* Tebak Cepat — single calm surface directly on bg */
+  .is-module .tc-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0 8px;
+  }
+  .is-module .tc-tag {
+    display: block;
+    font-size: 0.76em;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    color: var(--accent-soft);
+    margin-bottom: 5px;
+  }
+  .is-module .tc-question {
+    font-weight: 500;
+    color: var(--text-strong);
+    font-size: 0.94em;
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  .is-module .tc-explain {
+    background: transparent;
+    border-left: 2px solid rgba(34, 197, 94, 0.6);
+    border-radius: 0;
+    padding: 2px 0 2px 11px;
+    margin: 0 0 12px;
+    font-size: 0.91em;
+    color: var(--text);
+  }
+  .is-module .opsi-item {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 11px;
+    margin-bottom: 7px;
+    font-size: 0.92em;
+    line-height: 1.48;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .is-module .tc-box .opsi-item {
+    background: var(--bg);
+  }
+  .is-module button.opsi-item:not(.benar):not(.salah):hover {
+    border-color: var(--border-strong);
+    background: var(--surface-2);
+  }
+  .is-module .opsi-item.benar,
+  .is-module .tc-box .opsi-item.benar {
+    border-color: rgba(34, 197, 94, 0.65);
+    background: rgba(20, 83, 45, 0.24);
+    color: var(--text-strong);
+  }
+  .is-module .opsi-item.salah,
+  .is-module .tc-box .opsi-item.salah {
+    border-color: rgba(239, 68, 68, 0.55);
+    background: rgba(127, 29, 29, 0.22);
+    color: #FEE2E2;
+  }
+  .is-module .opsi-label {
+    font-weight: 600;
+    color: var(--text-muted);
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.9em;
+    min-width: 22px;
+  }
+  .is-module .opsi-item.benar .opsi-label { color: var(--ok-text); }
+  .is-module .opsi-item.salah .opsi-label { color: var(--err-text); }
+
+  /* Diff Cards (Salah -> Benar) — flattened hairlines */
+  .is-module .diff-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 10px 0;
+  }
+  .is-module .diff-card {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    padding: 12px 0;
+    font-size: 0.9em;
+  }
+  .is-module .diff-card:first-child { border-top: none; padding-top: 4px; }
+  .is-module .diff-label {
+    font-size: 0.8em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .is-module .diff-bad,
+  .is-module .diff-good {
+    background: transparent;
+    border-radius: 0;
+    padding: 2px 0 2px 10px;
+    margin-bottom: 6px;
+    font-size: 0.95em;
+  }
+  .is-module .diff-bad {
+    border-left: 2px solid rgba(239, 68, 68, 0.55);
+    color: #FECACA;
+  }
+  .is-module .diff-good {
+    border-left: 2px solid rgba(34, 197, 94, 0.6);
+    color: #DCFCE7;
+  }
+  .is-module .diff-note {
+    margin-top: 4px;
+    font-size: 0.86em;
+    color: var(--text-muted);
+  }
+
+  /* X-Ray Bukti — quiet left-accent note, no bordered pill */
+  .is-module .xray-box {
+    background: transparent;
+    border: none;
+    border-left: 2px solid rgba(56, 189, 248, 0.6);
+    border-radius: 0;
+    padding: 2px 0 2px 12px;
+    margin: 10px 0 12px;
+    font-size: 0.9em;
+  }
+  .is-module .xray-tag {
+    display: block;
+    font-size: 0.82em;
+    font-weight: 600;
+    color: var(--accent-soft);
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin-bottom: 4px;
+  }
+  .is-module .xray-quote {
+    color: var(--text-strong);
+    font-style: italic;
+    margin-bottom: 4px;
+  }
+  .is-module .xray-para {
+    color: var(--ok-text);
+    font-size: 0.94em;
+  }
+
+  /* Kunci Pembeda callout inside reveal box */
+  .kunci-note {
+    margin-top: 12px;
+    padding: 2px 0 2px 11px;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.91em;
+  }
+  .kunci-note p:last-child { margin-bottom: 0; }
+
+  /* Uji Pemahaman — separated by clean horizontal dividers */
+  .soal-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .soal-item {
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+  }
+  .soal-item:first-child {
+    border-top: none;
+    padding-top: 6px;
+  }
+  .soal-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .soal-head h3 {
+    margin: 0 !important;
+    font-size: 0.98em;
+    font-weight: 600;
+    color: var(--text-strong);
+  }
+  .soal-meta-text {
+    font-size: 0.78em;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  /* Format soal — flattened P vs Q, KD, BS, Isian Singkat */
+  .is-module .pq-grid {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    gap: 0;
+    margin: 10px 0 12px;
+    overflow: hidden;
+  }
+  .is-module .pq-col {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 10px 12px;
+  }
+  .is-module .pq-col + .pq-col {
+    border-left: 1px solid var(--border);
+  }
+  .is-module .pq-head {
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 0.8em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+  .is-module .kd-stmt {
+    background: transparent;
+    border: none;
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0;
+    padding: 2px 0 2px 11px;
+    margin: 8px 0;
+    font-size: 0.93em;
+  }
+  .is-module .bs-list {
+    gap: 0;
+    margin: 10px 0 12px;
+    border-top: 1px solid var(--border);
+  }
+  .is-module .bs-card {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    padding: 10px 0;
+    font-size: 0.91em;
+  }
+  .is-module .bs-no {
+    font-size: 0.78em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+  }
+  .is-module .bs-ans {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(30, 41, 59, 0.7);
+    font-size: 0.88em;
+    color: var(--text-muted);
+  }
+  .is-module .bs-pill-true,
+  .is-module .bs-pill-false {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin-right: 6px;
+    font-size: 0.94em;
+    font-weight: 600;
+  }
+  .is-module .bs-pill-true { color: var(--ok-text); }
+  .is-module .bs-pill-false { color: var(--err-text); }
+  .is-module .short-answer-box {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 10px 0 6px;
+  }
+  .is-module .short-answer-label {
+    font-size: 0.78em;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: none;
+    letter-spacing: 0;
+    margin-bottom: 6px;
+  }
+  .is-module .short-answer-input {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    padding: 10px 12px;
+  }
+
+  /* Buttons & Reveal */
+  .is-module .btn-toggle {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--accent-soft);
+    font-size: 0.87em;
+    font-weight: 500;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .is-module .btn-toggle:hover {
+    border-color: var(--accent);
+    background: var(--surface-3);
+  }
+  .is-module .reveal-box {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .is-module .step-block {
+    border-left: 2px solid var(--border-strong);
+    padding-left: 12px;
+    margin: 8px 0;
+  }
+  .is-module .table-wrap {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .is-module th {
+    background: var(--surface-3);
+    font-weight: 600;
+  }
+  @media (max-width: 390px) {
+    body { padding: 8px 10px 44px; }
+    .is-module { padding: 0 2px; }
   }
 </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
@@ -813,22 +1725,22 @@
 
 </head>
 <body>
-  <main class="container">
+  <main class="container is-module">
     <div class="topbar">
       <a href="index.html">&larr; Daftar</a>
       <div class="font-ctrl" aria-label="Ukuran teks"><button type="button" id="font-dec" aria-label="Perkecil teks">A-</button><button type="button" id="font-reset" aria-label="Reset ukuran teks">A</button><button type="button" id="font-inc" aria-label="Perbesar teks">A+</button></div>
     </div>
     <div id="content-root">
-      <div class="card"><div class="meta-row"><span class="badge">Subtes 7: Penalaran Matematika (PM)</span><span class="badge">INTI</span><span class="badge-freq">&#128293; Sangat Tinggi</span></div><h1>Optimasi Biaya dan Perencanaan Anggaran</h1><div class="cell-sub">Bab 1: Aritmetika Sosial dan Keuangan</div></div>
-<div class="card"><h2>Pemantik Cepat</h2><p>Panitia butuh 66 kursi dengan pilihan sewa Minibus A (12 kursi, Rp1,35 juta) dan Minibus B (18 kursi, Rp1,9 juta). Jika memilih 4 Minibus B karena tarif per kursinya lebih murah, apakah biayanya sudah paling hemat?</p><div style="margin-top:8px;"><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item" ><div class="opsi-text">Ya, karena tarif per kursi Minibus B paling murah</div></div><div class="opsi-item benar" ><div class="opsi-text">Belum tentu, campuran 3 Minibus B dan 1 Minibus A lebih murah</div></div><p>Tarif satuan termurah sering menyisakan kursi kosong yang tetap harus dibayar. Campuran 3 Minibus B dan 1 Minibus A pas memuat 66 kursi seharga Rp7,05 juta, lebih hemat Rp550 ribu daripada 4 Minibus B (Rp7,6 juta).</p></div></div></div>
-<div class="card"><h2>Ringkasan Konsep</h2><p>Soal optimasi biaya di UTBK menguji cara mengambil keputusan paling hemat saat dibatasi kapasitas, aturan tarif, dan pagu dana:</p><ul><li><strong>Campuran Paket:</strong> Cari total biaya terkecil $\sum (n_i \times P_i)$ asalkan kapasitasnya cukup, yaitu $\sum (n_i \times K_i) \ge K_{\text{target}}$.</li><li><strong>Tarif Berjenjang (Progresif):</strong> Hitung tagihan per lapisan pemakaian dari bawah ke atas, jangan langsung dikali tarif tertinggi.</li><li><strong>Batas Anggaran:</strong> Untuk memaksimalkan satu pos fleksibel, tekan semua pos wajib lainnya ke batas minimum.</li><li><strong>Sewa vs Beli:</strong> Bandingkan biaya sewa $C_{\text{sewa}} = v_1 t$ dengan biaya beli bersih $C_{\text{beli}} = (F - S) + v_2 t$.</li></ul></div>
-<details class="drawer-card"><summary>Katalog Rumus &amp; Strategi Optimasi Biaya dan Perencanaan Anggaran</summary><div class="drawer-body"><div class="cell-sub" style="margin-top:8px;">4 kelompok &middot; 12 entri — buka bila perlu. Ringkasan rumus praktis, contoh hitung cepat, dan jebakan yang paling sering muncul di UTBK-SNBT.</div><details class="drawer-group"><summary>Memilih Campuran Paket Paling Hemat</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Menentukan kombinasi paket termurah agar kuota minimal terpenuhi tanpa banyak sisa terbuang.</div><div class="drawer-item"><div class="drawer-item-title">Cek Harga per Satuan (Unit Cost)</div><div class="drawer-field"><span class="drawer-field-label">Konsep / Rumus &amp; Syarat</span>Bagi harga paket dengan kapasitasnya, $r_i = \frac{P_i}{K_i}$, agar kamu tahu paket mana yang paling irit secara satuan.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Paket A (10 GB, Rp40.000) biayanya <strong>Rp4.000/GB</strong>, lebih hemat daripada Paket B (6 GB, Rp30.000) yang <strong>Rp5.000/GB</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Paket dengan harga per satuan termurah belum tentu jadi pemenang jika menyisakan banyak kapasitas kosong.</div></div><div class="drawer-item"><div class="drawer-item-title">Uji Campuran Paket Bilangan Bulat</div><div class="drawer-field"><span class="drawer-field-label">Konsep / Rumus &amp; Syarat</span>Cari jumlah paket $(n_1, n_2)$ berupa bilangan cacah yang meminimalkan $P_1 n_1 + P_2 n_2$ dengan syarat $K_1 n_1 + K_2 n_2 \ge K_{\text{target}}$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Butuh 13 kursi; pilihan SUV 5 kursi (Rp200.000) dan sedan 4 kursi (Rp170.000) paling hemat di <strong>1 SUV + 2 sedan = Rp540.000</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Siswa sering langsung ambil 3 SUV (15 kursi = Rp600.000) tanpa mengecek opsi campuran yang pas di 13 kursi.</div></div><div class="drawer-item"><div class="drawer-item-title">Bandingkan Paket Besar Tunggal vs Campuran</div><div class="drawer-field"><span class="drawer-field-label">Konsep / Rumus &amp; Syarat</span>Bandingkan biaya membulatkan paket besar ke atas, $\lceil \frac{K_{\text{target}}}{K_{\text{besar}}} \rceil \times P_{\text{besar}}$, dengan campuran paket besar ditambah paket kecil.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Butuh 22 porsi katering dengan Paket 10 porsi (Rp180.000) dan Paket 5 porsi (Rp120.000): 2 paket besar + 1 paket kecil (<strong>Rp480.000</strong>) lebih murah daripada 3 paket besar (<strong>Rp540.000</strong>).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Jangan malas mengecek apakah menambah 1 paket kecil lebih murah daripada menambah 1 paket besar.</div></div></div></details><details class="drawer-group"><summary>Menghitung Tarif Progresif &amp; Berjenjang</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Memecah pemakaian atau penghasilan ke tiap lapisan tarif secara bertahap.</div><div class="drawer-item"><div class="drawer-item-title">Pecah Pemakaian per Lapisan (Blok Tarif)</div><div class="drawer-field"><span class="drawer-field-label">Konsep / Rumus &amp; Syarat</span>Bagi total pemakaian $Q$ ke tiap lapisan $\Delta Q_i$, lalu jumlahkan hasilnya: $\sum (\Delta Q_i \times T_i)$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Pakai air $25\text{ m}^3$: $10\text{ m}^3$ pertama $\times$ Rp2.000 + $10\text{ m}^3$ kedua $\times$ Rp3.000 + sisa $5\text{ m}^3 \times$ Rp5.000 = <strong>Rp75.000</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Jebakan klasik: mengalikan seluruh $25\text{ m}^3$ langsung dengan tarif tertinggi Rp5.000.</div></div><div class="drawer-item"><div class="drawer-item-title">Tarif Parkir dengan Pembulatan Jam ke Atas</div><div class="drawer-field"><span class="drawer-field-label">Konsep / Rumus &amp; Syarat</span>Bulatkan total waktu parkir $t$ ke atas dalam satuan jam ($\lceil t \rceil$), lalu hitung tarif jam pertama ditambah sisa jam berikutnya.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Parkir 3 jam 15 menit dihitung <strong>4 jam</strong>; tarif Rp5.000 (jam pertama) + $3 \times$ Rp3.000 = <strong>Rp14.000</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Jangan hitung menit sisa secara pecahan; aturan parkir UTBK biasanya membulatkan kelebihan menit jadi 1 jam penuh.</div></div><div class="drawer-item"><div class="drawer-item-title">Pajak Progresif Setelah Batas Bebas Pajak</div><div class="drawer-field"><span class="drawer-field-label">Konsep / Rumus &amp; Syarat</span>Kurangi dulu penghasilan kotor dengan batas bebas pajak ($\text{PKP} = Y - \text{PTKP}$) sebelum dikalikan persen pajak.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Penghasilan Rp70 juta, batas bebas pajak Rp54 juta; pajak $5\%$ hanya dikenakan pada selisihnya, yaitu <strong>Rp16 juta = Rp800.000</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Kesalahan paling sering adalah langsung mengalikan persen pajak dengan penghasilan Rp70 juta.</div></div></div></details><details class="drawer-group"><summary>Mengatur Anggaran dengan Batas Pos</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Membagi dana terbatas agar semua syarat minimum dan maksimum tiap pos terpenuhi.</div><div class="drawer-item"><div class="drawer-item-title">Trik Kunci Pos Lain di Batas Minimum</div><div class="drawer-field"><span class="drawer-field-label">Konsep / Rumus &amp; Syarat</span>Agar dana untuk pos target $X$ maksimal, tekan semua pos wajib lain ke batas minimumnya: $X_{\text{maks}} = B_{\text{total}} - \sum M_{\text{min}, i}$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Dana Rp10 juta, wajib konsumsi minimal Rp3 juta dan sewa minimal Rp2 juta; dana maksimal dekorasi adalah <strong>Rp5 juta</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Jangan ambil nilai tengah di pos wajib saat soal meminta nilai maksimum untuk pos target.</div></div><div class="drawer-item"><div class="drawer-item-title">Ubah Batas Persen ke Rupiah di Awal</div><div class="drawer-field"><span class="drawer-field-label">Konsep / Rumus &amp; Syarat</span>Konversi dulu semua syarat persen menjadi nominal rupiah ($p_{\text{min}} \cdot B \le X_i \le p_{\text{maks}} \cdot B$) supaya lebih mudah dikurangi.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Anggaran Rp20 juta dengan pos logistik $25\% - 40\%$ berarti dana logistik harus di rentang <strong>Rp5 juta sampai Rp8 juta</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Hati-hati, persen tiap pos selalu mengacu ke total anggaran awal, bukan ke sisa dana.</div></div><div class="drawer-item"><div class="drawer-item-title">Hitung Jumlah Barang Maksimal (Bulatkan ke Bawah)</div><div class="drawer-field"><span class="drawer-field-label">Konsep / Rumus &amp; Syarat</span>Bagi sisa dana maksimal dengan harga satu barang, lalu bulatkan ke bawah: $n_{\text{maks}} = \lfloor \frac{X_{\text{maks}}}{P_{\text{unit}}} \rfloor$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Sisa dana suvenir Rp1.450.000 dengan harga Rp60.000/buah menghasilkan $\lfloor 24,16 \rfloor =$ <strong>24 buah</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Membulatkan ke atas jadi 25 buah akan membuat anggaran jebol melewati pagu.</div></div></div></details><details class="drawer-group"><summary>Membandingkan Sewa vs Beli (Biaya Tetap &amp; Variabel)</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Menghitung titik impas (BEP) dua opsi biaya linear untuk memilih yang paling untung.</div><div class="drawer-item"><div class="drawer-item-title">Rumus Biaya Total Linear ($C(t)$)</div><div class="drawer-field"><span class="drawer-field-label">Konsep / Rumus &amp; Syarat</span>Susun total biaya dari biaya tetap $F$ ditambah biaya variabel $v$ dikali jumlah pemakaian $t$: $C(t) = F + v \cdot t$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Cetak buku butuh biaya desain tetap Rp500.000 plus Rp20.000/buku; untuk 100 buku totalnya <strong>Rp2.500.000</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Jangan sampai tertukar antara angka yang cuma dibayar sekali ($F$) dan angka yang ikut bertambah ($v$).</div></div><div class="drawer-item"><div class="drawer-item-title">Cari Titik Impas (Break-Even Point)</div><div class="drawer-field"><span class="drawer-field-label">Konsep / Rumus &amp; Syarat</span>Samakan kedua fungsi biaya ($F_1 + v_1 t = F_2 + v_2 t$) untuk menemukan waktu impas: $t_{\text{BEP}} = \frac{F_2 - F_1}{v_1 - v_2}$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Sewa Rp50.000/hari vs beli Rp600.000 plus rawat Rp10.000/hari impas pada $t = \frac{600.000}{40.000} =$ <strong>15 hari</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Jika $t_{\text{BEP}}$ berupa pecahan, opsi dengan biaya harian lebih murah baru menang di bilangan bulat setelahnya.</div></div><div class="drawer-item"><div class="drawer-item-title">Kurangi Harga Beli dengan Nilai Jual Kembali</div><div class="drawer-field"><span class="drawer-field-label">Konsep / Rumus &amp; Syarat</span>Jika barang dijual lagi seharga $S$ di akhir acara, biaya modal bersihnya tinggal $(F - S)$, jadi $C_{\text{beli}} = (F - S) + v_2 t$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Beli alat Rp5 juta lalu dijual lagi Rp3 juta setelah dipakai berarti biaya modal bersihnya cuma <strong>Rp2 juta</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Lupa mengurangkan nilai jual kembali akan membuat opsi beli terlihat jauh lebih boros dari aslinya.</div></div></div></details></div></details>
-<div class="card"><h2>Yang Sering Bikin Terkecoh</h2><ul><li>Mengalikan seluruh total pemakaian langsung dengan tarif lapisan tertinggi pada soal tarif berjenjang.</li><li>Lupa mengurangi harga beli dengan nilai jual kembali (resale value), atau mengabaikan kursi/kapasitas kosong yang ikut terbayar.</li></ul></div>
-<div class="card"><h2>Wacana Utama</h2><div class="passage-hint">Geser di dalam kotak untuk membaca. Di Variasi &amp; Soal juga tersedia tombol buka wacana.</div><div class="passage-box"><p>Panitia Ekspedisi Riset &amp; Bakti Sosial Mahasiswa Universitas Nusantara merancang kegiatan lapangan selama 4 hari untuk 66 peserta. Total pagu anggaran operasional yang tersedia adalah Rp30.000.000,00. Berikut rincian biaya dan aturan dari kampus:</p><ol><li><strong>Transportasi Rombongan (Paket 4 Hari):</strong></li></ol><ul><li>Minibus Tipe A (kapasitas 12 penumpang): Rp1.350.000,00 per unit.</li><li>Minibus Tipe B (kapasitas 18 penumpang): Rp1.900.000,00 per unit.</li></ul><ol><li><strong>Tarif Air Bersih Posko (Berjenjang per Total Pemakaian Kegiatan):</strong></li></ol><ul><li>Blok I ($0 - 50\text{ m}^3$, maksimal $50\text{ m}^3$ pertama): Rp4.000,00 per $\text{m}^3$.</li><li>Blok II ($51 - 120\text{ m}^3$, maksimal $70\text{ m}^3$ berikutnya): Rp6.500,00 per $\text{m}^3$.</li><li>Blok III (di atas $120\text{ m}^3$): Rp9.000,00 per $\text{m}^3$.</li><li>Biaya beban tetap meteran: Rp50.000,00 (sekali bayar untuk seluruh kegiatan).</li></ul><ol><li><strong>Aturan Pembagian Pagu Anggaran (Rp30.000.000,00):</strong></li></ol><ul><li>Pos Konsumsi: minimal $35\%$ dan maksimal $45\%$ dari pagu.</li><li>Pos Logistik &amp; Kesehatan: minimal $20\%$ dan maksimal $30\%$ dari pagu.</li><li>Pos Transportasi &amp; Utilitas: sesuai tagihan riil, tetapi maksimal $30\%$ dari pagu.</li><li>Pos Dana Cadangan: minimal $10\%$ dari pagu.</li></ul><ol><li><strong>Pengadaan 1 Unit Drone Pemetaan Lapangan ($t$ Hari):</strong></li></ol><ul><li><strong>Opsi Sewa:</strong> Rp650.000,00 per hari (sudah termasuk baterai cadangan dan perawatan).</li><li><strong>Opsi Beli:</strong> Harga beli Rp4.200.000,00 ditambah biaya operasional dan asuransi Rp150.000,00 per hari. Setelah kegiatan selesai, drone bisa dijual kembali seharga Rp2.200.000,00.</li></ul></div></div>
-<div class="card"><h2>Variasi Soal</h2><div class="legacy-note">Draf pra-revisi: tab variasi diratakan ke 1 deret progresif.</div><div class="var-nav"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button></div></div><div class="var-panel active" id="var-1"><h3>V1. Kombinasi Paket Termurah untuk Target Kapasitas</h3><p>Merujuk pada poin 1 stimulus utama, panitia harus mengangkut 66 peserta memakai campuran Minibus Tipe A (12 kursi, Rp1.350.000,00) dan Tipe B (18 kursi, Rp1.900.000,00) dengan biaya sehemat mungkin.</p><button type="button" class="btn-toggle" data-reveal="rev-var-1"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><div class="step-block"><p><strong>1. Tangkap Masalahnya</strong></p><p>Kita perlu menampung minimal 66 orang. Kalau dicek sekilas, Minibus B memang lebih murah per kursinya, tapi kita tidak boleh langsung pakai Minibus B semua tanpa cek sisa kursi kosongnya.</p><p><strong>2. Susun Modelnya</strong></p><p>Misalkan $x$ adalah jumlah Minibus A dan $y$ adalah jumlah Minibus B ($x, y$ bilangan cacah). Target kita adalah menekan biaya $Z = 1.350.000x + 1.900.000y$ dengan syarat kapasitas $12x + 18y \ge 66$. Supaya gampang dihitung, bagi syarat itu dengan 6 menjadi $2x + 3y \ge 11$.</p><p><strong>3. Uji Kombinasi Terdekat</strong></p><p>Mulai dari paket yang tarif per kursinya paling murah (Minibus B), lalu turunkan satu per satu:</p><ul><li><strong>Pakai 4 Tipe B ($y = 4, x = 0$):</strong> Kapasitas 72 kursi, biaya $4 \times \text{Rp}1.900.000,00 = \text{Rp}7.600.000,00$.</li><li><strong>Pakai 3 Tipe B + 1 Tipe A ($y = 3, x = 1$):</strong> Kapasitas pas 66 kursi, biaya $3(\text{Rp}1.900.000,00) + \text{Rp}1.350.000,00 = \text{Rp}7.050.000,00$.</li><li><strong>Pakai 2 Tipe B + 3 Tipe A ($y = 2, x = 3$):</strong> Kapasitas 72 kursi, biaya $2(\text{Rp}1.900.000,00) + 3(\text{Rp}1.350.000,00) = \text{Rp}7.850.000,00$.</li></ul><p>Terlihat jelas, kombinasi <strong>1 Minibus A dan 3 Minibus B</strong> paling hemat karena tidak membuang satu pun kursi kosong.</p></div><div class="card-soft"><p>Selalu uji 2–3 kombinasi bilangan bulat di sekitar target kapasitas. Paket satuan termurah sering kalah gara-gara menyisakan kursi kosong.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Menghitung Tagihan Tarif Berjenjang (Progresif)</h3><p>Merujuk pada poin 2 stimulus utama, total pemakaian air bersih posko selama 4 hari tercatat sebesar 140 meter kubik.</p><button type="button" class="btn-toggle" data-reveal="rev-var-2"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><div class="step-block"><p><strong>1. Tangkap Masalahnya</strong></p><p>Total air yang terpakai adalah $140\text{ m}^3$. Ingat aturan tarif berjenjang: kita harus memecah volume ini ke tiga blok tarif secara berurutan, lalu tambahkan biaya beban tetap Rp50.000,00 di akhir.</p><p><strong>2. Pecah Volume per Blok</strong></p><p>Isi penuh dulu blok terbawah sebelum naik ke blok berikutnya:</p><ul><li><strong>Blok I ($0 - 50\text{ m}^3$):</strong> Terisi penuh $V_1 = 50\text{ m}^3$.</li><li><strong>Blok II ($51 - 120\text{ m}^3$):</strong> Lebar bloknya $120 - 50 = 70\text{ m}^3$, terisi penuh $V_2 = 70\text{ m}^3$.</li><li><strong>Blok III (di atas $120\text{ m}^3$):</strong> Sisanya masuk ke sini, yaitu $V_3 = 140 - 120 = 20\text{ m}^3$.</li></ul><p><strong>3. Hitung Total Tagihan</strong></p><p>Kalikan tiap lapisan dengan tarifnya masing-masing:</p><ul><li>Blok I: $50 \times \text{Rp}4.000,00 = \text{Rp}200.000,00$</li><li>Blok II: $70 \times \text{Rp}6.500,00 = \text{Rp}455.000,00$</li><li>Blok III: $20 \times \text{Rp}9.000,00 = \text{Rp}180.000,00$</li></ul><p>Tambahkan biaya beban tetap: $\text{Rp}50.000,00 + \text{Rp}200.000,00 + \text{Rp}455.000,00 + \text{Rp}180.000,00 = \text{Rp}885.000,00$.</p></div><div class="card-soft"><p>Pecah pemakaian dari lapisan paling bawah sampai habis. Jangan pernah mengalikan langsung $140\text{ m}^3$ dengan tarif tertinggi Rp9.000,00.</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Alokasi Anggaran dengan Batas Minimum dan Maksimum Pos</h3><p>Merujuk pada poin 3 stimulus utama, biaya riil Transportasi dan Utilitas Air terpakai Rp7.935.000,00 dari pagu Rp30.000.000,00. Panitia ingin memaksimalkan dana untuk pos Logistik dan Kesehatan.</p><button type="button" class="btn-toggle" data-reveal="rev-var-3"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><div class="step-block"><p><strong>1. Tangkap Masalahnya</strong></p><p>Dari total dana Rp30.000.000,00, pos Transportasi &amp; Utilitas sudah mengambil Rp7.935.000,00. Agar pos Logistik &amp; Kesehatan ($L$) mendapat dana sebesar mungkin, semua pos lain yang tersisa harus kita tekan ke batas minimumnya.</p><p><strong>2. Ubah Batas Persen ke Rupiah</strong></p><p>Hitung dulu sisa dana setelah dipotong Transportasi &amp; Utilitas: $\text{Rp}30.000.000,00 - \text{Rp}7.935.000,00 = \text{Rp}22.065.000,00$. Lalu kunci dua pos wajib lainnya di batas paling bawah:</p><ul><li><strong>Konsumsi minimal ($35\%$):</strong> $0,35 \times \text{Rp}30.000.000,00 = \text{Rp}10.500.000,00$.</li><li><strong>Dana Cadangan minimal ($10\%$):</strong> $0,10 \times \text{Rp}30.000.000,00 = \text{Rp}3.000.000,00$.</li></ul><p><strong>3. Hitung Sisa &amp; Cek Plafon Maksimum</strong></p><p>Sisa dana untuk pos Logistik menjadi $\text{Rp}22.065.000,00 - \text{Rp}10.500.000,00 - \text{Rp}3.000.000,00 = \text{Rp}8.565.000,00$. Jangan langsung berhenti! Cek dulu apakah angka ini menabrak batas atas Logistik ($30\% = \text{Rp}9.000.000,00$). Karena Rp8.565.000,00 masih di bawah Rp9.000.000,00, nilai tersebut sah sebagai anggaran maksimumnya.</p></div><div class="card-soft"><p>Kunci semua pos lain di batas minimum, hitung sisanya, lalu wajib cek apakah hasil akhirnya melewati plafon maksimum pos target.</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Keputusan Sewa vs Beli dengan Nilai Jual Kembali</h3><p>Merujuk pada poin 4 stimulus utama, panitia membandingkan opsi sewa atau beli 1 unit drone pemetaan berdasarkan lama kegiatan t hari.</p><button type="button" class="btn-toggle" data-reveal="rev-var-4"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><div class="step-block"><p><strong>1. Tangkap Masalahnya</strong></p><p>Kita membandingkan dua skema biaya untuk durasi $t$ hari: sewa Rp650.000,00/hari vs beli Rp4.200.000,00 plus operasional Rp150.000,00/hari. Kuncinya, drone yang dibeli bisa dijual lagi seharga Rp2.200.000,00 di akhir acara.</p><p><strong>2. Susun Fungsi Biaya Keduanya</strong></p><ul><li><strong>Opsi Sewa:</strong> $C_{\text{sewa}}(t) = 650.000t$.</li><li><strong>Opsi Beli Bersih:</strong> Modal yang benar-benar hangus hanyalah selisih harga beli dan harga jual kembali, yaitu $\text{Rp}4.200.000,00 - \text{Rp}2.200.000,00 = \text{Rp}2.000.000,00$. Jadi, $C_{\text{beli}}(t) = 2.000.000 + 150.000t$.</li></ul><p><strong>3. Cari Titik Impasnya</strong></p><p>Samakan kedua biaya untuk melihat kapan keduanya seimbang:</p><p>$$650.000t = 2.000.000 + 150.000t \Rightarrow 500.000t = 2.000.000 \Rightarrow t = 4\text{ hari}$$</p><p>Saat kegiatan berlangsung 4 hari, kedua opsi sama persis (Rp2.600.000,00). Jika kegiatan diperpanjang jadi 5 hari atau lebih, <strong>Opsi Beli</strong> langsung lebih hemat karena biaya hariannya jauh lebih kecil.</p></div><div class="card-soft"><p>Pada opsi beli, biaya tetap bersih adalah harga beli dikurangi nilai jual kembali, bukan harga beli utuhnya.</p></div></div></div></div>
-<h3>Uji Pemahaman (3 Soal)</h3><div class="card"><h3>Soal 1<span class="soal-meta-badge">PG 5 Opsi</span></h3><p>Merujuk pada rincian biaya transportasi (Minibus A: 12 kursi, Rp1.350.000,00; Minibus B: 18 kursi, Rp1.900.000,00) dan tarif air berjenjang di stimulus utama, pada hari keberangkatan peserta bertambah 4 orang menjadi total 70 peserta. Sementara itu, pemakaian air bersih posko selama 4 hari tercatat sebesar $135\text{ m}^3$. Berapakah total biaya minimum gabungan untuk pos Transportasi dan Utilitas Air?</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Rp7.890.000,00</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Rp8.440.000,00</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Rp8.690.000,00</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Rp8.865.000,00</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Rp9.240.000,00</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: B</strong></p><p>Hitung satu per satu agar rapi:</p><ol><li><strong>Transportasi (70 peserta):</strong> Campuran 3 Tipe B + 1 Tipe A (66 kursi) sudah tidak muat. Mari uji dua opsi terdekat: 4 Tipe B (72 kursi) seharga $4 \times \text{Rp}1.900.000,00 = \text{Rp}7.600.000,00$, sedangkan 2 Tipe B + 3 Tipe A (72 kursi) seharga $\text{Rp}3.800.000,00 + \text{Rp}4.050.000,00 = \text{Rp}7.850.000,00$. Jadi, termurah adalah <strong>Rp7.600.000,00</strong>.</li><li><strong>Air Bersih ($135\text{ m}^3$):</strong> Pecah ke tiga blok ditambah beban tetap Rp50.000,00: $\text{Rp}50.000,00 + (50 \times \text{Rp}4.000,00) + (70 \times \text{Rp}6.500,00) + (15 \times \text{Rp}9.000,00) = \text{Rp}50.000,00 + \text{Rp}200.000,00 + \text{Rp}455.000,00 + \text{Rp}135.000,00 = \text{Rp}840.000,00$.</li></ol><p>Total gabungan = $\text{Rp}7.600.000,00 + \text{Rp}840.000,00 =$ <strong>Rp8.440.000,00</strong> (Opsi B). Opsi D adalah jebakan jika seluruh $135\text{ m}^3$ langsung dikali tarif tertinggi Rp9.000,00.</p></div></div><div class="card"><h3>Soal 2<span class="soal-meta-badge">Isian Singkat</span></h3><p>Menggunakan realisasi biaya gabungan Transportasi dan Utilitas Air pada Soal 1 sebesar Rp8.440.000,00 (dari pagu anggaran Rp30.000.000,00), panitia menetapkan pos Konsumsi tepat sebesar $38\%$ dari pagu. Dengan tetap mematuhi batas aturan pos di stimulus utama (Logistik $20\% - 30\%$, Dana Cadangan minimal $10\%$, Transportasi &amp; Utilitas maksimal $30\%$), berapa rupiah anggaran maksimum yang masih bisa dialokasikan untuk pos Logistik &amp; Kesehatan? <em>(Tuliskan angka bulat penuh tanpa titik dan tanpa simbol mata uang)</em>.</p><div class="short-answer-box"><div class="short-answer-label">Jawaban Isian Singkat</div><input type="text" class="short-answer-input" placeholder="Tulis jawaban angka/kata singkat sesuai soal." aria-label="Jawaban isian singkat soal 2" /></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: 7160000</strong></p><p>Cek dulu batas pos Transportasi &amp; Utilitas: plafon $30\%$ adalah Rp9.000.000,00, sehingga tagihan Rp8.440.000,00 masih aman. Selanjutnya, ubah semua pos lain ke rupiah:</p><ul><li><strong>Konsumsi ($38\%$):</strong> $0,38 \times \text{Rp}30.000.000,00 = \text{Rp}11.400.000,00$.</li><li><strong>Dana Cadangan (kunci di batas minimum $10\%$):</strong> $0,10 \times \text{Rp}30.000.000,00 = \text{Rp}3.000.000,00$.</li></ul><p>Sisa dana untuk Logistik &amp; Kesehatan = $\text{Rp}30.000.000,00 - (\text{Rp}8.440.000,00 + \text{Rp}11.400.000,00 + \text{Rp}3.000.000,00) = \text{Rp}30.000.000,00 - \text{Rp}22.840.000,00 =$ <strong>Rp7.160.000,00</strong>. Angka ini valid karena berada di dalam rentang $20\% - 30\%$ (Rp6.000.000,00 hingga Rp9.000.000,00).</p></div></div><div class="card"><h3>Soal 3<span class="soal-meta-badge">PG 5 Opsi</span></h3><p>Karena cuaca buruk, kegiatan lapangan diperpanjang dari 4 hari menjadi 6 hari. Pada pengadaan drone (tarif sewa normal Rp650.000,00/hari; beli Rp4.200.000,00 dengan operasional Rp150.000,00/hari dan nilai jual kembali awal Rp2.200.000,00), vendor sewa memberi diskon $10\%$ khusus untuk hari ke-5 dan seterusnya. Sementara itu, nilai jual kembali pada Opsi Beli turun Rp200.000,00 karena pemakaian ekstra. Manakah pernyataan yang benar untuk biaya drone selama 6 hari?</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Opsi Sewa lebih hemat Rp670.000,00 dibandingkan Opsi Beli.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Opsi Beli lebih hemat Rp670.000,00 dibandingkan Opsi Sewa.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Opsi Beli lebih hemat Rp800.000,00 dibandingkan Opsi Sewa.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Opsi Sewa lebih hemat Rp130.000,00 dibandingkan Opsi Beli.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Kedua opsi menghasilkan total biaya bersih yang sama besar.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: B</strong></p><p>Bandingkan langsung total biaya bersih kedua opsi selama 6 hari:</p><ol><li><strong>Opsi Sewa:</strong> 4 hari pertama bertarif normal ($4 \times \text{Rp}650.000,00 = \text{Rp}2.600.000,00$). Untuk hari ke-5 dan ke-6, diskon $10\%$ membuat tarif harian jadi $90\% \times \text{Rp}650.000,00 = \text{Rp}585.000,00$, sehingga 2 hari tambahannya $2 \times \text{Rp}585.000,00 = \text{Rp}1.170.000,00$. Total Sewa = <strong>Rp3.770.000,00</strong>.</li><li><strong>Opsi Beli:</strong> Nilai jual kembali turun menjadi $\text{Rp}2.200.000,00 - \text{Rp}200.000,00 = \text{Rp}2.000.000,00$. Biaya modal bersihnya $\text{Rp}4.200.000,00 - \text{Rp}2.000.000,00 = \text{Rp}2.200.000,00$, lalu tambah operasional 6 hari ($6 \times \text{Rp}150.000,00 = \text{Rp}900.000,00$). Total Beli = <strong>Rp3.100.000,00</strong>.</li></ol><p>Selisihnya $\text{Rp}3.770.000,00 - \text{Rp}3.100.000,00 = \text{Rp}670.000,00$, jadi <strong>Opsi Beli lebih hemat Rp670.000,00</strong> (Opsi B). Opsi C adalah jebakan jika kamu lupa menghitung diskon $10\%$ pada 2 hari terakhir.</p></div></div>
+      <header class="mod-header"><div class="mod-meta"><span class="mod-code">PM-01-04</span><span class="mod-meta-sep">&middot;</span><span>Sangat Tinggi</span></div><h1>Optimasi Biaya dan Perencanaan Anggaran</h1><div class="mod-sub">Bab 1: Aritmetika Sosial dan Keuangan</div></header>
+<section class="mod-section" id="pemantik"><span class="mod-kicker">Pemantik</span><h2 class="mod-sec-title">Pemantik Cepat</h2><p>Panitia butuh 66 kursi dengan pilihan sewa Minibus A (12 kursi, Rp1,35 juta) dan Minibus B (18 kursi, Rp1,9 juta). Jika memilih 4 Minibus B karena tarif per kursinya lebih murah, apakah biayanya sudah paling hemat?</p><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item" ><div class="opsi-text">Ya, karena tarif per kursi Minibus B paling murah</div></div><div class="opsi-item benar" ><div class="opsi-text">Belum tentu, campuran 3 Minibus B dan 1 Minibus A lebih murah</div></div><p>Tarif satuan termurah sering menyisakan kursi kosong yang tetap harus dibayar. Campuran 3 Minibus B dan 1 Minibus A pas memuat 66 kursi seharga Rp7,05 juta, lebih hemat Rp550 ribu daripada 4 Minibus B (Rp7,6 juta).</p></div></section>
+<section class="mod-section" id="konsep-inti"><span class="mod-kicker">Konsep Inti</span><h2 class="mod-sec-title">Ringkasan Konsep</h2><p>Soal optimasi biaya di UTBK menguji cara mengambil keputusan paling hemat saat dibatasi kapasitas, aturan tarif, dan pagu dana:</p><ul><li><strong>Campuran Paket:</strong> Cari total biaya terkecil $\sum (n_i \times P_i)$ asalkan kapasitasnya cukup, yaitu $\sum (n_i \times K_i) \ge K_{\text{target}}$.</li><li><strong>Tarif Berjenjang (Progresif):</strong> Hitung tagihan per lapisan pemakaian dari bawah ke atas, jangan langsung dikali tarif tertinggi.</li><li><strong>Batas Anggaran:</strong> Untuk memaksimalkan satu pos fleksibel, tekan semua pos wajib lainnya ke batas minimum.</li><li><strong>Sewa vs Beli:</strong> Bandingkan biaya sewa $C_{\text{sewa}} = v_1 t$ dengan biaya beli bersih $C_{\text{beli}} = (F - S) + v_2 t$.</li></ul></section>
+<section class="mod-section" id="laci-referensi"><span class="mod-kicker">Laci Referensi</span><details class="drawer-card"><summary>Katalog Rumus &amp; Strategi Optimasi Biaya dan Perencanaan Anggaran</summary><div class="drawer-body"><div class="drawer-meta">4 kelompok &middot; 12 entri — buka bila perlu. Ringkasan rumus praktis, contoh hitung cepat, dan jebakan yang paling sering muncul di UTBK-SNBT.</div><div class="drawer-legend">Format butir: Konsep / Rumus &amp; Syarat &middot; Contoh (Contoh Hitung Mini) &middot; Jebakan (Jebakan / Trik Cepat)</div><details class="drawer-group"><summary>Memilih Campuran Paket Paling Hemat</summary><div class="drawer-group-body"><div class="drawer-group-desc">Menentukan kombinasi paket termurah agar kuota minimal terpenuhi tanpa banyak sisa terbuang.</div><div class="drawer-item"><div class="drawer-item-title">Cek Harga per Satuan (Unit Cost)</div><div class="drawer-field">Bagi harga paket dengan kapasitasnya, $r_i = \frac{P_i}{K_i}$, agar kamu tahu paket mana yang paling irit secara satuan.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Paket A (10 GB, Rp40.000) biayanya <strong>Rp4.000/GB</strong>, lebih hemat daripada Paket B (6 GB, Rp30.000) yang <strong>Rp5.000/GB</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Paket dengan harga per satuan termurah belum tentu jadi pemenang jika menyisakan banyak kapasitas kosong.</div></div><div class="drawer-item"><div class="drawer-item-title">Uji Campuran Paket Bilangan Bulat</div><div class="drawer-field">Cari jumlah paket $(n_1, n_2)$ berupa bilangan cacah yang meminimalkan $P_1 n_1 + P_2 n_2$ dengan syarat $K_1 n_1 + K_2 n_2 \ge K_{\text{target}}$.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Butuh 13 kursi; pilihan SUV 5 kursi (Rp200.000) dan sedan 4 kursi (Rp170.000) paling hemat di <strong>1 SUV + 2 sedan = Rp540.000</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Siswa sering langsung ambil 3 SUV (15 kursi = Rp600.000) tanpa mengecek opsi campuran yang pas di 13 kursi.</div></div><div class="drawer-item"><div class="drawer-item-title">Bandingkan Paket Besar Tunggal vs Campuran</div><div class="drawer-field">Bandingkan biaya membulatkan paket besar ke atas, $\lceil \frac{K_{\text{target}}}{K_{\text{besar}}} \rceil \times P_{\text{besar}}$, dengan campuran paket besar ditambah paket kecil.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Butuh 22 porsi katering dengan Paket 10 porsi (Rp180.000) dan Paket 5 porsi (Rp120.000): 2 paket besar + 1 paket kecil (<strong>Rp480.000</strong>) lebih murah daripada 3 paket besar (<strong>Rp540.000</strong>).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jangan malas mengecek apakah menambah 1 paket kecil lebih murah daripada menambah 1 paket besar.</div></div></div></details><details class="drawer-group"><summary>Menghitung Tarif Progresif &amp; Berjenjang</summary><div class="drawer-group-body"><div class="drawer-group-desc">Memecah pemakaian atau penghasilan ke tiap lapisan tarif secara bertahap.</div><div class="drawer-item"><div class="drawer-item-title">Pecah Pemakaian per Lapisan (Blok Tarif)</div><div class="drawer-field">Bagi total pemakaian $Q$ ke tiap lapisan $\Delta Q_i$, lalu jumlahkan hasilnya: $\sum (\Delta Q_i \times T_i)$.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Pakai air $25\text{ m}^3$: $10\text{ m}^3$ pertama $\times$ Rp2.000 + $10\text{ m}^3$ kedua $\times$ Rp3.000 + sisa $5\text{ m}^3 \times$ Rp5.000 = <strong>Rp75.000</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jebakan klasik: mengalikan seluruh $25\text{ m}^3$ langsung dengan tarif tertinggi Rp5.000.</div></div><div class="drawer-item"><div class="drawer-item-title">Tarif Parkir dengan Pembulatan Jam ke Atas</div><div class="drawer-field">Bulatkan total waktu parkir $t$ ke atas dalam satuan jam ($\lceil t \rceil$), lalu hitung tarif jam pertama ditambah sisa jam berikutnya.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Parkir 3 jam 15 menit dihitung <strong>4 jam</strong>; tarif Rp5.000 (jam pertama) + $3 \times$ Rp3.000 = <strong>Rp14.000</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jangan hitung menit sisa secara pecahan; aturan parkir UTBK biasanya membulatkan kelebihan menit jadi 1 jam penuh.</div></div><div class="drawer-item"><div class="drawer-item-title">Pajak Progresif Setelah Batas Bebas Pajak</div><div class="drawer-field">Kurangi dulu penghasilan kotor dengan batas bebas pajak ($\text{PKP} = Y - \text{PTKP}$) sebelum dikalikan persen pajak.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Penghasilan Rp70 juta, batas bebas pajak Rp54 juta; pajak $5\%$ hanya dikenakan pada selisihnya, yaitu <strong>Rp16 juta = Rp800.000</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Kesalahan paling sering adalah langsung mengalikan persen pajak dengan penghasilan Rp70 juta.</div></div></div></details><details class="drawer-group"><summary>Mengatur Anggaran dengan Batas Pos</summary><div class="drawer-group-body"><div class="drawer-group-desc">Membagi dana terbatas agar semua syarat minimum dan maksimum tiap pos terpenuhi.</div><div class="drawer-item"><div class="drawer-item-title">Trik Kunci Pos Lain di Batas Minimum</div><div class="drawer-field">Agar dana untuk pos target $X$ maksimal, tekan semua pos wajib lain ke batas minimumnya: $X_{\text{maks}} = B_{\text{total}} - \sum M_{\text{min}, i}$.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Dana Rp10 juta, wajib konsumsi minimal Rp3 juta dan sewa minimal Rp2 juta; dana maksimal dekorasi adalah <strong>Rp5 juta</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jangan ambil nilai tengah di pos wajib saat soal meminta nilai maksimum untuk pos target.</div></div><div class="drawer-item"><div class="drawer-item-title">Ubah Batas Persen ke Rupiah di Awal</div><div class="drawer-field">Konversi dulu semua syarat persen menjadi nominal rupiah ($p_{\text{min}} \cdot B \le X_i \le p_{\text{maks}} \cdot B$) supaya lebih mudah dikurangi.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Anggaran Rp20 juta dengan pos logistik $25\% - 40\%$ berarti dana logistik harus di rentang <strong>Rp5 juta sampai Rp8 juta</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Hati-hati, persen tiap pos selalu mengacu ke total anggaran awal, bukan ke sisa dana.</div></div><div class="drawer-item"><div class="drawer-item-title">Hitung Jumlah Barang Maksimal (Bulatkan ke Bawah)</div><div class="drawer-field">Bagi sisa dana maksimal dengan harga satu barang, lalu bulatkan ke bawah: $n_{\text{maks}} = \lfloor \frac{X_{\text{maks}}}{P_{\text{unit}}} \rfloor$.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Sisa dana suvenir Rp1.450.000 dengan harga Rp60.000/buah menghasilkan $\lfloor 24,16 \rfloor =$ <strong>24 buah</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Membulatkan ke atas jadi 25 buah akan membuat anggaran jebol melewati pagu.</div></div></div></details><details class="drawer-group"><summary>Membandingkan Sewa vs Beli (Biaya Tetap &amp; Variabel)</summary><div class="drawer-group-body"><div class="drawer-group-desc">Menghitung titik impas (BEP) dua opsi biaya linear untuk memilih yang paling untung.</div><div class="drawer-item"><div class="drawer-item-title">Rumus Biaya Total Linear ($C(t)$)</div><div class="drawer-field">Susun total biaya dari biaya tetap $F$ ditambah biaya variabel $v$ dikali jumlah pemakaian $t$: $C(t) = F + v \cdot t$.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Cetak buku butuh biaya desain tetap Rp500.000 plus Rp20.000/buku; untuk 100 buku totalnya <strong>Rp2.500.000</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jangan sampai tertukar antara angka yang cuma dibayar sekali ($F$) dan angka yang ikut bertambah ($v$).</div></div><div class="drawer-item"><div class="drawer-item-title">Cari Titik Impas (Break-Even Point)</div><div class="drawer-field">Samakan kedua fungsi biaya ($F_1 + v_1 t = F_2 + v_2 t$) untuk menemukan waktu impas: $t_{\text{BEP}} = \frac{F_2 - F_1}{v_1 - v_2}$.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Sewa Rp50.000/hari vs beli Rp600.000 plus rawat Rp10.000/hari impas pada $t = \frac{600.000}{40.000} =$ <strong>15 hari</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jika $t_{\text{BEP}}$ berupa pecahan, opsi dengan biaya harian lebih murah baru menang di bilangan bulat setelahnya.</div></div><div class="drawer-item"><div class="drawer-item-title">Kurangi Harga Beli dengan Nilai Jual Kembali</div><div class="drawer-field">Jika barang dijual lagi seharga $S$ di akhir acara, biaya modal bersihnya tinggal $(F - S)$, jadi $C_{\text{beli}} = (F - S) + v_2 t$.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Beli alat Rp5 juta lalu dijual lagi Rp3 juta setelah dipakai berarti biaya modal bersihnya cuma <strong>Rp2 juta</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Lupa mengurangkan nilai jual kembali akan membuat opsi beli terlihat jauh lebih boros dari aslinya.</div></div></div></details></div></details></section>
+<section class="mod-section"><span class="mod-kicker">Catatan Jebakan</span><h2 class="mod-sec-title">Yang Sering Bikin Terkecoh</h2><ul class="trap-list"><li>Mengalikan seluruh total pemakaian langsung dengan tarif lapisan tertinggi pada soal tarif berjenjang.</li><li>Lupa mengurangi harga beli dengan nilai jual kembali (resale value), atau mengabaikan kursi/kapasitas kosong yang ikut terbayar.</li></ul></section>
+<section class="mod-section"><span class="mod-kicker">Wacana</span><h2 class="mod-sec-title">Wacana Utama</h2><div class="passage-hint">Geser di dalam area ini untuk membaca. Di Variasi &amp; Soal juga tersedia tombol buka wacana.</div><div class="passage-standalone"><p>Panitia Ekspedisi Riset &amp; Bakti Sosial Mahasiswa Universitas Nusantara merancang kegiatan lapangan selama 4 hari untuk 66 peserta. Total pagu anggaran operasional yang tersedia adalah Rp30.000.000,00. Berikut rincian biaya dan aturan dari kampus:</p><ol><li><strong>Transportasi Rombongan (Paket 4 Hari):</strong></li></ol><ul><li>Minibus Tipe A (kapasitas 12 penumpang): Rp1.350.000,00 per unit.</li><li>Minibus Tipe B (kapasitas 18 penumpang): Rp1.900.000,00 per unit.</li></ul><ol><li><strong>Tarif Air Bersih Posko (Berjenjang per Total Pemakaian Kegiatan):</strong></li></ol><ul><li>Blok I ($0 - 50\text{ m}^3$, maksimal $50\text{ m}^3$ pertama): Rp4.000,00 per $\text{m}^3$.</li><li>Blok II ($51 - 120\text{ m}^3$, maksimal $70\text{ m}^3$ berikutnya): Rp6.500,00 per $\text{m}^3$.</li><li>Blok III (di atas $120\text{ m}^3$): Rp9.000,00 per $\text{m}^3$.</li><li>Biaya beban tetap meteran: Rp50.000,00 (sekali bayar untuk seluruh kegiatan).</li></ul><ol><li><strong>Aturan Pembagian Pagu Anggaran (Rp30.000.000,00):</strong></li></ol><ul><li>Pos Konsumsi: minimal $35\%$ dan maksimal $45\%$ dari pagu.</li><li>Pos Logistik &amp; Kesehatan: minimal $20\%$ dan maksimal $30\%$ dari pagu.</li><li>Pos Transportasi &amp; Utilitas: sesuai tagihan riil, tetapi maksimal $30\%$ dari pagu.</li><li>Pos Dana Cadangan: minimal $10\%$ dari pagu.</li></ul><ol><li><strong>Pengadaan 1 Unit Drone Pemetaan Lapangan ($t$ Hari):</strong></li></ol><ul><li><strong>Opsi Sewa:</strong> Rp650.000,00 per hari (sudah termasuk baterai cadangan dan perawatan).</li><li><strong>Opsi Beli:</strong> Harga beli Rp4.200.000,00 ditambah biaya operasional dan asuransi Rp150.000,00 per hari. Setelah kegiatan selesai, drone bisa dijual kembali seharga Rp2.200.000,00.</li></ul></div></section>
+<section class="mod-section" id="variasi"><div class="mod-section-head"><div><span class="mod-kicker">Variasi</span><h2 class="mod-sec-title">Variasi Soal</h2></div><span class="mod-count">4 variasi</span></div><div class="var-nav"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button></div></div><div class="var-panel active" id="var-1"><h3>V1. Kombinasi Paket Termurah untuk Target Kapasitas</h3><p>Merujuk pada poin 1 stimulus utama, panitia harus mengangkut 66 peserta memakai campuran Minibus Tipe A (12 kursi, Rp1.350.000,00) dan Tipe B (18 kursi, Rp1.900.000,00) dengan biaya sehemat mungkin.</p><button type="button" class="btn-toggle" data-reveal="rev-var-1"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><div class="step-block"><p><strong>1. Tangkap Masalahnya</strong></p><p>Kita perlu menampung minimal 66 orang. Kalau dicek sekilas, Minibus B memang lebih murah per kursinya, tapi kita tidak boleh langsung pakai Minibus B semua tanpa cek sisa kursi kosongnya.</p><p><strong>2. Susun Modelnya</strong></p><p>Misalkan $x$ adalah jumlah Minibus A dan $y$ adalah jumlah Minibus B ($x, y$ bilangan cacah). Target kita adalah menekan biaya $Z = 1.350.000x + 1.900.000y$ dengan syarat kapasitas $12x + 18y \ge 66$. Supaya gampang dihitung, bagi syarat itu dengan 6 menjadi $2x + 3y \ge 11$.</p><p><strong>3. Uji Kombinasi Terdekat</strong></p><p>Mulai dari paket yang tarif per kursinya paling murah (Minibus B), lalu turunkan satu per satu:</p><ul><li><strong>Pakai 4 Tipe B ($y = 4, x = 0$):</strong> Kapasitas 72 kursi, biaya $4 \times \text{Rp}1.900.000,00 = \text{Rp}7.600.000,00$.</li><li><strong>Pakai 3 Tipe B + 1 Tipe A ($y = 3, x = 1$):</strong> Kapasitas pas 66 kursi, biaya $3(\text{Rp}1.900.000,00) + \text{Rp}1.350.000,00 = \text{Rp}7.050.000,00$.</li><li><strong>Pakai 2 Tipe B + 3 Tipe A ($y = 2, x = 3$):</strong> Kapasitas 72 kursi, biaya $2(\text{Rp}1.900.000,00) + 3(\text{Rp}1.350.000,00) = \text{Rp}7.850.000,00$.</li></ul><p>Terlihat jelas, kombinasi <strong>1 Minibus A dan 3 Minibus B</strong> paling hemat karena tidak membuang satu pun kursi kosong.</p></div><div class="kunci-note"><p>Selalu uji 2–3 kombinasi bilangan bulat di sekitar target kapasitas. Paket satuan termurah sering kalah gara-gara menyisakan kursi kosong.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Menghitung Tagihan Tarif Berjenjang (Progresif)</h3><p>Merujuk pada poin 2 stimulus utama, total pemakaian air bersih posko selama 4 hari tercatat sebesar 140 meter kubik.</p><button type="button" class="btn-toggle" data-reveal="rev-var-2"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><div class="step-block"><p><strong>1. Tangkap Masalahnya</strong></p><p>Total air yang terpakai adalah $140\text{ m}^3$. Ingat aturan tarif berjenjang: kita harus memecah volume ini ke tiga blok tarif secara berurutan, lalu tambahkan biaya beban tetap Rp50.000,00 di akhir.</p><p><strong>2. Pecah Volume per Blok</strong></p><p>Isi penuh dulu blok terbawah sebelum naik ke blok berikutnya:</p><ul><li><strong>Blok I ($0 - 50\text{ m}^3$):</strong> Terisi penuh $V_1 = 50\text{ m}^3$.</li><li><strong>Blok II ($51 - 120\text{ m}^3$):</strong> Lebar bloknya $120 - 50 = 70\text{ m}^3$, terisi penuh $V_2 = 70\text{ m}^3$.</li><li><strong>Blok III (di atas $120\text{ m}^3$):</strong> Sisanya masuk ke sini, yaitu $V_3 = 140 - 120 = 20\text{ m}^3$.</li></ul><p><strong>3. Hitung Total Tagihan</strong></p><p>Kalikan tiap lapisan dengan tarifnya masing-masing:</p><ul><li>Blok I: $50 \times \text{Rp}4.000,00 = \text{Rp}200.000,00$</li><li>Blok II: $70 \times \text{Rp}6.500,00 = \text{Rp}455.000,00$</li><li>Blok III: $20 \times \text{Rp}9.000,00 = \text{Rp}180.000,00$</li></ul><p>Tambahkan biaya beban tetap: $\text{Rp}50.000,00 + \text{Rp}200.000,00 + \text{Rp}455.000,00 + \text{Rp}180.000,00 = \text{Rp}885.000,00$.</p></div><div class="kunci-note"><p>Pecah pemakaian dari lapisan paling bawah sampai habis. Jangan pernah mengalikan langsung $140\text{ m}^3$ dengan tarif tertinggi Rp9.000,00.</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Alokasi Anggaran dengan Batas Minimum dan Maksimum Pos</h3><p>Merujuk pada poin 3 stimulus utama, biaya riil Transportasi dan Utilitas Air terpakai Rp7.935.000,00 dari pagu Rp30.000.000,00. Panitia ingin memaksimalkan dana untuk pos Logistik dan Kesehatan.</p><button type="button" class="btn-toggle" data-reveal="rev-var-3"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><div class="step-block"><p><strong>1. Tangkap Masalahnya</strong></p><p>Dari total dana Rp30.000.000,00, pos Transportasi &amp; Utilitas sudah mengambil Rp7.935.000,00. Agar pos Logistik &amp; Kesehatan ($L$) mendapat dana sebesar mungkin, semua pos lain yang tersisa harus kita tekan ke batas minimumnya.</p><p><strong>2. Ubah Batas Persen ke Rupiah</strong></p><p>Hitung dulu sisa dana setelah dipotong Transportasi &amp; Utilitas: $\text{Rp}30.000.000,00 - \text{Rp}7.935.000,00 = \text{Rp}22.065.000,00$. Lalu kunci dua pos wajib lainnya di batas paling bawah:</p><ul><li><strong>Konsumsi minimal ($35\%$):</strong> $0,35 \times \text{Rp}30.000.000,00 = \text{Rp}10.500.000,00$.</li><li><strong>Dana Cadangan minimal ($10\%$):</strong> $0,10 \times \text{Rp}30.000.000,00 = \text{Rp}3.000.000,00$.</li></ul><p><strong>3. Hitung Sisa &amp; Cek Plafon Maksimum</strong></p><p>Sisa dana untuk pos Logistik menjadi $\text{Rp}22.065.000,00 - \text{Rp}10.500.000,00 - \text{Rp}3.000.000,00 = \text{Rp}8.565.000,00$. Jangan langsung berhenti! Cek dulu apakah angka ini menabrak batas atas Logistik ($30\% = \text{Rp}9.000.000,00$). Karena Rp8.565.000,00 masih di bawah Rp9.000.000,00, nilai tersebut sah sebagai anggaran maksimumnya.</p></div><div class="kunci-note"><p>Kunci semua pos lain di batas minimum, hitung sisanya, lalu wajib cek apakah hasil akhirnya melewati plafon maksimum pos target.</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Keputusan Sewa vs Beli dengan Nilai Jual Kembali</h3><p>Merujuk pada poin 4 stimulus utama, panitia membandingkan opsi sewa atau beli 1 unit drone pemetaan berdasarkan lama kegiatan t hari.</p><button type="button" class="btn-toggle" data-reveal="rev-var-4"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><div class="step-block"><p><strong>1. Tangkap Masalahnya</strong></p><p>Kita membandingkan dua skema biaya untuk durasi $t$ hari: sewa Rp650.000,00/hari vs beli Rp4.200.000,00 plus operasional Rp150.000,00/hari. Kuncinya, drone yang dibeli bisa dijual lagi seharga Rp2.200.000,00 di akhir acara.</p><p><strong>2. Susun Fungsi Biaya Keduanya</strong></p><ul><li><strong>Opsi Sewa:</strong> $C_{\text{sewa}}(t) = 650.000t$.</li><li><strong>Opsi Beli Bersih:</strong> Modal yang benar-benar hangus hanyalah selisih harga beli dan harga jual kembali, yaitu $\text{Rp}4.200.000,00 - \text{Rp}2.200.000,00 = \text{Rp}2.000.000,00$. Jadi, $C_{\text{beli}}(t) = 2.000.000 + 150.000t$.</li></ul><p><strong>3. Cari Titik Impasnya</strong></p><p>Samakan kedua biaya untuk melihat kapan keduanya seimbang:</p><p>$$650.000t = 2.000.000 + 150.000t \Rightarrow 500.000t = 2.000.000 \Rightarrow t = 4\text{ hari}$$</p><p>Saat kegiatan berlangsung 4 hari, kedua opsi sama persis (Rp2.600.000,00). Jika kegiatan diperpanjang jadi 5 hari atau lebih, <strong>Opsi Beli</strong> langsung lebih hemat karena biaya hariannya jauh lebih kecil.</p></div><div class="kunci-note"><p>Pada opsi beli, biaya tetap bersih adalah harga beli dikurangi nilai jual kembali, bukan harga beli utuhnya.</p></div></div></div></section>
+<section class="mod-section" id="uji-pemahaman"><div class="mod-section-head"><div><span class="mod-kicker">Latihan</span><h2 class="mod-sec-title">Uji Pemahaman</h2></div><span class="mod-count">3 soal</span></div><div class="soal-list"><article class="soal-item"><div class="soal-head"><h3>Soal 1</h3><span class="soal-meta-text">PG 5 Opsi</span></div><p>Merujuk pada rincian biaya transportasi (Minibus A: 12 kursi, Rp1.350.000,00; Minibus B: 18 kursi, Rp1.900.000,00) dan tarif air berjenjang di stimulus utama, pada hari keberangkatan peserta bertambah 4 orang menjadi total 70 peserta. Sementara itu, pemakaian air bersih posko selama 4 hari tercatat sebesar $135\text{ m}^3$. Berapakah total biaya minimum gabungan untuk pos Transportasi dan Utilitas Air?</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Rp7.890.000,00</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Rp8.440.000,00</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Rp8.690.000,00</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Rp8.865.000,00</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Rp9.240.000,00</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: B</strong></p><p>Hitung satu per satu agar rapi:</p><ol><li><strong>Transportasi (70 peserta):</strong> Campuran 3 Tipe B + 1 Tipe A (66 kursi) sudah tidak muat. Mari uji dua opsi terdekat: 4 Tipe B (72 kursi) seharga $4 \times \text{Rp}1.900.000,00 = \text{Rp}7.600.000,00$, sedangkan 2 Tipe B + 3 Tipe A (72 kursi) seharga $\text{Rp}3.800.000,00 + \text{Rp}4.050.000,00 = \text{Rp}7.850.000,00$. Jadi, termurah adalah <strong>Rp7.600.000,00</strong>.</li><li><strong>Air Bersih ($135\text{ m}^3$):</strong> Pecah ke tiga blok ditambah beban tetap Rp50.000,00: $\text{Rp}50.000,00 + (50 \times \text{Rp}4.000,00) + (70 \times \text{Rp}6.500,00) + (15 \times \text{Rp}9.000,00) = \text{Rp}50.000,00 + \text{Rp}200.000,00 + \text{Rp}455.000,00 + \text{Rp}135.000,00 = \text{Rp}840.000,00$.</li></ol><p>Total gabungan = $\text{Rp}7.600.000,00 + \text{Rp}840.000,00 =$ <strong>Rp8.440.000,00</strong> (Opsi B). Opsi D adalah jebakan jika seluruh $135\text{ m}^3$ langsung dikali tarif tertinggi Rp9.000,00.</p></div></article><article class="soal-item"><div class="soal-head"><h3>Soal 2</h3><span class="soal-meta-text">Isian Singkat</span></div><p>Menggunakan realisasi biaya gabungan Transportasi dan Utilitas Air pada Soal 1 sebesar Rp8.440.000,00 (dari pagu anggaran Rp30.000.000,00), panitia menetapkan pos Konsumsi tepat sebesar $38\%$ dari pagu. Dengan tetap mematuhi batas aturan pos di stimulus utama (Logistik $20\% - 30\%$, Dana Cadangan minimal $10\%$, Transportasi &amp; Utilitas maksimal $30\%$), berapa rupiah anggaran maksimum yang masih bisa dialokasikan untuk pos Logistik &amp; Kesehatan? <em>(Tuliskan angka bulat penuh tanpa titik dan tanpa simbol mata uang)</em>.</p><div class="short-answer-box"><div class="short-answer-label">Jawaban isian singkat</div><input type="text" class="short-answer-input" placeholder="Tulis jawaban angka/kata singkat sesuai soal." aria-label="Jawaban isian singkat soal 2" /></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: 7160000</strong></p><p>Cek dulu batas pos Transportasi &amp; Utilitas: plafon $30\%$ adalah Rp9.000.000,00, sehingga tagihan Rp8.440.000,00 masih aman. Selanjutnya, ubah semua pos lain ke rupiah:</p><ul><li><strong>Konsumsi ($38\%$):</strong> $0,38 \times \text{Rp}30.000.000,00 = \text{Rp}11.400.000,00$.</li><li><strong>Dana Cadangan (kunci di batas minimum $10\%$):</strong> $0,10 \times \text{Rp}30.000.000,00 = \text{Rp}3.000.000,00$.</li></ul><p>Sisa dana untuk Logistik &amp; Kesehatan = $\text{Rp}30.000.000,00 - (\text{Rp}8.440.000,00 + \text{Rp}11.400.000,00 + \text{Rp}3.000.000,00) = \text{Rp}30.000.000,00 - \text{Rp}22.840.000,00 =$ <strong>Rp7.160.000,00</strong>. Angka ini valid karena berada di dalam rentang $20\% - 30\%$ (Rp6.000.000,00 hingga Rp9.000.000,00).</p></div></article><article class="soal-item"><div class="soal-head"><h3>Soal 3</h3><span class="soal-meta-text">PG 5 Opsi</span></div><p>Karena cuaca buruk, kegiatan lapangan diperpanjang dari 4 hari menjadi 6 hari. Pada pengadaan drone (tarif sewa normal Rp650.000,00/hari; beli Rp4.200.000,00 dengan operasional Rp150.000,00/hari dan nilai jual kembali awal Rp2.200.000,00), vendor sewa memberi diskon $10\%$ khusus untuk hari ke-5 dan seterusnya. Sementara itu, nilai jual kembali pada Opsi Beli turun Rp200.000,00 karena pemakaian ekstra. Manakah pernyataan yang benar untuk biaya drone selama 6 hari?</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Opsi Sewa lebih hemat Rp670.000,00 dibandingkan Opsi Beli.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Opsi Beli lebih hemat Rp670.000,00 dibandingkan Opsi Sewa.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Opsi Beli lebih hemat Rp800.000,00 dibandingkan Opsi Sewa.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Opsi Sewa lebih hemat Rp130.000,00 dibandingkan Opsi Beli.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Kedua opsi menghasilkan total biaya bersih yang sama besar.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: B</strong></p><p>Bandingkan langsung total biaya bersih kedua opsi selama 6 hari:</p><ol><li><strong>Opsi Sewa:</strong> 4 hari pertama bertarif normal ($4 \times \text{Rp}650.000,00 = \text{Rp}2.600.000,00$). Untuk hari ke-5 dan ke-6, diskon $10\%$ membuat tarif harian jadi $90\% \times \text{Rp}650.000,00 = \text{Rp}585.000,00$, sehingga 2 hari tambahannya $2 \times \text{Rp}585.000,00 = \text{Rp}1.170.000,00$. Total Sewa = <strong>Rp3.770.000,00</strong>.</li><li><strong>Opsi Beli:</strong> Nilai jual kembali turun menjadi $\text{Rp}2.200.000,00 - \text{Rp}200.000,00 = \text{Rp}2.000.000,00$. Biaya modal bersihnya $\text{Rp}4.200.000,00 - \text{Rp}2.000.000,00 = \text{Rp}2.200.000,00$, lalu tambah operasional 6 hari ($6 \times \text{Rp}150.000,00 = \text{Rp}900.000,00$). Total Beli = <strong>Rp3.100.000,00</strong>.</li></ol><p>Selisihnya $\text{Rp}3.770.000,00 - \text{Rp}3.100.000,00 = \text{Rp}670.000,00$, jadi <strong>Opsi Beli lebih hemat Rp670.000,00</strong> (Opsi B). Opsi C adalah jebakan jika kamu lupa menghitung diskon $10\%$ pada 2 hari terakhir.</p></div></article></div></section>
     </div>
-    <div class="footer">content/pm/pm-01-04.json &middot; 2026-12-28 09:59 WIB</div>
+    <div class="footer">content/pm/pm-01-04.json &middot; 2026-12-28 12:58 WIB</div>
   </main>
   
 <script>
@@ -881,7 +1793,7 @@
       });
     }
 
-    function setRevealState(btn, open) {
+    function setRevealState(btn, open, pickedIdx = null) {
       const revId = btn.getAttribute('data-reveal');
       const box = document.getElementById(revId);
       if (!box) return;
@@ -890,8 +1802,8 @@
       const labelOpen = btn.getAttribute('data-label-open') || 'Sembunyikan Pembahasan';
       btn.textContent = open ? labelOpen : labelClosed;
       const tcId = btn.getAttribute('data-tc');
-      if (tcId && open) highlightTcGroup(tcId, null);
-      const card = btn.closest('.card');
+      if (tcId && open) highlightTcGroup(tcId, pickedIdx);
+      const card = btn.closest('.card, .soal-item');
       if (card) {
         card.querySelectorAll('.bs-ans').forEach((el) => el.classList.toggle('open', open));
       }
@@ -902,9 +1814,9 @@
       opt.addEventListener('click', () => {
         const gid = opt.getAttribute('data-group');
         const oi = parseInt(opt.getAttribute('data-oi'), 10);
-        highlightTcGroup(gid, oi);
         const btn = document.querySelector('.btn-toggle[data-tc="' + gid + '"]');
-        if (btn) setRevealState(btn, true);
+        if (btn) setRevealState(btn, true, oi);
+        else highlightTcGroup(gid, oi);
       });
     });
 

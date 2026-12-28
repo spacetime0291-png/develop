@@ -759,7 +759,88 @@
   }
   .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
   .katex { font-size: 1em; }
-  /* Index page */
+  /* Index page (quieter, anti-slop per DESIGN.md) */
+  .topbar-title {
+    color: var(--text-strong);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .is-index .topbar {
+    background: rgba(11, 17, 32, 0.92);
+    border-bottom: 1px solid var(--border);
+    padding: 9px 2px;
+    margin-bottom: 18px;
+  }
+  .is-index .font-ctrl {
+    background: transparent;
+    border-color: var(--border);
+  }
+  .is-index .font-ctrl button {
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 9px;
+  }
+  .is-index .font-ctrl button:hover {
+    color: var(--text-strong);
+    background: var(--surface);
+  }
+  .is-index .font-ctrl button#font-reset {
+    color: var(--text-strong);
+    border-color: var(--border);
+  }
+  .index-head {
+    margin: 0 2px 16px;
+  }
+  .index-head h1 {
+    margin: 0 0 4px;
+    font-size: 1.35em;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--text-strong);
+    line-height: 1.25;
+  }
+  .index-head p {
+    margin: 0;
+    font-size: 0.9em;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 8px;
+  }
+  .filter-bar-sub {
+    margin-bottom: 16px;
+  }
+  .filter-chip {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.78em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+  }
+  .filter-chip:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .filter-chip.active {
+    background: var(--surface-3);
+    border-color: var(--border-strong);
+    color: var(--text-strong);
+  }
+  .index-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
   .index-link {
     display: block;
     text-decoration: none;
@@ -767,43 +848,874 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 12px 13px;
-    margin-bottom: 8px;
+    padding: 13px 14px;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
   }
-  .index-link:hover { border-color: var(--accent); }
-  .index-link.is-todo { opacity: 0.78; }
-  .index-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; align-items: center; }
-  .index-pill {
-    display: inline-block;
-    padding: 1px 7px;
-    border-radius: 999px;
-    font-size: 0.7em;
-    font-weight: 700;
-    border: 1px solid var(--border-strong);
-    background: var(--surface-2);
-    color: var(--accent-soft);
+  .index-link:hover {
+    border-color: var(--border-strong);
+    background: #131c2e;
   }
-  .index-pill.ready { background: var(--ok-soft); border-color: var(--ok); color: var(--ok-text); }
-  .index-pill.todo { background: var(--surface-2); border-color: var(--border-strong); color: var(--text-muted); }
-  .index-pill.unik { background: rgba(167, 139, 250, 0.16); border-color: rgba(167, 139, 250, 0.42); color: #DDD6FE; }
-  .index-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; font-size: 0.95em; }
-  .index-meta { font-size: 0.77em; color: var(--text-muted); }
-  .filter-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
-  .filter-chip {
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
+  .index-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .index-link.is-todo .index-title {
+    color: var(--text);
+  }
+  .index-row-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .index-code {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.75em;
+    font-weight: 500;
+    letter-spacing: 0.02em;
     color: var(--text-muted);
-    border-radius: 999px;
-    padding: 4px 10px;
-    font-size: 0.76em;
-    font-weight: 600;
-    cursor: pointer;
   }
-  .filter-chip.active { background: #0284C7; border-color: var(--accent); color: #fff; }
+  .index-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.75em;
+    font-weight: 500;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .index-status.ready {
+    color: var(--ok-text);
+  }
+  .index-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--ok);
+    flex-shrink: 0;
+  }
+  .index-title {
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: 1.02em;
+    line-height: 1.38;
+    margin: 0 0 4px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .index-meta {
+    font-size: 0.8em;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+  }
   .footer { margin-top: 20px; text-align: center; font-size: 11px; color: #64748B; }
   @media (max-width: 390px) {
     body { padding: 8px 6px 40px; }
     .card { padding: 12px; }
+  }
+
+  /* Module content page (quieter, anti-slop per DESIGN.md — scoped to .is-module) */
+  .is-module {
+    padding: 0 4px;
+  }
+  .is-module .topbar {
+    background: rgba(11, 17, 32, 0.94);
+    border-bottom: 1px solid var(--border);
+    padding: 9px 2px;
+    margin-bottom: 18px;
+  }
+  .is-module .topbar a {
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 13px;
+    transition: color 0.15s ease;
+  }
+  .is-module .topbar a:hover {
+    color: var(--text-strong);
+  }
+  .is-module .font-ctrl {
+    background: transparent;
+    border-color: var(--border);
+  }
+  .is-module .font-ctrl button {
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 9px;
+  }
+  .is-module .font-ctrl button:hover {
+    color: var(--text-strong);
+    background: var(--surface);
+  }
+  .is-module .font-ctrl button#font-reset {
+    color: var(--text-strong);
+    border-color: var(--border);
+  }
+  .is-module #content-root {
+    line-height: 1.64;
+  }
+  .is-module #content-root h1 {
+    margin: 0 0 6px;
+    font-size: 1.32em;
+    font-weight: 600;
+    line-height: 1.28;
+    letter-spacing: -0.018em;
+    color: var(--text-strong);
+  }
+  .is-module #content-root h2 {
+    margin: 0 0 10px;
+    font-size: 1.08em;
+    font-weight: 600;
+    line-height: 1.34;
+    letter-spacing: -0.012em;
+    color: var(--text-strong);
+  }
+  .is-module #content-root h3 {
+    margin: 0 0 8px;
+    font-size: 1em;
+    font-weight: 600;
+    line-height: 1.38;
+    color: var(--text-strong);
+  }
+  .is-module #content-root p {
+    margin: 0 0 10px;
+    color: var(--text);
+  }
+  .is-module #content-root ul,
+  .is-module #content-root ol {
+    margin: 6px 0 10px 18px;
+  }
+  .is-module #content-root li {
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .is-module blockquote {
+    margin: 10px 0;
+    padding: 4px 0 4px 12px;
+    background: transparent;
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0;
+    color: var(--text);
+    font-size: 0.95em;
+  }
+  .is-module code {
+    background: var(--surface-3);
+    color: var(--text-strong);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.85em;
+  }
+  .is-module .footer {
+    margin-top: 32px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: #64748B;
+  }
+
+  /* Module Header — max 2 quiet text markers, no badge soup */
+  .mod-header {
+    padding: 2px 0 4px;
+  }
+  .mod-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 0.78em;
+    color: var(--text-muted);
+    line-height: 1.3;
+  }
+  .mod-code {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--text-muted);
+  }
+  .mod-meta-sep {
+    color: var(--border-strong);
+  }
+  .mod-sub {
+    margin-top: 4px;
+    font-size: 0.86em;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  /* Main Sections — strong top dividers & clear reading flow */
+  .mod-section {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border-strong);
+  }
+  .mod-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .mod-section-head .mod-sec-title {
+    margin: 0;
+  }
+  .mod-kicker {
+    display: block;
+    font-size: 0.76em;
+    font-weight: 500;
+    color: var(--accent-soft);
+    margin-bottom: 4px;
+    letter-spacing: 0.01em;
+  }
+  .mod-count {
+    font-size: 0.78em;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .mod-intro {
+    margin: 0 0 14px;
+    padding-left: 12px;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.94em;
+  }
+  .mod-intro p { margin-bottom: 6px; }
+  .mod-intro p:last-child { margin-bottom: 0; }
+
+  /* Visuals & Diagrams — keep SVG clean without stacked frames */
+  .is-module .svg-wrap {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    margin: 12px 0;
+    overflow: hidden;
+    text-align: center;
+  }
+  .is-module .svg-wrap svg {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* Flattened Rule List (Konsep Inti) — hairlines & border-left, zero nested cards */
+  .is-module .rule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 6px;
+  }
+  .is-module .rule-card {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    padding: 15px 0;
+  }
+  .is-module .rule-card:first-child {
+    border-top: none;
+    padding-top: 6px;
+  }
+  .is-module .rule-card:last-child {
+    padding-bottom: 2px;
+  }
+  .is-module .rule-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .is-module .rule-title {
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: 0.98em;
+    line-height: 1.38;
+  }
+  .is-module .cell-simbol {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78em;
+    color: var(--text-muted);
+    background: transparent;
+    border: none;
+    padding: 0;
+    border-radius: 0;
+    font-weight: 500;
+  }
+  .is-module .rule-example {
+    font-size: 0.91em;
+    color: var(--text);
+    background: transparent;
+    border: none;
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0;
+    padding: 2px 0 2px 11px;
+    margin: 0 0 10px;
+  }
+  .is-module .rule-pair {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .is-module .rule-ok,
+  .is-module .rule-err {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 1px 0 1px 11px;
+    font-size: 0.89em;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .is-module .rule-ok {
+    border-left: 2px solid rgba(34, 197, 94, 0.55);
+  }
+  .is-module .rule-err {
+    border-left: 2px solid rgba(239, 68, 68, 0.48);
+  }
+  .is-module .rule-tag {
+    display: inline;
+    font-size: 0.88em;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    margin-right: 5px;
+    margin-bottom: 0;
+  }
+  .is-module .rule-ok .rule-tag { color: var(--ok-text); }
+  .is-module .rule-err .rule-tag { color: var(--err-text); }
+  .is-module .rule-err .rule-tag::after,
+  .is-module .rule-ok .rule-tag::after {
+    content: ":";
+  }
+
+  /* Laci Referensi — single quiet outer surface, flat hairline groups & items */
+  .is-module details.drawer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin: 0;
+    overflow: hidden;
+  }
+  .is-module details.drawer-card > summary {
+    padding: 13px 14px;
+    font-weight: 600;
+    font-size: 0.94em;
+    color: var(--text-strong);
+    line-height: 1.38;
+  }
+  .is-module details.drawer-card > summary::after {
+    color: var(--text-muted);
+    font-size: 0.9em;
+  }
+  .is-module .drawer-body {
+    padding: 0 14px 12px;
+    border-top: 1px solid var(--border);
+  }
+  .drawer-meta {
+    margin: 10px 0 4px;
+    font-size: 0.81em;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .drawer-legend {
+    margin: 4px 0 10px;
+    font-size: 0.76em;
+    color: #64748B;
+    line-height: 1.4;
+  }
+  .is-module details.drawer-group {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    margin-top: 0;
+    overflow: visible;
+  }
+  .is-module details.drawer-group > summary {
+    padding: 11px 0;
+    font-weight: 600;
+    font-size: 0.89em;
+    color: var(--text-strong);
+  }
+  .is-module details.drawer-group > summary::after {
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .is-module .drawer-group-body {
+    padding: 0 0 12px;
+    border-top: none;
+  }
+  .drawer-group-desc {
+    margin: 0 0 6px;
+    font-size: 0.82em;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .is-module .drawer-item {
+    background: transparent;
+    border: none;
+    border-top: 1px solid rgba(30, 41, 59, 0.75);
+    border-radius: 0;
+    padding: 10px 0;
+    margin-top: 0;
+    font-size: 0.87em;
+    line-height: 1.5;
+  }
+  .is-module .drawer-item:first-of-type {
+    border-top: none;
+    padding-top: 4px;
+  }
+  .is-module .drawer-item:last-of-type {
+    padding-bottom: 2px;
+  }
+  .is-module .drawer-item-title {
+    font-weight: 600;
+    color: var(--text-strong);
+    margin-bottom: 3px;
+  }
+  .is-module .drawer-field {
+    margin-top: 4px;
+    color: var(--text);
+  }
+  .is-module .drawer-field-ex {
+    padding-left: 9px;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.96em;
+  }
+  .is-module .drawer-field-trap {
+    padding-left: 9px;
+    border-left: 2px solid rgba(252, 211, 77, 0.42);
+    color: var(--text-muted);
+    font-size: 0.94em;
+  }
+  .is-module .drawer-field-label {
+    display: inline;
+    font-size: 0.9em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-right: 4px;
+  }
+  .is-module .drawer-field-trap .drawer-field-label {
+    color: var(--warn-text);
+  }
+  .is-module .drawer-item .svg-wrap {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 8px 0 2px;
+    padding: 6px;
+  }
+
+  /* Trap list (Yang Sering Bikin Terkecoh) */
+  .trap-list {
+    margin: 4px 0 0;
+    padding: 0 0 0 12px;
+    list-style: none;
+    border-left: 2px solid rgba(252, 211, 77, 0.42);
+  }
+  .trap-list li {
+    margin-bottom: 8px;
+    font-size: 0.93em;
+    line-height: 1.54;
+    color: var(--text);
+  }
+  .trap-list li:last-child { margin-bottom: 0; }
+
+  /* Wacana Drawer & Box */
+  .is-module details.passage-drawer {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 8px 0 12px;
+  }
+  .is-module details.passage-drawer > summary {
+    padding: 9px 12px;
+    font-size: 0.85em;
+    font-weight: 500;
+    color: var(--text-strong);
+  }
+  .is-module details.passage-drawer > summary::after {
+    font-size: 0.85em;
+    color: var(--text-muted);
+  }
+  .is-module .passage-box {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 12px;
+    max-height: 300px;
+    font-size: 0.91em;
+    line-height: 1.65;
+  }
+  .passage-standalone {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    max-height: 320px;
+    overflow-y: auto;
+    font-size: 0.91em;
+    line-height: 1.65;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Variasi Navigation — quiet single progressive strip */
+  .is-module .var-nav { margin: 2px 0 14px; }
+  .is-module .var-pills { gap: 6px; }
+  .is-module .var-pill {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    border-radius: 8px;
+    padding: 5px 11px;
+    font-size: 0.8em;
+    font-weight: 500;
+    min-width: 38px;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  }
+  .is-module .var-pill:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .is-module .var-pill.active {
+    background: var(--surface-3);
+    border-color: var(--accent);
+    color: var(--accent-soft);
+    font-weight: 600;
+  }
+
+  /* Tebak Cepat — single calm surface directly on bg */
+  .is-module .tc-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0 8px;
+  }
+  .is-module .tc-tag {
+    display: block;
+    font-size: 0.76em;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    color: var(--accent-soft);
+    margin-bottom: 5px;
+  }
+  .is-module .tc-question {
+    font-weight: 500;
+    color: var(--text-strong);
+    font-size: 0.94em;
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  .is-module .tc-explain {
+    background: transparent;
+    border-left: 2px solid rgba(34, 197, 94, 0.6);
+    border-radius: 0;
+    padding: 2px 0 2px 11px;
+    margin: 0 0 12px;
+    font-size: 0.91em;
+    color: var(--text);
+  }
+  .is-module .opsi-item {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 11px;
+    margin-bottom: 7px;
+    font-size: 0.92em;
+    line-height: 1.48;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .is-module .tc-box .opsi-item {
+    background: var(--bg);
+  }
+  .is-module button.opsi-item:not(.benar):not(.salah):hover {
+    border-color: var(--border-strong);
+    background: var(--surface-2);
+  }
+  .is-module .opsi-item.benar,
+  .is-module .tc-box .opsi-item.benar {
+    border-color: rgba(34, 197, 94, 0.65);
+    background: rgba(20, 83, 45, 0.24);
+    color: var(--text-strong);
+  }
+  .is-module .opsi-item.salah,
+  .is-module .tc-box .opsi-item.salah {
+    border-color: rgba(239, 68, 68, 0.55);
+    background: rgba(127, 29, 29, 0.22);
+    color: #FEE2E2;
+  }
+  .is-module .opsi-label {
+    font-weight: 600;
+    color: var(--text-muted);
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.9em;
+    min-width: 22px;
+  }
+  .is-module .opsi-item.benar .opsi-label { color: var(--ok-text); }
+  .is-module .opsi-item.salah .opsi-label { color: var(--err-text); }
+
+  /* Diff Cards (Salah -> Benar) — flattened hairlines */
+  .is-module .diff-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 10px 0;
+  }
+  .is-module .diff-card {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    padding: 12px 0;
+    font-size: 0.9em;
+  }
+  .is-module .diff-card:first-child { border-top: none; padding-top: 4px; }
+  .is-module .diff-label {
+    font-size: 0.8em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .is-module .diff-bad,
+  .is-module .diff-good {
+    background: transparent;
+    border-radius: 0;
+    padding: 2px 0 2px 10px;
+    margin-bottom: 6px;
+    font-size: 0.95em;
+  }
+  .is-module .diff-bad {
+    border-left: 2px solid rgba(239, 68, 68, 0.55);
+    color: #FECACA;
+  }
+  .is-module .diff-good {
+    border-left: 2px solid rgba(34, 197, 94, 0.6);
+    color: #DCFCE7;
+  }
+  .is-module .diff-note {
+    margin-top: 4px;
+    font-size: 0.86em;
+    color: var(--text-muted);
+  }
+
+  /* X-Ray Bukti — quiet left-accent note, no bordered pill */
+  .is-module .xray-box {
+    background: transparent;
+    border: none;
+    border-left: 2px solid rgba(56, 189, 248, 0.6);
+    border-radius: 0;
+    padding: 2px 0 2px 12px;
+    margin: 10px 0 12px;
+    font-size: 0.9em;
+  }
+  .is-module .xray-tag {
+    display: block;
+    font-size: 0.82em;
+    font-weight: 600;
+    color: var(--accent-soft);
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin-bottom: 4px;
+  }
+  .is-module .xray-quote {
+    color: var(--text-strong);
+    font-style: italic;
+    margin-bottom: 4px;
+  }
+  .is-module .xray-para {
+    color: var(--ok-text);
+    font-size: 0.94em;
+  }
+
+  /* Kunci Pembeda callout inside reveal box */
+  .kunci-note {
+    margin-top: 12px;
+    padding: 2px 0 2px 11px;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.91em;
+  }
+  .kunci-note p:last-child { margin-bottom: 0; }
+
+  /* Uji Pemahaman — separated by clean horizontal dividers */
+  .soal-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .soal-item {
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+  }
+  .soal-item:first-child {
+    border-top: none;
+    padding-top: 6px;
+  }
+  .soal-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .soal-head h3 {
+    margin: 0 !important;
+    font-size: 0.98em;
+    font-weight: 600;
+    color: var(--text-strong);
+  }
+  .soal-meta-text {
+    font-size: 0.78em;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  /* Format soal — flattened P vs Q, KD, BS, Isian Singkat */
+  .is-module .pq-grid {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    gap: 0;
+    margin: 10px 0 12px;
+    overflow: hidden;
+  }
+  .is-module .pq-col {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 10px 12px;
+  }
+  .is-module .pq-col + .pq-col {
+    border-left: 1px solid var(--border);
+  }
+  .is-module .pq-head {
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 0.8em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+  .is-module .kd-stmt {
+    background: transparent;
+    border: none;
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0;
+    padding: 2px 0 2px 11px;
+    margin: 8px 0;
+    font-size: 0.93em;
+  }
+  .is-module .bs-list {
+    gap: 0;
+    margin: 10px 0 12px;
+    border-top: 1px solid var(--border);
+  }
+  .is-module .bs-card {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    padding: 10px 0;
+    font-size: 0.91em;
+  }
+  .is-module .bs-no {
+    font-size: 0.78em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+  }
+  .is-module .bs-ans {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(30, 41, 59, 0.7);
+    font-size: 0.88em;
+    color: var(--text-muted);
+  }
+  .is-module .bs-pill-true,
+  .is-module .bs-pill-false {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin-right: 6px;
+    font-size: 0.94em;
+    font-weight: 600;
+  }
+  .is-module .bs-pill-true { color: var(--ok-text); }
+  .is-module .bs-pill-false { color: var(--err-text); }
+  .is-module .short-answer-box {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 10px 0 6px;
+  }
+  .is-module .short-answer-label {
+    font-size: 0.78em;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: none;
+    letter-spacing: 0;
+    margin-bottom: 6px;
+  }
+  .is-module .short-answer-input {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    padding: 10px 12px;
+  }
+
+  /* Buttons & Reveal */
+  .is-module .btn-toggle {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--accent-soft);
+    font-size: 0.87em;
+    font-weight: 500;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .is-module .btn-toggle:hover {
+    border-color: var(--accent);
+    background: var(--surface-3);
+  }
+  .is-module .reveal-box {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .is-module .step-block {
+    border-left: 2px solid var(--border-strong);
+    padding-left: 12px;
+    margin: 8px 0;
+  }
+  .is-module .table-wrap {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .is-module th {
+    background: var(--surface-3);
+    font-weight: 600;
+  }
+  @media (max-width: 390px) {
+    body { padding: 8px 10px 44px; }
+    .is-module { padding: 0 2px; }
   }
 </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
@@ -813,22 +1725,22 @@
 
 </head>
 <body>
-  <main class="container">
+  <main class="container is-module">
     <div class="topbar">
       <a href="index.html">&larr; Daftar</a>
       <div class="font-ctrl" aria-label="Ukuran teks"><button type="button" id="font-dec" aria-label="Perkecil teks">A-</button><button type="button" id="font-reset" aria-label="Reset ukuran teks">A</button><button type="button" id="font-inc" aria-label="Perbesar teks">A+</button></div>
     </div>
     <div id="content-root">
-      <div class="card"><div class="meta-row"><span class="badge">Subtes 4: Pengetahuan Kuantitatif (PK)</span><span class="badge">INTI</span><span class="badge-freq">&#128293; Sangat Tinggi</span></div><h1>Algoritma Diagram Alir (Flowchart) Bilangan</h1><div class="cell-sub">Bab 2: Fungsi dan Barisan</div></div>
-<div class="card"><h2>Pemantik Cepat</h2><p>Sebuah diagram alir memproses bilangan bulat $x$: jika $x$ ganjil, hitung $3x + 1$; jika genap, hitung $\frac{x}{2}$. Jika hasil akhirnya $10$, apakah hanya ada satu input $x$ yang memenuhi?</p><div style="margin-top:8px;"><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item" ><div class="opsi-text">Ya, hanya x = 20</div></div><div class="opsi-item benar" ><div class="opsi-text">Tidak, ada dua input: x = 3 dan x = 20</div></div><p>Saat menelusuri mundur dari output, kamu wajib menguji semua cabang. Baik $x = 20$ (jalur genap: $20 \div 2 = 10$) maupun $x = 3$ (jalur ganjil: $3(3) + 1 = 10$) sama-sama memenuhi syarat cabangnya.</p></div></div></div>
-<div class="card"><div class="card-warn"><strong>Mermaid tidak didukung di preview 360px.</strong> Konversi diagram ini ke SVG <code>viewBox='0 0 360 H'</code>.<div class="cell-sub" style="margin-top:6px;">Diagram alir percabangan ganjil-genap untuk ilustrasi penelusuran maju dan mundur (backtracking)</div></div></div>
-<div class="card"><h2>Ringkasan Konsep</h2><p><strong>Flowchart bilangan PK UTBK</strong> adalah cara visual menyajikan hitungan berantai dan pola berulang yang bisa diselesaikan tanpa kalkulator.</p><ul><li><strong>Alur Maju (<em>Forward</em>):</strong> Masukkan input $x$, lalu ikuti panah dan cabang syarat (<code>Ya</code>/<code>Tidak</code>) langkah demi langkah.</li><li><strong>Alur Berulang (<em>Looping</em>):</strong> Buat tabel kecil untuk mencatat perubahan nilai di tiap putaran sampai syarat berhenti terpenuhi.</li><li><strong>Alur Mundur (<em>Backtracking</em>):</strong> Balikkan operasi hitung dari output ke input, lalu <strong>wajib uji ulang</strong> hasilnya ke syarat cabang awal.</li></ul></div>
-<details class="drawer-card"><summary>Katalog Sifat &amp; Pola Algoritma Diagram Alir (Flowchart) Bilangan</summary><div class="drawer-body"><div class="cell-sub" style="margin-top:8px;">3 kelompok &middot; 10 entri — buka bila perlu. Ringkasan pola hitungan maju, perulangan, dan teknik menelusuri mundur diagram alir bilangan untuk UTBK PK.</div><details class="drawer-group"><summary>Alur Lurus &amp; Percabangan Bersyarat (Forward)</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Menghitung output secara maju dengan mengikuti urutan kotak dan cabang keputusan.</div><div class="drawer-item"><div class="drawer-item-title">Alur Lurus Tanpa Cabang (*Single-Pass*)</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Setiap kotak operasi dikerjakan berurutan dari atas ke bawah, persis seperti fungsi komposisi $f(g(x))$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Input $x = 3$ masuk kotak $x \leftarrow 2x + 1$ (jadi $7$), lalu $x \leftarrow x^2$, hasilnya <strong>$x = 49$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Jangan pernah menukar urutan kotak. Hasil $(2x + 1)^2$ jelas berbeda dengan $2x^2 + 1$.</div></div><div class="drawer-item"><div class="drawer-item-title">Percabangan Ganjil vs Genap</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Kotak belah ketupat mengecek apakah $x$ habis dibagi 2 untuk menentukan jalur ganjil atau genap.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Input $x = 5$ (ganjil) masuk jalur Ya ($x + 3$), nilainya langsung berubah menjadi <strong>$8$</strong> (genap).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Ingat, nilai $x$ terus diperbarui. Jika ada belah ketupat kedua, cek ganjil/genap dari nilai terbaru, bukan input awal.</div></div><div class="drawer-item"><div class="drawer-item-title">Percabangan Tanda Perbandingan ($&gt;, &lt;, \ge, \le$)</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Syarat perbandingan menentukan arah panah berdasarkan besar-kecilnya nilai variabel saat itu.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Syarat $x \ge 4$: jika $x = 4$, masuk jalur Ya ($x - 2$) jadi <strong>$2$</strong>; jika $x = 3$, masuk jalur Tidak.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Cek teliti ada tidaknya tanda sama dengan ($\ge$ vs $&gt;$). Nilai pas di batas masuk cabang Ya hanya jika ada tanda sama dengan.</div></div><div class="drawer-item"><div class="drawer-item-title">Percabangan Kelipatan &amp; Bilangan Prima</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Kotak keputusan menguji sifat khusus bilangan—seperti kelipatan $3$ atau bilangan prima—sebelum lanjut ke operasi berikutnya.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Syarat kelipatan 3: input $x = 12$ masuk cabang Ya ($x \div 3$), menghasilkan output akhir <strong>$4$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Ingat dua fakta klasik UTBK: angka $1$ <strong>bukan</strong> bilangan prima, sedangkan $0$ adalah bilangan genap.</div></div></div></details><details class="drawer-group"><summary>Alur Berulang &amp; Penyimpan Total (Looping)</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Mencatat perubahan nilai di tiap putaran dengan tabel mini sampai syarat berhenti tercapai.</div><div class="drawer-item"><div class="drawer-item-title">Penghitung Putaran (*Counter*) dan Batas Berhenti</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Variabel $n$ biasanya bertambah $1$ tiap putaran ($n \leftarrow n + 1$) untuk membatasi berapa kali siklus berjalan.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Mulai $n = 1$, cek syarat $n &gt; 3$ di akhir putaran: siklus berjalan tepat <strong>3 kali</strong> ($n = 1, 2, 3$).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Hati-hati membedakan $n &gt; 3$ (3 putaran) dengan $n \ge 3$ (cuma 2 putaran jika mulai $n = 1$ dan dicek di akhir).</div></div><div class="drawer-item"><div class="drawer-item-title">Penyimpan Total (Akumulator)</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Variabel seperti $S \leftarrow S + x$ atau $P \leftarrow P \times x$ bertugas menampung jumlah atau hasil kali di tiap putaran.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Awal $S = 0, x = 2$, aturan $S \leftarrow S + x$: putaran 1 ($S = 2$), putaran 2 ($S = 4$), putaran 3 (<strong>$S = 6$</strong>).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Selalu cek nilai awal di kotak paling atas. Biasanya $0$ untuk penjumlahan dan $1$ untuk perkalian berulang.</div></div><div class="drawer-item"><div class="drawer-item-title">Pola Berulang (Rekursif) dalam Siklus</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Nilai baru dihitung langsung dari nilai putaran sebelumnya sampai target putaran atau batas nilai tercapai.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Awal $x = 2$, aturan $x \leftarrow 2x - 1$: putaran 1 ($3$), putaran 2 (<strong>$5$</strong>), putaran 3 (<strong>$9$</strong>).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Jangan nekat menghitung di kepala. Buat tabel coretan cepat agar tidak meleset satu putaran.</div></div></div></details><details class="drawer-group"><summary>Penelusuran Mundur &amp; Uji Validasi (Backtracking)</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Membalikkan operasi hitung dari output ke input, lalu memastikan hasilnya cocok dengan syarat cabang.</div><div class="drawer-item"><div class="drawer-item-title">Membalikkan Operasi Hitung Dasar</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Ikuti panah dari bawah ke atas, lalu balik setiap operasinya: $+$ jadi $-$, dan $\times$ jadi $\div$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Output $17$ dari alur $x \rightarrow 3x \rightarrow +2$: balikkan dari belakang, $(17 - 2) \div 3 =$ <strong>$x = 5$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Urutan membalik wajib dari operasi paling akhir ke paling awal, jangan sampai terbalik.</div></div><div class="drawer-item"><div class="drawer-item-title">Cabang Mundur dan Uji Syarat Wajib</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Jika output bisa datang dari dua cabang, hitung kedua calon inputnya lalu uji kembali ke syarat awal.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Output $10$ dari cabang $x &gt; 5$ ($x + 2$) atau $x \le 5$ ($2x$): didapat <strong>$x = 8$</strong> dan <strong>$x = 5$</strong> (keduanya valid).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Calon input yang melanggar syarat cabangnya saat diuji maju wajib langsung dicoret karena tidak memenuhi.</div></div><div class="drawer-item"><div class="drawer-item-title">Membalikkan Operasi Kuadrat</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Saat membalik kotak kuadrat ($x^2 = k$), selalu muncul dua kemungkinan calon input: $+\sqrt{k}$ dan $-\sqrt{k}$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Output $25$ dari proses $x \leftarrow x^2$ menghasilkan dua calon: <strong>$x = 5$</strong> atau <strong>$x = -5$</strong> sebelum uji syarat.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Jangan langsung melupakan nilai negatif, kecuali soal memang membatasi $x$ harus positif atau bilangan asli.</div></div></div></details></div></details>
-<div class="card"><h2>Yang Sering Bikin Terkecoh</h2><ul><li>Lupa menguji ulang input hasil hitungan mundur (backtracking) ke syarat ganjil/genap di kotak keputusan awal.</li><li>Salah hitung jumlah putaran (looping) karena tidak teliti melihat posisi cek syarat berhenti—apakah sebelum atau sesudah operasi.</li></ul></div>
-<div class="card"><h2>Variasi Soal</h2><div class="legacy-note">Draf pra-revisi: tab variasi diratakan ke 1 deret progresif.</div><div class="var-nav"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button></div></div><div class="var-panel active" id="var-1"><h3>V1. Alur Lurus (Single-Pass): Mencari Output dari Input x</h3><div class="card-warn"><strong>Mermaid tidak didukung di preview 360px.</strong> Konversi diagram ini ke SVG <code>viewBox='0 0 360 H'</code>.<div class="cell-sub" style="margin-top:6px;">Diagram alir tunggal (single-pass) dengan empat instruksi aritmetika berurutan</div></div><p>Sebuah diagram alir lurus menerima input bilangan bulat $x$, lalu menjalankan empat perintah berurutan: (1) kalikan $x$ dengan $3$, (2) kurangi hasilnya dengan $4$, (3) kuadratkan hasil tersebut, dan (4) bagi dengan $2$ untuk menghasilkan output $y$. Jika input $x = 4$, tentukan nilai output $y$.</p><button type="button" class="btn-toggle" data-reveal="rev-var-1"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><p><strong>1. Jalur Konsep Dasar</strong></p><p>Karena tidak ada cabang atau pengulangan, kamu cukup menjalankan perintahnya satu per satu dari atas ke bawah dengan $x = 4$:</p><ul><li>Langkah 1: $3(4) = 12$</li><li>Langkah 2: $12 - 4 = 8$</li><li>Langkah 3: $8^2 = 64$</li><li>Langkah 4: $\frac{64}{2} = 32$</li></ul><p>Jadi, nilai output $y$ adalah <strong>$32$</strong>.</p><p><strong>2. Jalur Taktis UTBK</strong></p><p>Biar tidak salah salin angka antar-kotak, langsung gabungkan semua operasi jadi satu rumus: $y = \frac{(3x - 4)^2}{2}$. Masukkan $x = 4$ sehingga didapat $\frac{(12 - 4)^2}{2} = \frac{8 \times 8}{2}$. Coret $2$ dengan salah satu $8$ agar langsung ketemu $8 \times 4 = 32$—tidak perlu repot menghitung $64$ dulu.</p><div class="card-soft"><p>Semua kotak dikerjakan lurus dari atas ke bawah tanpa belah ketupat syarat atau panah balik.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Alur Percabangan Bersyarat (If–Else Ganjil/Genap atau Perbandingan)</h3><div class="card-warn"><strong>Mermaid tidak didukung di preview 360px.</strong> Konversi diagram ini ke SVG <code>viewBox='0 0 360 H'</code>.<div class="cell-sub" style="margin-top:6px;">Diagram alir percabangan bersyarat bertingkat (if-else) dengan dua belah ketupat keputusan</div></div><p>Diberikan bilangan bulat $x = 7$. Alur pertama menguji apakah $x$ habis dibagi $3$: jika Ya, hitung $a = 2x + 1$; jika Tidak, hitung $a = x + 5$. Alur kedua menguji apakah $a &gt; 10$: jika Ya, output $z = a - 4$; jika Tidak, output $z = 2a$. Tentukan nilai $z$.</p><button type="button" class="btn-toggle" data-reveal="rev-var-2"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><p><strong>1. Jalur Konsep Dasar</strong></p><p>Di tiap belah ketupat keputusan, kita cuma boleh memilih satu panah (<code>Ya</code> atau <code>Tidak</code>) sesuai nilai angka saat itu:</p><ul><li><strong>Cek syarat 1 ($x = 7$):</strong> Apakah $7$ habis dibagi $3$? <strong>Tidak</strong> (karena bersisa $1$). Ikuti jalur Tidak: $a = 7 + 5 = 12$.</li><li><strong>Cek syarat 2 ($a = 12$):</strong> Apakah $12 &gt; 10$? <strong>Ya</strong>. Ikuti jalur Ya: $z = 12 - 4 = 8$.</li></ul><p>Jadi, nilai output akhir $z$ adalah <strong>$8$</strong>.</p><p><strong>2. Jalur Taktis UTBK</strong></p><p>Jangan pernah melirik rumus di cabang yang tidak terpilih! Begitu jawaban syaratnya ketahuan, langsung abaikan jalur lawannya agar matamu tidak tertukar rumus. Selalu waspada juga pada tanda batas ($&gt;$ vs $\ge$).</p><div class="card-soft"><p>Hanya satu jalur operasi (Ya atau Tidak) yang diambil pada setiap belah ketupat syarat.</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Alur Berulang (Looping Terbatas 3–5 Putaran)</h3><div class="card-warn"><strong>Mermaid tidak didukung di preview 360px.</strong> Konversi diagram ini ke SVG <code>viewBox='0 0 360 H'</code>.<div class="cell-sub" style="margin-top:6px;">Diagram alir berulang (looping) dengan pencacah n hingga syarat n &gt; 3 terpenuhi</div></div><p>Perhatikan diagram alir berulang di samping dengan input awal $x = 2$ dan penghitung putaran $n = 1$. Di setiap putaran, nilai $x$ diubah menjadi $2x + 1$ dan $n$ bertambah $1$ sampai syarat $n &gt; 3$ terpenuhi. Tentukan nilai akhir $x$ saat program berhenti.</p><button type="button" class="btn-toggle" data-reveal="rev-var-3"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><p><strong>1. Jalur Konsep Dasar</strong></p><p>Agar tidak bingung di tengah jalan, catat perubahan pasangan $(x, n)$ di setiap putaran sampai syarat $n &gt; 3$ bernilai Ya:</p><ul><li><strong>Awal:</strong> $x = 2,\ n = 1$</li><li><strong>Putaran 1:</strong> $x = 2(2) + 1 = 5$, lalu $n = 1 + 1 = 2$. Cek $2 &gt; 3$? <strong>Tidak</strong>, lanjut putaran berikutnya.</li><li><strong>Putaran 2:</strong> $x = 2(5) + 1 = 11$, lalu $n = 2 + 1 = 3$. Cek $3 &gt; 3$? <strong>Tidak</strong>, lanjut lagi.</li><li><strong>Putaran 3:</strong> $x = 2(11) + 1 = 23$, lalu $n = 3 + 1 = 4$. Cek $4 &gt; 3$? <strong>Ya</strong>, berhenti.</li></ul><p>Jadi, nilai akhir $x$ adalah <strong>$23$</strong>.</p><p><strong>2. Jalur Taktis UTBK</strong></p><p>Biasakan bikin tabel mini tiga kolom <code>Putaran | x | n</code> di kertas buram. Kunci anti-salah di soal <em>looping</em> cuma satu: perhatikan tanda syarat berhenti (<code>n &gt; 3</code> vs <code>n &gt;= 3</code>) supaya tidak kelebihan atau kekurangan satu putaran.</p><div class="card-soft"><p>Ada panah balik ke kotak sebelumnya yang terus berulang sampai syarat berhenti terpenuhi.</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Penelusuran Mundur (Backtracking): Mencari Input dari Output</h3><div class="card-warn"><strong>Mermaid tidak didukung di preview 360px.</strong> Konversi diagram ini ke SVG <code>viewBox='0 0 360 H'</code>.<div class="cell-sub" style="margin-top:6px;">Diagram alir percabangan paritas x untuk penelusuran mundur (backtracking) dari output y = 9</div></div><p>Suatu algoritma menguji bilangan bulat $x$: jika $x$ genap, hitung $y = \frac{x}{2} + 3$; jika $x$ ganjil, hitung $y = 2x - 1$. Diketahui output akhir algoritma adalah $y = 9$. Tentukan semua nilai input bilangan bulat $x$ yang memenuhi.</p><button type="button" class="btn-toggle" data-reveal="rev-var-4"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><p><strong>1. Jalur Konsep Dasar</strong></p><p>Karena kita tahu hasil akhirnya $y = 9$, kita cari calon $x$ dari kedua cabang, lalu uji kecocokannya dengan syarat awal:</p><ul><li><strong>Cabang Genap:</strong> $\frac{x}{2} + 3 = 9 \implies \frac{x}{2} = 6 \implies x = 12$. Cek syarat: apakah $12$ genap? <strong>Ya (Valid)</strong>.</li><li><strong>Cabang Ganjil:</strong> $2x - 1 = 9 \implies 2x = 10 \implies x = 5$. Cek syarat: apakah $5$ ganjil? <strong>Ya (Valid)</strong>.</li></ul><p>Jadi, input yang memenuhi adalah <strong>$x = 5$ atau $x = 12$</strong>.</p><p><strong>2. Jalur Taktis UTBK</strong></p><p>Pegang rumus <strong>Balikkan + Uji Ulang</strong>. Setelah membalik operasi hitung, wajib masukkan lagi calon $x$ ke kotak syarat paling atas. Jika cabang genap malah menghasilkan angka ganjil atau pecahan, langsung coret kandidat itu!</p><div class="card-soft"><p>Operasi dibalik dari output ke input, lalu setiap calon input wajib diuji ulang ke syarat cabangnya.</p></div></div></div></div>
-<h3>Uji Pemahaman (3 Soal)</h3><div class="card"><h3>Soal 1<span class="soal-meta-badge">Pernyataan (1)–(4)</span></h3><div class="card-warn"><strong>Mermaid tidak didukung di preview 360px.</strong> Konversi diagram ini ke SVG <code>viewBox='0 0 360 H'</code>.<div class="cell-sub" style="margin-top:6px;">Diagram alir algoritma bilangan bulat x untuk menghasilkan output z</div></div><p>Perhatikan diagram alir bilangan bulat $x$ berikut!</p><p>Berdasarkan diagram alir tersebut, manakah pernyataan berikut yang bernilai <strong>BENAR</strong>?</p><p>(1) Jika input $x = 6$, maka output $z = 11$.</p><p>(2) Jika input $x = -3$, maka output $z = -3$.</p><p>(3) Jika output $z = 15$, maka satu-satunya input bilangan bulat $x$ yang memenuhi adalah $x = 14$.</p><p>(4) Nilai output $z$ selalu merupakan bilangan ganjil untuk setiap input bilangan bulat $x$.</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">(1), (2), dan (3) SAJA yang benar</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">(1) dan (3) SAJA yang benar</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">(2) dan (4) SAJA yang benar</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">HANYA (4) yang benar</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">SEMUA pilihan benar</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: B</strong></p><p>Mari uji satu per satu sesuai diagram alir:</p><ul><li><strong>(1) Benar:</strong> $x = 6$ (genap) masuk jalur <code>Tidak</code>, didapat $y = \frac{6}{2} + 4 = 7$, lalu $z = 7 + 4 = 11$.</li><li><strong>(2) Salah:</strong> $x = -3$ (ganjil) masuk jalur <code>Ya</code>, didapat $y = 2(-3) + 3 = -3$, lalu $z = -3 + 4 = 1$ (bukan $-3$).</li><li><strong>(3) Benar:</strong> Telusuri mundur dari $z = 15 \implies y = 11$. Di jalur ganjil, $2x + 3 = 11 \implies x = 4$ (gugur karena genap). Di jalur genap, $\frac{x}{2} + 4 = 11 \implies x = 14$ (valid karena genap). Jadi, inputnya memang tunggal, $x = 14$.</li><li><strong>(4) Salah:</strong> Cukup cari satu contoh penyangkal. Untuk $x = 4$ (genap), didapat $y = \frac{4}{2} + 4 = 6$ dan $z = 6 + 4 = 10$ (genap).</li></ul><p>Jadi, pernyataan yang benar adalah <strong>(1) dan (3) SAJA</strong> (<strong>B</strong>).</p></div></div><div class="card"><h3>Soal 2<span class="soal-meta-badge">Kecukupan Data</span></h3><div class="card-warn"><strong>Mermaid tidak didukung di preview 360px.</strong> Konversi diagram ini ke SVG <code>viewBox='0 0 360 H'</code>.<div class="cell-sub" style="margin-top:6px;">Diagram alir percabangan tunggal berdasarkan perbandingan nilai x dan batas k</div></div><p>Suatu algoritma memproses bilangan bulat positif $x$ dengan aturan: jika $x &lt; k$, maka output $y = 3x - 2$; jika $x \ge k$, maka output $y = x + 6$. Berapakah nilai output $y$?</p><p>Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut.</p><div class="kd-stmt">(1) Nilai batas $k = 5$.</div><div class="kd-stmt">(2) Nilai input $x$ adalah bilangan prima terkecil.</div><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: C</strong></p><ul><li><strong>Cek (1) saja:</strong> Kita cuma tahu batas $k = 5$, tapi nilai input $x$ tidak diketahui. Output $y$ bisa berubah-ubah (tidak cukup).</li><li><strong>Cek (2) saja:</strong> Bilangan prima terkecil adalah $x = 2$. Namun, tanpa tahu nilai $k$, kita tidak tahu jalur mana yang dipakai. Jika $k = 3$, didapat $y = 3(2) - 2 = 4$; jika $k = 2$, didapat $y = 2 + 6 = 8$. Karena ada lebih dari satu kemungkinan, (2) saja tidak cukup.</li><li><strong>Gabungkan (1) dan (2):</strong> Dengan $x = 2$ dan $k = 5$, syarat $2 &lt; 5$ pasti terpenuhi. Maka $y = 3(2) - 2 = 4$ (tunggal).</li></ul><p>Jadi, <strong>dua pernyataan bersama-sama cukup</strong>, tetapi satu pernyataan saja tidak cukup (<strong>C</strong>).</p></div></div><div class="card"><h3>Soal 3<span class="soal-meta-badge">Isian Singkat</span></h3><div class="card-warn"><strong>Mermaid tidak didukung di preview 360px.</strong> Konversi diagram ini ke SVG <code>viewBox='0 0 360 H'</code>.<div class="cell-sub" style="margin-top:6px;">Diagram alir perulangan bersyarat dengan pencacah putaran i hingga i &gt; 4</div></div><p>Sebuah diagram alir berulang menerima input awal $x = 13$ dengan penghitung putaran $i = 1$. Pada setiap putaran: jika $x$ bilangan ganjil, ubah $x$ menjadi $x + 5$; jika $x$ bilangan genap, ubah $x$ menjadi $\frac{x}{2}$. Setelah nilai $x$ diperbarui, nilai $i$ bertambah $1$. Pengulangan berhenti tepat setelah putaran ke-$4$ selesai ($i &gt; 4$). Berapakah nilai akhir $x$ yang keluar dari algoritma tersebut? <em>(Tuliskan bilangan bulat saja)</em></p><div class="short-answer-box"><div class="short-answer-label">Jawaban Isian Singkat</div><input type="text" class="short-answer-input" placeholder="Tulis jawaban angka/kata singkat sesuai soal." aria-label="Jawaban isian singkat soal 3" /></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: 7</strong></p><p>Lacak nilai $x$ di tiap putaran sampai $i &gt; 4$:</p><ul><li><strong>Putaran 1 ($i = 1$):</strong> $13$ ganjil $\implies x = 13 + 5 = 18$, lalu $i = 2$.</li><li><strong>Putaran 2 ($i = 2$):</strong> $18$ genap $\implies x = \frac{18}{2} = 9$, lalu $i = 3$.</li><li><strong>Putaran 3 ($i = 3$):</strong> $9$ ganjil $\implies x = 9 + 5 = 14$, lalu $i = 4$.</li><li><strong>Putaran 4 ($i = 4$):</strong> $14$ genap $\implies x = \frac{14}{2} = 7$, lalu $i = 5$.</li></ul><p>Karena $5 &gt; 4$, perulangan berhenti dan output akhirnya adalah <strong>7</strong>.</p></div></div>
+      <header class="mod-header"><div class="mod-meta"><span class="mod-code">PK-02-05</span><span class="mod-meta-sep">&middot;</span><span>Sangat Tinggi</span></div><h1>Algoritma Diagram Alir (Flowchart) Bilangan</h1><div class="mod-sub">Bab 2: Fungsi dan Barisan</div></header>
+<section class="mod-section" id="pemantik"><span class="mod-kicker">Pemantik</span><h2 class="mod-sec-title">Pemantik Cepat</h2><p>Sebuah diagram alir memproses bilangan bulat $x$: jika $x$ ganjil, hitung $3x + 1$; jika genap, hitung $\frac{x}{2}$. Jika hasil akhirnya $10$, apakah hanya ada satu input $x$ yang memenuhi?</p><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item" ><div class="opsi-text">Ya, hanya x = 20</div></div><div class="opsi-item benar" ><div class="opsi-text">Tidak, ada dua input: x = 3 dan x = 20</div></div><p>Saat menelusuri mundur dari output, kamu wajib menguji semua cabang. Baik $x = 20$ (jalur genap: $20 \div 2 = 10$) maupun $x = 3$ (jalur ganjil: $3(3) + 1 = 10$) sama-sama memenuhi syarat cabangnya.</p></div></section>
+<section class="mod-section"><div class="card-warn"><strong>Mermaid tidak didukung di preview 360px.</strong> Konversi diagram ini ke SVG <code>viewBox='0 0 360 H'</code>.<div class="cell-sub" style="margin-top:6px;">Diagram alir percabangan ganjil-genap untuk ilustrasi penelusuran maju dan mundur (backtracking)</div></div></section>
+<section class="mod-section" id="konsep-inti"><span class="mod-kicker">Konsep Inti</span><h2 class="mod-sec-title">Ringkasan Konsep</h2><p><strong>Flowchart bilangan PK UTBK</strong> adalah cara visual menyajikan hitungan berantai dan pola berulang yang bisa diselesaikan tanpa kalkulator.</p><ul><li><strong>Alur Maju (<em>Forward</em>):</strong> Masukkan input $x$, lalu ikuti panah dan cabang syarat (<code>Ya</code>/<code>Tidak</code>) langkah demi langkah.</li><li><strong>Alur Berulang (<em>Looping</em>):</strong> Buat tabel kecil untuk mencatat perubahan nilai di tiap putaran sampai syarat berhenti terpenuhi.</li><li><strong>Alur Mundur (<em>Backtracking</em>):</strong> Balikkan operasi hitung dari output ke input, lalu <strong>wajib uji ulang</strong> hasilnya ke syarat cabang awal.</li></ul></section>
+<section class="mod-section" id="laci-referensi"><span class="mod-kicker">Laci Referensi</span><details class="drawer-card"><summary>Katalog Sifat &amp; Pola Algoritma Diagram Alir (Flowchart) Bilangan</summary><div class="drawer-body"><div class="drawer-meta">3 kelompok &middot; 10 entri — buka bila perlu. Ringkasan pola hitungan maju, perulangan, dan teknik menelusuri mundur diagram alir bilangan untuk UTBK PK.</div><div class="drawer-legend">Format butir: Sifat / Rumus &amp; Syarat &middot; Contoh (Contoh Hitung Mini) &middot; Jebakan (Jebakan / Trik Cepat)</div><details class="drawer-group"><summary>Alur Lurus &amp; Percabangan Bersyarat (Forward)</summary><div class="drawer-group-body"><div class="drawer-group-desc">Menghitung output secara maju dengan mengikuti urutan kotak dan cabang keputusan.</div><div class="drawer-item"><div class="drawer-item-title">Alur Lurus Tanpa Cabang (*Single-Pass*)</div><div class="drawer-field">Setiap kotak operasi dikerjakan berurutan dari atas ke bawah, persis seperti fungsi komposisi $f(g(x))$.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Input $x = 3$ masuk kotak $x \leftarrow 2x + 1$ (jadi $7$), lalu $x \leftarrow x^2$, hasilnya <strong>$x = 49$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jangan pernah menukar urutan kotak. Hasil $(2x + 1)^2$ jelas berbeda dengan $2x^2 + 1$.</div></div><div class="drawer-item"><div class="drawer-item-title">Percabangan Ganjil vs Genap</div><div class="drawer-field">Kotak belah ketupat mengecek apakah $x$ habis dibagi 2 untuk menentukan jalur ganjil atau genap.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Input $x = 5$ (ganjil) masuk jalur Ya ($x + 3$), nilainya langsung berubah menjadi <strong>$8$</strong> (genap).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Ingat, nilai $x$ terus diperbarui. Jika ada belah ketupat kedua, cek ganjil/genap dari nilai terbaru, bukan input awal.</div></div><div class="drawer-item"><div class="drawer-item-title">Percabangan Tanda Perbandingan ($&gt;, &lt;, \ge, \le$)</div><div class="drawer-field">Syarat perbandingan menentukan arah panah berdasarkan besar-kecilnya nilai variabel saat itu.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Syarat $x \ge 4$: jika $x = 4$, masuk jalur Ya ($x - 2$) jadi <strong>$2$</strong>; jika $x = 3$, masuk jalur Tidak.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Cek teliti ada tidaknya tanda sama dengan ($\ge$ vs $&gt;$). Nilai pas di batas masuk cabang Ya hanya jika ada tanda sama dengan.</div></div><div class="drawer-item"><div class="drawer-item-title">Percabangan Kelipatan &amp; Bilangan Prima</div><div class="drawer-field">Kotak keputusan menguji sifat khusus bilangan—seperti kelipatan $3$ atau bilangan prima—sebelum lanjut ke operasi berikutnya.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Syarat kelipatan 3: input $x = 12$ masuk cabang Ya ($x \div 3$), menghasilkan output akhir <strong>$4$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Ingat dua fakta klasik UTBK: angka $1$ <strong>bukan</strong> bilangan prima, sedangkan $0$ adalah bilangan genap.</div></div></div></details><details class="drawer-group"><summary>Alur Berulang &amp; Penyimpan Total (Looping)</summary><div class="drawer-group-body"><div class="drawer-group-desc">Mencatat perubahan nilai di tiap putaran dengan tabel mini sampai syarat berhenti tercapai.</div><div class="drawer-item"><div class="drawer-item-title">Penghitung Putaran (*Counter*) dan Batas Berhenti</div><div class="drawer-field">Variabel $n$ biasanya bertambah $1$ tiap putaran ($n \leftarrow n + 1$) untuk membatasi berapa kali siklus berjalan.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Mulai $n = 1$, cek syarat $n &gt; 3$ di akhir putaran: siklus berjalan tepat <strong>3 kali</strong> ($n = 1, 2, 3$).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Hati-hati membedakan $n &gt; 3$ (3 putaran) dengan $n \ge 3$ (cuma 2 putaran jika mulai $n = 1$ dan dicek di akhir).</div></div><div class="drawer-item"><div class="drawer-item-title">Penyimpan Total (Akumulator)</div><div class="drawer-field">Variabel seperti $S \leftarrow S + x$ atau $P \leftarrow P \times x$ bertugas menampung jumlah atau hasil kali di tiap putaran.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Awal $S = 0, x = 2$, aturan $S \leftarrow S + x$: putaran 1 ($S = 2$), putaran 2 ($S = 4$), putaran 3 (<strong>$S = 6$</strong>).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Selalu cek nilai awal di kotak paling atas. Biasanya $0$ untuk penjumlahan dan $1$ untuk perkalian berulang.</div></div><div class="drawer-item"><div class="drawer-item-title">Pola Berulang (Rekursif) dalam Siklus</div><div class="drawer-field">Nilai baru dihitung langsung dari nilai putaran sebelumnya sampai target putaran atau batas nilai tercapai.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Awal $x = 2$, aturan $x \leftarrow 2x - 1$: putaran 1 ($3$), putaran 2 (<strong>$5$</strong>), putaran 3 (<strong>$9$</strong>).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jangan nekat menghitung di kepala. Buat tabel coretan cepat agar tidak meleset satu putaran.</div></div></div></details><details class="drawer-group"><summary>Penelusuran Mundur &amp; Uji Validasi (Backtracking)</summary><div class="drawer-group-body"><div class="drawer-group-desc">Membalikkan operasi hitung dari output ke input, lalu memastikan hasilnya cocok dengan syarat cabang.</div><div class="drawer-item"><div class="drawer-item-title">Membalikkan Operasi Hitung Dasar</div><div class="drawer-field">Ikuti panah dari bawah ke atas, lalu balik setiap operasinya: $+$ jadi $-$, dan $\times$ jadi $\div$.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Output $17$ dari alur $x \rightarrow 3x \rightarrow +2$: balikkan dari belakang, $(17 - 2) \div 3 =$ <strong>$x = 5$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Urutan membalik wajib dari operasi paling akhir ke paling awal, jangan sampai terbalik.</div></div><div class="drawer-item"><div class="drawer-item-title">Cabang Mundur dan Uji Syarat Wajib</div><div class="drawer-field">Jika output bisa datang dari dua cabang, hitung kedua calon inputnya lalu uji kembali ke syarat awal.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Output $10$ dari cabang $x &gt; 5$ ($x + 2$) atau $x \le 5$ ($2x$): didapat <strong>$x = 8$</strong> dan <strong>$x = 5$</strong> (keduanya valid).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Calon input yang melanggar syarat cabangnya saat diuji maju wajib langsung dicoret karena tidak memenuhi.</div></div><div class="drawer-item"><div class="drawer-item-title">Membalikkan Operasi Kuadrat</div><div class="drawer-field">Saat membalik kotak kuadrat ($x^2 = k$), selalu muncul dua kemungkinan calon input: $+\sqrt{k}$ dan $-\sqrt{k}$.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Output $25$ dari proses $x \leftarrow x^2$ menghasilkan dua calon: <strong>$x = 5$</strong> atau <strong>$x = -5$</strong> sebelum uji syarat.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jangan langsung melupakan nilai negatif, kecuali soal memang membatasi $x$ harus positif atau bilangan asli.</div></div></div></details></div></details></section>
+<section class="mod-section"><span class="mod-kicker">Catatan Jebakan</span><h2 class="mod-sec-title">Yang Sering Bikin Terkecoh</h2><ul class="trap-list"><li>Lupa menguji ulang input hasil hitungan mundur (backtracking) ke syarat ganjil/genap di kotak keputusan awal.</li><li>Salah hitung jumlah putaran (looping) karena tidak teliti melihat posisi cek syarat berhenti—apakah sebelum atau sesudah operasi.</li></ul></section>
+<section class="mod-section" id="variasi"><div class="mod-section-head"><div><span class="mod-kicker">Variasi</span><h2 class="mod-sec-title">Variasi Soal</h2></div><span class="mod-count">4 variasi</span></div><div class="var-nav"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button></div></div><div class="var-panel active" id="var-1"><h3>V1. Alur Lurus (Single-Pass): Mencari Output dari Input x</h3><div class="card-warn"><strong>Mermaid tidak didukung di preview 360px.</strong> Konversi diagram ini ke SVG <code>viewBox='0 0 360 H'</code>.<div class="cell-sub" style="margin-top:6px;">Diagram alir tunggal (single-pass) dengan empat instruksi aritmetika berurutan</div></div><p>Sebuah diagram alir lurus menerima input bilangan bulat $x$, lalu menjalankan empat perintah berurutan: (1) kalikan $x$ dengan $3$, (2) kurangi hasilnya dengan $4$, (3) kuadratkan hasil tersebut, dan (4) bagi dengan $2$ untuk menghasilkan output $y$. Jika input $x = 4$, tentukan nilai output $y$.</p><button type="button" class="btn-toggle" data-reveal="rev-var-1"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><p><strong>1. Jalur Konsep Dasar</strong></p><p>Karena tidak ada cabang atau pengulangan, kamu cukup menjalankan perintahnya satu per satu dari atas ke bawah dengan $x = 4$:</p><ul><li>Langkah 1: $3(4) = 12$</li><li>Langkah 2: $12 - 4 = 8$</li><li>Langkah 3: $8^2 = 64$</li><li>Langkah 4: $\frac{64}{2} = 32$</li></ul><p>Jadi, nilai output $y$ adalah <strong>$32$</strong>.</p><p><strong>2. Jalur Taktis UTBK</strong></p><p>Biar tidak salah salin angka antar-kotak, langsung gabungkan semua operasi jadi satu rumus: $y = \frac{(3x - 4)^2}{2}$. Masukkan $x = 4$ sehingga didapat $\frac{(12 - 4)^2}{2} = \frac{8 \times 8}{2}$. Coret $2$ dengan salah satu $8$ agar langsung ketemu $8 \times 4 = 32$—tidak perlu repot menghitung $64$ dulu.</p><div class="kunci-note"><p>Semua kotak dikerjakan lurus dari atas ke bawah tanpa belah ketupat syarat atau panah balik.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Alur Percabangan Bersyarat (If–Else Ganjil/Genap atau Perbandingan)</h3><div class="card-warn"><strong>Mermaid tidak didukung di preview 360px.</strong> Konversi diagram ini ke SVG <code>viewBox='0 0 360 H'</code>.<div class="cell-sub" style="margin-top:6px;">Diagram alir percabangan bersyarat bertingkat (if-else) dengan dua belah ketupat keputusan</div></div><p>Diberikan bilangan bulat $x = 7$. Alur pertama menguji apakah $x$ habis dibagi $3$: jika Ya, hitung $a = 2x + 1$; jika Tidak, hitung $a = x + 5$. Alur kedua menguji apakah $a &gt; 10$: jika Ya, output $z = a - 4$; jika Tidak, output $z = 2a$. Tentukan nilai $z$.</p><button type="button" class="btn-toggle" data-reveal="rev-var-2"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><p><strong>1. Jalur Konsep Dasar</strong></p><p>Di tiap belah ketupat keputusan, kita cuma boleh memilih satu panah (<code>Ya</code> atau <code>Tidak</code>) sesuai nilai angka saat itu:</p><ul><li><strong>Cek syarat 1 ($x = 7$):</strong> Apakah $7$ habis dibagi $3$? <strong>Tidak</strong> (karena bersisa $1$). Ikuti jalur Tidak: $a = 7 + 5 = 12$.</li><li><strong>Cek syarat 2 ($a = 12$):</strong> Apakah $12 &gt; 10$? <strong>Ya</strong>. Ikuti jalur Ya: $z = 12 - 4 = 8$.</li></ul><p>Jadi, nilai output akhir $z$ adalah <strong>$8$</strong>.</p><p><strong>2. Jalur Taktis UTBK</strong></p><p>Jangan pernah melirik rumus di cabang yang tidak terpilih! Begitu jawaban syaratnya ketahuan, langsung abaikan jalur lawannya agar matamu tidak tertukar rumus. Selalu waspada juga pada tanda batas ($&gt;$ vs $\ge$).</p><div class="kunci-note"><p>Hanya satu jalur operasi (Ya atau Tidak) yang diambil pada setiap belah ketupat syarat.</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Alur Berulang (Looping Terbatas 3–5 Putaran)</h3><div class="card-warn"><strong>Mermaid tidak didukung di preview 360px.</strong> Konversi diagram ini ke SVG <code>viewBox='0 0 360 H'</code>.<div class="cell-sub" style="margin-top:6px;">Diagram alir berulang (looping) dengan pencacah n hingga syarat n &gt; 3 terpenuhi</div></div><p>Perhatikan diagram alir berulang di samping dengan input awal $x = 2$ dan penghitung putaran $n = 1$. Di setiap putaran, nilai $x$ diubah menjadi $2x + 1$ dan $n$ bertambah $1$ sampai syarat $n &gt; 3$ terpenuhi. Tentukan nilai akhir $x$ saat program berhenti.</p><button type="button" class="btn-toggle" data-reveal="rev-var-3"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><p><strong>1. Jalur Konsep Dasar</strong></p><p>Agar tidak bingung di tengah jalan, catat perubahan pasangan $(x, n)$ di setiap putaran sampai syarat $n &gt; 3$ bernilai Ya:</p><ul><li><strong>Awal:</strong> $x = 2,\ n = 1$</li><li><strong>Putaran 1:</strong> $x = 2(2) + 1 = 5$, lalu $n = 1 + 1 = 2$. Cek $2 &gt; 3$? <strong>Tidak</strong>, lanjut putaran berikutnya.</li><li><strong>Putaran 2:</strong> $x = 2(5) + 1 = 11$, lalu $n = 2 + 1 = 3$. Cek $3 &gt; 3$? <strong>Tidak</strong>, lanjut lagi.</li><li><strong>Putaran 3:</strong> $x = 2(11) + 1 = 23$, lalu $n = 3 + 1 = 4$. Cek $4 &gt; 3$? <strong>Ya</strong>, berhenti.</li></ul><p>Jadi, nilai akhir $x$ adalah <strong>$23$</strong>.</p><p><strong>2. Jalur Taktis UTBK</strong></p><p>Biasakan bikin tabel mini tiga kolom <code>Putaran | x | n</code> di kertas buram. Kunci anti-salah di soal <em>looping</em> cuma satu: perhatikan tanda syarat berhenti (<code>n &gt; 3</code> vs <code>n &gt;= 3</code>) supaya tidak kelebihan atau kekurangan satu putaran.</p><div class="kunci-note"><p>Ada panah balik ke kotak sebelumnya yang terus berulang sampai syarat berhenti terpenuhi.</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Penelusuran Mundur (Backtracking): Mencari Input dari Output</h3><div class="card-warn"><strong>Mermaid tidak didukung di preview 360px.</strong> Konversi diagram ini ke SVG <code>viewBox='0 0 360 H'</code>.<div class="cell-sub" style="margin-top:6px;">Diagram alir percabangan paritas x untuk penelusuran mundur (backtracking) dari output y = 9</div></div><p>Suatu algoritma menguji bilangan bulat $x$: jika $x$ genap, hitung $y = \frac{x}{2} + 3$; jika $x$ ganjil, hitung $y = 2x - 1$. Diketahui output akhir algoritma adalah $y = 9$. Tentukan semua nilai input bilangan bulat $x$ yang memenuhi.</p><button type="button" class="btn-toggle" data-reveal="rev-var-4"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><p><strong>1. Jalur Konsep Dasar</strong></p><p>Karena kita tahu hasil akhirnya $y = 9$, kita cari calon $x$ dari kedua cabang, lalu uji kecocokannya dengan syarat awal:</p><ul><li><strong>Cabang Genap:</strong> $\frac{x}{2} + 3 = 9 \implies \frac{x}{2} = 6 \implies x = 12$. Cek syarat: apakah $12$ genap? <strong>Ya (Valid)</strong>.</li><li><strong>Cabang Ganjil:</strong> $2x - 1 = 9 \implies 2x = 10 \implies x = 5$. Cek syarat: apakah $5$ ganjil? <strong>Ya (Valid)</strong>.</li></ul><p>Jadi, input yang memenuhi adalah <strong>$x = 5$ atau $x = 12$</strong>.</p><p><strong>2. Jalur Taktis UTBK</strong></p><p>Pegang rumus <strong>Balikkan + Uji Ulang</strong>. Setelah membalik operasi hitung, wajib masukkan lagi calon $x$ ke kotak syarat paling atas. Jika cabang genap malah menghasilkan angka ganjil atau pecahan, langsung coret kandidat itu!</p><div class="kunci-note"><p>Operasi dibalik dari output ke input, lalu setiap calon input wajib diuji ulang ke syarat cabangnya.</p></div></div></div></section>
+<section class="mod-section" id="uji-pemahaman"><div class="mod-section-head"><div><span class="mod-kicker">Latihan</span><h2 class="mod-sec-title">Uji Pemahaman</h2></div><span class="mod-count">3 soal</span></div><div class="soal-list"><article class="soal-item"><div class="soal-head"><h3>Soal 1</h3><span class="soal-meta-text">Pernyataan (1)–(4)</span></div><div class="card-warn"><strong>Mermaid tidak didukung di preview 360px.</strong> Konversi diagram ini ke SVG <code>viewBox='0 0 360 H'</code>.<div class="cell-sub" style="margin-top:6px;">Diagram alir algoritma bilangan bulat x untuk menghasilkan output z</div></div><p>Perhatikan diagram alir bilangan bulat $x$ berikut!</p><p>Berdasarkan diagram alir tersebut, manakah pernyataan berikut yang bernilai <strong>BENAR</strong>?</p><p>(1) Jika input $x = 6$, maka output $z = 11$.</p><p>(2) Jika input $x = -3$, maka output $z = -3$.</p><p>(3) Jika output $z = 15$, maka satu-satunya input bilangan bulat $x$ yang memenuhi adalah $x = 14$.</p><p>(4) Nilai output $z$ selalu merupakan bilangan ganjil untuk setiap input bilangan bulat $x$.</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">(1), (2), dan (3) SAJA yang benar</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">(1) dan (3) SAJA yang benar</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">(2) dan (4) SAJA yang benar</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">HANYA (4) yang benar</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">SEMUA pilihan benar</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: B</strong></p><p>Mari uji satu per satu sesuai diagram alir:</p><ul><li><strong>(1) Benar:</strong> $x = 6$ (genap) masuk jalur <code>Tidak</code>, didapat $y = \frac{6}{2} + 4 = 7$, lalu $z = 7 + 4 = 11$.</li><li><strong>(2) Salah:</strong> $x = -3$ (ganjil) masuk jalur <code>Ya</code>, didapat $y = 2(-3) + 3 = -3$, lalu $z = -3 + 4 = 1$ (bukan $-3$).</li><li><strong>(3) Benar:</strong> Telusuri mundur dari $z = 15 \implies y = 11$. Di jalur ganjil, $2x + 3 = 11 \implies x = 4$ (gugur karena genap). Di jalur genap, $\frac{x}{2} + 4 = 11 \implies x = 14$ (valid karena genap). Jadi, inputnya memang tunggal, $x = 14$.</li><li><strong>(4) Salah:</strong> Cukup cari satu contoh penyangkal. Untuk $x = 4$ (genap), didapat $y = \frac{4}{2} + 4 = 6$ dan $z = 6 + 4 = 10$ (genap).</li></ul><p>Jadi, pernyataan yang benar adalah <strong>(1) dan (3) SAJA</strong> (<strong>B</strong>).</p></div></article><article class="soal-item"><div class="soal-head"><h3>Soal 2</h3><span class="soal-meta-text">Kecukupan Data</span></div><div class="card-warn"><strong>Mermaid tidak didukung di preview 360px.</strong> Konversi diagram ini ke SVG <code>viewBox='0 0 360 H'</code>.<div class="cell-sub" style="margin-top:6px;">Diagram alir percabangan tunggal berdasarkan perbandingan nilai x dan batas k</div></div><p>Suatu algoritma memproses bilangan bulat positif $x$ dengan aturan: jika $x &lt; k$, maka output $y = 3x - 2$; jika $x \ge k$, maka output $y = x + 6$. Berapakah nilai output $y$?</p><p>Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut.</p><div class="kd-stmt">(1) Nilai batas $k = 5$.</div><div class="kd-stmt">(2) Nilai input $x$ adalah bilangan prima terkecil.</div><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: C</strong></p><ul><li><strong>Cek (1) saja:</strong> Kita cuma tahu batas $k = 5$, tapi nilai input $x$ tidak diketahui. Output $y$ bisa berubah-ubah (tidak cukup).</li><li><strong>Cek (2) saja:</strong> Bilangan prima terkecil adalah $x = 2$. Namun, tanpa tahu nilai $k$, kita tidak tahu jalur mana yang dipakai. Jika $k = 3$, didapat $y = 3(2) - 2 = 4$; jika $k = 2$, didapat $y = 2 + 6 = 8$. Karena ada lebih dari satu kemungkinan, (2) saja tidak cukup.</li><li><strong>Gabungkan (1) dan (2):</strong> Dengan $x = 2$ dan $k = 5$, syarat $2 &lt; 5$ pasti terpenuhi. Maka $y = 3(2) - 2 = 4$ (tunggal).</li></ul><p>Jadi, <strong>dua pernyataan bersama-sama cukup</strong>, tetapi satu pernyataan saja tidak cukup (<strong>C</strong>).</p></div></article><article class="soal-item"><div class="soal-head"><h3>Soal 3</h3><span class="soal-meta-text">Isian Singkat</span></div><div class="card-warn"><strong>Mermaid tidak didukung di preview 360px.</strong> Konversi diagram ini ke SVG <code>viewBox='0 0 360 H'</code>.<div class="cell-sub" style="margin-top:6px;">Diagram alir perulangan bersyarat dengan pencacah putaran i hingga i &gt; 4</div></div><p>Sebuah diagram alir berulang menerima input awal $x = 13$ dengan penghitung putaran $i = 1$. Pada setiap putaran: jika $x$ bilangan ganjil, ubah $x$ menjadi $x + 5$; jika $x$ bilangan genap, ubah $x$ menjadi $\frac{x}{2}$. Setelah nilai $x$ diperbarui, nilai $i$ bertambah $1$. Pengulangan berhenti tepat setelah putaran ke-$4$ selesai ($i &gt; 4$). Berapakah nilai akhir $x$ yang keluar dari algoritma tersebut? <em>(Tuliskan bilangan bulat saja)</em></p><div class="short-answer-box"><div class="short-answer-label">Jawaban isian singkat</div><input type="text" class="short-answer-input" placeholder="Tulis jawaban angka/kata singkat sesuai soal." aria-label="Jawaban isian singkat soal 3" /></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: 7</strong></p><p>Lacak nilai $x$ di tiap putaran sampai $i &gt; 4$:</p><ul><li><strong>Putaran 1 ($i = 1$):</strong> $13$ ganjil $\implies x = 13 + 5 = 18$, lalu $i = 2$.</li><li><strong>Putaran 2 ($i = 2$):</strong> $18$ genap $\implies x = \frac{18}{2} = 9$, lalu $i = 3$.</li><li><strong>Putaran 3 ($i = 3$):</strong> $9$ ganjil $\implies x = 9 + 5 = 14$, lalu $i = 4$.</li><li><strong>Putaran 4 ($i = 4$):</strong> $14$ genap $\implies x = \frac{14}{2} = 7$, lalu $i = 5$.</li></ul><p>Karena $5 &gt; 4$, perulangan berhenti dan output akhirnya adalah <strong>7</strong>.</p></div></article></div></section>
     </div>
-    <div class="footer">content/pk/pk-02-05.json &middot; 2026-12-28 09:59 WIB</div>
+    <div class="footer">content/pk/pk-02-05.json &middot; 2026-12-28 12:58 WIB</div>
   </main>
   
 <script>
@@ -881,7 +1793,7 @@
       });
     }
 
-    function setRevealState(btn, open) {
+    function setRevealState(btn, open, pickedIdx = null) {
       const revId = btn.getAttribute('data-reveal');
       const box = document.getElementById(revId);
       if (!box) return;
@@ -890,8 +1802,8 @@
       const labelOpen = btn.getAttribute('data-label-open') || 'Sembunyikan Pembahasan';
       btn.textContent = open ? labelOpen : labelClosed;
       const tcId = btn.getAttribute('data-tc');
-      if (tcId && open) highlightTcGroup(tcId, null);
-      const card = btn.closest('.card');
+      if (tcId && open) highlightTcGroup(tcId, pickedIdx);
+      const card = btn.closest('.card, .soal-item');
       if (card) {
         card.querySelectorAll('.bs-ans').forEach((el) => el.classList.toggle('open', open));
       }
@@ -902,9 +1814,9 @@
       opt.addEventListener('click', () => {
         const gid = opt.getAttribute('data-group');
         const oi = parseInt(opt.getAttribute('data-oi'), 10);
-        highlightTcGroup(gid, oi);
         const btn = document.querySelector('.btn-toggle[data-tc="' + gid + '"]');
-        if (btn) setRevealState(btn, true);
+        if (btn) setRevealState(btn, true, oi);
+        else highlightTcGroup(gid, oi);
       });
     });
 

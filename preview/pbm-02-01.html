@@ -759,7 +759,88 @@
   }
   .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
   .katex { font-size: 1em; }
-  /* Index page */
+  /* Index page (quieter, anti-slop per DESIGN.md) */
+  .topbar-title {
+    color: var(--text-strong);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .is-index .topbar {
+    background: rgba(11, 17, 32, 0.92);
+    border-bottom: 1px solid var(--border);
+    padding: 9px 2px;
+    margin-bottom: 18px;
+  }
+  .is-index .font-ctrl {
+    background: transparent;
+    border-color: var(--border);
+  }
+  .is-index .font-ctrl button {
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 9px;
+  }
+  .is-index .font-ctrl button:hover {
+    color: var(--text-strong);
+    background: var(--surface);
+  }
+  .is-index .font-ctrl button#font-reset {
+    color: var(--text-strong);
+    border-color: var(--border);
+  }
+  .index-head {
+    margin: 0 2px 16px;
+  }
+  .index-head h1 {
+    margin: 0 0 4px;
+    font-size: 1.35em;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--text-strong);
+    line-height: 1.25;
+  }
+  .index-head p {
+    margin: 0;
+    font-size: 0.9em;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 8px;
+  }
+  .filter-bar-sub {
+    margin-bottom: 16px;
+  }
+  .filter-chip {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.78em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+  }
+  .filter-chip:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .filter-chip.active {
+    background: var(--surface-3);
+    border-color: var(--border-strong);
+    color: var(--text-strong);
+  }
+  .index-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
   .index-link {
     display: block;
     text-decoration: none;
@@ -767,43 +848,874 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 12px 13px;
-    margin-bottom: 8px;
+    padding: 13px 14px;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
   }
-  .index-link:hover { border-color: var(--accent); }
-  .index-link.is-todo { opacity: 0.78; }
-  .index-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; align-items: center; }
-  .index-pill {
-    display: inline-block;
-    padding: 1px 7px;
-    border-radius: 999px;
-    font-size: 0.7em;
-    font-weight: 700;
-    border: 1px solid var(--border-strong);
-    background: var(--surface-2);
-    color: var(--accent-soft);
+  .index-link:hover {
+    border-color: var(--border-strong);
+    background: #131c2e;
   }
-  .index-pill.ready { background: var(--ok-soft); border-color: var(--ok); color: var(--ok-text); }
-  .index-pill.todo { background: var(--surface-2); border-color: var(--border-strong); color: var(--text-muted); }
-  .index-pill.unik { background: rgba(167, 139, 250, 0.16); border-color: rgba(167, 139, 250, 0.42); color: #DDD6FE; }
-  .index-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; font-size: 0.95em; }
-  .index-meta { font-size: 0.77em; color: var(--text-muted); }
-  .filter-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
-  .filter-chip {
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
+  .index-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .index-link.is-todo .index-title {
+    color: var(--text);
+  }
+  .index-row-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .index-code {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.75em;
+    font-weight: 500;
+    letter-spacing: 0.02em;
     color: var(--text-muted);
-    border-radius: 999px;
-    padding: 4px 10px;
-    font-size: 0.76em;
-    font-weight: 600;
-    cursor: pointer;
   }
-  .filter-chip.active { background: #0284C7; border-color: var(--accent); color: #fff; }
+  .index-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.75em;
+    font-weight: 500;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .index-status.ready {
+    color: var(--ok-text);
+  }
+  .index-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--ok);
+    flex-shrink: 0;
+  }
+  .index-title {
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: 1.02em;
+    line-height: 1.38;
+    margin: 0 0 4px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .index-meta {
+    font-size: 0.8em;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+  }
   .footer { margin-top: 20px; text-align: center; font-size: 11px; color: #64748B; }
   @media (max-width: 390px) {
     body { padding: 8px 6px 40px; }
     .card { padding: 12px; }
+  }
+
+  /* Module content page (quieter, anti-slop per DESIGN.md — scoped to .is-module) */
+  .is-module {
+    padding: 0 4px;
+  }
+  .is-module .topbar {
+    background: rgba(11, 17, 32, 0.94);
+    border-bottom: 1px solid var(--border);
+    padding: 9px 2px;
+    margin-bottom: 18px;
+  }
+  .is-module .topbar a {
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 13px;
+    transition: color 0.15s ease;
+  }
+  .is-module .topbar a:hover {
+    color: var(--text-strong);
+  }
+  .is-module .font-ctrl {
+    background: transparent;
+    border-color: var(--border);
+  }
+  .is-module .font-ctrl button {
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 9px;
+  }
+  .is-module .font-ctrl button:hover {
+    color: var(--text-strong);
+    background: var(--surface);
+  }
+  .is-module .font-ctrl button#font-reset {
+    color: var(--text-strong);
+    border-color: var(--border);
+  }
+  .is-module #content-root {
+    line-height: 1.64;
+  }
+  .is-module #content-root h1 {
+    margin: 0 0 6px;
+    font-size: 1.32em;
+    font-weight: 600;
+    line-height: 1.28;
+    letter-spacing: -0.018em;
+    color: var(--text-strong);
+  }
+  .is-module #content-root h2 {
+    margin: 0 0 10px;
+    font-size: 1.08em;
+    font-weight: 600;
+    line-height: 1.34;
+    letter-spacing: -0.012em;
+    color: var(--text-strong);
+  }
+  .is-module #content-root h3 {
+    margin: 0 0 8px;
+    font-size: 1em;
+    font-weight: 600;
+    line-height: 1.38;
+    color: var(--text-strong);
+  }
+  .is-module #content-root p {
+    margin: 0 0 10px;
+    color: var(--text);
+  }
+  .is-module #content-root ul,
+  .is-module #content-root ol {
+    margin: 6px 0 10px 18px;
+  }
+  .is-module #content-root li {
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .is-module blockquote {
+    margin: 10px 0;
+    padding: 4px 0 4px 12px;
+    background: transparent;
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0;
+    color: var(--text);
+    font-size: 0.95em;
+  }
+  .is-module code {
+    background: var(--surface-3);
+    color: var(--text-strong);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.85em;
+  }
+  .is-module .footer {
+    margin-top: 32px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: #64748B;
+  }
+
+  /* Module Header — max 2 quiet text markers, no badge soup */
+  .mod-header {
+    padding: 2px 0 4px;
+  }
+  .mod-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 0.78em;
+    color: var(--text-muted);
+    line-height: 1.3;
+  }
+  .mod-code {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--text-muted);
+  }
+  .mod-meta-sep {
+    color: var(--border-strong);
+  }
+  .mod-sub {
+    margin-top: 4px;
+    font-size: 0.86em;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  /* Main Sections — strong top dividers & clear reading flow */
+  .mod-section {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border-strong);
+  }
+  .mod-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .mod-section-head .mod-sec-title {
+    margin: 0;
+  }
+  .mod-kicker {
+    display: block;
+    font-size: 0.76em;
+    font-weight: 500;
+    color: var(--accent-soft);
+    margin-bottom: 4px;
+    letter-spacing: 0.01em;
+  }
+  .mod-count {
+    font-size: 0.78em;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .mod-intro {
+    margin: 0 0 14px;
+    padding-left: 12px;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.94em;
+  }
+  .mod-intro p { margin-bottom: 6px; }
+  .mod-intro p:last-child { margin-bottom: 0; }
+
+  /* Visuals & Diagrams — keep SVG clean without stacked frames */
+  .is-module .svg-wrap {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    margin: 12px 0;
+    overflow: hidden;
+    text-align: center;
+  }
+  .is-module .svg-wrap svg {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* Flattened Rule List (Konsep Inti) — hairlines & border-left, zero nested cards */
+  .is-module .rule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 6px;
+  }
+  .is-module .rule-card {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    padding: 15px 0;
+  }
+  .is-module .rule-card:first-child {
+    border-top: none;
+    padding-top: 6px;
+  }
+  .is-module .rule-card:last-child {
+    padding-bottom: 2px;
+  }
+  .is-module .rule-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .is-module .rule-title {
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: 0.98em;
+    line-height: 1.38;
+  }
+  .is-module .cell-simbol {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78em;
+    color: var(--text-muted);
+    background: transparent;
+    border: none;
+    padding: 0;
+    border-radius: 0;
+    font-weight: 500;
+  }
+  .is-module .rule-example {
+    font-size: 0.91em;
+    color: var(--text);
+    background: transparent;
+    border: none;
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0;
+    padding: 2px 0 2px 11px;
+    margin: 0 0 10px;
+  }
+  .is-module .rule-pair {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .is-module .rule-ok,
+  .is-module .rule-err {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 1px 0 1px 11px;
+    font-size: 0.89em;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .is-module .rule-ok {
+    border-left: 2px solid rgba(34, 197, 94, 0.55);
+  }
+  .is-module .rule-err {
+    border-left: 2px solid rgba(239, 68, 68, 0.48);
+  }
+  .is-module .rule-tag {
+    display: inline;
+    font-size: 0.88em;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    margin-right: 5px;
+    margin-bottom: 0;
+  }
+  .is-module .rule-ok .rule-tag { color: var(--ok-text); }
+  .is-module .rule-err .rule-tag { color: var(--err-text); }
+  .is-module .rule-err .rule-tag::after,
+  .is-module .rule-ok .rule-tag::after {
+    content: ":";
+  }
+
+  /* Laci Referensi — single quiet outer surface, flat hairline groups & items */
+  .is-module details.drawer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin: 0;
+    overflow: hidden;
+  }
+  .is-module details.drawer-card > summary {
+    padding: 13px 14px;
+    font-weight: 600;
+    font-size: 0.94em;
+    color: var(--text-strong);
+    line-height: 1.38;
+  }
+  .is-module details.drawer-card > summary::after {
+    color: var(--text-muted);
+    font-size: 0.9em;
+  }
+  .is-module .drawer-body {
+    padding: 0 14px 12px;
+    border-top: 1px solid var(--border);
+  }
+  .drawer-meta {
+    margin: 10px 0 4px;
+    font-size: 0.81em;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .drawer-legend {
+    margin: 4px 0 10px;
+    font-size: 0.76em;
+    color: #64748B;
+    line-height: 1.4;
+  }
+  .is-module details.drawer-group {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    margin-top: 0;
+    overflow: visible;
+  }
+  .is-module details.drawer-group > summary {
+    padding: 11px 0;
+    font-weight: 600;
+    font-size: 0.89em;
+    color: var(--text-strong);
+  }
+  .is-module details.drawer-group > summary::after {
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .is-module .drawer-group-body {
+    padding: 0 0 12px;
+    border-top: none;
+  }
+  .drawer-group-desc {
+    margin: 0 0 6px;
+    font-size: 0.82em;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .is-module .drawer-item {
+    background: transparent;
+    border: none;
+    border-top: 1px solid rgba(30, 41, 59, 0.75);
+    border-radius: 0;
+    padding: 10px 0;
+    margin-top: 0;
+    font-size: 0.87em;
+    line-height: 1.5;
+  }
+  .is-module .drawer-item:first-of-type {
+    border-top: none;
+    padding-top: 4px;
+  }
+  .is-module .drawer-item:last-of-type {
+    padding-bottom: 2px;
+  }
+  .is-module .drawer-item-title {
+    font-weight: 600;
+    color: var(--text-strong);
+    margin-bottom: 3px;
+  }
+  .is-module .drawer-field {
+    margin-top: 4px;
+    color: var(--text);
+  }
+  .is-module .drawer-field-ex {
+    padding-left: 9px;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.96em;
+  }
+  .is-module .drawer-field-trap {
+    padding-left: 9px;
+    border-left: 2px solid rgba(252, 211, 77, 0.42);
+    color: var(--text-muted);
+    font-size: 0.94em;
+  }
+  .is-module .drawer-field-label {
+    display: inline;
+    font-size: 0.9em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-right: 4px;
+  }
+  .is-module .drawer-field-trap .drawer-field-label {
+    color: var(--warn-text);
+  }
+  .is-module .drawer-item .svg-wrap {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 8px 0 2px;
+    padding: 6px;
+  }
+
+  /* Trap list (Yang Sering Bikin Terkecoh) */
+  .trap-list {
+    margin: 4px 0 0;
+    padding: 0 0 0 12px;
+    list-style: none;
+    border-left: 2px solid rgba(252, 211, 77, 0.42);
+  }
+  .trap-list li {
+    margin-bottom: 8px;
+    font-size: 0.93em;
+    line-height: 1.54;
+    color: var(--text);
+  }
+  .trap-list li:last-child { margin-bottom: 0; }
+
+  /* Wacana Drawer & Box */
+  .is-module details.passage-drawer {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 8px 0 12px;
+  }
+  .is-module details.passage-drawer > summary {
+    padding: 9px 12px;
+    font-size: 0.85em;
+    font-weight: 500;
+    color: var(--text-strong);
+  }
+  .is-module details.passage-drawer > summary::after {
+    font-size: 0.85em;
+    color: var(--text-muted);
+  }
+  .is-module .passage-box {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 12px;
+    max-height: 300px;
+    font-size: 0.91em;
+    line-height: 1.65;
+  }
+  .passage-standalone {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    max-height: 320px;
+    overflow-y: auto;
+    font-size: 0.91em;
+    line-height: 1.65;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Variasi Navigation — quiet single progressive strip */
+  .is-module .var-nav { margin: 2px 0 14px; }
+  .is-module .var-pills { gap: 6px; }
+  .is-module .var-pill {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    border-radius: 8px;
+    padding: 5px 11px;
+    font-size: 0.8em;
+    font-weight: 500;
+    min-width: 38px;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  }
+  .is-module .var-pill:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .is-module .var-pill.active {
+    background: var(--surface-3);
+    border-color: var(--accent);
+    color: var(--accent-soft);
+    font-weight: 600;
+  }
+
+  /* Tebak Cepat — single calm surface directly on bg */
+  .is-module .tc-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0 8px;
+  }
+  .is-module .tc-tag {
+    display: block;
+    font-size: 0.76em;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    color: var(--accent-soft);
+    margin-bottom: 5px;
+  }
+  .is-module .tc-question {
+    font-weight: 500;
+    color: var(--text-strong);
+    font-size: 0.94em;
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  .is-module .tc-explain {
+    background: transparent;
+    border-left: 2px solid rgba(34, 197, 94, 0.6);
+    border-radius: 0;
+    padding: 2px 0 2px 11px;
+    margin: 0 0 12px;
+    font-size: 0.91em;
+    color: var(--text);
+  }
+  .is-module .opsi-item {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 11px;
+    margin-bottom: 7px;
+    font-size: 0.92em;
+    line-height: 1.48;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .is-module .tc-box .opsi-item {
+    background: var(--bg);
+  }
+  .is-module button.opsi-item:not(.benar):not(.salah):hover {
+    border-color: var(--border-strong);
+    background: var(--surface-2);
+  }
+  .is-module .opsi-item.benar,
+  .is-module .tc-box .opsi-item.benar {
+    border-color: rgba(34, 197, 94, 0.65);
+    background: rgba(20, 83, 45, 0.24);
+    color: var(--text-strong);
+  }
+  .is-module .opsi-item.salah,
+  .is-module .tc-box .opsi-item.salah {
+    border-color: rgba(239, 68, 68, 0.55);
+    background: rgba(127, 29, 29, 0.22);
+    color: #FEE2E2;
+  }
+  .is-module .opsi-label {
+    font-weight: 600;
+    color: var(--text-muted);
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.9em;
+    min-width: 22px;
+  }
+  .is-module .opsi-item.benar .opsi-label { color: var(--ok-text); }
+  .is-module .opsi-item.salah .opsi-label { color: var(--err-text); }
+
+  /* Diff Cards (Salah -> Benar) — flattened hairlines */
+  .is-module .diff-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 10px 0;
+  }
+  .is-module .diff-card {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    padding: 12px 0;
+    font-size: 0.9em;
+  }
+  .is-module .diff-card:first-child { border-top: none; padding-top: 4px; }
+  .is-module .diff-label {
+    font-size: 0.8em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .is-module .diff-bad,
+  .is-module .diff-good {
+    background: transparent;
+    border-radius: 0;
+    padding: 2px 0 2px 10px;
+    margin-bottom: 6px;
+    font-size: 0.95em;
+  }
+  .is-module .diff-bad {
+    border-left: 2px solid rgba(239, 68, 68, 0.55);
+    color: #FECACA;
+  }
+  .is-module .diff-good {
+    border-left: 2px solid rgba(34, 197, 94, 0.6);
+    color: #DCFCE7;
+  }
+  .is-module .diff-note {
+    margin-top: 4px;
+    font-size: 0.86em;
+    color: var(--text-muted);
+  }
+
+  /* X-Ray Bukti — quiet left-accent note, no bordered pill */
+  .is-module .xray-box {
+    background: transparent;
+    border: none;
+    border-left: 2px solid rgba(56, 189, 248, 0.6);
+    border-radius: 0;
+    padding: 2px 0 2px 12px;
+    margin: 10px 0 12px;
+    font-size: 0.9em;
+  }
+  .is-module .xray-tag {
+    display: block;
+    font-size: 0.82em;
+    font-weight: 600;
+    color: var(--accent-soft);
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin-bottom: 4px;
+  }
+  .is-module .xray-quote {
+    color: var(--text-strong);
+    font-style: italic;
+    margin-bottom: 4px;
+  }
+  .is-module .xray-para {
+    color: var(--ok-text);
+    font-size: 0.94em;
+  }
+
+  /* Kunci Pembeda callout inside reveal box */
+  .kunci-note {
+    margin-top: 12px;
+    padding: 2px 0 2px 11px;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.91em;
+  }
+  .kunci-note p:last-child { margin-bottom: 0; }
+
+  /* Uji Pemahaman — separated by clean horizontal dividers */
+  .soal-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .soal-item {
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+  }
+  .soal-item:first-child {
+    border-top: none;
+    padding-top: 6px;
+  }
+  .soal-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .soal-head h3 {
+    margin: 0 !important;
+    font-size: 0.98em;
+    font-weight: 600;
+    color: var(--text-strong);
+  }
+  .soal-meta-text {
+    font-size: 0.78em;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  /* Format soal — flattened P vs Q, KD, BS, Isian Singkat */
+  .is-module .pq-grid {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    gap: 0;
+    margin: 10px 0 12px;
+    overflow: hidden;
+  }
+  .is-module .pq-col {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 10px 12px;
+  }
+  .is-module .pq-col + .pq-col {
+    border-left: 1px solid var(--border);
+  }
+  .is-module .pq-head {
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 0.8em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+  .is-module .kd-stmt {
+    background: transparent;
+    border: none;
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0;
+    padding: 2px 0 2px 11px;
+    margin: 8px 0;
+    font-size: 0.93em;
+  }
+  .is-module .bs-list {
+    gap: 0;
+    margin: 10px 0 12px;
+    border-top: 1px solid var(--border);
+  }
+  .is-module .bs-card {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    padding: 10px 0;
+    font-size: 0.91em;
+  }
+  .is-module .bs-no {
+    font-size: 0.78em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+  }
+  .is-module .bs-ans {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(30, 41, 59, 0.7);
+    font-size: 0.88em;
+    color: var(--text-muted);
+  }
+  .is-module .bs-pill-true,
+  .is-module .bs-pill-false {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin-right: 6px;
+    font-size: 0.94em;
+    font-weight: 600;
+  }
+  .is-module .bs-pill-true { color: var(--ok-text); }
+  .is-module .bs-pill-false { color: var(--err-text); }
+  .is-module .short-answer-box {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 10px 0 6px;
+  }
+  .is-module .short-answer-label {
+    font-size: 0.78em;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: none;
+    letter-spacing: 0;
+    margin-bottom: 6px;
+  }
+  .is-module .short-answer-input {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    padding: 10px 12px;
+  }
+
+  /* Buttons & Reveal */
+  .is-module .btn-toggle {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--accent-soft);
+    font-size: 0.87em;
+    font-weight: 500;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .is-module .btn-toggle:hover {
+    border-color: var(--accent);
+    background: var(--surface-3);
+  }
+  .is-module .reveal-box {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .is-module .step-block {
+    border-left: 2px solid var(--border-strong);
+    padding-left: 12px;
+    margin: 8px 0;
+  }
+  .is-module .table-wrap {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .is-module th {
+    background: var(--surface-3);
+    font-weight: 600;
+  }
+  @media (max-width: 390px) {
+    body { padding: 8px 10px 44px; }
+    .is-module { padding: 0 2px; }
   }
 </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
@@ -813,21 +1725,21 @@
 
 </head>
 <body>
-  <main class="container">
+  <main class="container is-module">
     <div class="topbar">
       <a href="index.html">&larr; Daftar</a>
       <div class="font-ctrl" aria-label="Ukuran teks"><button type="button" id="font-dec" aria-label="Perkecil teks">A-</button><button type="button" id="font-reset" aria-label="Reset ukuran teks">A</button><button type="button" id="font-inc" aria-label="Perbesar teks">A+</button></div>
     </div>
     <div id="content-root">
-      <div class="card"><div class="meta-row"><span class="badge">Subtes 3: Pemahaman Bacaan dan Menulis (PBM)</span><span class="badge">INTI</span><span class="badge-freq">&#128293; Sangat Tinggi</span></div><h1>Tanda Titik, Koma, dan Titik Koma</h1><div class="cell-sub">Bab 2: Tanda Baca</div></div>
-<div class="card"><h2>Pemantik Cepat</h2><p>Manakah penulisan kalimat yang baku menurut EYD V? (A) Kami gagal berangkat, karena hujan deras. (B) Karena hujan deras, kami gagal berangkat.</p><div style="margin-top:8px;"><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item" ><div class="opsi-text">Kalimat (A) baku karena koma memisahkan alasan</div></div><div class="opsi-item benar" ><div class="opsi-text">Kalimat (B) baku karena anak kalimat di depan induk kalimat</div></div><p>Banyak peserta mengira jeda napas sebelum kata &#x27;karena&#x27; wajib diberi koma. Padahal, tanda koma dilarang mendahului kata hubung sebab-akibat atau penjelas (karena, sehingga, bahwa) saat induk kalimat berada di depan.</p></div></div></div>
-<div class="card"><h2>Ringkasan Konsep</h2><ul><li><strong>Tanda Koma (,)</strong>: Wajib memisahkan anak kalimat di awal kalimat, mendahului kata hubung pertentangan di tengah kalimat (<em>tetapi, sedangkan, melainkan</em>), mengikuti kata hubung antarkalimat (<em>Namun, Oleh karena itu,</em>), mengapit keterangan tambahan, dan memisahkan rincian minimal 3 unsur.</li><li><strong>Larangan Koma</strong>: Dilarang sebelum <em>bahwa, karena, sehingga, agar, jika</em> di tengah kalimat.</li><li><strong>Titik Koma (;)</strong>: Memisahkan klausa setara tanpa kata hubung dan memisahkan rincian bertingkat yang sudah memuat koma.</li><li><strong>Tanda Titik (.)</strong>: Dipakai di akhir kalimat, singkatan gelar atau nama, dan pemisah angka ribuan jumlah (bukan tahun atau halaman).</li></ul></div>
-<details class="drawer-card"><summary>Kaidah Lengkap Tanda Titik, Koma, dan Titik Koma EYD V</summary><div class="drawer-body"><div class="cell-sub" style="margin-top:8px;">3 kelompok &middot; 12 entri — buka bila perlu. Panduan praktis aturan baku tanda titik, koma, dan titik koma beserta jebakan tersering pada UTBK-SNBT.</div><details class="drawer-group"><summary>1. Tanda Koma pada Klausa dan Kata Hubung</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Aturan wajib dan larangan tanda koma antarklausa serta kata hubung yang paling sering keluar.</div><div class="drawer-item"><div class="drawer-item-title">Anak Kalimat Mendahului Induk Kalimat</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Tanda koma wajib memisahkan anak kalimat dari induk kalimat jika posisi anak kalimat ada di awal.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span><strong>Karena hujan turun dengan sangat deras</strong>, pertandingan sepak bola antarkampus itu terpaksa ditunda hingga besok pagi.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Salah jika tanpa koma (<em>Karena hujan turun deras pertandingan ditunda</em>) atau memberi koma saat induk kalimat berada di depan.</div></div><div class="drawer-item"><div class="drawer-item-title">Larangan Koma Sebelum Kata Hubung Penjelas atau Sebab-Akibat di Tengah</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Tanda koma dilarang mendahului kata <em>bahwa, karena, sehingga, agar,</em> dan <em>jika</em> saat induk kalimat berada di depan.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Tim peneliti menyimpulkan <strong>bahwa metode pembelajaran baru ini</strong> terbukti jauh lebih efektif daripada cara lama.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Salah: <em>Tim peneliti menyimpulkan, bahwa metode ini efektif.</em> Koma sering diselipkan secara keliru hanya karena alasan jeda napas.</div></div><div class="drawer-item"><div class="drawer-item-title">Koma Sebelum Kata Hubung Pertentangan di Tengah Kalimat</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Tanda koma wajib dipakai tepat sebelum kata hubung pertentangan seperti <em>tetapi, melainkan,</em> dan <em>sedangkan</em> di tengah kalimat.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Ia bukan tidak mampu membeli buku referensi itu<strong>, melainkan</strong> memang sedang menghemat pengeluaran bulanannya.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Salah: <em>Kakak rajin belajar sedangkan adik bermain.</em> Selain itu, kata <em>tetapi</em> dan <em>sedangkan</em> dilarang dipakai di awal kalimat.</div></div><div class="drawer-item"><div class="drawer-item-title">Koma Wajib Setelah Kata Hubung Antarkalimat</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Tanda koma wajib mengikuti kata hubung antarkalimat di awal kalimat, seperti <em>Oleh karena itu, Namun,</em> dan <em>Akan tetapi</em>.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span><strong>Oleh karena itu,</strong> pemerintah segera memperketat pengawasan distribusi bahan pokok di seluruh pasar tradisional.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Salah: <em>Namun demikian kami tetap optimis</em> (tanpa koma) atau menaruh koma sebelum kata <em>namun</em> di tengah kalimat.</div></div></div></details><details class="drawer-group"><summary>2. Tanda Koma pada Pemerincian, Keterangan Tambahan, dan Unsur Khusus</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Pemakaian tanda koma pada rincian beruntun, keterangan tambahan, sapaan, serta penulisan gelar.</div><div class="drawer-item"><div class="drawer-item-title">Pemerincian Tiga Unsur atau Lebih (Koma Oxford)</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Tanda koma memisahkan setiap unsur dalam rincian minimal tiga hal, termasuk tepat sebelum kata <em>dan</em> atau <em>atau</em>.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Peserta ujian wajib membawa kartu identitas<strong>,</strong> pensil 2B<strong>,</strong> dan penghapus karet ke dalam ruangan.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Salah: <em>Ia membeli buku, pensil dan penggaris.</em> Jika rincian hanya terdiri atas dua unsur, tanda koma tidak dipakai.</div></div><div class="drawer-item"><div class="drawer-item-title">Koma Pengapit Keterangan Tambahan (Aposisi)</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Tanda koma wajib mengapit keterangan tambahan (aposisi) yang sifatnya hanya melengkapi, bukan membatasi makna.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Soekarno<strong>,</strong> Presiden pertama Republik Indonesia<strong>,</strong> memproklamasikan kemerdekaan bangsa pada 17 Agustus 1945.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Jebakan UTBK: hanya memasang satu koma pembuka tanpa koma penutup saat keterangan tambahan berada di tengah kalimat.</div></div><div class="drawer-item"><div class="drawer-item-title">Koma pada Kata Seru dan Kata Sapaan</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Tanda koma memisahkan kata seru (<em>wah, aduh</em>) dan kata sapaan (<em>Bu, Pak, Nak</em>) dari bagian kalimat lainnya.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Kapan laporan penelitian ini harus dikumpulkan<strong>, Bu</strong>?</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Salah: <em>Wah indah sekali pemandangan ini!</em> dan <em>Kapan kita berangkat Pak?</em> Koma wajib mengapit sapaan di tengah kalimat.</div></div><div class="drawer-item"><div class="drawer-item-title">Koma Pemisah Nama dan Gelar Akademik</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Tanda koma memisahkan nama orang dari singkatan gelar akademik di belakangnya agar tidak tertukar dengan singkatan nama.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Prof. Dr. Ratna Sari<strong>, M.Hum.,</strong> menyampaikan orasi ilmiah pada acara pengukuhan guru besar.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Salah: <em>Ratna Sari M.Hum. menyampaikan orasi.</em> Jangan lupa menyertakan koma penutup setelah gelar jika kalimat masih berlanjut.</div></div></div></details><details class="drawer-group"><summary>3. Tanda Titik Koma (;) dan Tanda Titik (.)</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Kaidah penggunaan tanda titik koma dan penulisan tanda titik sesuai EYD V.</div><div class="drawer-item"><div class="drawer-item-title">Titik Koma Pemisah Klausa Setara Tanpa Kata Hubung</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Tanda titik koma menggantikan kata hubung untuk memisahkan dua bagian kalimat yang setara.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Ayah membaca surat kabar di teras<strong>;</strong> ibu menyiapkan sarapan di dapur.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Salah jika memakai koma saja (<em>Ayah membaca koran, ibu memasak</em>) tanpa kata hubung untuk menggabungkan dua klausa setara.</div></div><div class="drawer-item"><div class="drawer-item-title">Titik Koma Pemisah Rincian Frasa Kompleks</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Tanda titik koma memisahkan unsur rincian dalam kalimat yang bagian rinciannya sudah memakai tanda koma.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Syarat pendaftaran meliputi fotokopi ijazah yang dilegalisasi<strong>;</strong> pasfoto terbaru, berwarna, ukuran 3x4<strong>;</strong> dan surat keterangan sehat.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Salah jika semua rincian bertingkat hanya dipisahkan tanda koma sehingga batas antarrincian menjadi membingungkan.</div></div><div class="drawer-item"><div class="drawer-item-title">Tanda Titik pada Singkatan Nama, Gelar, dan Sapaan</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Tanda titik mengakhiri singkatan nama orang, gelar akademik, dan singkatan umum satu atau dua kata, bukan singkatan lembaga.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Surat resmi itu telah ditandatangani oleh <strong>Drs. H. Ahmad Yani, S.H., M.H.</strong> pada pekan lalu.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Salah memberi titik pada singkatan resmi lembaga atau dokumen seperti <em>KTP</em>, <em>UTBK</em>, <em>SNPMB</em>, serta akhir judul bacaan atau tabel.</div></div><div class="drawer-item"><div class="drawer-item-title">Tanda Titik Pemisah Ribuan vs Angka Tahun dan Halaman</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Tanda titik memisahkan bilangan ribuan yang menyatakan jumlah, tetapi dilarang dipakai pada angka ribuan yang bukan jumlah.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Sebanyak <strong>12.500</strong> peserta mengikuti ujian seleksi pada tahun <strong>2026</strong> seperti tercantum pada halaman <strong>1050</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Salah menulis angka tahun dengan titik (<em>tahun 2.026</em>) atau nomor halaman, nomor rekening, dan kode pos dengan titik.</div></div></div></details></div></details>
-<div class="card"><h2>Yang Sering Bikin Terkecoh</h2><ul><li>Menaruh koma sebelum kata hubung sebab-akibat atau penjelas (seperti &#x27;sehingga&#x27; dan &#x27;bahwa&#x27;) hanya karena kalimat terasa panjang.</li><li>Menaruh koma setelah kata hubung tengah kalimat seperti &#x27;Sedangkan,&#x27; atau &#x27;Tetapi,&#x27; di awal kalimat baru.</li></ul></div>
-<div class="card"><h2>Variasi Soal</h2><div class="legacy-note">Draf pra-revisi: tab variasi diratakan ke 1 deret progresif.</div><div class="var-nav"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button><button type="button" class="var-pill" data-target="var-5">V5</button><button type="button" class="var-pill" data-target="var-6">V6</button></div></div><div class="var-panel active" id="var-1"><h3>V1. Tanda Koma pada Kalimat Bertingkat (Anak Kalimat di Awal vs Induk Kalimat di Awal)</h3><p>Perhatikan posisi anak kalimat bersyarat berikut: &#x27;Jika inflasi terus meningkat pada kuartal ketiga bank sentral akan menaikkan suku bunga acuan.&#x27;</p><button type="button" class="btn-toggle" data-reveal="rev-var-1"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><p>Coba cek letak <strong>anak kalimat</strong> (bagian kalimat yang diawali kata hubung seperti <em>jika, ketika, walaupun, sejak</em>). Menurut EYD V, kalau anak kalimat ditaruh di <strong>awal</strong>, kamu wajib menutupnya dengan <strong>tanda koma</strong> sebelum masuk ke induk kalimat. Sebaliknya, kalau induk kalimat yang maju duluan, tanda koma <strong>haram</strong> dipakai.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Kondisi</th><th>Kalimat &amp; Pembagian Bagian</th><th>Status EYD V</th></tr><tr><td><strong>Salah</strong></td><td>Jika inflasi meningkat [Anak Kalimat] bank sentral [S] menaikkan [P] suku bunga [O].</td><td>Tidak ada koma pemisah setelah anak kalimat di awal.</td></tr><tr><td><strong>Benar</strong></td><td><strong>Jika inflasi meningkat, [Anak Kalimat]</strong> bank sentral [S] menaikkan [P] suku bunga [O].</td><td>Koma wajib hadir tepat di ujung anak kalimat.</td></tr><tr><td><strong>Benar</strong></td><td>Bank sentral [S] menaikkan [P] suku bunga [O] <strong>jika inflasi meningkat [Anak Kalimat]</strong>.</td><td>Tanpa koma karena induk kalimat berada di depan.</td></tr></table></div><p><strong>Langkah cepatnya:</strong> Tandai kata hubung di awal kalimat, baca sampai predikat anak kalimat itu selesai, lalu sisipkan tanda koma persis sebelum subjek induk kalimat dimulai.</p><div class="card-soft"><p>Anak kalimat di awal wajib ditutup koma, sedangkan anak kalimat di belakang dilarang didahului koma.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Koma Sebelum Kata Hubung Pertentangan (..., tetapi, ..., melainkan, ..., sedangkan) vs Larangan Koma Sebelum bahwa/karena/sehingga</h3><p>Cermati penggunaan tanda baca pada kutipan berita berikut: &#x27;Penelitian ini tidak bertujuan menghambat inovasi tetapi memastikan keamanan data pengguna, sehingga publik terlindungi.&#x27;</p><button type="button" class="btn-toggle" data-reveal="rev-var-2"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><p>Aturan EYD V di tengah kalimat itu kontras dan gampang diingat. Tanda koma <strong>wajib</strong> muncul sebelum kata hubung pertentangan di tengah kalimat: <strong>tetapi, melainkan, dan sedangkan</strong>. Sebaliknya, tanda koma <strong>dilarang</strong> muncul sebelum kata hubung penjelas atau sebab-akibat: <strong>bahwa, karena, sehingga, agar, dan supaya</strong>.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Kondisi</th><th>Kalimat &amp; Struktur [S]-[P]-[O]</th><th>Analisis Kesalahan &amp; Perbaikan</th></tr><tr><td><strong>Salah</strong></td><td>Riset ini [S] bukan menghambat inovasi [P] tetapi menjaga keamanan [P], sehingga publik [S] aman [P].</td><td>Hilang koma sebelum <em>tetapi</em>; salah pakai koma sebelum <em>sehingga</em>.</td></tr><tr><td><strong>Benar</strong></td><td>Riset ini [S] bukan menghambat inovasi [P]<strong>, tetapi</strong> menjaga keamanan [P] <strong>sehingga</strong> publik [S] aman [P].</td><td>Koma wajib sebelum <em>tetapi</em>; tanpa koma sebelum <em>sehingga</em>.</td></tr></table></div><p><strong>Langkah cepatnya:</strong> Tiap ketemu kata hubung di tengah kalimat, cek maknanya. Kalau maknanya <strong>mempertentangkan</strong> (<em>tetapi, melainkan, sedangkan</em>), pasang koma di depannya. Kalau maknanya <strong>menjelaskan atau sebab-akibat</strong> (<em>bahwa, karena, sehingga</em>), coret koma di depannya.</p><div class="card-soft"><p>Koma wajib mendahului kata hubung pertentangan (tetapi, melainkan, sedangkan), tetapi dilarang mendahului kata hubung penjelas atau sebab-akibat (bahwa, karena, sehingga).</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Tanda Koma Wajib Setelah Kata Hubung Antarkalimat (Oleh karena itu,, Namun,, Akan tetapi,)</h3><p>Evaluasi kesalahan tanda baca pada kutipan artikel berikut: &#x27;Emisi karbon sektor transportasi terus melonjak. Namun kebijakan subsidi kendaraan listrik belum menyasar angkutan umum.&#x27;</p><button type="button" class="btn-toggle" data-reveal="rev-var-3"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><p>Kata hubung antarkalimat bertugas menyambungkan satu kalimat utuh dengan kalimat sebelumnya. Sesuai kaidah EYD V, kata hubung jenis ini (seperti <strong>Namun, Akan tetapi, Oleh karena itu, Dengan demikian, Selain itu, Meskipun demikian</strong>) wajib ditaruh di awal kalimat dan <strong>langsung dikunci dengan tanda koma</strong>.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Kondisi</th><th>Kalimat &amp; Struktur [S]-[P]-[O]</th><th>Analisis Kaidah EYD V</th></tr><tr><td><strong>Salah</strong></td><td>Emisi [S] melonjak [P]. <strong>Namun</strong> kebijakan subsidi [S] belum menyasar [P] angkutan umum [O].</td><td>Kata hubung antarkalimat <em>Namun</em> kehilangan tanda koma.</td></tr><tr><td><strong>Benar</strong></td><td>Emisi [S] melonjak [P]. <strong>Namun,</strong> kebijakan subsidi [S] belum menyasar [P] angkutan umum [O].</td><td>Tanda koma wajib hadir tepat setelah <em>Namun</em>.</td></tr></table></div><p><strong>Langkah cepatnya:</strong> Hati-hati dengan jebakan UTBK yang menukar posisi kata hubung. Kata <em>sedangkan</em> dan <em>sehingga</em> hanya boleh dipakai di tengah kalimat (bukan setelah titik), sedangkan <em>Namun</em> wajib di awal kalimat dan diikuti koma.</p><div class="card-soft"><p>Kata hubung antarkalimat selalu berada di awal kalimat setelah titik dan wajib langsung diikuti tanda koma.</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Tanda Koma Pengapit Keterangan Tambahan (Aposisi) dan Rincian Tiga Unsur atau Lebih (Koma Oxford)</h3><p>Sunting tanda baca kalimat berita berikut: &#x27;Bacharuddin Jusuf Habibie Presiden ketiga Republik Indonesia merancang pesawat N-250 yang unggul dalam aerodinamika, avionik dan efisiensi bahan bakar.&#x27;</p><button type="button" class="btn-toggle" data-reveal="rev-var-4"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><p>Ada dua aturan penting di sini. Pertama, keterangan tambahan (aposisi) di tengah kalimat wajib diapit <strong>sepasang tanda koma</strong> (kiri dan kanan). Kedua, rincian yang berisi <strong>tiga unsur atau lebih</strong> wajib memakai tanda koma tepat sebelum kata <em>dan</em> atau <em>atau</em>.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Kondisi</th><th>Kalimat &amp; Struktur [S]-[P]-[O]</th><th>Analisis Kaidah EYD V</th></tr><tr><td><strong>Salah</strong></td><td>B.J. Habibie [S] Presiden ketiga RI merancang [P] avionik, struktur dan mesin [O].</td><td>Keterangan tambahan tanpa koma; rincian 3 unsur kurang koma sebelum <em>dan</em>.</td></tr><tr><td><strong>Benar</strong></td><td>B.J. Habibie<strong>, Presiden ketiga RI,</strong> [S] merancang [P] avionik, struktur<strong>, dan</strong> mesin [O].</td><td>Keterangan tambahan diapit dua koma; rincian memakai koma sebelum <em>dan</em>.</td></tr></table></div><p><strong>Langkah cepatnya:</strong> Coba tutup bagian di antara dua koma dengan jarimu. Jika kalimat inti [S]-[P]-[O] tetap utuh dan masuk akal, berarti pengapitan dua koma tersebut memang wajib ada.</p><div class="card-soft"><p>Keterangan tambahan di tengah kalimat wajib diapit dua koma, dan rincian minimal tiga unsur wajib memakai koma sebelum &#x27;dan/atau&#x27;.</p></div></div></div><div class="var-panel" id="var-5"><h3>V5. Tanda Titik Koma (;) untuk Memisahkan Bagian Kalimat Setara atau Rincian Kompleks</h3><p>Perbaiki tanda baca pada kalimat berikut: &#x27;Ayah mengurus perizinan lahan, ibu menyiapkan modal usaha, adik mengelola pemasaran digital.&#x27;</p><button type="button" class="btn-toggle" data-reveal="rev-var-5"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-5"><p>Tanda titik koma (<code>;</code>) punya dua tugas utama. Pertama, menggantikan kata hubung untuk memisahkan dua atau lebih klausa setara yang sama-sama punya subjek dan predikat. Kedua, memisahkan rincian panjang yang di dalamnya sudah memakai tanda koma.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Kondisi</th><th>Kalimat &amp; Pola Hubungan</th><th>Analisis Kaidah EYD V</th></tr><tr><td><strong>Salah</strong></td><td>Ayah [S] mengurus izin [P], ibu [S] menyiapkan modal [P], adik [S] mengelola pemasaran [P].</td><td>Beberapa klausa setara tanpa kata hubung salah jika hanya dipisah koma.</td></tr><tr><td><strong>Benar</strong></td><td>Ayah [S] mengurus izin [P]<strong>;</strong> ibu [S] menyiapkan modal [P]<strong>;</strong> adik [S] mengelola pemasaran [P].</td><td>Titik koma sah menggantikan kata hubung antar-klausa setara.</td></tr><tr><td><strong>Benar</strong></td><td>Syarat: (1) KTP asli<strong>;</strong> (2) akta pendirian, yang disahkan notaris<strong>;</strong> dan (3) NPWP.</td><td>Titik koma memisahkan rincian yang sudah mengandung koma internal.</td></tr></table></div><p><strong>Langkah cepatnya:</strong> Jika melihat deretan klausa setara tanpa kata <em>dan</em> atau <em>sedangkan</em>, ganti koma pemisahnya menjadi titik koma (<code>;</code>).</p><div class="card-soft"><p>Titik koma menggantikan kata hubung pada kalimat majemuk setara atau menjadi pemisah utama pada rincian yang sudah memuat tanda koma.</p></div></div></div><div class="var-panel" id="var-6"><h3>V6. Tanda Titik pada Singkatan, Gelar Akademik, serta Angka Ribuan vs Tahun dan Halaman</h3><p>Temukan kesalahan tanda titik pada data administratif berikut: &#x27;Menurut Prof Dr Ratna Sari M Hum, anggaran riset tahun 2.025 mencapai Rp500.000.000 pada halaman 1.240.&#x27;</p><button type="button" class="btn-toggle" data-reveal="rev-var-6"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-6"><p>Tanda titik dipakai pada akhir singkatan gelar akademik, singkatan nama orang, dan pemisah bilangan ribuan yang <strong>menunjukkan jumlah</strong>. Sebaliknya, tanda titik <strong>dilarang</strong> dipakai pada angka ribuan yang menyatakan <strong>tahun, nomor halaman, atau kode identitas</strong>, serta di akhir judul bacaan.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Kondisi</th><th>Penulisan Administratif &amp; Angka</th><th>Analisis Kaidah EYD V</th></tr><tr><td><strong>Salah</strong></td><td>Prof Dr Ratna Sari M Hum meneliti tahun <strong>2.025</strong> di halaman <strong>1.240</strong> senilai Rp500000000.</td><td>Gelar tanpa titik; tahun dan halaman salah diberi titik; nominal uang tanpa titik.</td></tr><tr><td><strong>Benar</strong></td><td><strong>Prof. Dr.</strong> Ratna Sari<strong>, M.Hum.</strong> meneliti tahun <strong>2025</strong> di halaman <strong>1240</strong> senilai <strong>Rp500.000.000</strong>.</td><td>Titik memisahkan gelar dan nominal jumlah; tahun serta nomor halaman tanpa titik.</td></tr></table></div><p><strong>Langkah cepatnya:</strong> Cek arti angka ribuannya. Kalau menyatakan <strong>banyaknya sesuatu</strong> (uang, penduduk), beri titik tiap tiga angka dari belakang. Kalau sekadar <strong>penanda urutan atau label</strong> (tahun, halaman, nomor rekening), tulis rapat tanpa titik.</p><div class="card-soft"><p>Angka ribuan penunjuk jumlah wajib memakai titik, sedangkan angka penunjuk urutan (tahun, nomor halaman, nomor rekening) ditulis tanpa titik.</p></div></div></div></div>
-<h3>Uji Pemahaman (3 Soal)</h3><div class="card"><h3>Soal 1<span class="soal-meta-badge">PG 5 Opsi</span></h3><p>Bacalah kutipan teks berita berikut dengan saksama!</p><p>(1) Pemerintah menargetkan transisi energi bersih pada tahun 2.030 melalui pembangunan pembangkit listrik tenaga surya. (2) Meskipun potensi radiasi matahari di Indonesia sangat melimpah biaya investasi awal infrastruktur masih tergolong tinggi. (3) Kondisi tersebut memperlambat adopsi teknologi di daerah terpencil, sehingga ketergantungan pada bahan bakar fosil belum berkurang signifikan. (4) Oleh karena itu, skema pembiayaan hijau perlu diperluas agar investor swasta tertarik masuk. (5) Namun kebijakan insentif fiskal tersebut harus diawasi secara ketat.</p><p>Penggunaan tanda baca yang sesuai dengan kaidah EYD V terdapat pada kalimat nomor ....</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">(1)</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">(2)</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">(3)</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">(4)</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">(5)</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: D</strong></p><p>Mari kita bedah tiap kalimat satu per satu:</p><ul><li><strong>(1) Salah:</strong> Penulisan tahun <code>2.030</code> tidak boleh memakai tanda titik karena bukan angka jumlah (seharusnya <code>2030</code>).</li><li><strong>(2) Salah:</strong> Anak kalimat di awal (<em>Meskipun ... melimpah</em>) wajib ditutup tanda koma sebelum masuk ke induk kalimat.</li><li><strong>(3) Salah:</strong> Kata hubung sebab-akibat <em>sehingga</em> di tengah kalimat dilarang didahului tanda koma.</li><li><strong>(4) Benar:</strong> Kata hubung antarkalimat <em>Oleh karena itu,</em> langsung diikuti tanda koma, dan kata hubung <em>agar</em> di tengah kalimat ditulis tanpa koma di depannya.</li><li><strong>(5) Salah:</strong> Kata hubung antarkalimat <em>Namun</em> di awal kalimat wajib langsung diikuti tanda koma.</li></ul><p>Jadi, kalimat yang tepat adalah <strong>(4) (D)</strong>.</p></div></div><div class="card"><h3>Soal 2<span class="soal-meta-badge">Isian Singkat</span></h3><p>Cermati paragraf laporan riset berikut!</p><p>(1) Lembaga riset kelautan itu dipimpin oleh Dr. Hendra Wijaya, M.Si., pakar oseanografi lulusan Jepang. (2) Tim peneliti memetakan ekosistem terumbu karang di Raja Ampat, Wakatobi dan Bunaken selama enam bulan. (3) Hasil ekspedisi menunjukkan bahwa suhu permukaan laut meningkat; keanekaragaman hayati menurun; dan pemutihan karang meluas. (4) Data lengkap mengenai sebaran spesies tersebut tercantum pada laporan teknis halaman 1450.</p><p>Tuliskan <strong>satu angka nomor kalimat</strong> (contoh: <code>1</code>) yang mengandung kesalahan penggunaan tanda baca koma pada paragraf di atas!</p><div class="short-answer-box"><div class="short-answer-label">Jawaban Isian Singkat</div><input type="text" class="short-answer-input" placeholder="Tulis jawaban angka/kata singkat sesuai soal." aria-label="Jawaban isian singkat soal 2" /></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: 2</strong></p><p>Kita cek tanda baca pada keempat kalimat di atas:</p><ul><li><strong>(1) Benar:</strong> Singkatan gelar (<em>Dr.</em>, <em>M.Si.</em>) dan keterangan tambahan (<em>, pakar oseanografi lulusan Jepang</em>) sudah diapit koma secara tepat.</li><li><strong>(2) Salah:</strong> Pemerincian tiga unsur (<em>Raja Ampat, Wakatobi, dan Bunaken</em>) wajib memakai tanda koma sebelum kata hubung <em>dan</em> (koma Oxford).</li><li><strong>(3) Benar:</strong> Tanda titik koma sah dipakai untuk memisahkan rincian klausa yang setara.</li><li><strong>(4) Benar:</strong> Nomor halaman <code>1450</code> sudah tepat ditulis tanpa tanda titik ribuan.</li></ul><p>Jadi, nomor kalimat yang salah adalah <strong>2</strong>.</p></div></div><div class="card"><h3>Soal 3<span class="soal-meta-badge">PG 5 Opsi</span></h3><p>Perhatikan kalimat tidak baku berikut!</p><blockquote><em>Dr. Amalia Putri peneliti senior bidang epidemiologi menyatakan, bahwa lonjakan kasus demam berdarah bukan disebabkan oleh perubahan cuaca ekstrem melainkan akibat rendahnya kesadaran sanitasi lingkungan.</em></blockquote><p>Perbaikan tanda baca yang tepat sesuai kaidah EYD V adalah ....</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Dr. Amalia Putri, peneliti senior bidang epidemiologi, menyatakan bahwa lonjakan kasus demam berdarah bukan disebabkan oleh perubahan cuaca ekstrem, melainkan akibat rendahnya kesadaran sanitasi lingkungan.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Dr. Amalia Putri, peneliti senior bidang epidemiologi menyatakan, bahwa lonjakan kasus demam berdarah bukan disebabkan oleh perubahan cuaca ekstrem, melainkan akibat rendahnya kesadaran sanitasi lingkungan.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Dr. Amalia Putri, peneliti senior bidang epidemiologi, menyatakan, bahwa lonjakan kasus demam berdarah bukan disebabkan oleh perubahan cuaca ekstrem melainkan akibat rendahnya kesadaran sanitasi lingkungan.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Dr. Amalia Putri peneliti senior bidang epidemiologi, menyatakan bahwa lonjakan kasus demam berdarah bukan disebabkan oleh perubahan cuaca ekstrem, melainkan akibat rendahnya kesadaran sanitasi lingkungan.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Dr. Amalia Putri, peneliti senior bidang epidemiologi, menyatakan bahwa lonjakan kasus demam berdarah, bukan disebabkan oleh perubahan cuaca ekstrem melainkan akibat rendahnya kesadaran sanitasi lingkungan.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: A</strong></p><p>Ada tiga titik perbaikan yang harus kamu kunci pada kalimat soal:</p><ol><li><strong>Keterangan tambahan (aposisi):</strong> Frasa <em>peneliti senior bidang epidemiologi</em> wajib diapit sepasang tanda koma di kiri dan kanannya (opsi <strong>B</strong> dan <strong>D</strong> gugur karena hanya memasang satu koma).</li><li><strong>Larangan koma sebelum <em>bahwa</em>:</strong> Kata hubung penjelas <em>bahwa</em> tidak boleh didahului tanda koma (opsi <strong>B</strong> dan <strong>C</strong> gugur).</li><li><strong>Koma sebelum <em>melainkan</em>:</strong> Kata hubung pertentangan <em>melainkan</em> wajib didahului tanda koma (opsi <strong>C</strong> dan <strong>E</strong> gugur).</li></ol><p>Semua syarat tersebut terpenuhi dengan tepat pada opsi <strong>A</strong>.</p></div></div>
+      <header class="mod-header"><div class="mod-meta"><span class="mod-code">PBM-02-01</span><span class="mod-meta-sep">&middot;</span><span>Sangat Tinggi</span></div><h1>Tanda Titik, Koma, dan Titik Koma</h1><div class="mod-sub">Bab 2: Tanda Baca</div></header>
+<section class="mod-section" id="pemantik"><span class="mod-kicker">Pemantik</span><h2 class="mod-sec-title">Pemantik Cepat</h2><p>Manakah penulisan kalimat yang baku menurut EYD V? (A) Kami gagal berangkat, karena hujan deras. (B) Karena hujan deras, kami gagal berangkat.</p><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item" ><div class="opsi-text">Kalimat (A) baku karena koma memisahkan alasan</div></div><div class="opsi-item benar" ><div class="opsi-text">Kalimat (B) baku karena anak kalimat di depan induk kalimat</div></div><p>Banyak peserta mengira jeda napas sebelum kata &#x27;karena&#x27; wajib diberi koma. Padahal, tanda koma dilarang mendahului kata hubung sebab-akibat atau penjelas (karena, sehingga, bahwa) saat induk kalimat berada di depan.</p></div></section>
+<section class="mod-section" id="konsep-inti"><span class="mod-kicker">Konsep Inti</span><h2 class="mod-sec-title">Ringkasan Konsep</h2><ul><li><strong>Tanda Koma (,)</strong>: Wajib memisahkan anak kalimat di awal kalimat, mendahului kata hubung pertentangan di tengah kalimat (<em>tetapi, sedangkan, melainkan</em>), mengikuti kata hubung antarkalimat (<em>Namun, Oleh karena itu,</em>), mengapit keterangan tambahan, dan memisahkan rincian minimal 3 unsur.</li><li><strong>Larangan Koma</strong>: Dilarang sebelum <em>bahwa, karena, sehingga, agar, jika</em> di tengah kalimat.</li><li><strong>Titik Koma (;)</strong>: Memisahkan klausa setara tanpa kata hubung dan memisahkan rincian bertingkat yang sudah memuat koma.</li><li><strong>Tanda Titik (.)</strong>: Dipakai di akhir kalimat, singkatan gelar atau nama, dan pemisah angka ribuan jumlah (bukan tahun atau halaman).</li></ul></section>
+<section class="mod-section" id="laci-referensi"><span class="mod-kicker">Laci Referensi</span><details class="drawer-card"><summary>Kaidah Lengkap Tanda Titik, Koma, dan Titik Koma EYD V</summary><div class="drawer-body"><div class="drawer-meta">3 kelompok &middot; 12 entri — buka bila perlu. Panduan praktis aturan baku tanda titik, koma, dan titik koma beserta jebakan tersering pada UTBK-SNBT.</div><div class="drawer-legend">Format butir: Aturan / Kaidah &middot; Contoh (Contoh Benar (1 Kalimat)) &middot; Jebakan (Bentuk Salah / Jebakan UTBK)</div><details class="drawer-group"><summary>1. Tanda Koma pada Klausa dan Kata Hubung</summary><div class="drawer-group-body"><div class="drawer-group-desc">Aturan wajib dan larangan tanda koma antarklausa serta kata hubung yang paling sering keluar.</div><div class="drawer-item"><div class="drawer-item-title">Anak Kalimat Mendahului Induk Kalimat</div><div class="drawer-field">Tanda koma wajib memisahkan anak kalimat dari induk kalimat jika posisi anak kalimat ada di awal.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span><strong>Karena hujan turun dengan sangat deras</strong>, pertandingan sepak bola antarkampus itu terpaksa ditunda hingga besok pagi.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Salah jika tanpa koma (<em>Karena hujan turun deras pertandingan ditunda</em>) atau memberi koma saat induk kalimat berada di depan.</div></div><div class="drawer-item"><div class="drawer-item-title">Larangan Koma Sebelum Kata Hubung Penjelas atau Sebab-Akibat di Tengah</div><div class="drawer-field">Tanda koma dilarang mendahului kata <em>bahwa, karena, sehingga, agar,</em> dan <em>jika</em> saat induk kalimat berada di depan.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Tim peneliti menyimpulkan <strong>bahwa metode pembelajaran baru ini</strong> terbukti jauh lebih efektif daripada cara lama.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Salah: <em>Tim peneliti menyimpulkan, bahwa metode ini efektif.</em> Koma sering diselipkan secara keliru hanya karena alasan jeda napas.</div></div><div class="drawer-item"><div class="drawer-item-title">Koma Sebelum Kata Hubung Pertentangan di Tengah Kalimat</div><div class="drawer-field">Tanda koma wajib dipakai tepat sebelum kata hubung pertentangan seperti <em>tetapi, melainkan,</em> dan <em>sedangkan</em> di tengah kalimat.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Ia bukan tidak mampu membeli buku referensi itu<strong>, melainkan</strong> memang sedang menghemat pengeluaran bulanannya.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Salah: <em>Kakak rajin belajar sedangkan adik bermain.</em> Selain itu, kata <em>tetapi</em> dan <em>sedangkan</em> dilarang dipakai di awal kalimat.</div></div><div class="drawer-item"><div class="drawer-item-title">Koma Wajib Setelah Kata Hubung Antarkalimat</div><div class="drawer-field">Tanda koma wajib mengikuti kata hubung antarkalimat di awal kalimat, seperti <em>Oleh karena itu, Namun,</em> dan <em>Akan tetapi</em>.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span><strong>Oleh karena itu,</strong> pemerintah segera memperketat pengawasan distribusi bahan pokok di seluruh pasar tradisional.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Salah: <em>Namun demikian kami tetap optimis</em> (tanpa koma) atau menaruh koma sebelum kata <em>namun</em> di tengah kalimat.</div></div></div></details><details class="drawer-group"><summary>2. Tanda Koma pada Pemerincian, Keterangan Tambahan, dan Unsur Khusus</summary><div class="drawer-group-body"><div class="drawer-group-desc">Pemakaian tanda koma pada rincian beruntun, keterangan tambahan, sapaan, serta penulisan gelar.</div><div class="drawer-item"><div class="drawer-item-title">Pemerincian Tiga Unsur atau Lebih (Koma Oxford)</div><div class="drawer-field">Tanda koma memisahkan setiap unsur dalam rincian minimal tiga hal, termasuk tepat sebelum kata <em>dan</em> atau <em>atau</em>.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Peserta ujian wajib membawa kartu identitas<strong>,</strong> pensil 2B<strong>,</strong> dan penghapus karet ke dalam ruangan.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Salah: <em>Ia membeli buku, pensil dan penggaris.</em> Jika rincian hanya terdiri atas dua unsur, tanda koma tidak dipakai.</div></div><div class="drawer-item"><div class="drawer-item-title">Koma Pengapit Keterangan Tambahan (Aposisi)</div><div class="drawer-field">Tanda koma wajib mengapit keterangan tambahan (aposisi) yang sifatnya hanya melengkapi, bukan membatasi makna.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Soekarno<strong>,</strong> Presiden pertama Republik Indonesia<strong>,</strong> memproklamasikan kemerdekaan bangsa pada 17 Agustus 1945.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jebakan UTBK: hanya memasang satu koma pembuka tanpa koma penutup saat keterangan tambahan berada di tengah kalimat.</div></div><div class="drawer-item"><div class="drawer-item-title">Koma pada Kata Seru dan Kata Sapaan</div><div class="drawer-field">Tanda koma memisahkan kata seru (<em>wah, aduh</em>) dan kata sapaan (<em>Bu, Pak, Nak</em>) dari bagian kalimat lainnya.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Kapan laporan penelitian ini harus dikumpulkan<strong>, Bu</strong>?</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Salah: <em>Wah indah sekali pemandangan ini!</em> dan <em>Kapan kita berangkat Pak?</em> Koma wajib mengapit sapaan di tengah kalimat.</div></div><div class="drawer-item"><div class="drawer-item-title">Koma Pemisah Nama dan Gelar Akademik</div><div class="drawer-field">Tanda koma memisahkan nama orang dari singkatan gelar akademik di belakangnya agar tidak tertukar dengan singkatan nama.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Prof. Dr. Ratna Sari<strong>, M.Hum.,</strong> menyampaikan orasi ilmiah pada acara pengukuhan guru besar.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Salah: <em>Ratna Sari M.Hum. menyampaikan orasi.</em> Jangan lupa menyertakan koma penutup setelah gelar jika kalimat masih berlanjut.</div></div></div></details><details class="drawer-group"><summary>3. Tanda Titik Koma (;) dan Tanda Titik (.)</summary><div class="drawer-group-body"><div class="drawer-group-desc">Kaidah penggunaan tanda titik koma dan penulisan tanda titik sesuai EYD V.</div><div class="drawer-item"><div class="drawer-item-title">Titik Koma Pemisah Klausa Setara Tanpa Kata Hubung</div><div class="drawer-field">Tanda titik koma menggantikan kata hubung untuk memisahkan dua bagian kalimat yang setara.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Ayah membaca surat kabar di teras<strong>;</strong> ibu menyiapkan sarapan di dapur.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Salah jika memakai koma saja (<em>Ayah membaca koran, ibu memasak</em>) tanpa kata hubung untuk menggabungkan dua klausa setara.</div></div><div class="drawer-item"><div class="drawer-item-title">Titik Koma Pemisah Rincian Frasa Kompleks</div><div class="drawer-field">Tanda titik koma memisahkan unsur rincian dalam kalimat yang bagian rinciannya sudah memakai tanda koma.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Syarat pendaftaran meliputi fotokopi ijazah yang dilegalisasi<strong>;</strong> pasfoto terbaru, berwarna, ukuran 3x4<strong>;</strong> dan surat keterangan sehat.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Salah jika semua rincian bertingkat hanya dipisahkan tanda koma sehingga batas antarrincian menjadi membingungkan.</div></div><div class="drawer-item"><div class="drawer-item-title">Tanda Titik pada Singkatan Nama, Gelar, dan Sapaan</div><div class="drawer-field">Tanda titik mengakhiri singkatan nama orang, gelar akademik, dan singkatan umum satu atau dua kata, bukan singkatan lembaga.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Surat resmi itu telah ditandatangani oleh <strong>Drs. H. Ahmad Yani, S.H., M.H.</strong> pada pekan lalu.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Salah memberi titik pada singkatan resmi lembaga atau dokumen seperti <em>KTP</em>, <em>UTBK</em>, <em>SNPMB</em>, serta akhir judul bacaan atau tabel.</div></div><div class="drawer-item"><div class="drawer-item-title">Tanda Titik Pemisah Ribuan vs Angka Tahun dan Halaman</div><div class="drawer-field">Tanda titik memisahkan bilangan ribuan yang menyatakan jumlah, tetapi dilarang dipakai pada angka ribuan yang bukan jumlah.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Sebanyak <strong>12.500</strong> peserta mengikuti ujian seleksi pada tahun <strong>2026</strong> seperti tercantum pada halaman <strong>1050</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Salah menulis angka tahun dengan titik (<em>tahun 2.026</em>) atau nomor halaman, nomor rekening, dan kode pos dengan titik.</div></div></div></details></div></details></section>
+<section class="mod-section"><span class="mod-kicker">Catatan Jebakan</span><h2 class="mod-sec-title">Yang Sering Bikin Terkecoh</h2><ul class="trap-list"><li>Menaruh koma sebelum kata hubung sebab-akibat atau penjelas (seperti &#x27;sehingga&#x27; dan &#x27;bahwa&#x27;) hanya karena kalimat terasa panjang.</li><li>Menaruh koma setelah kata hubung tengah kalimat seperti &#x27;Sedangkan,&#x27; atau &#x27;Tetapi,&#x27; di awal kalimat baru.</li></ul></section>
+<section class="mod-section" id="variasi"><div class="mod-section-head"><div><span class="mod-kicker">Variasi</span><h2 class="mod-sec-title">Variasi Soal</h2></div><span class="mod-count">6 variasi</span></div><div class="var-nav"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button><button type="button" class="var-pill" data-target="var-5">V5</button><button type="button" class="var-pill" data-target="var-6">V6</button></div></div><div class="var-panel active" id="var-1"><h3>V1. Tanda Koma pada Kalimat Bertingkat (Anak Kalimat di Awal vs Induk Kalimat di Awal)</h3><p>Perhatikan posisi anak kalimat bersyarat berikut: &#x27;Jika inflasi terus meningkat pada kuartal ketiga bank sentral akan menaikkan suku bunga acuan.&#x27;</p><button type="button" class="btn-toggle" data-reveal="rev-var-1"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><p>Coba cek letak <strong>anak kalimat</strong> (bagian kalimat yang diawali kata hubung seperti <em>jika, ketika, walaupun, sejak</em>). Menurut EYD V, kalau anak kalimat ditaruh di <strong>awal</strong>, kamu wajib menutupnya dengan <strong>tanda koma</strong> sebelum masuk ke induk kalimat. Sebaliknya, kalau induk kalimat yang maju duluan, tanda koma <strong>haram</strong> dipakai.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Kondisi</th><th>Kalimat &amp; Pembagian Bagian</th><th>Status EYD V</th></tr><tr><td><strong>Salah</strong></td><td>Jika inflasi meningkat [Anak Kalimat] bank sentral [S] menaikkan [P] suku bunga [O].</td><td>Tidak ada koma pemisah setelah anak kalimat di awal.</td></tr><tr><td><strong>Benar</strong></td><td><strong>Jika inflasi meningkat, [Anak Kalimat]</strong> bank sentral [S] menaikkan [P] suku bunga [O].</td><td>Koma wajib hadir tepat di ujung anak kalimat.</td></tr><tr><td><strong>Benar</strong></td><td>Bank sentral [S] menaikkan [P] suku bunga [O] <strong>jika inflasi meningkat [Anak Kalimat]</strong>.</td><td>Tanpa koma karena induk kalimat berada di depan.</td></tr></table></div><p><strong>Langkah cepatnya:</strong> Tandai kata hubung di awal kalimat, baca sampai predikat anak kalimat itu selesai, lalu sisipkan tanda koma persis sebelum subjek induk kalimat dimulai.</p><div class="kunci-note"><p>Anak kalimat di awal wajib ditutup koma, sedangkan anak kalimat di belakang dilarang didahului koma.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Koma Sebelum Kata Hubung Pertentangan (..., tetapi, ..., melainkan, ..., sedangkan) vs Larangan Koma Sebelum bahwa/karena/sehingga</h3><p>Cermati penggunaan tanda baca pada kutipan berita berikut: &#x27;Penelitian ini tidak bertujuan menghambat inovasi tetapi memastikan keamanan data pengguna, sehingga publik terlindungi.&#x27;</p><button type="button" class="btn-toggle" data-reveal="rev-var-2"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><p>Aturan EYD V di tengah kalimat itu kontras dan gampang diingat. Tanda koma <strong>wajib</strong> muncul sebelum kata hubung pertentangan di tengah kalimat: <strong>tetapi, melainkan, dan sedangkan</strong>. Sebaliknya, tanda koma <strong>dilarang</strong> muncul sebelum kata hubung penjelas atau sebab-akibat: <strong>bahwa, karena, sehingga, agar, dan supaya</strong>.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Kondisi</th><th>Kalimat &amp; Struktur [S]-[P]-[O]</th><th>Analisis Kesalahan &amp; Perbaikan</th></tr><tr><td><strong>Salah</strong></td><td>Riset ini [S] bukan menghambat inovasi [P] tetapi menjaga keamanan [P], sehingga publik [S] aman [P].</td><td>Hilang koma sebelum <em>tetapi</em>; salah pakai koma sebelum <em>sehingga</em>.</td></tr><tr><td><strong>Benar</strong></td><td>Riset ini [S] bukan menghambat inovasi [P]<strong>, tetapi</strong> menjaga keamanan [P] <strong>sehingga</strong> publik [S] aman [P].</td><td>Koma wajib sebelum <em>tetapi</em>; tanpa koma sebelum <em>sehingga</em>.</td></tr></table></div><p><strong>Langkah cepatnya:</strong> Tiap ketemu kata hubung di tengah kalimat, cek maknanya. Kalau maknanya <strong>mempertentangkan</strong> (<em>tetapi, melainkan, sedangkan</em>), pasang koma di depannya. Kalau maknanya <strong>menjelaskan atau sebab-akibat</strong> (<em>bahwa, karena, sehingga</em>), coret koma di depannya.</p><div class="kunci-note"><p>Koma wajib mendahului kata hubung pertentangan (tetapi, melainkan, sedangkan), tetapi dilarang mendahului kata hubung penjelas atau sebab-akibat (bahwa, karena, sehingga).</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Tanda Koma Wajib Setelah Kata Hubung Antarkalimat (Oleh karena itu,, Namun,, Akan tetapi,)</h3><p>Evaluasi kesalahan tanda baca pada kutipan artikel berikut: &#x27;Emisi karbon sektor transportasi terus melonjak. Namun kebijakan subsidi kendaraan listrik belum menyasar angkutan umum.&#x27;</p><button type="button" class="btn-toggle" data-reveal="rev-var-3"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><p>Kata hubung antarkalimat bertugas menyambungkan satu kalimat utuh dengan kalimat sebelumnya. Sesuai kaidah EYD V, kata hubung jenis ini (seperti <strong>Namun, Akan tetapi, Oleh karena itu, Dengan demikian, Selain itu, Meskipun demikian</strong>) wajib ditaruh di awal kalimat dan <strong>langsung dikunci dengan tanda koma</strong>.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Kondisi</th><th>Kalimat &amp; Struktur [S]-[P]-[O]</th><th>Analisis Kaidah EYD V</th></tr><tr><td><strong>Salah</strong></td><td>Emisi [S] melonjak [P]. <strong>Namun</strong> kebijakan subsidi [S] belum menyasar [P] angkutan umum [O].</td><td>Kata hubung antarkalimat <em>Namun</em> kehilangan tanda koma.</td></tr><tr><td><strong>Benar</strong></td><td>Emisi [S] melonjak [P]. <strong>Namun,</strong> kebijakan subsidi [S] belum menyasar [P] angkutan umum [O].</td><td>Tanda koma wajib hadir tepat setelah <em>Namun</em>.</td></tr></table></div><p><strong>Langkah cepatnya:</strong> Hati-hati dengan jebakan UTBK yang menukar posisi kata hubung. Kata <em>sedangkan</em> dan <em>sehingga</em> hanya boleh dipakai di tengah kalimat (bukan setelah titik), sedangkan <em>Namun</em> wajib di awal kalimat dan diikuti koma.</p><div class="kunci-note"><p>Kata hubung antarkalimat selalu berada di awal kalimat setelah titik dan wajib langsung diikuti tanda koma.</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Tanda Koma Pengapit Keterangan Tambahan (Aposisi) dan Rincian Tiga Unsur atau Lebih (Koma Oxford)</h3><p>Sunting tanda baca kalimat berita berikut: &#x27;Bacharuddin Jusuf Habibie Presiden ketiga Republik Indonesia merancang pesawat N-250 yang unggul dalam aerodinamika, avionik dan efisiensi bahan bakar.&#x27;</p><button type="button" class="btn-toggle" data-reveal="rev-var-4"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><p>Ada dua aturan penting di sini. Pertama, keterangan tambahan (aposisi) di tengah kalimat wajib diapit <strong>sepasang tanda koma</strong> (kiri dan kanan). Kedua, rincian yang berisi <strong>tiga unsur atau lebih</strong> wajib memakai tanda koma tepat sebelum kata <em>dan</em> atau <em>atau</em>.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Kondisi</th><th>Kalimat &amp; Struktur [S]-[P]-[O]</th><th>Analisis Kaidah EYD V</th></tr><tr><td><strong>Salah</strong></td><td>B.J. Habibie [S] Presiden ketiga RI merancang [P] avionik, struktur dan mesin [O].</td><td>Keterangan tambahan tanpa koma; rincian 3 unsur kurang koma sebelum <em>dan</em>.</td></tr><tr><td><strong>Benar</strong></td><td>B.J. Habibie<strong>, Presiden ketiga RI,</strong> [S] merancang [P] avionik, struktur<strong>, dan</strong> mesin [O].</td><td>Keterangan tambahan diapit dua koma; rincian memakai koma sebelum <em>dan</em>.</td></tr></table></div><p><strong>Langkah cepatnya:</strong> Coba tutup bagian di antara dua koma dengan jarimu. Jika kalimat inti [S]-[P]-[O] tetap utuh dan masuk akal, berarti pengapitan dua koma tersebut memang wajib ada.</p><div class="kunci-note"><p>Keterangan tambahan di tengah kalimat wajib diapit dua koma, dan rincian minimal tiga unsur wajib memakai koma sebelum &#x27;dan/atau&#x27;.</p></div></div></div><div class="var-panel" id="var-5"><h3>V5. Tanda Titik Koma (;) untuk Memisahkan Bagian Kalimat Setara atau Rincian Kompleks</h3><p>Perbaiki tanda baca pada kalimat berikut: &#x27;Ayah mengurus perizinan lahan, ibu menyiapkan modal usaha, adik mengelola pemasaran digital.&#x27;</p><button type="button" class="btn-toggle" data-reveal="rev-var-5"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-5"><p>Tanda titik koma (<code>;</code>) punya dua tugas utama. Pertama, menggantikan kata hubung untuk memisahkan dua atau lebih klausa setara yang sama-sama punya subjek dan predikat. Kedua, memisahkan rincian panjang yang di dalamnya sudah memakai tanda koma.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Kondisi</th><th>Kalimat &amp; Pola Hubungan</th><th>Analisis Kaidah EYD V</th></tr><tr><td><strong>Salah</strong></td><td>Ayah [S] mengurus izin [P], ibu [S] menyiapkan modal [P], adik [S] mengelola pemasaran [P].</td><td>Beberapa klausa setara tanpa kata hubung salah jika hanya dipisah koma.</td></tr><tr><td><strong>Benar</strong></td><td>Ayah [S] mengurus izin [P]<strong>;</strong> ibu [S] menyiapkan modal [P]<strong>;</strong> adik [S] mengelola pemasaran [P].</td><td>Titik koma sah menggantikan kata hubung antar-klausa setara.</td></tr><tr><td><strong>Benar</strong></td><td>Syarat: (1) KTP asli<strong>;</strong> (2) akta pendirian, yang disahkan notaris<strong>;</strong> dan (3) NPWP.</td><td>Titik koma memisahkan rincian yang sudah mengandung koma internal.</td></tr></table></div><p><strong>Langkah cepatnya:</strong> Jika melihat deretan klausa setara tanpa kata <em>dan</em> atau <em>sedangkan</em>, ganti koma pemisahnya menjadi titik koma (<code>;</code>).</p><div class="kunci-note"><p>Titik koma menggantikan kata hubung pada kalimat majemuk setara atau menjadi pemisah utama pada rincian yang sudah memuat tanda koma.</p></div></div></div><div class="var-panel" id="var-6"><h3>V6. Tanda Titik pada Singkatan, Gelar Akademik, serta Angka Ribuan vs Tahun dan Halaman</h3><p>Temukan kesalahan tanda titik pada data administratif berikut: &#x27;Menurut Prof Dr Ratna Sari M Hum, anggaran riset tahun 2.025 mencapai Rp500.000.000 pada halaman 1.240.&#x27;</p><button type="button" class="btn-toggle" data-reveal="rev-var-6"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-6"><p>Tanda titik dipakai pada akhir singkatan gelar akademik, singkatan nama orang, dan pemisah bilangan ribuan yang <strong>menunjukkan jumlah</strong>. Sebaliknya, tanda titik <strong>dilarang</strong> dipakai pada angka ribuan yang menyatakan <strong>tahun, nomor halaman, atau kode identitas</strong>, serta di akhir judul bacaan.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Kondisi</th><th>Penulisan Administratif &amp; Angka</th><th>Analisis Kaidah EYD V</th></tr><tr><td><strong>Salah</strong></td><td>Prof Dr Ratna Sari M Hum meneliti tahun <strong>2.025</strong> di halaman <strong>1.240</strong> senilai Rp500000000.</td><td>Gelar tanpa titik; tahun dan halaman salah diberi titik; nominal uang tanpa titik.</td></tr><tr><td><strong>Benar</strong></td><td><strong>Prof. Dr.</strong> Ratna Sari<strong>, M.Hum.</strong> meneliti tahun <strong>2025</strong> di halaman <strong>1240</strong> senilai <strong>Rp500.000.000</strong>.</td><td>Titik memisahkan gelar dan nominal jumlah; tahun serta nomor halaman tanpa titik.</td></tr></table></div><p><strong>Langkah cepatnya:</strong> Cek arti angka ribuannya. Kalau menyatakan <strong>banyaknya sesuatu</strong> (uang, penduduk), beri titik tiap tiga angka dari belakang. Kalau sekadar <strong>penanda urutan atau label</strong> (tahun, halaman, nomor rekening), tulis rapat tanpa titik.</p><div class="kunci-note"><p>Angka ribuan penunjuk jumlah wajib memakai titik, sedangkan angka penunjuk urutan (tahun, nomor halaman, nomor rekening) ditulis tanpa titik.</p></div></div></div></section>
+<section class="mod-section" id="uji-pemahaman"><div class="mod-section-head"><div><span class="mod-kicker">Latihan</span><h2 class="mod-sec-title">Uji Pemahaman</h2></div><span class="mod-count">3 soal</span></div><div class="soal-list"><article class="soal-item"><div class="soal-head"><h3>Soal 1</h3><span class="soal-meta-text">PG 5 Opsi</span></div><p>Bacalah kutipan teks berita berikut dengan saksama!</p><p>(1) Pemerintah menargetkan transisi energi bersih pada tahun 2.030 melalui pembangunan pembangkit listrik tenaga surya. (2) Meskipun potensi radiasi matahari di Indonesia sangat melimpah biaya investasi awal infrastruktur masih tergolong tinggi. (3) Kondisi tersebut memperlambat adopsi teknologi di daerah terpencil, sehingga ketergantungan pada bahan bakar fosil belum berkurang signifikan. (4) Oleh karena itu, skema pembiayaan hijau perlu diperluas agar investor swasta tertarik masuk. (5) Namun kebijakan insentif fiskal tersebut harus diawasi secara ketat.</p><p>Penggunaan tanda baca yang sesuai dengan kaidah EYD V terdapat pada kalimat nomor ....</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">(1)</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">(2)</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">(3)</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">(4)</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">(5)</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: D</strong></p><p>Mari kita bedah tiap kalimat satu per satu:</p><ul><li><strong>(1) Salah:</strong> Penulisan tahun <code>2.030</code> tidak boleh memakai tanda titik karena bukan angka jumlah (seharusnya <code>2030</code>).</li><li><strong>(2) Salah:</strong> Anak kalimat di awal (<em>Meskipun ... melimpah</em>) wajib ditutup tanda koma sebelum masuk ke induk kalimat.</li><li><strong>(3) Salah:</strong> Kata hubung sebab-akibat <em>sehingga</em> di tengah kalimat dilarang didahului tanda koma.</li><li><strong>(4) Benar:</strong> Kata hubung antarkalimat <em>Oleh karena itu,</em> langsung diikuti tanda koma, dan kata hubung <em>agar</em> di tengah kalimat ditulis tanpa koma di depannya.</li><li><strong>(5) Salah:</strong> Kata hubung antarkalimat <em>Namun</em> di awal kalimat wajib langsung diikuti tanda koma.</li></ul><p>Jadi, kalimat yang tepat adalah <strong>(4) (D)</strong>.</p></div></article><article class="soal-item"><div class="soal-head"><h3>Soal 2</h3><span class="soal-meta-text">Isian Singkat</span></div><p>Cermati paragraf laporan riset berikut!</p><p>(1) Lembaga riset kelautan itu dipimpin oleh Dr. Hendra Wijaya, M.Si., pakar oseanografi lulusan Jepang. (2) Tim peneliti memetakan ekosistem terumbu karang di Raja Ampat, Wakatobi dan Bunaken selama enam bulan. (3) Hasil ekspedisi menunjukkan bahwa suhu permukaan laut meningkat; keanekaragaman hayati menurun; dan pemutihan karang meluas. (4) Data lengkap mengenai sebaran spesies tersebut tercantum pada laporan teknis halaman 1450.</p><p>Tuliskan <strong>satu angka nomor kalimat</strong> (contoh: <code>1</code>) yang mengandung kesalahan penggunaan tanda baca koma pada paragraf di atas!</p><div class="short-answer-box"><div class="short-answer-label">Jawaban isian singkat</div><input type="text" class="short-answer-input" placeholder="Tulis jawaban angka/kata singkat sesuai soal." aria-label="Jawaban isian singkat soal 2" /></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: 2</strong></p><p>Kita cek tanda baca pada keempat kalimat di atas:</p><ul><li><strong>(1) Benar:</strong> Singkatan gelar (<em>Dr.</em>, <em>M.Si.</em>) dan keterangan tambahan (<em>, pakar oseanografi lulusan Jepang</em>) sudah diapit koma secara tepat.</li><li><strong>(2) Salah:</strong> Pemerincian tiga unsur (<em>Raja Ampat, Wakatobi, dan Bunaken</em>) wajib memakai tanda koma sebelum kata hubung <em>dan</em> (koma Oxford).</li><li><strong>(3) Benar:</strong> Tanda titik koma sah dipakai untuk memisahkan rincian klausa yang setara.</li><li><strong>(4) Benar:</strong> Nomor halaman <code>1450</code> sudah tepat ditulis tanpa tanda titik ribuan.</li></ul><p>Jadi, nomor kalimat yang salah adalah <strong>2</strong>.</p></div></article><article class="soal-item"><div class="soal-head"><h3>Soal 3</h3><span class="soal-meta-text">PG 5 Opsi</span></div><p>Perhatikan kalimat tidak baku berikut!</p><blockquote><em>Dr. Amalia Putri peneliti senior bidang epidemiologi menyatakan, bahwa lonjakan kasus demam berdarah bukan disebabkan oleh perubahan cuaca ekstrem melainkan akibat rendahnya kesadaran sanitasi lingkungan.</em></blockquote><p>Perbaikan tanda baca yang tepat sesuai kaidah EYD V adalah ....</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Dr. Amalia Putri, peneliti senior bidang epidemiologi, menyatakan bahwa lonjakan kasus demam berdarah bukan disebabkan oleh perubahan cuaca ekstrem, melainkan akibat rendahnya kesadaran sanitasi lingkungan.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Dr. Amalia Putri, peneliti senior bidang epidemiologi menyatakan, bahwa lonjakan kasus demam berdarah bukan disebabkan oleh perubahan cuaca ekstrem, melainkan akibat rendahnya kesadaran sanitasi lingkungan.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Dr. Amalia Putri, peneliti senior bidang epidemiologi, menyatakan, bahwa lonjakan kasus demam berdarah bukan disebabkan oleh perubahan cuaca ekstrem melainkan akibat rendahnya kesadaran sanitasi lingkungan.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Dr. Amalia Putri peneliti senior bidang epidemiologi, menyatakan bahwa lonjakan kasus demam berdarah bukan disebabkan oleh perubahan cuaca ekstrem, melainkan akibat rendahnya kesadaran sanitasi lingkungan.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Dr. Amalia Putri, peneliti senior bidang epidemiologi, menyatakan bahwa lonjakan kasus demam berdarah, bukan disebabkan oleh perubahan cuaca ekstrem melainkan akibat rendahnya kesadaran sanitasi lingkungan.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: A</strong></p><p>Ada tiga titik perbaikan yang harus kamu kunci pada kalimat soal:</p><ol><li><strong>Keterangan tambahan (aposisi):</strong> Frasa <em>peneliti senior bidang epidemiologi</em> wajib diapit sepasang tanda koma di kiri dan kanannya (opsi <strong>B</strong> dan <strong>D</strong> gugur karena hanya memasang satu koma).</li><li><strong>Larangan koma sebelum <em>bahwa</em>:</strong> Kata hubung penjelas <em>bahwa</em> tidak boleh didahului tanda koma (opsi <strong>B</strong> dan <strong>C</strong> gugur).</li><li><strong>Koma sebelum <em>melainkan</em>:</strong> Kata hubung pertentangan <em>melainkan</em> wajib didahului tanda koma (opsi <strong>C</strong> dan <strong>E</strong> gugur).</li></ol><p>Semua syarat tersebut terpenuhi dengan tepat pada opsi <strong>A</strong>.</p></div></article></div></section>
     </div>
-    <div class="footer">content/pbm/pbm-02-01.json &middot; 2026-12-28 09:59 WIB</div>
+    <div class="footer">content/pbm/pbm-02-01.json &middot; 2026-12-28 12:58 WIB</div>
   </main>
   
 <script>
@@ -880,7 +1792,7 @@
       });
     }
 
-    function setRevealState(btn, open) {
+    function setRevealState(btn, open, pickedIdx = null) {
       const revId = btn.getAttribute('data-reveal');
       const box = document.getElementById(revId);
       if (!box) return;
@@ -889,8 +1801,8 @@
       const labelOpen = btn.getAttribute('data-label-open') || 'Sembunyikan Pembahasan';
       btn.textContent = open ? labelOpen : labelClosed;
       const tcId = btn.getAttribute('data-tc');
-      if (tcId && open) highlightTcGroup(tcId, null);
-      const card = btn.closest('.card');
+      if (tcId && open) highlightTcGroup(tcId, pickedIdx);
+      const card = btn.closest('.card, .soal-item');
       if (card) {
         card.querySelectorAll('.bs-ans').forEach((el) => el.classList.toggle('open', open));
       }
@@ -901,9 +1813,9 @@
       opt.addEventListener('click', () => {
         const gid = opt.getAttribute('data-group');
         const oi = parseInt(opt.getAttribute('data-oi'), 10);
-        highlightTcGroup(gid, oi);
         const btn = document.querySelector('.btn-toggle[data-tc="' + gid + '"]');
-        if (btn) setRevealState(btn, true);
+        if (btn) setRevealState(btn, true, oi);
+        else highlightTcGroup(gid, oi);
       });
     });
 

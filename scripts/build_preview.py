@@ -970,6 +970,807 @@ BASE_CSS = """
   }
 """
 
+MODULE_CSS = """
+  /* Module content page (quieter, anti-slop per DESIGN.md — scoped to .is-module) */
+  .is-module {
+    padding: 0 4px;
+  }
+  .is-module .topbar {
+    background: rgba(11, 17, 32, 0.94);
+    border-bottom: 1px solid var(--border);
+    padding: 9px 2px;
+    margin-bottom: 18px;
+  }
+  .is-module .topbar a {
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 13px;
+    transition: color 0.15s ease;
+  }
+  .is-module .topbar a:hover {
+    color: var(--text-strong);
+  }
+  .is-module .font-ctrl {
+    background: transparent;
+    border-color: var(--border);
+  }
+  .is-module .font-ctrl button {
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 9px;
+  }
+  .is-module .font-ctrl button:hover {
+    color: var(--text-strong);
+    background: var(--surface);
+  }
+  .is-module .font-ctrl button#font-reset {
+    color: var(--text-strong);
+    border-color: var(--border);
+  }
+  .is-module #content-root {
+    line-height: 1.64;
+  }
+  .is-module #content-root h1 {
+    margin: 0 0 6px;
+    font-size: 1.32em;
+    font-weight: 600;
+    line-height: 1.28;
+    letter-spacing: -0.018em;
+    color: var(--text-strong);
+  }
+  .is-module #content-root h2 {
+    margin: 0 0 10px;
+    font-size: 1.08em;
+    font-weight: 600;
+    line-height: 1.34;
+    letter-spacing: -0.012em;
+    color: var(--text-strong);
+  }
+  .is-module #content-root h3 {
+    margin: 0 0 8px;
+    font-size: 1em;
+    font-weight: 600;
+    line-height: 1.38;
+    color: var(--text-strong);
+  }
+  .is-module #content-root p {
+    margin: 0 0 10px;
+    color: var(--text);
+  }
+  .is-module #content-root ul,
+  .is-module #content-root ol {
+    margin: 6px 0 10px 18px;
+  }
+  .is-module #content-root li {
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .is-module blockquote {
+    margin: 10px 0;
+    padding: 4px 0 4px 12px;
+    background: transparent;
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0;
+    color: var(--text);
+    font-size: 0.95em;
+  }
+  .is-module code {
+    background: var(--surface-3);
+    color: var(--text-strong);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.85em;
+  }
+  .is-module .footer {
+    margin-top: 32px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: #64748B;
+  }
+
+  /* Module Header — max 2 quiet text markers, no badge soup */
+  .mod-header {
+    padding: 2px 0 4px;
+  }
+  .mod-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 0.78em;
+    color: var(--text-muted);
+    line-height: 1.3;
+  }
+  .mod-code {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--text-muted);
+  }
+  .mod-meta-sep {
+    color: var(--border-strong);
+  }
+  .mod-sub {
+    margin-top: 4px;
+    font-size: 0.86em;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  /* Main Sections — strong top dividers & clear reading flow */
+  .mod-section {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border-strong);
+  }
+  .mod-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .mod-section-head .mod-sec-title {
+    margin: 0;
+  }
+  .mod-kicker {
+    display: block;
+    font-size: 0.76em;
+    font-weight: 500;
+    color: var(--accent-soft);
+    margin-bottom: 4px;
+    letter-spacing: 0.01em;
+  }
+  .mod-count {
+    font-size: 0.78em;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .mod-intro {
+    margin: 0 0 14px;
+    padding-left: 12px;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.94em;
+  }
+  .mod-intro p { margin-bottom: 6px; }
+  .mod-intro p:last-child { margin-bottom: 0; }
+
+  /* Visuals & Diagrams — keep SVG clean without stacked frames */
+  .is-module .svg-wrap {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    margin: 12px 0;
+    overflow: hidden;
+    text-align: center;
+  }
+  .is-module .svg-wrap svg {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* Flattened Rule List (Konsep Inti) — hairlines & border-left, zero nested cards */
+  .is-module .rule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 6px;
+  }
+  .is-module .rule-card {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    padding: 15px 0;
+  }
+  .is-module .rule-card:first-child {
+    border-top: none;
+    padding-top: 6px;
+  }
+  .is-module .rule-card:last-child {
+    padding-bottom: 2px;
+  }
+  .is-module .rule-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .is-module .rule-title {
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: 0.98em;
+    line-height: 1.38;
+  }
+  .is-module .cell-simbol {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78em;
+    color: var(--text-muted);
+    background: transparent;
+    border: none;
+    padding: 0;
+    border-radius: 0;
+    font-weight: 500;
+  }
+  .is-module .rule-example {
+    font-size: 0.91em;
+    color: var(--text);
+    background: transparent;
+    border: none;
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0;
+    padding: 2px 0 2px 11px;
+    margin: 0 0 10px;
+  }
+  .is-module .rule-pair {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .is-module .rule-ok,
+  .is-module .rule-err {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 1px 0 1px 11px;
+    font-size: 0.89em;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .is-module .rule-ok {
+    border-left: 2px solid rgba(34, 197, 94, 0.55);
+  }
+  .is-module .rule-err {
+    border-left: 2px solid rgba(239, 68, 68, 0.48);
+  }
+  .is-module .rule-tag {
+    display: inline;
+    font-size: 0.88em;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    margin-right: 5px;
+    margin-bottom: 0;
+  }
+  .is-module .rule-ok .rule-tag { color: var(--ok-text); }
+  .is-module .rule-err .rule-tag { color: var(--err-text); }
+  .is-module .rule-err .rule-tag::after,
+  .is-module .rule-ok .rule-tag::after {
+    content: ":";
+  }
+
+  /* Laci Referensi — single quiet outer surface, flat hairline groups & items */
+  .is-module details.drawer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin: 0;
+    overflow: hidden;
+  }
+  .is-module details.drawer-card > summary {
+    padding: 13px 14px;
+    font-weight: 600;
+    font-size: 0.94em;
+    color: var(--text-strong);
+    line-height: 1.38;
+  }
+  .is-module details.drawer-card > summary::after {
+    color: var(--text-muted);
+    font-size: 0.9em;
+  }
+  .is-module .drawer-body {
+    padding: 0 14px 12px;
+    border-top: 1px solid var(--border);
+  }
+  .drawer-meta {
+    margin: 10px 0 4px;
+    font-size: 0.81em;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .drawer-legend {
+    margin: 4px 0 10px;
+    font-size: 0.76em;
+    color: #64748B;
+    line-height: 1.4;
+  }
+  .is-module details.drawer-group {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    margin-top: 0;
+    overflow: visible;
+  }
+  .is-module details.drawer-group > summary {
+    padding: 11px 0;
+    font-weight: 600;
+    font-size: 0.89em;
+    color: var(--text-strong);
+  }
+  .is-module details.drawer-group > summary::after {
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .is-module .drawer-group-body {
+    padding: 0 0 12px;
+    border-top: none;
+  }
+  .drawer-group-desc {
+    margin: 0 0 6px;
+    font-size: 0.82em;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .is-module .drawer-item {
+    background: transparent;
+    border: none;
+    border-top: 1px solid rgba(30, 41, 59, 0.75);
+    border-radius: 0;
+    padding: 10px 0;
+    margin-top: 0;
+    font-size: 0.87em;
+    line-height: 1.5;
+  }
+  .is-module .drawer-item:first-of-type {
+    border-top: none;
+    padding-top: 4px;
+  }
+  .is-module .drawer-item:last-of-type {
+    padding-bottom: 2px;
+  }
+  .is-module .drawer-item-title {
+    font-weight: 600;
+    color: var(--text-strong);
+    margin-bottom: 3px;
+  }
+  .is-module .drawer-field {
+    margin-top: 4px;
+    color: var(--text);
+  }
+  .is-module .drawer-field-ex {
+    padding-left: 9px;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.96em;
+  }
+  .is-module .drawer-field-trap {
+    padding-left: 9px;
+    border-left: 2px solid rgba(252, 211, 77, 0.42);
+    color: var(--text-muted);
+    font-size: 0.94em;
+  }
+  .is-module .drawer-field-label {
+    display: inline;
+    font-size: 0.9em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-right: 4px;
+  }
+  .is-module .drawer-field-trap .drawer-field-label {
+    color: var(--warn-text);
+  }
+  .is-module .drawer-item .svg-wrap {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 8px 0 2px;
+    padding: 6px;
+  }
+
+  /* Trap list (Yang Sering Bikin Terkecoh) */
+  .trap-list {
+    margin: 4px 0 0;
+    padding: 0 0 0 12px;
+    list-style: none;
+    border-left: 2px solid rgba(252, 211, 77, 0.42);
+  }
+  .trap-list li {
+    margin-bottom: 8px;
+    font-size: 0.93em;
+    line-height: 1.54;
+    color: var(--text);
+  }
+  .trap-list li:last-child { margin-bottom: 0; }
+
+  /* Wacana Drawer & Box */
+  .is-module details.passage-drawer {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 8px 0 12px;
+  }
+  .is-module details.passage-drawer > summary {
+    padding: 9px 12px;
+    font-size: 0.85em;
+    font-weight: 500;
+    color: var(--text-strong);
+  }
+  .is-module details.passage-drawer > summary::after {
+    font-size: 0.85em;
+    color: var(--text-muted);
+  }
+  .is-module .passage-box {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 12px;
+    max-height: 300px;
+    font-size: 0.91em;
+    line-height: 1.65;
+  }
+  .passage-standalone {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    max-height: 320px;
+    overflow-y: auto;
+    font-size: 0.91em;
+    line-height: 1.65;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Variasi Navigation — quiet single progressive strip */
+  .is-module .var-nav { margin: 2px 0 14px; }
+  .is-module .var-pills { gap: 6px; }
+  .is-module .var-pill {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    border-radius: 8px;
+    padding: 5px 11px;
+    font-size: 0.8em;
+    font-weight: 500;
+    min-width: 38px;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  }
+  .is-module .var-pill:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .is-module .var-pill.active {
+    background: var(--surface-3);
+    border-color: var(--accent);
+    color: var(--accent-soft);
+    font-weight: 600;
+  }
+
+  /* Tebak Cepat — single calm surface directly on bg */
+  .is-module .tc-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0 8px;
+  }
+  .is-module .tc-tag {
+    display: block;
+    font-size: 0.76em;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    color: var(--accent-soft);
+    margin-bottom: 5px;
+  }
+  .is-module .tc-question {
+    font-weight: 500;
+    color: var(--text-strong);
+    font-size: 0.94em;
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  .is-module .tc-explain {
+    background: transparent;
+    border-left: 2px solid rgba(34, 197, 94, 0.6);
+    border-radius: 0;
+    padding: 2px 0 2px 11px;
+    margin: 0 0 12px;
+    font-size: 0.91em;
+    color: var(--text);
+  }
+  .is-module .opsi-item {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 11px;
+    margin-bottom: 7px;
+    font-size: 0.92em;
+    line-height: 1.48;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .is-module .tc-box .opsi-item {
+    background: var(--bg);
+  }
+  .is-module button.opsi-item:not(.benar):not(.salah):hover {
+    border-color: var(--border-strong);
+    background: var(--surface-2);
+  }
+  .is-module .opsi-item.benar,
+  .is-module .tc-box .opsi-item.benar {
+    border-color: rgba(34, 197, 94, 0.65);
+    background: rgba(20, 83, 45, 0.24);
+    color: var(--text-strong);
+  }
+  .is-module .opsi-item.salah,
+  .is-module .tc-box .opsi-item.salah {
+    border-color: rgba(239, 68, 68, 0.55);
+    background: rgba(127, 29, 29, 0.22);
+    color: #FEE2E2;
+  }
+  .is-module .opsi-label {
+    font-weight: 600;
+    color: var(--text-muted);
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.9em;
+    min-width: 22px;
+  }
+  .is-module .opsi-item.benar .opsi-label { color: var(--ok-text); }
+  .is-module .opsi-item.salah .opsi-label { color: var(--err-text); }
+
+  /* Diff Cards (Salah -> Benar) — flattened hairlines */
+  .is-module .diff-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 10px 0;
+  }
+  .is-module .diff-card {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    padding: 12px 0;
+    font-size: 0.9em;
+  }
+  .is-module .diff-card:first-child { border-top: none; padding-top: 4px; }
+  .is-module .diff-label {
+    font-size: 0.8em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .is-module .diff-bad,
+  .is-module .diff-good {
+    background: transparent;
+    border-radius: 0;
+    padding: 2px 0 2px 10px;
+    margin-bottom: 6px;
+    font-size: 0.95em;
+  }
+  .is-module .diff-bad {
+    border-left: 2px solid rgba(239, 68, 68, 0.55);
+    color: #FECACA;
+  }
+  .is-module .diff-good {
+    border-left: 2px solid rgba(34, 197, 94, 0.6);
+    color: #DCFCE7;
+  }
+  .is-module .diff-note {
+    margin-top: 4px;
+    font-size: 0.86em;
+    color: var(--text-muted);
+  }
+
+  /* X-Ray Bukti — quiet left-accent note, no bordered pill */
+  .is-module .xray-box {
+    background: transparent;
+    border: none;
+    border-left: 2px solid rgba(56, 189, 248, 0.6);
+    border-radius: 0;
+    padding: 2px 0 2px 12px;
+    margin: 10px 0 12px;
+    font-size: 0.9em;
+  }
+  .is-module .xray-tag {
+    display: block;
+    font-size: 0.82em;
+    font-weight: 600;
+    color: var(--accent-soft);
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin-bottom: 4px;
+  }
+  .is-module .xray-quote {
+    color: var(--text-strong);
+    font-style: italic;
+    margin-bottom: 4px;
+  }
+  .is-module .xray-para {
+    color: var(--ok-text);
+    font-size: 0.94em;
+  }
+
+  /* Kunci Pembeda callout inside reveal box */
+  .kunci-note {
+    margin-top: 12px;
+    padding: 2px 0 2px 11px;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.91em;
+  }
+  .kunci-note p:last-child { margin-bottom: 0; }
+
+  /* Uji Pemahaman — separated by clean horizontal dividers */
+  .soal-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .soal-item {
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+  }
+  .soal-item:first-child {
+    border-top: none;
+    padding-top: 6px;
+  }
+  .soal-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .soal-head h3 {
+    margin: 0 !important;
+    font-size: 0.98em;
+    font-weight: 600;
+    color: var(--text-strong);
+  }
+  .soal-meta-text {
+    font-size: 0.78em;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  /* Format soal — flattened P vs Q, KD, BS, Isian Singkat */
+  .is-module .pq-grid {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    gap: 0;
+    margin: 10px 0 12px;
+    overflow: hidden;
+  }
+  .is-module .pq-col {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 10px 12px;
+  }
+  .is-module .pq-col + .pq-col {
+    border-left: 1px solid var(--border);
+  }
+  .is-module .pq-head {
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 0.8em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+  .is-module .kd-stmt {
+    background: transparent;
+    border: none;
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0;
+    padding: 2px 0 2px 11px;
+    margin: 8px 0;
+    font-size: 0.93em;
+  }
+  .is-module .bs-list {
+    gap: 0;
+    margin: 10px 0 12px;
+    border-top: 1px solid var(--border);
+  }
+  .is-module .bs-card {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    padding: 10px 0;
+    font-size: 0.91em;
+  }
+  .is-module .bs-no {
+    font-size: 0.78em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+  }
+  .is-module .bs-ans {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(30, 41, 59, 0.7);
+    font-size: 0.88em;
+    color: var(--text-muted);
+  }
+  .is-module .bs-pill-true,
+  .is-module .bs-pill-false {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin-right: 6px;
+    font-size: 0.94em;
+    font-weight: 600;
+  }
+  .is-module .bs-pill-true { color: var(--ok-text); }
+  .is-module .bs-pill-false { color: var(--err-text); }
+  .is-module .short-answer-box {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 10px 0 6px;
+  }
+  .is-module .short-answer-label {
+    font-size: 0.78em;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: none;
+    letter-spacing: 0;
+    margin-bottom: 6px;
+  }
+  .is-module .short-answer-input {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    padding: 10px 12px;
+  }
+
+  /* Buttons & Reveal */
+  .is-module .btn-toggle {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--accent-soft);
+    font-size: 0.87em;
+    font-weight: 500;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .is-module .btn-toggle:hover {
+    border-color: var(--accent);
+    background: var(--surface-3);
+  }
+  .is-module .reveal-box {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .is-module .step-block {
+    border-left: 2px solid var(--border-strong);
+    padding-left: 12px;
+    margin: 8px 0;
+  }
+  .is-module .table-wrap {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .is-module th {
+    background: var(--surface-3);
+    font-weight: 600;
+  }
+  @media (max-width: 390px) {
+    body { padding: 8px 10px 44px; }
+    .is-module { padding: 0 2px; }
+  }
+"""
+
 KATEX_HEAD = """
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -1028,7 +1829,7 @@ INTERACTIVE_JS = """
       });
     }
 
-    function setRevealState(btn, open) {
+    function setRevealState(btn, open, pickedIdx = null) {
       const revId = btn.getAttribute('data-reveal');
       const box = document.getElementById(revId);
       if (!box) return;
@@ -1037,8 +1838,8 @@ INTERACTIVE_JS = """
       const labelOpen = btn.getAttribute('data-label-open') || 'Sembunyikan Pembahasan';
       btn.textContent = open ? labelOpen : labelClosed;
       const tcId = btn.getAttribute('data-tc');
-      if (tcId && open) highlightTcGroup(tcId, null);
-      const card = btn.closest('.card');
+      if (tcId && open) highlightTcGroup(tcId, pickedIdx);
+      const card = btn.closest('.card, .soal-item');
       if (card) {
         card.querySelectorAll('.bs-ans').forEach((el) => el.classList.toggle('open', open));
       }
@@ -1049,9 +1850,9 @@ INTERACTIVE_JS = """
       opt.addEventListener('click', () => {
         const gid = opt.getAttribute('data-group');
         const oi = parseInt(opt.getAttribute('data-oi'), 10);
-        highlightTcGroup(gid, oi);
         const btn = document.querySelector('.btn-toggle[data-tc="' + gid + '"]');
-        if (btn) setRevealState(btn, true);
+        if (btn) setRevealState(btn, true, oi);
+        else highlightTcGroup(gid, oi);
       });
     });
 
@@ -1390,7 +2191,7 @@ def render_xray_box(bukti: object) -> str:
     parafrasa = str(bukti.get("parafrasa_benar") or "").strip()
     if not (paragraf or kutipan or parafrasa):
         return ""
-    tag = f'<span class="xray-tag">X-Ray Bukti &middot; {html.escape(paragraf or "Teks")}</span>'
+    tag = f'<span class="xray-tag">Bukti teks &middot; {html.escape(paragraf or "Teks")}</span>'
     q_html = f'<div class="xray-quote">&ldquo;{render_inline_md(kutipan)}&rdquo;</div>' if kutipan else ""
     p_html = f'<div class="xray-para">&rarr; {render_inline_md(parafrasa)}</div>' if parafrasa else ""
     return f'<div class="xray-box">{tag}{q_html}{p_html}</div>'
@@ -1401,8 +2202,8 @@ def render_passage_drawer(stimulus: str, label: str = "Baca Wacana Utama") -> st
     if not cleaned:
         return ""
     return (
-        f'<details class="passage-drawer"><summary>&#128214; {html.escape(label)}</summary>'
-        f'<div class="passage-box"><div class="passage-hint">Geser di dalam kotak untuk membaca teks lengkap.</div>'
+        f'<details class="passage-drawer"><summary>{html.escape(label)}</summary>'
+        f'<div class="passage-box"><div class="passage-hint">Geser di dalam area ini untuk membaca teks lengkap.</div>'
         f"{render_block_md(cleaned)}</div></details>"
     )
 
@@ -1425,7 +2226,7 @@ def _is_intro_duplicate_of_table(intro: str, tabel: dict | None) -> bool:
 
 
 def render_garis_besar_by_pola(tabel: dict, pola: str, intro_md: str = "") -> str:
-    """Render tabel_garis_besar sebagai stacked card adaptif 360px per pola."""
+    """Render tabel_garis_besar sebagai daftar aturan datar (anti-nested-card) per pola."""
     default_titles = {
         "T1A": "Peta Aturan & Pola Kunci",
         "T1B": "Prinsip Uji Paling Fatal",
@@ -1435,15 +2236,15 @@ def render_garis_besar_by_pola(tabel: dict, pola: str, intro_md: str = "") -> st
         "T4": "Pola Pengecoh Wacana",
     }
     labels_by_pola = {
-        "T1A": ("Cara Baca", "Dilanggar Jika"),
-        "T1B": ("Cara Uji Cepat", "Kesalahan Umum"),
-        "T2A": ("Langkah Ringkas", "Syarat / Kasus Tepi"),
-        "T2B": ("Langkah Dekoding", "Jebakan Backtracking"),
-        "T3": ("Arti Variabel & Satuan", "Jebakan Satuan / Batas"),
-        "T4": ("Cara Eliminasi", "Jebakan Pengecoh"),
+        "T1A": ("Cara baca", "Dilanggar jika"),
+        "T1B": ("Uji cepat", "Kesalahan umum"),
+        "T2A": ("Langkah ringkas", "Kasus tepi"),
+        "T2B": ("Langkah dekoding", "Jebakan"),
+        "T3": ("Arti variabel", "Jebakan satuan"),
+        "T4": ("Cara eliminasi", "Jebakan pengecoh"),
     }
     judul = str(tabel.get("judul") or default_titles.get(pola, "Gambaran Garis Besar"))
-    ok_lbl, err_lbl = labels_by_pola.get(pola, ("Cara Baca", "Dilanggar Jika"))
+    ok_lbl, err_lbl = labels_by_pola.get(pola, ("Cara baca", "Dilanggar jika"))
     baris = tabel.get("baris") or []
 
     cards_html: list[str] = []
@@ -1477,9 +2278,12 @@ def render_garis_besar_by_pola(tabel: dict, pola: str, intro_md: str = "") -> st
             "</div></div>"
         )
 
-    parts = [f"<h2>{html.escape(judul)}</h2>"]
+    parts = [
+        '<span class="mod-kicker">Konsep Inti</span>',
+        f'<h2 class="mod-sec-title">{html.escape(judul)}</h2>',
+    ]
     if intro_md:
-        parts.append(f'<div class="card-intro">{render_block_md(intro_md)}</div>')
+        parts.append(f'<div class="mod-intro">{render_block_md(intro_md)}</div>')
     if tabel.get("catatan_atas_markdown"):
         parts.append(render_block_md(str(tabel["catatan_atas_markdown"])))
     if bad_schema_rows > 0:
@@ -1493,7 +2297,20 @@ def render_garis_besar_by_pola(tabel: dict, pola: str, intro_md: str = "") -> st
         parts.append(f'<div class="rule-list">{"".join(cards_html)}</div>')
     if tabel.get("catatan_bawah_markdown"):
         parts.append(render_block_md(str(tabel["catatan_bawah_markdown"])))
-    return f'<div class="card">{"".join(parts)}</div>'
+    return f'<section class="mod-section" id="konsep-inti">{"".join(parts)}</section>'
+
+
+def _short_drawer_label(raw_label: str, kind: str) -> str:
+    low = raw_label.lower()
+    if kind == "contoh":
+        if "sinyal" in low and "contoh" not in low:
+            return "Sinyal"
+        return "Contoh"
+    if "pembeda" in low:
+        return "Beda"
+    if "jebakan" in low or "salah" in low:
+        return "Jebakan"
+    return "Catatan"
 
 
 def render_detail_materi_laci(dml: dict, force_closed: bool = True) -> str:
@@ -1503,9 +2320,11 @@ def render_detail_materi_laci(dml: dict, force_closed: bool = True) -> str:
     judul_blok = str(dml.get("judul_blok") or "Laci Referensi Lengkap")
     subjudul = str(dml.get("subjudul_ringkas") or "").strip()
     labels = dml.get("label_kolom") or {}
-    l1 = str(labels.get("kolom_1") or "Aturan / Poin")
-    l2 = str(labels.get("kolom_2") or "Contoh Penerapan")
-    l3 = str(labels.get("kolom_3") or "Jebakan / Catatan")
+    l1 = str(labels.get("kolom_1") or "Aturan / Poin").strip()
+    l2 = str(labels.get("kolom_2") or "Contoh Penerapan").strip()
+    l3 = str(labels.get("kolom_3") or "Jebakan / Catatan").strip()
+    s2 = _short_drawer_label(l2, "contoh")
+    s3 = _short_drawer_label(l3, "catatan")
 
     total_items = sum(len(k.get("butir") or []) for k in kelompok if isinstance(k, dict))
     groups_html: list[str] = []
@@ -1532,25 +2351,24 @@ def render_detail_materi_laci(dml: dict, force_closed: bool = True) -> str:
             if judul_p:
                 parts.append(f'<div class="drawer-item-title">{judul_p}</div>')
             if penjelasan:
-                parts.append(
-                    f'<div class="drawer-field"><span class="drawer-field-label">{html.escape(l1)}</span>'
-                    f"{render_inline_md(penjelasan)}</div>"
-                )
+                parts.append(f'<div class="drawer-field">{render_inline_md(penjelasan)}</div>')
             if contoh:
                 parts.append(
-                    f'<div class="drawer-field"><span class="drawer-field-label">{html.escape(l2)}</span>'
+                    f'<div class="drawer-field drawer-field-ex">'
+                    f'<span class="drawer-field-label">{html.escape(s2)}:</span>'
                     f"{render_inline_md(contoh)}</div>"
                 )
             if jebakan:
                 parts.append(
-                    f'<div class="drawer-field drawer-field-trap"><span class="drawer-field-label">{html.escape(l3)}</span>'
+                    f'<div class="drawer-field drawer-field-trap">'
+                    f'<span class="drawer-field-label">{html.escape(s3)}:</span>'
                     f"{render_inline_md(jebakan)}</div>"
                 )
             if b.get("visual"):
                 parts.append(render_visual(b["visual"]))
             items_html.append(f'<div class="drawer-item">{"".join(parts)}</div>')
 
-        ringkasan_html = f'<div class="cell-sub" style="margin-top:6px;">{render_inline_md(ringkasan_k)}</div>' if ringkasan_k else ""
+        ringkasan_html = f'<div class="drawer-group-desc">{render_inline_md(ringkasan_k)}</div>' if ringkasan_k else ""
         groups_html.append(
             f'<details class="drawer-group"{open_attr}>'
             f"<summary>{nama_k}</summary>"
@@ -1562,12 +2380,18 @@ def render_detail_materi_laci(dml: dict, force_closed: bool = True) -> str:
         return ""
     outer_open_attr = " open" if (any_open and not force_closed) else ""
     meta_sub = f"{len(kelompok)} kelompok &middot; {total_items} entri — buka bila perlu."
-    sub_html = f'<div class="cell-sub" style="margin-top:8px;">{meta_sub} {render_inline_md(subjudul)}</div>'
+    sub_html = f'<div class="drawer-meta">{meta_sub}' + (f" {render_inline_md(subjudul)}" if subjudul else "") + "</div>"
+    legend_html = (
+        f'<div class="drawer-legend">Format butir: {html.escape(l1)} &middot; '
+        f'{html.escape(s2)} ({html.escape(l2)}) &middot; {html.escape(s3)} ({html.escape(l3)})</div>'
+    )
     return (
+        '<section class="mod-section" id="laci-referensi">'
+        '<span class="mod-kicker">Laci Referensi</span>'
         f'<details class="drawer-card"{outer_open_attr}>'
         f"<summary>{html.escape(judul_blok)}</summary>"
-        f'<div class="drawer-body">{sub_html}{"".join(groups_html)}</div>'
-        "</details>"
+        f'<div class="drawer-body">{sub_html}{legend_html}{"".join(groups_html)}</div>'
+        "</details></section>"
     )
 
 
@@ -1643,9 +2467,9 @@ def _render_pernyataan_bs(items: object) -> str:
         benar = bool(item.get("benar"))
         bukti = str(item.get("bukti") or "").strip()
         pill = (
-            '<span class="bs-pill-true">BENAR</span>'
+            '<span class="bs-pill-true">Benar</span>'
             if benar
-            else '<span class="bs-pill-false">SALAH</span>'
+            else '<span class="bs-pill-false">Salah</span>'
         )
         bukti_html = render_inline_md(bukti) if bukti else ""
         cards.append(
@@ -1660,31 +2484,34 @@ def _render_pernyataan_bs(items: object) -> str:
 
 def render_three_zone_page(data: dict, meta: dict | None = None) -> tuple[str, str]:
     kode = str(data.get("kode_subbab") or (meta or {}).get("kode") or "")
-    subtes = str(data.get("subtes") or (meta or {}).get("subtes") or "")
     judul = str(data.get("judul_subbab") or kode)
-    klas = str(data.get("klasifikasi_materi") or "")
     pola = str(data.get("pola") or (meta or {}).get("pola") or "T1A").upper()
     modifiers = set(str(m) for m in (data.get("modifiers") or (meta or {}).get("modifiers") or []))
     z1 = data.get("zona_1_peta_taktis") or {}
     frek = clean_freq_label(str(z1.get("frekuensi_utbk") or ""))
     stimulus_bersama = str(z1.get("stimulus_utama_bersama") or "").strip()
 
-    badges = []
-    if subtes:
-        badges.append(f'<span class="badge">{html.escape(subtes)}</span>')
-    if klas:
-        badges.append(f'<span class="badge">{html.escape(klas)}</span>')
+    # Header meta: maks. 2 elemen teks polos (kode ringkas + 1 penanda opsional)
+    meta_items: list[str] = []
+    if kode:
+        meta_items.append(f'<span class="mod-code">{html.escape(kode.upper())}</span>')
     if "BILINGUAL_EN" in modifiers:
-        badges.append('<span class="badge-en">EN/ID</span>')
-    if frek:
-        badges.append(f'<span class="badge-freq">&#128293; {html.escape(frek)}</span>')
+        meta_items.append("<span>EN/ID</span>")
+    elif frek:
+        meta_items.append(f"<span>{html.escape(frek)}</span>")
+    meta_sep = '<span class="mod-meta-sep">&middot;</span>'
+    meta_html = (
+        f'<div class="mod-meta">{meta_sep.join(meta_items)}</div>'
+        if meta_items
+        else ""
+    )
 
     body = [
-        '<div class="card">'
-        f'<div class="meta-row">{"".join(badges)}</div>'
+        '<header class="mod-header">'
+        f"{meta_html}"
         f"<h1>{html.escape(judul)}</h1>"
-        + (f'<div class="cell-sub">{html.escape(str(data.get("bab")))}</div>' if data.get("bab") else "")
-        + "</div>"
+        + (f'<div class="mod-sub">{html.escape(str(data.get("bab")))}</div>' if data.get("bab") else "")
+        + "</header>"
     ]
 
     # Pemantik Cepat
@@ -1696,22 +2523,27 @@ def render_three_zone_page(data: dict, meta: dict | None = None) -> tuple[str, s
             opsi_html.append(_format_option_html(str(op), "benar" if i == ans_idx else ""))
         penjelasan = str(hook.get("penjelasan_kilat") or "")
         body.append(
-            '<div class="card"><h2>Pemantik Cepat</h2>'
+            '<section class="mod-section" id="pemantik">'
+            '<span class="mod-kicker">Pemantik</span>'
+            '<h2 class="mod-sec-title">Pemantik Cepat</h2>'
             f"{render_block_md(str(hook['pertanyaan_pemantik']))}"
-            '<div style="margin-top:8px;">'
             '<button type="button" class="btn-toggle" data-reveal="hook-reveal" '
             'data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">'
             "Lihat Jawaban Pemantik</button>"
             f'<div class="reveal-box" id="hook-reveal">{"".join(opsi_html)}{render_block_md(penjelasan)}</div>'
-            "</div></div>"
+            "</section>"
         )
 
     # Visual Zona 1 didahulukan untuk pola VISUAL_BERAT / T2A / T2B
-    z1_visual_html = f'<div class="card">{render_visual(z1["visual"])}</div>' if z1.get("visual") else ""
+    z1_visual_html = (
+        f'<section class="mod-section">{render_visual(z1["visual"])}</section>'
+        if z1.get("visual")
+        else ""
+    )
     if z1_visual_html and (pola in {"T2A", "T2B"} or "VISUAL_BERAT" in modifiers):
         body.append(z1_visual_html)
 
-    # Pengantar singkat + Kartu Gambaran Garis Besar adaptif 6 pola
+    # Pengantar singkat + Konsep Inti adaptif 6 pola
     tabel = z1.get("tabel_garis_besar")
     intro_raw = str(z1.get("konsep_inti_markdown") or "").strip()
     has_tabel = isinstance(tabel, dict) and bool(tabel.get("baris"))
@@ -1720,7 +2552,13 @@ def render_three_zone_page(data: dict, meta: dict | None = None) -> tuple[str, s
     if has_tabel:
         body.append(render_garis_besar_by_pola(tabel, pola, intro_md=intro_clean))
     elif intro_raw:
-        body.append(f'<div class="card"><h2>Ringkasan Konsep</h2>{render_block_md(intro_raw, trace_mode=(pola == "T2B"))}</div>')
+        body.append(
+            '<section class="mod-section" id="konsep-inti">'
+            '<span class="mod-kicker">Konsep Inti</span>'
+            '<h2 class="mod-sec-title">Ringkasan Konsep</h2>'
+            f'{render_block_md(intro_raw, trace_mode=(pola == "T2B"))}'
+            "</section>"
+        )
 
     # Laci referensi detail_materi_lengkap (selalu tertutup default saat TABEL_LACI / has_tabel)
     dml = z1.get("detail_materi_lengkap")
@@ -1734,24 +2572,26 @@ def render_three_zone_page(data: dict, meta: dict | None = None) -> tuple[str, s
     jebakan = z1.get("radar_jebakan_utbk") or []
     if isinstance(jebakan, list) and jebakan:
         li = "".join(f"<li>{render_inline_md(str(j))}</li>" for j in jebakan)
-        body.append(f'<div class="card"><h2>Yang Sering Bikin Terkecoh</h2><ul>{li}</ul></div>')
+        body.append(
+            '<section class="mod-section">'
+            '<span class="mod-kicker">Catatan Jebakan</span>'
+            '<h2 class="mod-sec-title">Yang Sering Bikin Terkecoh</h2>'
+            f'<ul class="trap-list">{li}</ul></section>'
+        )
 
     # Wacana Utama Bersama (Zona 1)
     if stimulus_bersama:
         body.append(
-            '<div class="card"><h2>Wacana Utama</h2>'
-            '<div class="passage-hint">Geser di dalam kotak untuk membaca. Di Variasi &amp; Soal juga tersedia tombol buka wacana.</div>'
-            f'<div class="passage-box">{render_block_md(stimulus_bersama)}</div></div>'
+            '<section class="mod-section">'
+            '<span class="mod-kicker">Wacana</span>'
+            '<h2 class="mod-sec-title">Wacana Utama</h2>'
+            '<div class="passage-hint">Geser di dalam area ini untuk membaca. Di Variasi &amp; Soal juga tersedia tombol buka wacana.</div>'
+            f'<div class="passage-standalone">{render_block_md(stimulus_bersama)}</div></section>'
         )
 
     # Zona 2 — Selalu 1 deret progresif V1..Vn (tanpa 'Umum', tanpa split multi-row!)
     variasi_list = data.get("zona_2_variasi_inti") or []
     if isinstance(variasi_list, list) and variasi_list:
-        has_legacy_cat = any(
-            str(v.get("kategori_variasi") or "").strip() != "Variasi"
-            for v in variasi_list
-            if isinstance(v, dict)
-        )
         pills_html: list[str] = []
         panels_html: list[str] = []
         for idx, v in enumerate(variasi_list, start=1):
@@ -1788,7 +2628,7 @@ def render_three_zone_page(data: dict, meta: dict | None = None) -> tuple[str, s
                 ans_attr = str(ans_idx) if isinstance(ans_idx, int) else "-1"
                 tc_html = (
                     f'<div class="tc-box" id="{tc_group_id}" data-ans="{ans_attr}">'
-                    '<span class="tc-tag">Tebak Cepat</span>'
+                    '<span class="tc-tag">Tebak cepat</span>'
                     f"{q_html}{''.join(opt_btns)}</div>"
                 )
 
@@ -1828,27 +2668,31 @@ def render_three_zone_page(data: dict, meta: dict | None = None) -> tuple[str, s
                 "Lihat Jawaban &amp; Bedah Pola</button>"
                 f'<div class="reveal-box" id="{reveal_id}">'
                 f"{tc_explain_html}{xray_html}{diff_html}{trace_html}{bedah_rendered}"
-                + (f'<div class="card-soft">{render_block_md(kunci)}</div>' if kunci else "")
+                + (f'<div class="kunci-note">{render_block_md(kunci)}</div>' if kunci else "")
                 + "</div></div>"
             )
 
-        legacy_note = (
-            '<div class="legacy-note">Draf pra-revisi: tab variasi diratakan ke 1 deret progresif.</div>'
-            if has_legacy_cat
-            else ""
-        )
         body.append(
-            '<div class="card"><h2>Variasi Soal</h2>'
-            f"{legacy_note}"
+            '<section class="mod-section" id="variasi">'
+            '<div class="mod-section-head">'
+            '<div><span class="mod-kicker">Variasi</span>'
+            '<h2 class="mod-sec-title">Variasi Soal</h2></div>'
+            f'<span class="mod-count">{len(panels_html)} variasi</span>'
+            "</div>"
             f'<div class="var-nav"><div class="var-pills">{"".join(pills_html)}</div></div>'
             f'{"".join(panels_html)}'
-            "</div>"
+            "</section>"
         )
 
     # Ringkasan Kontras Cepat
     kontras = data.get("ringkasan_kontras_cepat_markdown")
     if kontras:
-        body.append(f'<div class="card"><h2>Ringkasan Kontras Cepat</h2>{render_block_md(str(kontras))}</div>')
+        body.append(
+            '<section class="mod-section">'
+            '<span class="mod-kicker">Ringkasan</span>'
+            '<h2 class="mod-sec-title">Ringkasan Kontras Cepat</h2>'
+            f"{render_block_md(str(kontras))}</section>"
+        )
 
     # Zona 3 — Uji Pemahaman (6 format soal)
     soal_list = data.get("zona_3_uji_pemahaman") or []
@@ -1874,7 +2718,7 @@ def render_three_zone_page(data: dict, meta: dict | None = None) -> tuple[str, s
             bedah = DUP_KUNCI_RE.sub("", str(s.get("bedah_cepat_markdown") or "")).strip()
             rev_id = f"rev-soal-{no}"
 
-            tipe_badge = f'<span class="soal-meta-badge">{html.escape(badge_map.get(tipe, tipe))}</span>'
+            tipe_text = f'<span class="soal-meta-text">{html.escape(badge_map.get(tipe, tipe))}</span>'
             passage_btn = render_passage_drawer(stimulus_bersama) if (pola == "T4" and stimulus_bersama) else ""
             bs_html = _render_pernyataan_bs(s.get("pernyataan_bs")) if tipe == "BENAR_SALAH_TABEL" else ""
             has_bs_struct = bool(bs_html)
@@ -1884,7 +2728,7 @@ def render_three_zone_page(data: dict, meta: dict | None = None) -> tuple[str, s
                 petunjuk = str(s.get("petunjuk_format_isian") or "Tulis jawaban angka/kata singkat sesuai soal.").strip()
                 opsi_block = (
                     '<div class="short-answer-box">'
-                    '<div class="short-answer-label">Jawaban Isian Singkat</div>'
+                    '<div class="short-answer-label">Jawaban isian singkat</div>'
                     f'<input type="text" class="short-answer-input" placeholder="{html.escape(petunjuk)}" '
                     f'aria-label="Jawaban isian singkat soal {html.escape(str(no))}" />'
                     "</div>"
@@ -1894,8 +2738,8 @@ def render_three_zone_page(data: dict, meta: dict | None = None) -> tuple[str, s
 
             xray_html = render_xray_box(s.get("bukti_teks"))
             soal_cards.append(
-                '<div class="card">'
-                f"<h3>Soal {html.escape(str(no))}{tipe_badge}</h3>"
+                '<article class="soal-item">'
+                f'<div class="soal-head"><h3>Soal {html.escape(str(no))}</h3>{tipe_text}</div>'
                 f"{passage_btn}"
                 f"{render_visual(s.get('visual'))}"
                 f"{q_html}"
@@ -1908,9 +2752,18 @@ def render_three_zone_page(data: dict, meta: dict | None = None) -> tuple[str, s
                 f'<p><strong>Kunci Jawaban: {html.escape(kunci_display)}</strong></p>'
                 f"{xray_html}"
                 f"{render_block_md(bedah)}"
-                "</div></div>"
+                "</div></article>"
             )
-        body.append(f"<h3>Uji Pemahaman ({len(soal_cards)} Soal)</h3>" + "".join(soal_cards))
+        body.append(
+            '<section class="mod-section" id="uji-pemahaman">'
+            '<div class="mod-section-head">'
+            '<div><span class="mod-kicker">Latihan</span>'
+            '<h2 class="mod-sec-title">Uji Pemahaman</h2></div>'
+            f'<span class="mod-count">{len(soal_cards)} soal</span>'
+            "</div>"
+            f'<div class="soal-list">{"".join(soal_cards)}</div>'
+            "</section>"
+        )
 
     return judul, "\n".join(body)
 
@@ -1922,7 +2775,7 @@ def render_markdown_page(md_text: str, source_rel: str) -> tuple[str, str]:
         if s.startswith("# "):
             title = s[2:].strip()
             break
-    return title, f'<div class="card">{render_block_md(md_text)}</div>'
+    return title, f'<article class="mod-header">{render_block_md(md_text)}</article>'
 
 
 def wrap_html(title: str, body_html: str, source_rel: str, is_index: bool = False) -> str:
@@ -1932,7 +2785,8 @@ def wrap_html(title: str, body_html: str, source_rel: str, is_index: bool = Fals
         if is_index
         else '<a href="index.html">&larr; Daftar</a>'
     )
-    container_cls = "container is-index" if is_index else "container"
+    container_cls = "container is-index" if is_index else "container is-module"
+    css_text = BASE_CSS if is_index else (BASE_CSS + MODULE_CSS)
     font_ctrl = (
         '<div class="font-ctrl" aria-label="Ukuran teks">'
         '<button type="button" id="font-dec" aria-label="Perkecil teks">A-</button>'
@@ -1947,7 +2801,7 @@ def wrap_html(title: str, body_html: str, source_rel: str, is_index: bool = Fals
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
   <title>{html.escape(title)} — Preview UTBK</title>
-  <style>{BASE_CSS}</style>{KATEX_HEAD}
+  <style>{css_text}</style>{KATEX_HEAD}
 </head>
 <body>
   <main class="{container_cls}">

@@ -759,7 +759,88 @@
   }
   .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
   .katex { font-size: 1em; }
-  /* Index page */
+  /* Index page (quieter, anti-slop per DESIGN.md) */
+  .topbar-title {
+    color: var(--text-strong);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .is-index .topbar {
+    background: rgba(11, 17, 32, 0.92);
+    border-bottom: 1px solid var(--border);
+    padding: 9px 2px;
+    margin-bottom: 18px;
+  }
+  .is-index .font-ctrl {
+    background: transparent;
+    border-color: var(--border);
+  }
+  .is-index .font-ctrl button {
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 9px;
+  }
+  .is-index .font-ctrl button:hover {
+    color: var(--text-strong);
+    background: var(--surface);
+  }
+  .is-index .font-ctrl button#font-reset {
+    color: var(--text-strong);
+    border-color: var(--border);
+  }
+  .index-head {
+    margin: 0 2px 16px;
+  }
+  .index-head h1 {
+    margin: 0 0 4px;
+    font-size: 1.35em;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--text-strong);
+    line-height: 1.25;
+  }
+  .index-head p {
+    margin: 0;
+    font-size: 0.9em;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 8px;
+  }
+  .filter-bar-sub {
+    margin-bottom: 16px;
+  }
+  .filter-chip {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.78em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+  }
+  .filter-chip:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .filter-chip.active {
+    background: var(--surface-3);
+    border-color: var(--border-strong);
+    color: var(--text-strong);
+  }
+  .index-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
   .index-link {
     display: block;
     text-decoration: none;
@@ -767,43 +848,874 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 12px 13px;
-    margin-bottom: 8px;
+    padding: 13px 14px;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
   }
-  .index-link:hover { border-color: var(--accent); }
-  .index-link.is-todo { opacity: 0.78; }
-  .index-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; align-items: center; }
-  .index-pill {
-    display: inline-block;
-    padding: 1px 7px;
-    border-radius: 999px;
-    font-size: 0.7em;
-    font-weight: 700;
-    border: 1px solid var(--border-strong);
-    background: var(--surface-2);
-    color: var(--accent-soft);
+  .index-link:hover {
+    border-color: var(--border-strong);
+    background: #131c2e;
   }
-  .index-pill.ready { background: var(--ok-soft); border-color: var(--ok); color: var(--ok-text); }
-  .index-pill.todo { background: var(--surface-2); border-color: var(--border-strong); color: var(--text-muted); }
-  .index-pill.unik { background: rgba(167, 139, 250, 0.16); border-color: rgba(167, 139, 250, 0.42); color: #DDD6FE; }
-  .index-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; font-size: 0.95em; }
-  .index-meta { font-size: 0.77em; color: var(--text-muted); }
-  .filter-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
-  .filter-chip {
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
+  .index-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .index-link.is-todo .index-title {
+    color: var(--text);
+  }
+  .index-row-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .index-code {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.75em;
+    font-weight: 500;
+    letter-spacing: 0.02em;
     color: var(--text-muted);
-    border-radius: 999px;
-    padding: 4px 10px;
-    font-size: 0.76em;
-    font-weight: 600;
-    cursor: pointer;
   }
-  .filter-chip.active { background: #0284C7; border-color: var(--accent); color: #fff; }
+  .index-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.75em;
+    font-weight: 500;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .index-status.ready {
+    color: var(--ok-text);
+  }
+  .index-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--ok);
+    flex-shrink: 0;
+  }
+  .index-title {
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: 1.02em;
+    line-height: 1.38;
+    margin: 0 0 4px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .index-meta {
+    font-size: 0.8em;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+  }
   .footer { margin-top: 20px; text-align: center; font-size: 11px; color: #64748B; }
   @media (max-width: 390px) {
     body { padding: 8px 6px 40px; }
     .card { padding: 12px; }
+  }
+
+  /* Module content page (quieter, anti-slop per DESIGN.md — scoped to .is-module) */
+  .is-module {
+    padding: 0 4px;
+  }
+  .is-module .topbar {
+    background: rgba(11, 17, 32, 0.94);
+    border-bottom: 1px solid var(--border);
+    padding: 9px 2px;
+    margin-bottom: 18px;
+  }
+  .is-module .topbar a {
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 13px;
+    transition: color 0.15s ease;
+  }
+  .is-module .topbar a:hover {
+    color: var(--text-strong);
+  }
+  .is-module .font-ctrl {
+    background: transparent;
+    border-color: var(--border);
+  }
+  .is-module .font-ctrl button {
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 9px;
+  }
+  .is-module .font-ctrl button:hover {
+    color: var(--text-strong);
+    background: var(--surface);
+  }
+  .is-module .font-ctrl button#font-reset {
+    color: var(--text-strong);
+    border-color: var(--border);
+  }
+  .is-module #content-root {
+    line-height: 1.64;
+  }
+  .is-module #content-root h1 {
+    margin: 0 0 6px;
+    font-size: 1.32em;
+    font-weight: 600;
+    line-height: 1.28;
+    letter-spacing: -0.018em;
+    color: var(--text-strong);
+  }
+  .is-module #content-root h2 {
+    margin: 0 0 10px;
+    font-size: 1.08em;
+    font-weight: 600;
+    line-height: 1.34;
+    letter-spacing: -0.012em;
+    color: var(--text-strong);
+  }
+  .is-module #content-root h3 {
+    margin: 0 0 8px;
+    font-size: 1em;
+    font-weight: 600;
+    line-height: 1.38;
+    color: var(--text-strong);
+  }
+  .is-module #content-root p {
+    margin: 0 0 10px;
+    color: var(--text);
+  }
+  .is-module #content-root ul,
+  .is-module #content-root ol {
+    margin: 6px 0 10px 18px;
+  }
+  .is-module #content-root li {
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .is-module blockquote {
+    margin: 10px 0;
+    padding: 4px 0 4px 12px;
+    background: transparent;
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0;
+    color: var(--text);
+    font-size: 0.95em;
+  }
+  .is-module code {
+    background: var(--surface-3);
+    color: var(--text-strong);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.85em;
+  }
+  .is-module .footer {
+    margin-top: 32px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: #64748B;
+  }
+
+  /* Module Header — max 2 quiet text markers, no badge soup */
+  .mod-header {
+    padding: 2px 0 4px;
+  }
+  .mod-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 0.78em;
+    color: var(--text-muted);
+    line-height: 1.3;
+  }
+  .mod-code {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--text-muted);
+  }
+  .mod-meta-sep {
+    color: var(--border-strong);
+  }
+  .mod-sub {
+    margin-top: 4px;
+    font-size: 0.86em;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  /* Main Sections — strong top dividers & clear reading flow */
+  .mod-section {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border-strong);
+  }
+  .mod-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .mod-section-head .mod-sec-title {
+    margin: 0;
+  }
+  .mod-kicker {
+    display: block;
+    font-size: 0.76em;
+    font-weight: 500;
+    color: var(--accent-soft);
+    margin-bottom: 4px;
+    letter-spacing: 0.01em;
+  }
+  .mod-count {
+    font-size: 0.78em;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .mod-intro {
+    margin: 0 0 14px;
+    padding-left: 12px;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.94em;
+  }
+  .mod-intro p { margin-bottom: 6px; }
+  .mod-intro p:last-child { margin-bottom: 0; }
+
+  /* Visuals & Diagrams — keep SVG clean without stacked frames */
+  .is-module .svg-wrap {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    margin: 12px 0;
+    overflow: hidden;
+    text-align: center;
+  }
+  .is-module .svg-wrap svg {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* Flattened Rule List (Konsep Inti) — hairlines & border-left, zero nested cards */
+  .is-module .rule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 6px;
+  }
+  .is-module .rule-card {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    padding: 15px 0;
+  }
+  .is-module .rule-card:first-child {
+    border-top: none;
+    padding-top: 6px;
+  }
+  .is-module .rule-card:last-child {
+    padding-bottom: 2px;
+  }
+  .is-module .rule-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .is-module .rule-title {
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: 0.98em;
+    line-height: 1.38;
+  }
+  .is-module .cell-simbol {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78em;
+    color: var(--text-muted);
+    background: transparent;
+    border: none;
+    padding: 0;
+    border-radius: 0;
+    font-weight: 500;
+  }
+  .is-module .rule-example {
+    font-size: 0.91em;
+    color: var(--text);
+    background: transparent;
+    border: none;
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0;
+    padding: 2px 0 2px 11px;
+    margin: 0 0 10px;
+  }
+  .is-module .rule-pair {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .is-module .rule-ok,
+  .is-module .rule-err {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 1px 0 1px 11px;
+    font-size: 0.89em;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .is-module .rule-ok {
+    border-left: 2px solid rgba(34, 197, 94, 0.55);
+  }
+  .is-module .rule-err {
+    border-left: 2px solid rgba(239, 68, 68, 0.48);
+  }
+  .is-module .rule-tag {
+    display: inline;
+    font-size: 0.88em;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    margin-right: 5px;
+    margin-bottom: 0;
+  }
+  .is-module .rule-ok .rule-tag { color: var(--ok-text); }
+  .is-module .rule-err .rule-tag { color: var(--err-text); }
+  .is-module .rule-err .rule-tag::after,
+  .is-module .rule-ok .rule-tag::after {
+    content: ":";
+  }
+
+  /* Laci Referensi — single quiet outer surface, flat hairline groups & items */
+  .is-module details.drawer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin: 0;
+    overflow: hidden;
+  }
+  .is-module details.drawer-card > summary {
+    padding: 13px 14px;
+    font-weight: 600;
+    font-size: 0.94em;
+    color: var(--text-strong);
+    line-height: 1.38;
+  }
+  .is-module details.drawer-card > summary::after {
+    color: var(--text-muted);
+    font-size: 0.9em;
+  }
+  .is-module .drawer-body {
+    padding: 0 14px 12px;
+    border-top: 1px solid var(--border);
+  }
+  .drawer-meta {
+    margin: 10px 0 4px;
+    font-size: 0.81em;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .drawer-legend {
+    margin: 4px 0 10px;
+    font-size: 0.76em;
+    color: #64748B;
+    line-height: 1.4;
+  }
+  .is-module details.drawer-group {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    margin-top: 0;
+    overflow: visible;
+  }
+  .is-module details.drawer-group > summary {
+    padding: 11px 0;
+    font-weight: 600;
+    font-size: 0.89em;
+    color: var(--text-strong);
+  }
+  .is-module details.drawer-group > summary::after {
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .is-module .drawer-group-body {
+    padding: 0 0 12px;
+    border-top: none;
+  }
+  .drawer-group-desc {
+    margin: 0 0 6px;
+    font-size: 0.82em;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .is-module .drawer-item {
+    background: transparent;
+    border: none;
+    border-top: 1px solid rgba(30, 41, 59, 0.75);
+    border-radius: 0;
+    padding: 10px 0;
+    margin-top: 0;
+    font-size: 0.87em;
+    line-height: 1.5;
+  }
+  .is-module .drawer-item:first-of-type {
+    border-top: none;
+    padding-top: 4px;
+  }
+  .is-module .drawer-item:last-of-type {
+    padding-bottom: 2px;
+  }
+  .is-module .drawer-item-title {
+    font-weight: 600;
+    color: var(--text-strong);
+    margin-bottom: 3px;
+  }
+  .is-module .drawer-field {
+    margin-top: 4px;
+    color: var(--text);
+  }
+  .is-module .drawer-field-ex {
+    padding-left: 9px;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.96em;
+  }
+  .is-module .drawer-field-trap {
+    padding-left: 9px;
+    border-left: 2px solid rgba(252, 211, 77, 0.42);
+    color: var(--text-muted);
+    font-size: 0.94em;
+  }
+  .is-module .drawer-field-label {
+    display: inline;
+    font-size: 0.9em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-right: 4px;
+  }
+  .is-module .drawer-field-trap .drawer-field-label {
+    color: var(--warn-text);
+  }
+  .is-module .drawer-item .svg-wrap {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 8px 0 2px;
+    padding: 6px;
+  }
+
+  /* Trap list (Yang Sering Bikin Terkecoh) */
+  .trap-list {
+    margin: 4px 0 0;
+    padding: 0 0 0 12px;
+    list-style: none;
+    border-left: 2px solid rgba(252, 211, 77, 0.42);
+  }
+  .trap-list li {
+    margin-bottom: 8px;
+    font-size: 0.93em;
+    line-height: 1.54;
+    color: var(--text);
+  }
+  .trap-list li:last-child { margin-bottom: 0; }
+
+  /* Wacana Drawer & Box */
+  .is-module details.passage-drawer {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 8px 0 12px;
+  }
+  .is-module details.passage-drawer > summary {
+    padding: 9px 12px;
+    font-size: 0.85em;
+    font-weight: 500;
+    color: var(--text-strong);
+  }
+  .is-module details.passage-drawer > summary::after {
+    font-size: 0.85em;
+    color: var(--text-muted);
+  }
+  .is-module .passage-box {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 12px;
+    max-height: 300px;
+    font-size: 0.91em;
+    line-height: 1.65;
+  }
+  .passage-standalone {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    max-height: 320px;
+    overflow-y: auto;
+    font-size: 0.91em;
+    line-height: 1.65;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Variasi Navigation — quiet single progressive strip */
+  .is-module .var-nav { margin: 2px 0 14px; }
+  .is-module .var-pills { gap: 6px; }
+  .is-module .var-pill {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    border-radius: 8px;
+    padding: 5px 11px;
+    font-size: 0.8em;
+    font-weight: 500;
+    min-width: 38px;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  }
+  .is-module .var-pill:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .is-module .var-pill.active {
+    background: var(--surface-3);
+    border-color: var(--accent);
+    color: var(--accent-soft);
+    font-weight: 600;
+  }
+
+  /* Tebak Cepat — single calm surface directly on bg */
+  .is-module .tc-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0 8px;
+  }
+  .is-module .tc-tag {
+    display: block;
+    font-size: 0.76em;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    color: var(--accent-soft);
+    margin-bottom: 5px;
+  }
+  .is-module .tc-question {
+    font-weight: 500;
+    color: var(--text-strong);
+    font-size: 0.94em;
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  .is-module .tc-explain {
+    background: transparent;
+    border-left: 2px solid rgba(34, 197, 94, 0.6);
+    border-radius: 0;
+    padding: 2px 0 2px 11px;
+    margin: 0 0 12px;
+    font-size: 0.91em;
+    color: var(--text);
+  }
+  .is-module .opsi-item {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 11px;
+    margin-bottom: 7px;
+    font-size: 0.92em;
+    line-height: 1.48;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .is-module .tc-box .opsi-item {
+    background: var(--bg);
+  }
+  .is-module button.opsi-item:not(.benar):not(.salah):hover {
+    border-color: var(--border-strong);
+    background: var(--surface-2);
+  }
+  .is-module .opsi-item.benar,
+  .is-module .tc-box .opsi-item.benar {
+    border-color: rgba(34, 197, 94, 0.65);
+    background: rgba(20, 83, 45, 0.24);
+    color: var(--text-strong);
+  }
+  .is-module .opsi-item.salah,
+  .is-module .tc-box .opsi-item.salah {
+    border-color: rgba(239, 68, 68, 0.55);
+    background: rgba(127, 29, 29, 0.22);
+    color: #FEE2E2;
+  }
+  .is-module .opsi-label {
+    font-weight: 600;
+    color: var(--text-muted);
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.9em;
+    min-width: 22px;
+  }
+  .is-module .opsi-item.benar .opsi-label { color: var(--ok-text); }
+  .is-module .opsi-item.salah .opsi-label { color: var(--err-text); }
+
+  /* Diff Cards (Salah -> Benar) — flattened hairlines */
+  .is-module .diff-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 10px 0;
+  }
+  .is-module .diff-card {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    padding: 12px 0;
+    font-size: 0.9em;
+  }
+  .is-module .diff-card:first-child { border-top: none; padding-top: 4px; }
+  .is-module .diff-label {
+    font-size: 0.8em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .is-module .diff-bad,
+  .is-module .diff-good {
+    background: transparent;
+    border-radius: 0;
+    padding: 2px 0 2px 10px;
+    margin-bottom: 6px;
+    font-size: 0.95em;
+  }
+  .is-module .diff-bad {
+    border-left: 2px solid rgba(239, 68, 68, 0.55);
+    color: #FECACA;
+  }
+  .is-module .diff-good {
+    border-left: 2px solid rgba(34, 197, 94, 0.6);
+    color: #DCFCE7;
+  }
+  .is-module .diff-note {
+    margin-top: 4px;
+    font-size: 0.86em;
+    color: var(--text-muted);
+  }
+
+  /* X-Ray Bukti — quiet left-accent note, no bordered pill */
+  .is-module .xray-box {
+    background: transparent;
+    border: none;
+    border-left: 2px solid rgba(56, 189, 248, 0.6);
+    border-radius: 0;
+    padding: 2px 0 2px 12px;
+    margin: 10px 0 12px;
+    font-size: 0.9em;
+  }
+  .is-module .xray-tag {
+    display: block;
+    font-size: 0.82em;
+    font-weight: 600;
+    color: var(--accent-soft);
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin-bottom: 4px;
+  }
+  .is-module .xray-quote {
+    color: var(--text-strong);
+    font-style: italic;
+    margin-bottom: 4px;
+  }
+  .is-module .xray-para {
+    color: var(--ok-text);
+    font-size: 0.94em;
+  }
+
+  /* Kunci Pembeda callout inside reveal box */
+  .kunci-note {
+    margin-top: 12px;
+    padding: 2px 0 2px 11px;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.91em;
+  }
+  .kunci-note p:last-child { margin-bottom: 0; }
+
+  /* Uji Pemahaman — separated by clean horizontal dividers */
+  .soal-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .soal-item {
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+  }
+  .soal-item:first-child {
+    border-top: none;
+    padding-top: 6px;
+  }
+  .soal-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .soal-head h3 {
+    margin: 0 !important;
+    font-size: 0.98em;
+    font-weight: 600;
+    color: var(--text-strong);
+  }
+  .soal-meta-text {
+    font-size: 0.78em;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  /* Format soal — flattened P vs Q, KD, BS, Isian Singkat */
+  .is-module .pq-grid {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    gap: 0;
+    margin: 10px 0 12px;
+    overflow: hidden;
+  }
+  .is-module .pq-col {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 10px 12px;
+  }
+  .is-module .pq-col + .pq-col {
+    border-left: 1px solid var(--border);
+  }
+  .is-module .pq-head {
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 0.8em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+  .is-module .kd-stmt {
+    background: transparent;
+    border: none;
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0;
+    padding: 2px 0 2px 11px;
+    margin: 8px 0;
+    font-size: 0.93em;
+  }
+  .is-module .bs-list {
+    gap: 0;
+    margin: 10px 0 12px;
+    border-top: 1px solid var(--border);
+  }
+  .is-module .bs-card {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    padding: 10px 0;
+    font-size: 0.91em;
+  }
+  .is-module .bs-no {
+    font-size: 0.78em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+  }
+  .is-module .bs-ans {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(30, 41, 59, 0.7);
+    font-size: 0.88em;
+    color: var(--text-muted);
+  }
+  .is-module .bs-pill-true,
+  .is-module .bs-pill-false {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin-right: 6px;
+    font-size: 0.94em;
+    font-weight: 600;
+  }
+  .is-module .bs-pill-true { color: var(--ok-text); }
+  .is-module .bs-pill-false { color: var(--err-text); }
+  .is-module .short-answer-box {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 10px 0 6px;
+  }
+  .is-module .short-answer-label {
+    font-size: 0.78em;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: none;
+    letter-spacing: 0;
+    margin-bottom: 6px;
+  }
+  .is-module .short-answer-input {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    padding: 10px 12px;
+  }
+
+  /* Buttons & Reveal */
+  .is-module .btn-toggle {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--accent-soft);
+    font-size: 0.87em;
+    font-weight: 500;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .is-module .btn-toggle:hover {
+    border-color: var(--accent);
+    background: var(--surface-3);
+  }
+  .is-module .reveal-box {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .is-module .step-block {
+    border-left: 2px solid var(--border-strong);
+    padding-left: 12px;
+    margin: 8px 0;
+  }
+  .is-module .table-wrap {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .is-module th {
+    background: var(--surface-3);
+    font-weight: 600;
+  }
+  @media (max-width: 390px) {
+    body { padding: 8px 10px 44px; }
+    .is-module { padding: 0 2px; }
   }
 </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
@@ -813,22 +1725,22 @@
 
 </head>
 <body>
-  <main class="container">
+  <main class="container is-module">
     <div class="topbar">
       <a href="index.html">&larr; Daftar</a>
       <div class="font-ctrl" aria-label="Ukuran teks"><button type="button" id="font-dec" aria-label="Perkecil teks">A-</button><button type="button" id="font-reset" aria-label="Reset ukuran teks">A</button><button type="button" id="font-inc" aria-label="Perbesar teks">A+</button></div>
     </div>
     <div id="content-root">
-      <div class="card"><div class="meta-row"><span class="badge">Subtes 5: Literasi dalam Bahasa Indonesia (LBI)</span><span class="badge">PENGAYAAN</span><span class="badge-freq">&#128293; Sangat Tinggi</span></div><h1>Unsur Intrinsik, Konflik, dan Pesan Teks Sastra</h1><div class="cell-sub">Bab 3: Literasi Teks Sastra dan Literasi Ilmu Pengetahuan</div></div>
-<div class="card"><h2>Pemantik Cepat</h2><p>Dalam kutipan cerpen, pengarang jarang menulis pesan moral secara terang-terangan. Jika soal menanyakan amanat kutipan sastra, strategi mana yang paling tepat?</p><div style="margin-top:8px;"><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item" ><div class="opsi-text">Memilih nasihat moral umum yang terdengar paling bijak</div></div><div class="opsi-item benar" ><div class="opsi-text">Menyimpulkan akibat dari konflik batin dan tindakan tokoh</div></div><p>UTBK menguji penalaran berdasarkan bukti di dalam teks, bukan hafalan pepatah. Opsi yang terdengar bijak tetapi tidak nyambung dengan dilema tokoh adalah jebakan klasik.</p></div></div></div>
-<div class="card"><h2>Ringkasan Konsep</h2><ul><li><strong>Tema &amp; Konflik:</strong> Tema lahir dari benturan konflik batin (perang dalam hati tokoh) dan konflik sosial (tekanan lingkungan atau aturan masyarakat).</li><li><strong>Amanat Tersirat:</strong> Pesan cerita yang kamu simpulkan dari sebab-akibat pilihan tindakan tokoh.</li><li><strong>Sudut Pandang &amp; Suasana:</strong> Kata ganti (<em>aku</em>/<em>dia</em>) menunjukkan posisi pencerita, sedangkan latar alam dan gerak tubuh membangun suasana hati cerita.</li><li><strong>Makna Kias &amp; Nilai:</strong> Simbol atau ungkapan ditafsirkan lewat konteks kalimatnya; nilai moral dan budaya dilihat dari alasan di balik sikap tokoh.</li></ul></div>
-<details class="drawer-card"><summary>Panduan Petunjuk Unsur Intrinsik, Konflik, dan Pesan Sastra</summary><div class="drawer-body"><div class="cell-sub" style="margin-top:8px;">3 kelompok &middot; 11 entri — buka bila perlu. Cara cepat membaca petunjuk teks sastra untuk menemukan konflik, makna kias, nilai, dan sudut pandang.</div><details class="drawer-group"><summary>Petunjuk Tema, Jenis Konflik, dan Amanat Tersirat</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Cara memetakan sumber pertentangan tokoh untuk merumuskan inti cerita dan pesan tersiratnya.</div><div class="drawer-item"><div class="drawer-item-title">Konflik Batin (Internal)</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Petunjuk Teks</span>Pergulatan dua keinginan yang saling bertentangan di dalam pikiran atau hati satu tokoh utama.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Tanda</span><strong>Dada Raka berdegup kencang</strong>; ia ingin <strong>jujur mengakui kesalahannya</strong>, tetapi <strong>takut mengecewakan ibunya</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Bukan pertengkaran antartokoh; pengecoh sering menyebut perdebatan dengan orang lain padahal perangnya terjadi di batin tokoh.</div></div><div class="drawer-item"><div class="drawer-item-title">Konflik Sosial (Eksternal)</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Petunjuk Teks</span>Pertentangan tokoh melawan norma adat, tekanan keluarga, aturan masyarakat, atau tokoh lain.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Tanda</span><strong>Tetua adat menolak lamaran Bima</strong> semata-mata karena <strong>perbedaan status keluarga</strong> yang dipegang turun-temurun.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Bedakan dari benturan fisik biasa; konflik sosial selalu melibatkan perbedaan nilai, status, atau aturan bersama.</div></div><div class="drawer-item"><div class="drawer-item-title">Rumusan Tema Sentral</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Petunjuk Teks</span>Inti persoalan utama yang mengikat seluruh rangkaian konflik dari awal hingga akhir kutipan.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Tanda</span>Kisah perjuangan guru honorer di pedalaman merujuk pada tema <strong>pengabdian di tengah keterbatasan</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Jangan tertukar dengan judul atau satu kejadian kecil; tema harus merangkum keseluruhan konflik cerita.</div></div><div class="drawer-item"><div class="drawer-item-title">Amanat Tersirat (Sebab-Akibat)</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Petunjuk Teks</span>Pesan moral yang disimpulkan dari akibat langsung atas pilihan atau tindakan tokoh.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Tanda</span><strong>Keserakahan Juragan Karta</strong> menimbun beras berujung pada <strong>kebangkrutan dan pengucilan warga</strong> di akhir cerita.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Hindari opsi nasihat klise yang tidak terbukti oleh akibat peristiwa di dalam bacaan.</div></div></div></details><details class="drawer-group"><summary>Petunjuk Makna Kias, Simbol, dan Nilai Kehidupan</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Teknik menafsirkan bahasa kiasan sastra serta menilai sikap tokoh secara objektif.</div><div class="drawer-item"><div class="drawer-item-title">Ungkapan Idiomatis &amp; Konotasi</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Petunjuk Teks</span>Gabungan kata yang membentuk makna baru di luar arti kamus kata penyusunnya.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Tanda</span>Setelah proyeknya gagal total, pejabat itu memilih <strong>cuci tangan</strong> dari tanggung jawab anggaran.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Pengecoh UTBK sering memakai arti harfiah; ganti ungkapan dengan makna konteksnya untuk menguji logika kalimat.</div></div><div class="drawer-item"><div class="drawer-item-title">Simbolisme Benda &amp; Alam</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Petunjuk Teks</span>Benda atau keadaan alam yang dipakai untuk mewakili perasaan atau gagasan tertentu.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Tanda</span><strong>Lampu teplok yang meredup di ambang fajar</strong> menandai <strong>habisnya sisa harapan</strong> sang ibu menunggu anaknya.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Jangan menafsirkan simbol secara lepas; pastikan maknanya selaras dengan emosi tokoh pada kalimat di sekitarnya.</div></div><div class="drawer-item"><div class="drawer-item-title">Evaluasi Nilai Moral</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Petunjuk Teks</span>Penilaian baik-buruk perilaku pribadi tokoh terkait kejujuran, empati, dan tanggung jawab.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Tanda</span>Meski dompet itu tebal, <strong>Sari tetap mengembalikannya utuh</strong> kepada pemiliknya di pos keamanan.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Nilai moral berfokus pada sikap pribadi tokoh, berbeda dengan nilai sosial yang menyangkut hubungan antarkelompok.</div></div><div class="drawer-item"><div class="drawer-item-title">Evaluasi Nilai Sosial &amp; Budaya</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Petunjuk Teks</span>Cerminan kepedulian antarwarga (sosial) atau tradisi dan adat turun-temurun masyarakat (budaya).</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Tanda</span><strong>Seluruh warga bergotong royong mendirikan rumah</strong> Pak Tono (sosial) setelah <strong>ritual selamatan adat</strong> digelar (budaya).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Pengecoh kerap menukar label sosial dan budaya; cek apakah fokusnya bantuan antarwarga atau tradisi warisan.</div></div></div></details><details class="drawer-group"><summary>Petunjuk Sudut Pandang (POV) dan Suasana Cerita</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Cara mengenali posisi pencerita dan suasana hati cerita lewat kata ganti serta gambaran latar.</div><div class="drawer-item"><div class="drawer-item-title">Orang Pertama Pelaku Utama</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Petunjuk Teks</span>Pencerita memakai kata ganti <em>aku</em> atau <em>saya</em> dan menjadi pusat seluruh peristiwa cerita.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Tanda</span><strong>Aku</strong> mengepalkan tangan, menahan amarah saat <strong>namaku</strong> dicoret dari daftar penerima beasiswa.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Jika tokoh <em>aku</em> hanya mengamati nasib orang lain tanpa menjadi pusat konflik, itu orang pertama pelaku sampingan.</div></div><div class="drawer-item"><div class="drawer-item-title">Orang Ketiga (Serbatahu vs Terbatas)</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Petunjuk Teks</span>Pencerita menyebut nama tokoh atau kata <em>ia</em>; disebut <strong>serbatahu</strong> jika tahu pikiran semua tokoh, dan <strong>terbatas</strong> jika hanya tahu pikiran satu tokoh.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Tanda</span><strong>Nadia</strong> tersenyum ramah, padahal <strong>dalam hatinya tersimpan dendam</strong> yang telah lama ia pendam.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Cek apakah pencerita bisa membaca isi pikiran tokoh lain juga; jika hanya satu tokoh saja, pilih orang ketiga terbatas (terarah).</div></div><div class="drawer-item"><div class="drawer-item-title">Latar Suasana Cerita</div><div class="drawer-field"><span class="drawer-field-label">Kategori / Petunjuk Teks</span>Nuansa perasaan (mencekam, getir, sunyi) yang dibangun lewat pilihan kata indrawi dan gerak tubuh tokoh.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Potongan / Tanda</span><strong>Detak jam dinding terdengar nyaring</strong> di ruang tunggu yang <strong>dingin dan membisu</strong> itu.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Cara Bedakan / Jebakan</span>Jangan tertukar dengan latar tempat atau waktu; suasana merujuk pada nuansa emosi yang terasa dalam adegan.</div></div></div></details></div></details>
-<div class="card"><h2>Yang Sering Bikin Terkecoh</h2><ul><li>Menganggap narator orang ketiga yang hanya tahu isi pikiran satu tokoh sebagai &#x27;serbatahu&#x27;, padahal sudut pandangnya terbatas pada satu tokoh saja.</li><li>Mengartikan ungkapan kiasan secara harfiah atau memilih amanat klise yang tidak berkaitan langsung dengan dilema tokoh.</li></ul></div>
-<div class="card"><h2>Wacana Utama</h2><div class="passage-hint">Geser di dalam kotak untuk membaca. Di Variasi &amp; Soal juga tersedia tombol buka wacana.</div><div class="passage-box"><p>Laras memandangi tungku pembakaran gerabah di halaman belakang yang kini dingin dan berdebu. Sejak pabrik plastik dari kota membuka agen distribusi di ujung desa, pesanan tempayan tanah liat milik mendiang ayahnya menyusut drastis. Pagi itu, Pak Karta, ketua koperasi desa, kembali datang membawa map cokelat berisi draf perjanjian jual beli lahan.</p><p>&quot;Pikirkan baik-baik, Ras. Uang ganti ruginya cukup untuk melunasi utang berobat ibumu dan membuka toko kelontong di jalan raya. Buat apa mempertahankan tungku tua yang hanya mengundang asap dan kemiskinan?&quot; ujar Pak Karta sambil mengetukkan ujung sepatunya ke lantai tanah.</p><p>Laras terdiam, jemarinya meremas ujung kebaya lusuh yang dikenakannya. Di satu sisi, tagihan rumah sakit ibunya terus menumpuk bagai air bah yang siap menenggelamkan mereka kapan saja. Namun, di sisi lain, tungku batu bata itu bukan sekadar tumpukan tanah; di sanalah ayahnya menanamkan harga diri keluarga dan napas tradisi leluhur selama empat dekade. Menjual tanah itu sama saja dengan memadamkan pelita terakhir yang diwariskan ayahnya. Sementara itu, sebagian tetangga mulai mencibirnya sebagai perempuan keras kepala yang menolak kemajuan zaman.</p><p>&quot;Beri saya waktu dua hari, Pak,&quot; ucap Laras pelan, suaranya bergetar menahan sesak di dada.</p><p>Pak Karta menghela napas panjang, lalu melangkah pergi tanpa menoleh. Sepeninggal tamu itu, angin kemarau berembus kencang, menerbangkan abu dingin dari mulut tungku hingga menempel di pelupuk mata Laras. Ia menatap langit kelabu yang menggantung rendah di atas atap rumbia. Di balik dinding kamar, batuk kering ibunya kembali terdengar, memecah kesunyian siang yang terasa kian menghimpit. Laras tahu, keputusan yang harus ia ambil dalam dua hari ke depan tidak hanya menentukan nasib perut mereka, tetapi juga martabat yang selama ini dijaga keluarganya.</p></div></div>
-<div class="card"><h2>Variasi Soal</h2><div class="legacy-note">Draf pra-revisi: tab variasi diratakan ke 1 deret progresif.</div><div class="var-nav"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button></div></div><div class="var-panel active" id="var-1"><h3>V1. Menentukan Tema Sentral, Konflik Batin/Sosial Tokoh, dan Amanat Tersirat dari Kutipan Prosa</h3><details class="passage-drawer"><summary>&#128214; Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam kotak untuk membaca teks lengkap.</div><p>Laras memandangi tungku pembakaran gerabah di halaman belakang yang kini dingin dan berdebu. Sejak pabrik plastik dari kota membuka agen distribusi di ujung desa, pesanan tempayan tanah liat milik mendiang ayahnya menyusut drastis. Pagi itu, Pak Karta, ketua koperasi desa, kembali datang membawa map cokelat berisi draf perjanjian jual beli lahan.</p><p>&quot;Pikirkan baik-baik, Ras. Uang ganti ruginya cukup untuk melunasi utang berobat ibumu dan membuka toko kelontong di jalan raya. Buat apa mempertahankan tungku tua yang hanya mengundang asap dan kemiskinan?&quot; ujar Pak Karta sambil mengetukkan ujung sepatunya ke lantai tanah.</p><p>Laras terdiam, jemarinya meremas ujung kebaya lusuh yang dikenakannya. Di satu sisi, tagihan rumah sakit ibunya terus menumpuk bagai air bah yang siap menenggelamkan mereka kapan saja. Namun, di sisi lain, tungku batu bata itu bukan sekadar tumpukan tanah; di sanalah ayahnya menanamkan harga diri keluarga dan napas tradisi leluhur selama empat dekade. Menjual tanah itu sama saja dengan memadamkan pelita terakhir yang diwariskan ayahnya. Sementara itu, sebagian tetangga mulai mencibirnya sebagai perempuan keras kepala yang menolak kemajuan zaman.</p><p>&quot;Beri saya waktu dua hari, Pak,&quot; ucap Laras pelan, suaranya bergetar menahan sesak di dada.</p><p>Pak Karta menghela napas panjang, lalu melangkah pergi tanpa menoleh. Sepeninggal tamu itu, angin kemarau berembus kencang, menerbangkan abu dingin dari mulut tungku hingga menempel di pelupuk mata Laras. Ia menatap langit kelabu yang menggantung rendah di atas atap rumbia. Di balik dinding kamar, batuk kering ibunya kembali terdengar, memecah kesunyian siang yang terasa kian menghimpit. Laras tahu, keputusan yang harus ia ambil dalam dua hari ke depan tidak hanya menentukan nasib perut mereka, tetapi juga martabat yang selama ini dijaga keluarganya.</p></div></details><p>Rujuk paragraf 1–3 stimulus utama: dilema Laras mempertahankan tungku gerabah warisan ayah di tengah desakan biaya berobat ibu, tawaran Pak Karta, dan cibiran tetangga.</p><button type="button" class="btn-toggle" data-reveal="rev-var-1"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><p><strong>1. Cara Cepat Membaca Petunjuk Teks:</strong></p><p>Cari kata penghubung pertentangan (<em>di satu sisi</em>, <em>namun</em>) yang mempertemukan dua kepentingan. Pada paragraf ketiga, benturan antara tagihan rumah sakit ibu dan harga diri tradisi ayah menunjukkan <strong>konflik batin</strong>. Sementara itu, cibiran tetangga dan bujukan Pak Karta menunjukkan <strong>konflik sosial</strong>.</p><p><strong>2. Merumuskan Opsi Benar:</strong></p><p>Gabungkan kedua sisi dilema menjadi satu gagasan utama (tema): pergulatan mempertahankan warisan tradisi keluarga di tengah himpitan ekonomi modern. Dari sini, amanat tersiratnya jelas: keputusan besar yang menyangkut martabat dan tanggung jawab keluarga harus dipertimbangkan secara matang.</p><p><strong>3. Kenali Ciri Opsi Jebakan:</strong></p><ul><li><strong>Terlalu sempit:</strong> Hanya menyebut Laras ingin melunasi utang berobat ibu tanpa menyinggung warisan ayah.</li><li><strong>Terlalu ekstrem:</strong> Menyatakan modernisasi pasti menghancurkan kehidupan warga desa.</li><li><strong>Mengarang isi cerita:</strong> Menyimpulkan Laras akhirnya menjual lahan atau Pak Karta memaksa secara kasar.</li></ul><div class="card-soft"><p>Tema dan amanat yang sah harus merangkum kedua sisi konflik dalam teks, bukan memihak satu potongan peristiwa saja.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Mengidentifikasi Sudut Pandang Penceritaan (Point of View) dan Latar Suasana Psikologis</h3><details class="passage-drawer"><summary>&#128214; Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam kotak untuk membaca teks lengkap.</div><p>Laras memandangi tungku pembakaran gerabah di halaman belakang yang kini dingin dan berdebu. Sejak pabrik plastik dari kota membuka agen distribusi di ujung desa, pesanan tempayan tanah liat milik mendiang ayahnya menyusut drastis. Pagi itu, Pak Karta, ketua koperasi desa, kembali datang membawa map cokelat berisi draf perjanjian jual beli lahan.</p><p>&quot;Pikirkan baik-baik, Ras. Uang ganti ruginya cukup untuk melunasi utang berobat ibumu dan membuka toko kelontong di jalan raya. Buat apa mempertahankan tungku tua yang hanya mengundang asap dan kemiskinan?&quot; ujar Pak Karta sambil mengetukkan ujung sepatunya ke lantai tanah.</p><p>Laras terdiam, jemarinya meremas ujung kebaya lusuh yang dikenakannya. Di satu sisi, tagihan rumah sakit ibunya terus menumpuk bagai air bah yang siap menenggelamkan mereka kapan saja. Namun, di sisi lain, tungku batu bata itu bukan sekadar tumpukan tanah; di sanalah ayahnya menanamkan harga diri keluarga dan napas tradisi leluhur selama empat dekade. Menjual tanah itu sama saja dengan memadamkan pelita terakhir yang diwariskan ayahnya. Sementara itu, sebagian tetangga mulai mencibirnya sebagai perempuan keras kepala yang menolak kemajuan zaman.</p><p>&quot;Beri saya waktu dua hari, Pak,&quot; ucap Laras pelan, suaranya bergetar menahan sesak di dada.</p><p>Pak Karta menghela napas panjang, lalu melangkah pergi tanpa menoleh. Sepeninggal tamu itu, angin kemarau berembus kencang, menerbangkan abu dingin dari mulut tungku hingga menempel di pelupuk mata Laras. Ia menatap langit kelabu yang menggantung rendah di atas atap rumbia. Di balik dinding kamar, batuk kering ibunya kembali terdengar, memecah kesunyian siang yang terasa kian menghimpit. Laras tahu, keputusan yang harus ia ambil dalam dua hari ke depan tidak hanya menentukan nasib perut mereka, tetapi juga martabat yang selama ini dijaga keluarganya.</p></div></details><p>Rujuk paragraf 3–5 stimulus utama: penggunaan nama tokoh &#x27;Laras&#x27;, kata ganti &#x27;ia&#x27;, akses batin Laras, serta deskripsi &#x27;angin kemarau&#x27;, &#x27;langit kelabu&#x27;, dan &#x27;kesunyian siang&#x27;.</p><button type="button" class="btn-toggle" data-reveal="rev-var-2"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><p><strong>1. Cara Cepat Membaca Petunjuk Teks:</strong></p><p>Perhatikan kata ganti utama dan batas pengetahuan pencerita. Pemakaian nama <em>Laras</em> dan kata <em>ia</em> tanpa kata <em>aku</em> menandakan orang ketiga. Pencerita hanya masuk ke isi hati Laras (<em>&quot;menahan sesak di dada&quot;</em>, <em>&quot;Laras tahu&quot;</em>), tetapi tidak pernah menembus pikiran Pak Karta. Untuk suasana, lihat gambaran alam dan gerak tubuh: <em>&quot;tungku dingin&quot;</em>, <em>&quot;langit kelabu&quot;</em>, serta <em>&quot;kesunyian siang yang kian menghimpit&quot;</em>.</p><p><strong>2. Merumuskan Opsi Benar:</strong></p><p>Gabungkan kedua temuan itu: kutipan memakai sudut pandang <strong>orang ketiga terbatas (terarah)</strong> dengan suasana cerita yang <strong>muram, tertekan, dan penuh kebimbangan</strong>.</p><p><strong>3. Kenali Ciri Opsi Jebakan:</strong></p><ul><li><strong>Salah jenis sudut pandang:</strong> Menyebut <em>orang ketiga serbatahu</em> (padahal isi pikiran Pak Karta tertutup) atau <em>orang pertama pelaku sampingan</em>.</li><li><strong>Emosi berlebihan:</strong> Mengartikan suasana sebagai <em>kemarahan yang meledak-ledak</em>.</li><li><strong>Terlalu sempit:</strong> Menganggap gambaran <em>langit kelabu</em> dan <em>kesunyian siang</em> hanya menjelaskan waktu siang hari.</li></ul><div class="card-soft"><p>Periksa apakah narator bisa membaca batin semua tokoh (serbatahu) atau hanya terpusat pada satu tokoh utama (terarah).</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Menafsirkan Makna Kias, Simbolik, atau Ungkapan Idiomatis dalam Dialog/Narasi Sastra</h3><details class="passage-drawer"><summary>&#128214; Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam kotak untuk membaca teks lengkap.</div><p>Laras memandangi tungku pembakaran gerabah di halaman belakang yang kini dingin dan berdebu. Sejak pabrik plastik dari kota membuka agen distribusi di ujung desa, pesanan tempayan tanah liat milik mendiang ayahnya menyusut drastis. Pagi itu, Pak Karta, ketua koperasi desa, kembali datang membawa map cokelat berisi draf perjanjian jual beli lahan.</p><p>&quot;Pikirkan baik-baik, Ras. Uang ganti ruginya cukup untuk melunasi utang berobat ibumu dan membuka toko kelontong di jalan raya. Buat apa mempertahankan tungku tua yang hanya mengundang asap dan kemiskinan?&quot; ujar Pak Karta sambil mengetukkan ujung sepatunya ke lantai tanah.</p><p>Laras terdiam, jemarinya meremas ujung kebaya lusuh yang dikenakannya. Di satu sisi, tagihan rumah sakit ibunya terus menumpuk bagai air bah yang siap menenggelamkan mereka kapan saja. Namun, di sisi lain, tungku batu bata itu bukan sekadar tumpukan tanah; di sanalah ayahnya menanamkan harga diri keluarga dan napas tradisi leluhur selama empat dekade. Menjual tanah itu sama saja dengan memadamkan pelita terakhir yang diwariskan ayahnya. Sementara itu, sebagian tetangga mulai mencibirnya sebagai perempuan keras kepala yang menolak kemajuan zaman.</p><p>&quot;Beri saya waktu dua hari, Pak,&quot; ucap Laras pelan, suaranya bergetar menahan sesak di dada.</p><p>Pak Karta menghela napas panjang, lalu melangkah pergi tanpa menoleh. Sepeninggal tamu itu, angin kemarau berembus kencang, menerbangkan abu dingin dari mulut tungku hingga menempel di pelupuk mata Laras. Ia menatap langit kelabu yang menggantung rendah di atas atap rumbia. Di balik dinding kamar, batuk kering ibunya kembali terdengar, memecah kesunyian siang yang terasa kian menghimpit. Laras tahu, keputusan yang harus ia ambil dalam dua hari ke depan tidak hanya menentukan nasib perut mereka, tetapi juga martabat yang selama ini dijaga keluarganya.</p></div></details><p>Rujuk paragraf 3 &amp; 5 stimulus utama: ungkapan &#x27;bagai air bah yang siap menenggelamkan&#x27;, &#x27;memadamkan pelita terakhir yang diwariskan ayahnya&#x27;, dan simbol &#x27;tungku dingin dan berdebu&#x27;.</p><button type="button" class="btn-toggle" data-reveal="rev-var-3"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><p><strong>1. Cara Cepat Membaca Petunjuk Teks:</strong></p><p>Temukan frasa bermakna kias, lalu cocokkan dengan benda atau peristiwa nyata di kalimat sekitarnya. Ungkapan <em>&quot;memadamkan pelita terakhir yang diwariskan ayahnya&quot;</em> merujuk langsung pada tindakan menjual tungku gerabah. Sementara itu, frasa <em>&quot;bagai air bah yang siap menenggelamkan&quot;</em> menempel pada subjek <em>tagihan rumah sakit</em>.</p><p><strong>2. Merumuskan Opsi Benar:</strong></p><p>Terjemahkan kiasan ke makna konteksnya: <em>pelita terakhir</em> melambangkan keberlangsungan tradisi dan kehormatan keluarga, sedangkan <em>air bah</em> menggambarkan beban utang yang terus membesar dan mengancam hidup mereka.</p><p><strong>3. Kenali Ciri Opsi Jebakan:</strong></p><ul><li><strong>Arti harfiah:</strong> Mengartikan <em>pelita</em> sebagai lampu minyak penerang halaman atau <em>air bah</em> sebagai banjir bandang di desa.</li><li><strong>Lepas dari konteks:</strong> Menafsirkan <em>tungku dingin</em> sebagai bukti Laras malas bekerja.</li><li><strong>Terlalu ekstrem:</strong> Menyimpulkan keluarga Laras pasti bangkrut total tanpa jalan keluar.</li></ul><div class="card-soft"><p>Makna kias selalu terikat pada kalimat sebelum atau sesudahnya sebagai penjelas rujukan konkret.</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Mengevaluasi Nilai Moral, Sosial, dan Budaya yang Terefleksi pada Tindakan Tokoh</h3><details class="passage-drawer"><summary>&#128214; Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam kotak untuk membaca teks lengkap.</div><p>Laras memandangi tungku pembakaran gerabah di halaman belakang yang kini dingin dan berdebu. Sejak pabrik plastik dari kota membuka agen distribusi di ujung desa, pesanan tempayan tanah liat milik mendiang ayahnya menyusut drastis. Pagi itu, Pak Karta, ketua koperasi desa, kembali datang membawa map cokelat berisi draf perjanjian jual beli lahan.</p><p>&quot;Pikirkan baik-baik, Ras. Uang ganti ruginya cukup untuk melunasi utang berobat ibumu dan membuka toko kelontong di jalan raya. Buat apa mempertahankan tungku tua yang hanya mengundang asap dan kemiskinan?&quot; ujar Pak Karta sambil mengetukkan ujung sepatunya ke lantai tanah.</p><p>Laras terdiam, jemarinya meremas ujung kebaya lusuh yang dikenakannya. Di satu sisi, tagihan rumah sakit ibunya terus menumpuk bagai air bah yang siap menenggelamkan mereka kapan saja. Namun, di sisi lain, tungku batu bata itu bukan sekadar tumpukan tanah; di sanalah ayahnya menanamkan harga diri keluarga dan napas tradisi leluhur selama empat dekade. Menjual tanah itu sama saja dengan memadamkan pelita terakhir yang diwariskan ayahnya. Sementara itu, sebagian tetangga mulai mencibirnya sebagai perempuan keras kepala yang menolak kemajuan zaman.</p><p>&quot;Beri saya waktu dua hari, Pak,&quot; ucap Laras pelan, suaranya bergetar menahan sesak di dada.</p><p>Pak Karta menghela napas panjang, lalu melangkah pergi tanpa menoleh. Sepeninggal tamu itu, angin kemarau berembus kencang, menerbangkan abu dingin dari mulut tungku hingga menempel di pelupuk mata Laras. Ia menatap langit kelabu yang menggantung rendah di atas atap rumbia. Di balik dinding kamar, batuk kering ibunya kembali terdengar, memecah kesunyian siang yang terasa kian menghimpit. Laras tahu, keputusan yang harus ia ambil dalam dua hari ke depan tidak hanya menentukan nasib perut mereka, tetapi juga martabat yang selama ini dijaga keluarganya.</p></div></details><p>Rujuk seluruh kutipan stimulus utama: sikap bakti Laras terhadap ibunya, penghormatan pada warisan tradisi ayah, serta orientasi pragmatis Pak Karta dan warga sekitar.</p><button type="button" class="btn-toggle" data-reveal="rev-var-4"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><p><strong>1. Cara Cepat Membaca Petunjuk Teks:</strong></p><p>Lihat alasan di balik ucapan dan tindakan tiap tokoh. Laras memikirkan biaya berobat ibunya (<strong>nilai moral/bakti</strong>) sekaligus menjaga kerajinan warisan empat dekade (<strong>nilai budaya</strong>). Sebaliknya, Pak Karta dan sebagian tetangga lebih mengutamakan keuntungan praktis dan mencibir Laras (<strong>nilai sosial</strong>).</p><p><strong>2. Merumuskan Opsi Benar:</strong></p><p>Rumuskan nilai secara objektif: kutipan menggambarkan benturan antara pelestarian warisan budaya dan bakti keluarga melawan cara pandang praktis masyarakat modern.</p><p><strong>3. Kenali Ciri Opsi Jebakan:</strong></p><ul><li><strong>Menghakimi tokoh:</strong> Melabeli Pak Karta sebagai tokoh jahat yang serakah, padahal ia datang menawarkan jalan keluar ekonomi.</li><li><strong>Mengarang fakta luar:</strong> Menyatakan kerajinan gerabah sudah punah di seluruh Indonesia.</li><li><strong>Terlalu sempit:</strong> Menganggap cerita hanya mengajarkan kesabaran menghadapi tetangga yang julid.</li></ul><div class="card-soft"><p>Nilai sastra dinilai dari alasan di balik pilihan tokoh, bukan sekadar menghakimi tokoh sebagai baik atau jahat.</p></div></div></div></div>
-<h3>Uji Pemahaman (3 Soal)</h3><div class="card"><h3>Soal 1<span class="soal-meta-badge">PG 5 Opsi</span></h3><details class="passage-drawer"><summary>&#128214; Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam kotak untuk membaca teks lengkap.</div><p>Laras memandangi tungku pembakaran gerabah di halaman belakang yang kini dingin dan berdebu. Sejak pabrik plastik dari kota membuka agen distribusi di ujung desa, pesanan tempayan tanah liat milik mendiang ayahnya menyusut drastis. Pagi itu, Pak Karta, ketua koperasi desa, kembali datang membawa map cokelat berisi draf perjanjian jual beli lahan.</p><p>&quot;Pikirkan baik-baik, Ras. Uang ganti ruginya cukup untuk melunasi utang berobat ibumu dan membuka toko kelontong di jalan raya. Buat apa mempertahankan tungku tua yang hanya mengundang asap dan kemiskinan?&quot; ujar Pak Karta sambil mengetukkan ujung sepatunya ke lantai tanah.</p><p>Laras terdiam, jemarinya meremas ujung kebaya lusuh yang dikenakannya. Di satu sisi, tagihan rumah sakit ibunya terus menumpuk bagai air bah yang siap menenggelamkan mereka kapan saja. Namun, di sisi lain, tungku batu bata itu bukan sekadar tumpukan tanah; di sanalah ayahnya menanamkan harga diri keluarga dan napas tradisi leluhur selama empat dekade. Menjual tanah itu sama saja dengan memadamkan pelita terakhir yang diwariskan ayahnya. Sementara itu, sebagian tetangga mulai mencibirnya sebagai perempuan keras kepala yang menolak kemajuan zaman.</p><p>&quot;Beri saya waktu dua hari, Pak,&quot; ucap Laras pelan, suaranya bergetar menahan sesak di dada.</p><p>Pak Karta menghela napas panjang, lalu melangkah pergi tanpa menoleh. Sepeninggal tamu itu, angin kemarau berembus kencang, menerbangkan abu dingin dari mulut tungku hingga menempel di pelupuk mata Laras. Ia menatap langit kelabu yang menggantung rendah di atas atap rumbia. Di balik dinding kamar, batuk kering ibunya kembali terdengar, memecah kesunyian siang yang terasa kian menghimpit. Laras tahu, keputusan yang harus ia ambil dalam dua hari ke depan tidak hanya menentukan nasib perut mereka, tetapi juga martabat yang selama ini dijaga keluarganya.</p></div></details><p>Berdasarkan kutipan cerpen tersebut, makna simbolik ungkapan <em>&quot;memadamkan pelita terakhir yang diwariskan ayahnya&quot;</em> dalam kaitannya dengan konflik utama tokoh Laras adalah ....</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">menghentikan seluruh aktivitas ekonomi keluarga karena ketidakmampuan bersaing dengan pabrik modern</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">menghilangkan simbol kehormatan dan kesinambungan tradisi keluarga demi menyelamatkan kondisi finansial</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">menolak bantuan koperasi desa yang berupaya meningkatkan kesejahteraan warga melalui usaha baru</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">mengakhiri penderitaan fisik ibunya dengan menjual seluruh aset peninggalan orang tua</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">menyerah pada tekanan sosial warga desa yang menganggap usaha gerabah sebagai sumber kemiskinan</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: B</strong></p><p>Cek rujukan langsung frasa <em>&quot;pelita terakhir&quot;</em> pada paragraf ketiga. Di kalimat sebelumnya, tungku batu bata dijelaskan sebagai tempat ayah Laras menanamkan harga diri keluarga dan napas tradisi selama empat dekade.</p><p>Artinya, menjual lahan tungku sama saja dengan <strong>menghilangkan simbol kehormatan dan kesinambungan tradisi keluarga demi menyelamatkan kondisi finansial (B)</strong>.</p><ul><li><strong>Opsi A salah:</strong> Terlalu ekstrem karena menyebut <em>seluruh</em> aktivitas ekonomi berhenti.</li><li><strong>Opsi C dan E salah:</strong> Menyempitkan konflik hanya pada reaksi terhadap Pak Karta atau tetangga.</li><li><strong>Opsi D salah:</strong> Menjual lahan tidak otomatis mengakhiri penderitaan fisik ibunya.</li></ul></div></div><div class="card"><h3>Soal 2<span class="soal-meta-badge">Benar / Salah</span></h3><details class="passage-drawer"><summary>&#128214; Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam kotak untuk membaca teks lengkap.</div><p>Laras memandangi tungku pembakaran gerabah di halaman belakang yang kini dingin dan berdebu. Sejak pabrik plastik dari kota membuka agen distribusi di ujung desa, pesanan tempayan tanah liat milik mendiang ayahnya menyusut drastis. Pagi itu, Pak Karta, ketua koperasi desa, kembali datang membawa map cokelat berisi draf perjanjian jual beli lahan.</p><p>&quot;Pikirkan baik-baik, Ras. Uang ganti ruginya cukup untuk melunasi utang berobat ibumu dan membuka toko kelontong di jalan raya. Buat apa mempertahankan tungku tua yang hanya mengundang asap dan kemiskinan?&quot; ujar Pak Karta sambil mengetukkan ujung sepatunya ke lantai tanah.</p><p>Laras terdiam, jemarinya meremas ujung kebaya lusuh yang dikenakannya. Di satu sisi, tagihan rumah sakit ibunya terus menumpuk bagai air bah yang siap menenggelamkan mereka kapan saja. Namun, di sisi lain, tungku batu bata itu bukan sekadar tumpukan tanah; di sanalah ayahnya menanamkan harga diri keluarga dan napas tradisi leluhur selama empat dekade. Menjual tanah itu sama saja dengan memadamkan pelita terakhir yang diwariskan ayahnya. Sementara itu, sebagian tetangga mulai mencibirnya sebagai perempuan keras kepala yang menolak kemajuan zaman.</p><p>&quot;Beri saya waktu dua hari, Pak,&quot; ucap Laras pelan, suaranya bergetar menahan sesak di dada.</p><p>Pak Karta menghela napas panjang, lalu melangkah pergi tanpa menoleh. Sepeninggal tamu itu, angin kemarau berembus kencang, menerbangkan abu dingin dari mulut tungku hingga menempel di pelupuk mata Laras. Ia menatap langit kelabu yang menggantung rendah di atas atap rumbia. Di balik dinding kamar, batuk kering ibunya kembali terdengar, memecah kesunyian siang yang terasa kian menghimpit. Laras tahu, keputusan yang harus ia ambil dalam dua hari ke depan tidak hanya menentukan nasib perut mereka, tetapi juga martabat yang selama ini dijaga keluarganya.</p></div></details><p>Tentukan apakah setiap pernyataan berikut <strong>BENAR</strong> atau <strong>SALAH</strong> berdasarkan analisis sudut pandang, latar suasana, dan nilai yang terefleksi dalam kutipan cerpen tersebut!</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>No</th><th>Pernyataan</th><th>Benar</th><th>Salah</th></tr><tr><td>1</td><td>Kutipan menggunakan sudut pandang orang ketiga terarah karena narator hanya menyelami pergolakan batin Laras tanpa menembus pikiran Pak Karta.</td><td></td><td></td></tr><tr><td>2</td><td>Latar suasana psikologis yang tertekan dibangun melalui perpaduan citraan alam seperti <em>langit kelabu</em> dan gestur fisik tokoh yang <em>meremas ujung kebaya</em>.</td><td></td><td></td></tr><tr><td>3</td><td>Tindakan Pak Karta yang menawarkan jual beli lahan mencerminkan nilai budaya gotong royong untuk melestarikan kerajinan gerabah desa.</td><td></td><td></td></tr></table></div><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Benar - Benar - Benar</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Benar - Benar - Salah</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Benar - Salah - Benar</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Salah - Benar - Salah</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Salah - Salah - Benar</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: B</strong></p><p>Mari kita uji setiap pernyataan langsung dengan bukti di dalam kutipan:</p><ol><li><strong>Benar:</strong> Pencerita menyebut nama <em>Laras</em> dan kata <em>ia</em>, serta hanya masuk ke pikiran dan perasaan Laras tanpa pernah membaca isi hati Pak Karta. Ini ciri sudut pandang orang ketiga terarah (terbatas).</li><li><strong>Benar:</strong> Gambaran alam (<em>langit kelabu</em>, <em>abu dingin</em>) berpadu dengan gerak tubuh gugup (<em>meremas ujung kebaya</em>, <em>suara bergetar</em>) untuk membangun suasana batin yang tertekan.</li><li><strong>Salah:</strong> Pak Karta justru membujuk Laras menjual lahan tungku agar diubah menjadi toko kelontong, bukan melestarikan kerajinan gerabah.</li></ol><p>Jadi, urutan yang tepat adalah <strong>Benar - Benar - Salah (B)</strong>.</p></div></div><div class="card"><h3>Soal 3<span class="soal-meta-badge">PG 5 Opsi</span></h3><details class="passage-drawer"><summary>&#128214; Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam kotak untuk membaca teks lengkap.</div><p>Laras memandangi tungku pembakaran gerabah di halaman belakang yang kini dingin dan berdebu. Sejak pabrik plastik dari kota membuka agen distribusi di ujung desa, pesanan tempayan tanah liat milik mendiang ayahnya menyusut drastis. Pagi itu, Pak Karta, ketua koperasi desa, kembali datang membawa map cokelat berisi draf perjanjian jual beli lahan.</p><p>&quot;Pikirkan baik-baik, Ras. Uang ganti ruginya cukup untuk melunasi utang berobat ibumu dan membuka toko kelontong di jalan raya. Buat apa mempertahankan tungku tua yang hanya mengundang asap dan kemiskinan?&quot; ujar Pak Karta sambil mengetukkan ujung sepatunya ke lantai tanah.</p><p>Laras terdiam, jemarinya meremas ujung kebaya lusuh yang dikenakannya. Di satu sisi, tagihan rumah sakit ibunya terus menumpuk bagai air bah yang siap menenggelamkan mereka kapan saja. Namun, di sisi lain, tungku batu bata itu bukan sekadar tumpukan tanah; di sanalah ayahnya menanamkan harga diri keluarga dan napas tradisi leluhur selama empat dekade. Menjual tanah itu sama saja dengan memadamkan pelita terakhir yang diwariskan ayahnya. Sementara itu, sebagian tetangga mulai mencibirnya sebagai perempuan keras kepala yang menolak kemajuan zaman.</p><p>&quot;Beri saya waktu dua hari, Pak,&quot; ucap Laras pelan, suaranya bergetar menahan sesak di dada.</p><p>Pak Karta menghela napas panjang, lalu melangkah pergi tanpa menoleh. Sepeninggal tamu itu, angin kemarau berembus kencang, menerbangkan abu dingin dari mulut tungku hingga menempel di pelupuk mata Laras. Ia menatap langit kelabu yang menggantung rendah di atas atap rumbia. Di balik dinding kamar, batuk kering ibunya kembali terdengar, memecah kesunyian siang yang terasa kian menghimpit. Laras tahu, keputusan yang harus ia ambil dalam dua hari ke depan tidak hanya menentukan nasib perut mereka, tetapi juga martabat yang selama ini dijaga keluarganya.</p></div></details><p>Pesan tersirat yang paling relevan dengan refleksi nilai moral dan sosial dari sikap Laras saat meminta waktu dua hari kepada Pak Karta adalah ....</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">perubahan zaman menuntut generasi muda meninggalkan tradisi lama agar tidak tertinggal secara ekonomi</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">keputusan besar yang menyangkut tanggung jawab keluarga dan nilai luhur perlu dipertimbangkan secara cermat tanpa tergesa-gesa</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">tekanan dari lingkungan sekitar harus dilawan dengan mempertahankan prinsip meskipun mengabaikan keselamatan anggota keluarga</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">bantuan finansial dari pihak luar sebaiknya ditolak apabila bertentangan dengan keinginan pribadi</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">bakti seorang anak kepada orang tua hanya dapat dibuktikan dengan mempertahankan benda peninggalan keluarga</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: B</strong></p><p>Perhatikan sikap Laras pada paragraf keempat dan kelima: ia tidak langsung menolak ataupun menyetujui tawaran Pak Karta, melainkan meminta waktu dua hari.</p><p>Alasan di balik sikap itu jelas tertulis di akhir cerita—Laras harus menimbang dua tanggung jawab besar sekaligus, yakni biaya hidup serta pengobatan ibunya dan martabat warisan ayahnya. Oleh karena itu, pesan tersirat yang paling tepat adalah <strong>keputusan besar yang menyangkut tanggung jawab keluarga dan nilai luhur perlu dipertimbangkan secara cermat tanpa tergesa-gesa (B)</strong>.</p><ul><li><strong>Opsi A salah:</strong> Bertentangan dengan batin Laras yang tetap menghargai tradisi ayahnya.</li><li><strong>Opsi C dan E salah:</strong> Bersifat ekstrem karena memakai kata <em>mengabaikan keselamatan</em> dan <em>hanya dapat dibuktikan</em>.</li><li><strong>Opsi D salah:</strong> Keliru karena Laras belum menolak tawaran Pak Karta.</li></ul></div></div>
+      <header class="mod-header"><div class="mod-meta"><span class="mod-code">LBI-03-01</span><span class="mod-meta-sep">&middot;</span><span>Sangat Tinggi</span></div><h1>Unsur Intrinsik, Konflik, dan Pesan Teks Sastra</h1><div class="mod-sub">Bab 3: Literasi Teks Sastra dan Literasi Ilmu Pengetahuan</div></header>
+<section class="mod-section" id="pemantik"><span class="mod-kicker">Pemantik</span><h2 class="mod-sec-title">Pemantik Cepat</h2><p>Dalam kutipan cerpen, pengarang jarang menulis pesan moral secara terang-terangan. Jika soal menanyakan amanat kutipan sastra, strategi mana yang paling tepat?</p><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item" ><div class="opsi-text">Memilih nasihat moral umum yang terdengar paling bijak</div></div><div class="opsi-item benar" ><div class="opsi-text">Menyimpulkan akibat dari konflik batin dan tindakan tokoh</div></div><p>UTBK menguji penalaran berdasarkan bukti di dalam teks, bukan hafalan pepatah. Opsi yang terdengar bijak tetapi tidak nyambung dengan dilema tokoh adalah jebakan klasik.</p></div></section>
+<section class="mod-section" id="konsep-inti"><span class="mod-kicker">Konsep Inti</span><h2 class="mod-sec-title">Ringkasan Konsep</h2><ul><li><strong>Tema &amp; Konflik:</strong> Tema lahir dari benturan konflik batin (perang dalam hati tokoh) dan konflik sosial (tekanan lingkungan atau aturan masyarakat).</li><li><strong>Amanat Tersirat:</strong> Pesan cerita yang kamu simpulkan dari sebab-akibat pilihan tindakan tokoh.</li><li><strong>Sudut Pandang &amp; Suasana:</strong> Kata ganti (<em>aku</em>/<em>dia</em>) menunjukkan posisi pencerita, sedangkan latar alam dan gerak tubuh membangun suasana hati cerita.</li><li><strong>Makna Kias &amp; Nilai:</strong> Simbol atau ungkapan ditafsirkan lewat konteks kalimatnya; nilai moral dan budaya dilihat dari alasan di balik sikap tokoh.</li></ul></section>
+<section class="mod-section" id="laci-referensi"><span class="mod-kicker">Laci Referensi</span><details class="drawer-card"><summary>Panduan Petunjuk Unsur Intrinsik, Konflik, dan Pesan Sastra</summary><div class="drawer-body"><div class="drawer-meta">3 kelompok &middot; 11 entri — buka bila perlu. Cara cepat membaca petunjuk teks sastra untuk menemukan konflik, makna kias, nilai, dan sudut pandang.</div><div class="drawer-legend">Format butir: Kategori / Petunjuk Teks &middot; Contoh (Contoh Potongan / Tanda) &middot; Jebakan (Cara Bedakan / Jebakan)</div><details class="drawer-group"><summary>Petunjuk Tema, Jenis Konflik, dan Amanat Tersirat</summary><div class="drawer-group-body"><div class="drawer-group-desc">Cara memetakan sumber pertentangan tokoh untuk merumuskan inti cerita dan pesan tersiratnya.</div><div class="drawer-item"><div class="drawer-item-title">Konflik Batin (Internal)</div><div class="drawer-field">Pergulatan dua keinginan yang saling bertentangan di dalam pikiran atau hati satu tokoh utama.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span><strong>Dada Raka berdegup kencang</strong>; ia ingin <strong>jujur mengakui kesalahannya</strong>, tetapi <strong>takut mengecewakan ibunya</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Bukan pertengkaran antartokoh; pengecoh sering menyebut perdebatan dengan orang lain padahal perangnya terjadi di batin tokoh.</div></div><div class="drawer-item"><div class="drawer-item-title">Konflik Sosial (Eksternal)</div><div class="drawer-field">Pertentangan tokoh melawan norma adat, tekanan keluarga, aturan masyarakat, atau tokoh lain.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span><strong>Tetua adat menolak lamaran Bima</strong> semata-mata karena <strong>perbedaan status keluarga</strong> yang dipegang turun-temurun.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Bedakan dari benturan fisik biasa; konflik sosial selalu melibatkan perbedaan nilai, status, atau aturan bersama.</div></div><div class="drawer-item"><div class="drawer-item-title">Rumusan Tema Sentral</div><div class="drawer-field">Inti persoalan utama yang mengikat seluruh rangkaian konflik dari awal hingga akhir kutipan.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Kisah perjuangan guru honorer di pedalaman merujuk pada tema <strong>pengabdian di tengah keterbatasan</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jangan tertukar dengan judul atau satu kejadian kecil; tema harus merangkum keseluruhan konflik cerita.</div></div><div class="drawer-item"><div class="drawer-item-title">Amanat Tersirat (Sebab-Akibat)</div><div class="drawer-field">Pesan moral yang disimpulkan dari akibat langsung atas pilihan atau tindakan tokoh.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span><strong>Keserakahan Juragan Karta</strong> menimbun beras berujung pada <strong>kebangkrutan dan pengucilan warga</strong> di akhir cerita.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Hindari opsi nasihat klise yang tidak terbukti oleh akibat peristiwa di dalam bacaan.</div></div></div></details><details class="drawer-group"><summary>Petunjuk Makna Kias, Simbol, dan Nilai Kehidupan</summary><div class="drawer-group-body"><div class="drawer-group-desc">Teknik menafsirkan bahasa kiasan sastra serta menilai sikap tokoh secara objektif.</div><div class="drawer-item"><div class="drawer-item-title">Ungkapan Idiomatis &amp; Konotasi</div><div class="drawer-field">Gabungan kata yang membentuk makna baru di luar arti kamus kata penyusunnya.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Setelah proyeknya gagal total, pejabat itu memilih <strong>cuci tangan</strong> dari tanggung jawab anggaran.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Pengecoh UTBK sering memakai arti harfiah; ganti ungkapan dengan makna konteksnya untuk menguji logika kalimat.</div></div><div class="drawer-item"><div class="drawer-item-title">Simbolisme Benda &amp; Alam</div><div class="drawer-field">Benda atau keadaan alam yang dipakai untuk mewakili perasaan atau gagasan tertentu.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span><strong>Lampu teplok yang meredup di ambang fajar</strong> menandai <strong>habisnya sisa harapan</strong> sang ibu menunggu anaknya.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jangan menafsirkan simbol secara lepas; pastikan maknanya selaras dengan emosi tokoh pada kalimat di sekitarnya.</div></div><div class="drawer-item"><div class="drawer-item-title">Evaluasi Nilai Moral</div><div class="drawer-field">Penilaian baik-buruk perilaku pribadi tokoh terkait kejujuran, empati, dan tanggung jawab.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Meski dompet itu tebal, <strong>Sari tetap mengembalikannya utuh</strong> kepada pemiliknya di pos keamanan.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Nilai moral berfokus pada sikap pribadi tokoh, berbeda dengan nilai sosial yang menyangkut hubungan antarkelompok.</div></div><div class="drawer-item"><div class="drawer-item-title">Evaluasi Nilai Sosial &amp; Budaya</div><div class="drawer-field">Cerminan kepedulian antarwarga (sosial) atau tradisi dan adat turun-temurun masyarakat (budaya).</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span><strong>Seluruh warga bergotong royong mendirikan rumah</strong> Pak Tono (sosial) setelah <strong>ritual selamatan adat</strong> digelar (budaya).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Pengecoh kerap menukar label sosial dan budaya; cek apakah fokusnya bantuan antarwarga atau tradisi warisan.</div></div></div></details><details class="drawer-group"><summary>Petunjuk Sudut Pandang (POV) dan Suasana Cerita</summary><div class="drawer-group-body"><div class="drawer-group-desc">Cara mengenali posisi pencerita dan suasana hati cerita lewat kata ganti serta gambaran latar.</div><div class="drawer-item"><div class="drawer-item-title">Orang Pertama Pelaku Utama</div><div class="drawer-field">Pencerita memakai kata ganti <em>aku</em> atau <em>saya</em> dan menjadi pusat seluruh peristiwa cerita.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span><strong>Aku</strong> mengepalkan tangan, menahan amarah saat <strong>namaku</strong> dicoret dari daftar penerima beasiswa.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jika tokoh <em>aku</em> hanya mengamati nasib orang lain tanpa menjadi pusat konflik, itu orang pertama pelaku sampingan.</div></div><div class="drawer-item"><div class="drawer-item-title">Orang Ketiga (Serbatahu vs Terbatas)</div><div class="drawer-field">Pencerita menyebut nama tokoh atau kata <em>ia</em>; disebut <strong>serbatahu</strong> jika tahu pikiran semua tokoh, dan <strong>terbatas</strong> jika hanya tahu pikiran satu tokoh.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span><strong>Nadia</strong> tersenyum ramah, padahal <strong>dalam hatinya tersimpan dendam</strong> yang telah lama ia pendam.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Cek apakah pencerita bisa membaca isi pikiran tokoh lain juga; jika hanya satu tokoh saja, pilih orang ketiga terbatas (terarah).</div></div><div class="drawer-item"><div class="drawer-item-title">Latar Suasana Cerita</div><div class="drawer-field">Nuansa perasaan (mencekam, getir, sunyi) yang dibangun lewat pilihan kata indrawi dan gerak tubuh tokoh.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span><strong>Detak jam dinding terdengar nyaring</strong> di ruang tunggu yang <strong>dingin dan membisu</strong> itu.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jangan tertukar dengan latar tempat atau waktu; suasana merujuk pada nuansa emosi yang terasa dalam adegan.</div></div></div></details></div></details></section>
+<section class="mod-section"><span class="mod-kicker">Catatan Jebakan</span><h2 class="mod-sec-title">Yang Sering Bikin Terkecoh</h2><ul class="trap-list"><li>Menganggap narator orang ketiga yang hanya tahu isi pikiran satu tokoh sebagai &#x27;serbatahu&#x27;, padahal sudut pandangnya terbatas pada satu tokoh saja.</li><li>Mengartikan ungkapan kiasan secara harfiah atau memilih amanat klise yang tidak berkaitan langsung dengan dilema tokoh.</li></ul></section>
+<section class="mod-section"><span class="mod-kicker">Wacana</span><h2 class="mod-sec-title">Wacana Utama</h2><div class="passage-hint">Geser di dalam area ini untuk membaca. Di Variasi &amp; Soal juga tersedia tombol buka wacana.</div><div class="passage-standalone"><p>Laras memandangi tungku pembakaran gerabah di halaman belakang yang kini dingin dan berdebu. Sejak pabrik plastik dari kota membuka agen distribusi di ujung desa, pesanan tempayan tanah liat milik mendiang ayahnya menyusut drastis. Pagi itu, Pak Karta, ketua koperasi desa, kembali datang membawa map cokelat berisi draf perjanjian jual beli lahan.</p><p>&quot;Pikirkan baik-baik, Ras. Uang ganti ruginya cukup untuk melunasi utang berobat ibumu dan membuka toko kelontong di jalan raya. Buat apa mempertahankan tungku tua yang hanya mengundang asap dan kemiskinan?&quot; ujar Pak Karta sambil mengetukkan ujung sepatunya ke lantai tanah.</p><p>Laras terdiam, jemarinya meremas ujung kebaya lusuh yang dikenakannya. Di satu sisi, tagihan rumah sakit ibunya terus menumpuk bagai air bah yang siap menenggelamkan mereka kapan saja. Namun, di sisi lain, tungku batu bata itu bukan sekadar tumpukan tanah; di sanalah ayahnya menanamkan harga diri keluarga dan napas tradisi leluhur selama empat dekade. Menjual tanah itu sama saja dengan memadamkan pelita terakhir yang diwariskan ayahnya. Sementara itu, sebagian tetangga mulai mencibirnya sebagai perempuan keras kepala yang menolak kemajuan zaman.</p><p>&quot;Beri saya waktu dua hari, Pak,&quot; ucap Laras pelan, suaranya bergetar menahan sesak di dada.</p><p>Pak Karta menghela napas panjang, lalu melangkah pergi tanpa menoleh. Sepeninggal tamu itu, angin kemarau berembus kencang, menerbangkan abu dingin dari mulut tungku hingga menempel di pelupuk mata Laras. Ia menatap langit kelabu yang menggantung rendah di atas atap rumbia. Di balik dinding kamar, batuk kering ibunya kembali terdengar, memecah kesunyian siang yang terasa kian menghimpit. Laras tahu, keputusan yang harus ia ambil dalam dua hari ke depan tidak hanya menentukan nasib perut mereka, tetapi juga martabat yang selama ini dijaga keluarganya.</p></div></section>
+<section class="mod-section" id="variasi"><div class="mod-section-head"><div><span class="mod-kicker">Variasi</span><h2 class="mod-sec-title">Variasi Soal</h2></div><span class="mod-count">4 variasi</span></div><div class="var-nav"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button></div></div><div class="var-panel active" id="var-1"><h3>V1. Menentukan Tema Sentral, Konflik Batin/Sosial Tokoh, dan Amanat Tersirat dari Kutipan Prosa</h3><details class="passage-drawer"><summary>Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam area ini untuk membaca teks lengkap.</div><p>Laras memandangi tungku pembakaran gerabah di halaman belakang yang kini dingin dan berdebu. Sejak pabrik plastik dari kota membuka agen distribusi di ujung desa, pesanan tempayan tanah liat milik mendiang ayahnya menyusut drastis. Pagi itu, Pak Karta, ketua koperasi desa, kembali datang membawa map cokelat berisi draf perjanjian jual beli lahan.</p><p>&quot;Pikirkan baik-baik, Ras. Uang ganti ruginya cukup untuk melunasi utang berobat ibumu dan membuka toko kelontong di jalan raya. Buat apa mempertahankan tungku tua yang hanya mengundang asap dan kemiskinan?&quot; ujar Pak Karta sambil mengetukkan ujung sepatunya ke lantai tanah.</p><p>Laras terdiam, jemarinya meremas ujung kebaya lusuh yang dikenakannya. Di satu sisi, tagihan rumah sakit ibunya terus menumpuk bagai air bah yang siap menenggelamkan mereka kapan saja. Namun, di sisi lain, tungku batu bata itu bukan sekadar tumpukan tanah; di sanalah ayahnya menanamkan harga diri keluarga dan napas tradisi leluhur selama empat dekade. Menjual tanah itu sama saja dengan memadamkan pelita terakhir yang diwariskan ayahnya. Sementara itu, sebagian tetangga mulai mencibirnya sebagai perempuan keras kepala yang menolak kemajuan zaman.</p><p>&quot;Beri saya waktu dua hari, Pak,&quot; ucap Laras pelan, suaranya bergetar menahan sesak di dada.</p><p>Pak Karta menghela napas panjang, lalu melangkah pergi tanpa menoleh. Sepeninggal tamu itu, angin kemarau berembus kencang, menerbangkan abu dingin dari mulut tungku hingga menempel di pelupuk mata Laras. Ia menatap langit kelabu yang menggantung rendah di atas atap rumbia. Di balik dinding kamar, batuk kering ibunya kembali terdengar, memecah kesunyian siang yang terasa kian menghimpit. Laras tahu, keputusan yang harus ia ambil dalam dua hari ke depan tidak hanya menentukan nasib perut mereka, tetapi juga martabat yang selama ini dijaga keluarganya.</p></div></details><p>Rujuk paragraf 1–3 stimulus utama: dilema Laras mempertahankan tungku gerabah warisan ayah di tengah desakan biaya berobat ibu, tawaran Pak Karta, dan cibiran tetangga.</p><button type="button" class="btn-toggle" data-reveal="rev-var-1"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><p><strong>1. Cara Cepat Membaca Petunjuk Teks:</strong></p><p>Cari kata penghubung pertentangan (<em>di satu sisi</em>, <em>namun</em>) yang mempertemukan dua kepentingan. Pada paragraf ketiga, benturan antara tagihan rumah sakit ibu dan harga diri tradisi ayah menunjukkan <strong>konflik batin</strong>. Sementara itu, cibiran tetangga dan bujukan Pak Karta menunjukkan <strong>konflik sosial</strong>.</p><p><strong>2. Merumuskan Opsi Benar:</strong></p><p>Gabungkan kedua sisi dilema menjadi satu gagasan utama (tema): pergulatan mempertahankan warisan tradisi keluarga di tengah himpitan ekonomi modern. Dari sini, amanat tersiratnya jelas: keputusan besar yang menyangkut martabat dan tanggung jawab keluarga harus dipertimbangkan secara matang.</p><p><strong>3. Kenali Ciri Opsi Jebakan:</strong></p><ul><li><strong>Terlalu sempit:</strong> Hanya menyebut Laras ingin melunasi utang berobat ibu tanpa menyinggung warisan ayah.</li><li><strong>Terlalu ekstrem:</strong> Menyatakan modernisasi pasti menghancurkan kehidupan warga desa.</li><li><strong>Mengarang isi cerita:</strong> Menyimpulkan Laras akhirnya menjual lahan atau Pak Karta memaksa secara kasar.</li></ul><div class="kunci-note"><p>Tema dan amanat yang sah harus merangkum kedua sisi konflik dalam teks, bukan memihak satu potongan peristiwa saja.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Mengidentifikasi Sudut Pandang Penceritaan (Point of View) dan Latar Suasana Psikologis</h3><details class="passage-drawer"><summary>Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam area ini untuk membaca teks lengkap.</div><p>Laras memandangi tungku pembakaran gerabah di halaman belakang yang kini dingin dan berdebu. Sejak pabrik plastik dari kota membuka agen distribusi di ujung desa, pesanan tempayan tanah liat milik mendiang ayahnya menyusut drastis. Pagi itu, Pak Karta, ketua koperasi desa, kembali datang membawa map cokelat berisi draf perjanjian jual beli lahan.</p><p>&quot;Pikirkan baik-baik, Ras. Uang ganti ruginya cukup untuk melunasi utang berobat ibumu dan membuka toko kelontong di jalan raya. Buat apa mempertahankan tungku tua yang hanya mengundang asap dan kemiskinan?&quot; ujar Pak Karta sambil mengetukkan ujung sepatunya ke lantai tanah.</p><p>Laras terdiam, jemarinya meremas ujung kebaya lusuh yang dikenakannya. Di satu sisi, tagihan rumah sakit ibunya terus menumpuk bagai air bah yang siap menenggelamkan mereka kapan saja. Namun, di sisi lain, tungku batu bata itu bukan sekadar tumpukan tanah; di sanalah ayahnya menanamkan harga diri keluarga dan napas tradisi leluhur selama empat dekade. Menjual tanah itu sama saja dengan memadamkan pelita terakhir yang diwariskan ayahnya. Sementara itu, sebagian tetangga mulai mencibirnya sebagai perempuan keras kepala yang menolak kemajuan zaman.</p><p>&quot;Beri saya waktu dua hari, Pak,&quot; ucap Laras pelan, suaranya bergetar menahan sesak di dada.</p><p>Pak Karta menghela napas panjang, lalu melangkah pergi tanpa menoleh. Sepeninggal tamu itu, angin kemarau berembus kencang, menerbangkan abu dingin dari mulut tungku hingga menempel di pelupuk mata Laras. Ia menatap langit kelabu yang menggantung rendah di atas atap rumbia. Di balik dinding kamar, batuk kering ibunya kembali terdengar, memecah kesunyian siang yang terasa kian menghimpit. Laras tahu, keputusan yang harus ia ambil dalam dua hari ke depan tidak hanya menentukan nasib perut mereka, tetapi juga martabat yang selama ini dijaga keluarganya.</p></div></details><p>Rujuk paragraf 3–5 stimulus utama: penggunaan nama tokoh &#x27;Laras&#x27;, kata ganti &#x27;ia&#x27;, akses batin Laras, serta deskripsi &#x27;angin kemarau&#x27;, &#x27;langit kelabu&#x27;, dan &#x27;kesunyian siang&#x27;.</p><button type="button" class="btn-toggle" data-reveal="rev-var-2"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><p><strong>1. Cara Cepat Membaca Petunjuk Teks:</strong></p><p>Perhatikan kata ganti utama dan batas pengetahuan pencerita. Pemakaian nama <em>Laras</em> dan kata <em>ia</em> tanpa kata <em>aku</em> menandakan orang ketiga. Pencerita hanya masuk ke isi hati Laras (<em>&quot;menahan sesak di dada&quot;</em>, <em>&quot;Laras tahu&quot;</em>), tetapi tidak pernah menembus pikiran Pak Karta. Untuk suasana, lihat gambaran alam dan gerak tubuh: <em>&quot;tungku dingin&quot;</em>, <em>&quot;langit kelabu&quot;</em>, serta <em>&quot;kesunyian siang yang kian menghimpit&quot;</em>.</p><p><strong>2. Merumuskan Opsi Benar:</strong></p><p>Gabungkan kedua temuan itu: kutipan memakai sudut pandang <strong>orang ketiga terbatas (terarah)</strong> dengan suasana cerita yang <strong>muram, tertekan, dan penuh kebimbangan</strong>.</p><p><strong>3. Kenali Ciri Opsi Jebakan:</strong></p><ul><li><strong>Salah jenis sudut pandang:</strong> Menyebut <em>orang ketiga serbatahu</em> (padahal isi pikiran Pak Karta tertutup) atau <em>orang pertama pelaku sampingan</em>.</li><li><strong>Emosi berlebihan:</strong> Mengartikan suasana sebagai <em>kemarahan yang meledak-ledak</em>.</li><li><strong>Terlalu sempit:</strong> Menganggap gambaran <em>langit kelabu</em> dan <em>kesunyian siang</em> hanya menjelaskan waktu siang hari.</li></ul><div class="kunci-note"><p>Periksa apakah narator bisa membaca batin semua tokoh (serbatahu) atau hanya terpusat pada satu tokoh utama (terarah).</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Menafsirkan Makna Kias, Simbolik, atau Ungkapan Idiomatis dalam Dialog/Narasi Sastra</h3><details class="passage-drawer"><summary>Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam area ini untuk membaca teks lengkap.</div><p>Laras memandangi tungku pembakaran gerabah di halaman belakang yang kini dingin dan berdebu. Sejak pabrik plastik dari kota membuka agen distribusi di ujung desa, pesanan tempayan tanah liat milik mendiang ayahnya menyusut drastis. Pagi itu, Pak Karta, ketua koperasi desa, kembali datang membawa map cokelat berisi draf perjanjian jual beli lahan.</p><p>&quot;Pikirkan baik-baik, Ras. Uang ganti ruginya cukup untuk melunasi utang berobat ibumu dan membuka toko kelontong di jalan raya. Buat apa mempertahankan tungku tua yang hanya mengundang asap dan kemiskinan?&quot; ujar Pak Karta sambil mengetukkan ujung sepatunya ke lantai tanah.</p><p>Laras terdiam, jemarinya meremas ujung kebaya lusuh yang dikenakannya. Di satu sisi, tagihan rumah sakit ibunya terus menumpuk bagai air bah yang siap menenggelamkan mereka kapan saja. Namun, di sisi lain, tungku batu bata itu bukan sekadar tumpukan tanah; di sanalah ayahnya menanamkan harga diri keluarga dan napas tradisi leluhur selama empat dekade. Menjual tanah itu sama saja dengan memadamkan pelita terakhir yang diwariskan ayahnya. Sementara itu, sebagian tetangga mulai mencibirnya sebagai perempuan keras kepala yang menolak kemajuan zaman.</p><p>&quot;Beri saya waktu dua hari, Pak,&quot; ucap Laras pelan, suaranya bergetar menahan sesak di dada.</p><p>Pak Karta menghela napas panjang, lalu melangkah pergi tanpa menoleh. Sepeninggal tamu itu, angin kemarau berembus kencang, menerbangkan abu dingin dari mulut tungku hingga menempel di pelupuk mata Laras. Ia menatap langit kelabu yang menggantung rendah di atas atap rumbia. Di balik dinding kamar, batuk kering ibunya kembali terdengar, memecah kesunyian siang yang terasa kian menghimpit. Laras tahu, keputusan yang harus ia ambil dalam dua hari ke depan tidak hanya menentukan nasib perut mereka, tetapi juga martabat yang selama ini dijaga keluarganya.</p></div></details><p>Rujuk paragraf 3 &amp; 5 stimulus utama: ungkapan &#x27;bagai air bah yang siap menenggelamkan&#x27;, &#x27;memadamkan pelita terakhir yang diwariskan ayahnya&#x27;, dan simbol &#x27;tungku dingin dan berdebu&#x27;.</p><button type="button" class="btn-toggle" data-reveal="rev-var-3"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><p><strong>1. Cara Cepat Membaca Petunjuk Teks:</strong></p><p>Temukan frasa bermakna kias, lalu cocokkan dengan benda atau peristiwa nyata di kalimat sekitarnya. Ungkapan <em>&quot;memadamkan pelita terakhir yang diwariskan ayahnya&quot;</em> merujuk langsung pada tindakan menjual tungku gerabah. Sementara itu, frasa <em>&quot;bagai air bah yang siap menenggelamkan&quot;</em> menempel pada subjek <em>tagihan rumah sakit</em>.</p><p><strong>2. Merumuskan Opsi Benar:</strong></p><p>Terjemahkan kiasan ke makna konteksnya: <em>pelita terakhir</em> melambangkan keberlangsungan tradisi dan kehormatan keluarga, sedangkan <em>air bah</em> menggambarkan beban utang yang terus membesar dan mengancam hidup mereka.</p><p><strong>3. Kenali Ciri Opsi Jebakan:</strong></p><ul><li><strong>Arti harfiah:</strong> Mengartikan <em>pelita</em> sebagai lampu minyak penerang halaman atau <em>air bah</em> sebagai banjir bandang di desa.</li><li><strong>Lepas dari konteks:</strong> Menafsirkan <em>tungku dingin</em> sebagai bukti Laras malas bekerja.</li><li><strong>Terlalu ekstrem:</strong> Menyimpulkan keluarga Laras pasti bangkrut total tanpa jalan keluar.</li></ul><div class="kunci-note"><p>Makna kias selalu terikat pada kalimat sebelum atau sesudahnya sebagai penjelas rujukan konkret.</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Mengevaluasi Nilai Moral, Sosial, dan Budaya yang Terefleksi pada Tindakan Tokoh</h3><details class="passage-drawer"><summary>Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam area ini untuk membaca teks lengkap.</div><p>Laras memandangi tungku pembakaran gerabah di halaman belakang yang kini dingin dan berdebu. Sejak pabrik plastik dari kota membuka agen distribusi di ujung desa, pesanan tempayan tanah liat milik mendiang ayahnya menyusut drastis. Pagi itu, Pak Karta, ketua koperasi desa, kembali datang membawa map cokelat berisi draf perjanjian jual beli lahan.</p><p>&quot;Pikirkan baik-baik, Ras. Uang ganti ruginya cukup untuk melunasi utang berobat ibumu dan membuka toko kelontong di jalan raya. Buat apa mempertahankan tungku tua yang hanya mengundang asap dan kemiskinan?&quot; ujar Pak Karta sambil mengetukkan ujung sepatunya ke lantai tanah.</p><p>Laras terdiam, jemarinya meremas ujung kebaya lusuh yang dikenakannya. Di satu sisi, tagihan rumah sakit ibunya terus menumpuk bagai air bah yang siap menenggelamkan mereka kapan saja. Namun, di sisi lain, tungku batu bata itu bukan sekadar tumpukan tanah; di sanalah ayahnya menanamkan harga diri keluarga dan napas tradisi leluhur selama empat dekade. Menjual tanah itu sama saja dengan memadamkan pelita terakhir yang diwariskan ayahnya. Sementara itu, sebagian tetangga mulai mencibirnya sebagai perempuan keras kepala yang menolak kemajuan zaman.</p><p>&quot;Beri saya waktu dua hari, Pak,&quot; ucap Laras pelan, suaranya bergetar menahan sesak di dada.</p><p>Pak Karta menghela napas panjang, lalu melangkah pergi tanpa menoleh. Sepeninggal tamu itu, angin kemarau berembus kencang, menerbangkan abu dingin dari mulut tungku hingga menempel di pelupuk mata Laras. Ia menatap langit kelabu yang menggantung rendah di atas atap rumbia. Di balik dinding kamar, batuk kering ibunya kembali terdengar, memecah kesunyian siang yang terasa kian menghimpit. Laras tahu, keputusan yang harus ia ambil dalam dua hari ke depan tidak hanya menentukan nasib perut mereka, tetapi juga martabat yang selama ini dijaga keluarganya.</p></div></details><p>Rujuk seluruh kutipan stimulus utama: sikap bakti Laras terhadap ibunya, penghormatan pada warisan tradisi ayah, serta orientasi pragmatis Pak Karta dan warga sekitar.</p><button type="button" class="btn-toggle" data-reveal="rev-var-4"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><p><strong>1. Cara Cepat Membaca Petunjuk Teks:</strong></p><p>Lihat alasan di balik ucapan dan tindakan tiap tokoh. Laras memikirkan biaya berobat ibunya (<strong>nilai moral/bakti</strong>) sekaligus menjaga kerajinan warisan empat dekade (<strong>nilai budaya</strong>). Sebaliknya, Pak Karta dan sebagian tetangga lebih mengutamakan keuntungan praktis dan mencibir Laras (<strong>nilai sosial</strong>).</p><p><strong>2. Merumuskan Opsi Benar:</strong></p><p>Rumuskan nilai secara objektif: kutipan menggambarkan benturan antara pelestarian warisan budaya dan bakti keluarga melawan cara pandang praktis masyarakat modern.</p><p><strong>3. Kenali Ciri Opsi Jebakan:</strong></p><ul><li><strong>Menghakimi tokoh:</strong> Melabeli Pak Karta sebagai tokoh jahat yang serakah, padahal ia datang menawarkan jalan keluar ekonomi.</li><li><strong>Mengarang fakta luar:</strong> Menyatakan kerajinan gerabah sudah punah di seluruh Indonesia.</li><li><strong>Terlalu sempit:</strong> Menganggap cerita hanya mengajarkan kesabaran menghadapi tetangga yang julid.</li></ul><div class="kunci-note"><p>Nilai sastra dinilai dari alasan di balik pilihan tokoh, bukan sekadar menghakimi tokoh sebagai baik atau jahat.</p></div></div></div></section>
+<section class="mod-section" id="uji-pemahaman"><div class="mod-section-head"><div><span class="mod-kicker">Latihan</span><h2 class="mod-sec-title">Uji Pemahaman</h2></div><span class="mod-count">3 soal</span></div><div class="soal-list"><article class="soal-item"><div class="soal-head"><h3>Soal 1</h3><span class="soal-meta-text">PG 5 Opsi</span></div><details class="passage-drawer"><summary>Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam area ini untuk membaca teks lengkap.</div><p>Laras memandangi tungku pembakaran gerabah di halaman belakang yang kini dingin dan berdebu. Sejak pabrik plastik dari kota membuka agen distribusi di ujung desa, pesanan tempayan tanah liat milik mendiang ayahnya menyusut drastis. Pagi itu, Pak Karta, ketua koperasi desa, kembali datang membawa map cokelat berisi draf perjanjian jual beli lahan.</p><p>&quot;Pikirkan baik-baik, Ras. Uang ganti ruginya cukup untuk melunasi utang berobat ibumu dan membuka toko kelontong di jalan raya. Buat apa mempertahankan tungku tua yang hanya mengundang asap dan kemiskinan?&quot; ujar Pak Karta sambil mengetukkan ujung sepatunya ke lantai tanah.</p><p>Laras terdiam, jemarinya meremas ujung kebaya lusuh yang dikenakannya. Di satu sisi, tagihan rumah sakit ibunya terus menumpuk bagai air bah yang siap menenggelamkan mereka kapan saja. Namun, di sisi lain, tungku batu bata itu bukan sekadar tumpukan tanah; di sanalah ayahnya menanamkan harga diri keluarga dan napas tradisi leluhur selama empat dekade. Menjual tanah itu sama saja dengan memadamkan pelita terakhir yang diwariskan ayahnya. Sementara itu, sebagian tetangga mulai mencibirnya sebagai perempuan keras kepala yang menolak kemajuan zaman.</p><p>&quot;Beri saya waktu dua hari, Pak,&quot; ucap Laras pelan, suaranya bergetar menahan sesak di dada.</p><p>Pak Karta menghela napas panjang, lalu melangkah pergi tanpa menoleh. Sepeninggal tamu itu, angin kemarau berembus kencang, menerbangkan abu dingin dari mulut tungku hingga menempel di pelupuk mata Laras. Ia menatap langit kelabu yang menggantung rendah di atas atap rumbia. Di balik dinding kamar, batuk kering ibunya kembali terdengar, memecah kesunyian siang yang terasa kian menghimpit. Laras tahu, keputusan yang harus ia ambil dalam dua hari ke depan tidak hanya menentukan nasib perut mereka, tetapi juga martabat yang selama ini dijaga keluarganya.</p></div></details><p>Berdasarkan kutipan cerpen tersebut, makna simbolik ungkapan <em>&quot;memadamkan pelita terakhir yang diwariskan ayahnya&quot;</em> dalam kaitannya dengan konflik utama tokoh Laras adalah ....</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">menghentikan seluruh aktivitas ekonomi keluarga karena ketidakmampuan bersaing dengan pabrik modern</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">menghilangkan simbol kehormatan dan kesinambungan tradisi keluarga demi menyelamatkan kondisi finansial</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">menolak bantuan koperasi desa yang berupaya meningkatkan kesejahteraan warga melalui usaha baru</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">mengakhiri penderitaan fisik ibunya dengan menjual seluruh aset peninggalan orang tua</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">menyerah pada tekanan sosial warga desa yang menganggap usaha gerabah sebagai sumber kemiskinan</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: B</strong></p><p>Cek rujukan langsung frasa <em>&quot;pelita terakhir&quot;</em> pada paragraf ketiga. Di kalimat sebelumnya, tungku batu bata dijelaskan sebagai tempat ayah Laras menanamkan harga diri keluarga dan napas tradisi selama empat dekade.</p><p>Artinya, menjual lahan tungku sama saja dengan <strong>menghilangkan simbol kehormatan dan kesinambungan tradisi keluarga demi menyelamatkan kondisi finansial (B)</strong>.</p><ul><li><strong>Opsi A salah:</strong> Terlalu ekstrem karena menyebut <em>seluruh</em> aktivitas ekonomi berhenti.</li><li><strong>Opsi C dan E salah:</strong> Menyempitkan konflik hanya pada reaksi terhadap Pak Karta atau tetangga.</li><li><strong>Opsi D salah:</strong> Menjual lahan tidak otomatis mengakhiri penderitaan fisik ibunya.</li></ul></div></article><article class="soal-item"><div class="soal-head"><h3>Soal 2</h3><span class="soal-meta-text">Benar / Salah</span></div><details class="passage-drawer"><summary>Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam area ini untuk membaca teks lengkap.</div><p>Laras memandangi tungku pembakaran gerabah di halaman belakang yang kini dingin dan berdebu. Sejak pabrik plastik dari kota membuka agen distribusi di ujung desa, pesanan tempayan tanah liat milik mendiang ayahnya menyusut drastis. Pagi itu, Pak Karta, ketua koperasi desa, kembali datang membawa map cokelat berisi draf perjanjian jual beli lahan.</p><p>&quot;Pikirkan baik-baik, Ras. Uang ganti ruginya cukup untuk melunasi utang berobat ibumu dan membuka toko kelontong di jalan raya. Buat apa mempertahankan tungku tua yang hanya mengundang asap dan kemiskinan?&quot; ujar Pak Karta sambil mengetukkan ujung sepatunya ke lantai tanah.</p><p>Laras terdiam, jemarinya meremas ujung kebaya lusuh yang dikenakannya. Di satu sisi, tagihan rumah sakit ibunya terus menumpuk bagai air bah yang siap menenggelamkan mereka kapan saja. Namun, di sisi lain, tungku batu bata itu bukan sekadar tumpukan tanah; di sanalah ayahnya menanamkan harga diri keluarga dan napas tradisi leluhur selama empat dekade. Menjual tanah itu sama saja dengan memadamkan pelita terakhir yang diwariskan ayahnya. Sementara itu, sebagian tetangga mulai mencibirnya sebagai perempuan keras kepala yang menolak kemajuan zaman.</p><p>&quot;Beri saya waktu dua hari, Pak,&quot; ucap Laras pelan, suaranya bergetar menahan sesak di dada.</p><p>Pak Karta menghela napas panjang, lalu melangkah pergi tanpa menoleh. Sepeninggal tamu itu, angin kemarau berembus kencang, menerbangkan abu dingin dari mulut tungku hingga menempel di pelupuk mata Laras. Ia menatap langit kelabu yang menggantung rendah di atas atap rumbia. Di balik dinding kamar, batuk kering ibunya kembali terdengar, memecah kesunyian siang yang terasa kian menghimpit. Laras tahu, keputusan yang harus ia ambil dalam dua hari ke depan tidak hanya menentukan nasib perut mereka, tetapi juga martabat yang selama ini dijaga keluarganya.</p></div></details><p>Tentukan apakah setiap pernyataan berikut <strong>BENAR</strong> atau <strong>SALAH</strong> berdasarkan analisis sudut pandang, latar suasana, dan nilai yang terefleksi dalam kutipan cerpen tersebut!</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>No</th><th>Pernyataan</th><th>Benar</th><th>Salah</th></tr><tr><td>1</td><td>Kutipan menggunakan sudut pandang orang ketiga terarah karena narator hanya menyelami pergolakan batin Laras tanpa menembus pikiran Pak Karta.</td><td></td><td></td></tr><tr><td>2</td><td>Latar suasana psikologis yang tertekan dibangun melalui perpaduan citraan alam seperti <em>langit kelabu</em> dan gestur fisik tokoh yang <em>meremas ujung kebaya</em>.</td><td></td><td></td></tr><tr><td>3</td><td>Tindakan Pak Karta yang menawarkan jual beli lahan mencerminkan nilai budaya gotong royong untuk melestarikan kerajinan gerabah desa.</td><td></td><td></td></tr></table></div><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Benar - Benar - Benar</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Benar - Benar - Salah</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Benar - Salah - Benar</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Salah - Benar - Salah</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Salah - Salah - Benar</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: B</strong></p><p>Mari kita uji setiap pernyataan langsung dengan bukti di dalam kutipan:</p><ol><li><strong>Benar:</strong> Pencerita menyebut nama <em>Laras</em> dan kata <em>ia</em>, serta hanya masuk ke pikiran dan perasaan Laras tanpa pernah membaca isi hati Pak Karta. Ini ciri sudut pandang orang ketiga terarah (terbatas).</li><li><strong>Benar:</strong> Gambaran alam (<em>langit kelabu</em>, <em>abu dingin</em>) berpadu dengan gerak tubuh gugup (<em>meremas ujung kebaya</em>, <em>suara bergetar</em>) untuk membangun suasana batin yang tertekan.</li><li><strong>Salah:</strong> Pak Karta justru membujuk Laras menjual lahan tungku agar diubah menjadi toko kelontong, bukan melestarikan kerajinan gerabah.</li></ol><p>Jadi, urutan yang tepat adalah <strong>Benar - Benar - Salah (B)</strong>.</p></div></article><article class="soal-item"><div class="soal-head"><h3>Soal 3</h3><span class="soal-meta-text">PG 5 Opsi</span></div><details class="passage-drawer"><summary>Baca Wacana Utama</summary><div class="passage-box"><div class="passage-hint">Geser di dalam area ini untuk membaca teks lengkap.</div><p>Laras memandangi tungku pembakaran gerabah di halaman belakang yang kini dingin dan berdebu. Sejak pabrik plastik dari kota membuka agen distribusi di ujung desa, pesanan tempayan tanah liat milik mendiang ayahnya menyusut drastis. Pagi itu, Pak Karta, ketua koperasi desa, kembali datang membawa map cokelat berisi draf perjanjian jual beli lahan.</p><p>&quot;Pikirkan baik-baik, Ras. Uang ganti ruginya cukup untuk melunasi utang berobat ibumu dan membuka toko kelontong di jalan raya. Buat apa mempertahankan tungku tua yang hanya mengundang asap dan kemiskinan?&quot; ujar Pak Karta sambil mengetukkan ujung sepatunya ke lantai tanah.</p><p>Laras terdiam, jemarinya meremas ujung kebaya lusuh yang dikenakannya. Di satu sisi, tagihan rumah sakit ibunya terus menumpuk bagai air bah yang siap menenggelamkan mereka kapan saja. Namun, di sisi lain, tungku batu bata itu bukan sekadar tumpukan tanah; di sanalah ayahnya menanamkan harga diri keluarga dan napas tradisi leluhur selama empat dekade. Menjual tanah itu sama saja dengan memadamkan pelita terakhir yang diwariskan ayahnya. Sementara itu, sebagian tetangga mulai mencibirnya sebagai perempuan keras kepala yang menolak kemajuan zaman.</p><p>&quot;Beri saya waktu dua hari, Pak,&quot; ucap Laras pelan, suaranya bergetar menahan sesak di dada.</p><p>Pak Karta menghela napas panjang, lalu melangkah pergi tanpa menoleh. Sepeninggal tamu itu, angin kemarau berembus kencang, menerbangkan abu dingin dari mulut tungku hingga menempel di pelupuk mata Laras. Ia menatap langit kelabu yang menggantung rendah di atas atap rumbia. Di balik dinding kamar, batuk kering ibunya kembali terdengar, memecah kesunyian siang yang terasa kian menghimpit. Laras tahu, keputusan yang harus ia ambil dalam dua hari ke depan tidak hanya menentukan nasib perut mereka, tetapi juga martabat yang selama ini dijaga keluarganya.</p></div></details><p>Pesan tersirat yang paling relevan dengan refleksi nilai moral dan sosial dari sikap Laras saat meminta waktu dua hari kepada Pak Karta adalah ....</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">perubahan zaman menuntut generasi muda meninggalkan tradisi lama agar tidak tertinggal secara ekonomi</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">keputusan besar yang menyangkut tanggung jawab keluarga dan nilai luhur perlu dipertimbangkan secara cermat tanpa tergesa-gesa</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">tekanan dari lingkungan sekitar harus dilawan dengan mempertahankan prinsip meskipun mengabaikan keselamatan anggota keluarga</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">bantuan finansial dari pihak luar sebaiknya ditolak apabila bertentangan dengan keinginan pribadi</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">bakti seorang anak kepada orang tua hanya dapat dibuktikan dengan mempertahankan benda peninggalan keluarga</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: B</strong></p><p>Perhatikan sikap Laras pada paragraf keempat dan kelima: ia tidak langsung menolak ataupun menyetujui tawaran Pak Karta, melainkan meminta waktu dua hari.</p><p>Alasan di balik sikap itu jelas tertulis di akhir cerita—Laras harus menimbang dua tanggung jawab besar sekaligus, yakni biaya hidup serta pengobatan ibunya dan martabat warisan ayahnya. Oleh karena itu, pesan tersirat yang paling tepat adalah <strong>keputusan besar yang menyangkut tanggung jawab keluarga dan nilai luhur perlu dipertimbangkan secara cermat tanpa tergesa-gesa (B)</strong>.</p><ul><li><strong>Opsi A salah:</strong> Bertentangan dengan batin Laras yang tetap menghargai tradisi ayahnya.</li><li><strong>Opsi C dan E salah:</strong> Bersifat ekstrem karena memakai kata <em>mengabaikan keselamatan</em> dan <em>hanya dapat dibuktikan</em>.</li><li><strong>Opsi D salah:</strong> Keliru karena Laras belum menolak tawaran Pak Karta.</li></ul></div></article></div></section>
     </div>
-    <div class="footer">content/lbi/lbi-03-01.json &middot; 2026-12-28 09:59 WIB</div>
+    <div class="footer">content/lbi/lbi-03-01.json &middot; 2026-12-28 12:58 WIB</div>
   </main>
   
 <script>
@@ -881,7 +1793,7 @@
       });
     }
 
-    function setRevealState(btn, open) {
+    function setRevealState(btn, open, pickedIdx = null) {
       const revId = btn.getAttribute('data-reveal');
       const box = document.getElementById(revId);
       if (!box) return;
@@ -890,8 +1802,8 @@
       const labelOpen = btn.getAttribute('data-label-open') || 'Sembunyikan Pembahasan';
       btn.textContent = open ? labelOpen : labelClosed;
       const tcId = btn.getAttribute('data-tc');
-      if (tcId && open) highlightTcGroup(tcId, null);
-      const card = btn.closest('.card');
+      if (tcId && open) highlightTcGroup(tcId, pickedIdx);
+      const card = btn.closest('.card, .soal-item');
       if (card) {
         card.querySelectorAll('.bs-ans').forEach((el) => el.classList.toggle('open', open));
       }
@@ -902,9 +1814,9 @@
       opt.addEventListener('click', () => {
         const gid = opt.getAttribute('data-group');
         const oi = parseInt(opt.getAttribute('data-oi'), 10);
-        highlightTcGroup(gid, oi);
         const btn = document.querySelector('.btn-toggle[data-tc="' + gid + '"]');
-        if (btn) setRevealState(btn, true);
+        if (btn) setRevealState(btn, true, oi);
+        else highlightTcGroup(gid, oi);
       });
     });
 

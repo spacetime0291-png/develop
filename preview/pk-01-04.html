@@ -759,7 +759,88 @@
   }
   .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
   .katex { font-size: 1em; }
-  /* Index page */
+  /* Index page (quieter, anti-slop per DESIGN.md) */
+  .topbar-title {
+    color: var(--text-strong);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .is-index .topbar {
+    background: rgba(11, 17, 32, 0.92);
+    border-bottom: 1px solid var(--border);
+    padding: 9px 2px;
+    margin-bottom: 18px;
+  }
+  .is-index .font-ctrl {
+    background: transparent;
+    border-color: var(--border);
+  }
+  .is-index .font-ctrl button {
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 9px;
+  }
+  .is-index .font-ctrl button:hover {
+    color: var(--text-strong);
+    background: var(--surface);
+  }
+  .is-index .font-ctrl button#font-reset {
+    color: var(--text-strong);
+    border-color: var(--border);
+  }
+  .index-head {
+    margin: 0 2px 16px;
+  }
+  .index-head h1 {
+    margin: 0 0 4px;
+    font-size: 1.35em;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--text-strong);
+    line-height: 1.25;
+  }
+  .index-head p {
+    margin: 0;
+    font-size: 0.9em;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 8px;
+  }
+  .filter-bar-sub {
+    margin-bottom: 16px;
+  }
+  .filter-chip {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.78em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+  }
+  .filter-chip:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .filter-chip.active {
+    background: var(--surface-3);
+    border-color: var(--border-strong);
+    color: var(--text-strong);
+  }
+  .index-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
   .index-link {
     display: block;
     text-decoration: none;
@@ -767,43 +848,874 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 12px 13px;
-    margin-bottom: 8px;
+    padding: 13px 14px;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
   }
-  .index-link:hover { border-color: var(--accent); }
-  .index-link.is-todo { opacity: 0.78; }
-  .index-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; align-items: center; }
-  .index-pill {
-    display: inline-block;
-    padding: 1px 7px;
-    border-radius: 999px;
-    font-size: 0.7em;
-    font-weight: 700;
-    border: 1px solid var(--border-strong);
-    background: var(--surface-2);
-    color: var(--accent-soft);
+  .index-link:hover {
+    border-color: var(--border-strong);
+    background: #131c2e;
   }
-  .index-pill.ready { background: var(--ok-soft); border-color: var(--ok); color: var(--ok-text); }
-  .index-pill.todo { background: var(--surface-2); border-color: var(--border-strong); color: var(--text-muted); }
-  .index-pill.unik { background: rgba(167, 139, 250, 0.16); border-color: rgba(167, 139, 250, 0.42); color: #DDD6FE; }
-  .index-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; font-size: 0.95em; }
-  .index-meta { font-size: 0.77em; color: var(--text-muted); }
-  .filter-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
-  .filter-chip {
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
+  .index-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .index-link.is-todo .index-title {
+    color: var(--text);
+  }
+  .index-row-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .index-code {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.75em;
+    font-weight: 500;
+    letter-spacing: 0.02em;
     color: var(--text-muted);
-    border-radius: 999px;
-    padding: 4px 10px;
-    font-size: 0.76em;
-    font-weight: 600;
-    cursor: pointer;
   }
-  .filter-chip.active { background: #0284C7; border-color: var(--accent); color: #fff; }
+  .index-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.75em;
+    font-weight: 500;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .index-status.ready {
+    color: var(--ok-text);
+  }
+  .index-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--ok);
+    flex-shrink: 0;
+  }
+  .index-title {
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: 1.02em;
+    line-height: 1.38;
+    margin: 0 0 4px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .index-meta {
+    font-size: 0.8em;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+  }
   .footer { margin-top: 20px; text-align: center; font-size: 11px; color: #64748B; }
   @media (max-width: 390px) {
     body { padding: 8px 6px 40px; }
     .card { padding: 12px; }
+  }
+
+  /* Module content page (quieter, anti-slop per DESIGN.md — scoped to .is-module) */
+  .is-module {
+    padding: 0 4px;
+  }
+  .is-module .topbar {
+    background: rgba(11, 17, 32, 0.94);
+    border-bottom: 1px solid var(--border);
+    padding: 9px 2px;
+    margin-bottom: 18px;
+  }
+  .is-module .topbar a {
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 13px;
+    transition: color 0.15s ease;
+  }
+  .is-module .topbar a:hover {
+    color: var(--text-strong);
+  }
+  .is-module .font-ctrl {
+    background: transparent;
+    border-color: var(--border);
+  }
+  .is-module .font-ctrl button {
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 9px;
+  }
+  .is-module .font-ctrl button:hover {
+    color: var(--text-strong);
+    background: var(--surface);
+  }
+  .is-module .font-ctrl button#font-reset {
+    color: var(--text-strong);
+    border-color: var(--border);
+  }
+  .is-module #content-root {
+    line-height: 1.64;
+  }
+  .is-module #content-root h1 {
+    margin: 0 0 6px;
+    font-size: 1.32em;
+    font-weight: 600;
+    line-height: 1.28;
+    letter-spacing: -0.018em;
+    color: var(--text-strong);
+  }
+  .is-module #content-root h2 {
+    margin: 0 0 10px;
+    font-size: 1.08em;
+    font-weight: 600;
+    line-height: 1.34;
+    letter-spacing: -0.012em;
+    color: var(--text-strong);
+  }
+  .is-module #content-root h3 {
+    margin: 0 0 8px;
+    font-size: 1em;
+    font-weight: 600;
+    line-height: 1.38;
+    color: var(--text-strong);
+  }
+  .is-module #content-root p {
+    margin: 0 0 10px;
+    color: var(--text);
+  }
+  .is-module #content-root ul,
+  .is-module #content-root ol {
+    margin: 6px 0 10px 18px;
+  }
+  .is-module #content-root li {
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .is-module blockquote {
+    margin: 10px 0;
+    padding: 4px 0 4px 12px;
+    background: transparent;
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0;
+    color: var(--text);
+    font-size: 0.95em;
+  }
+  .is-module code {
+    background: var(--surface-3);
+    color: var(--text-strong);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.85em;
+  }
+  .is-module .footer {
+    margin-top: 32px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: #64748B;
+  }
+
+  /* Module Header — max 2 quiet text markers, no badge soup */
+  .mod-header {
+    padding: 2px 0 4px;
+  }
+  .mod-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 0.78em;
+    color: var(--text-muted);
+    line-height: 1.3;
+  }
+  .mod-code {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--text-muted);
+  }
+  .mod-meta-sep {
+    color: var(--border-strong);
+  }
+  .mod-sub {
+    margin-top: 4px;
+    font-size: 0.86em;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  /* Main Sections — strong top dividers & clear reading flow */
+  .mod-section {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border-strong);
+  }
+  .mod-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .mod-section-head .mod-sec-title {
+    margin: 0;
+  }
+  .mod-kicker {
+    display: block;
+    font-size: 0.76em;
+    font-weight: 500;
+    color: var(--accent-soft);
+    margin-bottom: 4px;
+    letter-spacing: 0.01em;
+  }
+  .mod-count {
+    font-size: 0.78em;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .mod-intro {
+    margin: 0 0 14px;
+    padding-left: 12px;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.94em;
+  }
+  .mod-intro p { margin-bottom: 6px; }
+  .mod-intro p:last-child { margin-bottom: 0; }
+
+  /* Visuals & Diagrams — keep SVG clean without stacked frames */
+  .is-module .svg-wrap {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    margin: 12px 0;
+    overflow: hidden;
+    text-align: center;
+  }
+  .is-module .svg-wrap svg {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* Flattened Rule List (Konsep Inti) — hairlines & border-left, zero nested cards */
+  .is-module .rule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 6px;
+  }
+  .is-module .rule-card {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    padding: 15px 0;
+  }
+  .is-module .rule-card:first-child {
+    border-top: none;
+    padding-top: 6px;
+  }
+  .is-module .rule-card:last-child {
+    padding-bottom: 2px;
+  }
+  .is-module .rule-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .is-module .rule-title {
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: 0.98em;
+    line-height: 1.38;
+  }
+  .is-module .cell-simbol {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78em;
+    color: var(--text-muted);
+    background: transparent;
+    border: none;
+    padding: 0;
+    border-radius: 0;
+    font-weight: 500;
+  }
+  .is-module .rule-example {
+    font-size: 0.91em;
+    color: var(--text);
+    background: transparent;
+    border: none;
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0;
+    padding: 2px 0 2px 11px;
+    margin: 0 0 10px;
+  }
+  .is-module .rule-pair {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .is-module .rule-ok,
+  .is-module .rule-err {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 1px 0 1px 11px;
+    font-size: 0.89em;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .is-module .rule-ok {
+    border-left: 2px solid rgba(34, 197, 94, 0.55);
+  }
+  .is-module .rule-err {
+    border-left: 2px solid rgba(239, 68, 68, 0.48);
+  }
+  .is-module .rule-tag {
+    display: inline;
+    font-size: 0.88em;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    margin-right: 5px;
+    margin-bottom: 0;
+  }
+  .is-module .rule-ok .rule-tag { color: var(--ok-text); }
+  .is-module .rule-err .rule-tag { color: var(--err-text); }
+  .is-module .rule-err .rule-tag::after,
+  .is-module .rule-ok .rule-tag::after {
+    content: ":";
+  }
+
+  /* Laci Referensi — single quiet outer surface, flat hairline groups & items */
+  .is-module details.drawer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin: 0;
+    overflow: hidden;
+  }
+  .is-module details.drawer-card > summary {
+    padding: 13px 14px;
+    font-weight: 600;
+    font-size: 0.94em;
+    color: var(--text-strong);
+    line-height: 1.38;
+  }
+  .is-module details.drawer-card > summary::after {
+    color: var(--text-muted);
+    font-size: 0.9em;
+  }
+  .is-module .drawer-body {
+    padding: 0 14px 12px;
+    border-top: 1px solid var(--border);
+  }
+  .drawer-meta {
+    margin: 10px 0 4px;
+    font-size: 0.81em;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .drawer-legend {
+    margin: 4px 0 10px;
+    font-size: 0.76em;
+    color: #64748B;
+    line-height: 1.4;
+  }
+  .is-module details.drawer-group {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    margin-top: 0;
+    overflow: visible;
+  }
+  .is-module details.drawer-group > summary {
+    padding: 11px 0;
+    font-weight: 600;
+    font-size: 0.89em;
+    color: var(--text-strong);
+  }
+  .is-module details.drawer-group > summary::after {
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .is-module .drawer-group-body {
+    padding: 0 0 12px;
+    border-top: none;
+  }
+  .drawer-group-desc {
+    margin: 0 0 6px;
+    font-size: 0.82em;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .is-module .drawer-item {
+    background: transparent;
+    border: none;
+    border-top: 1px solid rgba(30, 41, 59, 0.75);
+    border-radius: 0;
+    padding: 10px 0;
+    margin-top: 0;
+    font-size: 0.87em;
+    line-height: 1.5;
+  }
+  .is-module .drawer-item:first-of-type {
+    border-top: none;
+    padding-top: 4px;
+  }
+  .is-module .drawer-item:last-of-type {
+    padding-bottom: 2px;
+  }
+  .is-module .drawer-item-title {
+    font-weight: 600;
+    color: var(--text-strong);
+    margin-bottom: 3px;
+  }
+  .is-module .drawer-field {
+    margin-top: 4px;
+    color: var(--text);
+  }
+  .is-module .drawer-field-ex {
+    padding-left: 9px;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.96em;
+  }
+  .is-module .drawer-field-trap {
+    padding-left: 9px;
+    border-left: 2px solid rgba(252, 211, 77, 0.42);
+    color: var(--text-muted);
+    font-size: 0.94em;
+  }
+  .is-module .drawer-field-label {
+    display: inline;
+    font-size: 0.9em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-right: 4px;
+  }
+  .is-module .drawer-field-trap .drawer-field-label {
+    color: var(--warn-text);
+  }
+  .is-module .drawer-item .svg-wrap {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 8px 0 2px;
+    padding: 6px;
+  }
+
+  /* Trap list (Yang Sering Bikin Terkecoh) */
+  .trap-list {
+    margin: 4px 0 0;
+    padding: 0 0 0 12px;
+    list-style: none;
+    border-left: 2px solid rgba(252, 211, 77, 0.42);
+  }
+  .trap-list li {
+    margin-bottom: 8px;
+    font-size: 0.93em;
+    line-height: 1.54;
+    color: var(--text);
+  }
+  .trap-list li:last-child { margin-bottom: 0; }
+
+  /* Wacana Drawer & Box */
+  .is-module details.passage-drawer {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 8px 0 12px;
+  }
+  .is-module details.passage-drawer > summary {
+    padding: 9px 12px;
+    font-size: 0.85em;
+    font-weight: 500;
+    color: var(--text-strong);
+  }
+  .is-module details.passage-drawer > summary::after {
+    font-size: 0.85em;
+    color: var(--text-muted);
+  }
+  .is-module .passage-box {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 12px;
+    max-height: 300px;
+    font-size: 0.91em;
+    line-height: 1.65;
+  }
+  .passage-standalone {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    max-height: 320px;
+    overflow-y: auto;
+    font-size: 0.91em;
+    line-height: 1.65;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Variasi Navigation — quiet single progressive strip */
+  .is-module .var-nav { margin: 2px 0 14px; }
+  .is-module .var-pills { gap: 6px; }
+  .is-module .var-pill {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    border-radius: 8px;
+    padding: 5px 11px;
+    font-size: 0.8em;
+    font-weight: 500;
+    min-width: 38px;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  }
+  .is-module .var-pill:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .is-module .var-pill.active {
+    background: var(--surface-3);
+    border-color: var(--accent);
+    color: var(--accent-soft);
+    font-weight: 600;
+  }
+
+  /* Tebak Cepat — single calm surface directly on bg */
+  .is-module .tc-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0 8px;
+  }
+  .is-module .tc-tag {
+    display: block;
+    font-size: 0.76em;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    color: var(--accent-soft);
+    margin-bottom: 5px;
+  }
+  .is-module .tc-question {
+    font-weight: 500;
+    color: var(--text-strong);
+    font-size: 0.94em;
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  .is-module .tc-explain {
+    background: transparent;
+    border-left: 2px solid rgba(34, 197, 94, 0.6);
+    border-radius: 0;
+    padding: 2px 0 2px 11px;
+    margin: 0 0 12px;
+    font-size: 0.91em;
+    color: var(--text);
+  }
+  .is-module .opsi-item {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 11px;
+    margin-bottom: 7px;
+    font-size: 0.92em;
+    line-height: 1.48;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .is-module .tc-box .opsi-item {
+    background: var(--bg);
+  }
+  .is-module button.opsi-item:not(.benar):not(.salah):hover {
+    border-color: var(--border-strong);
+    background: var(--surface-2);
+  }
+  .is-module .opsi-item.benar,
+  .is-module .tc-box .opsi-item.benar {
+    border-color: rgba(34, 197, 94, 0.65);
+    background: rgba(20, 83, 45, 0.24);
+    color: var(--text-strong);
+  }
+  .is-module .opsi-item.salah,
+  .is-module .tc-box .opsi-item.salah {
+    border-color: rgba(239, 68, 68, 0.55);
+    background: rgba(127, 29, 29, 0.22);
+    color: #FEE2E2;
+  }
+  .is-module .opsi-label {
+    font-weight: 600;
+    color: var(--text-muted);
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.9em;
+    min-width: 22px;
+  }
+  .is-module .opsi-item.benar .opsi-label { color: var(--ok-text); }
+  .is-module .opsi-item.salah .opsi-label { color: var(--err-text); }
+
+  /* Diff Cards (Salah -> Benar) — flattened hairlines */
+  .is-module .diff-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 10px 0;
+  }
+  .is-module .diff-card {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    padding: 12px 0;
+    font-size: 0.9em;
+  }
+  .is-module .diff-card:first-child { border-top: none; padding-top: 4px; }
+  .is-module .diff-label {
+    font-size: 0.8em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .is-module .diff-bad,
+  .is-module .diff-good {
+    background: transparent;
+    border-radius: 0;
+    padding: 2px 0 2px 10px;
+    margin-bottom: 6px;
+    font-size: 0.95em;
+  }
+  .is-module .diff-bad {
+    border-left: 2px solid rgba(239, 68, 68, 0.55);
+    color: #FECACA;
+  }
+  .is-module .diff-good {
+    border-left: 2px solid rgba(34, 197, 94, 0.6);
+    color: #DCFCE7;
+  }
+  .is-module .diff-note {
+    margin-top: 4px;
+    font-size: 0.86em;
+    color: var(--text-muted);
+  }
+
+  /* X-Ray Bukti — quiet left-accent note, no bordered pill */
+  .is-module .xray-box {
+    background: transparent;
+    border: none;
+    border-left: 2px solid rgba(56, 189, 248, 0.6);
+    border-radius: 0;
+    padding: 2px 0 2px 12px;
+    margin: 10px 0 12px;
+    font-size: 0.9em;
+  }
+  .is-module .xray-tag {
+    display: block;
+    font-size: 0.82em;
+    font-weight: 600;
+    color: var(--accent-soft);
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin-bottom: 4px;
+  }
+  .is-module .xray-quote {
+    color: var(--text-strong);
+    font-style: italic;
+    margin-bottom: 4px;
+  }
+  .is-module .xray-para {
+    color: var(--ok-text);
+    font-size: 0.94em;
+  }
+
+  /* Kunci Pembeda callout inside reveal box */
+  .kunci-note {
+    margin-top: 12px;
+    padding: 2px 0 2px 11px;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.91em;
+  }
+  .kunci-note p:last-child { margin-bottom: 0; }
+
+  /* Uji Pemahaman — separated by clean horizontal dividers */
+  .soal-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .soal-item {
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+  }
+  .soal-item:first-child {
+    border-top: none;
+    padding-top: 6px;
+  }
+  .soal-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .soal-head h3 {
+    margin: 0 !important;
+    font-size: 0.98em;
+    font-weight: 600;
+    color: var(--text-strong);
+  }
+  .soal-meta-text {
+    font-size: 0.78em;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  /* Format soal — flattened P vs Q, KD, BS, Isian Singkat */
+  .is-module .pq-grid {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    gap: 0;
+    margin: 10px 0 12px;
+    overflow: hidden;
+  }
+  .is-module .pq-col {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 10px 12px;
+  }
+  .is-module .pq-col + .pq-col {
+    border-left: 1px solid var(--border);
+  }
+  .is-module .pq-head {
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 0.8em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+  .is-module .kd-stmt {
+    background: transparent;
+    border: none;
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0;
+    padding: 2px 0 2px 11px;
+    margin: 8px 0;
+    font-size: 0.93em;
+  }
+  .is-module .bs-list {
+    gap: 0;
+    margin: 10px 0 12px;
+    border-top: 1px solid var(--border);
+  }
+  .is-module .bs-card {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    padding: 10px 0;
+    font-size: 0.91em;
+  }
+  .is-module .bs-no {
+    font-size: 0.78em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+  }
+  .is-module .bs-ans {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(30, 41, 59, 0.7);
+    font-size: 0.88em;
+    color: var(--text-muted);
+  }
+  .is-module .bs-pill-true,
+  .is-module .bs-pill-false {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin-right: 6px;
+    font-size: 0.94em;
+    font-weight: 600;
+  }
+  .is-module .bs-pill-true { color: var(--ok-text); }
+  .is-module .bs-pill-false { color: var(--err-text); }
+  .is-module .short-answer-box {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 10px 0 6px;
+  }
+  .is-module .short-answer-label {
+    font-size: 0.78em;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: none;
+    letter-spacing: 0;
+    margin-bottom: 6px;
+  }
+  .is-module .short-answer-input {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    padding: 10px 12px;
+  }
+
+  /* Buttons & Reveal */
+  .is-module .btn-toggle {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--accent-soft);
+    font-size: 0.87em;
+    font-weight: 500;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .is-module .btn-toggle:hover {
+    border-color: var(--accent);
+    background: var(--surface-3);
+  }
+  .is-module .reveal-box {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .is-module .step-block {
+    border-left: 2px solid var(--border-strong);
+    padding-left: 12px;
+    margin: 8px 0;
+  }
+  .is-module .table-wrap {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .is-module th {
+    background: var(--surface-3);
+    font-weight: 600;
+  }
+  @media (max-width: 390px) {
+    body { padding: 8px 10px 44px; }
+    .is-module { padding: 0 2px; }
   }
 </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
@@ -813,21 +1725,21 @@
 
 </head>
 <body>
-  <main class="container">
+  <main class="container is-module">
     <div class="topbar">
       <a href="index.html">&larr; Daftar</a>
       <div class="font-ctrl" aria-label="Ukuran teks"><button type="button" id="font-dec" aria-label="Perkecil teks">A-</button><button type="button" id="font-reset" aria-label="Reset ukuran teks">A</button><button type="button" id="font-inc" aria-label="Perbesar teks">A+</button></div>
     </div>
     <div id="content-root">
-      <div class="card"><div class="meta-row"><span class="badge">Subtes 4: Pengetahuan Kuantitatif (PK)</span><span class="badge">INTI</span><span class="badge-freq">&#128293; Sangat Tinggi</span></div><h1>Persamaan dan Pertidaksamaan Linear &amp; Nilai Mutlak</h1><div class="cell-sub">Bab 1: Bilangan dan Operasi Aljabar</div></div>
-<div class="card"><h2>Pemantik Cepat</h2><p>Diketahui $-3 &lt; x &lt; 2$ dan $-4 &lt; y &lt; -1$. Berapakah batas bawah terkecil dari hasil kali $xy$?</p><div style="margin-top:8px;"><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item" ><div class="opsi-text">$-2$</div></div><div class="opsi-item benar" ><div class="opsi-text">$-8$</div></div><p>Banyak peserta langsung mengalikan batas kanan dengan batas kanan dan mendapat $-2$. Padahal, karena tandanya campur positif-negatif, perkalian silang $(2)(-4) = -8$ justru menghasilkan nilai paling kecil.</p></div></div></div>
-<div class="card"><h2>Ringkasan Konsep</h2><ul><li><strong>SPL Dua Variabel</strong> ($a_1x+b_1y=c_1$ dan $a_2x+b_2y=c_2$): Punya 1 solusi jika $\frac{a_1}{a_2} \neq \frac{b_1}{b_2}$; solusi tak hingga jika $\frac{a_1}{a_2} = \frac{b_1}{b_2} = \frac{c_1}{c_2}$; tidak ada solusi jika $\frac{a_1}{a_2} = \frac{b_1}{b_2} \neq \frac{c_1}{c_2}$.</li><li><strong>Pertidaksamaan Pecahan</strong>: Pindahkan semua suku ke kiri sampai ruas kanan jadi $0$, lalu uji tanda di garis bilangan. Ingat, penyebut tidak boleh $0$.</li><li><strong>Nilai Mutlak</strong>: $|u| = u$ saat $u \ge 0$, dan $|u| = -u$ saat $u &lt; 0$. Untuk $k &gt; 0$, bentuk $|u| &lt; k$ berarti $-k &lt; u &lt; k$.</li></ul></div>
-<details class="drawer-card"><summary>Katalog Rumus &amp; Sifat Persamaan, Pertidaksamaan Linear, dan Nilai Mutlak</summary><div class="drawer-body"><div class="cell-sub" style="margin-top:8px;">3 kelompok &middot; 11 entri — buka bila perlu. Ringkasan rumus inti, syarat wajib, dan trik cepat menaklukkan soal linear dan nilai mutlak di PK UTBK.</div><details class="drawer-group"><summary>Sistem Persamaan Linear &amp; Pertidaksamaan Pecahan</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Cara cepat mengecek jumlah solusi SPL berparameter serta menyelesaikan pertidaksamaan linear dan pecahan.</div><div class="drawer-item"><div class="drawer-item-title">Syarat Solusi Tunggal SPL Dua Variabel</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Dua garis berpotongan di tepat satu titik jika perbandingan koefisien $x$ dan $y$ berbeda: $\frac{a_1}{a_2} \neq \frac{b_1}{b_2}$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Sistem $kx + 2y = 5$ dan $3x - y = 4$ punya satu solusi jika $\frac{k}{3} \neq \frac{2}{-1} \Rightarrow$ <strong>$k \neq -6$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Sejajarkan dulu posisi $x$ dan $y$ di kedua persamaan sebelum membandingkan koefisiennya.</div></div><div class="drawer-item"><div class="drawer-item-title">Syarat Solusi Tak Hingga dan Tanpa Solusi</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Garis berimpit (tak hingga solusi) jika $\frac{a_1}{a_2} = \frac{b_1}{b_2} = \frac{c_1}{c_2}$. Garis sejajar (tanpa solusi) jika $\frac{a_1}{a_2} = \frac{b_1}{b_2} \neq \frac{c_1}{c_2}$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Sistem $2x + py = 6$ dan $4x + 6y = q$ tanpa solusi jika $\frac{2}{4} = \frac{p}{6} \neq \frac{6}{q} \Rightarrow$ <strong>$p = 3$ dan $q \neq 12$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Pastikan konstanta $c_1$ dan $c_2$ sama-sama berada di ruas kanan (atau sama-sama di kiri) sebelum dibandingkan.</div></div><div class="drawer-item"><div class="drawer-item-title">Aturan Balik Tanda Pertidaksamaan Linear</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Setiap kali kamu mengali atau membagi kedua ruas dengan bilangan negatif, arah tanda pertidaksamaan wajib dibalik.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Dari $-3x + 7 \le 1$, kita dapat $-3x \le -6$. Bagi kedua ruas dengan $-3$, tandanya berbalik menjadi <strong>$x \ge 2$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Jangan pernah mengalikan kedua ruas dengan bentuk bervariabel kalau kamu belum yakin tandanya selalu positif atau selalu negatif.</div></div><div class="drawer-item"><div class="drawer-item-title">Pertidaksamaan Pecahan dan Syarat Penyebut</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Bentuk $\frac{f(x)}{g(x)} \ge 0$ diselesaikan lewat uji tanda di garis bilangan, dengan syarat mutlak penyebut <strong>$g(x) \neq 0$</strong>.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Untuk $\frac{x - 1}{x + 2} \ge 0$, titik $x = 1$ (bulatan penuh) dan $x = -2$ (bulatan kosong) memberi hasil <strong>$x &lt; -2$ atau $x \ge 1$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Jangan kali silang bentuk $\frac{f(x)}{g(x)} \ge k$. Pindahkan $k$ ke kiri, lalu samakan penyebutnya.</div></div></div></details><details class="drawer-group"><summary>Operasi Rentang Pertidaksamaan Gabungan</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Aturan mencari batas nilai baru dari dua variabel yang masing-masing punya interval sendiri.</div><div class="drawer-item"><div class="drawer-item-title">Pengurangan Dua Interval</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Jika $a &lt; x &lt; b$ dan $c &lt; y &lt; d$, maka rentang selisihnya dibalik silang: <strong>$a - d &lt; x - y &lt; b - c$</strong>.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Untuk $2 &lt; x &lt; 5$ dan $1 &lt; y &lt; 3$, rentang $x - y$ adalah $2 - 3 &lt; x - y &lt; 5 - 1 \Rightarrow$ <strong>$-1 &lt; x - y &lt; 4$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Jangan kurangkan batas bawah dengan batas bawah ($2 - 1$). Nilai terkecil muncul saat $x$ paling kecil dikurangi $y$ paling besar.</div></div><div class="drawer-item"><div class="drawer-item-title">Perkalian Dua Interval Lintas Tanda</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Kalikan keempat pasangan ujung interval ($ac, ad, bc, bd$). Ambil hasil paling kecil sebagai batas bawah dan paling besar sebagai batas atas.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Untuk $-3 &lt; x &lt; 2$ dan $-4 &lt; y &lt; 5$, hasil kalinya $\{12, -15, -8, 10\}$, sehingga <strong>$-15 &lt; xy &lt; 12$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Hati-hati saat mengkuadratkan interval yang melewati angka $0$ (misal $-3 &lt; x &lt; 2$): batas bawahnya pasti $0$, jadi <strong>$0 \le x^2 &lt; 9$</strong>.</div></div><div class="drawer-item"><div class="drawer-item-title">Pembagian Dua Interval Bertanda Sama</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Ubah $\frac{x}{y}$ menjadi $x \cdot \frac{1}{y}$. Jika $c &lt; y &lt; d$ bertanda sama, kebalikannya ikut terbalik: $\frac{1}{d} &lt; \frac{1}{y} &lt; \frac{1}{c}$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Jika $4 &lt; x &lt; 6$ dan $1 &lt; y &lt; 2$, maka $\frac{1}{2} &lt; \frac{1}{y} &lt; 1$. Hasil kalinya memberi <strong>$2 &lt; \frac{x}{y} &lt; 6$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Aturan ini hanya berlaku jika interval $y$ tidak melewati angka $0$. Jika $c &lt; 0 &lt; d$, nilai $\frac{1}{y}$ bisa membesar tanpa batas.</div></div></div></details><details class="drawer-group"><summary>Persamaan &amp; Pertidaksamaan Nilai Mutlak</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Cara menyelesaikan nilai mutlak lewat pemecahan kasus, pemfaktoran kuadrat, dan konsep jarak.</div><div class="drawer-item"><div class="drawer-item-title">Persamaan Nilai Mutlak Dasar $|f(x)| = c$</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Untuk konstanta $c &gt; 0$, pecah persamaan $|f(x)| = c$ menjadi dua cabang: $f(x) = c$ atau $f(x) = -c$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Persamaan $|2x - 3| = 5$ dipecah menjadi $2x - 3 = 5$ atau $2x - 3 = -5$, sehingga <strong>$x = 4$ atau $x = -1$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Kalau ruas kanan bernilai negatif ($c &lt; 0$), langsung berhenti—persamaan itu tidak punya solusi karena nilai mutlak tak pernah negatif.</div></div><div class="drawer-item"><div class="drawer-item-title">Persamaan Dua Nilai Mutlak $|f(x)| = |g(x)|$</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Kuadratkan kedua ruas lalu gunakan selisih kuadrat: $(f(x) + g(x))(f(x) - g(x)) = 0$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Untuk $|x + 1| = |2x - 4|$, langsung faktorkan $(3x - 3)(-x + 5) = 0$, sehingga didapat <strong>$x = 1$ atau $x = 5$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Jangan repot menjabarkan bentuk kuadratnya. Cukup jumlahkan dan kurangkan isi kedua mutlak, jauh lebih cepat dan minim salah hitung.</div></div><div class="drawer-item"><div class="drawer-item-title">Pertidaksamaan Nilai Mutlak Tanda Kurang dan Lebih</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Untuk $k &gt; 0$, tanda kurang artinya diapit ($|u| &lt; k \Leftrightarrow -k &lt; u &lt; k$), sedangkan tanda lebih artinya terpisah ($|u| &gt; k \Leftrightarrow u &lt; -k$ atau $u &gt; k$).</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Pertidaksamaan $|x - 2| &gt; 3$ berarti $x - 2 &lt; -3$ atau $x - 2 &gt; 3$, sehingga <strong>$x &lt; -1$ atau $x &gt; 5$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Jika ruas kanan masih memuat variabel seperti $|f(x)| &lt; g(x)$, wajib iriskan hasil akhir dengan syarat <strong>$g(x) &gt; 0$</strong>.</div></div><div class="drawer-item"><div class="drawer-item-title">Makna Jarak pada Garis Bilangan</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Bentuk $|x - a|$ bisa dibaca sebagai jarak antara titik $x$ dan titik pusat $a$ pada garis bilangan.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Pertidaksamaan $|x - 4| \le 3$ artinya jarak $x$ dari angka $4$ maksimal $3$ satuan ke kiri atau kanan, jadi <strong>$1 \le x \le 7$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Jika bertemu tanda tambah seperti $|x + a|$, ubah jadi $|x - (-a)|$ supaya titik pusatnya terbaca jelas sebagai <strong>$-a$</strong>.</div></div></div></details></div></details>
-<div class="card"><h2>Yang Sering Bikin Terkecoh</h2><ul><li>Langsung kali silang atau membagi kedua ruas pertidaksamaan dengan bentuk bervariabel (seperti $x + 3$) padahal kita belum tahu nilainya positif atau negatif.</li><li>Lupa memberi bulatan kosong pada pembuat nol penyebut saat tanda soal $\le$ atau $\ge$, serta lupa mengecek syarat ruas kanan $\ge 0$ pada persamaan mutlak.</li></ul></div>
-<div class="card"><h2>Variasi Soal</h2><div class="legacy-note">Draf pra-revisi: tab variasi diratakan ke 1 deret progresif.</div><div class="var-nav"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button><button type="button" class="var-pill" data-target="var-5">V5</button></div></div><div class="var-panel active" id="var-1"><h3>V1. Sistem Persamaan Linear dengan Parameter (Menentukan Syarat Solusi Tunggal, Tak Hingga, atau Tidak Ada)</h3><p>Diketahui sistem persamaan linear $kx + 3y = 6$ dan $4x + (k + 1)y = 8$. Tentukan nilai $k$ agar sistem tersebut tidak memiliki penyelesaian!</p><button type="button" class="btn-toggle" data-reveal="rev-var-1"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><p><strong>(1) Jalur Konsep Dasar</strong></p><p>Agar SPL tidak punya solusi, kedua garis harus sejajar tapi tidak berimpit. Syaratnya adalah $\frac{a_1}{a_2} = \frac{b_1}{b_2} \neq \frac{c_1}{c_2}$.</p><p>Masukkan koefisiennya: $\frac{k}{4} = \frac{3}{k + 1} \neq \frac{6}{8}$. Dari persamaan pertama, kali silang menjadi $k(k + 1) = 12$, lalu susun jadi $k^2 + k - 12 = 0$.</p><p>Faktorkan menjadi $(k + 4)(k - 3) = 0$, sehingga muncul dua kandidat: $k = -4$ atau $k = 3$. Karena syarat ketidaksamaan menuntut $\frac{k}{4} \neq \frac{6}{8}$ (artinya $k \neq 3$), nilai yang memenuhi hanyalah <strong>$k = -4$</strong>.</p><p><strong>(2) Jalur Taktis UTBK</strong></p><p>Cari dulu kandidat gradien sama lewat determinan nol: $a_1b_2 - a_2b_1 = 0$, yaitu $k(k + 1) - 12 = 0$. Langsung ketemu $k = -4$ atau $k = 3$.</p><p>Sekarang uji cepat $k = 3$ ke soal: persamaannya jadi $3x + 3y = 6$ dan $4x + 4y = 8$. Kalau disederhanakan, keduanya sama-sama $x + y = 2$ (berimpit, solusinya tak hingga). Karena $k = 3$ gagal, jawaban pasti <strong>$k = -4$</strong>.</p><div class="card-soft"><p>Cari kandidat parameter lewat $a_1b_2 - a_2b_1 = 0$, lalu wajib uji balik ke konstanta agar tidak tertukar antara solusi tak hingga dan tanpa solusi.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Pertidaksamaan Linear dan Pecahan Satu Variabel (Garis Bilangan &amp; Syarat Penyebut $\neq 0$)</h3><div class="svg-wrap"><svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><defs><marker id='nl-arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#E2E8F0'/></marker><marker id='sol-arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#38BDF8'/></marker></defs><text x='200' y='22' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Garis Bilangan (x - 4)/(x + 3) &gt;= 0</text><line x1='42.0' y1='136.8' x2='114.9' y2='136.8' stroke='#38BDF8' stroke-width='3.5'/><line x1='285.1' y1='136.8' x2='358.0' y2='136.8' stroke='#38BDF8' stroke-width='3.5'/><line x1='27' y1='148.8' x2='373' y2='148.8' stroke='#E2E8F0' stroke-width='2' marker-start='url(#nl-arrow)' marker-end='url(#nl-arrow)'/><line x1='42.0' y1='144.8' x2='42.0' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='42.0' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>-6</text><line x1='90.6' y1='144.8' x2='90.6' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='90.6' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>-4</text><line x1='139.2' y1='144.8' x2='139.2' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='139.2' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>-2</text><line x1='187.8' y1='144.8' x2='187.8' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='187.8' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>0</text><line x1='236.5' y1='144.8' x2='236.5' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='236.5' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>2</text><line x1='285.1' y1='144.8' x2='285.1' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='285.1' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>4</text><line x1='333.7' y1='144.8' x2='333.7' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='333.7' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>6</text><text x='78.5' y='124.8' fill='#34D399' font-family='sans-serif' font-size='16' font-weight='bold' text-anchor='middle'>+</text><text x='187.8' y='124.8' fill='#FB7185' font-family='sans-serif' font-size='16' font-weight='bold' text-anchor='middle'>-</text><text x='321.5' y='124.8' fill='#34D399' font-family='sans-serif' font-size='16' font-weight='bold' text-anchor='middle'>+</text><circle cx='114.9' cy='148.8' r='5.5' fill='#0B1120' stroke='#38BDF8' stroke-width='2.5'/><text x='114.9' y='130.8' fill='#FBBF24' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>-3</text><circle cx='285.1' cy='148.8' r='5.5' fill='#38BDF8' stroke='#E2E8F0' stroke-width='1.5'/><text x='285.1' y='130.8' fill='#FBBF24' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>4</text></svg><div class="cell-sub" style="margin-top:6px;">Garis bilangan bertanda (+ - +) untuk pertidaksamaan rasional (x - 4)/(x + 3) &gt;= 0 dengan x = -3 terbuka dan x = 4 tertutup.</div></div><p>Tentukan himpunan penyelesaian dari pertidaksamaan pecahan $\frac{2x - 1}{x + 3} \ge 1$.</p><button type="button" class="btn-toggle" data-reveal="rev-var-2"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><p><strong>(1) Jalur Konsep Dasar</strong></p><p>Tahan diri untuk tidak langsung kali silang dengan $(x + 3)$ karena kita belum tahu nilainya positif atau negatif. Pindahkan $1$ ke ruas kiri agar ruas kanan jadi $0$: $\frac{2x - 1}{x + 3} - 1 \ge 0$.</p><p>Samakan penyebutnya: $\frac{(2x - 1) - (x + 3)}{x + 3} \ge 0$, yang menyederhana menjadi $\frac{x - 4}{x + 3} \ge 0$.</p><p>Tentukan pembuat nolnya: pembilang $x = 4$ (bulatan penuh karena tanda $\ge$) dan penyebut $x = -3$ (wajib bulatan kosong karena penyebut $\neq 0$). Uji titik mudah $x = 0$ memberi hasil $-\frac{4}{3}$ (negatif). Karena soal meminta $\ge 0$, ambil daerah positif di kiri $-3$ dan kanan $4$: <strong>$x &lt; -3$ atau $x \ge 4$</strong>.</p><p><strong>(2) Jalur Taktis UTBK</strong></p><p>Langsung coret opsi jawaban yang menjebak! Karena $x = -3$ membuat penyebut jadi $0$, semua opsi yang memuat tanda $x \le -3$ pasti salah.</p><p>Setelah itu, cek $x = 4$: hasilnya $\frac{7}{7} \ge 1$ (benar, jadi $4$ harus ikut). Terakhir uji $x = 0$: hasilnya $-\frac{1}{3} \ge 1$ (salah, jadi daerah yang memuat $0$ pasti gugur).</p><div class="card-soft"><p>Wajib nolkan ruas kanan tanpa kali silang variabel, dan selalu beri bulatan kosong pada pembuat nol penyebut meski soal memakai tanda $\le$ atau $\ge$.</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Operasi Rentang Pertidaksamaan Gabungan (Jika $a &lt; x &lt; b$ dan $c &lt; y &lt; d$, cari rentang $x-y, xy, x/y$)</h3><p>Diketahui $-2 &lt; x &lt; 5$ dan $-4 &lt; y &lt; -1$. Tentukan rentang nilai yang tepat untuk $x - y$ dan $\frac{x}{y}$.</p><button type="button" class="btn-toggle" data-reveal="rev-var-3"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><p><strong>(1) Jalur Konsep Dasar</strong></p><p>Dua pertidaksamaan tidak boleh langsung dikurangkan atau dibagi searah. Untuk $x - y$, kalikan dulu rentang $y$ dengan $-1$ (ingat, tanda dibalik): $-4 &lt; y &lt; -1$ berubah menjadi $1 &lt; -y &lt; 4$. Jumlahkan searah dengan $-2 &lt; x &lt; 5$, hasilnya <strong>$-1 &lt; x - y &lt; 9$</strong>.</p><p>Untuk $\frac{x}{y}$, karena rentang $y$ tidak melewati $0$, ubah menjadi $x \cdot \frac{1}{y}$ dengan $-1 &lt; \frac{1}{y} &lt; -\frac{1}{4}$. Kalikan semua pasangan ujungnya lalu ambil nilai paling kecil dan paling besar, didapat <strong>$-5 &lt; \frac{x}{y} &lt; 2$</strong>.</p><p><strong>(2) Jalur Taktis UTBK</strong></p><p>Pakai trik <strong>Uji Empat Sudut</strong>: pasangkan langsung ujung $x \in \{-2, 5\}$ dengan ujung $y \in \{-4, -1\}$.</p><ul><li>Untuk $x - y$: hitung $(-2)-(-1) = -1$, $(-2)-(-4) = 2$, $5-(-1) = 6$, dan $5-(-4) = 9$. Ambil yang paling kecil dan paling besar: <strong>$-1 &lt; x - y &lt; 9$</strong>.</li><li>Untuk $\frac{x}{y}$ (cek dulu $y$ tidak melewati $0$): hitung $\frac{-2}{-4} = \frac{1}{2}$, $\frac{-2}{-1} = 2$, $\frac{5}{-4} = -\frac{5}{4}$, dan $\frac{5}{-1} = -5$. Langsung dapat <strong>$-5 &lt; \frac{x}{y} &lt; 2$</strong>.</li></ul><div class="card-soft"><p>Hitung keempat kombinasi titik ujung interval untuk mencari batas minimum dan maksimum baru, dengan syarat penyebut pada pembagian tidak melewati angka $0$.</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Persamaan Nilai Mutlak Dasar ($|ax + b| = c$ dan $|f(x)| = |g(x)|$)</h3><p>Tentukan jumlah semua nilai $x$ yang memenuhi persamaan nilai mutlak $|2x - 3| = |x + 6|$.</p><button type="button" class="btn-toggle" data-reveal="rev-var-4"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><p><strong>(1) Jalur Konsep Dasar</strong></p><p>Karena kedua ruas sama-sama berada di dalam tanda mutlak, nilainya sudah pasti tak negatif. Persamaan $|f(x)| = |g(x)|$ langsung terpecah menjadi dua kasus sederhana: $f(x) = g(x)$ atau $f(x) = -g(x)$.</p><p>Kasus pertama: $2x - 3 = x + 6 \Rightarrow x = 9$. Kasus kedua: $2x - 3 = -(x + 6) \Rightarrow 3x = -3 \Rightarrow x = -1$. Keduanya valid, jadi jumlah akarnya adalah $9 + (-1) = $ <strong>$8$</strong>.</p><p><strong>(2) Jalur Taktis UTBK</strong></p><p>Gunakan pola selisih dua kuadrat: $[f(x) + g(x)][f(x) - g(x)] = 0$. Langsung jumlahkan dan kurangkan kedua isi mutlaknya:</p><p>$[(2x - 3) + (x + 6)][(2x - 3) - (x + 6)] = 0$, menjadi $(3x + 3)(x - 9) = 0$.</p><p>Tanpa perlu menjabarkan kuadrat, akarnya langsung terbaca $x_1 = -1$ dan $x_2 = 9$, sehingga jumlahnya <strong>$8$</strong>. Catatan penting: jika ruas kanan tidak punya tanda mutlak ($|f(x)| = g(x)$), wajib uji balik syarat $g(x) \ge 0$ agar tidak tertipu akar palsu.</p><div class="card-soft"><p>Bentuk $|f(x)| = |g(x)|$ langsung difaktorkan menjadi $[f(x)+g(x)][f(x)-g(x)] = 0$, sedangkan bentuk $|f(x)| = g(x)$ wajib lolos syarat $g(x) \ge 0$.</p></div></div></div><div class="var-panel" id="var-5"><h3>V5. Pertidaksamaan Nilai Mutlak dan Makna Jarak pada Garis Bilangan</h3><div class="svg-wrap"><svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><defs><marker id='nl-arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#E2E8F0'/></marker><marker id='sol-arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#38BDF8'/></marker></defs><text x='200' y='22' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Garis Bilangan 3 &lt; |2x - 1| &lt;= 7</text><line x1='99.5' y1='136.8' x2='156.9' y2='136.8' stroke='#38BDF8' stroke-width='3.5'/><line x1='243.1' y1='136.8' x2='300.5' y2='136.8' stroke='#38BDF8' stroke-width='3.5'/><line x1='27' y1='148.8' x2='373' y2='148.8' stroke='#E2E8F0' stroke-width='2' marker-start='url(#nl-arrow)' marker-end='url(#nl-arrow)'/><line x1='42.0' y1='144.8' x2='42.0' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='42.0' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>-5</text><line x1='70.7' y1='144.8' x2='70.7' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='70.7' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>-4</text><line x1='99.5' y1='144.8' x2='99.5' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='99.5' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>-3</text><line x1='128.2' y1='144.8' x2='128.2' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='128.2' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>-2</text><line x1='156.9' y1='144.8' x2='156.9' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='156.9' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>-1</text><line x1='185.6' y1='144.8' x2='185.6' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='185.6' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>0</text><line x1='214.4' y1='144.8' x2='214.4' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='214.4' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>1</text><line x1='243.1' y1='144.8' x2='243.1' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='243.1' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>2</text><line x1='271.8' y1='144.8' x2='271.8' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='271.8' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>3</text><line x1='300.5' y1='144.8' x2='300.5' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='300.5' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>4</text><line x1='329.3' y1='144.8' x2='329.3' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='329.3' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>5</text><line x1='358.0' y1='144.8' x2='358.0' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='358.0' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>6</text><circle cx='99.5' cy='148.8' r='5.5' fill='#38BDF8' stroke='#E2E8F0' stroke-width='1.5'/><text x='99.5' y='130.8' fill='#FBBF24' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>-3</text><circle cx='156.9' cy='148.8' r='5.5' fill='#0B1120' stroke='#38BDF8' stroke-width='2.5'/><text x='156.9' y='130.8' fill='#FBBF24' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>-1</text><circle cx='200.0' cy='148.8' r='5.5' fill='#38BDF8' stroke='#E2E8F0' stroke-width='1.5'/><text x='200.0' y='130.8' fill='#FBBF24' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>0,5</text><circle cx='243.1' cy='148.8' r='5.5' fill='#0B1120' stroke='#38BDF8' stroke-width='2.5'/><text x='243.1' y='130.8' fill='#FBBF24' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>2</text><circle cx='300.5' cy='148.8' r='5.5' fill='#38BDF8' stroke='#E2E8F0' stroke-width='1.5'/><text x='300.5' y='130.8' fill='#FBBF24' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>4</text></svg><div class="cell-sub" style="margin-top:6px;">Interpretasi jarak nilai mutlak 1,5 &lt; |x - 0,5| &lt;= 3,5 dari titik pusat 0,5 pada garis bilangan.</div></div><p>Tentukan himpunan penyelesaian dari pertidaksamaan nilai mutlak $3 &lt; |2x - 1| \le 7$.</p><button type="button" class="btn-toggle" data-reveal="rev-var-5"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-5"><p><strong>(1) Jalur Konsep Dasar</strong></p><p>Bentuk $3 &lt; |u| \le 7$ artinya nilai $u$ harus berjarak lebih dari $3$ dan maksimal $7$ dari titik $0$. Di garis bilangan, daerah ini terbagi dua simetris: $-7 \le u &lt; -3$ atau $3 &lt; u \le 7$.</p><p>Masukkan $u = 2x - 1$: kita punya $-7 \le 2x - 1 &lt; -3$ atau $3 &lt; 2x - 1 \le 7$. Tambahkan $1$ ke semua ruas: $-6 \le 2x &lt; -2$ atau $4 &lt; 2x \le 8$. Terakhir bagi $2$, sehingga didapat <strong>$-3 \le x &lt; -1$ atau $2 &lt; x \le 4$</strong>.</p><p><strong>(2) Jalur Taktis UTBK</strong></p><p>Baca sebagai jarak di garis bilangan dengan membagi dua seluruh ruas agar koefisien $x$ menjadi $1$: $1,5 &lt; |x - 0,5| \le 3,5$.</p><p>Artinya, dari titik pusat $0,5$, geser ke kanan sejauh lebih dari $1,5$ sampai $3,5$: batasnya $0,5 + 1,5 = 2$ (kosong) hingga $0,5 + 3,5 = 4$ (penuh), didapat $2 &lt; x \le 4$. Geser ke kiri dengan jarak yang sama: batasnya $0,5 - 3,5 = -3$ (penuh) hingga $0,5 - 1,5 = -1$ (kosong), didapat <strong>$-3 \le x &lt; -1$</strong>.</p><div class="card-soft"><p>Baca $|x - p| &lt; r$ sebagai jarak $x$ ke pusat $p$ kurang dari $r$ (daerah diapit), sedangkan $|x - p| &gt; r$ berarti jaraknya lebih dari $r$ (daerah terpisah).</p></div></div></div></div>
-<h3>Uji Pemahaman (3 Soal)</h3><div class="card"><h3>Soal 1<span class="soal-meta-badge">Pernyataan (1)–(4)</span></h3><div class="svg-wrap"><svg viewBox='0 0 380 230' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><defs><marker id='c-arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#94A3B8'/></marker><marker id='trans-arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#FBBF24'/></marker></defs><text x='190' y='17' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Sistem Persamaan Linear Tanpa Solusi (Garis Sejajar)</text><line x1='35.0' y1='25' x2='35.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='67.0' y1='25' x2='67.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='99.0' y1='25' x2='99.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='131.0' y1='25' x2='131.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='163.0' y1='25' x2='163.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='195.0' y1='25' x2='195.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='227.0' y1='25' x2='227.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='259.0' y1='25' x2='259.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='291.0' y1='25' x2='291.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='323.0' y1='25' x2='323.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='355.0' y1='25' x2='355.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='200.0' x2='355' y2='200.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='182.5' x2='355' y2='182.5' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='165.0' x2='355' y2='165.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='147.5' x2='355' y2='147.5' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='130.0' x2='355' y2='130.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='112.5' x2='355' y2='112.5' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='95.0' x2='355' y2='95.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='77.5' x2='355' y2='77.5' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='60.0' x2='355' y2='60.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='42.5' x2='355' y2='42.5' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='25.0' x2='355' y2='25.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='27' y1='130.0' x2='367' y2='130.0' stroke='#94A3B8' stroke-width='1.5' marker-end='url(#c-arrow)'/><text x='373' y='134.0' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold'>x</text><line x1='163.0' y1='208' x2='163.0' y2='13' stroke='#94A3B8' stroke-width='1.5' marker-end='url(#c-arrow)'/><text x='155.0' y='11' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold'>y</text><text x='35.0' y='144.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>-4</text><text x='67.0' y='144.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>-3</text><text x='99.0' y='144.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>-2</text><text x='131.0' y='144.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>-1</text><text x='195.0' y='144.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>1</text><text x='227.0' y='144.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>2</text><text x='259.0' y='144.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>3</text><text x='291.0' y='144.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>4</text><text x='323.0' y='144.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>5</text><text x='355.0' y='144.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>6</text><text x='158.0' y='203.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>-4</text><text x='158.0' y='185.5' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>-3</text><text x='158.0' y='168.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>-2</text><text x='158.0' y='150.5' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>-1</text><text x='158.0' y='115.5' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>1</text><text x='158.0' y='98.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>2</text><text x='158.0' y='80.5' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>3</text><text x='158.0' y='63.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>4</text><text x='158.0' y='45.5' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>5</text><text x='158.0' y='28.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>6</text><line x1='35.0' y1='147.5' x2='355.0' y2='-27.5' stroke='#38BDF8' stroke-width='2' /><text x='323.0' y='-16.0' fill='#38BDF8' font-family='sans-serif' font-size='11' font-weight='bold'>mx + 2y = 6</text><line x1='35.0' y1='235.0' x2='355.0' y2='60.0' stroke='#34D399' stroke-width='2' /><text x='323.0' y='71.5' fill='#34D399' font-family='sans-serif' font-size='11' font-weight='bold'>3x + (m - 1)y = 6</text></svg><div class="cell-sub" style="margin-top:6px;">Ilustrasi kondisi geometris dua garis sejajar pada sistem persamaan linear yang tidak memiliki penyelesaian.</div></div><p>Diketahui sistem persamaan linear:</p><p>$$\begin{cases} mx + 2y = 6 \\ 3x + (m - 1)y = 6 \end{cases}$$</p><p>tidak memiliki penyelesaian. Berdasarkan nilai $m$ yang memenuhi, perhatikan empat pernyataan berikut:</p><p>(1) Nilai $m = -2$.</p><p>(2) Nilai $m$ memenuhi pertidaksamaan $\frac{x - 1}{x + 2} \le 0$.</p><p>(3) Nilai $m$ memenuhi pertidaksamaan $\frac{x + 2}{x - 1} \le 0$.</p><p>(4) Nilai $m = 3$ juga membuat sistem tidak memiliki solusi.</p><p>Pernyataan mana saja yang bernilai benar?</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">(1), (2), dan (3) SAJA yang benar.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">(1) dan (3) SAJA yang benar.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">(2) dan (4) SAJA yang benar.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">HANYA (4) yang benar.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">SEMUA pernyataan benar.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: B</strong></p><p>Agar tidak punya solusi, syaratnya $\frac{m}{3} = \frac{2}{m - 1} \neq \frac{6}{6}$. Kali silang persamaan pertama: $m(m - 1) = 6 \Rightarrow m^2 - m - 6 = 0$, didapat $m = 3$ atau $m = -2$.</p><p>Uji $m = 3$: rasio jadi $1 = 1 = 1$ (solusi tak hingga), sehingga hanya $m = -2$ yang memenuhi—berarti <strong>(1) benar</strong> dan <strong>(4) salah</strong>.</p><p>Sekarang masukkan $x = -2$ ke dua pertidaksamaan: pada (2), penyebut jadi $0$ sehingga tidak terdefinisi (<strong>salah</strong>). Pada (3), hasilnya $\frac{0}{-3} = 0 \le 0$ (<strong>benar</strong>). Jadi hanya (1) dan (3) yang benar. Jawaban: <strong>B</strong>.</p></div></div><div class="card"><h3>Soal 2<span class="soal-meta-badge">P vs Q (A–D)</span></h3><p>Diketahui bilangan real $x$ memenuhi pertidaksamaan $|2x - 1| &lt; 5$ dan bilangan real $y$ memenuhi $-4 &lt; y &lt; -1$.</p><p>Berdasarkan informasi yang diberikan, manakah hubungan antara kuantitas $P$ dan $Q$ berikut yang benar?</p><div class="pq-grid"><div class="pq-col"><div class="pq-head">$P$</div>Nilai maksimum dari $x - y$ untuk $x, y$ bilangan bulat</div><div class="pq-col"><div class="pq-head">$Q$</div>$6$</div></div><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Kuantitas P lebih besar daripada Q.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Kuantitas P lebih kecil daripada Q.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Kuantitas P sama dengan Q.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: B</strong></p><p>Buka dulu nilai mutlaknya: $|2x - 1| &lt; 5$ berarti $-5 &lt; 2x - 1 &lt; 5$. Tambah $1$ lalu bagi $2$, didapat $-2 &lt; x &lt; 3$.</p><p>Perhatikan syarat di tabel $P$: $x$ dan $y$ harus <strong>bilangan bulat</strong>. Artinya, $x \in \{-1, 0, 1, 2\}$ dan $y \in \{-3, -2\}$.</p><p>Nilai maksimum $x - y$ terjadi saat $x$ paling besar dan $y$ paling kecil: $P = 2 - (-3) = 5$. Hati-hati, kalau kamu lupa syarat bilangan bulat dan memakai ujung $3 - (-4) = 7$, kamu akan terjebak memilih A. Karena $P = 5 &lt; Q = 6$, jawaban: <strong>B</strong>.</p></div></div><div class="card"><h3>Soal 3<span class="soal-meta-badge">Isian Singkat</span></h3><p>Diketahui $x_1$ dan $x_2$ dengan $x_1 &gt; x_2$ adalah penyelesaian dari persamaan nilai mutlak:</p><p>$$|3x - 2| = |x + 6|$$</p><p>Nilai dari $2x_1 - 3x_2$ adalah .... <em>(Tuliskan jawaban dalam bentuk bilangan bulat)</em></p><div class="short-answer-box"><div class="short-answer-label">Jawaban Isian Singkat</div><input type="text" class="short-answer-input" placeholder="Tulis jawaban angka/kata singkat sesuai soal." aria-label="Jawaban isian singkat soal 3" /></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: 11</strong></p><p>Langsung pakai pola $(f + g)(f - g) = 0$ agar cepat: $[(3x - 2) + (x + 6)][(3x - 2) - (x + 6)] = 0$, sehingga menjadi $(4x + 4)(2x - 8) = 0$.</p><p>Akarnya langsung terbaca $x = -1$ dan $x = 4$. Karena soal meminta $x_1 &gt; x_2$, kita tetapkan $x_1 = 4$ dan $x_2 = -1$.</p><p>Masukkan ke target: $2x_1 - 3x_2 = 2(4) - 3(-1) = 8 + 3 = $ <strong>$11$</strong>. Hati-hati dengan tanda minus saat menghitung $-3(-1)$.</p></div></div>
+      <header class="mod-header"><div class="mod-meta"><span class="mod-code">PK-01-04</span><span class="mod-meta-sep">&middot;</span><span>Sangat Tinggi</span></div><h1>Persamaan dan Pertidaksamaan Linear &amp; Nilai Mutlak</h1><div class="mod-sub">Bab 1: Bilangan dan Operasi Aljabar</div></header>
+<section class="mod-section" id="pemantik"><span class="mod-kicker">Pemantik</span><h2 class="mod-sec-title">Pemantik Cepat</h2><p>Diketahui $-3 &lt; x &lt; 2$ dan $-4 &lt; y &lt; -1$. Berapakah batas bawah terkecil dari hasil kali $xy$?</p><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item" ><div class="opsi-text">$-2$</div></div><div class="opsi-item benar" ><div class="opsi-text">$-8$</div></div><p>Banyak peserta langsung mengalikan batas kanan dengan batas kanan dan mendapat $-2$. Padahal, karena tandanya campur positif-negatif, perkalian silang $(2)(-4) = -8$ justru menghasilkan nilai paling kecil.</p></div></section>
+<section class="mod-section" id="konsep-inti"><span class="mod-kicker">Konsep Inti</span><h2 class="mod-sec-title">Ringkasan Konsep</h2><ul><li><strong>SPL Dua Variabel</strong> ($a_1x+b_1y=c_1$ dan $a_2x+b_2y=c_2$): Punya 1 solusi jika $\frac{a_1}{a_2} \neq \frac{b_1}{b_2}$; solusi tak hingga jika $\frac{a_1}{a_2} = \frac{b_1}{b_2} = \frac{c_1}{c_2}$; tidak ada solusi jika $\frac{a_1}{a_2} = \frac{b_1}{b_2} \neq \frac{c_1}{c_2}$.</li><li><strong>Pertidaksamaan Pecahan</strong>: Pindahkan semua suku ke kiri sampai ruas kanan jadi $0$, lalu uji tanda di garis bilangan. Ingat, penyebut tidak boleh $0$.</li><li><strong>Nilai Mutlak</strong>: $|u| = u$ saat $u \ge 0$, dan $|u| = -u$ saat $u &lt; 0$. Untuk $k &gt; 0$, bentuk $|u| &lt; k$ berarti $-k &lt; u &lt; k$.</li></ul></section>
+<section class="mod-section" id="laci-referensi"><span class="mod-kicker">Laci Referensi</span><details class="drawer-card"><summary>Katalog Rumus &amp; Sifat Persamaan, Pertidaksamaan Linear, dan Nilai Mutlak</summary><div class="drawer-body"><div class="drawer-meta">3 kelompok &middot; 11 entri — buka bila perlu. Ringkasan rumus inti, syarat wajib, dan trik cepat menaklukkan soal linear dan nilai mutlak di PK UTBK.</div><div class="drawer-legend">Format butir: Sifat / Rumus &amp; Syarat &middot; Contoh (Contoh Hitung Mini) &middot; Jebakan (Jebakan / Trik Cepat)</div><details class="drawer-group"><summary>Sistem Persamaan Linear &amp; Pertidaksamaan Pecahan</summary><div class="drawer-group-body"><div class="drawer-group-desc">Cara cepat mengecek jumlah solusi SPL berparameter serta menyelesaikan pertidaksamaan linear dan pecahan.</div><div class="drawer-item"><div class="drawer-item-title">Syarat Solusi Tunggal SPL Dua Variabel</div><div class="drawer-field">Dua garis berpotongan di tepat satu titik jika perbandingan koefisien $x$ dan $y$ berbeda: $\frac{a_1}{a_2} \neq \frac{b_1}{b_2}$.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Sistem $kx + 2y = 5$ dan $3x - y = 4$ punya satu solusi jika $\frac{k}{3} \neq \frac{2}{-1} \Rightarrow$ <strong>$k \neq -6$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Sejajarkan dulu posisi $x$ dan $y$ di kedua persamaan sebelum membandingkan koefisiennya.</div></div><div class="drawer-item"><div class="drawer-item-title">Syarat Solusi Tak Hingga dan Tanpa Solusi</div><div class="drawer-field">Garis berimpit (tak hingga solusi) jika $\frac{a_1}{a_2} = \frac{b_1}{b_2} = \frac{c_1}{c_2}$. Garis sejajar (tanpa solusi) jika $\frac{a_1}{a_2} = \frac{b_1}{b_2} \neq \frac{c_1}{c_2}$.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Sistem $2x + py = 6$ dan $4x + 6y = q$ tanpa solusi jika $\frac{2}{4} = \frac{p}{6} \neq \frac{6}{q} \Rightarrow$ <strong>$p = 3$ dan $q \neq 12$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Pastikan konstanta $c_1$ dan $c_2$ sama-sama berada di ruas kanan (atau sama-sama di kiri) sebelum dibandingkan.</div></div><div class="drawer-item"><div class="drawer-item-title">Aturan Balik Tanda Pertidaksamaan Linear</div><div class="drawer-field">Setiap kali kamu mengali atau membagi kedua ruas dengan bilangan negatif, arah tanda pertidaksamaan wajib dibalik.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Dari $-3x + 7 \le 1$, kita dapat $-3x \le -6$. Bagi kedua ruas dengan $-3$, tandanya berbalik menjadi <strong>$x \ge 2$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jangan pernah mengalikan kedua ruas dengan bentuk bervariabel kalau kamu belum yakin tandanya selalu positif atau selalu negatif.</div></div><div class="drawer-item"><div class="drawer-item-title">Pertidaksamaan Pecahan dan Syarat Penyebut</div><div class="drawer-field">Bentuk $\frac{f(x)}{g(x)} \ge 0$ diselesaikan lewat uji tanda di garis bilangan, dengan syarat mutlak penyebut <strong>$g(x) \neq 0$</strong>.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Untuk $\frac{x - 1}{x + 2} \ge 0$, titik $x = 1$ (bulatan penuh) dan $x = -2$ (bulatan kosong) memberi hasil <strong>$x &lt; -2$ atau $x \ge 1$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jangan kali silang bentuk $\frac{f(x)}{g(x)} \ge k$. Pindahkan $k$ ke kiri, lalu samakan penyebutnya.</div></div></div></details><details class="drawer-group"><summary>Operasi Rentang Pertidaksamaan Gabungan</summary><div class="drawer-group-body"><div class="drawer-group-desc">Aturan mencari batas nilai baru dari dua variabel yang masing-masing punya interval sendiri.</div><div class="drawer-item"><div class="drawer-item-title">Pengurangan Dua Interval</div><div class="drawer-field">Jika $a &lt; x &lt; b$ dan $c &lt; y &lt; d$, maka rentang selisihnya dibalik silang: <strong>$a - d &lt; x - y &lt; b - c$</strong>.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Untuk $2 &lt; x &lt; 5$ dan $1 &lt; y &lt; 3$, rentang $x - y$ adalah $2 - 3 &lt; x - y &lt; 5 - 1 \Rightarrow$ <strong>$-1 &lt; x - y &lt; 4$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jangan kurangkan batas bawah dengan batas bawah ($2 - 1$). Nilai terkecil muncul saat $x$ paling kecil dikurangi $y$ paling besar.</div></div><div class="drawer-item"><div class="drawer-item-title">Perkalian Dua Interval Lintas Tanda</div><div class="drawer-field">Kalikan keempat pasangan ujung interval ($ac, ad, bc, bd$). Ambil hasil paling kecil sebagai batas bawah dan paling besar sebagai batas atas.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Untuk $-3 &lt; x &lt; 2$ dan $-4 &lt; y &lt; 5$, hasil kalinya $\{12, -15, -8, 10\}$, sehingga <strong>$-15 &lt; xy &lt; 12$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Hati-hati saat mengkuadratkan interval yang melewati angka $0$ (misal $-3 &lt; x &lt; 2$): batas bawahnya pasti $0$, jadi <strong>$0 \le x^2 &lt; 9$</strong>.</div></div><div class="drawer-item"><div class="drawer-item-title">Pembagian Dua Interval Bertanda Sama</div><div class="drawer-field">Ubah $\frac{x}{y}$ menjadi $x \cdot \frac{1}{y}$. Jika $c &lt; y &lt; d$ bertanda sama, kebalikannya ikut terbalik: $\frac{1}{d} &lt; \frac{1}{y} &lt; \frac{1}{c}$.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Jika $4 &lt; x &lt; 6$ dan $1 &lt; y &lt; 2$, maka $\frac{1}{2} &lt; \frac{1}{y} &lt; 1$. Hasil kalinya memberi <strong>$2 &lt; \frac{x}{y} &lt; 6$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Aturan ini hanya berlaku jika interval $y$ tidak melewati angka $0$. Jika $c &lt; 0 &lt; d$, nilai $\frac{1}{y}$ bisa membesar tanpa batas.</div></div></div></details><details class="drawer-group"><summary>Persamaan &amp; Pertidaksamaan Nilai Mutlak</summary><div class="drawer-group-body"><div class="drawer-group-desc">Cara menyelesaikan nilai mutlak lewat pemecahan kasus, pemfaktoran kuadrat, dan konsep jarak.</div><div class="drawer-item"><div class="drawer-item-title">Persamaan Nilai Mutlak Dasar $|f(x)| = c$</div><div class="drawer-field">Untuk konstanta $c &gt; 0$, pecah persamaan $|f(x)| = c$ menjadi dua cabang: $f(x) = c$ atau $f(x) = -c$.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Persamaan $|2x - 3| = 5$ dipecah menjadi $2x - 3 = 5$ atau $2x - 3 = -5$, sehingga <strong>$x = 4$ atau $x = -1$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Kalau ruas kanan bernilai negatif ($c &lt; 0$), langsung berhenti—persamaan itu tidak punya solusi karena nilai mutlak tak pernah negatif.</div></div><div class="drawer-item"><div class="drawer-item-title">Persamaan Dua Nilai Mutlak $|f(x)| = |g(x)|$</div><div class="drawer-field">Kuadratkan kedua ruas lalu gunakan selisih kuadrat: $(f(x) + g(x))(f(x) - g(x)) = 0$.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Untuk $|x + 1| = |2x - 4|$, langsung faktorkan $(3x - 3)(-x + 5) = 0$, sehingga didapat <strong>$x = 1$ atau $x = 5$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jangan repot menjabarkan bentuk kuadratnya. Cukup jumlahkan dan kurangkan isi kedua mutlak, jauh lebih cepat dan minim salah hitung.</div></div><div class="drawer-item"><div class="drawer-item-title">Pertidaksamaan Nilai Mutlak Tanda Kurang dan Lebih</div><div class="drawer-field">Untuk $k &gt; 0$, tanda kurang artinya diapit ($|u| &lt; k \Leftrightarrow -k &lt; u &lt; k$), sedangkan tanda lebih artinya terpisah ($|u| &gt; k \Leftrightarrow u &lt; -k$ atau $u &gt; k$).</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Pertidaksamaan $|x - 2| &gt; 3$ berarti $x - 2 &lt; -3$ atau $x - 2 &gt; 3$, sehingga <strong>$x &lt; -1$ atau $x &gt; 5$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jika ruas kanan masih memuat variabel seperti $|f(x)| &lt; g(x)$, wajib iriskan hasil akhir dengan syarat <strong>$g(x) &gt; 0$</strong>.</div></div><div class="drawer-item"><div class="drawer-item-title">Makna Jarak pada Garis Bilangan</div><div class="drawer-field">Bentuk $|x - a|$ bisa dibaca sebagai jarak antara titik $x$ dan titik pusat $a$ pada garis bilangan.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Pertidaksamaan $|x - 4| \le 3$ artinya jarak $x$ dari angka $4$ maksimal $3$ satuan ke kiri atau kanan, jadi <strong>$1 \le x \le 7$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jika bertemu tanda tambah seperti $|x + a|$, ubah jadi $|x - (-a)|$ supaya titik pusatnya terbaca jelas sebagai <strong>$-a$</strong>.</div></div></div></details></div></details></section>
+<section class="mod-section"><span class="mod-kicker">Catatan Jebakan</span><h2 class="mod-sec-title">Yang Sering Bikin Terkecoh</h2><ul class="trap-list"><li>Langsung kali silang atau membagi kedua ruas pertidaksamaan dengan bentuk bervariabel (seperti $x + 3$) padahal kita belum tahu nilainya positif atau negatif.</li><li>Lupa memberi bulatan kosong pada pembuat nol penyebut saat tanda soal $\le$ atau $\ge$, serta lupa mengecek syarat ruas kanan $\ge 0$ pada persamaan mutlak.</li></ul></section>
+<section class="mod-section" id="variasi"><div class="mod-section-head"><div><span class="mod-kicker">Variasi</span><h2 class="mod-sec-title">Variasi Soal</h2></div><span class="mod-count">5 variasi</span></div><div class="var-nav"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button><button type="button" class="var-pill" data-target="var-5">V5</button></div></div><div class="var-panel active" id="var-1"><h3>V1. Sistem Persamaan Linear dengan Parameter (Menentukan Syarat Solusi Tunggal, Tak Hingga, atau Tidak Ada)</h3><p>Diketahui sistem persamaan linear $kx + 3y = 6$ dan $4x + (k + 1)y = 8$. Tentukan nilai $k$ agar sistem tersebut tidak memiliki penyelesaian!</p><button type="button" class="btn-toggle" data-reveal="rev-var-1"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><p><strong>(1) Jalur Konsep Dasar</strong></p><p>Agar SPL tidak punya solusi, kedua garis harus sejajar tapi tidak berimpit. Syaratnya adalah $\frac{a_1}{a_2} = \frac{b_1}{b_2} \neq \frac{c_1}{c_2}$.</p><p>Masukkan koefisiennya: $\frac{k}{4} = \frac{3}{k + 1} \neq \frac{6}{8}$. Dari persamaan pertama, kali silang menjadi $k(k + 1) = 12$, lalu susun jadi $k^2 + k - 12 = 0$.</p><p>Faktorkan menjadi $(k + 4)(k - 3) = 0$, sehingga muncul dua kandidat: $k = -4$ atau $k = 3$. Karena syarat ketidaksamaan menuntut $\frac{k}{4} \neq \frac{6}{8}$ (artinya $k \neq 3$), nilai yang memenuhi hanyalah <strong>$k = -4$</strong>.</p><p><strong>(2) Jalur Taktis UTBK</strong></p><p>Cari dulu kandidat gradien sama lewat determinan nol: $a_1b_2 - a_2b_1 = 0$, yaitu $k(k + 1) - 12 = 0$. Langsung ketemu $k = -4$ atau $k = 3$.</p><p>Sekarang uji cepat $k = 3$ ke soal: persamaannya jadi $3x + 3y = 6$ dan $4x + 4y = 8$. Kalau disederhanakan, keduanya sama-sama $x + y = 2$ (berimpit, solusinya tak hingga). Karena $k = 3$ gagal, jawaban pasti <strong>$k = -4$</strong>.</p><div class="kunci-note"><p>Cari kandidat parameter lewat $a_1b_2 - a_2b_1 = 0$, lalu wajib uji balik ke konstanta agar tidak tertukar antara solusi tak hingga dan tanpa solusi.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Pertidaksamaan Linear dan Pecahan Satu Variabel (Garis Bilangan &amp; Syarat Penyebut $\neq 0$)</h3><div class="svg-wrap"><svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><defs><marker id='nl-arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#E2E8F0'/></marker><marker id='sol-arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#38BDF8'/></marker></defs><text x='200' y='22' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Garis Bilangan (x - 4)/(x + 3) &gt;= 0</text><line x1='42.0' y1='136.8' x2='114.9' y2='136.8' stroke='#38BDF8' stroke-width='3.5'/><line x1='285.1' y1='136.8' x2='358.0' y2='136.8' stroke='#38BDF8' stroke-width='3.5'/><line x1='27' y1='148.8' x2='373' y2='148.8' stroke='#E2E8F0' stroke-width='2' marker-start='url(#nl-arrow)' marker-end='url(#nl-arrow)'/><line x1='42.0' y1='144.8' x2='42.0' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='42.0' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>-6</text><line x1='90.6' y1='144.8' x2='90.6' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='90.6' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>-4</text><line x1='139.2' y1='144.8' x2='139.2' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='139.2' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>-2</text><line x1='187.8' y1='144.8' x2='187.8' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='187.8' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>0</text><line x1='236.5' y1='144.8' x2='236.5' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='236.5' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>2</text><line x1='285.1' y1='144.8' x2='285.1' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='285.1' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>4</text><line x1='333.7' y1='144.8' x2='333.7' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='333.7' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>6</text><text x='78.5' y='124.8' fill='#34D399' font-family='sans-serif' font-size='16' font-weight='bold' text-anchor='middle'>+</text><text x='187.8' y='124.8' fill='#FB7185' font-family='sans-serif' font-size='16' font-weight='bold' text-anchor='middle'>-</text><text x='321.5' y='124.8' fill='#34D399' font-family='sans-serif' font-size='16' font-weight='bold' text-anchor='middle'>+</text><circle cx='114.9' cy='148.8' r='5.5' fill='#0B1120' stroke='#38BDF8' stroke-width='2.5'/><text x='114.9' y='130.8' fill='#FBBF24' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>-3</text><circle cx='285.1' cy='148.8' r='5.5' fill='#38BDF8' stroke='#E2E8F0' stroke-width='1.5'/><text x='285.1' y='130.8' fill='#FBBF24' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>4</text></svg><div class="cell-sub" style="margin-top:6px;">Garis bilangan bertanda (+ - +) untuk pertidaksamaan rasional (x - 4)/(x + 3) &gt;= 0 dengan x = -3 terbuka dan x = 4 tertutup.</div></div><p>Tentukan himpunan penyelesaian dari pertidaksamaan pecahan $\frac{2x - 1}{x + 3} \ge 1$.</p><button type="button" class="btn-toggle" data-reveal="rev-var-2"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><p><strong>(1) Jalur Konsep Dasar</strong></p><p>Tahan diri untuk tidak langsung kali silang dengan $(x + 3)$ karena kita belum tahu nilainya positif atau negatif. Pindahkan $1$ ke ruas kiri agar ruas kanan jadi $0$: $\frac{2x - 1}{x + 3} - 1 \ge 0$.</p><p>Samakan penyebutnya: $\frac{(2x - 1) - (x + 3)}{x + 3} \ge 0$, yang menyederhana menjadi $\frac{x - 4}{x + 3} \ge 0$.</p><p>Tentukan pembuat nolnya: pembilang $x = 4$ (bulatan penuh karena tanda $\ge$) dan penyebut $x = -3$ (wajib bulatan kosong karena penyebut $\neq 0$). Uji titik mudah $x = 0$ memberi hasil $-\frac{4}{3}$ (negatif). Karena soal meminta $\ge 0$, ambil daerah positif di kiri $-3$ dan kanan $4$: <strong>$x &lt; -3$ atau $x \ge 4$</strong>.</p><p><strong>(2) Jalur Taktis UTBK</strong></p><p>Langsung coret opsi jawaban yang menjebak! Karena $x = -3$ membuat penyebut jadi $0$, semua opsi yang memuat tanda $x \le -3$ pasti salah.</p><p>Setelah itu, cek $x = 4$: hasilnya $\frac{7}{7} \ge 1$ (benar, jadi $4$ harus ikut). Terakhir uji $x = 0$: hasilnya $-\frac{1}{3} \ge 1$ (salah, jadi daerah yang memuat $0$ pasti gugur).</p><div class="kunci-note"><p>Wajib nolkan ruas kanan tanpa kali silang variabel, dan selalu beri bulatan kosong pada pembuat nol penyebut meski soal memakai tanda $\le$ atau $\ge$.</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Operasi Rentang Pertidaksamaan Gabungan (Jika $a &lt; x &lt; b$ dan $c &lt; y &lt; d$, cari rentang $x-y, xy, x/y$)</h3><p>Diketahui $-2 &lt; x &lt; 5$ dan $-4 &lt; y &lt; -1$. Tentukan rentang nilai yang tepat untuk $x - y$ dan $\frac{x}{y}$.</p><button type="button" class="btn-toggle" data-reveal="rev-var-3"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><p><strong>(1) Jalur Konsep Dasar</strong></p><p>Dua pertidaksamaan tidak boleh langsung dikurangkan atau dibagi searah. Untuk $x - y$, kalikan dulu rentang $y$ dengan $-1$ (ingat, tanda dibalik): $-4 &lt; y &lt; -1$ berubah menjadi $1 &lt; -y &lt; 4$. Jumlahkan searah dengan $-2 &lt; x &lt; 5$, hasilnya <strong>$-1 &lt; x - y &lt; 9$</strong>.</p><p>Untuk $\frac{x}{y}$, karena rentang $y$ tidak melewati $0$, ubah menjadi $x \cdot \frac{1}{y}$ dengan $-1 &lt; \frac{1}{y} &lt; -\frac{1}{4}$. Kalikan semua pasangan ujungnya lalu ambil nilai paling kecil dan paling besar, didapat <strong>$-5 &lt; \frac{x}{y} &lt; 2$</strong>.</p><p><strong>(2) Jalur Taktis UTBK</strong></p><p>Pakai trik <strong>Uji Empat Sudut</strong>: pasangkan langsung ujung $x \in \{-2, 5\}$ dengan ujung $y \in \{-4, -1\}$.</p><ul><li>Untuk $x - y$: hitung $(-2)-(-1) = -1$, $(-2)-(-4) = 2$, $5-(-1) = 6$, dan $5-(-4) = 9$. Ambil yang paling kecil dan paling besar: <strong>$-1 &lt; x - y &lt; 9$</strong>.</li><li>Untuk $\frac{x}{y}$ (cek dulu $y$ tidak melewati $0$): hitung $\frac{-2}{-4} = \frac{1}{2}$, $\frac{-2}{-1} = 2$, $\frac{5}{-4} = -\frac{5}{4}$, dan $\frac{5}{-1} = -5$. Langsung dapat <strong>$-5 &lt; \frac{x}{y} &lt; 2$</strong>.</li></ul><div class="kunci-note"><p>Hitung keempat kombinasi titik ujung interval untuk mencari batas minimum dan maksimum baru, dengan syarat penyebut pada pembagian tidak melewati angka $0$.</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Persamaan Nilai Mutlak Dasar ($|ax + b| = c$ dan $|f(x)| = |g(x)|$)</h3><p>Tentukan jumlah semua nilai $x$ yang memenuhi persamaan nilai mutlak $|2x - 3| = |x + 6|$.</p><button type="button" class="btn-toggle" data-reveal="rev-var-4"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><p><strong>(1) Jalur Konsep Dasar</strong></p><p>Karena kedua ruas sama-sama berada di dalam tanda mutlak, nilainya sudah pasti tak negatif. Persamaan $|f(x)| = |g(x)|$ langsung terpecah menjadi dua kasus sederhana: $f(x) = g(x)$ atau $f(x) = -g(x)$.</p><p>Kasus pertama: $2x - 3 = x + 6 \Rightarrow x = 9$. Kasus kedua: $2x - 3 = -(x + 6) \Rightarrow 3x = -3 \Rightarrow x = -1$. Keduanya valid, jadi jumlah akarnya adalah $9 + (-1) = $ <strong>$8$</strong>.</p><p><strong>(2) Jalur Taktis UTBK</strong></p><p>Gunakan pola selisih dua kuadrat: $[f(x) + g(x)][f(x) - g(x)] = 0$. Langsung jumlahkan dan kurangkan kedua isi mutlaknya:</p><p>$[(2x - 3) + (x + 6)][(2x - 3) - (x + 6)] = 0$, menjadi $(3x + 3)(x - 9) = 0$.</p><p>Tanpa perlu menjabarkan kuadrat, akarnya langsung terbaca $x_1 = -1$ dan $x_2 = 9$, sehingga jumlahnya <strong>$8$</strong>. Catatan penting: jika ruas kanan tidak punya tanda mutlak ($|f(x)| = g(x)$), wajib uji balik syarat $g(x) \ge 0$ agar tidak tertipu akar palsu.</p><div class="kunci-note"><p>Bentuk $|f(x)| = |g(x)|$ langsung difaktorkan menjadi $[f(x)+g(x)][f(x)-g(x)] = 0$, sedangkan bentuk $|f(x)| = g(x)$ wajib lolos syarat $g(x) \ge 0$.</p></div></div></div><div class="var-panel" id="var-5"><h3>V5. Pertidaksamaan Nilai Mutlak dan Makna Jarak pada Garis Bilangan</h3><div class="svg-wrap"><svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><defs><marker id='nl-arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#E2E8F0'/></marker><marker id='sol-arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#38BDF8'/></marker></defs><text x='200' y='22' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Garis Bilangan 3 &lt; |2x - 1| &lt;= 7</text><line x1='99.5' y1='136.8' x2='156.9' y2='136.8' stroke='#38BDF8' stroke-width='3.5'/><line x1='243.1' y1='136.8' x2='300.5' y2='136.8' stroke='#38BDF8' stroke-width='3.5'/><line x1='27' y1='148.8' x2='373' y2='148.8' stroke='#E2E8F0' stroke-width='2' marker-start='url(#nl-arrow)' marker-end='url(#nl-arrow)'/><line x1='42.0' y1='144.8' x2='42.0' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='42.0' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>-5</text><line x1='70.7' y1='144.8' x2='70.7' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='70.7' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>-4</text><line x1='99.5' y1='144.8' x2='99.5' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='99.5' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>-3</text><line x1='128.2' y1='144.8' x2='128.2' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='128.2' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>-2</text><line x1='156.9' y1='144.8' x2='156.9' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='156.9' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>-1</text><line x1='185.6' y1='144.8' x2='185.6' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='185.6' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>0</text><line x1='214.4' y1='144.8' x2='214.4' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='214.4' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>1</text><line x1='243.1' y1='144.8' x2='243.1' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='243.1' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>2</text><line x1='271.8' y1='144.8' x2='271.8' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='271.8' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>3</text><line x1='300.5' y1='144.8' x2='300.5' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='300.5' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>4</text><line x1='329.3' y1='144.8' x2='329.3' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='329.3' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>5</text><line x1='358.0' y1='144.8' x2='358.0' y2='152.8' stroke='#94A3B8' stroke-width='1.5'/><text x='358.0' y='164.8' fill='#94A3B8' font-family='sans-serif' font-size='11' text-anchor='middle'>6</text><circle cx='99.5' cy='148.8' r='5.5' fill='#38BDF8' stroke='#E2E8F0' stroke-width='1.5'/><text x='99.5' y='130.8' fill='#FBBF24' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>-3</text><circle cx='156.9' cy='148.8' r='5.5' fill='#0B1120' stroke='#38BDF8' stroke-width='2.5'/><text x='156.9' y='130.8' fill='#FBBF24' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>-1</text><circle cx='200.0' cy='148.8' r='5.5' fill='#38BDF8' stroke='#E2E8F0' stroke-width='1.5'/><text x='200.0' y='130.8' fill='#FBBF24' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>0,5</text><circle cx='243.1' cy='148.8' r='5.5' fill='#0B1120' stroke='#38BDF8' stroke-width='2.5'/><text x='243.1' y='130.8' fill='#FBBF24' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>2</text><circle cx='300.5' cy='148.8' r='5.5' fill='#38BDF8' stroke='#E2E8F0' stroke-width='1.5'/><text x='300.5' y='130.8' fill='#FBBF24' font-family='sans-serif' font-size='11' font-weight='bold' text-anchor='middle'>4</text></svg><div class="cell-sub" style="margin-top:6px;">Interpretasi jarak nilai mutlak 1,5 &lt; |x - 0,5| &lt;= 3,5 dari titik pusat 0,5 pada garis bilangan.</div></div><p>Tentukan himpunan penyelesaian dari pertidaksamaan nilai mutlak $3 &lt; |2x - 1| \le 7$.</p><button type="button" class="btn-toggle" data-reveal="rev-var-5"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-5"><p><strong>(1) Jalur Konsep Dasar</strong></p><p>Bentuk $3 &lt; |u| \le 7$ artinya nilai $u$ harus berjarak lebih dari $3$ dan maksimal $7$ dari titik $0$. Di garis bilangan, daerah ini terbagi dua simetris: $-7 \le u &lt; -3$ atau $3 &lt; u \le 7$.</p><p>Masukkan $u = 2x - 1$: kita punya $-7 \le 2x - 1 &lt; -3$ atau $3 &lt; 2x - 1 \le 7$. Tambahkan $1$ ke semua ruas: $-6 \le 2x &lt; -2$ atau $4 &lt; 2x \le 8$. Terakhir bagi $2$, sehingga didapat <strong>$-3 \le x &lt; -1$ atau $2 &lt; x \le 4$</strong>.</p><p><strong>(2) Jalur Taktis UTBK</strong></p><p>Baca sebagai jarak di garis bilangan dengan membagi dua seluruh ruas agar koefisien $x$ menjadi $1$: $1,5 &lt; |x - 0,5| \le 3,5$.</p><p>Artinya, dari titik pusat $0,5$, geser ke kanan sejauh lebih dari $1,5$ sampai $3,5$: batasnya $0,5 + 1,5 = 2$ (kosong) hingga $0,5 + 3,5 = 4$ (penuh), didapat $2 &lt; x \le 4$. Geser ke kiri dengan jarak yang sama: batasnya $0,5 - 3,5 = -3$ (penuh) hingga $0,5 - 1,5 = -1$ (kosong), didapat <strong>$-3 \le x &lt; -1$</strong>.</p><div class="kunci-note"><p>Baca $|x - p| &lt; r$ sebagai jarak $x$ ke pusat $p$ kurang dari $r$ (daerah diapit), sedangkan $|x - p| &gt; r$ berarti jaraknya lebih dari $r$ (daerah terpisah).</p></div></div></div></section>
+<section class="mod-section" id="uji-pemahaman"><div class="mod-section-head"><div><span class="mod-kicker">Latihan</span><h2 class="mod-sec-title">Uji Pemahaman</h2></div><span class="mod-count">3 soal</span></div><div class="soal-list"><article class="soal-item"><div class="soal-head"><h3>Soal 1</h3><span class="soal-meta-text">Pernyataan (1)–(4)</span></div><div class="svg-wrap"><svg viewBox='0 0 380 230' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='#0B1120' stroke='#1E293B' stroke-width='1' rx='12'/><defs><marker id='c-arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#94A3B8'/></marker><marker id='trans-arrow' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#FBBF24'/></marker></defs><text x='190' y='17' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Sistem Persamaan Linear Tanpa Solusi (Garis Sejajar)</text><line x1='35.0' y1='25' x2='35.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='67.0' y1='25' x2='67.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='99.0' y1='25' x2='99.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='131.0' y1='25' x2='131.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='163.0' y1='25' x2='163.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='195.0' y1='25' x2='195.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='227.0' y1='25' x2='227.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='259.0' y1='25' x2='259.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='291.0' y1='25' x2='291.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='323.0' y1='25' x2='323.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='355.0' y1='25' x2='355.0' y2='200' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='200.0' x2='355' y2='200.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='182.5' x2='355' y2='182.5' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='165.0' x2='355' y2='165.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='147.5' x2='355' y2='147.5' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='130.0' x2='355' y2='130.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='112.5' x2='355' y2='112.5' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='95.0' x2='355' y2='95.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='77.5' x2='355' y2='77.5' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='60.0' x2='355' y2='60.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='42.5' x2='355' y2='42.5' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='35' y1='25.0' x2='355' y2='25.0' stroke='#1E293B' stroke-dasharray='3 3' stroke-width='1'/><line x1='27' y1='130.0' x2='367' y2='130.0' stroke='#94A3B8' stroke-width='1.5' marker-end='url(#c-arrow)'/><text x='373' y='134.0' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold'>x</text><line x1='163.0' y1='208' x2='163.0' y2='13' stroke='#94A3B8' stroke-width='1.5' marker-end='url(#c-arrow)'/><text x='155.0' y='11' fill='#E2E8F0' font-family='sans-serif' font-size='12' font-weight='bold'>y</text><text x='35.0' y='144.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>-4</text><text x='67.0' y='144.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>-3</text><text x='99.0' y='144.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>-2</text><text x='131.0' y='144.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>-1</text><text x='195.0' y='144.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>1</text><text x='227.0' y='144.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>2</text><text x='259.0' y='144.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>3</text><text x='291.0' y='144.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>4</text><text x='323.0' y='144.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>5</text><text x='355.0' y='144.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='middle'>6</text><text x='158.0' y='203.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>-4</text><text x='158.0' y='185.5' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>-3</text><text x='158.0' y='168.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>-2</text><text x='158.0' y='150.5' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>-1</text><text x='158.0' y='115.5' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>1</text><text x='158.0' y='98.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>2</text><text x='158.0' y='80.5' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>3</text><text x='158.0' y='63.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>4</text><text x='158.0' y='45.5' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>5</text><text x='158.0' y='28.0' fill='#94A3B8' font-family='sans-serif' font-size='10' text-anchor='end'>6</text><line x1='35.0' y1='147.5' x2='355.0' y2='-27.5' stroke='#38BDF8' stroke-width='2' /><text x='323.0' y='-16.0' fill='#38BDF8' font-family='sans-serif' font-size='11' font-weight='bold'>mx + 2y = 6</text><line x1='35.0' y1='235.0' x2='355.0' y2='60.0' stroke='#34D399' stroke-width='2' /><text x='323.0' y='71.5' fill='#34D399' font-family='sans-serif' font-size='11' font-weight='bold'>3x + (m - 1)y = 6</text></svg><div class="cell-sub" style="margin-top:6px;">Ilustrasi kondisi geometris dua garis sejajar pada sistem persamaan linear yang tidak memiliki penyelesaian.</div></div><p>Diketahui sistem persamaan linear:</p><p>$$\begin{cases} mx + 2y = 6 \\ 3x + (m - 1)y = 6 \end{cases}$$</p><p>tidak memiliki penyelesaian. Berdasarkan nilai $m$ yang memenuhi, perhatikan empat pernyataan berikut:</p><p>(1) Nilai $m = -2$.</p><p>(2) Nilai $m$ memenuhi pertidaksamaan $\frac{x - 1}{x + 2} \le 0$.</p><p>(3) Nilai $m$ memenuhi pertidaksamaan $\frac{x + 2}{x - 1} \le 0$.</p><p>(4) Nilai $m = 3$ juga membuat sistem tidak memiliki solusi.</p><p>Pernyataan mana saja yang bernilai benar?</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">(1), (2), dan (3) SAJA yang benar.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">(1) dan (3) SAJA yang benar.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">(2) dan (4) SAJA yang benar.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">HANYA (4) yang benar.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">SEMUA pernyataan benar.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: B</strong></p><p>Agar tidak punya solusi, syaratnya $\frac{m}{3} = \frac{2}{m - 1} \neq \frac{6}{6}$. Kali silang persamaan pertama: $m(m - 1) = 6 \Rightarrow m^2 - m - 6 = 0$, didapat $m = 3$ atau $m = -2$.</p><p>Uji $m = 3$: rasio jadi $1 = 1 = 1$ (solusi tak hingga), sehingga hanya $m = -2$ yang memenuhi—berarti <strong>(1) benar</strong> dan <strong>(4) salah</strong>.</p><p>Sekarang masukkan $x = -2$ ke dua pertidaksamaan: pada (2), penyebut jadi $0$ sehingga tidak terdefinisi (<strong>salah</strong>). Pada (3), hasilnya $\frac{0}{-3} = 0 \le 0$ (<strong>benar</strong>). Jadi hanya (1) dan (3) yang benar. Jawaban: <strong>B</strong>.</p></div></article><article class="soal-item"><div class="soal-head"><h3>Soal 2</h3><span class="soal-meta-text">P vs Q (A–D)</span></div><p>Diketahui bilangan real $x$ memenuhi pertidaksamaan $|2x - 1| &lt; 5$ dan bilangan real $y$ memenuhi $-4 &lt; y &lt; -1$.</p><p>Berdasarkan informasi yang diberikan, manakah hubungan antara kuantitas $P$ dan $Q$ berikut yang benar?</p><div class="pq-grid"><div class="pq-col"><div class="pq-head">$P$</div>Nilai maksimum dari $x - y$ untuk $x, y$ bilangan bulat</div><div class="pq-col"><div class="pq-head">$Q$</div>$6$</div></div><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Kuantitas P lebih besar daripada Q.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Kuantitas P lebih kecil daripada Q.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Kuantitas P sama dengan Q.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: B</strong></p><p>Buka dulu nilai mutlaknya: $|2x - 1| &lt; 5$ berarti $-5 &lt; 2x - 1 &lt; 5$. Tambah $1$ lalu bagi $2$, didapat $-2 &lt; x &lt; 3$.</p><p>Perhatikan syarat di tabel $P$: $x$ dan $y$ harus <strong>bilangan bulat</strong>. Artinya, $x \in \{-1, 0, 1, 2\}$ dan $y \in \{-3, -2\}$.</p><p>Nilai maksimum $x - y$ terjadi saat $x$ paling besar dan $y$ paling kecil: $P = 2 - (-3) = 5$. Hati-hati, kalau kamu lupa syarat bilangan bulat dan memakai ujung $3 - (-4) = 7$, kamu akan terjebak memilih A. Karena $P = 5 &lt; Q = 6$, jawaban: <strong>B</strong>.</p></div></article><article class="soal-item"><div class="soal-head"><h3>Soal 3</h3><span class="soal-meta-text">Isian Singkat</span></div><p>Diketahui $x_1$ dan $x_2$ dengan $x_1 &gt; x_2$ adalah penyelesaian dari persamaan nilai mutlak:</p><p>$$|3x - 2| = |x + 6|$$</p><p>Nilai dari $2x_1 - 3x_2$ adalah .... <em>(Tuliskan jawaban dalam bentuk bilangan bulat)</em></p><div class="short-answer-box"><div class="short-answer-label">Jawaban isian singkat</div><input type="text" class="short-answer-input" placeholder="Tulis jawaban angka/kata singkat sesuai soal." aria-label="Jawaban isian singkat soal 3" /></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: 11</strong></p><p>Langsung pakai pola $(f + g)(f - g) = 0$ agar cepat: $[(3x - 2) + (x + 6)][(3x - 2) - (x + 6)] = 0$, sehingga menjadi $(4x + 4)(2x - 8) = 0$.</p><p>Akarnya langsung terbaca $x = -1$ dan $x = 4$. Karena soal meminta $x_1 &gt; x_2$, kita tetapkan $x_1 = 4$ dan $x_2 = -1$.</p><p>Masukkan ke target: $2x_1 - 3x_2 = 2(4) - 3(-1) = 8 + 3 = $ <strong>$11$</strong>. Hati-hati dengan tanda minus saat menghitung $-3(-1)$.</p></div></article></div></section>
     </div>
-    <div class="footer">content/pk/pk-01-04.json &middot; 2026-12-28 09:59 WIB</div>
+    <div class="footer">content/pk/pk-01-04.json &middot; 2026-12-28 12:58 WIB</div>
   </main>
   
 <script>
@@ -880,7 +1792,7 @@
       });
     }
 
-    function setRevealState(btn, open) {
+    function setRevealState(btn, open, pickedIdx = null) {
       const revId = btn.getAttribute('data-reveal');
       const box = document.getElementById(revId);
       if (!box) return;
@@ -889,8 +1801,8 @@
       const labelOpen = btn.getAttribute('data-label-open') || 'Sembunyikan Pembahasan';
       btn.textContent = open ? labelOpen : labelClosed;
       const tcId = btn.getAttribute('data-tc');
-      if (tcId && open) highlightTcGroup(tcId, null);
-      const card = btn.closest('.card');
+      if (tcId && open) highlightTcGroup(tcId, pickedIdx);
+      const card = btn.closest('.card, .soal-item');
       if (card) {
         card.querySelectorAll('.bs-ans').forEach((el) => el.classList.toggle('open', open));
       }
@@ -901,9 +1813,9 @@
       opt.addEventListener('click', () => {
         const gid = opt.getAttribute('data-group');
         const oi = parseInt(opt.getAttribute('data-oi'), 10);
-        highlightTcGroup(gid, oi);
         const btn = document.querySelector('.btn-toggle[data-tc="' + gid + '"]');
-        if (btn) setRevealState(btn, true);
+        if (btn) setRevealState(btn, true, oi);
+        else highlightTcGroup(gid, oi);
       });
     });
 

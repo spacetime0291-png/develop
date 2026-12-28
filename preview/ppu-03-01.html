@@ -759,7 +759,88 @@
   }
   .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
   .katex { font-size: 1em; }
-  /* Index page */
+  /* Index page (quieter, anti-slop per DESIGN.md) */
+  .topbar-title {
+    color: var(--text-strong);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .is-index .topbar {
+    background: rgba(11, 17, 32, 0.92);
+    border-bottom: 1px solid var(--border);
+    padding: 9px 2px;
+    margin-bottom: 18px;
+  }
+  .is-index .font-ctrl {
+    background: transparent;
+    border-color: var(--border);
+  }
+  .is-index .font-ctrl button {
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 9px;
+  }
+  .is-index .font-ctrl button:hover {
+    color: var(--text-strong);
+    background: var(--surface);
+  }
+  .is-index .font-ctrl button#font-reset {
+    color: var(--text-strong);
+    border-color: var(--border);
+  }
+  .index-head {
+    margin: 0 2px 16px;
+  }
+  .index-head h1 {
+    margin: 0 0 4px;
+    font-size: 1.35em;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--text-strong);
+    line-height: 1.25;
+  }
+  .index-head p {
+    margin: 0;
+    font-size: 0.9em;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 8px;
+  }
+  .filter-bar-sub {
+    margin-bottom: 16px;
+  }
+  .filter-chip {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.78em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+  }
+  .filter-chip:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .filter-chip.active {
+    background: var(--surface-3);
+    border-color: var(--border-strong);
+    color: var(--text-strong);
+  }
+  .index-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
   .index-link {
     display: block;
     text-decoration: none;
@@ -767,43 +848,874 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 12px 13px;
-    margin-bottom: 8px;
+    padding: 13px 14px;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
   }
-  .index-link:hover { border-color: var(--accent); }
-  .index-link.is-todo { opacity: 0.78; }
-  .index-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; align-items: center; }
-  .index-pill {
-    display: inline-block;
-    padding: 1px 7px;
-    border-radius: 999px;
-    font-size: 0.7em;
-    font-weight: 700;
-    border: 1px solid var(--border-strong);
-    background: var(--surface-2);
-    color: var(--accent-soft);
+  .index-link:hover {
+    border-color: var(--border-strong);
+    background: #131c2e;
   }
-  .index-pill.ready { background: var(--ok-soft); border-color: var(--ok); color: var(--ok-text); }
-  .index-pill.todo { background: var(--surface-2); border-color: var(--border-strong); color: var(--text-muted); }
-  .index-pill.unik { background: rgba(167, 139, 250, 0.16); border-color: rgba(167, 139, 250, 0.42); color: #DDD6FE; }
-  .index-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; font-size: 0.95em; }
-  .index-meta { font-size: 0.77em; color: var(--text-muted); }
-  .filter-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
-  .filter-chip {
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
+  .index-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .index-link.is-todo .index-title {
+    color: var(--text);
+  }
+  .index-row-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .index-code {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.75em;
+    font-weight: 500;
+    letter-spacing: 0.02em;
     color: var(--text-muted);
-    border-radius: 999px;
-    padding: 4px 10px;
-    font-size: 0.76em;
-    font-weight: 600;
-    cursor: pointer;
   }
-  .filter-chip.active { background: #0284C7; border-color: var(--accent); color: #fff; }
+  .index-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.75em;
+    font-weight: 500;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .index-status.ready {
+    color: var(--ok-text);
+  }
+  .index-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--ok);
+    flex-shrink: 0;
+  }
+  .index-title {
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: 1.02em;
+    line-height: 1.38;
+    margin: 0 0 4px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .index-meta {
+    font-size: 0.8em;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+  }
   .footer { margin-top: 20px; text-align: center; font-size: 11px; color: #64748B; }
   @media (max-width: 390px) {
     body { padding: 8px 6px 40px; }
     .card { padding: 12px; }
+  }
+
+  /* Module content page (quieter, anti-slop per DESIGN.md — scoped to .is-module) */
+  .is-module {
+    padding: 0 4px;
+  }
+  .is-module .topbar {
+    background: rgba(11, 17, 32, 0.94);
+    border-bottom: 1px solid var(--border);
+    padding: 9px 2px;
+    margin-bottom: 18px;
+  }
+  .is-module .topbar a {
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 13px;
+    transition: color 0.15s ease;
+  }
+  .is-module .topbar a:hover {
+    color: var(--text-strong);
+  }
+  .is-module .font-ctrl {
+    background: transparent;
+    border-color: var(--border);
+  }
+  .is-module .font-ctrl button {
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 9px;
+  }
+  .is-module .font-ctrl button:hover {
+    color: var(--text-strong);
+    background: var(--surface);
+  }
+  .is-module .font-ctrl button#font-reset {
+    color: var(--text-strong);
+    border-color: var(--border);
+  }
+  .is-module #content-root {
+    line-height: 1.64;
+  }
+  .is-module #content-root h1 {
+    margin: 0 0 6px;
+    font-size: 1.32em;
+    font-weight: 600;
+    line-height: 1.28;
+    letter-spacing: -0.018em;
+    color: var(--text-strong);
+  }
+  .is-module #content-root h2 {
+    margin: 0 0 10px;
+    font-size: 1.08em;
+    font-weight: 600;
+    line-height: 1.34;
+    letter-spacing: -0.012em;
+    color: var(--text-strong);
+  }
+  .is-module #content-root h3 {
+    margin: 0 0 8px;
+    font-size: 1em;
+    font-weight: 600;
+    line-height: 1.38;
+    color: var(--text-strong);
+  }
+  .is-module #content-root p {
+    margin: 0 0 10px;
+    color: var(--text);
+  }
+  .is-module #content-root ul,
+  .is-module #content-root ol {
+    margin: 6px 0 10px 18px;
+  }
+  .is-module #content-root li {
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .is-module blockquote {
+    margin: 10px 0;
+    padding: 4px 0 4px 12px;
+    background: transparent;
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0;
+    color: var(--text);
+    font-size: 0.95em;
+  }
+  .is-module code {
+    background: var(--surface-3);
+    color: var(--text-strong);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.85em;
+  }
+  .is-module .footer {
+    margin-top: 32px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: #64748B;
+  }
+
+  /* Module Header — max 2 quiet text markers, no badge soup */
+  .mod-header {
+    padding: 2px 0 4px;
+  }
+  .mod-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 0.78em;
+    color: var(--text-muted);
+    line-height: 1.3;
+  }
+  .mod-code {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--text-muted);
+  }
+  .mod-meta-sep {
+    color: var(--border-strong);
+  }
+  .mod-sub {
+    margin-top: 4px;
+    font-size: 0.86em;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  /* Main Sections — strong top dividers & clear reading flow */
+  .mod-section {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border-strong);
+  }
+  .mod-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .mod-section-head .mod-sec-title {
+    margin: 0;
+  }
+  .mod-kicker {
+    display: block;
+    font-size: 0.76em;
+    font-weight: 500;
+    color: var(--accent-soft);
+    margin-bottom: 4px;
+    letter-spacing: 0.01em;
+  }
+  .mod-count {
+    font-size: 0.78em;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .mod-intro {
+    margin: 0 0 14px;
+    padding-left: 12px;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.94em;
+  }
+  .mod-intro p { margin-bottom: 6px; }
+  .mod-intro p:last-child { margin-bottom: 0; }
+
+  /* Visuals & Diagrams — keep SVG clean without stacked frames */
+  .is-module .svg-wrap {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    margin: 12px 0;
+    overflow: hidden;
+    text-align: center;
+  }
+  .is-module .svg-wrap svg {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* Flattened Rule List (Konsep Inti) — hairlines & border-left, zero nested cards */
+  .is-module .rule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 6px;
+  }
+  .is-module .rule-card {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    padding: 15px 0;
+  }
+  .is-module .rule-card:first-child {
+    border-top: none;
+    padding-top: 6px;
+  }
+  .is-module .rule-card:last-child {
+    padding-bottom: 2px;
+  }
+  .is-module .rule-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .is-module .rule-title {
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: 0.98em;
+    line-height: 1.38;
+  }
+  .is-module .cell-simbol {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78em;
+    color: var(--text-muted);
+    background: transparent;
+    border: none;
+    padding: 0;
+    border-radius: 0;
+    font-weight: 500;
+  }
+  .is-module .rule-example {
+    font-size: 0.91em;
+    color: var(--text);
+    background: transparent;
+    border: none;
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0;
+    padding: 2px 0 2px 11px;
+    margin: 0 0 10px;
+  }
+  .is-module .rule-pair {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .is-module .rule-ok,
+  .is-module .rule-err {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 1px 0 1px 11px;
+    font-size: 0.89em;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .is-module .rule-ok {
+    border-left: 2px solid rgba(34, 197, 94, 0.55);
+  }
+  .is-module .rule-err {
+    border-left: 2px solid rgba(239, 68, 68, 0.48);
+  }
+  .is-module .rule-tag {
+    display: inline;
+    font-size: 0.88em;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    margin-right: 5px;
+    margin-bottom: 0;
+  }
+  .is-module .rule-ok .rule-tag { color: var(--ok-text); }
+  .is-module .rule-err .rule-tag { color: var(--err-text); }
+  .is-module .rule-err .rule-tag::after,
+  .is-module .rule-ok .rule-tag::after {
+    content: ":";
+  }
+
+  /* Laci Referensi — single quiet outer surface, flat hairline groups & items */
+  .is-module details.drawer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin: 0;
+    overflow: hidden;
+  }
+  .is-module details.drawer-card > summary {
+    padding: 13px 14px;
+    font-weight: 600;
+    font-size: 0.94em;
+    color: var(--text-strong);
+    line-height: 1.38;
+  }
+  .is-module details.drawer-card > summary::after {
+    color: var(--text-muted);
+    font-size: 0.9em;
+  }
+  .is-module .drawer-body {
+    padding: 0 14px 12px;
+    border-top: 1px solid var(--border);
+  }
+  .drawer-meta {
+    margin: 10px 0 4px;
+    font-size: 0.81em;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .drawer-legend {
+    margin: 4px 0 10px;
+    font-size: 0.76em;
+    color: #64748B;
+    line-height: 1.4;
+  }
+  .is-module details.drawer-group {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    margin-top: 0;
+    overflow: visible;
+  }
+  .is-module details.drawer-group > summary {
+    padding: 11px 0;
+    font-weight: 600;
+    font-size: 0.89em;
+    color: var(--text-strong);
+  }
+  .is-module details.drawer-group > summary::after {
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .is-module .drawer-group-body {
+    padding: 0 0 12px;
+    border-top: none;
+  }
+  .drawer-group-desc {
+    margin: 0 0 6px;
+    font-size: 0.82em;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .is-module .drawer-item {
+    background: transparent;
+    border: none;
+    border-top: 1px solid rgba(30, 41, 59, 0.75);
+    border-radius: 0;
+    padding: 10px 0;
+    margin-top: 0;
+    font-size: 0.87em;
+    line-height: 1.5;
+  }
+  .is-module .drawer-item:first-of-type {
+    border-top: none;
+    padding-top: 4px;
+  }
+  .is-module .drawer-item:last-of-type {
+    padding-bottom: 2px;
+  }
+  .is-module .drawer-item-title {
+    font-weight: 600;
+    color: var(--text-strong);
+    margin-bottom: 3px;
+  }
+  .is-module .drawer-field {
+    margin-top: 4px;
+    color: var(--text);
+  }
+  .is-module .drawer-field-ex {
+    padding-left: 9px;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.96em;
+  }
+  .is-module .drawer-field-trap {
+    padding-left: 9px;
+    border-left: 2px solid rgba(252, 211, 77, 0.42);
+    color: var(--text-muted);
+    font-size: 0.94em;
+  }
+  .is-module .drawer-field-label {
+    display: inline;
+    font-size: 0.9em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-right: 4px;
+  }
+  .is-module .drawer-field-trap .drawer-field-label {
+    color: var(--warn-text);
+  }
+  .is-module .drawer-item .svg-wrap {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 8px 0 2px;
+    padding: 6px;
+  }
+
+  /* Trap list (Yang Sering Bikin Terkecoh) */
+  .trap-list {
+    margin: 4px 0 0;
+    padding: 0 0 0 12px;
+    list-style: none;
+    border-left: 2px solid rgba(252, 211, 77, 0.42);
+  }
+  .trap-list li {
+    margin-bottom: 8px;
+    font-size: 0.93em;
+    line-height: 1.54;
+    color: var(--text);
+  }
+  .trap-list li:last-child { margin-bottom: 0; }
+
+  /* Wacana Drawer & Box */
+  .is-module details.passage-drawer {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 8px 0 12px;
+  }
+  .is-module details.passage-drawer > summary {
+    padding: 9px 12px;
+    font-size: 0.85em;
+    font-weight: 500;
+    color: var(--text-strong);
+  }
+  .is-module details.passage-drawer > summary::after {
+    font-size: 0.85em;
+    color: var(--text-muted);
+  }
+  .is-module .passage-box {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 12px;
+    max-height: 300px;
+    font-size: 0.91em;
+    line-height: 1.65;
+  }
+  .passage-standalone {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    max-height: 320px;
+    overflow-y: auto;
+    font-size: 0.91em;
+    line-height: 1.65;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Variasi Navigation — quiet single progressive strip */
+  .is-module .var-nav { margin: 2px 0 14px; }
+  .is-module .var-pills { gap: 6px; }
+  .is-module .var-pill {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    border-radius: 8px;
+    padding: 5px 11px;
+    font-size: 0.8em;
+    font-weight: 500;
+    min-width: 38px;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  }
+  .is-module .var-pill:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .is-module .var-pill.active {
+    background: var(--surface-3);
+    border-color: var(--accent);
+    color: var(--accent-soft);
+    font-weight: 600;
+  }
+
+  /* Tebak Cepat — single calm surface directly on bg */
+  .is-module .tc-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0 8px;
+  }
+  .is-module .tc-tag {
+    display: block;
+    font-size: 0.76em;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    color: var(--accent-soft);
+    margin-bottom: 5px;
+  }
+  .is-module .tc-question {
+    font-weight: 500;
+    color: var(--text-strong);
+    font-size: 0.94em;
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  .is-module .tc-explain {
+    background: transparent;
+    border-left: 2px solid rgba(34, 197, 94, 0.6);
+    border-radius: 0;
+    padding: 2px 0 2px 11px;
+    margin: 0 0 12px;
+    font-size: 0.91em;
+    color: var(--text);
+  }
+  .is-module .opsi-item {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 11px;
+    margin-bottom: 7px;
+    font-size: 0.92em;
+    line-height: 1.48;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .is-module .tc-box .opsi-item {
+    background: var(--bg);
+  }
+  .is-module button.opsi-item:not(.benar):not(.salah):hover {
+    border-color: var(--border-strong);
+    background: var(--surface-2);
+  }
+  .is-module .opsi-item.benar,
+  .is-module .tc-box .opsi-item.benar {
+    border-color: rgba(34, 197, 94, 0.65);
+    background: rgba(20, 83, 45, 0.24);
+    color: var(--text-strong);
+  }
+  .is-module .opsi-item.salah,
+  .is-module .tc-box .opsi-item.salah {
+    border-color: rgba(239, 68, 68, 0.55);
+    background: rgba(127, 29, 29, 0.22);
+    color: #FEE2E2;
+  }
+  .is-module .opsi-label {
+    font-weight: 600;
+    color: var(--text-muted);
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.9em;
+    min-width: 22px;
+  }
+  .is-module .opsi-item.benar .opsi-label { color: var(--ok-text); }
+  .is-module .opsi-item.salah .opsi-label { color: var(--err-text); }
+
+  /* Diff Cards (Salah -> Benar) — flattened hairlines */
+  .is-module .diff-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 10px 0;
+  }
+  .is-module .diff-card {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    padding: 12px 0;
+    font-size: 0.9em;
+  }
+  .is-module .diff-card:first-child { border-top: none; padding-top: 4px; }
+  .is-module .diff-label {
+    font-size: 0.8em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .is-module .diff-bad,
+  .is-module .diff-good {
+    background: transparent;
+    border-radius: 0;
+    padding: 2px 0 2px 10px;
+    margin-bottom: 6px;
+    font-size: 0.95em;
+  }
+  .is-module .diff-bad {
+    border-left: 2px solid rgba(239, 68, 68, 0.55);
+    color: #FECACA;
+  }
+  .is-module .diff-good {
+    border-left: 2px solid rgba(34, 197, 94, 0.6);
+    color: #DCFCE7;
+  }
+  .is-module .diff-note {
+    margin-top: 4px;
+    font-size: 0.86em;
+    color: var(--text-muted);
+  }
+
+  /* X-Ray Bukti — quiet left-accent note, no bordered pill */
+  .is-module .xray-box {
+    background: transparent;
+    border: none;
+    border-left: 2px solid rgba(56, 189, 248, 0.6);
+    border-radius: 0;
+    padding: 2px 0 2px 12px;
+    margin: 10px 0 12px;
+    font-size: 0.9em;
+  }
+  .is-module .xray-tag {
+    display: block;
+    font-size: 0.82em;
+    font-weight: 600;
+    color: var(--accent-soft);
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin-bottom: 4px;
+  }
+  .is-module .xray-quote {
+    color: var(--text-strong);
+    font-style: italic;
+    margin-bottom: 4px;
+  }
+  .is-module .xray-para {
+    color: var(--ok-text);
+    font-size: 0.94em;
+  }
+
+  /* Kunci Pembeda callout inside reveal box */
+  .kunci-note {
+    margin-top: 12px;
+    padding: 2px 0 2px 11px;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.91em;
+  }
+  .kunci-note p:last-child { margin-bottom: 0; }
+
+  /* Uji Pemahaman — separated by clean horizontal dividers */
+  .soal-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .soal-item {
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+  }
+  .soal-item:first-child {
+    border-top: none;
+    padding-top: 6px;
+  }
+  .soal-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .soal-head h3 {
+    margin: 0 !important;
+    font-size: 0.98em;
+    font-weight: 600;
+    color: var(--text-strong);
+  }
+  .soal-meta-text {
+    font-size: 0.78em;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  /* Format soal — flattened P vs Q, KD, BS, Isian Singkat */
+  .is-module .pq-grid {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    gap: 0;
+    margin: 10px 0 12px;
+    overflow: hidden;
+  }
+  .is-module .pq-col {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 10px 12px;
+  }
+  .is-module .pq-col + .pq-col {
+    border-left: 1px solid var(--border);
+  }
+  .is-module .pq-head {
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 0.8em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+  .is-module .kd-stmt {
+    background: transparent;
+    border: none;
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0;
+    padding: 2px 0 2px 11px;
+    margin: 8px 0;
+    font-size: 0.93em;
+  }
+  .is-module .bs-list {
+    gap: 0;
+    margin: 10px 0 12px;
+    border-top: 1px solid var(--border);
+  }
+  .is-module .bs-card {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    padding: 10px 0;
+    font-size: 0.91em;
+  }
+  .is-module .bs-no {
+    font-size: 0.78em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+  }
+  .is-module .bs-ans {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(30, 41, 59, 0.7);
+    font-size: 0.88em;
+    color: var(--text-muted);
+  }
+  .is-module .bs-pill-true,
+  .is-module .bs-pill-false {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin-right: 6px;
+    font-size: 0.94em;
+    font-weight: 600;
+  }
+  .is-module .bs-pill-true { color: var(--ok-text); }
+  .is-module .bs-pill-false { color: var(--err-text); }
+  .is-module .short-answer-box {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 10px 0 6px;
+  }
+  .is-module .short-answer-label {
+    font-size: 0.78em;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: none;
+    letter-spacing: 0;
+    margin-bottom: 6px;
+  }
+  .is-module .short-answer-input {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    padding: 10px 12px;
+  }
+
+  /* Buttons & Reveal */
+  .is-module .btn-toggle {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--accent-soft);
+    font-size: 0.87em;
+    font-weight: 500;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .is-module .btn-toggle:hover {
+    border-color: var(--accent);
+    background: var(--surface-3);
+  }
+  .is-module .reveal-box {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .is-module .step-block {
+    border-left: 2px solid var(--border-strong);
+    padding-left: 12px;
+    margin: 8px 0;
+  }
+  .is-module .table-wrap {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .is-module th {
+    background: var(--surface-3);
+    font-weight: 600;
+  }
+  @media (max-width: 390px) {
+    body { padding: 8px 10px 44px; }
+    .is-module { padding: 0 2px; }
   }
 </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
@@ -813,21 +1725,21 @@
 
 </head>
 <body>
-  <main class="container">
+  <main class="container is-module">
     <div class="topbar">
       <a href="index.html">&larr; Daftar</a>
       <div class="font-ctrl" aria-label="Ukuran teks"><button type="button" id="font-dec" aria-label="Perkecil teks">A-</button><button type="button" id="font-reset" aria-label="Reset ukuran teks">A</button><button type="button" id="font-inc" aria-label="Perbesar teks">A+</button></div>
     </div>
     <div id="content-root">
-      <div class="card"><div class="meta-row"><span class="badge">Subtes 2: Pengetahuan dan Pemahaman Umum (PPU)</span><span class="badge">INTI</span><span class="badge-freq">&#128293; Sangat Tinggi</span></div><h1>Pola Dasar Kalimat (S-P-O-K-Pel)</h1><div class="cell-sub">Bab 3: Sintaksis dan Kalimat</div></div>
-<div class="card"><h2>Pemantik Cepat</h2><p>Dalam kalimat &#x27;Di kawasan pesisir utara terjadi abrasi cukup parah&#x27;, apakah frasa &#x27;Di kawasan pesisir utara&#x27; berperan sebagai Subjek?</p><div style="margin-top:8px;"><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item" ><div class="opsi-text">Ya, karena berada di awal kalimat</div></div><div class="opsi-item benar" ><div class="opsi-text">Tidak, itu keterangan dan subjeknya di belakang</div></div><p>Kata depan (&#x27;di&#x27;, &#x27;ke&#x27;, &#x27;dari&#x27;, &#x27;dalam&#x27;) otomatis mengubah frasa di belakangnya menjadi Keterangan, bukan Subjek. Karena Predikat (&#x27;terjadi&#x27;) muncul lebih dulu daripada Subjek (&#x27;abrasi cukup parah&#x27;), kalimat ini memakai pola terbalik K-P-S.</p></div></div></div>
-<div class="card"><h2>Ringkasan Konsep</h2><p><strong>Pola dasar kalimat</strong> membantu kamu memetakan peran tiap kata agar kalimatmu efektif dan lolos standar EYD V:</p><ul><li><strong>Subjek [S] &amp; Predikat [P]:</strong> Inti wajib sebuah kalimat. Ingat, [S] tidak boleh diawali kata depan.</li><li><strong>Objek [O] vs Pelengkap [Pel]:</strong> [O] muncul setelah kata kerja aktif dan bisa dipasifkan, sedangkan [Pel] tidak bisa dipasifkan.</li><li><strong>Keterangan [K]:</strong> Informasi tambahan (waktu, tempat, cara) yang posisinya bebas berpindah tanpa merusak makna.</li></ul></div>
-<details class="drawer-card"><summary>Kaidah Lengkap Pola Dasar Kalimat (S-P-O-K-Pel) EYD V</summary><div class="drawer-body"><div class="cell-sub" style="margin-top:8px;">3 kelompok &middot; 11 entri — buka bila perlu. Panduan praktis memetakan peran kata (S-P-O-K-Pel), membedakan Objek vs Pelengkap, pola terbalik, hingga memangkas kalimat panjang.</div><details class="drawer-group"><summary>Fondasi Inti Kalimat &amp; Pola Inversi</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Aturan dasar unsur wajib kalimat, posisi terbalik (inversi), dan cara mengecek kesamaan pola.</div><div class="drawer-item"><div class="drawer-item-title">Subjek Wajib Bebas Kata Depan (Preposisi)</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Subjek berisi pelaku atau topik utama yang dibahas, dan tidak boleh diawali kata depan seperti di, ke, dari, bagi, atau dalam.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span><strong>Penelitian terbaru</strong> [S] membuktikan [P] efektivitas vaksin tersebut [O] secara klinis [K].</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Salah: <em>Dalam penelitian terbaru membuktikan efektivitas vaksin.</em> Kata depan <em>dalam</em> mengubah Subjek menjadi Keterangan sehingga kalimat ini kehilangan Subjek.</div></div><div class="drawer-item"><div class="drawer-item-title">Predikat Tidak Harus Kata Kerja</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Selain kata kerja (verba), posisi Predikat setelah Subjek sah diisi oleh kata benda, kata sifat, bilangan, maupun frasa berkatar depan.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Ayahnya [S] <strong>seorang dosen teknik</strong> [P] di kampus negeri [K].</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Jebakan: Mengira kalimat tanpa kata kerja pasti tidak punya Predikat, padahal kata benda atau sifat setelah Subjek sah menjadi Predikat.</div></div><div class="drawer-item"><div class="drawer-item-title">Pola Kalimat Terbalik / Inversi (P-S)</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Pola inversi menaruh Predikat sebelum Subjek untuk menonjolkan peristiwa atau keberadaan, sering memakai kata <em>ada</em>, <em>terdapat</em>, atau partikel <em>-lah</em>.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span><strong>Terdapat</strong> [P] <strong>tiga kendala utama</strong> [S] dalam distribusi logistik [K].</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Jebakan: Mengira frasa setelah kata <em>terdapat</em> atau <em>ada</em> adalah Objek, padahal frasa itulah Subjek yang posisinya digeser ke belakang.</div></div><div class="drawer-item"><div class="drawer-item-title">Kesamaan Pola &amp; Posisi Keterangan</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Dua kalimat punya pola sama hanya jika urutan perannya identik. Menggeser posisi Keterangan otomatis mengubah urutan rumus polanya.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span><strong>Kemarin</strong> [K], <strong>tim peneliti</strong> [S] <strong>menemukan</strong> [P] <strong>spesies baru</strong> [O] (berpola K-S-P-O).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Jebakan: Pola <em>K-S-P-O</em> tidak sama dengan <em>S-P-O-K</em> meski isinya mirip; selalu cek posisi Keterangan di awal atau akhir.</div></div></div></details><details class="drawer-group"><summary>Pembedaan Objek (O) dan Pelengkap (Pel)</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Cara cepat membedakan Objek dan Pelengkap lewat imbuhan kata kerja dan uji kalimat pasif.</div><div class="drawer-item"><div class="drawer-item-title">Objek Muncul Setelah Kata Kerja Aktif Transitif</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Objek menempel langsung di belakang kata kerja aktif (<em>meN-</em>) dan bisa pindah ke depan menjadi Subjek saat kalimat dipasifkan.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Pemerintah [S] meresmikan [P] <strong>jembatan layang baru</strong> [O] (Pasif: <em>Jembatan layang baru diresmikan pemerintah</em>).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Salah: <em>Rapat itu membahas tentang anggaran.</em> Kata kerja transitif tidak boleh disisipi kata depan; bentuk bakunya <em>membahas anggaran</em>.</div></div><div class="drawer-item"><div class="drawer-item-title">Pelengkap Setelah Kata Kerja ber-, ter-, atau ke-an</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Frasa di belakang kata kerja berimbuhan <em>ber-</em>, <em>ter-</em>, atau <em>ke-an</em> berperan sebagai Pelengkap karena kalimatnya mustahil dipasifkan.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Negara Indonesia [S] berlandaskan [P] <strong>Pancasila dan UUD 1945</strong> [Pel].</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Jebakan: Mengira <em>Pancasila</em> adalah Objek; bentuk pasif **Pancasila diberlandaskan* tidak berterima sehingga fungsinya wajib Pelengkap.</div></div><div class="drawer-item"><div class="drawer-item-title">Pelengkap Setelah Kata Kerja Penghubung (Kopula)</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Unsur di sebelah kanan kata penghubung seperti <em>adalah</em>, <em>merupakan</em>, dan <em>menjadi</em> selalu berperan sebagai Pelengkap, bukan Objek.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Pendidikan karakter [S] merupakan [P] <strong>fondasi kemajuan bangsa</strong> [Pel].</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Jebakan: Kalimat berpredikat <em>adalah</em> atau <em>merupakan</em> tidak bisa dipasifkan, jadi kata benda setelahnya pasti Pelengkap.</div></div><div class="drawer-item"><div class="drawer-item-title">Kalimat Berobjek Ganda / Dwitransitif (S-P-O-Pel)</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Kata kerja berimbuhan <em>meN-kan</em> atau <em>meN-i</em> tertentu mengikat dua kata benda berurutan: yang pertama Objek, yang kedua Pelengkap.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Ibu [S] membelikan [P] <strong>adik</strong> [O] <strong>sepatu sekolah baru</strong> [Pel].</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Jebakan: Saat dipasifkan, hanya Objek (<em>adik</em>) yang maju menjadi Subjek (<em>Adik dibelikan sepatu oleh ibu</em>), sedangkan Pelengkap tetap di belakang.</div></div></div></details><details class="drawer-group"><summary>Perluasan Fungsi &amp; Penyederhanaan Kalimat Kompleks</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Cara membaca peran anak kalimat dan teknik memangkas kalimat superpanjang menjadi inti kalimat.</div><div class="drawer-item"><div class="drawer-item-title">Anak Kalimat Pengganti Subjek atau Objek</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Anak kalimat yang diawali kata <em>bahwa</em> bisa mengisi satu peran utuh sebagai Subjek atau Objek dalam kalimat majemuk.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span>Hasil survei [S] membuktikan [P] <strong>bahwa literasi digital meningkat</strong> [O].</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Salah: <em>Bahwa literasi meningkat membuktikan keberhasilan.</em> Klausa <em>bahwa</em> di awal lebih baku jika predikatnya dipasifkan (<em>Dibuktikan bahwa...</em>).</div></div><div class="drawer-item"><div class="drawer-item-title">Anak Kalimat Pengganti Keterangan</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Anak kalimat yang diawali kata penghubung seperti <em>ketika</em>, <em>karena</em>, atau <em>meskipun</em> berperan sebagai Keterangan dan bisa dipindah posisinya.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span><strong>Meskipun hujan turun deras</strong> [K], pertandingan [S] tetap berlangsung [P].</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Salah: <em>Meskipun hujan deras, tetapi pertandingan berlangsung.</em> Pemakaian dua kata penghubung sekaligus membuat kalimat kehilangan induknya.</div></div><div class="drawer-item"><div class="drawer-item-title">Memangkas Kalimat Panjang Menjadi Inti Kalimat</div><div class="drawer-field"><span class="drawer-field-label">Aturan / Kaidah</span>Inti kalimat didapat dengan membuang semua Keterangan dan perluasan berpenanda <em>yang</em>, sehingga tersisa unsur wajib S-P-(O/Pel).</div><div class="drawer-field"><span class="drawer-field-label">Contoh Benar (1 Kalimat)</span><strong>Ilmuwan</strong> asal Jepang itu <strong>menemukan metode baru</strong> (Inti: <strong>Ilmuwan menemukan metode baru</strong> [S-P-O]).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Bentuk Salah / Jebakan UTBK</span>Jebakan: Terkecoh mengambil kata kerja di dalam anak kalimat <em>yang</em> sebagai Predikat utama, padahal bagian itu cuma penjelas Subjek.</div></div></div></details></div></details>
-<div class="card"><h2>Yang Sering Bikin Terkecoh</h2><ul><li>Tertipu frasa berkatar depan di awal kalimat (seperti &#x27;Bagi para peneliti...&#x27; atau &#x27;Dalam laporan itu...&#x27;) dan menganggapnya Subjek, padahal kalimat tersebut justru kehilangan Subjek.</li><li>Menyamakan Pelengkap di belakang kata kerja berimbuhan &#x27;ber-&#x27; atau &#x27;merupakan&#x27; sebagai Objek, padahal posisi keduanya tidak bisa ditukar menjadi kalimat pasif.</li></ul></div>
-<div class="card"><h2>Variasi Soal</h2><div class="legacy-note">Draf pra-revisi: tab variasi diratakan ke 1 deret progresif.</div><div class="var-nav"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button><button type="button" class="var-pill" data-target="var-5">V5</button></div></div><div class="var-panel active" id="var-1"><h3>V1. Mencari Kalimat di Opsi yang Memiliki Pola Dasar Identik dengan Kalimat Acuan</h3><p>Pada kuartal ketiga tahun ini, bank sentral menurunkan suku bunga acuan demi menjaga stabilitas pertumbuhan ekonomi.</p><button type="button" class="btn-toggle" data-reveal="rev-var-1"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><p><strong>Cara Membedah Pola Kalimat:</strong></p><p>Coba penggal kalimat di atas berdasarkan perannya:</p><ul><li>[K] <em>Pada kuartal ketiga tahun ini</em>,</li><li>[S] <em>bank sentral</em></li><li>[P] <em>menurunkan</em></li><li>[O] <em>suku bunga acuan</em></li><li>[K] <em>demi menjaga stabilitas pertumbuhan ekonomi</em></li></ul><p>Jadi, polanya adalah <strong>K-S-P-O-K</strong>. Di soal UTBK, dua kalimat disebut berpola sama jika urutan perannya persis sama—bukan karena topiknya mirip atau kalimatnya sama panjang.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Salah (Before)</th><th>Benar (After - EYD V &amp; KBBI VI)</th></tr><tr><td>Pola <code>K-S-P-O</code> disamakan dengan <code>K-S-P-Pel</code> (<em>menjadi ketua</em>).</td><td>Pola <code>K-S-P-O</code> sejajar dengan <code>K-S-P-O</code> (<em>memperluas pasar</em>).</td></tr><tr><td>Keterangan awal tanpa koma: <em>Kemarin tim merilis laporan</em>.</td><td>Keterangan awal berkoma baku: <em>Kemarin, tim merilis laporan</em>.</td></tr></table></div><p><strong>Langkah Cepat:</strong> Tandai dulu batas [S]-[P]-[O]/[Pel] pada kalimat soal, lalu coret opsi yang jenis predikat atau urutan perannya berbeda.</p><div class="card-soft"><p>Memetakan urutan peran inti [S]-[P]-[O]/[Pel] pada kalimat acuan untuk mencari struktur yang persis sama di opsi jawaban.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Membedakan Objek (O) dan Pelengkap (Pel) setelah Predikat Berimbuhan ber-, meN-, atau ter-</h3><p>Kalimat (1): Pemerintah <strong>menerapkan</strong> regulasi emisi karbon. Kalimat (2): Kebijakan baru tersebut <strong>berlandaskan</strong> prinsip keberlanjutan lingkungan.</p><button type="button" class="btn-toggle" data-reveal="rev-var-2"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><p><strong>Cara Membedakan Objek vs Pelengkap:</strong></p><p>Bandingkan kedua kalimat ini dengan uji kalimat pasif:</p><ul><li>Kalimat (1): [S] <em>Pemerintah</em> + [P] <em>menerapkan</em> + [O] <em>regulasi emisi karbon</em>. Bisa dipasifkan menjadi <em>Regulasi emisi karbon diterapkan pemerintah</em>, jadi frasa di belakang predikat adalah <strong>Objek [O]</strong>.</li><li>Kalimat (2): [S] <em>Kebijakan baru tersebut</em> + [P] <em>berlandaskan</em> + [Pel] <em>prinsip keberlanjutan lingkungan</em>. Tidak bisa dipasifkan (<em>Prinsip keberlanjutan diberlandaskan</em> terdengar janggal), jadi frasa di belakangnya adalah <strong>Pelengkap [Pel]</strong>.</li></ul><p>Aturan praktisnya: unsur di belakang kata kerja berimbuhan <em>ber-</em>, <em>ter-</em>, atau kata penghubung (<em>adalah, merupakan</em>) selalu berperan sebagai Pelengkap.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Salah (Before)</th><th>Benar (After - EYD V &amp; KBBI VI)</th></tr><tr><td><em>Berdiskusi masalah anggaran</em> dianggap berpola <code>S-P-O</code>.</td><td><em>Berdiskusi masalah anggaran</em> berpola <code>S-P-Pel</code> (<em>tak bisa dipasifkan</em>).</td></tr><tr><td><em>Regulasi itu berdasarkan pada undang-undang</em> (<em>kata depan mubazir</em>).</td><td><em>Regulasi itu berdasarkan undang-undang</em> (<code>S-P-Pel</code> baku).</td></tr></table></div><p><strong>Langkah Cepat:</strong> Coba tarik frasa di belakang predikat ke depan untuk membuat kalimat pasif. Jika tidak masuk akal, berarti itu Pelengkap [Pel].</p><div class="card-soft"><p>Menguji apakah unsur di belakang predikat bisa dipindahkan ke depan menjadi subjek kalimat pasif (Objek) atau tetap terkunci di belakang (Pelengkap).</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Identifikasi Subjek dan Predikat pada Kalimat Berpola Terbalik atau Inversi (P-S)</h3><p>Di kawasan lereng gunung api aktif itu <strong>terdapat</strong> puluhan titik pemantauan aktivitas seismik secara waktu nyata.</p><button type="button" class="btn-toggle" data-reveal="rev-var-3"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><p><strong>Cara Membaca Pola Terbalik (Inversi):</strong></p><p>Jangan terkecoh melihat frasa panjang di awal kalimat! Mari kita bedah satu per satu:</p><ul><li>[K] <em>Di kawasan lereng gunung api aktif itu</em> (diawali kata depan <em>di</em>, otomatis jadi Keterangan)</li><li>[P] <em>terdapat</em> (kata kerja yang muncul lebih dulu)</li><li>[S] <em>puluhan titik pemantauan aktivitas seismik</em> (Subjek yang posisinya digeser ke belakang)</li><li>[K] <em>secara waktu nyata</em></li></ul><p>Kalimat inversi sengaja menaruh Predikat [P] sebelum Subjek [S] untuk menonjolkan keberadaan atau peristiwa.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Salah (Before)</th><th>Benar (After - EYD V &amp; KBBI VI)</th></tr><tr><td><em>Dalam rapat itu membahas</em> (<em>tanpa subjek karena berpreposisi</em>).</td><td><em>Dalam rapat itu dibahas</em> [P] <em>anggaran riset</em> [S] (<code>K-P-S</code>).</td></tr><tr><td><em>Telah diterbitkan</em> [P] <em>kebijakan baru oleh kementerian</em> (<code>P-S-O</code>).</td><td><em>Telah diterbitkan</em> [P] <em>kebijakan baru</em> [S] <em>oleh kementerian</em> [K] (<code>P-S-K</code>).</td></tr></table></div><p><strong>Langkah Cepat:</strong> Ajukan pertanyaan <em>apa</em> atau <em>siapa</em> pada kata kerja di awal kalimat untuk menemukan Subjek yang bersembunyi di belakang.</p><div class="card-soft"><p>Menyadari posisi Predikat yang mendahului Subjek (P-S) dan memastikan frasa berkatar depan di awal kalimat tetap dihitung sebagai Keterangan.</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Analisis Fungsi Anak Kalimat (Sebagai Pengganti Subjek, Objek, atau Keterangan)</h3><p>Tim peneliti menyimpulkan <strong>bahwa kenaikan suhu permukaan laut memicu pemutihan terumbu karang secara massal</strong>.</p><button type="button" class="btn-toggle" data-reveal="rev-var-4"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><p><strong>Cara Membaca Peran Anak Kalimat:</strong></p><p>Kalimat panjang di atas sebenarnya cuma punya satu pola inti:</p><ul><li>[S] <em>Tim peneliti</em></li><li>[P] <em>menyimpulkan</em></li><li>[O] <em>bahwa kenaikan suhu permukaan laut memicu pemutihan terumbu karang secara massal</em></li></ul><p>Seluruh anak kalimat yang diawali kata <em>bahwa</em> di atas mengisi satu kotak peran utuh sebagai <strong>Objek [O]</strong>. Buktinya, seluruh bagian yang dicetak tebal itu bisa kamu ganti dengan satu frasa benda: <em>hal itu</em> (<em>Tim peneliti menyimpulkan hal itu</em>).</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Salah (Before)</th><th>Benar (After - EYD V &amp; KBBI VI)</th></tr><tr><td><em>Bahwa riset ini berhasil</em> [S] <em>membuktikan</em> [P] (<em>tanpa objek</em>).</td><td><em>Bahwa riset ini berhasil</em> [S] <em>terbukti</em> [P] <em>secara empiris</em> [K].</td></tr><tr><td><em>Karena hujan deras, sehingga banjir</em> (<em>dua konjungsi sekaligus</em>).</td><td><em>Karena hujan deras</em> [K], <em>permukiman terendam banjir</em> [S-P].</td></tr></table></div><p><strong>Langkah Cepat:</strong> Ganti seluruh anak kalimat dengan satu kata ganti (<em>hal itu</em> untuk S/O atau <em>saat itu</em> untuk K) agar pola induknya langsung kelihatan.</p><div class="card-soft"><p>Meringkas seluruh anak kalimat menjadi satu kata ganti tunggal (&#x27;hal itu&#x27;) untuk melihat apakah perannya sebagai Subjek, Objek, atau Keterangan.</p></div></div></div><div class="var-panel" id="var-5"><h3>V5. Penyederhanaan Kalimat Panjang Beranak-pinak ke dalam Pola Fungsi Utamanya</h3><p>Lembaga meteorologi nasional yang memantau dinamika atmosfer di wilayah khatulistiwa <strong>merilis</strong> peringatan dini cuaca ekstrem sejak kemarin sore.</p><button type="button" class="btn-toggle" data-reveal="rev-var-5"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-5"><p><strong>Cara Memangkas Kalimat Superpanjang:</strong></p><p>Soal UTBK suka menyisipkan penjelas panjang (<em>yang...</em>) di tengah kalimat agar kamu lupa mana Predikat utamanya. Mari kita coret penjelasnya:</p><ul><li>[S] <em>Lembaga meteorologi nasional ~~(yang memantau dinamika atmosfer di wilayah khatulistiwa)~~</em></li><li>[P] <em>merilis</em></li><li>[O] <em>peringatan dini cuaca ekstrem</em></li><li>[K] <em>sejak kemarin sore</em></li></ul><p>Begitu penjelasnya dibuang, langsung terlihat pola dasarnya <strong>S-P-O-K</strong> dengan inti kalimat: <em>Lembaga meteorologi nasional merilis peringatan dini cuaca ekstrem</em>.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Salah (Before)</th><th>Benar (After - EYD V &amp; KBBI VI)</th></tr><tr><td><em>Peneliti yang mengkaji sampel tanah itu</em> (<em>kalimat buntung tanpa predikat</em>).</td><td><em>Peneliti yang mengkaji sampel tanah itu</em> [S] <em>menemukan mikroplastik</em> [P-O].</td></tr><tr><td>Menganggap kata <em>memantau</em> (di dalam <em>yang</em>) sebagai predikat utama.</td><td>Menetapkan <em>merilis</em> sebagai predikat utama di luar perluasan <em>yang</em>.</td></tr></table></div><p><strong>Langkah Cepat:</strong> Kurung semua kata setelah <em>yang</em> sampai kamu menemukan kata kerja utama di luar kurungan untuk mengunci pasangan [S] dan [P].</p><div class="card-soft"><p>Mengurung anak kalimat penjelas berpenanda &#x27;yang&#x27; dan keterangan tambahan agar pasangan inti Subjek-Predikat langsung terbaca.</p></div></div></div></div>
-<h3>Uji Pemahaman (3 Soal)</h3><div class="card"><h3>Soal 1<span class="soal-meta-badge">PG 5 Opsi</span></h3><p>Perhatikan kalimat berikut!</p><blockquote>&quot;Sejak awal tahun ini, perusahaan manufaktur tersebut menerapkan sistem otomasi berbasis kecerdasan buatan.&quot;</blockquote><p>Kalimat yang memiliki pola dasar yang sama dengan kalimat di atas adalah ....</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Pada kuartal kedua, koperasi nelayan tersebut beranggotakan ratusan pelaku usaha mikro.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Dalam rapat koordinasi kemarin, tim peneliti memaparkan temuan lapangan terbaru.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Di kawasan industri terpadu itu terbangun pusat pengolahan limbah berteknologi tinggi.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Kementerian Perhubungan mempercepat pembangunan jalur kereta api antarkota di Pulau Jawa.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Seluruh peserta simposium nasional mendiskusikan strategi mitigasi perubahan iklim global.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: B</strong></p><p>Mari kita bedah pola kalimat soal terlebih dahulu:</p><ul><li>[K] <em>Sejak awal tahun ini</em>,</li><li>[S] <em>perusahaan manufaktur tersebut</em></li><li>[P] <em>menerapkan</em></li><li>[O] <em>sistem otomasi berbasis kecerdasan buatan</em> (bisa dipasifkan)</li></ul><p>Kalimat soal berpola <strong>K-S-P-O</strong>. Pola yang sama persis ada pada <strong>opsi B</strong>: [K] <em>Dalam rapat koordinasi kemarin</em>, [S] <em>tim peneliti</em> + [P] <em>memaparkan</em> + [O] <em>temuan lapangan terbaru</em>.</p><p>Kenapa opsi lain salah?</p><ul><li><strong>Opsi A:</strong> Berpola K-S-P-Pel karena predikat berimbuhan <em>ber-</em> (<em>beranggotakan</em>) diikuti Pelengkap, bukan Objek.</li><li><strong>Opsi C:</strong> Berpola terbalik (K-P-S) dengan Subjek di belakang.</li><li><strong>Opsi D:</strong> Berpola S-P-O-K (Keterangan di akhir).</li><li><strong>Opsi E:</strong> Berpola S-P-O (tanpa Keterangan).</li></ul><p>Jadi, jawaban yang tepat adalah <strong>B</strong>.</p></div></div><div class="card"><h3>Soal 2<span class="soal-meta-badge">PG 5 Opsi</span></h3><p>Bacalah kutipan teks berikut dengan saksama!</p><blockquote>(1) Di balik meningkatnya ekspor komoditas olahan mineral terdapat tantangan besar terkait efisiensi energi industri. (2) Para analis ekonomi menilai bahwa ketergantungan pada pembangkit berbahan bakar fosil dapat menekan daya saing produk nasional di pasar global.</blockquote><p>Manakah pernyataan yang PALING TEPAT mengenai struktur fungsi kalimat dalam kutipan di atas?</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Frasa &#x27;Di balik meningkatnya ekspor komoditas olahan mineral&#x27; pada kalimat (1) menduduki fungsi Subjek.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Kalimat (1) berpola terbalik (K-P-S) dengan frasa &#x27;tantangan besar terkait efisiensi energi industri&#x27; sebagai Subjek.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Klausa setelah kata &#x27;bahwa&#x27; pada kalimat (2) menduduki fungsi Keterangan cara.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Predikat utama pada kalimat (2) adalah frasa &#x27;dapat menekan&#x27; yang menerangkan subjek &#x27;analis ekonomi&#x27;.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Kalimat (1) tidak memiliki unsur Predikat karena diawali oleh kata depan &#x27;di&#x27;.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: B</strong></p><p>Mari kita cek struktur kedua kalimat pada kutipan:</p><ul><li><strong>Kalimat (1):</strong> Diawali kata depan <em>Di balik...</em>, sehingga frasa awal ini berperan sebagai <strong>Keterangan [K]</strong>. Kata kerja <em>terdapat</em> menjadi <strong>Predikat [P]</strong>, diikuti <strong>Subjek [S]</strong> <em>tantangan besar terkait efisiensi energi industri</em>. Susunan terbalik <strong>K-P-S</strong> ini sesuai dengan <strong>opsi B</strong>.</li><li><strong>Kalimat (2):</strong> Subjeknya adalah <em>Para analis ekonomi</em>, Predikat utamanya <em>menilai</em>, dan seluruh anak kalimat berkonjungsi <em>bahwa</em> berperan sebagai <strong>Objek [O]</strong>.</li></ul><p>Kenapa opsi lain keliru?</p><ul><li><strong>Opsi A &amp; E:</strong> Frasa yang diawali kata depan (<em>di balik</em>) selalu menjadi Keterangan, bukan Subjek, dan kalimat (1) tetap punya Predikat (<em>terdapat</em>).</li><li><strong>Opsi C:</strong> Anak kalimat berkonjungsi <em>bahwa</em> setelah verba transitif <em>menilai</em> mengisi posisi Objek, bukan Keterangan cara.</li><li><strong>Opsi D:</strong> Frasa <em>dapat menekan</em> hanyalah predikat di dalam anak kalimat, bukan predikat utama induk kalimat.</li></ul><p>Jadi, jawaban yang tepat adalah <strong>B</strong>.</p></div></div><div class="card"><h3>Soal 3<span class="soal-meta-badge">PG 5 Opsi</span></h3><p>Perhatikan kalimat berikut!</p><blockquote>&quot;Kajian komprehensif yang dilakukan oleh lembaga riset independen selama enam bulan terakhir menghasilkan rekomendasi kebijakan yang berorientasi pada pelestarian ekosistem pesisir.&quot;</blockquote><p>Inti kalimat dari pernyataan panjang di atas adalah ....</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Kajian komprehensif dilakukan oleh lembaga riset independen.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Lembaga riset independen menghasilkan rekomendasi kebijakan.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Kajian komprehensif menghasilkan rekomendasi kebijakan.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Rekomendasi kebijakan berorientasi pada pelestarian ekosistem.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Pelestarian ekosistem pesisir dilakukan selama enam bulan.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: C</strong></p><p>Untuk menemukan inti kalimat panjang, coret semua perluasan yang diawali kata <em>yang</em> beserta keterangan waktunya:</p><ul><li><strong>Subjek [S]:</strong> <em>Kajian komprehensif</em> ~~(yang dilakukan oleh lembaga riset independen selama enam bulan terakhir)~~</li><li><strong>Predikat [P]:</strong> <em>menghasilkan</em></li><li><strong>Objek [O]:</strong> <em>rekomendasi kebijakan</em> ~~(yang berorientasi pada pelestarian ekosistem pesisir)~~</li></ul><p>Jika digabungkan, inti kalimatnya adalah <strong>Kajian komprehensif menghasilkan rekomendasi kebijakan</strong> (<strong>opsi C</strong>). Opsi <strong>A</strong>, <strong>B</strong>, <strong>D</strong>, dan <strong>E</strong> salah karena mengambil kata kerja atau pelaku dari dalam anak kalimat penjelas (<em>yang</em>), bukan dari induk kalimat.</p><p>Jadi, jawaban yang tepat adalah <strong>C</strong>.</p></div></div>
+      <header class="mod-header"><div class="mod-meta"><span class="mod-code">PPU-03-01</span><span class="mod-meta-sep">&middot;</span><span>Sangat Tinggi</span></div><h1>Pola Dasar Kalimat (S-P-O-K-Pel)</h1><div class="mod-sub">Bab 3: Sintaksis dan Kalimat</div></header>
+<section class="mod-section" id="pemantik"><span class="mod-kicker">Pemantik</span><h2 class="mod-sec-title">Pemantik Cepat</h2><p>Dalam kalimat &#x27;Di kawasan pesisir utara terjadi abrasi cukup parah&#x27;, apakah frasa &#x27;Di kawasan pesisir utara&#x27; berperan sebagai Subjek?</p><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item" ><div class="opsi-text">Ya, karena berada di awal kalimat</div></div><div class="opsi-item benar" ><div class="opsi-text">Tidak, itu keterangan dan subjeknya di belakang</div></div><p>Kata depan (&#x27;di&#x27;, &#x27;ke&#x27;, &#x27;dari&#x27;, &#x27;dalam&#x27;) otomatis mengubah frasa di belakangnya menjadi Keterangan, bukan Subjek. Karena Predikat (&#x27;terjadi&#x27;) muncul lebih dulu daripada Subjek (&#x27;abrasi cukup parah&#x27;), kalimat ini memakai pola terbalik K-P-S.</p></div></section>
+<section class="mod-section" id="konsep-inti"><span class="mod-kicker">Konsep Inti</span><h2 class="mod-sec-title">Ringkasan Konsep</h2><p><strong>Pola dasar kalimat</strong> membantu kamu memetakan peran tiap kata agar kalimatmu efektif dan lolos standar EYD V:</p><ul><li><strong>Subjek [S] &amp; Predikat [P]:</strong> Inti wajib sebuah kalimat. Ingat, [S] tidak boleh diawali kata depan.</li><li><strong>Objek [O] vs Pelengkap [Pel]:</strong> [O] muncul setelah kata kerja aktif dan bisa dipasifkan, sedangkan [Pel] tidak bisa dipasifkan.</li><li><strong>Keterangan [K]:</strong> Informasi tambahan (waktu, tempat, cara) yang posisinya bebas berpindah tanpa merusak makna.</li></ul></section>
+<section class="mod-section" id="laci-referensi"><span class="mod-kicker">Laci Referensi</span><details class="drawer-card"><summary>Kaidah Lengkap Pola Dasar Kalimat (S-P-O-K-Pel) EYD V</summary><div class="drawer-body"><div class="drawer-meta">3 kelompok &middot; 11 entri — buka bila perlu. Panduan praktis memetakan peran kata (S-P-O-K-Pel), membedakan Objek vs Pelengkap, pola terbalik, hingga memangkas kalimat panjang.</div><div class="drawer-legend">Format butir: Aturan / Kaidah &middot; Contoh (Contoh Benar (1 Kalimat)) &middot; Jebakan (Bentuk Salah / Jebakan UTBK)</div><details class="drawer-group"><summary>Fondasi Inti Kalimat &amp; Pola Inversi</summary><div class="drawer-group-body"><div class="drawer-group-desc">Aturan dasar unsur wajib kalimat, posisi terbalik (inversi), dan cara mengecek kesamaan pola.</div><div class="drawer-item"><div class="drawer-item-title">Subjek Wajib Bebas Kata Depan (Preposisi)</div><div class="drawer-field">Subjek berisi pelaku atau topik utama yang dibahas, dan tidak boleh diawali kata depan seperti di, ke, dari, bagi, atau dalam.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span><strong>Penelitian terbaru</strong> [S] membuktikan [P] efektivitas vaksin tersebut [O] secara klinis [K].</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Salah: <em>Dalam penelitian terbaru membuktikan efektivitas vaksin.</em> Kata depan <em>dalam</em> mengubah Subjek menjadi Keterangan sehingga kalimat ini kehilangan Subjek.</div></div><div class="drawer-item"><div class="drawer-item-title">Predikat Tidak Harus Kata Kerja</div><div class="drawer-field">Selain kata kerja (verba), posisi Predikat setelah Subjek sah diisi oleh kata benda, kata sifat, bilangan, maupun frasa berkatar depan.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Ayahnya [S] <strong>seorang dosen teknik</strong> [P] di kampus negeri [K].</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jebakan: Mengira kalimat tanpa kata kerja pasti tidak punya Predikat, padahal kata benda atau sifat setelah Subjek sah menjadi Predikat.</div></div><div class="drawer-item"><div class="drawer-item-title">Pola Kalimat Terbalik / Inversi (P-S)</div><div class="drawer-field">Pola inversi menaruh Predikat sebelum Subjek untuk menonjolkan peristiwa atau keberadaan, sering memakai kata <em>ada</em>, <em>terdapat</em>, atau partikel <em>-lah</em>.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span><strong>Terdapat</strong> [P] <strong>tiga kendala utama</strong> [S] dalam distribusi logistik [K].</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jebakan: Mengira frasa setelah kata <em>terdapat</em> atau <em>ada</em> adalah Objek, padahal frasa itulah Subjek yang posisinya digeser ke belakang.</div></div><div class="drawer-item"><div class="drawer-item-title">Kesamaan Pola &amp; Posisi Keterangan</div><div class="drawer-field">Dua kalimat punya pola sama hanya jika urutan perannya identik. Menggeser posisi Keterangan otomatis mengubah urutan rumus polanya.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span><strong>Kemarin</strong> [K], <strong>tim peneliti</strong> [S] <strong>menemukan</strong> [P] <strong>spesies baru</strong> [O] (berpola K-S-P-O).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jebakan: Pola <em>K-S-P-O</em> tidak sama dengan <em>S-P-O-K</em> meski isinya mirip; selalu cek posisi Keterangan di awal atau akhir.</div></div></div></details><details class="drawer-group"><summary>Pembedaan Objek (O) dan Pelengkap (Pel)</summary><div class="drawer-group-body"><div class="drawer-group-desc">Cara cepat membedakan Objek dan Pelengkap lewat imbuhan kata kerja dan uji kalimat pasif.</div><div class="drawer-item"><div class="drawer-item-title">Objek Muncul Setelah Kata Kerja Aktif Transitif</div><div class="drawer-field">Objek menempel langsung di belakang kata kerja aktif (<em>meN-</em>) dan bisa pindah ke depan menjadi Subjek saat kalimat dipasifkan.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Pemerintah [S] meresmikan [P] <strong>jembatan layang baru</strong> [O] (Pasif: <em>Jembatan layang baru diresmikan pemerintah</em>).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Salah: <em>Rapat itu membahas tentang anggaran.</em> Kata kerja transitif tidak boleh disisipi kata depan; bentuk bakunya <em>membahas anggaran</em>.</div></div><div class="drawer-item"><div class="drawer-item-title">Pelengkap Setelah Kata Kerja ber-, ter-, atau ke-an</div><div class="drawer-field">Frasa di belakang kata kerja berimbuhan <em>ber-</em>, <em>ter-</em>, atau <em>ke-an</em> berperan sebagai Pelengkap karena kalimatnya mustahil dipasifkan.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Negara Indonesia [S] berlandaskan [P] <strong>Pancasila dan UUD 1945</strong> [Pel].</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jebakan: Mengira <em>Pancasila</em> adalah Objek; bentuk pasif **Pancasila diberlandaskan* tidak berterima sehingga fungsinya wajib Pelengkap.</div></div><div class="drawer-item"><div class="drawer-item-title">Pelengkap Setelah Kata Kerja Penghubung (Kopula)</div><div class="drawer-field">Unsur di sebelah kanan kata penghubung seperti <em>adalah</em>, <em>merupakan</em>, dan <em>menjadi</em> selalu berperan sebagai Pelengkap, bukan Objek.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Pendidikan karakter [S] merupakan [P] <strong>fondasi kemajuan bangsa</strong> [Pel].</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jebakan: Kalimat berpredikat <em>adalah</em> atau <em>merupakan</em> tidak bisa dipasifkan, jadi kata benda setelahnya pasti Pelengkap.</div></div><div class="drawer-item"><div class="drawer-item-title">Kalimat Berobjek Ganda / Dwitransitif (S-P-O-Pel)</div><div class="drawer-field">Kata kerja berimbuhan <em>meN-kan</em> atau <em>meN-i</em> tertentu mengikat dua kata benda berurutan: yang pertama Objek, yang kedua Pelengkap.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Ibu [S] membelikan [P] <strong>adik</strong> [O] <strong>sepatu sekolah baru</strong> [Pel].</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jebakan: Saat dipasifkan, hanya Objek (<em>adik</em>) yang maju menjadi Subjek (<em>Adik dibelikan sepatu oleh ibu</em>), sedangkan Pelengkap tetap di belakang.</div></div></div></details><details class="drawer-group"><summary>Perluasan Fungsi &amp; Penyederhanaan Kalimat Kompleks</summary><div class="drawer-group-body"><div class="drawer-group-desc">Cara membaca peran anak kalimat dan teknik memangkas kalimat superpanjang menjadi inti kalimat.</div><div class="drawer-item"><div class="drawer-item-title">Anak Kalimat Pengganti Subjek atau Objek</div><div class="drawer-field">Anak kalimat yang diawali kata <em>bahwa</em> bisa mengisi satu peran utuh sebagai Subjek atau Objek dalam kalimat majemuk.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Hasil survei [S] membuktikan [P] <strong>bahwa literasi digital meningkat</strong> [O].</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Salah: <em>Bahwa literasi meningkat membuktikan keberhasilan.</em> Klausa <em>bahwa</em> di awal lebih baku jika predikatnya dipasifkan (<em>Dibuktikan bahwa...</em>).</div></div><div class="drawer-item"><div class="drawer-item-title">Anak Kalimat Pengganti Keterangan</div><div class="drawer-field">Anak kalimat yang diawali kata penghubung seperti <em>ketika</em>, <em>karena</em>, atau <em>meskipun</em> berperan sebagai Keterangan dan bisa dipindah posisinya.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span><strong>Meskipun hujan turun deras</strong> [K], pertandingan [S] tetap berlangsung [P].</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Salah: <em>Meskipun hujan deras, tetapi pertandingan berlangsung.</em> Pemakaian dua kata penghubung sekaligus membuat kalimat kehilangan induknya.</div></div><div class="drawer-item"><div class="drawer-item-title">Memangkas Kalimat Panjang Menjadi Inti Kalimat</div><div class="drawer-field">Inti kalimat didapat dengan membuang semua Keterangan dan perluasan berpenanda <em>yang</em>, sehingga tersisa unsur wajib S-P-(O/Pel).</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span><strong>Ilmuwan</strong> asal Jepang itu <strong>menemukan metode baru</strong> (Inti: <strong>Ilmuwan menemukan metode baru</strong> [S-P-O]).</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jebakan: Terkecoh mengambil kata kerja di dalam anak kalimat <em>yang</em> sebagai Predikat utama, padahal bagian itu cuma penjelas Subjek.</div></div></div></details></div></details></section>
+<section class="mod-section"><span class="mod-kicker">Catatan Jebakan</span><h2 class="mod-sec-title">Yang Sering Bikin Terkecoh</h2><ul class="trap-list"><li>Tertipu frasa berkatar depan di awal kalimat (seperti &#x27;Bagi para peneliti...&#x27; atau &#x27;Dalam laporan itu...&#x27;) dan menganggapnya Subjek, padahal kalimat tersebut justru kehilangan Subjek.</li><li>Menyamakan Pelengkap di belakang kata kerja berimbuhan &#x27;ber-&#x27; atau &#x27;merupakan&#x27; sebagai Objek, padahal posisi keduanya tidak bisa ditukar menjadi kalimat pasif.</li></ul></section>
+<section class="mod-section" id="variasi"><div class="mod-section-head"><div><span class="mod-kicker">Variasi</span><h2 class="mod-sec-title">Variasi Soal</h2></div><span class="mod-count">5 variasi</span></div><div class="var-nav"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button><button type="button" class="var-pill" data-target="var-5">V5</button></div></div><div class="var-panel active" id="var-1"><h3>V1. Mencari Kalimat di Opsi yang Memiliki Pola Dasar Identik dengan Kalimat Acuan</h3><p>Pada kuartal ketiga tahun ini, bank sentral menurunkan suku bunga acuan demi menjaga stabilitas pertumbuhan ekonomi.</p><button type="button" class="btn-toggle" data-reveal="rev-var-1"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><p><strong>Cara Membedah Pola Kalimat:</strong></p><p>Coba penggal kalimat di atas berdasarkan perannya:</p><ul><li>[K] <em>Pada kuartal ketiga tahun ini</em>,</li><li>[S] <em>bank sentral</em></li><li>[P] <em>menurunkan</em></li><li>[O] <em>suku bunga acuan</em></li><li>[K] <em>demi menjaga stabilitas pertumbuhan ekonomi</em></li></ul><p>Jadi, polanya adalah <strong>K-S-P-O-K</strong>. Di soal UTBK, dua kalimat disebut berpola sama jika urutan perannya persis sama—bukan karena topiknya mirip atau kalimatnya sama panjang.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Salah (Before)</th><th>Benar (After - EYD V &amp; KBBI VI)</th></tr><tr><td>Pola <code>K-S-P-O</code> disamakan dengan <code>K-S-P-Pel</code> (<em>menjadi ketua</em>).</td><td>Pola <code>K-S-P-O</code> sejajar dengan <code>K-S-P-O</code> (<em>memperluas pasar</em>).</td></tr><tr><td>Keterangan awal tanpa koma: <em>Kemarin tim merilis laporan</em>.</td><td>Keterangan awal berkoma baku: <em>Kemarin, tim merilis laporan</em>.</td></tr></table></div><p><strong>Langkah Cepat:</strong> Tandai dulu batas [S]-[P]-[O]/[Pel] pada kalimat soal, lalu coret opsi yang jenis predikat atau urutan perannya berbeda.</p><div class="kunci-note"><p>Memetakan urutan peran inti [S]-[P]-[O]/[Pel] pada kalimat acuan untuk mencari struktur yang persis sama di opsi jawaban.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Membedakan Objek (O) dan Pelengkap (Pel) setelah Predikat Berimbuhan ber-, meN-, atau ter-</h3><p>Kalimat (1): Pemerintah <strong>menerapkan</strong> regulasi emisi karbon. Kalimat (2): Kebijakan baru tersebut <strong>berlandaskan</strong> prinsip keberlanjutan lingkungan.</p><button type="button" class="btn-toggle" data-reveal="rev-var-2"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><p><strong>Cara Membedakan Objek vs Pelengkap:</strong></p><p>Bandingkan kedua kalimat ini dengan uji kalimat pasif:</p><ul><li>Kalimat (1): [S] <em>Pemerintah</em> + [P] <em>menerapkan</em> + [O] <em>regulasi emisi karbon</em>. Bisa dipasifkan menjadi <em>Regulasi emisi karbon diterapkan pemerintah</em>, jadi frasa di belakang predikat adalah <strong>Objek [O]</strong>.</li><li>Kalimat (2): [S] <em>Kebijakan baru tersebut</em> + [P] <em>berlandaskan</em> + [Pel] <em>prinsip keberlanjutan lingkungan</em>. Tidak bisa dipasifkan (<em>Prinsip keberlanjutan diberlandaskan</em> terdengar janggal), jadi frasa di belakangnya adalah <strong>Pelengkap [Pel]</strong>.</li></ul><p>Aturan praktisnya: unsur di belakang kata kerja berimbuhan <em>ber-</em>, <em>ter-</em>, atau kata penghubung (<em>adalah, merupakan</em>) selalu berperan sebagai Pelengkap.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Salah (Before)</th><th>Benar (After - EYD V &amp; KBBI VI)</th></tr><tr><td><em>Berdiskusi masalah anggaran</em> dianggap berpola <code>S-P-O</code>.</td><td><em>Berdiskusi masalah anggaran</em> berpola <code>S-P-Pel</code> (<em>tak bisa dipasifkan</em>).</td></tr><tr><td><em>Regulasi itu berdasarkan pada undang-undang</em> (<em>kata depan mubazir</em>).</td><td><em>Regulasi itu berdasarkan undang-undang</em> (<code>S-P-Pel</code> baku).</td></tr></table></div><p><strong>Langkah Cepat:</strong> Coba tarik frasa di belakang predikat ke depan untuk membuat kalimat pasif. Jika tidak masuk akal, berarti itu Pelengkap [Pel].</p><div class="kunci-note"><p>Menguji apakah unsur di belakang predikat bisa dipindahkan ke depan menjadi subjek kalimat pasif (Objek) atau tetap terkunci di belakang (Pelengkap).</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Identifikasi Subjek dan Predikat pada Kalimat Berpola Terbalik atau Inversi (P-S)</h3><p>Di kawasan lereng gunung api aktif itu <strong>terdapat</strong> puluhan titik pemantauan aktivitas seismik secara waktu nyata.</p><button type="button" class="btn-toggle" data-reveal="rev-var-3"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><p><strong>Cara Membaca Pola Terbalik (Inversi):</strong></p><p>Jangan terkecoh melihat frasa panjang di awal kalimat! Mari kita bedah satu per satu:</p><ul><li>[K] <em>Di kawasan lereng gunung api aktif itu</em> (diawali kata depan <em>di</em>, otomatis jadi Keterangan)</li><li>[P] <em>terdapat</em> (kata kerja yang muncul lebih dulu)</li><li>[S] <em>puluhan titik pemantauan aktivitas seismik</em> (Subjek yang posisinya digeser ke belakang)</li><li>[K] <em>secara waktu nyata</em></li></ul><p>Kalimat inversi sengaja menaruh Predikat [P] sebelum Subjek [S] untuk menonjolkan keberadaan atau peristiwa.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Salah (Before)</th><th>Benar (After - EYD V &amp; KBBI VI)</th></tr><tr><td><em>Dalam rapat itu membahas</em> (<em>tanpa subjek karena berpreposisi</em>).</td><td><em>Dalam rapat itu dibahas</em> [P] <em>anggaran riset</em> [S] (<code>K-P-S</code>).</td></tr><tr><td><em>Telah diterbitkan</em> [P] <em>kebijakan baru oleh kementerian</em> (<code>P-S-O</code>).</td><td><em>Telah diterbitkan</em> [P] <em>kebijakan baru</em> [S] <em>oleh kementerian</em> [K] (<code>P-S-K</code>).</td></tr></table></div><p><strong>Langkah Cepat:</strong> Ajukan pertanyaan <em>apa</em> atau <em>siapa</em> pada kata kerja di awal kalimat untuk menemukan Subjek yang bersembunyi di belakang.</p><div class="kunci-note"><p>Menyadari posisi Predikat yang mendahului Subjek (P-S) dan memastikan frasa berkatar depan di awal kalimat tetap dihitung sebagai Keterangan.</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Analisis Fungsi Anak Kalimat (Sebagai Pengganti Subjek, Objek, atau Keterangan)</h3><p>Tim peneliti menyimpulkan <strong>bahwa kenaikan suhu permukaan laut memicu pemutihan terumbu karang secara massal</strong>.</p><button type="button" class="btn-toggle" data-reveal="rev-var-4"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><p><strong>Cara Membaca Peran Anak Kalimat:</strong></p><p>Kalimat panjang di atas sebenarnya cuma punya satu pola inti:</p><ul><li>[S] <em>Tim peneliti</em></li><li>[P] <em>menyimpulkan</em></li><li>[O] <em>bahwa kenaikan suhu permukaan laut memicu pemutihan terumbu karang secara massal</em></li></ul><p>Seluruh anak kalimat yang diawali kata <em>bahwa</em> di atas mengisi satu kotak peran utuh sebagai <strong>Objek [O]</strong>. Buktinya, seluruh bagian yang dicetak tebal itu bisa kamu ganti dengan satu frasa benda: <em>hal itu</em> (<em>Tim peneliti menyimpulkan hal itu</em>).</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Salah (Before)</th><th>Benar (After - EYD V &amp; KBBI VI)</th></tr><tr><td><em>Bahwa riset ini berhasil</em> [S] <em>membuktikan</em> [P] (<em>tanpa objek</em>).</td><td><em>Bahwa riset ini berhasil</em> [S] <em>terbukti</em> [P] <em>secara empiris</em> [K].</td></tr><tr><td><em>Karena hujan deras, sehingga banjir</em> (<em>dua konjungsi sekaligus</em>).</td><td><em>Karena hujan deras</em> [K], <em>permukiman terendam banjir</em> [S-P].</td></tr></table></div><p><strong>Langkah Cepat:</strong> Ganti seluruh anak kalimat dengan satu kata ganti (<em>hal itu</em> untuk S/O atau <em>saat itu</em> untuk K) agar pola induknya langsung kelihatan.</p><div class="kunci-note"><p>Meringkas seluruh anak kalimat menjadi satu kata ganti tunggal (&#x27;hal itu&#x27;) untuk melihat apakah perannya sebagai Subjek, Objek, atau Keterangan.</p></div></div></div><div class="var-panel" id="var-5"><h3>V5. Penyederhanaan Kalimat Panjang Beranak-pinak ke dalam Pola Fungsi Utamanya</h3><p>Lembaga meteorologi nasional yang memantau dinamika atmosfer di wilayah khatulistiwa <strong>merilis</strong> peringatan dini cuaca ekstrem sejak kemarin sore.</p><button type="button" class="btn-toggle" data-reveal="rev-var-5"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-5"><p><strong>Cara Memangkas Kalimat Superpanjang:</strong></p><p>Soal UTBK suka menyisipkan penjelas panjang (<em>yang...</em>) di tengah kalimat agar kamu lupa mana Predikat utamanya. Mari kita coret penjelasnya:</p><ul><li>[S] <em>Lembaga meteorologi nasional ~~(yang memantau dinamika atmosfer di wilayah khatulistiwa)~~</em></li><li>[P] <em>merilis</em></li><li>[O] <em>peringatan dini cuaca ekstrem</em></li><li>[K] <em>sejak kemarin sore</em></li></ul><p>Begitu penjelasnya dibuang, langsung terlihat pola dasarnya <strong>S-P-O-K</strong> dengan inti kalimat: <em>Lembaga meteorologi nasional merilis peringatan dini cuaca ekstrem</em>.</p><div class="scroll-hint">&larr; Geser tabel &rarr;</div><div class="table-wrap"><table><tr><th>Salah (Before)</th><th>Benar (After - EYD V &amp; KBBI VI)</th></tr><tr><td><em>Peneliti yang mengkaji sampel tanah itu</em> (<em>kalimat buntung tanpa predikat</em>).</td><td><em>Peneliti yang mengkaji sampel tanah itu</em> [S] <em>menemukan mikroplastik</em> [P-O].</td></tr><tr><td>Menganggap kata <em>memantau</em> (di dalam <em>yang</em>) sebagai predikat utama.</td><td>Menetapkan <em>merilis</em> sebagai predikat utama di luar perluasan <em>yang</em>.</td></tr></table></div><p><strong>Langkah Cepat:</strong> Kurung semua kata setelah <em>yang</em> sampai kamu menemukan kata kerja utama di luar kurungan untuk mengunci pasangan [S] dan [P].</p><div class="kunci-note"><p>Mengurung anak kalimat penjelas berpenanda &#x27;yang&#x27; dan keterangan tambahan agar pasangan inti Subjek-Predikat langsung terbaca.</p></div></div></div></section>
+<section class="mod-section" id="uji-pemahaman"><div class="mod-section-head"><div><span class="mod-kicker">Latihan</span><h2 class="mod-sec-title">Uji Pemahaman</h2></div><span class="mod-count">3 soal</span></div><div class="soal-list"><article class="soal-item"><div class="soal-head"><h3>Soal 1</h3><span class="soal-meta-text">PG 5 Opsi</span></div><p>Perhatikan kalimat berikut!</p><blockquote>&quot;Sejak awal tahun ini, perusahaan manufaktur tersebut menerapkan sistem otomasi berbasis kecerdasan buatan.&quot;</blockquote><p>Kalimat yang memiliki pola dasar yang sama dengan kalimat di atas adalah ....</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Pada kuartal kedua, koperasi nelayan tersebut beranggotakan ratusan pelaku usaha mikro.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Dalam rapat koordinasi kemarin, tim peneliti memaparkan temuan lapangan terbaru.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Di kawasan industri terpadu itu terbangun pusat pengolahan limbah berteknologi tinggi.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Kementerian Perhubungan mempercepat pembangunan jalur kereta api antarkota di Pulau Jawa.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Seluruh peserta simposium nasional mendiskusikan strategi mitigasi perubahan iklim global.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: B</strong></p><p>Mari kita bedah pola kalimat soal terlebih dahulu:</p><ul><li>[K] <em>Sejak awal tahun ini</em>,</li><li>[S] <em>perusahaan manufaktur tersebut</em></li><li>[P] <em>menerapkan</em></li><li>[O] <em>sistem otomasi berbasis kecerdasan buatan</em> (bisa dipasifkan)</li></ul><p>Kalimat soal berpola <strong>K-S-P-O</strong>. Pola yang sama persis ada pada <strong>opsi B</strong>: [K] <em>Dalam rapat koordinasi kemarin</em>, [S] <em>tim peneliti</em> + [P] <em>memaparkan</em> + [O] <em>temuan lapangan terbaru</em>.</p><p>Kenapa opsi lain salah?</p><ul><li><strong>Opsi A:</strong> Berpola K-S-P-Pel karena predikat berimbuhan <em>ber-</em> (<em>beranggotakan</em>) diikuti Pelengkap, bukan Objek.</li><li><strong>Opsi C:</strong> Berpola terbalik (K-P-S) dengan Subjek di belakang.</li><li><strong>Opsi D:</strong> Berpola S-P-O-K (Keterangan di akhir).</li><li><strong>Opsi E:</strong> Berpola S-P-O (tanpa Keterangan).</li></ul><p>Jadi, jawaban yang tepat adalah <strong>B</strong>.</p></div></article><article class="soal-item"><div class="soal-head"><h3>Soal 2</h3><span class="soal-meta-text">PG 5 Opsi</span></div><p>Bacalah kutipan teks berikut dengan saksama!</p><blockquote>(1) Di balik meningkatnya ekspor komoditas olahan mineral terdapat tantangan besar terkait efisiensi energi industri. (2) Para analis ekonomi menilai bahwa ketergantungan pada pembangkit berbahan bakar fosil dapat menekan daya saing produk nasional di pasar global.</blockquote><p>Manakah pernyataan yang PALING TEPAT mengenai struktur fungsi kalimat dalam kutipan di atas?</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Frasa &#x27;Di balik meningkatnya ekspor komoditas olahan mineral&#x27; pada kalimat (1) menduduki fungsi Subjek.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Kalimat (1) berpola terbalik (K-P-S) dengan frasa &#x27;tantangan besar terkait efisiensi energi industri&#x27; sebagai Subjek.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Klausa setelah kata &#x27;bahwa&#x27; pada kalimat (2) menduduki fungsi Keterangan cara.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Predikat utama pada kalimat (2) adalah frasa &#x27;dapat menekan&#x27; yang menerangkan subjek &#x27;analis ekonomi&#x27;.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Kalimat (1) tidak memiliki unsur Predikat karena diawali oleh kata depan &#x27;di&#x27;.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: B</strong></p><p>Mari kita cek struktur kedua kalimat pada kutipan:</p><ul><li><strong>Kalimat (1):</strong> Diawali kata depan <em>Di balik...</em>, sehingga frasa awal ini berperan sebagai <strong>Keterangan [K]</strong>. Kata kerja <em>terdapat</em> menjadi <strong>Predikat [P]</strong>, diikuti <strong>Subjek [S]</strong> <em>tantangan besar terkait efisiensi energi industri</em>. Susunan terbalik <strong>K-P-S</strong> ini sesuai dengan <strong>opsi B</strong>.</li><li><strong>Kalimat (2):</strong> Subjeknya adalah <em>Para analis ekonomi</em>, Predikat utamanya <em>menilai</em>, dan seluruh anak kalimat berkonjungsi <em>bahwa</em> berperan sebagai <strong>Objek [O]</strong>.</li></ul><p>Kenapa opsi lain keliru?</p><ul><li><strong>Opsi A &amp; E:</strong> Frasa yang diawali kata depan (<em>di balik</em>) selalu menjadi Keterangan, bukan Subjek, dan kalimat (1) tetap punya Predikat (<em>terdapat</em>).</li><li><strong>Opsi C:</strong> Anak kalimat berkonjungsi <em>bahwa</em> setelah verba transitif <em>menilai</em> mengisi posisi Objek, bukan Keterangan cara.</li><li><strong>Opsi D:</strong> Frasa <em>dapat menekan</em> hanyalah predikat di dalam anak kalimat, bukan predikat utama induk kalimat.</li></ul><p>Jadi, jawaban yang tepat adalah <strong>B</strong>.</p></div></article><article class="soal-item"><div class="soal-head"><h3>Soal 3</h3><span class="soal-meta-text">PG 5 Opsi</span></div><p>Perhatikan kalimat berikut!</p><blockquote>&quot;Kajian komprehensif yang dilakukan oleh lembaga riset independen selama enam bulan terakhir menghasilkan rekomendasi kebijakan yang berorientasi pada pelestarian ekosistem pesisir.&quot;</blockquote><p>Inti kalimat dari pernyataan panjang di atas adalah ....</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Kajian komprehensif dilakukan oleh lembaga riset independen.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Lembaga riset independen menghasilkan rekomendasi kebijakan.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Kajian komprehensif menghasilkan rekomendasi kebijakan.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Rekomendasi kebijakan berorientasi pada pelestarian ekosistem.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Pelestarian ekosistem pesisir dilakukan selama enam bulan.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: C</strong></p><p>Untuk menemukan inti kalimat panjang, coret semua perluasan yang diawali kata <em>yang</em> beserta keterangan waktunya:</p><ul><li><strong>Subjek [S]:</strong> <em>Kajian komprehensif</em> ~~(yang dilakukan oleh lembaga riset independen selama enam bulan terakhir)~~</li><li><strong>Predikat [P]:</strong> <em>menghasilkan</em></li><li><strong>Objek [O]:</strong> <em>rekomendasi kebijakan</em> ~~(yang berorientasi pada pelestarian ekosistem pesisir)~~</li></ul><p>Jika digabungkan, inti kalimatnya adalah <strong>Kajian komprehensif menghasilkan rekomendasi kebijakan</strong> (<strong>opsi C</strong>). Opsi <strong>A</strong>, <strong>B</strong>, <strong>D</strong>, dan <strong>E</strong> salah karena mengambil kata kerja atau pelaku dari dalam anak kalimat penjelas (<em>yang</em>), bukan dari induk kalimat.</p><p>Jadi, jawaban yang tepat adalah <strong>C</strong>.</p></div></article></div></section>
     </div>
-    <div class="footer">content/ppu/ppu-03-01.json &middot; 2026-12-28 09:59 WIB</div>
+    <div class="footer">content/ppu/ppu-03-01.json &middot; 2026-12-28 12:58 WIB</div>
   </main>
   
 <script>
@@ -880,7 +1792,7 @@
       });
     }
 
-    function setRevealState(btn, open) {
+    function setRevealState(btn, open, pickedIdx = null) {
       const revId = btn.getAttribute('data-reveal');
       const box = document.getElementById(revId);
       if (!box) return;
@@ -889,8 +1801,8 @@
       const labelOpen = btn.getAttribute('data-label-open') || 'Sembunyikan Pembahasan';
       btn.textContent = open ? labelOpen : labelClosed;
       const tcId = btn.getAttribute('data-tc');
-      if (tcId && open) highlightTcGroup(tcId, null);
-      const card = btn.closest('.card');
+      if (tcId && open) highlightTcGroup(tcId, pickedIdx);
+      const card = btn.closest('.card, .soal-item');
       if (card) {
         card.querySelectorAll('.bs-ans').forEach((el) => el.classList.toggle('open', open));
       }
@@ -901,9 +1813,9 @@
       opt.addEventListener('click', () => {
         const gid = opt.getAttribute('data-group');
         const oi = parseInt(opt.getAttribute('data-oi'), 10);
-        highlightTcGroup(gid, oi);
         const btn = document.querySelector('.btn-toggle[data-tc="' + gid + '"]');
-        if (btn) setRevealState(btn, true);
+        if (btn) setRevealState(btn, true, oi);
+        else highlightTcGroup(gid, oi);
       });
     });
 

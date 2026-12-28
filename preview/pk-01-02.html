@@ -759,7 +759,88 @@
   }
   .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
   .katex { font-size: 1em; }
-  /* Index page */
+  /* Index page (quieter, anti-slop per DESIGN.md) */
+  .topbar-title {
+    color: var(--text-strong);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .is-index .topbar {
+    background: rgba(11, 17, 32, 0.92);
+    border-bottom: 1px solid var(--border);
+    padding: 9px 2px;
+    margin-bottom: 18px;
+  }
+  .is-index .font-ctrl {
+    background: transparent;
+    border-color: var(--border);
+  }
+  .is-index .font-ctrl button {
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 9px;
+  }
+  .is-index .font-ctrl button:hover {
+    color: var(--text-strong);
+    background: var(--surface);
+  }
+  .is-index .font-ctrl button#font-reset {
+    color: var(--text-strong);
+    border-color: var(--border);
+  }
+  .index-head {
+    margin: 0 2px 16px;
+  }
+  .index-head h1 {
+    margin: 0 0 4px;
+    font-size: 1.35em;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--text-strong);
+    line-height: 1.25;
+  }
+  .index-head p {
+    margin: 0;
+    font-size: 0.9em;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 8px;
+  }
+  .filter-bar-sub {
+    margin-bottom: 16px;
+  }
+  .filter-chip {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.78em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+  }
+  .filter-chip:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .filter-chip.active {
+    background: var(--surface-3);
+    border-color: var(--border-strong);
+    color: var(--text-strong);
+  }
+  .index-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
   .index-link {
     display: block;
     text-decoration: none;
@@ -767,43 +848,874 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 12px 13px;
-    margin-bottom: 8px;
+    padding: 13px 14px;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
   }
-  .index-link:hover { border-color: var(--accent); }
-  .index-link.is-todo { opacity: 0.78; }
-  .index-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; align-items: center; }
-  .index-pill {
-    display: inline-block;
-    padding: 1px 7px;
-    border-radius: 999px;
-    font-size: 0.7em;
-    font-weight: 700;
-    border: 1px solid var(--border-strong);
-    background: var(--surface-2);
-    color: var(--accent-soft);
+  .index-link:hover {
+    border-color: var(--border-strong);
+    background: #131c2e;
   }
-  .index-pill.ready { background: var(--ok-soft); border-color: var(--ok); color: var(--ok-text); }
-  .index-pill.todo { background: var(--surface-2); border-color: var(--border-strong); color: var(--text-muted); }
-  .index-pill.unik { background: rgba(167, 139, 250, 0.16); border-color: rgba(167, 139, 250, 0.42); color: #DDD6FE; }
-  .index-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; font-size: 0.95em; }
-  .index-meta { font-size: 0.77em; color: var(--text-muted); }
-  .filter-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
-  .filter-chip {
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
+  .index-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .index-link.is-todo .index-title {
+    color: var(--text);
+  }
+  .index-row-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .index-code {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.75em;
+    font-weight: 500;
+    letter-spacing: 0.02em;
     color: var(--text-muted);
-    border-radius: 999px;
-    padding: 4px 10px;
-    font-size: 0.76em;
-    font-weight: 600;
-    cursor: pointer;
   }
-  .filter-chip.active { background: #0284C7; border-color: var(--accent); color: #fff; }
+  .index-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.75em;
+    font-weight: 500;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .index-status.ready {
+    color: var(--ok-text);
+  }
+  .index-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--ok);
+    flex-shrink: 0;
+  }
+  .index-title {
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: 1.02em;
+    line-height: 1.38;
+    margin: 0 0 4px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .index-meta {
+    font-size: 0.8em;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+  }
   .footer { margin-top: 20px; text-align: center; font-size: 11px; color: #64748B; }
   @media (max-width: 390px) {
     body { padding: 8px 6px 40px; }
     .card { padding: 12px; }
+  }
+
+  /* Module content page (quieter, anti-slop per DESIGN.md — scoped to .is-module) */
+  .is-module {
+    padding: 0 4px;
+  }
+  .is-module .topbar {
+    background: rgba(11, 17, 32, 0.94);
+    border-bottom: 1px solid var(--border);
+    padding: 9px 2px;
+    margin-bottom: 18px;
+  }
+  .is-module .topbar a {
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 13px;
+    transition: color 0.15s ease;
+  }
+  .is-module .topbar a:hover {
+    color: var(--text-strong);
+  }
+  .is-module .font-ctrl {
+    background: transparent;
+    border-color: var(--border);
+  }
+  .is-module .font-ctrl button {
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 9px;
+  }
+  .is-module .font-ctrl button:hover {
+    color: var(--text-strong);
+    background: var(--surface);
+  }
+  .is-module .font-ctrl button#font-reset {
+    color: var(--text-strong);
+    border-color: var(--border);
+  }
+  .is-module #content-root {
+    line-height: 1.64;
+  }
+  .is-module #content-root h1 {
+    margin: 0 0 6px;
+    font-size: 1.32em;
+    font-weight: 600;
+    line-height: 1.28;
+    letter-spacing: -0.018em;
+    color: var(--text-strong);
+  }
+  .is-module #content-root h2 {
+    margin: 0 0 10px;
+    font-size: 1.08em;
+    font-weight: 600;
+    line-height: 1.34;
+    letter-spacing: -0.012em;
+    color: var(--text-strong);
+  }
+  .is-module #content-root h3 {
+    margin: 0 0 8px;
+    font-size: 1em;
+    font-weight: 600;
+    line-height: 1.38;
+    color: var(--text-strong);
+  }
+  .is-module #content-root p {
+    margin: 0 0 10px;
+    color: var(--text);
+  }
+  .is-module #content-root ul,
+  .is-module #content-root ol {
+    margin: 6px 0 10px 18px;
+  }
+  .is-module #content-root li {
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .is-module blockquote {
+    margin: 10px 0;
+    padding: 4px 0 4px 12px;
+    background: transparent;
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0;
+    color: var(--text);
+    font-size: 0.95em;
+  }
+  .is-module code {
+    background: var(--surface-3);
+    color: var(--text-strong);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.85em;
+  }
+  .is-module .footer {
+    margin-top: 32px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: #64748B;
+  }
+
+  /* Module Header — max 2 quiet text markers, no badge soup */
+  .mod-header {
+    padding: 2px 0 4px;
+  }
+  .mod-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 0.78em;
+    color: var(--text-muted);
+    line-height: 1.3;
+  }
+  .mod-code {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--text-muted);
+  }
+  .mod-meta-sep {
+    color: var(--border-strong);
+  }
+  .mod-sub {
+    margin-top: 4px;
+    font-size: 0.86em;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  /* Main Sections — strong top dividers & clear reading flow */
+  .mod-section {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border-strong);
+  }
+  .mod-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .mod-section-head .mod-sec-title {
+    margin: 0;
+  }
+  .mod-kicker {
+    display: block;
+    font-size: 0.76em;
+    font-weight: 500;
+    color: var(--accent-soft);
+    margin-bottom: 4px;
+    letter-spacing: 0.01em;
+  }
+  .mod-count {
+    font-size: 0.78em;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .mod-intro {
+    margin: 0 0 14px;
+    padding-left: 12px;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.94em;
+  }
+  .mod-intro p { margin-bottom: 6px; }
+  .mod-intro p:last-child { margin-bottom: 0; }
+
+  /* Visuals & Diagrams — keep SVG clean without stacked frames */
+  .is-module .svg-wrap {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    margin: 12px 0;
+    overflow: hidden;
+    text-align: center;
+  }
+  .is-module .svg-wrap svg {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* Flattened Rule List (Konsep Inti) — hairlines & border-left, zero nested cards */
+  .is-module .rule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 6px;
+  }
+  .is-module .rule-card {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    padding: 15px 0;
+  }
+  .is-module .rule-card:first-child {
+    border-top: none;
+    padding-top: 6px;
+  }
+  .is-module .rule-card:last-child {
+    padding-bottom: 2px;
+  }
+  .is-module .rule-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .is-module .rule-title {
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: 0.98em;
+    line-height: 1.38;
+  }
+  .is-module .cell-simbol {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78em;
+    color: var(--text-muted);
+    background: transparent;
+    border: none;
+    padding: 0;
+    border-radius: 0;
+    font-weight: 500;
+  }
+  .is-module .rule-example {
+    font-size: 0.91em;
+    color: var(--text);
+    background: transparent;
+    border: none;
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0;
+    padding: 2px 0 2px 11px;
+    margin: 0 0 10px;
+  }
+  .is-module .rule-pair {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .is-module .rule-ok,
+  .is-module .rule-err {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 1px 0 1px 11px;
+    font-size: 0.89em;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .is-module .rule-ok {
+    border-left: 2px solid rgba(34, 197, 94, 0.55);
+  }
+  .is-module .rule-err {
+    border-left: 2px solid rgba(239, 68, 68, 0.48);
+  }
+  .is-module .rule-tag {
+    display: inline;
+    font-size: 0.88em;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    margin-right: 5px;
+    margin-bottom: 0;
+  }
+  .is-module .rule-ok .rule-tag { color: var(--ok-text); }
+  .is-module .rule-err .rule-tag { color: var(--err-text); }
+  .is-module .rule-err .rule-tag::after,
+  .is-module .rule-ok .rule-tag::after {
+    content: ":";
+  }
+
+  /* Laci Referensi — single quiet outer surface, flat hairline groups & items */
+  .is-module details.drawer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin: 0;
+    overflow: hidden;
+  }
+  .is-module details.drawer-card > summary {
+    padding: 13px 14px;
+    font-weight: 600;
+    font-size: 0.94em;
+    color: var(--text-strong);
+    line-height: 1.38;
+  }
+  .is-module details.drawer-card > summary::after {
+    color: var(--text-muted);
+    font-size: 0.9em;
+  }
+  .is-module .drawer-body {
+    padding: 0 14px 12px;
+    border-top: 1px solid var(--border);
+  }
+  .drawer-meta {
+    margin: 10px 0 4px;
+    font-size: 0.81em;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .drawer-legend {
+    margin: 4px 0 10px;
+    font-size: 0.76em;
+    color: #64748B;
+    line-height: 1.4;
+  }
+  .is-module details.drawer-group {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    margin-top: 0;
+    overflow: visible;
+  }
+  .is-module details.drawer-group > summary {
+    padding: 11px 0;
+    font-weight: 600;
+    font-size: 0.89em;
+    color: var(--text-strong);
+  }
+  .is-module details.drawer-group > summary::after {
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .is-module .drawer-group-body {
+    padding: 0 0 12px;
+    border-top: none;
+  }
+  .drawer-group-desc {
+    margin: 0 0 6px;
+    font-size: 0.82em;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .is-module .drawer-item {
+    background: transparent;
+    border: none;
+    border-top: 1px solid rgba(30, 41, 59, 0.75);
+    border-radius: 0;
+    padding: 10px 0;
+    margin-top: 0;
+    font-size: 0.87em;
+    line-height: 1.5;
+  }
+  .is-module .drawer-item:first-of-type {
+    border-top: none;
+    padding-top: 4px;
+  }
+  .is-module .drawer-item:last-of-type {
+    padding-bottom: 2px;
+  }
+  .is-module .drawer-item-title {
+    font-weight: 600;
+    color: var(--text-strong);
+    margin-bottom: 3px;
+  }
+  .is-module .drawer-field {
+    margin-top: 4px;
+    color: var(--text);
+  }
+  .is-module .drawer-field-ex {
+    padding-left: 9px;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.96em;
+  }
+  .is-module .drawer-field-trap {
+    padding-left: 9px;
+    border-left: 2px solid rgba(252, 211, 77, 0.42);
+    color: var(--text-muted);
+    font-size: 0.94em;
+  }
+  .is-module .drawer-field-label {
+    display: inline;
+    font-size: 0.9em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-right: 4px;
+  }
+  .is-module .drawer-field-trap .drawer-field-label {
+    color: var(--warn-text);
+  }
+  .is-module .drawer-item .svg-wrap {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 8px 0 2px;
+    padding: 6px;
+  }
+
+  /* Trap list (Yang Sering Bikin Terkecoh) */
+  .trap-list {
+    margin: 4px 0 0;
+    padding: 0 0 0 12px;
+    list-style: none;
+    border-left: 2px solid rgba(252, 211, 77, 0.42);
+  }
+  .trap-list li {
+    margin-bottom: 8px;
+    font-size: 0.93em;
+    line-height: 1.54;
+    color: var(--text);
+  }
+  .trap-list li:last-child { margin-bottom: 0; }
+
+  /* Wacana Drawer & Box */
+  .is-module details.passage-drawer {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 8px 0 12px;
+  }
+  .is-module details.passage-drawer > summary {
+    padding: 9px 12px;
+    font-size: 0.85em;
+    font-weight: 500;
+    color: var(--text-strong);
+  }
+  .is-module details.passage-drawer > summary::after {
+    font-size: 0.85em;
+    color: var(--text-muted);
+  }
+  .is-module .passage-box {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 12px;
+    max-height: 300px;
+    font-size: 0.91em;
+    line-height: 1.65;
+  }
+  .passage-standalone {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    max-height: 320px;
+    overflow-y: auto;
+    font-size: 0.91em;
+    line-height: 1.65;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Variasi Navigation — quiet single progressive strip */
+  .is-module .var-nav { margin: 2px 0 14px; }
+  .is-module .var-pills { gap: 6px; }
+  .is-module .var-pill {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    border-radius: 8px;
+    padding: 5px 11px;
+    font-size: 0.8em;
+    font-weight: 500;
+    min-width: 38px;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  }
+  .is-module .var-pill:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .is-module .var-pill.active {
+    background: var(--surface-3);
+    border-color: var(--accent);
+    color: var(--accent-soft);
+    font-weight: 600;
+  }
+
+  /* Tebak Cepat — single calm surface directly on bg */
+  .is-module .tc-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0 8px;
+  }
+  .is-module .tc-tag {
+    display: block;
+    font-size: 0.76em;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    color: var(--accent-soft);
+    margin-bottom: 5px;
+  }
+  .is-module .tc-question {
+    font-weight: 500;
+    color: var(--text-strong);
+    font-size: 0.94em;
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  .is-module .tc-explain {
+    background: transparent;
+    border-left: 2px solid rgba(34, 197, 94, 0.6);
+    border-radius: 0;
+    padding: 2px 0 2px 11px;
+    margin: 0 0 12px;
+    font-size: 0.91em;
+    color: var(--text);
+  }
+  .is-module .opsi-item {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 11px;
+    margin-bottom: 7px;
+    font-size: 0.92em;
+    line-height: 1.48;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .is-module .tc-box .opsi-item {
+    background: var(--bg);
+  }
+  .is-module button.opsi-item:not(.benar):not(.salah):hover {
+    border-color: var(--border-strong);
+    background: var(--surface-2);
+  }
+  .is-module .opsi-item.benar,
+  .is-module .tc-box .opsi-item.benar {
+    border-color: rgba(34, 197, 94, 0.65);
+    background: rgba(20, 83, 45, 0.24);
+    color: var(--text-strong);
+  }
+  .is-module .opsi-item.salah,
+  .is-module .tc-box .opsi-item.salah {
+    border-color: rgba(239, 68, 68, 0.55);
+    background: rgba(127, 29, 29, 0.22);
+    color: #FEE2E2;
+  }
+  .is-module .opsi-label {
+    font-weight: 600;
+    color: var(--text-muted);
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.9em;
+    min-width: 22px;
+  }
+  .is-module .opsi-item.benar .opsi-label { color: var(--ok-text); }
+  .is-module .opsi-item.salah .opsi-label { color: var(--err-text); }
+
+  /* Diff Cards (Salah -> Benar) — flattened hairlines */
+  .is-module .diff-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 10px 0;
+  }
+  .is-module .diff-card {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    padding: 12px 0;
+    font-size: 0.9em;
+  }
+  .is-module .diff-card:first-child { border-top: none; padding-top: 4px; }
+  .is-module .diff-label {
+    font-size: 0.8em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .is-module .diff-bad,
+  .is-module .diff-good {
+    background: transparent;
+    border-radius: 0;
+    padding: 2px 0 2px 10px;
+    margin-bottom: 6px;
+    font-size: 0.95em;
+  }
+  .is-module .diff-bad {
+    border-left: 2px solid rgba(239, 68, 68, 0.55);
+    color: #FECACA;
+  }
+  .is-module .diff-good {
+    border-left: 2px solid rgba(34, 197, 94, 0.6);
+    color: #DCFCE7;
+  }
+  .is-module .diff-note {
+    margin-top: 4px;
+    font-size: 0.86em;
+    color: var(--text-muted);
+  }
+
+  /* X-Ray Bukti — quiet left-accent note, no bordered pill */
+  .is-module .xray-box {
+    background: transparent;
+    border: none;
+    border-left: 2px solid rgba(56, 189, 248, 0.6);
+    border-radius: 0;
+    padding: 2px 0 2px 12px;
+    margin: 10px 0 12px;
+    font-size: 0.9em;
+  }
+  .is-module .xray-tag {
+    display: block;
+    font-size: 0.82em;
+    font-weight: 600;
+    color: var(--accent-soft);
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin-bottom: 4px;
+  }
+  .is-module .xray-quote {
+    color: var(--text-strong);
+    font-style: italic;
+    margin-bottom: 4px;
+  }
+  .is-module .xray-para {
+    color: var(--ok-text);
+    font-size: 0.94em;
+  }
+
+  /* Kunci Pembeda callout inside reveal box */
+  .kunci-note {
+    margin-top: 12px;
+    padding: 2px 0 2px 11px;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.91em;
+  }
+  .kunci-note p:last-child { margin-bottom: 0; }
+
+  /* Uji Pemahaman — separated by clean horizontal dividers */
+  .soal-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .soal-item {
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+  }
+  .soal-item:first-child {
+    border-top: none;
+    padding-top: 6px;
+  }
+  .soal-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .soal-head h3 {
+    margin: 0 !important;
+    font-size: 0.98em;
+    font-weight: 600;
+    color: var(--text-strong);
+  }
+  .soal-meta-text {
+    font-size: 0.78em;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  /* Format soal — flattened P vs Q, KD, BS, Isian Singkat */
+  .is-module .pq-grid {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    gap: 0;
+    margin: 10px 0 12px;
+    overflow: hidden;
+  }
+  .is-module .pq-col {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 10px 12px;
+  }
+  .is-module .pq-col + .pq-col {
+    border-left: 1px solid var(--border);
+  }
+  .is-module .pq-head {
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 0.8em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+  .is-module .kd-stmt {
+    background: transparent;
+    border: none;
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0;
+    padding: 2px 0 2px 11px;
+    margin: 8px 0;
+    font-size: 0.93em;
+  }
+  .is-module .bs-list {
+    gap: 0;
+    margin: 10px 0 12px;
+    border-top: 1px solid var(--border);
+  }
+  .is-module .bs-card {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    padding: 10px 0;
+    font-size: 0.91em;
+  }
+  .is-module .bs-no {
+    font-size: 0.78em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+  }
+  .is-module .bs-ans {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(30, 41, 59, 0.7);
+    font-size: 0.88em;
+    color: var(--text-muted);
+  }
+  .is-module .bs-pill-true,
+  .is-module .bs-pill-false {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin-right: 6px;
+    font-size: 0.94em;
+    font-weight: 600;
+  }
+  .is-module .bs-pill-true { color: var(--ok-text); }
+  .is-module .bs-pill-false { color: var(--err-text); }
+  .is-module .short-answer-box {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 10px 0 6px;
+  }
+  .is-module .short-answer-label {
+    font-size: 0.78em;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: none;
+    letter-spacing: 0;
+    margin-bottom: 6px;
+  }
+  .is-module .short-answer-input {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    padding: 10px 12px;
+  }
+
+  /* Buttons & Reveal */
+  .is-module .btn-toggle {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--accent-soft);
+    font-size: 0.87em;
+    font-weight: 500;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .is-module .btn-toggle:hover {
+    border-color: var(--accent);
+    background: var(--surface-3);
+  }
+  .is-module .reveal-box {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .is-module .step-block {
+    border-left: 2px solid var(--border-strong);
+    padding-left: 12px;
+    margin: 8px 0;
+  }
+  .is-module .table-wrap {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .is-module th {
+    background: var(--surface-3);
+    font-weight: 600;
+  }
+  @media (max-width: 390px) {
+    body { padding: 8px 10px 44px; }
+    .is-module { padding: 0 2px; }
   }
 </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
@@ -813,21 +1725,21 @@
 
 </head>
 <body>
-  <main class="container">
+  <main class="container is-module">
     <div class="topbar">
       <a href="index.html">&larr; Daftar</a>
       <div class="font-ctrl" aria-label="Ukuran teks"><button type="button" id="font-dec" aria-label="Perkecil teks">A-</button><button type="button" id="font-reset" aria-label="Reset ukuran teks">A</button><button type="button" id="font-inc" aria-label="Perbesar teks">A+</button></div>
     </div>
     <div id="content-root">
-      <div class="card"><div class="meta-row"><span class="badge">Subtes 4: Pengetahuan Kuantitatif (PK)</span><span class="badge">INTI</span><span class="badge-freq">&#128293; Sangat Tinggi</span></div><h1>Eksponen dan Bentuk Akar</h1><div class="cell-sub">Bab 1: Bilangan dan Operasi Aljabar</div></div>
-<div class="card"><h2>Pemantik Cepat</h2><p>Jika diketahui $x^2 = 9$, apakah hasil $\sqrt{x^2}$ selalu sama dengan $x$? Hati-hati, banyak peserta UTBK langsung menjawab Ya tanpa mengecek tanda bilangannya.</p><div style="margin-top:8px;"><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item" ><div class="opsi-text">Ya, selalu sama dengan x</div></div><div class="opsi-item benar" ><div class="opsi-text">Tidak, hasilnya adalah |x|</div></div><p>Hasil akar kuadrat ($\sqrt{a}$) tidak pernah negatif. Jadi saat $x = -3$, nilai $\sqrt{(-3)^2} = \sqrt{9} = 3 = |-3|$. Lupa memasang tanda mutlak adalah jebakan paling klasik di PK UTBK.</p></div></div></div>
-<div class="card"><h2>Ringkasan Konsep</h2><ul><li><strong>Sifat Eksponen:</strong> $a^m \cdot a^n = a^{m+n}$, $\frac{a^m}{a^n} = a^{m-n}$, $(a^m)^n = a^{mn}$, $a^{-n} = \frac{1}{a^n}$, dan $a^0 = 1$ (untuk $a \neq 0$).</li><li><strong>Sifat Akar:</strong> $a^{\frac{m}{n}} = \sqrt[n]{a^m}$ dan selalu ingat $\sqrt{x^2} = |x|$.</li><li><strong>Akar Bersusun:</strong> $\sqrt{(a+b) \pm 2\sqrt{ab}} = \sqrt{a} \pm \sqrt{b}$ dengan syarat $a &gt; b &gt; 0$.</li><li><strong>Strategi PK:</strong> Samakan basis atau pangkatnya, keluarkan pangkat terkecil saat bertemu penjumlahan, lalu pakai pemisalan variabel untuk bentuk kuadrat.</li></ul></div>
-<details class="drawer-card"><summary>Katalog Sifat, Rumus, dan Pola Eksponen serta Bentuk Akar</summary><div class="drawer-body"><div class="cell-sub" style="margin-top:8px;">3 kelompok &middot; 10 entri — buka bila perlu. Ringkasan aturan pangkat, trik bentuk akar, cara membandingkan pangkat raksasa, hingga persamaan eksponen kuadrat yang sering keluar di UTBK.</div><details class="drawer-group"><summary>Sifat Dasar &amp; Manipulasi Eksponen</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Aturan hitung pangkat, teknik mengeluarkan faktor terkecil, dan cara cepat membandingkan pangkat besar.</div><div class="drawer-item"><div class="drawer-item-title">Perkalian, Pembagian, dan Pangkat Berpangkat</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Saat basisnya sama ($a \neq 0$), berlaku $a^m \cdot a^n = a^{m+n}$, $\frac{a^m}{a^n} = a^{m-n}$, dan $(a^m)^n = a^{mn}$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Hitung $\frac{(2^3)^4 \cdot 2^{-2}}{2^5} = \frac{2^{12} \cdot 2^{-2}}{2^5} = 2^{12-2-5} =$ <strong>$2^5 = 32$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Hati-hati: $(a^2)^3 = a^6$, bukan $a^5$. Pangkat di luar kurung dikali dengan pangkat di dalam, bukan ditambah.</div></div><div class="drawer-item"><div class="drawer-item-title">Pangkat Nol, Pangkat Negatif, dan Pangkat Pecahan</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Aturan pangkat khusus: $a^0 = 1$ ($a \neq 0$), $a^{-n} = \frac{1}{a^n}$, dan $a^{\frac{m}{n}} = \sqrt[n]{a^m}$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Hitung $8^{-\frac{2}{3}} = \frac{1}{(\sqrt[3]{8})^2} = \frac{1}{2^2} =$ <strong>$\frac{1}{4}$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Pangkat negatif cuma membalik posisi ke bawah jadi pecahan. Tandanya tidak berubah jadi bilangan negatif.</div></div><div class="drawer-item"><div class="drawer-item-title">Memfaktorkan Penjumlahan dan Pengurangan Eksponen</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Keluarkan suku dengan pangkat paling kecil untuk menyederhanakan: $a^{x+k} \pm a^x = a^x(a^k \pm 1)$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Jika $3^{x+2} - 3^x = 72$, keluarkan $3^x$: $3^x(3^2 - 1) = 72 \rightarrow 8 \cdot 3^x = 72 \rightarrow$ <strong>$3^x = 9 \Rightarrow x = 2$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Jangan pernah menjumlahkan pangkat pada operasi tambah ($2^x + 2^x \neq 2^{2x}$). Hasil benarnya adalah $2 \cdot 2^x = 2^{x+1}$.</div></div><div class="drawer-item"><div class="drawer-item-title">Membandingkan Bilangan Berpangkat Besar</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Samakan pangkat luarnya memakai FPB kedua eksponen: ubah $a^{mk}$ dan $b^{nk}$ menjadi $(a^m)^k$ dan $(b^n)^k$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Bandingkan $2^{300}$ dan $3^{200}$: ubah jadi $(2^3)^{100} = 8^{100}$ dan $(3^2)^{100} = 9^{100}$, jelas <strong>$2^{300} &lt; 3^{200}$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Khusus basis pecahan positif ($0 &lt; a &lt; 1$), makin besar pangkatnya justru makin kecil nilainya.</div></div></div></details><details class="drawer-group"><summary>Bentuk Akar, Rasionalisasi, &amp; Akar Bersusun</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Aturan nilai mutlak akar, cara merasionalkan penyebut, dan penyederhanaan akar bertingkat.</div><div class="drawer-item"><div class="drawer-item-title">Aturan Nilai Mutlak pada Akar Kuadrat</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Hasil akar kuadrat selalu tak negatif: $\sqrt{x^2} = |x|$. Nilainya $x$ jika $x \ge 0$, dan $-x$ jika $x &lt; 0$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Jika $x &lt; 2$, maka $x - 2$ bernilai negatif, sehingga $\sqrt{(x - 2)^2} = |x - 2| =$ <strong>$2 - x$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Jebakan klasik: $\sqrt{(-5)^2} = 5$, bukan $-5$. Biasakan selalu menulis tanda mutlak saat membuka akar kuadrat variabel.</div></div><div class="drawer-item"><div class="drawer-item-title">Merasionalkan Penyebut dengan Akar Sekawan</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Kalikan atas dan bawah dengan akar sekawannya: $\frac{c}{\sqrt{a} \pm \sqrt{b}} \times \frac{\sqrt{a} \mp \sqrt{b}}{\sqrt{a} \mp \sqrt{b}} = \frac{c(\sqrt{a} \mp \sqrt{b})}{a - b}$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Rasionalkan $\frac{6}{\sqrt{5} - \sqrt{2}} \times \frac{\sqrt{5} + \sqrt{2}}{\sqrt{5} + \sqrt{2}} = \frac{6(\sqrt{5} + \sqrt{2})}{5 - 2} =$ <strong>$2(\sqrt{5} + \sqrt{2})$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Pastikan tanda pada sekawan berlawanan dari penyebutnya supaya langsung jadi selisih kuadrat $(a - b)$.</div></div><div class="drawer-item"><div class="drawer-item-title">Menyederhanakan Bentuk Akar Bersusun</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Bentuk $\sqrt{(a+b) \pm 2\sqrt{ab}}$ bisa langsung dipecah jadi $\sqrt{a} \pm \sqrt{b}$ dengan syarat wajib $a &gt; b &gt; 0$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Sederhanakan $\sqrt{8 - \sqrt{60}} = \sqrt{8 - 2\sqrt{15}} = \sqrt{(5+3) - 2\sqrt{5 \cdot 3}} =$ <strong>$\sqrt{5} - \sqrt{3}$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Angka tepat di depan akar bagian dalam wajib bernilai $2$. Jika belum $2$, ubah dulu sebelum mencari pasangan angkanya.</div></div><div class="drawer-item"><div class="drawer-item-title">Menghitung Akar Bersarang Tak Hingga</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Misalkan $x = \sqrt{a + \sqrt{a + \dots}}$ ($a &gt; 0$), lalu kuadratkan kedua ruas hingga terbentuk $x^2 - x - a = 0$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Untuk $x = \sqrt{6 + \sqrt{6 + \dots}}$, didapat $x^2 = 6 + x \rightarrow (x-3)(x+2) = 0$. Ambil yang positif: <strong>$x = 3$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Trik cepat: jika $a = n(n+1)$, tanda tambah ($+$) ambil faktor besar ($n+1$), tanda kurang ($-$) ambil faktor kecil ($n$).</div></div></div></details><details class="drawer-group"><summary>Persamaan Eksponen &amp; Bentuk Kuadrat</summary><div class="drawer-group-body"><div class="cell-sub" style="margin-top:6px;">Cara menyelesaikan persamaan eksponen dasar hingga yang harus diubah ke persamaan kuadrat.</div><div class="drawer-item"><div class="drawer-item-title">Persamaan Eksponen Basis Sama dan Basis Berbeda</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Jika $a^{f(x)} = a^{g(x)}$ ($a &gt; 0, a \neq 1$), samakan pangkatnya: $f(x) = g(x)$. Jika $a^{f(x)} = b^{f(x)}$ ($a, b &gt; 0, a \neq b$), maka $f(x) = 0$.</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Selesaikan $5^{2x-6} = 7^{2x-6}$. Karena basis beda tapi pangkat sama, pangkatnya pasti nol: $2x - 6 = 0 \rightarrow$ <strong>$x = 3$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Jika basisnya mengandung variabel $h(x)^{f(x)} = h(x)^{g(x)}$, jangan lupa uji kasus khusus $h(x) = 1$, $h(x) = 0$, dan $h(x) = -1$.</div></div><div class="drawer-item"><div class="drawer-item-title">Persamaan Eksponen Bentuk Kuadrat</div><div class="drawer-field"><span class="drawer-field-label">Sifat / Rumus &amp; Syarat</span>Ubah $p \cdot a^{2x} + q \cdot a^x + r = 0$ jadi persamaan kuadrat dengan memisalkan $y = a^x$ (syarat wajib $y &gt; 0$).</div><div class="drawer-field"><span class="drawer-field-label">Contoh Hitung Mini</span>Selesaikan $2^{2x} - 6 \cdot 2^x + 8 = 0$. Misal $y = 2^x$, didapat $(y-2)(y-4)=0 \rightarrow y=2$ atau $4$, maka <strong>$x = 1$ atau $x = 2$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan / Trik Cepat</span>Ingat, nilai $y = a^x$ selalu positif ($y &gt; 0$). Jika nanti ketemu akar $y$ yang negatif atau nol, langsung buang.</div></div></div></details></div></details>
-<div class="card"><h2>Yang Sering Bikin Terkecoh</h2><ul><li>Langsung mencoret akar dan kuadrat sehingga menulis $\sqrt{x^2} = x$. Padahal jika $x$ negatif, hasilnya wajib positif: $\sqrt{x^2} = |x|$.</li><li>Menjumlahkan pangkat pada penjumlahan basis sama, misal mengubah $2^{x+2} + 2^x$ menjadi $2^{2x+2}$. Cara benarnya adalah mengeluarkan pangkat terkecil: $2^x(2^2 + 1) = 5 \cdot 2^x$.</li></ul></div>
-<div class="card"><h2>Variasi Soal</h2><div class="legacy-note">Draf pra-revisi: tab variasi diratakan ke 1 deret progresif.</div><div class="var-nav"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button><button type="button" class="var-pill" data-target="var-5">V5</button></div></div><div class="var-panel active" id="var-1"><h3>V1. Membandingkan Nilai Bilangan Berpangkat Besar</h3><p>Urutkan bilangan $A = 2^{300}$, $B = 3^{200}$, dan $C = 5^{100}$ dari yang terkecil hingga yang terbesar.</p><button type="button" class="btn-toggle" data-reveal="rev-var-1"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><p><strong>1. Jalur Konsep Dasar</strong></p><p>Kamu tentu tidak mungkin menghitung $2^{300}$ secara manual. Kuncinya adalah menyamakan basis atau pangkatnya memakai sifat $(a^m)^n = a^{mn}$. Karena basis $2$, $3$, dan $5$ adalah bilangan prima yang tidak bisa disamakan, kita samakan saja pangkat luarnya.</p><p>Cari FPB dari $300$, $200$, dan $100$, yaitu $100$. Ubah semua bilangan agar punya pangkat luar $100$: $A = (2^3)^{100} = 8^{100}$, $B = (3^2)^{100} = 9^{100}$, dan $C = (5^1)^{100} = 5^{100}$. Karena pangkatnya sudah kembar, tinggal bandingkan angka basisnya saja.</p><p><strong>2. Jalur Taktis UTBK</strong></p><p>Langsung coret dua angka nol di belakang tiap pangkat (alias bagi semua pangkat dengan $100$). Kamu tinggal menghitung angka kecil di luar kepala: $2^3 = 8$, $3^2 = 9$, dan $5^1 = 5$. Karena $5 &lt; 8 &lt; 9$, urutannya pasti $C &lt; A &lt; B$. Selesai dalam hitungan detik.</p><div class="card-soft"><p>Bagi semua pangkat dengan FPB-nya supaya berubah jadi angka kecil yang bisa langsung kamu bandingkan.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Manipulasi Penjumlahan dan Pengurangan Eksponen Berbasis Sama</h3><p>Diketahui $3^{x+2} - 3^x = 72$. Tentukan nilai dari $2x + 1$.</p><button type="button" class="btn-toggle" data-reveal="rev-var-2"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><p><strong>1. Jalur Konsep Dasar</strong></p><p>Jangan terjebak mengurangkan pangkatnya! Operasi tambah atau kurang pada eksponen tidak punya rumus penggabungan pangkat. Langkah aman yang harus kamu lakukan adalah memecah $3^{x+2}$ menjadi $3^x \cdot 3^2$.</p><p>Sekarang kedua suku sama-sama punya $3^x$, jadi keluarkan pangkat terkecilnya: $3^x(3^2 - 1) = 72$. Hitung bagian dalam kurung menjadi $3^x(9 - 1) = 72$, lalu $8 \cdot 3^x = 72$. Bagi kedua ruas dengan $8$ agar dapat $3^x = 9 = 3^2$. Ketemu $x = 2$, sehingga nilai $2x + 1 = 2(2) + 1 = 5$.</p><p><strong>2. Jalur Taktis UTBK</strong></p><p>Lihat selisih pangkatnya: $(x+2)$ dan $x$ berselisih $2$, jadi pengali di depan $3^x$ langsung $(3^2 - 1) = 8$. Bagi angka kanan dengan pengali itu ($72 : 8 = 9$). Karena $3^2 = 9$, kamu langsung tahu $x = 2$ dan $2x + 1 = 5$.</p><div class="card-soft"><p>Selalu keluarkan suku berpangkat paling kecil saat bertemu penjumlahan atau pengurangan eksponen.</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Merasionalkan Penyebut dan Menyederhanakan Akar Bersusun</h3><p>Sederhanakan bentuk $\frac{4}{\sqrt{7 + 2\sqrt{10}} - \sqrt{2}}$ ke dalam bentuk paling sederhana.</p><button type="button" class="btn-toggle" data-reveal="rev-var-3"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><p><strong>1. Jalur Konsep Dasar</strong></p><p>Jangan buru-buru merasionalkan penyebut sebelum bentuk akar bersusunnya beres. Fokus dulu ke $\sqrt{7 + 2\sqrt{10}}$ dan pakai pola $\sqrt{(a+b) + 2\sqrt{ab}} = \sqrt{a} + \sqrt{b}$. Cari dua bilangan yang kalau ditambah hasilnya $7$ dan kalau dikali hasilnya $10$. Pasangannya adalah $5$ dan $2$, jadi $\sqrt{7 + 2\sqrt{10}} = \sqrt{5} + \sqrt{2}$.</p><p>Masukkan kembali ke penyebut awal: $(\sqrt{5} + \sqrt{2}) - \sqrt{2} = \sqrt{5}$. Nah, bentuknya jadi jauh lebih ramah, tinggal $\frac{4}{\sqrt{5}}$. Terakhir, rasionalkan dengan mengalikan $\frac{\sqrt{5}}{\sqrt{5}}$ sehingga hasilnya $\frac{4}{5}\sqrt{5}$.</p><p><strong>2. Jalur Taktis UTBK</strong></p><p>Cek dulu angka di depan akar dalam—di sini sudah pas angka $2$. Langsung cari dua faktor dari $10$ yang berjumlah $7$ ($5$ dan $2$). Begitu ditulis $\sqrt{5} + \sqrt{2}$, langsung coret $+\sqrt{2}$ dengan $-\sqrt{2}$ di penyebut supaya kamu tidak perlu capek-capek mengalikan akar sekawan.</p><div class="card-soft"><p>Pastikan koefisien di depan akar bagian dalam sudah bernilai $2$, lalu pecah jadi dua angka dengan pola jumlah dan kali.</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Persamaan Eksponen yang Diubah ke Bentuk Kuadrat</h3><p>Jika $x_1$ dan $x_2$ adalah akar-akar persamaan $2^{2x+1} - 9 \cdot 2^x + 4 = 0$, tentukan nilai $x_1 + x_2$.</p><button type="button" class="btn-toggle" data-reveal="rev-var-4"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><p><strong>1. Jalur Konsep Dasar</strong></p><p>Pecah dulu suku pertama agar bentuk $2^x$ terlihat jelas: $2^{2x+1} = 2^1 \cdot (2^x)^2 = 2(2^x)^2$. Sekarang buat pemisalan $y = 2^x$ dengan syarat wajib $y &gt; 0$ (karena pangkat dari bilangan positif tidak mungkin negatif atau nol).</p><p>Persamaannya berubah rapi menjadi $2y^2 - 9y + 4 = 0$. Faktorkan jadi $(2y - 1)(y - 4) = 0$, sehingga $y_1 = \frac{1}{2}$ dan $y_2 = 4$ (keduanya positif, jadi aman). Kembalikan ke $2^x$: $2^{x_1} = 2^{-1} \Rightarrow x_1 = -1$ dan $2^{x_2} = 2^2 \Rightarrow x_2 = 2$. Jadi, $x_1 + x_2 = -1 + 2 = 1$.</p><p><strong>2. Jalur Taktis UTBK</strong></p><p>Kalau soal cuma menanyakan $x_1 + x_2$, kamu tidak wajib memfaktorkan. Pakai rumus hasil kali akar $y_1 \cdot y_2 = \frac{c}{a}$ (pastikan dulu kedua akar $y$ real dan positif). Karena $y_1 \cdot y_2 = 2^{x_1} \cdot 2^{x_2} = 2^{x_1 + x_2}$, langsung tulis $2^{x_1 + x_2} = \frac{4}{2} = 2^1$, otomatis $x_1 + x_2 = 1$.</p><div class="card-soft"><p>Gunakan rumus $y_1 \cdot y_2 = a^{x_1 + x_2} = \frac{c}{a}$ untuk mencari $x_1 + x_2$ secara instan (syarat: kedua akar $y$ positif).</p></div></div></div><div class="var-panel" id="var-5"><h3>V5. Menghitung Bentuk Akar Bersarang Tak Hingga</h3><p>Tentukan nilai bilangan real positif $x$ yang memenuhi persamaan $x = \sqrt{12 + \sqrt{12 + \sqrt{12 + \dots}}}$.</p><button type="button" class="btn-toggle" data-reveal="rev-var-5"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-5"><p><strong>1. Jalur Konsep Dasar</strong></p><p>Karena akar ini berulang terus tanpa ujung, seluruh bagian di belakang tanda tambah pertama sebenarnya sama persis dengan $x$ itu sendiri. Jadi kita bisa meringkasnya menjadi persamaan sederhana: $x = \sqrt{12 + x}$.</p><p>Kuadratkan kedua ruas untuk membuang akar menjadi $x^2 = 12 + x$, lalu kumpulkan di ruas kiri: $x^2 - x - 12 = 0$. Faktorkan jadi $(x - 4)(x + 3) = 0$, sehingga $x = 4$ atau $x = -3$. Karena hasil akar kuadrat tidak pernah negatif, jawaban yang sah adalah $x = 4$.</p><p><strong>2. Jalur Taktis UTBK</strong></p><p>Pecah angka $12$ menjadi perkalian dua angka berurutan: $12 = 4 \times 3$. Kalau tandanya tambah ($+$), langsung ambil angka yang lebih besar ($4$). Kalau tandanya kurang ($-$), ambil angka yang lebih kecil ($3$).</p><div class="card-soft"><p>Pecah angka di dalam akar jadi perkalian dua bilangan bulat berurutan, lalu pilih faktor terbesar untuk operasi tambah.</p></div></div></div></div>
-<h3>Uji Pemahaman (3 Soal)</h3><div class="card"><h3>Soal 1<span class="soal-meta-badge">P vs Q (A–D)</span></h3><p>Diketahui $x$ memenuhi persamaan $4^{x+1} - 4^x = 192$.</p><p>Berdasarkan informasi di atas, tentukan hubungan yang tepat antara kuantitas $P$ dan $Q$ berikut:</p><div class="pq-grid"><div class="pq-col"><div class="pq-head">$P$</div>$x^{200}$</div><div class="pq-col"><div class="pq-head">$Q$</div>$2^{300}$</div></div><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Kuantitas P lebih besar daripada Q</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Kuantitas P lebih kecil daripada Q</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Kuantitas P sama dengan Q</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: A</strong></p><p>Mulai dengan mencari nilai $x$ lewat pemfaktoran pangkat terkecil: $4^x(4^1 - 1) = 192 \Rightarrow 3 \cdot 4^x = 192$. Bagi kedua ruas dengan $3$, didapat $4^x = 64 = 4^3$, sehingga $x = 3$.</p><p>Masukkan $x = 3$ ke kuantitas $P$ sehingga kita membandingkan $P = 3^{200}$ dan $Q = 2^{300}$. Coret dua nol di belakang pangkat (bagi dengan FPB $= 100$): $P = (3^2)^{100} = 9^{100}$ dan $Q = (2^3)^{100} = 8^{100}$. Karena $9^{100} &gt; 8^{100}$, jelas $P &gt; Q$ (<strong>Opsi A</strong>). Opsi B dan C salah karena membandingkan basis tanpa menyamakan pangkat, sedangkan opsi D salah karena nilai $x$ tunggal dan pasti.</p></div></div><div class="card"><h3>Soal 2<span class="soal-meta-badge">Kecukupan Data</span></h3><p>Diketahui $a$ dan $b$ adalah bilangan bulat positif. Berapakah nilai dari $\sqrt{(a+b) - 2\sqrt{ab}}$?</p><p>Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut.</p><div class="kd-stmt">(1) $a \cdot b = 20$ dan $a + b = 9$</div><div class="kd-stmt">(2) $a - b = 1$ dan $a &gt; b$</div><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: A</strong></p><p>Perhatikan bentuk yang ditanya: $\sqrt{(a+b) - 2\sqrt{ab}}$. Nilainya otomatis ketemu selama kita tahu nilai $(a+b)$ dan $(a \cdot b)$, tanpa perlu tahu mana yang lebih besar antara $a$ atau $b$ (karena hasil akar kuadrat selalu positif).</p><ul><li><strong>Uji Pernyataan (1):</strong> Substitusi $a+b = 9$ dan $ab = 20$ langsung memberi $\sqrt{9 - 2\sqrt{20}} = \sqrt{(5+4) - 2\sqrt{5 \cdot 4}} = \sqrt{5} - \sqrt{4} = \sqrt{5} - 2$. Hasilnya tunggal dan pasti, jadi <strong>(1) SAJA cukup</strong>.</li><li><strong>Uji Pernyataan (2):</strong> Pasangan bulat positif dengan $a - b = 1$ ada banyak sekali. Jika $(a, b) = (2, 1)$, hasilnya $\sqrt{2} - 1$; jika $(a, b) = (5, 4)$, hasilnya $\sqrt{5} - 2$. Karena hasilnya berubah-ubah, <strong>(2) SAJA tidak cukup</strong>.</li></ul><p>Jadi, jawaban yang tepat adalah <strong>A</strong>.</p></div></div><div class="card"><h3>Soal 3<span class="soal-meta-badge">Isian Singkat</span></h3><p>Diketahui $k = \sqrt{6 + \sqrt{6 + \sqrt{6 + \dots}}}$. Jika $x_1$ dan $x_2$ adalah akar-akar persamaan eksponen $k^{2x} - 10 \cdot k^x + 9 = 0$, tentukan nilai dari $x_1 + x_2$.</p><div class="short-answer-box"><div class="short-answer-label">Jawaban Isian Singkat</div><input type="text" class="short-answer-input" placeholder="Tulis jawaban angka/kata singkat sesuai soal." aria-label="Jawaban isian singkat soal 3" /></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: 2</strong></p><p>Selesaikan dulu akar tak hingganya: pecah $6 = 3 \times 2$. Karena tandanya tambah ($+$), ambil faktor yang lebih besar sehingga $k = 3$.</p><p>Masukkan $k = 3$ ke persamaan eksponen menjadi $3^{2x} - 10 \cdot 3^x + 9 = 0$. Misalkan $y = 3^x$ ($y &gt; 0$), sehingga $y^2 - 10y + 9 = 0$. Jika difaktorkan menjadi $(y - 9)(y - 1) = 0$, kedua akarnya positif ($y_1 = 9$ dan $y_2 = 1$). Pakai trik hasil kali akar: $y_1 \cdot y_2 = 3^{x_1 + x_2} = \frac{9}{1} = 3^2$, sehingga langsung didapat $x_1 + x_2 = 2$.</p></div></div>
+      <header class="mod-header"><div class="mod-meta"><span class="mod-code">PK-01-02</span><span class="mod-meta-sep">&middot;</span><span>Sangat Tinggi</span></div><h1>Eksponen dan Bentuk Akar</h1><div class="mod-sub">Bab 1: Bilangan dan Operasi Aljabar</div></header>
+<section class="mod-section" id="pemantik"><span class="mod-kicker">Pemantik</span><h2 class="mod-sec-title">Pemantik Cepat</h2><p>Jika diketahui $x^2 = 9$, apakah hasil $\sqrt{x^2}$ selalu sama dengan $x$? Hati-hati, banyak peserta UTBK langsung menjawab Ya tanpa mengecek tanda bilangannya.</p><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item" ><div class="opsi-text">Ya, selalu sama dengan x</div></div><div class="opsi-item benar" ><div class="opsi-text">Tidak, hasilnya adalah |x|</div></div><p>Hasil akar kuadrat ($\sqrt{a}$) tidak pernah negatif. Jadi saat $x = -3$, nilai $\sqrt{(-3)^2} = \sqrt{9} = 3 = |-3|$. Lupa memasang tanda mutlak adalah jebakan paling klasik di PK UTBK.</p></div></section>
+<section class="mod-section" id="konsep-inti"><span class="mod-kicker">Konsep Inti</span><h2 class="mod-sec-title">Ringkasan Konsep</h2><ul><li><strong>Sifat Eksponen:</strong> $a^m \cdot a^n = a^{m+n}$, $\frac{a^m}{a^n} = a^{m-n}$, $(a^m)^n = a^{mn}$, $a^{-n} = \frac{1}{a^n}$, dan $a^0 = 1$ (untuk $a \neq 0$).</li><li><strong>Sifat Akar:</strong> $a^{\frac{m}{n}} = \sqrt[n]{a^m}$ dan selalu ingat $\sqrt{x^2} = |x|$.</li><li><strong>Akar Bersusun:</strong> $\sqrt{(a+b) \pm 2\sqrt{ab}} = \sqrt{a} \pm \sqrt{b}$ dengan syarat $a &gt; b &gt; 0$.</li><li><strong>Strategi PK:</strong> Samakan basis atau pangkatnya, keluarkan pangkat terkecil saat bertemu penjumlahan, lalu pakai pemisalan variabel untuk bentuk kuadrat.</li></ul></section>
+<section class="mod-section" id="laci-referensi"><span class="mod-kicker">Laci Referensi</span><details class="drawer-card"><summary>Katalog Sifat, Rumus, dan Pola Eksponen serta Bentuk Akar</summary><div class="drawer-body"><div class="drawer-meta">3 kelompok &middot; 10 entri — buka bila perlu. Ringkasan aturan pangkat, trik bentuk akar, cara membandingkan pangkat raksasa, hingga persamaan eksponen kuadrat yang sering keluar di UTBK.</div><div class="drawer-legend">Format butir: Sifat / Rumus &amp; Syarat &middot; Contoh (Contoh Hitung Mini) &middot; Jebakan (Jebakan / Trik Cepat)</div><details class="drawer-group"><summary>Sifat Dasar &amp; Manipulasi Eksponen</summary><div class="drawer-group-body"><div class="drawer-group-desc">Aturan hitung pangkat, teknik mengeluarkan faktor terkecil, dan cara cepat membandingkan pangkat besar.</div><div class="drawer-item"><div class="drawer-item-title">Perkalian, Pembagian, dan Pangkat Berpangkat</div><div class="drawer-field">Saat basisnya sama ($a \neq 0$), berlaku $a^m \cdot a^n = a^{m+n}$, $\frac{a^m}{a^n} = a^{m-n}$, dan $(a^m)^n = a^{mn}$.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Hitung $\frac{(2^3)^4 \cdot 2^{-2}}{2^5} = \frac{2^{12} \cdot 2^{-2}}{2^5} = 2^{12-2-5} =$ <strong>$2^5 = 32$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Hati-hati: $(a^2)^3 = a^6$, bukan $a^5$. Pangkat di luar kurung dikali dengan pangkat di dalam, bukan ditambah.</div></div><div class="drawer-item"><div class="drawer-item-title">Pangkat Nol, Pangkat Negatif, dan Pangkat Pecahan</div><div class="drawer-field">Aturan pangkat khusus: $a^0 = 1$ ($a \neq 0$), $a^{-n} = \frac{1}{a^n}$, dan $a^{\frac{m}{n}} = \sqrt[n]{a^m}$.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Hitung $8^{-\frac{2}{3}} = \frac{1}{(\sqrt[3]{8})^2} = \frac{1}{2^2} =$ <strong>$\frac{1}{4}$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Pangkat negatif cuma membalik posisi ke bawah jadi pecahan. Tandanya tidak berubah jadi bilangan negatif.</div></div><div class="drawer-item"><div class="drawer-item-title">Memfaktorkan Penjumlahan dan Pengurangan Eksponen</div><div class="drawer-field">Keluarkan suku dengan pangkat paling kecil untuk menyederhanakan: $a^{x+k} \pm a^x = a^x(a^k \pm 1)$.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Jika $3^{x+2} - 3^x = 72$, keluarkan $3^x$: $3^x(3^2 - 1) = 72 \rightarrow 8 \cdot 3^x = 72 \rightarrow$ <strong>$3^x = 9 \Rightarrow x = 2$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jangan pernah menjumlahkan pangkat pada operasi tambah ($2^x + 2^x \neq 2^{2x}$). Hasil benarnya adalah $2 \cdot 2^x = 2^{x+1}$.</div></div><div class="drawer-item"><div class="drawer-item-title">Membandingkan Bilangan Berpangkat Besar</div><div class="drawer-field">Samakan pangkat luarnya memakai FPB kedua eksponen: ubah $a^{mk}$ dan $b^{nk}$ menjadi $(a^m)^k$ dan $(b^n)^k$.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Bandingkan $2^{300}$ dan $3^{200}$: ubah jadi $(2^3)^{100} = 8^{100}$ dan $(3^2)^{100} = 9^{100}$, jelas <strong>$2^{300} &lt; 3^{200}$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Khusus basis pecahan positif ($0 &lt; a &lt; 1$), makin besar pangkatnya justru makin kecil nilainya.</div></div></div></details><details class="drawer-group"><summary>Bentuk Akar, Rasionalisasi, &amp; Akar Bersusun</summary><div class="drawer-group-body"><div class="drawer-group-desc">Aturan nilai mutlak akar, cara merasionalkan penyebut, dan penyederhanaan akar bertingkat.</div><div class="drawer-item"><div class="drawer-item-title">Aturan Nilai Mutlak pada Akar Kuadrat</div><div class="drawer-field">Hasil akar kuadrat selalu tak negatif: $\sqrt{x^2} = |x|$. Nilainya $x$ jika $x \ge 0$, dan $-x$ jika $x &lt; 0$.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Jika $x &lt; 2$, maka $x - 2$ bernilai negatif, sehingga $\sqrt{(x - 2)^2} = |x - 2| =$ <strong>$2 - x$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jebakan klasik: $\sqrt{(-5)^2} = 5$, bukan $-5$. Biasakan selalu menulis tanda mutlak saat membuka akar kuadrat variabel.</div></div><div class="drawer-item"><div class="drawer-item-title">Merasionalkan Penyebut dengan Akar Sekawan</div><div class="drawer-field">Kalikan atas dan bawah dengan akar sekawannya: $\frac{c}{\sqrt{a} \pm \sqrt{b}} \times \frac{\sqrt{a} \mp \sqrt{b}}{\sqrt{a} \mp \sqrt{b}} = \frac{c(\sqrt{a} \mp \sqrt{b})}{a - b}$.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Rasionalkan $\frac{6}{\sqrt{5} - \sqrt{2}} \times \frac{\sqrt{5} + \sqrt{2}}{\sqrt{5} + \sqrt{2}} = \frac{6(\sqrt{5} + \sqrt{2})}{5 - 2} =$ <strong>$2(\sqrt{5} + \sqrt{2})$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Pastikan tanda pada sekawan berlawanan dari penyebutnya supaya langsung jadi selisih kuadrat $(a - b)$.</div></div><div class="drawer-item"><div class="drawer-item-title">Menyederhanakan Bentuk Akar Bersusun</div><div class="drawer-field">Bentuk $\sqrt{(a+b) \pm 2\sqrt{ab}}$ bisa langsung dipecah jadi $\sqrt{a} \pm \sqrt{b}$ dengan syarat wajib $a &gt; b &gt; 0$.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Sederhanakan $\sqrt{8 - \sqrt{60}} = \sqrt{8 - 2\sqrt{15}} = \sqrt{(5+3) - 2\sqrt{5 \cdot 3}} =$ <strong>$\sqrt{5} - \sqrt{3}$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Angka tepat di depan akar bagian dalam wajib bernilai $2$. Jika belum $2$, ubah dulu sebelum mencari pasangan angkanya.</div></div><div class="drawer-item"><div class="drawer-item-title">Menghitung Akar Bersarang Tak Hingga</div><div class="drawer-field">Misalkan $x = \sqrt{a + \sqrt{a + \dots}}$ ($a &gt; 0$), lalu kuadratkan kedua ruas hingga terbentuk $x^2 - x - a = 0$.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Untuk $x = \sqrt{6 + \sqrt{6 + \dots}}$, didapat $x^2 = 6 + x \rightarrow (x-3)(x+2) = 0$. Ambil yang positif: <strong>$x = 3$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Trik cepat: jika $a = n(n+1)$, tanda tambah ($+$) ambil faktor besar ($n+1$), tanda kurang ($-$) ambil faktor kecil ($n$).</div></div></div></details><details class="drawer-group"><summary>Persamaan Eksponen &amp; Bentuk Kuadrat</summary><div class="drawer-group-body"><div class="drawer-group-desc">Cara menyelesaikan persamaan eksponen dasar hingga yang harus diubah ke persamaan kuadrat.</div><div class="drawer-item"><div class="drawer-item-title">Persamaan Eksponen Basis Sama dan Basis Berbeda</div><div class="drawer-field">Jika $a^{f(x)} = a^{g(x)}$ ($a &gt; 0, a \neq 1$), samakan pangkatnya: $f(x) = g(x)$. Jika $a^{f(x)} = b^{f(x)}$ ($a, b &gt; 0, a \neq b$), maka $f(x) = 0$.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Selesaikan $5^{2x-6} = 7^{2x-6}$. Karena basis beda tapi pangkat sama, pangkatnya pasti nol: $2x - 6 = 0 \rightarrow$ <strong>$x = 3$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Jika basisnya mengandung variabel $h(x)^{f(x)} = h(x)^{g(x)}$, jangan lupa uji kasus khusus $h(x) = 1$, $h(x) = 0$, dan $h(x) = -1$.</div></div><div class="drawer-item"><div class="drawer-item-title">Persamaan Eksponen Bentuk Kuadrat</div><div class="drawer-field">Ubah $p \cdot a^{2x} + q \cdot a^x + r = 0$ jadi persamaan kuadrat dengan memisalkan $y = a^x$ (syarat wajib $y &gt; 0$).</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Selesaikan $2^{2x} - 6 \cdot 2^x + 8 = 0$. Misal $y = 2^x$, didapat $(y-2)(y-4)=0 \rightarrow y=2$ atau $4$, maka <strong>$x = 1$ atau $x = 2$</strong>.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Jebakan:</span>Ingat, nilai $y = a^x$ selalu positif ($y &gt; 0$). Jika nanti ketemu akar $y$ yang negatif atau nol, langsung buang.</div></div></div></details></div></details></section>
+<section class="mod-section"><span class="mod-kicker">Catatan Jebakan</span><h2 class="mod-sec-title">Yang Sering Bikin Terkecoh</h2><ul class="trap-list"><li>Langsung mencoret akar dan kuadrat sehingga menulis $\sqrt{x^2} = x$. Padahal jika $x$ negatif, hasilnya wajib positif: $\sqrt{x^2} = |x|$.</li><li>Menjumlahkan pangkat pada penjumlahan basis sama, misal mengubah $2^{x+2} + 2^x$ menjadi $2^{2x+2}$. Cara benarnya adalah mengeluarkan pangkat terkecil: $2^x(2^2 + 1) = 5 \cdot 2^x$.</li></ul></section>
+<section class="mod-section" id="variasi"><div class="mod-section-head"><div><span class="mod-kicker">Variasi</span><h2 class="mod-sec-title">Variasi Soal</h2></div><span class="mod-count">5 variasi</span></div><div class="var-nav"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button><button type="button" class="var-pill" data-target="var-5">V5</button></div></div><div class="var-panel active" id="var-1"><h3>V1. Membandingkan Nilai Bilangan Berpangkat Besar</h3><p>Urutkan bilangan $A = 2^{300}$, $B = 3^{200}$, dan $C = 5^{100}$ dari yang terkecil hingga yang terbesar.</p><button type="button" class="btn-toggle" data-reveal="rev-var-1"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><p><strong>1. Jalur Konsep Dasar</strong></p><p>Kamu tentu tidak mungkin menghitung $2^{300}$ secara manual. Kuncinya adalah menyamakan basis atau pangkatnya memakai sifat $(a^m)^n = a^{mn}$. Karena basis $2$, $3$, dan $5$ adalah bilangan prima yang tidak bisa disamakan, kita samakan saja pangkat luarnya.</p><p>Cari FPB dari $300$, $200$, dan $100$, yaitu $100$. Ubah semua bilangan agar punya pangkat luar $100$: $A = (2^3)^{100} = 8^{100}$, $B = (3^2)^{100} = 9^{100}$, dan $C = (5^1)^{100} = 5^{100}$. Karena pangkatnya sudah kembar, tinggal bandingkan angka basisnya saja.</p><p><strong>2. Jalur Taktis UTBK</strong></p><p>Langsung coret dua angka nol di belakang tiap pangkat (alias bagi semua pangkat dengan $100$). Kamu tinggal menghitung angka kecil di luar kepala: $2^3 = 8$, $3^2 = 9$, dan $5^1 = 5$. Karena $5 &lt; 8 &lt; 9$, urutannya pasti $C &lt; A &lt; B$. Selesai dalam hitungan detik.</p><div class="kunci-note"><p>Bagi semua pangkat dengan FPB-nya supaya berubah jadi angka kecil yang bisa langsung kamu bandingkan.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Manipulasi Penjumlahan dan Pengurangan Eksponen Berbasis Sama</h3><p>Diketahui $3^{x+2} - 3^x = 72$. Tentukan nilai dari $2x + 1$.</p><button type="button" class="btn-toggle" data-reveal="rev-var-2"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><p><strong>1. Jalur Konsep Dasar</strong></p><p>Jangan terjebak mengurangkan pangkatnya! Operasi tambah atau kurang pada eksponen tidak punya rumus penggabungan pangkat. Langkah aman yang harus kamu lakukan adalah memecah $3^{x+2}$ menjadi $3^x \cdot 3^2$.</p><p>Sekarang kedua suku sama-sama punya $3^x$, jadi keluarkan pangkat terkecilnya: $3^x(3^2 - 1) = 72$. Hitung bagian dalam kurung menjadi $3^x(9 - 1) = 72$, lalu $8 \cdot 3^x = 72$. Bagi kedua ruas dengan $8$ agar dapat $3^x = 9 = 3^2$. Ketemu $x = 2$, sehingga nilai $2x + 1 = 2(2) + 1 = 5$.</p><p><strong>2. Jalur Taktis UTBK</strong></p><p>Lihat selisih pangkatnya: $(x+2)$ dan $x$ berselisih $2$, jadi pengali di depan $3^x$ langsung $(3^2 - 1) = 8$. Bagi angka kanan dengan pengali itu ($72 : 8 = 9$). Karena $3^2 = 9$, kamu langsung tahu $x = 2$ dan $2x + 1 = 5$.</p><div class="kunci-note"><p>Selalu keluarkan suku berpangkat paling kecil saat bertemu penjumlahan atau pengurangan eksponen.</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Merasionalkan Penyebut dan Menyederhanakan Akar Bersusun</h3><p>Sederhanakan bentuk $\frac{4}{\sqrt{7 + 2\sqrt{10}} - \sqrt{2}}$ ke dalam bentuk paling sederhana.</p><button type="button" class="btn-toggle" data-reveal="rev-var-3"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><p><strong>1. Jalur Konsep Dasar</strong></p><p>Jangan buru-buru merasionalkan penyebut sebelum bentuk akar bersusunnya beres. Fokus dulu ke $\sqrt{7 + 2\sqrt{10}}$ dan pakai pola $\sqrt{(a+b) + 2\sqrt{ab}} = \sqrt{a} + \sqrt{b}$. Cari dua bilangan yang kalau ditambah hasilnya $7$ dan kalau dikali hasilnya $10$. Pasangannya adalah $5$ dan $2$, jadi $\sqrt{7 + 2\sqrt{10}} = \sqrt{5} + \sqrt{2}$.</p><p>Masukkan kembali ke penyebut awal: $(\sqrt{5} + \sqrt{2}) - \sqrt{2} = \sqrt{5}$. Nah, bentuknya jadi jauh lebih ramah, tinggal $\frac{4}{\sqrt{5}}$. Terakhir, rasionalkan dengan mengalikan $\frac{\sqrt{5}}{\sqrt{5}}$ sehingga hasilnya $\frac{4}{5}\sqrt{5}$.</p><p><strong>2. Jalur Taktis UTBK</strong></p><p>Cek dulu angka di depan akar dalam—di sini sudah pas angka $2$. Langsung cari dua faktor dari $10$ yang berjumlah $7$ ($5$ dan $2$). Begitu ditulis $\sqrt{5} + \sqrt{2}$, langsung coret $+\sqrt{2}$ dengan $-\sqrt{2}$ di penyebut supaya kamu tidak perlu capek-capek mengalikan akar sekawan.</p><div class="kunci-note"><p>Pastikan koefisien di depan akar bagian dalam sudah bernilai $2$, lalu pecah jadi dua angka dengan pola jumlah dan kali.</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Persamaan Eksponen yang Diubah ke Bentuk Kuadrat</h3><p>Jika $x_1$ dan $x_2$ adalah akar-akar persamaan $2^{2x+1} - 9 \cdot 2^x + 4 = 0$, tentukan nilai $x_1 + x_2$.</p><button type="button" class="btn-toggle" data-reveal="rev-var-4"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><p><strong>1. Jalur Konsep Dasar</strong></p><p>Pecah dulu suku pertama agar bentuk $2^x$ terlihat jelas: $2^{2x+1} = 2^1 \cdot (2^x)^2 = 2(2^x)^2$. Sekarang buat pemisalan $y = 2^x$ dengan syarat wajib $y &gt; 0$ (karena pangkat dari bilangan positif tidak mungkin negatif atau nol).</p><p>Persamaannya berubah rapi menjadi $2y^2 - 9y + 4 = 0$. Faktorkan jadi $(2y - 1)(y - 4) = 0$, sehingga $y_1 = \frac{1}{2}$ dan $y_2 = 4$ (keduanya positif, jadi aman). Kembalikan ke $2^x$: $2^{x_1} = 2^{-1} \Rightarrow x_1 = -1$ dan $2^{x_2} = 2^2 \Rightarrow x_2 = 2$. Jadi, $x_1 + x_2 = -1 + 2 = 1$.</p><p><strong>2. Jalur Taktis UTBK</strong></p><p>Kalau soal cuma menanyakan $x_1 + x_2$, kamu tidak wajib memfaktorkan. Pakai rumus hasil kali akar $y_1 \cdot y_2 = \frac{c}{a}$ (pastikan dulu kedua akar $y$ real dan positif). Karena $y_1 \cdot y_2 = 2^{x_1} \cdot 2^{x_2} = 2^{x_1 + x_2}$, langsung tulis $2^{x_1 + x_2} = \frac{4}{2} = 2^1$, otomatis $x_1 + x_2 = 1$.</p><div class="kunci-note"><p>Gunakan rumus $y_1 \cdot y_2 = a^{x_1 + x_2} = \frac{c}{a}$ untuk mencari $x_1 + x_2$ secara instan (syarat: kedua akar $y$ positif).</p></div></div></div><div class="var-panel" id="var-5"><h3>V5. Menghitung Bentuk Akar Bersarang Tak Hingga</h3><p>Tentukan nilai bilangan real positif $x$ yang memenuhi persamaan $x = \sqrt{12 + \sqrt{12 + \sqrt{12 + \dots}}}$.</p><button type="button" class="btn-toggle" data-reveal="rev-var-5"  data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-5"><p><strong>1. Jalur Konsep Dasar</strong></p><p>Karena akar ini berulang terus tanpa ujung, seluruh bagian di belakang tanda tambah pertama sebenarnya sama persis dengan $x$ itu sendiri. Jadi kita bisa meringkasnya menjadi persamaan sederhana: $x = \sqrt{12 + x}$.</p><p>Kuadratkan kedua ruas untuk membuang akar menjadi $x^2 = 12 + x$, lalu kumpulkan di ruas kiri: $x^2 - x - 12 = 0$. Faktorkan jadi $(x - 4)(x + 3) = 0$, sehingga $x = 4$ atau $x = -3$. Karena hasil akar kuadrat tidak pernah negatif, jawaban yang sah adalah $x = 4$.</p><p><strong>2. Jalur Taktis UTBK</strong></p><p>Pecah angka $12$ menjadi perkalian dua angka berurutan: $12 = 4 \times 3$. Kalau tandanya tambah ($+$), langsung ambil angka yang lebih besar ($4$). Kalau tandanya kurang ($-$), ambil angka yang lebih kecil ($3$).</p><div class="kunci-note"><p>Pecah angka di dalam akar jadi perkalian dua bilangan bulat berurutan, lalu pilih faktor terbesar untuk operasi tambah.</p></div></div></div></section>
+<section class="mod-section" id="uji-pemahaman"><div class="mod-section-head"><div><span class="mod-kicker">Latihan</span><h2 class="mod-sec-title">Uji Pemahaman</h2></div><span class="mod-count">3 soal</span></div><div class="soal-list"><article class="soal-item"><div class="soal-head"><h3>Soal 1</h3><span class="soal-meta-text">P vs Q (A–D)</span></div><p>Diketahui $x$ memenuhi persamaan $4^{x+1} - 4^x = 192$.</p><p>Berdasarkan informasi di atas, tentukan hubungan yang tepat antara kuantitas $P$ dan $Q$ berikut:</p><div class="pq-grid"><div class="pq-col"><div class="pq-head">$P$</div>$x^{200}$</div><div class="pq-col"><div class="pq-head">$Q$</div>$2^{300}$</div></div><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Kuantitas P lebih besar daripada Q</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Kuantitas P lebih kecil daripada Q</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Kuantitas P sama dengan Q</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: A</strong></p><p>Mulai dengan mencari nilai $x$ lewat pemfaktoran pangkat terkecil: $4^x(4^1 - 1) = 192 \Rightarrow 3 \cdot 4^x = 192$. Bagi kedua ruas dengan $3$, didapat $4^x = 64 = 4^3$, sehingga $x = 3$.</p><p>Masukkan $x = 3$ ke kuantitas $P$ sehingga kita membandingkan $P = 3^{200}$ dan $Q = 2^{300}$. Coret dua nol di belakang pangkat (bagi dengan FPB $= 100$): $P = (3^2)^{100} = 9^{100}$ dan $Q = (2^3)^{100} = 8^{100}$. Karena $9^{100} &gt; 8^{100}$, jelas $P &gt; Q$ (<strong>Opsi A</strong>). Opsi B dan C salah karena membandingkan basis tanpa menyamakan pangkat, sedangkan opsi D salah karena nilai $x$ tunggal dan pasti.</p></div></article><article class="soal-item"><div class="soal-head"><h3>Soal 2</h3><span class="soal-meta-text">Kecukupan Data</span></div><p>Diketahui $a$ dan $b$ adalah bilangan bulat positif. Berapakah nilai dari $\sqrt{(a+b) - 2\sqrt{ab}}$?</p><p>Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut.</p><div class="kd-stmt">(1) $a \cdot b = 20$ dan $a + b = 9$</div><div class="kd-stmt">(2) $a - b = 1$ dan $a &gt; b$</div><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: A</strong></p><p>Perhatikan bentuk yang ditanya: $\sqrt{(a+b) - 2\sqrt{ab}}$. Nilainya otomatis ketemu selama kita tahu nilai $(a+b)$ dan $(a \cdot b)$, tanpa perlu tahu mana yang lebih besar antara $a$ atau $b$ (karena hasil akar kuadrat selalu positif).</p><ul><li><strong>Uji Pernyataan (1):</strong> Substitusi $a+b = 9$ dan $ab = 20$ langsung memberi $\sqrt{9 - 2\sqrt{20}} = \sqrt{(5+4) - 2\sqrt{5 \cdot 4}} = \sqrt{5} - \sqrt{4} = \sqrt{5} - 2$. Hasilnya tunggal dan pasti, jadi <strong>(1) SAJA cukup</strong>.</li><li><strong>Uji Pernyataan (2):</strong> Pasangan bulat positif dengan $a - b = 1$ ada banyak sekali. Jika $(a, b) = (2, 1)$, hasilnya $\sqrt{2} - 1$; jika $(a, b) = (5, 4)$, hasilnya $\sqrt{5} - 2$. Karena hasilnya berubah-ubah, <strong>(2) SAJA tidak cukup</strong>.</li></ul><p>Jadi, jawaban yang tepat adalah <strong>A</strong>.</p></div></article><article class="soal-item"><div class="soal-head"><h3>Soal 3</h3><span class="soal-meta-text">Isian Singkat</span></div><p>Diketahui $k = \sqrt{6 + \sqrt{6 + \sqrt{6 + \dots}}}$. Jika $x_1$ dan $x_2$ adalah akar-akar persamaan eksponen $k^{2x} - 10 \cdot k^x + 9 = 0$, tentukan nilai dari $x_1 + x_2$.</p><div class="short-answer-box"><div class="short-answer-label">Jawaban isian singkat</div><input type="text" class="short-answer-input" placeholder="Tulis jawaban angka/kata singkat sesuai soal." aria-label="Jawaban isian singkat soal 3" /></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: 2</strong></p><p>Selesaikan dulu akar tak hingganya: pecah $6 = 3 \times 2$. Karena tandanya tambah ($+$), ambil faktor yang lebih besar sehingga $k = 3$.</p><p>Masukkan $k = 3$ ke persamaan eksponen menjadi $3^{2x} - 10 \cdot 3^x + 9 = 0$. Misalkan $y = 3^x$ ($y &gt; 0$), sehingga $y^2 - 10y + 9 = 0$. Jika difaktorkan menjadi $(y - 9)(y - 1) = 0$, kedua akarnya positif ($y_1 = 9$ dan $y_2 = 1$). Pakai trik hasil kali akar: $y_1 \cdot y_2 = 3^{x_1 + x_2} = \frac{9}{1} = 3^2$, sehingga langsung didapat $x_1 + x_2 = 2$.</p></div></article></div></section>
     </div>
-    <div class="footer">content/pk/pk-01-02.json &middot; 2026-12-28 09:59 WIB</div>
+    <div class="footer">content/pk/pk-01-02.json &middot; 2026-12-28 12:58 WIB</div>
   </main>
   
 <script>
@@ -880,7 +1792,7 @@
       });
     }
 
-    function setRevealState(btn, open) {
+    function setRevealState(btn, open, pickedIdx = null) {
       const revId = btn.getAttribute('data-reveal');
       const box = document.getElementById(revId);
       if (!box) return;
@@ -889,8 +1801,8 @@
       const labelOpen = btn.getAttribute('data-label-open') || 'Sembunyikan Pembahasan';
       btn.textContent = open ? labelOpen : labelClosed;
       const tcId = btn.getAttribute('data-tc');
-      if (tcId && open) highlightTcGroup(tcId, null);
-      const card = btn.closest('.card');
+      if (tcId && open) highlightTcGroup(tcId, pickedIdx);
+      const card = btn.closest('.card, .soal-item');
       if (card) {
         card.querySelectorAll('.bs-ans').forEach((el) => el.classList.toggle('open', open));
       }
@@ -901,9 +1813,9 @@
       opt.addEventListener('click', () => {
         const gid = opt.getAttribute('data-group');
         const oi = parseInt(opt.getAttribute('data-oi'), 10);
-        highlightTcGroup(gid, oi);
         const btn = document.querySelector('.btn-toggle[data-tc="' + gid + '"]');
-        if (btn) setRevealState(btn, true);
+        if (btn) setRevealState(btn, true, oi);
+        else highlightTcGroup(gid, oi);
       });
     });
 
