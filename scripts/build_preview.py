@@ -442,7 +442,7 @@ BASE_CSS = """
   }
   .cell-err-top {
     font-weight: 600;
-    color: var(--warn-text);
+    color: #FCA5A5;
     margin-bottom: 3px;
   }
   .trace-table-wrap table { min-width: 340px; width: max-content; }
@@ -2632,7 +2632,7 @@ def render_three_zone_page_legacy(data: dict, meta: dict | None = None) -> tuple
     if "BILINGUAL_EN" in modifiers:
         badges.append('<span class="badge-en">EN/ID</span>')
     if frek:
-        badges.append(f'<span class="badge-freq">&#128293; {html.escape(frek)}</span>')
+        badges.append(f'<span class="badge-freq">&#128293; Frekuensi UTBK: {html.escape(frek)}</span>')
 
     body = [
         '<div class="card">'
