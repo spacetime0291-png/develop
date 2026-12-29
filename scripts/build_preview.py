@@ -435,6 +435,16 @@ BASE_CSS = """
     color: var(--text-strong);
     font-weight: 700;
   }
+  .cell-top {
+    font-weight: 700;
+    color: var(--text-strong);
+    margin-bottom: 3px;
+  }
+  .cell-err-top {
+    font-weight: 600;
+    color: var(--warn-text);
+    margin-bottom: 3px;
+  }
   .trace-table-wrap table { min-width: 340px; width: max-content; }
   .trace-table-wrap th:first-child,
   .trace-table-wrap td:first-child {
@@ -2535,20 +2545,21 @@ def render_garis_besar_by_pola_legacy(tabel: dict, pola: str, intro_md: str = ""
         contoh_salah = str(b.get("contoh_salah") or "").strip()
 
         simbol_html = f'<span class="cell-simbol">{render_inline_md(simbol)}</span>' if simbol else ""
-        ex_html = f'<div class="rule-example">{render_inline_md(contoh)}</div>' if contoh else ""
-        err_body = render_inline_md(aturan_salah)
+        ex_html = f'<div class="cell-sub">{render_inline_md(contoh)}</div>' if contoh else ""
+        err_html = f'<div class="cell-err-top">{render_inline_md(aturan_salah)}</div>' if aturan_salah else ""
         if contoh_salah:
-            err_body += f'<div class="cell-sub" style="margin-top:3px;">Contoh salah: {render_inline_md(contoh_salah)}</div>'
+            err_html += f'<div class="cell-sub">{render_inline_md(contoh_salah)}</div>'
 
         cards_html.append(
-            '<div class="rule-card">'
-            f'<div class="rule-head"><span class="rule-title">{render_inline_md(nama_pola)}</span>{simbol_html}</div>'
-            f"{ex_html}"
-            '<div class="rule-pair">'
-            f'<div class="rule-ok"><span class="rule-tag">{html.escape(ok_lbl)}</span>{render_inline_md(cara_baca)}</div>'
-            f'<div class="rule-err"><span class="rule-tag">{html.escape(err_lbl)}</span>{err_body}</div>'
-            "</div></div>"
+            "<tr>"
+            f'<td><div class="cell-top">{render_inline_md(nama_pola)}{simbol_html}</div>{ex_html}</td>'
+            f"<td>{render_inline_md(cara_baca)}</td>"
+            f"<td>{err_html}</td>"
+            "</tr>"
         )
+
+    label_kolom = tabel.get("label_kolom") or ["Pola & Contoh", ok_lbl, err_lbl]
+    th_html = "".join(f"<th>{html.escape(str(c))}</th>" for c in label_kolom)
 
     parts = [f"<h2>{html.escape(judul)}</h2>"]
     if intro_md:
@@ -2563,7 +2574,10 @@ def render_garis_besar_by_pola_legacy(tabel: dict, pola: str, intro_md: str = ""
             "<code>aturan_salah</code>, <code>contoh_salah</code>).</div>"
         )
     if cards_html:
-        parts.append(f'<div class="rule-list">{"".join(cards_html)}</div>')
+        parts.append(
+            f'<div class="table-wrap"><table><thead><tr>{th_html}</tr></thead>'
+            f'<tbody>{"".join(cards_html)}</tbody></table></div>'
+        )
     if tabel.get("catatan_bawah_markdown"):
         parts.append(render_block_md(str(tabel["catatan_bawah_markdown"])))
     return f'<div class="card">{"".join(parts)}</div>'
