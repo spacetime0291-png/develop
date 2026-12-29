@@ -236,6 +236,7 @@
     border-radius: 4px;
     font-weight: 600;
   }
+  /* Navigasi variasi 2 baris ringkas */
   .var-nav {
     display: flex;
     flex-direction: column;
@@ -250,6 +251,19 @@
     overflow-x: auto;
     padding-bottom: 2px;
   }
+  .var-nav-label {
+    font-size: 0.74em;
+    font-weight: 700;
+    color: var(--text-muted);
+    white-space: nowrap;
+    min-width: 96px;
+    flex-shrink: 0;
+  }
+  .var-pills {
+    display: flex;
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
   .var-nav-single {
     flex-wrap: wrap;
     overflow-x: visible;
@@ -257,11 +271,6 @@
   .var-nav-single .var-pills {
     flex-wrap: wrap;
     gap: 6px;
-  }
-  .var-pills {
-    display: flex;
-    gap: 4px;
-    flex-wrap: nowrap;
   }
   .var-pill {
     border: 1px solid var(--border-strong);
@@ -345,12 +354,12 @@
   <main class="container">
     <div class="topbar">
       <a href="index.html">&larr; Daftar</a>
-      <div class="font-ctrl" aria-label="Ukuran teks"><button type="button" id="font-dec">A-</button><button type="button" id="font-reset">100%</button><button type="button" id="font-inc">A+</button></div>
+      <div class="font-ctrl" aria-label="Ukuran teks"><button type="button" id="font-dec">A-</button><span class="font-pct" id="font-pct">100%</span><button type="button" id="font-reset">100%</button><button type="button" id="font-inc">A+</button></div>
     </div>
     <div id="content-root">
       <div class="card"><div class="meta-row"><span class="badge">U06 · PU-03-02</span></div><h1>Pola Gambar dan Spasial Numerik</h1><p class="cell-sub" style="margin-top:8px;">Materi sampel ini masih kosong.</p></div>
     </div>
-    <div class="footer">content/pu/pu-03-02.json &middot; 2026-12-29 11:39 WIB</div>
+    <div class="footer">content/pu/pu-03-02.json &middot; 2026-12-29 11:48 WIB</div>
   </main>
   
 <script>
@@ -358,18 +367,20 @@
     const scales = [0.85, 0.92, 1, 1.1, 1.2, 1.32];
     let idx = 2;
     const root = document.documentElement;
-    const btnDec = document.getElementById('font-dec');
-    const btnReset = document.getElementById('font-reset');
-    const btnInc = document.getElementById('font-inc');
+    const pct = document.getElementById('font-pct');
     function applyScale() {
       const s = scales[idx];
       root.style.setProperty('--font-scale', String(s));
-      if (btnReset) btnReset.textContent = Math.round(s * 100) + '%';
+      if (pct) pct.textContent = Math.round(s * 100) + '%';
     }
+    const btnDec = document.getElementById('font-dec');
+    const btnReset = document.getElementById('font-reset');
+    const btnInc = document.getElementById('font-inc');
     if (btnDec) btnDec.addEventListener('click', () => { if (idx > 0) { idx--; applyScale(); } });
     if (btnReset) btnReset.addEventListener('click', () => { idx = 2; applyScale(); });
     if (btnInc) btnInc.addEventListener('click', () => { if (idx < scales.length - 1) { idx++; applyScale(); } });
 
+    // Tab variasi
     const pills = document.querySelectorAll('.var-pill[data-target]');
     const panels = document.querySelectorAll('.var-panel');
     pills.forEach((pill) => {
@@ -380,6 +391,7 @@
       });
     });
 
+    // Toggle pembahasan tersembunyi default
     document.querySelectorAll('.btn-toggle[data-reveal]').forEach((btn) => {
       const labelClosed = btn.getAttribute('data-label-closed') || 'Lihat Jawaban & Bedah Pola';
       const labelOpen = btn.getAttribute('data-label-open') || 'Sembunyikan Pembahasan';

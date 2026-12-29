@@ -2558,8 +2558,18 @@ def render_garis_besar_by_pola_legacy(tabel: dict, pola: str, intro_md: str = ""
             "</tr>"
         )
 
-    label_kolom = tabel.get("label_kolom") or ["Pola & Contoh", ok_lbl, err_lbl]
-    th_html = "".join(f"<th>{html.escape(str(c))}</th>" for c in label_kolom)
+    raw_labels = tabel.get("label_kolom")
+    if isinstance(raw_labels, dict):
+        label_kolom = [
+            str(raw_labels.get("kolom_1") or "Pola & Contoh"),
+            str(raw_labels.get("kolom_2") or ok_lbl),
+            str(raw_labels.get("kolom_3") or err_lbl),
+        ]
+    elif isinstance(raw_labels, list) and raw_labels:
+        label_kolom = [str(c) for c in raw_labels]
+    else:
+        label_kolom = ["Pola & Contoh", ok_lbl, err_lbl]
+    th_html = "".join(f"<th>{html.escape(c)}</th>" for c in label_kolom)
 
     parts = [f"<h2>{html.escape(judul)}</h2>"]
     if intro_md:
@@ -2632,7 +2642,7 @@ def render_three_zone_page_legacy(data: dict, meta: dict | None = None) -> tuple
     if "BILINGUAL_EN" in modifiers:
         badges.append('<span class="badge-en">EN/ID</span>')
     if frek:
-        badges.append(f'<span class="badge-freq">&#128293; Frekuensi UTBK: {html.escape(frek)}</span>')
+        badges.append(f'<span class="badge-freq">🔥 Frekuensi UTBK: {html.escape(frek)}</span>')
 
     body = [
         '<div class="card">'
@@ -2647,7 +2657,8 @@ def render_three_zone_page_legacy(data: dict, meta: dict | None = None) -> tuple
         opsi_html = []
         ans_idx = hook.get("jawaban_benar_index")
         for i, op in enumerate(hook.get("opsi_cepat") or []):
-            opsi_html.append(_format_option_html(str(op), "benar" if i == ans_idx else ""))
+            cls = "opsi-item benar" if i == ans_idx else "opsi-item"
+            opsi_html.append(f'<div class="{cls}"><div>{render_inline_md(str(op))}</div></div>')
         penjelasan = str(hook.get("penjelasan_kilat") or "")
         body.append(
             '<div class="card"><h2>Pemantik Cepat</h2>'
@@ -2724,9 +2735,12 @@ def render_three_zone_page_legacy(data: dict, meta: dict | None = None) -> tuple
             tc_html = ""
             tc_reveal_opsi = ""
             if opsi_tebak:
-                opt_static = [_format_option_html(str(op)) for op in opsi_tebak]
+                opt_static = [
+                    f'<div class="opsi-item"><div>{render_inline_md(str(op))}</div></div>'
+                    for op in opsi_tebak
+                ]
                 opt_reveal = [
-                    _format_option_html(str(op), "benar" if oi == ans_idx else "")
+                    f'<div class="{"opsi-item benar" if oi == ans_idx else "opsi-item"}"><div>{render_inline_md(str(op))}</div></div>'
                     for oi, op in enumerate(opsi_tebak)
                 ]
                 tc_html = "".join(opt_static)
@@ -2826,12 +2840,15 @@ def render_three_zone_page_legacy(data: dict, meta: dict | None = None) -> tuple
                     "</div>"
                 )
             else:
-                opsi_block = "".join(_format_option_html(str(o)) for o in opsi)
+                opsi_block = "".join(
+                    f'<div class="opsi-item"><div>{render_inline_md(str(o))}</div></div>'
+                    for o in opsi
+                )
 
             xray_html = render_xray_box(s.get("bukti_teks"))
             soal_cards.append(
                 '<div class="card">'
-                f"<h3>Soal {html.escape(str(no))}{tipe_badge}</h3>"
+                f"<h3>Soal {html.escape(str(no))}</h3>"
                 f"{passage_btn}"
                 f"{render_visual(s.get('visual'))}"
                 f"{q_html}"
@@ -3380,6 +3397,7 @@ LEGACY_67DD332_CSS = """
     border-radius: 4px;
     font-weight: 600;
   }
+  /* Navigasi variasi 2 baris ringkas */
   .var-nav {
     display: flex;
     flex-direction: column;
@@ -3394,6 +3412,19 @@ LEGACY_67DD332_CSS = """
     overflow-x: auto;
     padding-bottom: 2px;
   }
+  .var-nav-label {
+    font-size: 0.74em;
+    font-weight: 700;
+    color: var(--text-muted);
+    white-space: nowrap;
+    min-width: 96px;
+    flex-shrink: 0;
+  }
+  .var-pills {
+    display: flex;
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
   .var-nav-single {
     flex-wrap: wrap;
     overflow-x: visible;
@@ -3401,11 +3432,6 @@ LEGACY_67DD332_CSS = """
   .var-nav-single .var-pills {
     flex-wrap: wrap;
     gap: 6px;
-  }
-  .var-pills {
-    display: flex;
-    gap: 4px;
-    flex-wrap: nowrap;
   }
   .var-pill {
     border: 1px solid var(--border-strong);
@@ -3486,18 +3512,20 @@ LEGACY_67DD332_JS = """
     const scales = [0.85, 0.92, 1, 1.1, 1.2, 1.32];
     let idx = 2;
     const root = document.documentElement;
-    const btnDec = document.getElementById('font-dec');
-    const btnReset = document.getElementById('font-reset');
-    const btnInc = document.getElementById('font-inc');
+    const pct = document.getElementById('font-pct');
     function applyScale() {
       const s = scales[idx];
       root.style.setProperty('--font-scale', String(s));
-      if (btnReset) btnReset.textContent = Math.round(s * 100) + '%';
+      if (pct) pct.textContent = Math.round(s * 100) + '%';
     }
+    const btnDec = document.getElementById('font-dec');
+    const btnReset = document.getElementById('font-reset');
+    const btnInc = document.getElementById('font-inc');
     if (btnDec) btnDec.addEventListener('click', () => { if (idx > 0) { idx--; applyScale(); } });
     if (btnReset) btnReset.addEventListener('click', () => { idx = 2; applyScale(); });
     if (btnInc) btnInc.addEventListener('click', () => { if (idx < scales.length - 1) { idx++; applyScale(); } });
 
+    // Tab variasi
     const pills = document.querySelectorAll('.var-pill[data-target]');
     const panels = document.querySelectorAll('.var-panel');
     pills.forEach((pill) => {
@@ -3508,6 +3536,7 @@ LEGACY_67DD332_JS = """
       });
     });
 
+    // Toggle pembahasan tersembunyi default
     document.querySelectorAll('.btn-toggle[data-reveal]').forEach((btn) => {
       const labelClosed = btn.getAttribute('data-label-closed') || 'Lihat Jawaban & Bedah Pola';
       const labelOpen = btn.getAttribute('data-label-open') || 'Sembunyikan Pembahasan';
@@ -3554,6 +3583,7 @@ def wrap_html(
         font_ctrl = (
             '<div class="font-ctrl" aria-label="Ukuran teks">'
             '<button type="button" id="font-dec">A-</button>'
+            '<span class="font-pct" id="font-pct">100%</span>'
             '<button type="button" id="font-reset">100%</button>'
             '<button type="button" id="font-inc">A+</button>'
             "</div>"
