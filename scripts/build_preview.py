@@ -4044,6 +4044,17 @@ PREVIEW_V3_DAAE53D_CSS = """
   .v3-md li > ul { margin: 6px 0 4px; padding-left: 18px; }
   .v3-md > ol > li { margin-bottom: 14px; }
   .v3-md > ol > li:last-child { margin-bottom: 0; }
+  .v3-md blockquote {
+    margin: 8px 0 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--border-l-slate);
+    background: var(--surface-subtle);
+    color: var(--text-strong);
+    font-size: calc(15px * var(--font-scale));
+    line-height: 1.72;
+  }
   .v3-inline code {
     background: var(--code-bg);
     color: var(--code-fg);
@@ -5277,7 +5288,7 @@ def render_preview_v3_page(data: dict, meta: dict | None = None) -> tuple[str, s
         z1_parts.append(
             '<div class="v3-card v3-card-stack">'
             '<div class="v3-hook-head">'
-            f'<span class="v3-eyebrow"><span class="v3-dot v3-dot-pulse"></span>{"Pemantik Logika" if subtes.upper() == "PU" else "Pemantik Cepat"}</span>'
+            '<span class="v3-eyebrow"><span class="v3-dot v3-dot-pulse"></span>Pemantik Logika</span>'
             '<span class="v3-eyebrow-muted">Tebak Dulu</span></div>'
             f'<div class="v3-stim-box v3-md">{render_block_md(str(hook["pertanyaan_pemantik"]))}</div>'
             f'<div class="v3-hook-grid">{opsi_btns}</div>'
@@ -5480,7 +5491,16 @@ def render_preview_v3_page(data: dict, meta: dict | None = None) -> tuple[str, s
         soal_cards = []
         for idx, s in enumerate(soal_list, start=1):
             no = s.get("nomor_soal") or idx
-            tipe = str(s.get("tipe_soal_utbk") or "PG 5 Opsi").strip()
+            tipe_raw = str(s.get("tipe_soal_utbk") or "PG 5 Opsi").strip()
+            tipe_labels = {
+                "PG_5": "PG 5 Opsi",
+                "KUANTITAS_PQ": "Kuantitas P vs Q",
+                "KECUKUPAN_DATA": "Kecukupan Data",
+                "PERNYATAAN_1234": "Pernyataan (1)(2)(3)(4)",
+                "ISIAN_SINGKAT": "Isian Singkat",
+                "BENAR_SALAH_TABEL": "Benar / Salah",
+            }
+            tipe = tipe_labels.get(tipe_raw.upper(), tipe_raw)
             pertanyaan = str(s.get("pertanyaan_markdown") or "")
             opsi = s.get("opsi_jawaban") if isinstance(s.get("opsi_jawaban"), list) else []
             kunci = str(s.get("kunci_jawaban") or "").strip().upper()
