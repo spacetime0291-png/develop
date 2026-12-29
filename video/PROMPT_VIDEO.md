@@ -73,11 +73,11 @@ Seluruh naskah `*.v4.json` wajib mematuhi 5 prinsip riset video pembelajaran (*M
 
 ## 4. Kontrak Props 11 Komponen Aktif (`EndCard` Otomatis — Light Aero Prism v4.4 Full-Canvas & Concrete)
 
-**Aturan Visual Anti-Polos (Wajib):**
-- **Konteks Konkret di Layar:** Setiap `DirectOpener`, `LogicArrowVenn`, dan `RuleContrastDiff` wajib memuat contoh kalimat/premis nyata (`premise` / `context_sentence`) yang sedang dibahas audio—dilarang menaruh slogan abstrak tanpa contoh.
-- **Label Dinamis (0 Hardcoded):** Setiap node `LogicArrowVenn` wajib menyertakan `step_tag` (mis. `"SYARAT (P)"`, `"BALIK HUBUNG"`); dilarang mengandalkan label bawaan komponen.
-- **Aksi Transformasi:** Sertakan `strike_word` / `highlight_wrong` / `highlight_right` agar Remotion menganimasikan coretan merah & sorotan hijau tepat saat audio menyebutnya.
-- **Kuis Lengkap:** `QuickCheckBar` wajib menyertakan `context`, `question`, `options: [{id, text}]`, `correct_option`, `answer`, dan `explanation`.
+**Aturan Visual & Pedagogi Anti-Polos (Wajib v4.5):**
+- **Intuisi Dulu, Bukan Diktat Rumus:** Mulai setiap pola dari rasa/logika konkret (*"Kapan janji dianggap bohong?"*, *"Cukup 1 syarat bolong sudah gagal"*), baru tampilkan simbol formal. Dilarang mencampur konsep yang belum diajarkan ke pola sebelumnya (mis. jangan menyelipkan batas angka `≤ 25°C` di Pola 2 sebelum batas angka dibahas di Pola 4).
+- **Opener Tanpa Spoiler:** `DirectOpener` hanya membuka premis + jebakan yang diucapkan audio; **dilarang membocorkan kunci jawaban Pola 1** di layar opener.
+- **Sinkronisasi Audio ↔ Aksi Visual:** Setiap poin penting yang dijelaskan di `narration_tts` wajib terwakili di layar (`premise`/`context_sentence`, `strike_words`, `result_sentence`, `note`, `points[]`) dengan **3–4 `reveal_anchors`** yang memicu aksi visual bertahap—tidak ada penjelasan penting yang cuma ada di audio sementara layar diam.
+- **Label Dinamis (0 Hardcoded) & Opsi Kuis Simetris:** `LogicArrowVenn` wajib menyertakan `step_tag`; `QuickCheckBar` wajib menyertakan `context`, `question`, `options` (panjang seragam), `correct_option`, `answer`, dan `explanation_steps: [{before, after, note}]`.
 
 | Komponen | `mode` / `preset` | Props Wajib (Sesuai `remotion_web/`) |
 | :--- | :--- | :--- |
