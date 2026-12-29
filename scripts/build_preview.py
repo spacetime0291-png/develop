@@ -912,6 +912,21 @@ BASE_CSS = """
   .index-link.is-todo .index-title {
     color: var(--text);
   }
+  .index-link.is-empty {
+    background: transparent;
+    border-style: dashed;
+    border-color: var(--border);
+    opacity: 0.72;
+    cursor: default;
+  }
+  .index-link.is-empty:hover {
+    border-color: var(--border);
+    background: transparent;
+  }
+  .index-link.is-empty .index-title {
+    color: var(--text-muted);
+    font-weight: 500;
+  }
   .index-row-top {
     display: flex;
     align-items: center;
@@ -2482,7 +2497,358 @@ def _render_pernyataan_bs(items: object) -> str:
     return f'<div class="bs-list">{"".join(cards)}</div>' if cards else ""
 
 
+def render_garis_besar_by_pola_legacy(tabel: dict, pola: str, intro_md: str = "") -> str:
+    """Render tabel_garis_besar versi lama (stacked card di dalam .card) untuk tampilan PU."""
+    default_titles = {
+        "T1A": "Peta Aturan & Pola Kunci",
+        "T1B": "Prinsip Uji Paling Fatal",
+        "T2A": "Kartu Pemicu & Rumus Cepat",
+        "T2B": "Aturan Main & Langkah Dekoding",
+        "T3": "Peta Translasi Cerita ke Model",
+        "T4": "Pola Pengecoh Wacana",
+    }
+    labels_by_pola = {
+        "T1A": ("Cara Baca", "Dilanggar Jika"),
+        "T1B": ("Cara Uji Cepat", "Kesalahan Umum"),
+        "T2A": ("Langkah Ringkas", "Syarat / Kasus Tepi"),
+        "T2B": ("Langkah Dekoding", "Jebakan Backtracking"),
+        "T3": ("Arti Variabel & Satuan", "Jebakan Satuan / Batas"),
+        "T4": ("Cara Eliminasi", "Jebakan Pengecoh"),
+    }
+    judul = str(tabel.get("judul") or default_titles.get(pola, "Gambaran Garis Besar"))
+    ok_lbl, err_lbl = labels_by_pola.get(pola, ("Cara Baca", "Dilanggar Jika"))
+    baris = tabel.get("baris") or []
+
+    cards_html: list[str] = []
+    bad_schema_rows = 0
+    for b in baris:
+        if not isinstance(b, dict):
+            continue
+        if any(k in b for k in ("kolom_1", "kolom_2", "kolom_3")) and not b.get("nama_pola"):
+            bad_schema_rows += 1
+            continue
+        nama_pola = str(b.get("nama_pola") or "").strip()
+        simbol = str(b.get("simbol") or "").strip()
+        contoh = str(b.get("contoh") or "").strip()
+        cara_baca = str(b.get("cara_baca") or "").strip()
+        aturan_salah = str(b.get("aturan_salah") or "").strip()
+        contoh_salah = str(b.get("contoh_salah") or "").strip()
+
+        simbol_html = f'<span class="cell-simbol">{render_inline_md(simbol)}</span>' if simbol else ""
+        ex_html = f'<div class="rule-example">{render_inline_md(contoh)}</div>' if contoh else ""
+        err_body = render_inline_md(aturan_salah)
+        if contoh_salah:
+            err_body += f'<div class="cell-sub" style="margin-top:3px;">Contoh salah: {render_inline_md(contoh_salah)}</div>'
+
+        cards_html.append(
+            '<div class="rule-card">'
+            f'<div class="rule-head"><span class="rule-title">{render_inline_md(nama_pola)}</span>{simbol_html}</div>'
+            f"{ex_html}"
+            '<div class="rule-pair">'
+            f'<div class="rule-ok"><span class="rule-tag">{html.escape(ok_lbl)}</span>{render_inline_md(cara_baca)}</div>'
+            f'<div class="rule-err"><span class="rule-tag">{html.escape(err_lbl)}</span>{err_body}</div>'
+            "</div></div>"
+        )
+
+    parts = [f"<h2>{html.escape(judul)}</h2>"]
+    if intro_md:
+        parts.append(f'<div class="card-intro">{render_block_md(intro_md)}</div>')
+    if tabel.get("catatan_atas_markdown"):
+        parts.append(render_block_md(str(tabel["catatan_atas_markdown"])))
+    if bad_schema_rows > 0:
+        parts.append(
+            '<div class="card-warn"><strong>Skema JSON usang terdeteksi:</strong> '
+            f"{bad_schema_rows} baris memakai key <code>kolom_1/2/3</code> (seharusnya "
+            "<code>nama_pola</code>, <code>contoh</code>, <code>cara_baca</code>, "
+            "<code>aturan_salah</code>, <code>contoh_salah</code>).</div>"
+        )
+    if cards_html:
+        parts.append(f'<div class="rule-list">{"".join(cards_html)}</div>')
+    if tabel.get("catatan_bawah_markdown"):
+        parts.append(render_block_md(str(tabel["catatan_bawah_markdown"])))
+    return f'<div class="card">{"".join(parts)}</div>'
+
+
+def _is_empty_module_data(data: dict) -> bool:
+    z1 = data.get("zona_1_peta_taktis")
+    z2 = data.get("zona_2_variasi_inti")
+    z3 = data.get("zona_3_uji_pemahaman")
+    has_z1 = isinstance(z1, dict) and any(
+        bool(z1.get(k))
+        for k in ("exam_hook", "tabel_garis_besar", "konsep_inti_markdown", "detail_materi_lengkap", "radar_jebakan_utbk", "stimulus_utama_bersama")
+    )
+    has_z2 = isinstance(z2, list) and len(z2) > 0
+    has_z3 = isinstance(z3, list) and len(z3) > 0
+    return not (has_z1 or has_z2 or has_z3)
+
+
+def render_empty_module_page(data: dict, meta: dict | None = None) -> tuple[str, str]:
+    kode = str(data.get("kode_subbab") or (meta or {}).get("kode") or "")
+    judul = str(data.get("judul_subbab") or (meta or {}).get("judul") or kode)
+    klaster = str((meta or {}).get("klaster_format") or "")
+    kode_txt = f"{klaster} · {kode.upper()}" if klaster else kode.upper()
+    body = (
+        '<div class="card">'
+        f'<div class="meta-row"><span class="badge">{html.escape(kode_txt)}</span></div>'
+        f"<h1>{html.escape(judul)}</h1>"
+        '<p class="cell-sub" style="margin-top:8px;">Materi sampel ini masih kosong.</p>'
+        "</div>"
+    )
+    return judul, body
+
+
+def render_three_zone_page_legacy(data: dict, meta: dict | None = None) -> tuple[str, str]:
+    if _is_empty_module_data(data):
+        return render_empty_module_page(data, meta)
+    kode = str(data.get("kode_subbab") or (meta or {}).get("kode") or "")
+    subtes = str(data.get("subtes") or (meta or {}).get("subtes") or "")
+    judul = str(data.get("judul_subbab") or kode)
+    klas = str(data.get("klasifikasi_materi") or "")
+    pola = str(data.get("pola") or (meta or {}).get("pola") or "T1A").upper()
+    modifiers = set(str(m) for m in (data.get("modifiers") or (meta or {}).get("modifiers") or []))
+    z1 = data.get("zona_1_peta_taktis") or {}
+    frek = clean_freq_label(str(z1.get("frekuensi_utbk") or ""))
+    stimulus_bersama = str(z1.get("stimulus_utama_bersama") or "").strip()
+
+    badges = []
+    if subtes:
+        badges.append(f'<span class="badge">{html.escape(subtes)}</span>')
+    if klas:
+        badges.append(f'<span class="badge">{html.escape(klas)}</span>')
+    if "BILINGUAL_EN" in modifiers:
+        badges.append('<span class="badge-en">EN/ID</span>')
+    if frek:
+        badges.append(f'<span class="badge-freq">&#128293; {html.escape(frek)}</span>')
+
+    body = [
+        '<div class="card">'
+        f'<div class="meta-row">{"".join(badges)}</div>'
+        f"<h1>{html.escape(judul)}</h1>"
+        + (f'<div class="cell-sub">{html.escape(str(data.get("bab")))}</div>' if data.get("bab") else "")
+        + "</div>"
+    ]
+
+    hook = z1.get("exam_hook")
+    if isinstance(hook, dict) and hook.get("pertanyaan_pemantik"):
+        opsi_html = []
+        ans_idx = hook.get("jawaban_benar_index")
+        for i, op in enumerate(hook.get("opsi_cepat") or []):
+            opsi_html.append(_format_option_html(str(op), "benar" if i == ans_idx else ""))
+        penjelasan = str(hook.get("penjelasan_kilat") or "")
+        body.append(
+            '<div class="card"><h2>Pemantik Cepat</h2>'
+            f"{render_block_md(str(hook['pertanyaan_pemantik']))}"
+            '<div style="margin-top:8px;">'
+            '<button type="button" class="btn-toggle" data-reveal="hook-reveal" '
+            'data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">'
+            "Lihat Jawaban Pemantik</button>"
+            f'<div class="reveal-box" id="hook-reveal">{"".join(opsi_html)}{render_block_md(penjelasan)}</div>'
+            "</div></div>"
+        )
+
+    z1_visual_html = f'<div class="card">{render_visual(z1["visual"])}</div>' if z1.get("visual") else ""
+    if z1_visual_html and (pola in {"T2A", "T2B"} or "VISUAL_BERAT" in modifiers):
+        body.append(z1_visual_html)
+
+    tabel = z1.get("tabel_garis_besar")
+    intro_raw = str(z1.get("konsep_inti_markdown") or "").strip()
+    has_tabel = isinstance(tabel, dict) and bool(tabel.get("baris"))
+    intro_clean = "" if _is_intro_duplicate_of_table(intro_raw, tabel if has_tabel else None) else intro_raw
+
+    if has_tabel:
+        body.append(render_garis_besar_by_pola_legacy(tabel, pola, intro_md=intro_clean))
+    elif intro_raw:
+        body.append(f'<div class="card"><h2>Ringkasan Konsep</h2>{render_block_md(intro_raw, trace_mode=(pola == "T2B"))}</div>')
+
+    dml = z1.get("detail_materi_lengkap")
+    if isinstance(dml, dict) and bool(dml.get("kelompok")):
+        body.append(render_detail_materi_laci(dml, force_closed=True))
+
+    if z1_visual_html and not (pola in {"T2A", "T2B"} or "VISUAL_BERAT" in modifiers):
+        body.append(z1_visual_html)
+
+    jebakan = z1.get("radar_jebakan_utbk") or []
+    if isinstance(jebakan, list) and jebakan:
+        li = "".join(f"<li>{render_inline_md(str(j))}</li>" for j in jebakan)
+        body.append(f'<div class="card"><h2>Yang Sering Bikin Terkecoh</h2><ul>{li}</ul></div>')
+
+    if stimulus_bersama:
+        body.append(
+            '<div class="card"><h2>Wacana Utama</h2>'
+            '<div class="passage-hint">Geser di dalam kotak untuk membaca. Di Variasi &amp; Soal juga tersedia tombol buka wacana.</div>'
+            f'<div class="passage-box">{render_block_md(stimulus_bersama)}</div></div>'
+        )
+
+    variasi_list = data.get("zona_2_variasi_inti") or []
+    if isinstance(variasi_list, list) and variasi_list:
+        has_legacy_cat = any(
+            str(v.get("kategori_variasi") or "").strip() != "Variasi"
+            for v in variasi_list
+            if isinstance(v, dict)
+        )
+        pills_html: list[str] = []
+        panels_html: list[str] = []
+        for idx, v in enumerate(variasi_list, start=1):
+            if not isinstance(v, dict):
+                continue
+            no = v.get("nomor_variasi") or idx
+            pid = f"var-{no}"
+            active_cls = " active" if idx == 1 else ""
+            pills_html.append(
+                f'<button type="button" class="var-pill{active_cls}" data-target="{pid}">V{html.escape(str(no))}</button>'
+            )
+
+            nama = str(v.get("nama_variasi") or f"Variasi {no}")
+            stimulus = str(v.get("stimulus_mini") or "")
+            tebak = v.get("tebak_cepat") if isinstance(v.get("tebak_cepat"), dict) else {}
+            tc_q = str(tebak.get("pertanyaan") or "").strip()
+            opsi_tebak = tebak.get("opsi") if isinstance(tebak.get("opsi"), list) else []
+            ans_idx = tebak.get("jawaban_benar_index")
+            tc_pk = str(tebak.get("penjelasan_kilat") or "").strip()
+            tc_group_id = f"tc-{pid}"
+
+            tc_html = ""
+            if opsi_tebak:
+                opt_btns = [
+                    _format_option_html(
+                        str(op),
+                        "tc-opt",
+                        as_button=True,
+                        attrs=f'data-group="{tc_group_id}" data-oi="{oi}"',
+                    )
+                    for oi, op in enumerate(opsi_tebak)
+                ]
+                q_html = f'<div class="tc-question">{render_inline_md(tc_q)}</div>' if tc_q else ""
+                ans_attr = str(ans_idx) if isinstance(ans_idx, int) else "-1"
+                tc_html = (
+                    f'<div class="tc-box" id="{tc_group_id}" data-ans="{ans_attr}">'
+                    '<span class="tc-tag">Tebak Cepat</span>'
+                    f"{q_html}{''.join(opt_btns)}</div>"
+                )
+
+            bedah = str(v.get("bedah_pola_markdown") or "")
+            kunci = str(v.get("kunci_pembeda") or "")
+            reveal_id = f"rev-{pid}"
+            vis_html = render_visual(v.get("visual"))
+            passage_btn = render_passage_drawer(stimulus_bersama) if (pola == "T4" and stimulus_bersama) else ""
+            diff_html = render_diff_cards(v.get("kontras_salah_benar"))
+            trace_html = render_trace_table(v.get("trace_table"))
+            xray_html = render_xray_box(v.get("bukti_teks"))
+            tc_explain_html = (
+                f'<div class="tc-explain"><strong>Penjelasan cepat:</strong> {render_inline_md(tc_pk)}</div>'
+                if tc_pk
+                else ""
+            )
+
+            if pola in {"T2A", "T2B"} or "VISUAL_BERAT" in modifiers:
+                content_block = vis_html + render_block_md(stimulus, trace_mode=(pola == "T2B"))
+            else:
+                content_block = render_block_md(stimulus, trace_mode=(pola == "T2B")) + vis_html
+
+            bedah_rendered = render_block_md(bedah, trace_mode=(pola == "T2B"))
+            if pola == "T3":
+                bedah_rendered = f'<div class="step-block">{bedah_rendered}</div>'
+
+            tc_attr = f'data-tc="{tc_group_id}"' if tc_html else ""
+            panels_html.append(
+                f'<div class="var-panel{active_cls}" id="{pid}">'
+                f"<h3>V{html.escape(str(no))}. {html.escape(nama)}</h3>"
+                f"{passage_btn}"
+                f"{content_block}"
+                f"{tc_html}"
+                f'<button type="button" class="btn-toggle" data-reveal="{reveal_id}" {tc_attr} '
+                'data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">'
+                "Lihat Jawaban &amp; Bedah Pola</button>"
+                f'<div class="reveal-box" id="{reveal_id}">'
+                f"{tc_explain_html}{xray_html}{diff_html}{trace_html}{bedah_rendered}"
+                + (f'<div class="card-soft">{render_block_md(kunci)}</div>' if kunci else "")
+                + "</div></div>"
+            )
+
+        legacy_note = (
+            '<div class="legacy-note">Draf pra-revisi: tab variasi diratakan ke 1 deret progresif.</div>'
+            if has_legacy_cat
+            else ""
+        )
+        body.append(
+            '<div class="card"><h2>Variasi Soal</h2>'
+            f"{legacy_note}"
+            f'<div class="var-nav"><div class="var-pills">{"".join(pills_html)}</div></div>'
+            f'{"".join(panels_html)}'
+            "</div>"
+        )
+
+    kontras = data.get("ringkasan_kontras_cepat_markdown")
+    if kontras:
+        body.append(f'<div class="card"><h2>Ringkasan Kontras Cepat</h2>{render_block_md(str(kontras))}</div>')
+
+    soal_list = data.get("zona_3_uji_pemahaman") or []
+    if isinstance(soal_list, list) and soal_list:
+        badge_map = {
+            "KUANTITAS_PQ": "P vs Q (A–D)",
+            "KECUKUPAN_DATA": "Kecukupan Data",
+            "PERNYATAAN_1234": "Pernyataan (1)–(4)",
+            "ISIAN_SINGKAT": "Isian Singkat",
+            "BENAR_SALAH_TABEL": "Benar / Salah",
+            "PG_5": "PG 5 Opsi",
+        }
+        soal_cards = []
+        for idx, s in enumerate(soal_list, start=1):
+            if not isinstance(s, dict):
+                continue
+            no = s.get("nomor_soal") or idx
+            pertanyaan = str(s.get("pertanyaan_markdown") or "")
+            opsi = s.get("opsi_jawaban") if isinstance(s.get("opsi_jawaban"), list) else []
+            tipe = normalize_tipe_soal(str(s.get("tipe_soal_utbk") or ""), len(opsi), pertanyaan)
+            kunci = str(s.get("kunci_jawaban") or "").strip()
+            kunci_display = kunci if tipe == "ISIAN_SINGKAT" else kunci.upper()
+            bedah = DUP_KUNCI_RE.sub("", str(s.get("bedah_cepat_markdown") or "")).strip()
+            rev_id = f"rev-soal-{no}"
+
+            tipe_badge = f'<span class="soal-meta-badge">{html.escape(badge_map.get(tipe, tipe))}</span>'
+            passage_btn = render_passage_drawer(stimulus_bersama) if (pola == "T4" and stimulus_bersama) else ""
+            bs_html = _render_pernyataan_bs(s.get("pernyataan_bs")) if tipe == "BENAR_SALAH_TABEL" else ""
+            has_bs_struct = bool(bs_html)
+            q_html = _render_pq_or_markdown(pertanyaan, tipe if (tipe != "BENAR_SALAH_TABEL" or has_bs_struct) else "PG_5")
+
+            if tipe == "ISIAN_SINGKAT":
+                petunjuk = str(s.get("petunjuk_format_isian") or "Tulis jawaban angka/kata singkat sesuai soal.").strip()
+                opsi_block = (
+                    '<div class="short-answer-box">'
+                    '<div class="short-answer-label">Jawaban Isian Singkat</div>'
+                    f'<input type="text" class="short-answer-input" placeholder="{html.escape(petunjuk)}" '
+                    f'aria-label="Jawaban isian singkat soal {html.escape(str(no))}" />'
+                    "</div>"
+                )
+            else:
+                opsi_block = "".join(_format_option_html(str(o)) for o in opsi)
+
+            xray_html = render_xray_box(s.get("bukti_teks"))
+            soal_cards.append(
+                '<div class="card">'
+                f"<h3>Soal {html.escape(str(no))}{tipe_badge}</h3>"
+                f"{passage_btn}"
+                f"{render_visual(s.get('visual'))}"
+                f"{q_html}"
+                f"{bs_html}"
+                f"{opsi_block}"
+                f'<button type="button" class="btn-toggle" data-reveal="{rev_id}" '
+                'data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">'
+                "Lihat Kunci &amp; Pembahasan</button>"
+                f'<div class="reveal-box" id="{rev_id}">'
+                f'<p><strong>Kunci Jawaban: {html.escape(kunci_display)}</strong></p>'
+                f"{xray_html}"
+                f"{render_block_md(bedah)}"
+                "</div></div>"
+            )
+        body.append(f"<h3>Uji Pemahaman ({len(soal_cards)} Soal)</h3>" + "".join(soal_cards))
+
+    return judul, "\n".join(body)
+
+
 def render_three_zone_page(data: dict, meta: dict | None = None) -> tuple[str, str]:
+    if _is_empty_module_data(data):
+        return render_empty_module_page(data, meta)
     kode = str(data.get("kode_subbab") or (meta or {}).get("kode") or "")
     judul = str(data.get("judul_subbab") or kode)
     pola = str(data.get("pola") or (meta or {}).get("pola") or "T1A").upper()
@@ -2778,15 +3144,28 @@ def render_markdown_page(md_text: str, source_rel: str) -> tuple[str, str]:
     return title, f'<article class="mod-header">{render_block_md(md_text)}</article>'
 
 
-def wrap_html(title: str, body_html: str, source_rel: str, is_index: bool = False) -> str:
+def wrap_html(
+    title: str,
+    body_html: str,
+    source_rel: str,
+    is_index: bool = False,
+    use_legacy_module: bool = False,
+) -> str:
     now_str = datetime.now(WIB).strftime("%Y-%m-%d %H:%M WIB")
     left = (
         '<span class="topbar-title">Materi UTBK</span>'
         if is_index
         else '<a href="index.html">&larr; Daftar</a>'
     )
-    container_cls = "container is-index" if is_index else "container is-module"
-    css_text = BASE_CSS if is_index else (BASE_CSS + MODULE_CSS)
+    if is_index:
+        container_cls = "container is-index"
+        css_text = BASE_CSS
+    elif use_legacy_module:
+        container_cls = "container"
+        css_text = BASE_CSS
+    else:
+        container_cls = "container is-module"
+        css_text = BASE_CSS + MODULE_CSS
     font_ctrl = (
         '<div class="font-ctrl" aria-label="Ukuran teks">'
         '<button type="button" id="font-dec" aria-label="Perkecil teks">A-</button>'
@@ -2829,21 +3208,29 @@ def build_file(path: Path, tracker_index: dict[str, dict]) -> tuple[str, Path, s
 
     raw = path.read_text(encoding="utf-8")
     subtes = "LAIN"
+    use_legacy_module = False
     if path.suffix.lower() == ".json":
         data = json.loads(raw)
         if isinstance(data, dict):
             kode_key = str(data.get("kode_subbab") or path.stem).lower()
             meta = tracker_index.get(kode_key)
-            title, body_html = render_three_zone_page(data, meta)
             sub_raw = str(data.get("kode_subbab") or path.stem).split("-")[0].upper()
             subtes = sub_raw if sub_raw else "LAIN"
+            use_legacy_module = subtes == "PU" or _is_empty_module_data(data)
+            if subtes == "PU":
+                title, body_html = render_three_zone_page_legacy(data, meta)
+            else:
+                title, body_html = render_three_zone_page(data, meta)
         else:
             title, body_html = source_rel, f'<div class="card"><pre>{html.escape(raw[:4000])}</pre></div>'
     else:
         title, body_html = render_markdown_page(raw, source_rel)
 
     out_path = PREVIEW_DIR / f"{path.stem}.html"
-    out_path.write_text(wrap_html(title, body_html, source_rel), encoding="utf-8")
+    out_path.write_text(
+        wrap_html(title, body_html, source_rel, use_legacy_module=use_legacy_module),
+        encoding="utf-8",
+    )
     return title, out_path, source_rel, subtes
 
 
@@ -2896,12 +3283,12 @@ def build_index(
     def _sort_key(item: tuple[str, Path, str, str]) -> tuple[int, int, str, str]:
         stem = item[1].stem.lower()
         meta = tracker_index.get(stem) or {}
-        status = str(meta.get("status") or "todo").lower()
         role = str(meta.get("peran_sampel") or "")
         klaster = str(meta.get("klaster_format") or "ZZZ")
-        ready_rank = 0 if status in READY_STATUSES else 1
         role_rank = 0 if role == "patokan_klaster" else (1 if role == "unik_manual" else 2)
-        return (ready_rank, role_rank, klaster, stem)
+        m_num = re.search(r"(\d+)$", klaster)
+        klaster_num = int(m_num.group(1)) if m_num else 999
+        return (role_rank, klaster_num, klaster, stem)
 
     visible_entries = sorted(visible_entries, key=_sort_key)
 
@@ -2927,7 +3314,7 @@ def build_index(
         f'<button type="button" class="filter-chip" data-focus="READY">Siap ({ready_count})</button>',
         f'<button type="button" class="filter-chip" data-focus="KLASTER">Klaster ({klaster_count})</button>',
         f'<button type="button" class="filter-chip" data-focus="UNIK">Unik ({unik_count})</button>',
-        f'<button type="button" class="filter-chip" data-focus="TODO">Draft ({todo_count})</button>',
+        f'<button type="button" class="filter-chip" data-focus="TODO">Kosong ({todo_count})</button>',
     ]
 
     subtes_order = sorted({e[3] for e in visible_entries})
@@ -2943,22 +3330,14 @@ def build_index(
         meta = tracker_index.get(kode) or {}
         status = str(meta.get("status") or "todo")
         role = str(meta.get("peran_sampel") or "")
+        klaster = str(meta.get("klaster_format") or "")
         is_ready = status.lower() in READY_STATUSES
 
-        # Baris atas: kode ringkas (monospace muted) + status tipis (maks. 2 elemen meta)
-        kode_label = kode.upper()
-        if is_ready:
-            status_html = (
-                '<span class="index-status ready">'
-                '<span class="index-status-dot" aria-hidden="true"></span>'
-                "Siap"
-                "</span>"
-            )
-        else:
-            status_html = ""
+        # Baris atas: kode pembagian sampel + kode modul + status
+        kode_label = f"{klaster} · {kode.upper()}" if klaster else kode.upper()
 
-        # Baris bawah opsional: teks polos jumlah variasi & soal
         meta_parts: list[str] = []
+        is_empty = True
         src_rel = str(meta.get("file") or source_rel)
         src_path = Path(src_rel)
         if not src_path.is_absolute():
@@ -2967,6 +3346,7 @@ def build_index(
             try:
                 mod_data = json.loads(src_path.read_text(encoding="utf-8"))
                 if isinstance(mod_data, dict):
+                    is_empty = _is_empty_module_data(mod_data)
                     z2 = mod_data.get("zona_2_variasi_inti")
                     z3 = mod_data.get("zona_3_uji_pemahaman")
                     n_var = len(z2) if isinstance(z2, list) else 0
@@ -2977,22 +3357,44 @@ def build_index(
                         meta_parts.append(f"{n_soal} soal")
             except (OSError, json.JSONDecodeError):
                 pass
+
+        if is_ready and not is_empty:
+            status_html = (
+                '<span class="index-status ready">'
+                '<span class="index-status-dot" aria-hidden="true"></span>'
+                "Siap"
+                "</span>"
+            )
+        elif is_empty:
+            status_html = '<span class="index-status">Kosong</span>'
+        else:
+            status_html = ""
+
         meta_html = (
             f'<div class="index-meta">{" &middot; ".join(html.escape(p) for p in meta_parts)}</div>'
             if meta_parts
             else ""
         )
 
-        todo_cls = "" if is_ready else " is-todo"
-        cards.append(
-            f'<a class="index-link{todo_cls}" data-subtes="{html.escape(sub)}" '
-            f'data-role="{html.escape(role)}" data-ready="{"1" if is_ready else "0"}" '
-            f'href="{html.escape(out_path.name)}">'
-            f'<div class="index-row-top"><span class="index-code">{html.escape(kode_label)}</span>{status_html}</div>'
-            f'<div class="index-title">{html.escape(title)}</div>'
-            f"{meta_html}"
-            "</a>"
-        )
+        if is_empty:
+            cards.append(
+                f'<div class="index-link is-todo is-empty" data-subtes="{html.escape(sub)}" '
+                f'data-role="{html.escape(role)}" data-ready="0" aria-disabled="true">'
+                f'<div class="index-row-top"><span class="index-code">{html.escape(kode_label)}</span>{status_html}</div>'
+                f'<div class="index-title">{html.escape(title)}</div>'
+                "</div>"
+            )
+        else:
+            todo_cls = "" if is_ready else " is-todo"
+            cards.append(
+                f'<a class="index-link{todo_cls}" data-subtes="{html.escape(sub)}" '
+                f'data-role="{html.escape(role)}" data-ready="{"1" if is_ready else "0"}" '
+                f'href="{html.escape(out_path.name)}">'
+                f'<div class="index-row-top"><span class="index-code">{html.escape(kode_label)}</span>{status_html}</div>'
+                f'<div class="index-title">{html.escape(title)}</div>'
+                f"{meta_html}"
+                "</a>"
+            )
 
     if include_full:
         header_title = "Materi UTBK"
