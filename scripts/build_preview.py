@@ -2003,6 +2003,7 @@ def _apply_inline_formatting(escaped: str) -> str:
 
     escaped = re.sub(r"\*\*((?:(?!\*\*)[^\n])+?)\*\*", bold_cb, escaped)
     escaped = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"<em>\1</em>", escaped)
+    escaped = re.sub(r"==([^\n=]+?)==", r'<mark class="v3-hl">\1</mark>', escaped)
     escaped = escaped.replace("\n", "<br />")
     return escaped
 
@@ -3717,6 +3718,8 @@ PREVIEW_V3_DAAE53D_CSS = """
     --next-btn-bg: #1E293B;
     --next-btn-fg: #FFFFFF;
     --card-foot-bg: rgba(248, 250, 252, 0.92);
+    --hl-bg: #FEF08A;
+    --hl-fg: #1E293B;
     --shadow-2xs: 0 1px 2px rgba(15, 23, 42, 0.04);
     --shadow-xs: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
   }
@@ -3809,6 +3812,8 @@ PREVIEW_V3_DAAE53D_CSS = """
     --next-btn-bg: #334155;
     --next-btn-fg: #FFFFFF;
     --card-foot-bg: #0B1222;
+    --hl-bg: rgba(250, 204, 21, 0.28);
+    --hl-fg: #FEF08A;
     --shadow-2xs: 0 1px 2px rgba(0, 0, 0, 0.22);
     --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.3);
   }
@@ -4343,6 +4348,88 @@ PREVIEW_V3_DAAE53D_CSS = """
     font-weight: 700;
     color: var(--wrong-label);
     margin-right: 4px;
+  }
+  .v3-table.cols-4 {
+    min-width: 780px;
+  }
+  .v3-syarat-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .v3-syarat-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: calc(13.5px * var(--font-scale));
+    line-height: 1.52;
+    color: var(--text-body);
+  }
+  .v3-syarat-check {
+    color: var(--ok-border);
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .v3-jebakan-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .v3-jebakan-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-bottom: 9px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .v3-jebakan-item:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  .v3-jebakan-poin {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: calc(13.5px * var(--font-scale));
+    font-weight: 600;
+    color: var(--text-strong);
+    line-height: 1.5;
+  }
+  .v3-jebakan-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--wrong-label);
+    background: var(--wrong-bg);
+    border: 1px solid var(--wrong-border);
+    border-radius: 5px;
+    padding: 0 5px;
+    line-height: 1.55;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .v3-jebakan-ex {
+    border-radius: 8px;
+    background: var(--wrong-bg);
+    border: 1px solid var(--wrong-border);
+    border-left: 3px solid var(--wrong-label);
+    padding: 6px 9px;
+    font-size: calc(12.8px * var(--font-scale));
+    color: var(--wrong-fg);
+    line-height: 1.55;
+  }
+  .v3-hl {
+    background: var(--hl-bg);
+    color: var(--hl-fg);
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-weight: 700;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
   }
   .v3-table-note {
     border-radius: 12px;
@@ -5183,19 +5270,27 @@ def _render_nested_md(text: str) -> str:
 def _render_v3_table(tabel: dict) -> str:
     judul = str(tabel.get("judul") or "Gambaran Garis Besar")
     raw_labels = tabel.get("label_kolom")
+    baris_list = [b for b in (tabel.get("baris") or []) if isinstance(b, dict)]
+    has_col4 = (
+        (isinstance(raw_labels, dict) and bool(raw_labels.get("kolom_4")))
+        or (isinstance(raw_labels, list) and len(raw_labels) >= 4)
+        or any(isinstance(b.get("syarat_jadi"), list) or isinstance(b.get("jebakan_list"), list) for b in baris_list)
+    )
+
     if isinstance(raw_labels, dict):
         c1 = str(raw_labels.get("kolom_1") or "Pola & Contoh")
         c2 = str(raw_labels.get("kolom_2") or "Cara Baca")
-        c3 = str(raw_labels.get("kolom_3") or "Dilanggar Jika")
+        c3 = str(raw_labels.get("kolom_3") or ("Syarat Jadi" if has_col4 else "Dilanggar Jika"))
+        c4 = str(raw_labels.get("kolom_4") or "Jebakan")
+    elif isinstance(raw_labels, list) and len(raw_labels) >= 4:
+        c1, c2, c3, c4 = str(raw_labels[0]), str(raw_labels[1]), str(raw_labels[2]), str(raw_labels[3])
     elif isinstance(raw_labels, list) and len(raw_labels) >= 3:
-        c1, c2, c3 = str(raw_labels[0]), str(raw_labels[1]), str(raw_labels[2])
+        c1, c2, c3, c4 = str(raw_labels[0]), str(raw_labels[1]), str(raw_labels[2]), "Jebakan"
     else:
-        c1, c2, c3 = "Pola & Contoh", "Cara Baca", "Dilanggar Jika"
+        c1, c2, c3, c4 = "Pola & Contoh", "Cara Baca", ("Syarat Jadi" if has_col4 else "Dilanggar Jika"), "Jebakan"
 
     rows_html: list[str] = []
-    for b in tabel.get("baris") or []:
-        if not isinstance(b, dict):
-            continue
+    for b in baris_list:
         nama_pola = str(b.get("nama_pola") or "").strip()
         simbol = str(b.get("simbol") or "").strip()
         contoh = str(b.get("contoh") or "").strip()
@@ -5212,31 +5307,94 @@ def _render_v3_table(tabel: dict) -> str:
             "</div>"
         )
         col2 = f'<div class="v3-inline">{render_inline_md(cara_baca)}</div>'
-        wrong_box = (
-            f'<div class="v3-wrong-box v3-inline"><span class="v3-wrong-label">Salah:</span>'
-            f"{render_inline_md(contoh_salah)}</div>"
-            if contoh_salah
-            else ""
-        )
-        col3 = (
-            '<div class="v3-cell-stack">'
-            f'<div class="v3-err-rule v3-inline">{render_inline_md(aturan_salah)}</div>'
-            f"{wrong_box}"
-            "</div>"
-        )
-        rows_html.append(f"<tr><td>{col1}</td><td>{col2}</td><td>{col3}</td></tr>")
+
+        if has_col4:
+            syarat_items = b.get("syarat_jadi")
+            if isinstance(syarat_items, list) and syarat_items:
+                li_syarat = "".join(
+                    f'<li><span class="v3-syarat-check" aria-hidden="true">&#10003;</span>'
+                    f'<span class="v3-inline">{render_inline_md(str(it))}</span></li>'
+                    for it in syarat_items
+                    if str(it).strip()
+                )
+                col3 = f'<ul class="v3-syarat-list">{li_syarat}</ul>'
+            else:
+                col3 = f'<div class="v3-inline">{render_inline_md(str(syarat_items or ""))}</div>'
+
+            jebakan_items = b.get("jebakan_list")
+            if isinstance(jebakan_items, list) and jebakan_items:
+                j_parts: list[str] = []
+                for j_idx, j_item in enumerate(jebakan_items, start=1):
+                    if isinstance(j_item, dict):
+                        j_poin = str(j_item.get("poin") or "").strip()
+                        j_ex = str(j_item.get("contoh") or "").strip()
+                    else:
+                        j_poin = str(j_item).strip()
+                        j_ex = ""
+                    ex_block = (
+                        f'<div class="v3-jebakan-ex v3-inline"><span class="v3-wrong-label">Contoh:</span>'
+                        f"{render_inline_md(j_ex)}</div>"
+                        if j_ex
+                        else ""
+                    )
+                    j_parts.append(
+                        '<div class="v3-jebakan-item">'
+                        f'<div class="v3-jebakan-poin"><span class="v3-jebakan-num">{j_idx}</span>'
+                        f'<span class="v3-inline">{render_inline_md(j_poin)}</span></div>'
+                        f"{ex_block}"
+                        "</div>"
+                    )
+                col4 = f'<div class="v3-jebakan-list">{"".join(j_parts)}</div>'
+            else:
+                wrong_box = (
+                    f'<div class="v3-wrong-box v3-inline"><span class="v3-wrong-label">Contoh:</span>'
+                    f"{render_inline_md(contoh_salah)}</div>"
+                    if contoh_salah
+                    else ""
+                )
+                col4 = (
+                    '<div class="v3-cell-stack">'
+                    f'<div class="v3-err-rule v3-inline">{render_inline_md(aturan_salah)}</div>'
+                    f"{wrong_box}"
+                    "</div>"
+                )
+            rows_html.append(f"<tr><td>{col1}</td><td>{col2}</td><td>{col3}</td><td>{col4}</td></tr>")
+        else:
+            wrong_box = (
+                f'<div class="v3-wrong-box v3-inline"><span class="v3-wrong-label">Salah:</span>'
+                f"{render_inline_md(contoh_salah)}</div>"
+                if contoh_salah
+                else ""
+            )
+            col3 = (
+                '<div class="v3-cell-stack">'
+                f'<div class="v3-err-rule v3-inline">{render_inline_md(aturan_salah)}</div>'
+                f"{wrong_box}"
+                "</div>"
+            )
+            rows_html.append(f"<tr><td>{col1}</td><td>{col2}</td><td>{col3}</td></tr>")
 
     parts = [f'<div class="v3-card-head"><span aria-hidden="true">&#128216;</span><h2>{html.escape(judul)}</h2></div>']
     if tabel.get("catatan_atas_markdown"):
         parts.append(f'<div class="v3-md">{render_block_md(str(tabel["catatan_atas_markdown"]))}</div>')
     if rows_html:
-        parts.append(
-            '<div class="v3-table-wrap"><table class="v3-table">'
-            f'<thead><tr><th style="width:38%">{html.escape(c1)}</th>'
-            f'<th style="width:24%">{html.escape(c2)}</th>'
-            f'<th style="width:38%">{html.escape(c3)}</th></tr></thead>'
-            f'<tbody>{"".join(rows_html)}</tbody></table></div>'
-        )
+        if has_col4:
+            parts.append(
+                '<div class="v3-table-wrap"><table class="v3-table cols-4">'
+                f'<thead><tr><th style="width:21%">{html.escape(c1)}</th>'
+                f'<th style="width:17%">{html.escape(c2)}</th>'
+                f'<th style="width:27%">{html.escape(c3)}</th>'
+                f'<th style="width:35%">{html.escape(c4)}</th></tr></thead>'
+                f'<tbody>{"".join(rows_html)}</tbody></table></div>'
+            )
+        else:
+            parts.append(
+                '<div class="v3-table-wrap"><table class="v3-table">'
+                f'<thead><tr><th style="width:38%">{html.escape(c1)}</th>'
+                f'<th style="width:24%">{html.escape(c2)}</th>'
+                f'<th style="width:38%">{html.escape(c3)}</th></tr></thead>'
+                f'<tbody>{"".join(rows_html)}</tbody></table></div>'
+            )
     if tabel.get("catatan_bawah_markdown"):
         parts.append(f'<div class="v3-table-note v3-md">{render_block_md(str(tabel["catatan_bawah_markdown"]))}</div>')
     return f'<div class="v3-blue-card">{"".join(parts)}</div>'

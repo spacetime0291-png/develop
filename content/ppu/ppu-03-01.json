@@ -23,56 +23,172 @@
       "label_kolom": {
         "kolom_1": "Fungsi & Contoh",
         "kolom_2": "Cara Uji",
-        "kolom_3": "Salah Jika"
+        "kolom_3": "Syarat Jadi",
+        "kolom_4": "Jebakan"
       },
       "baris": [
         {
+          "aturan_salah": "Diawali kata depan (di, dalam, bagi) atau mengira pelaku setelah 'oleh' sebagai Subjek.",
+          "cara_baca": "Tanyakan 'siapa' atau 'apa' di depan Predikat; jawabannya adalah Subjek.",
+          "contoh": "\"[Kurir itu] mengirim paket siang tadi.\"",
+          "contoh_salah": "Di rapat itu membahas anggaran. (tanpa Subjek)",
+          "jebakan_list": [
+            {
+              "contoh": "\"==Di rapat itu== membahas anggaran tahunan.\" (kalimat kehilangan Subjek)",
+              "poin": "Frasa awal diawali kata depan (di, dalam, bagi, untuk) turun status jadi Keterangan, bukan Subjek."
+            },
+            {
+              "contoh": "\"==Siswa yang selalu datang paling pagi ke sekolah==.\" (hanya Subjek panjang, belum ada Predikat)",
+              "poin": "Subjek dipanjangkan dengan 'yang ...' lalu habis tanpa Predikat utama."
+            },
+            {
+              "contoh": "\"Paket itu diantar ==oleh kurir==.\" (Subjeknya 'Paket itu', bukan 'oleh kurir')",
+              "poin": "Mengira pelaku setelah kata 'oleh' pada kalimat pasif adalah Subjek."
+            }
+          ],
           "nama_pola": "Subjek",
           "simbol": "S",
-          "contoh": "\"[Kurir itu] mengirim paket siang tadi.\"",
-          "cara_baca": "Menjawab siapa atau apa yang dibahas dan tidak diawali kata depan.",
-          "aturan_salah": "Memasang kata depan (di, dalam, bagi) tepat di depan subjek.",
-          "contoh_salah": "Di rapat itu membahas anggaran. (tanpa subjek)"
+          "syarat_jadi": [
+            "Berupa kata benda, frasa benda, atau klausa pengganti (mis. 'bahwa ...' atau 'yang ...').",
+            "Tidak diawali kata depan (di, ke, dari, pada, dalam, bagi, untuk, kepada).",
+            "Wajib berpasangan langsung dengan Predikat utama kalimat."
+          ]
         },
         {
+          "aturan_salah": "Mengira kata kerja setelah 'yang' atau di dalam sisipan dua koma sebagai Predikat utama.",
+          "cara_baca": "Uji ingkar: bisa didahului kata 'tidak' (kerja/sifat) atau 'bukan' (benda).",
+          "contoh": "\"Gedung tua itu [roboh] kemarin.\"",
+          "contoh_salah": "Siswa yang rajin membaca buku. (belum berpredikat)",
+          "jebakan_list": [
+            {
+              "contoh": "\"Rumah ==yang dibangun tahun lalu== roboh tadi malam.\" (Predikat utamanya 'roboh', bukan 'dibangun')",
+              "poin": "Kata kerja di dalam klausa 'yang ...' bukan Predikat utama, melainkan perluasan Subjek/Objek."
+            },
+            {
+              "contoh": "\"Direktur itu, ==yang baru dilantik bulan lalu==, meresmikan cabang baru.\" (Predikat utamanya 'meresmikan')",
+              "poin": "Kata kerja di dalam sisipan di antara dua koma hanyalah keterangan tambahan."
+            },
+            {
+              "contoh": "\"Ayahnya ==arsitek== dan kakaknya ==sangat teliti==.\" (keduanya sah jadi Predikat)",
+              "poin": "Mengira Predikat harus selalu kata kerja, padahal kata benda/sifat/bilangan juga sah."
+            }
+          ],
           "nama_pola": "Predikat",
           "simbol": "P",
-          "contoh": "\"Gedung tua itu [roboh] kemarin.\"",
-          "cara_baca": "Inti pernyataan; bisa diingkari dengan kata tidak atau bukan.",
-          "aturan_salah": "Mengira kata kerja setelah kata 'yang' sebagai predikat utama.",
-          "contoh_salah": "Siswa yang rajin membaca buku. (belum berpredikat)"
+          "syarat_jadi": [
+            "Menjelaskan tindakan, keadaan, jumlah, atau identitas Subjek.",
+            "Berdiri di klausa utama (di luar anak kalimat 'yang', 'bahwa', atau sisipan dua koma).",
+            "Tidak didahului kata penghubung penjelas seperti 'yang' atau 'untuk'."
+          ]
         },
         {
+          "aturan_salah": "Menyelipkan kata depan di antara P dan O, atau mengira unsur setelah ber-/menjadi adalah Objek.",
+          "cara_baca": "Tarik unsur di belakang Predikat ke depan kalimat jadi Subjek pasif; jika baku, pasti Objek.",
+          "contoh": "\"Arsitek merancang [jembatan baru].\"",
+          "contoh_salah": "Panitia membicarakan tentang jadwal lomba.",
+          "jebakan_list": [
+            {
+              "contoh": "\"Panitia membicarakan ==tentang jadwal lomba==.\" (seharusnya tanpa 'tentang')",
+              "poin": "Menyelipkan kata depan (tentang, akan, mengenai, terhadap) di antara Predikat dan Objek."
+            },
+            {
+              "contoh": "\"Petani itu berjualan ==sayur organik==.\" (gagal dipasifkan → Pelengkap, bukan Objek)",
+              "poin": "Unsur di belakang Predikat ber-/ter-/menjadi/merupakan mirip Objek, tetapi gagal dipasifkan."
+            },
+            {
+              "contoh": "\"Peneliti memastikan ==bahwa air itu aman==.\" (bisa diganti 'hal itu' & dipasifkan → Objek)",
+              "poin": "Klausa 'bahwa ...' sering dikira Keterangan, padahal mengisi slot Objek utuh."
+            }
+          ],
           "nama_pola": "Objek",
           "simbol": "O",
-          "contoh": "\"Arsitek merancang [jembatan baru].\"",
-          "cara_baca": "Tepat setelah predikat meN- dan bisa ditarik menjadi subjek pasif.",
-          "aturan_salah": "Menyelipkan kata depan (tentang, akan) di antara predikat dan objek.",
-          "contoh_salah": "Panitia membicarakan tentang jadwal lomba."
+          "syarat_jadi": [
+            "Berada langsung tepat di belakang Predikat aktif yang bisa dipasifkan (umumnya berawalan meN-).",
+            "Tidak dipisahkan oleh kata depan apa pun dari Predikatnya.",
+            "Bisa diubah menjadi Subjek saat kalimat dipasifkan (meN- → di-).",
+            "Bisa berupa frasa benda maupun anak kalimat pengganti ('bahwa ...') yang dapat diganti 'hal itu'."
+          ]
         },
         {
+          "aturan_salah": "Menganggap semua kata benda setelah Predikat pasti Objek tanpa melakukan uji pasif.",
+          "cara_baca": "Uji pasif & geser: gagal jadi Subjek pasif dan tidak bebas dipindah ke depan kalimat.",
+          "contoh": "\"Kakak menjadi [dokter bedah].\"",
+          "contoh_salah": "Mengira 'dokter bedah' pada 'Kakak menjadi dokter bedah' adalah Objek.",
+          "jebakan_list": [
+            {
+              "contoh": "\"Negara ini merupakan ==penghasil nikel terbesar==.\" (tidak bisa dipasifkan → Pelengkap)",
+              "poin": "Mengira setiap kata benda tepat di belakang Predikat otomatis Objek."
+            },
+            {
+              "contoh": "\"Bentuk awan itu menyerupai ==sayap burung==.\" (tidak ada pasif 'diserupai' → Pelengkap)",
+              "poin": "Predikat berawalan meN- tertentu (merupakan, menyerupai) tetap diikuti Pelengkap, bukan Objek."
+            },
+            {
+              "contoh": "\"Ibu membelikan adik ==sepatu baru==.\" ('adik' = O, 'sepatu baru' = Pelengkap)",
+              "poin": "Pada pola S-P-O-Pel, unsur kedua setelah Objek adalah Pelengkap, bukan Objek kedua."
+            }
+          ],
           "nama_pola": "Pelengkap",
           "simbol": "Pel",
-          "contoh": "\"Kakak menjadi [dokter bedah].\"",
-          "cara_baca": "Tepat setelah predikat ber-/ter-/menjadi/merupakan, tetapi gagal dipasifkan.",
-          "aturan_salah": "Menganggap setiap kata benda di belakang predikat pasti Objek.",
-          "contoh_salah": "Mengira 'dokter bedah' bisa diubah menjadi subjek pasif."
+          "syarat_jadi": [
+            "Melengkapi makna Predikat (terutama ber-, ter-, ke-an, menjadi, merupakan, menyerupai, atau setelah Objek).",
+            "Gagal diubah menjadi Subjek kalimat pasif.",
+            "Posisinya terikat di belakang Predikat/Objek (tidak bebas dipindah ke awal kalimat)."
+          ]
         },
         {
+          "aturan_salah": "Memaksa frasa berawal kata depan (di, pada, dalam, karena) menjadi Subjek atau Objek.",
+          "cara_baca": "Uji geser: posisinya luwes dipindah (awal, tengah, akhir) tanpa merusak inti kalimat.",
+          "contoh": "\"[Sejak pagi], bengkel itu sudah ramai.\"",
+          "contoh_salah": "Mengira 'di halaman' dalam 'Adik bermain di halaman' adalah Objek.",
+          "jebakan_list": [
+            {
+              "contoh": "\"Adik bermain ==di halaman belakang==.\" (diawali 'di' → Keterangan tempat, bukan Objek)",
+              "poin": "Frasa berawal kata depan (di, ke, pada, dengan) di belakang Predikat sering disangka Objek."
+            },
+            {
+              "contoh": "\"==Dalam laporan itu==, auditor menemukan selisih kas.\" ('Dalam laporan itu' = K, Subjeknya 'auditor')",
+              "poin": "Frasa pembuka berawal kata depan di awal kalimat sering disangka Subjek."
+            },
+            {
+              "contoh": "\"Laga ditunda ==karena hujan deras mengguyur stadion==.\" (seluruh klausa 'karena...' = Keterangan sebab)",
+              "poin": "Anak kalimat berawal 'karena / ketika / meskipun' adalah Keterangan, beda dengan 'bahwa' yang bisa jadi Objek."
+            }
+          ],
           "nama_pola": "Keterangan",
           "simbol": "K",
-          "contoh": "\"[Sejak pagi], bengkel itu sudah ramai.\"",
-          "cara_baca": "Tambahan waktu, tempat, cara, atau sebab; posisinya bebas dipindah.",
-          "aturan_salah": "Memaksa frasa berawal kata depan (di, pada, karena) menjadi Objek.",
-          "contoh_salah": "Mengira 'di halaman' dalam 'Adik bermain di halaman' adalah Objek."
+          "syarat_jadi": [
+            "Memberi info tambahan berupa waktu, tempat, cara, alat, tujuan, sebab, atau syarat.",
+            "Umumnya diawali kata depan (di, ke, dari, pada, dengan, sejak, bagi) atau kata hubung keterangan (karena, ketika, agar).",
+            "Bersifat tidak wajib secara struktur inti dan mudah dipindahkan posisinya."
+          ]
         },
         {
+          "aturan_salah": "Memaksa unsur paling kiri selalu Subjek atau melabeli Subjek di belakang 'terdapat/di-' sebagai Objek.",
+          "cara_baca": "Temukan Predikat dulu di depan, lalu tanya 'apa/siapa yang [Predikat]?' untuk menemukan Subjek di belakang.",
+          "contoh": "\"[Terdapat] [tiga celah] di dinding beton.\"",
+          "contoh_salah": "Melabeli 'Terdapat' sebagai Subjek dan 'tiga celah' sebagai Objek.",
+          "jebakan_list": [
+            {
+              "contoh": "\"==Terdapat== tiga celah di dinding.\" ('Terdapat' = Predikat, 'tiga celah' = Subjek)",
+              "poin": "Memaksa unsur paling kiri di kalimat selalu dilabeli Subjek."
+            },
+            {
+              "contoh": "\"Di museum itu tersimpan ==keramik kuno==.\" ('keramik kuno' = Subjek, bukan Objek)",
+              "poin": "Melabeli kata benda di belakang Predikat pasif atau 'terdapat/ada' sebagai Objek."
+            },
+            {
+              "contoh": "\"Di lereng gunung ==ditemukan mata air baru==.\" (sah punya Subjek: 'mata air baru')",
+              "poin": "Mengira kalimat inversi berawal Keterangan tidak memiliki Subjek."
+            }
+          ],
           "nama_pola": "Inversi",
           "simbol": "P-S",
-          "contoh": "\"[Terdapat] [tiga celah] di dinding beton.\"",
-          "cara_baca": "Predikat muncul di depan Subjek; sering diawali ada, terdapat, atau di-.",
-          "aturan_salah": "Memaksa unsur paling kiri di kalimat selalu dilabeli Subjek.",
-          "contoh_salah": "Melabeli 'Terdapat' sebagai Subjek dan 'tiga celah' sebagai Objek."
+          "syarat_jadi": [
+            "Predikat (P) sengaja ditaruh mendahului Subjek (S) untuk menonjolkan peristiwa atau keberadaannya.",
+            "Sering memakai Predikat keberadaan (ada, terdapat, terjadi, muncul) atau Predikat pasif (di-, ter-).",
+            "Bisa diawali Keterangan tempat/waktu di paling depan (pola K-P-S)."
+          ]
         }
       ],
       "catatan_bawah_markdown": null
