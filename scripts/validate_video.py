@@ -72,6 +72,13 @@ BANNED_CTA_PHRASES = (
     "tulis di kolom komentar",
 )
 
+BANNED_FILLER_PROPS = (
+    "amati bentuk",
+    "baca visual dulu",
+    "selalu jaga konsistensi",
+    "cocokkan titik potong",
+)
+
 MATH_DISPLAY_RE = re.compile(r"\$\$(.+?)\$\$", re.DOTALL)
 MATH_INLINE_RE = re.compile(r"(?<!\\)(?<!\$)\$(?!\$)(.+?)(?<!\\)(?<!\$)\$(?!\$)", re.DOTALL)
 BROKEN_NEWLINE_LATEX_RE = re.compile(r"\n(?:eq|eg|ot|abla|u)\b")
@@ -248,6 +255,9 @@ def validate_script_file(
     has_opener = False
     has_quiz = False
     seen_seg_ids: set[str] = set()
+    prev_comp = ""
+    same_comp_streak = 0
+    three_stage_count = 0
 
     for idx, seg in enumerate(segments, start=1):
         if not isinstance(seg, dict):
@@ -261,6 +271,15 @@ def validate_script_file(
         comp = str(seg.get("component") or "").strip()
         if comp not in VALID_COMPONENTS:
             errors.append(f"[{seg_id}] component tidak valid: '{comp}'.")
+        if comp == prev_comp and comp:
+            same_comp_streak += 1
+            if same_comp_streak > 3:
+                warnings.append(f"[{seg_id}] Monoton visual: '{comp}' muncul {same_comp_streak}x berturut-turut (maks 3x).")
+        else:
+            prev_comp = comp
+            same_comp_streak = 1
+        if comp == "ThreeStageModel":
+            three_stage_count += 1
 
         sfx = seg.get("sfx")
         if isinstance(sfx, str) and sfx.strip():
@@ -286,6 +305,10 @@ def validate_script_file(
                 errors.append(f"[{seg_id}] CTA lisan / ejaan terlarang di TTS: '{ph}'.")
         if "$" in tts or "\\frac" in tts:
             warnings.append(f"[{seg_id}] Simbol LaTeX/dolar ditemukan di narration_tts (sebaiknya ucapan natural).")
+        for sent in re.split(r"[.!?]+", tts):
+            sw = count_words(sent)
+            if sw > 26:
+                warnings.append(f"[{seg_id}] Kalimat TTS terlalu panjang ({sw} kata > 26; target lisan 12-16 kata).")
 
         anchors = seg.get("reveal_anchors")
         if not isinstance(anchors, list) or len(anchors) == 0:
@@ -302,6 +325,11 @@ def validate_script_file(
             props = {}
         else:
             _check_latex_and_svg(props, f"{seg_id}.props", errors)
+            for p_loc, p_val in iter_strings(props, f"{seg_id}.props"):
+                low_p = p_val.lower()
+                for fl in BANNED_FILLER_PROPS:
+                    if fl in low_p:
+                        warnings.append(f"[{p_loc}] Teks filler generik terlarang: '{fl}'.")
 
         if comp == "DirectOpener" or role == "opener":
             has_opener = True
@@ -310,11 +338,21 @@ def validate_script_file(
 
         if comp == "QuickCheckBar" or role == "quiz":
             has_quiz = True
+            q_kind = str(props.get("kind") or "").strip().lower()
             cd = props.get("countdown_sec")
+            if q_kind not in {"verbal", "calc"}:
+                errors.append(f"[{seg_id}] QuickCheckBar.kind wajib 'verbal' atau 'calc' (ditemukan: '{q_kind}').")
             if cd not in (5, 5.0, 7, 7.0):
-                errors.append(f"[{seg_id}] QuickCheckBar.countdown_sec wajib 5.0 (verbal) atau 7.0 (hitung), ditemukan: {cd}.")
+                errors.append(f"[{seg_id}] QuickCheckBar.countdown_sec wajib 5.0 (verbal) atau 7.0 (calc), ditemukan: {cd}.")
+            elif (q_kind == "verbal" and cd not in (5, 5.0)) or (q_kind == "calc" and cd not in (7, 7.0)):
+                errors.append(f"[{seg_id}] Ketidakcocokan kind='{q_kind}' dengan countdown_sec={cd}.")
+            if "[pause_5s]" not in low_tts and "[pause_7s]" not in low_tts:
+                warnings.append(f"[{seg_id}] QuickCheckBar TTS wajib memuat penanda potong [PAUSE_5S] atau [PAUSE_7S] sebelum kunci jawaban.")
             if "pause" not in low_tts and "jeda" not in low_tts:
                 warnings.append(f"[{seg_id}] QuickCheckBar TTS disarankan menyebut aba-aba pause/jeda.")
+
+    if sf == "V3" and three_stage_count > 2:
+        warnings.append(f"Redundansi V3: ThreeStageModel dipakai {three_stage_count}x (maks 2x di anchor/recap, dilarang per sub-pola).")
 
     if not has_opener:
         errors.append("Belum ada segmen DirectOpener.")

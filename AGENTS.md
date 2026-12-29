@@ -2,7 +2,7 @@
 
 Acuan utama tunggal materi: [docs/KONTEKS_FINAL.md](docs/KONTEKS_FINAL.md) + [docs/PROMPT_POLA.md](docs/PROMPT_POLA.md) + peta fokus aktif [docs/PETA_SAMPEL_IDENTIK.md](docs/PETA_SAMPEL_IDENTIK.md) (**28 sampel dasar teks**).
 Acuan desain UI anti-slop (preview & web): [DESIGN.md](DESIGN.md) — wajib diikuti sebelum mengubah layout, CSS, atau copy antarmuka. Skill `agy`: `impeccable` di `.agent/skills/impeccable`, `frontend-design` di `.agents/skills/frontend-design` (jangan aktifkan bersamaan dalam 1 perintah).
-Acuan utama tunggal video: [docs/KONTEKS_VIDEO_FINAL.md](docs/KONTEKS_VIDEO_FINAL.md) + [video/PROMPT_VIDEO.md](video/PROMPT_VIDEO.md) + peta fokus aktif [video/PETA_SAMPEL_VIDEO_IDENTIK.md](video/PETA_SAMPEL_VIDEO_IDENTIK.md) (**26 sampel dasar video**).
+Acuan utama tunggal video: [docs/KONTEKS_VIDEO_FINAL.md](docs/KONTEKS_VIDEO_FINAL.md) + [video/PROMPT_VIDEO.md](video/PROMPT_VIDEO.md) + peta fokus aktif [video/PETA_SAMPEL_VIDEO_IDENTIK.md](video/PETA_SAMPEL_VIDEO_IDENTIK.md) (**28 sampel dasar video — reset bersih 0/28**).
 Wajib dibaca sebelum menyusun atau merevisi materi/naskah video. **Selama fase review pola dasar aktif, DILARANG menggarap modul/episode `kloning_patokan` sebelum fase produksi massal dibuka.**
 
 ## Aturan Wajib
@@ -19,7 +19,7 @@ Wajib dibaca sebelum menyusun atau merevisi materi/naskah video. **Selama fase r
    - Pertahankan `<svg>...</svg>` utuh dengan atribut `viewBox`. Jangan pernah meninggalkan placeholder SVG terpotong.
 
 3. **Validasi, Preview 360px (Mode Pola Dasar), & Tracker Wajib**
-   - **FASE AKTIF — FOKUS 28 SAMPEL TEKS & 26 SAMPEL VIDEO:** Seluruh pengerjaan materi teks saat ini **HANYA** untuk 28 modul `sampel_prioritas: true` (`18 patokan_klaster` `K01`–`K18` + `10 unik_manual` `U01`–`U10`). Seluruh pengerjaan video **HANYA** untuk 26 episode `sampel_video_prioritas: true` (`19 patokan_klaster` `VK01`–`VK19` + `7 unik_manual` `VU01`–`VU07`). **Dilarang** menggarap 71 modul teks / 115 episode video `kloning_patokan` sebelum fase review pola dasar selesai.
+   - **FASE AKTIF — FOKUS 28 SAMPEL TEKS & 28 SAMPEL VIDEO:** Seluruh pengerjaan materi teks saat ini **HANYA** untuk 28 modul `sampel_prioritas: true` (`18 patokan_klaster` `K01`–`K18` + `10 unik_manual` `U01`–`U10`). Seluruh pengerjaan video **HANYA** untuk 28 episode `sampel_video_prioritas: true` (`21 patokan_klaster` `VK01`–`VK21` + `7 unik_manual` `VU01`–`VU07`, mulai bersih dari `0/28`). **Dilarang** menggarap 71 modul teks / 118 episode video `kloning_patokan` sebelum fase review pola dasar selesai.
    - Selalu `git pull --rebase` sebelum mengedit.
    - Validasi setiap perubahan:
      ```bash
