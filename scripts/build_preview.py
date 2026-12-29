@@ -5277,7 +5277,7 @@ def render_preview_v3_page(data: dict, meta: dict | None = None) -> tuple[str, s
         z1_parts.append(
             '<div class="v3-card v3-card-stack">'
             '<div class="v3-hook-head">'
-            '<span class="v3-eyebrow"><span class="v3-dot v3-dot-pulse"></span>Pemantik Logika</span>'
+            f'<span class="v3-eyebrow"><span class="v3-dot v3-dot-pulse"></span>{"Pemantik Logika" if subtes.upper() == "PU" else "Pemantik Cepat"}</span>'
             '<span class="v3-eyebrow-muted">Tebak Dulu</span></div>'
             f'<div class="v3-stim-box v3-md">{render_block_md(str(hook["pertanyaan_pemantik"]))}</div>'
             f'<div class="v3-hook-grid">{opsi_btns}</div>'
@@ -5296,7 +5296,15 @@ def render_preview_v3_page(data: dict, meta: dict | None = None) -> tuple[str, s
             '<span class="v3-divider-pill">&#128216; Gambaran Garis Besar</span></div>'
         )
         if isinstance(tabel, dict) and tabel.get("baris"):
-            z1_parts.append(_render_v3_table(tabel))
+            tabel_eff = dict(tabel)
+            if (
+                not tabel_eff.get("catatan_atas_markdown")
+                and konsep_raw
+                and not konsep_raw.lstrip().startswith("#")
+                and "|" not in konsep_raw
+            ):
+                tabel_eff["catatan_atas_markdown"] = konsep_raw
+            z1_parts.append(_render_v3_table(tabel_eff))
         else:
             z1_parts.append(
                 '<div class="v3-blue-card">'
@@ -5394,6 +5402,8 @@ def render_preview_v3_page(data: dict, meta: dict | None = None) -> tuple[str, s
             vis_v = render_visual(v.get("visual"))
             tc_block = ""
             if opsi_tc:
+                tc_q = str(tebak.get("pertanyaan") or "").strip()
+                tc_q_html = f'<div class="v3-md" style="font-weight:600">{render_block_md(tc_q)}</div>' if tc_q else ""
                 tc_btns = "".join(
                     f'<button type="button" class="v3-opt-btn v3-inline" data-tc-opt="{oi}">{render_inline_md(str(op))}</button>'
                     for oi, op in enumerate(opsi_tc)
@@ -5403,6 +5413,7 @@ def render_preview_v3_page(data: dict, meta: dict | None = None) -> tuple[str, s
                     '<div class="v3-tc-head">'
                     f'<span class="v3-eyebrow"><span class="v3-dot {"v3-dot-rose" if is_tricky else "v3-dot-sky"}"></span>Tebak Cepat</span>'
                     '<span class="v3-status-pill"></span></div>'
+                    f'{tc_q_html}'
                     f'<div class="v3-tc-list">{tc_btns}</div>'
                     f'<button type="button" class="v3-reveal-link" data-reveal-var="{i}">{eye_svg}<span>Lihat pembahasan langsung</span></button>'
                     '</div>'
@@ -5602,7 +5613,7 @@ def build_file(path: Path, tracker_index: dict[str, dict]) -> tuple[str, Path, s
             meta = tracker_index.get(kode_key)
             sub_raw = str(data.get("kode_subbab") or path.stem).split("-")[0].upper()
             subtes = sub_raw if sub_raw else "LAIN"
-            if subtes == "PU" and not _is_empty_module_data(data):
+            if (subtes == "PU" or kode_key == "ppu-03-01") and not _is_empty_module_data(data):
                 title, body_html, total_tabs, total_soal = render_preview_v3_page(data, meta)
                 out_path.write_text(
                     wrap_preview_v3_html(title, body_html, source_rel, kode_key, total_tabs, total_soal),
