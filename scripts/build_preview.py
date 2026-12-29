@@ -2722,23 +2722,15 @@ def render_three_zone_page_legacy(data: dict, meta: dict | None = None) -> tuple
             tc_group_id = f"tc-{pid}"
 
             tc_html = ""
+            tc_reveal_opsi = ""
             if opsi_tebak:
-                opt_btns = [
-                    _format_option_html(
-                        str(op),
-                        "tc-opt",
-                        as_button=True,
-                        attrs=f'data-group="{tc_group_id}" data-oi="{oi}"',
-                    )
+                opt_static = [_format_option_html(str(op)) for op in opsi_tebak]
+                opt_reveal = [
+                    _format_option_html(str(op), "benar" if oi == ans_idx else "")
                     for oi, op in enumerate(opsi_tebak)
                 ]
-                q_html = f'<div class="tc-question">{render_inline_md(tc_q)}</div>' if tc_q else ""
-                ans_attr = str(ans_idx) if isinstance(ans_idx, int) else "-1"
-                tc_html = (
-                    f'<div class="tc-box" id="{tc_group_id}" data-ans="{ans_attr}">'
-                    '<span class="tc-tag">Tebak Cepat</span>'
-                    f"{q_html}{''.join(opt_btns)}</div>"
-                )
+                tc_html = "".join(opt_static)
+                tc_reveal_opsi = "".join(opt_reveal)
 
             bedah = str(v.get("bedah_pola_markdown") or "")
             kunci = str(v.get("kunci_pembeda") or "")
@@ -2763,18 +2755,17 @@ def render_three_zone_page_legacy(data: dict, meta: dict | None = None) -> tuple
             if pola == "T3":
                 bedah_rendered = f'<div class="step-block">{bedah_rendered}</div>'
 
-            tc_attr = f'data-tc="{tc_group_id}"' if tc_html else ""
             panels_html.append(
                 f'<div class="var-panel{active_cls}" id="{pid}">'
                 f"<h3>V{html.escape(str(no))}. {html.escape(nama)}</h3>"
                 f"{passage_btn}"
                 f"{content_block}"
                 f"{tc_html}"
-                f'<button type="button" class="btn-toggle" data-reveal="{reveal_id}" {tc_attr} '
+                f'<button type="button" class="btn-toggle" data-reveal="{reveal_id}" '
                 'data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">'
                 "Lihat Jawaban &amp; Bedah Pola</button>"
                 f'<div class="reveal-box" id="{reveal_id}">'
-                f"{tc_explain_html}{xray_html}{diff_html}{trace_html}{bedah_rendered}"
+                f"{tc_reveal_opsi}{tc_explain_html}{xray_html}{diff_html}{trace_html}{bedah_rendered}"
                 + (f'<div class="card-soft">{render_block_md(kunci)}</div>' if kunci else "")
                 + "</div></div>"
             )
@@ -2787,7 +2778,7 @@ def render_three_zone_page_legacy(data: dict, meta: dict | None = None) -> tuple
         body.append(
             '<div class="card"><h2>Variasi Soal</h2>'
             f"{legacy_note}"
-            f'<div class="var-nav"><div class="var-pills">{"".join(pills_html)}</div></div>'
+            f'<div class="var-nav"><div class="var-nav-row var-nav-single"><div class="var-pills">{"".join(pills_html)}</div></div></div>'
             f'{"".join(panels_html)}'
             "</div>"
         )
@@ -3158,6 +3149,381 @@ def render_markdown_page(md_text: str, source_rel: str) -> tuple[str, str]:
     return title, f'<article class="mod-header">{render_block_md(md_text)}</article>'
 
 
+LEGACY_67DD332_CSS = """
+  :root {
+    --font-scale: 1;
+    --bg: #0B1120;
+    --surface: #111827;
+    --surface-2: #0F172A;
+    --border: #1E293B;
+    --border-strong: #334155;
+    --text: #E2E8F0;
+    --text-muted: #94A3B8;
+    --text-strong: #F8FAFC;
+    --accent: #38BDF8;
+    --accent-soft: #7DD3FC;
+    --ok: #22C55E;
+    --ok-text: #4ADE80;
+    --warn-text: #FCD34D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 12px 10px 48px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .container {
+    width: 100%;
+    max-width: 460px;
+    min-width: 300px;
+    margin: 0 auto;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(11, 17, 32, 0.94);
+    backdrop-filter: blur(8px);
+    padding: 8px 2px;
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .font-ctrl {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 2px 4px;
+  }
+  .font-ctrl button {
+    background: transparent;
+    border: none;
+    color: var(--text-strong);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .font-ctrl button:hover { background: #1E293B; }
+  .font-ctrl .font-pct {
+    font-size: 11px;
+    color: var(--accent-soft);
+    min-width: 34px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  #content-root {
+    font-size: calc(15px * var(--font-scale));
+    line-height: 1.6;
+  }
+  #content-root h1 {
+    margin: 0 0 8px;
+    font-size: 1.32em;
+    line-height: 1.3;
+    color: var(--text-strong);
+  }
+  #content-root h2 {
+    margin: 0 0 8px;
+    font-size: 1.04em;
+    color: var(--accent-soft);
+  }
+  #content-root h3 {
+    margin: 12px 0 6px;
+    font-size: 0.96em;
+    color: var(--text-strong);
+  }
+  #content-root p { margin: 0 0 8px; font-size: 1em; }
+  #content-root p:last-child { margin-bottom: 0; }
+  #content-root ul, #content-root ol { margin: 6px 0 10px 18px; padding: 0; font-size: 1em; }
+  #content-root li { margin-bottom: 5px; }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #1E293B;
+    border: 1px solid var(--border-strong);
+    color: var(--accent-soft);
+    font-size: 0.74em;
+    font-weight: 600;
+  }
+  .badge-freq {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: var(--warn-text);
+    font-size: 0.75em;
+    font-weight: 600;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .card-soft {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 11px 12px;
+    margin-top: 10px;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88em;
+    background: #1E293B;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #FDE68A;
+  }
+  pre {
+    background: #020617;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    font-size: 0.82em;
+    line-height: 1.5;
+  }
+  .svg-wrap {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px;
+    margin: 10px 0;
+    overflow-x: auto;
+    text-align: center;
+  }
+  .svg-wrap svg {
+    max-width: 100%;
+    height: auto;
+    display: inline-block;
+  }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85em;
+    line-height: 1.42;
+  }
+  th, td {
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    padding: 8px 7px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th:last-child, td:last-child { border-right: none; }
+  tr:last-child td { border-bottom: none; }
+  th {
+    background: #1E293B;
+    color: var(--text-strong);
+    font-weight: 700;
+    font-size: 0.92em;
+  }
+  .cell-top {
+    font-weight: 700;
+    color: var(--text-strong);
+    margin-bottom: 3px;
+  }
+  .cell-sub {
+    color: var(--text-muted);
+    font-size: 0.93em;
+  }
+  .cell-err-top {
+    font-weight: 600;
+    color: #FCA5A5;
+    margin-bottom: 3px;
+  }
+  .cell-simbol {
+    display: inline-block;
+    margin-left: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88em;
+    color: var(--accent-soft);
+    background: #1E293B;
+    padding: 0 5px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .var-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 10px 0 12px;
+  }
+  .var-nav-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+  .var-nav-single {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+  .var-nav-single .var-pills {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .var-pills {
+    display: flex;
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+  .var-pill {
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-size: 0.78em;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    min-width: 34px;
+    text-align: center;
+  }
+  .var-pill.active {
+    background: #0284C7;
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+  .var-panel { display: none; }
+  .var-panel.active { display: block; }
+  .opsi-item {
+    display: flex;
+    gap: 8px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 0.94em;
+  }
+  .opsi-item.benar {
+    border-color: var(--ok);
+    background: rgba(20, 83, 45, 0.35);
+  }
+  .opsi-label {
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 18px;
+  }
+  .opsi-item.benar .opsi-label { color: var(--ok-text); }
+  .btn-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    margin-top: 8px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: #1E293B;
+    color: var(--accent-soft);
+    font-size: 0.88em;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-toggle:hover { border-color: var(--accent); }
+  .reveal-box {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-strong);
+  }
+  .reveal-box.open { display: block; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+  .footer {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 11px;
+    color: #64748B;
+  }
+"""
+
+LEGACY_67DD332_JS = """
+<script>
+  (function () {
+    const scales = [0.85, 0.92, 1, 1.1, 1.2, 1.32];
+    let idx = 2;
+    const root = document.documentElement;
+    const pct = document.getElementById('font-pct');
+    function applyScale() {
+      const s = scales[idx];
+      root.style.setProperty('--font-scale', String(s));
+      if (pct) pct.textContent = Math.round(s * 100) + '%';
+    }
+    const btnDec = document.getElementById('font-dec');
+    const btnReset = document.getElementById('font-reset');
+    const btnInc = document.getElementById('font-inc');
+    if (btnDec) btnDec.addEventListener('click', () => { if (idx > 0) { idx--; applyScale(); } });
+    if (btnReset) btnReset.addEventListener('click', () => { idx = 2; applyScale(); });
+    if (btnInc) btnInc.addEventListener('click', () => { if (idx < scales.length - 1) { idx++; applyScale(); } });
+
+    const pills = document.querySelectorAll('.var-pill[data-target]');
+    const panels = document.querySelectorAll('.var-panel');
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const target = pill.getAttribute('data-target');
+        pills.forEach((p) => p.classList.toggle('active', p === pill));
+        panels.forEach((pn) => pn.classList.toggle('active', pn.id === target));
+      });
+    });
+
+    document.querySelectorAll('.btn-toggle[data-reveal]').forEach((btn) => {
+      const labelClosed = btn.getAttribute('data-label-closed') || 'Lihat Jawaban & Bedah Pola';
+      const labelOpen = btn.getAttribute('data-label-open') || 'Sembunyikan Pembahasan';
+      btn.addEventListener('click', () => {
+        const box = document.getElementById(btn.getAttribute('data-reveal'));
+        if (!box) return;
+        const isOpen = box.classList.toggle('open');
+        btn.textContent = isOpen ? labelOpen : labelClosed;
+      });
+    });
+  })();
+</script>
+"""
+
+
 def wrap_html(
     title: str,
     body_html: str,
@@ -3174,19 +3540,37 @@ def wrap_html(
     if is_index:
         container_cls = "container is-index"
         css_text = BASE_CSS
+        js_text = INTERACTIVE_JS
+        font_ctrl = (
+            '<div class="font-ctrl" aria-label="Ukuran teks">'
+            '<button type="button" id="font-dec" aria-label="Perkecil teks">A-</button>'
+            '<button type="button" id="font-reset" aria-label="Reset ukuran teks">A</button>'
+            '<button type="button" id="font-inc" aria-label="Perbesar teks">A+</button>'
+            "</div>"
+        )
     elif use_legacy_module:
         container_cls = "container"
-        css_text = BASE_CSS
+        css_text = LEGACY_67DD332_CSS
+        js_text = LEGACY_67DD332_JS
+        font_ctrl = (
+            '<div class="font-ctrl" aria-label="Ukuran teks">'
+            '<button type="button" id="font-dec">A-</button>'
+            '<span class="font-pct" id="font-pct">100%</span>'
+            '<button type="button" id="font-reset">100%</button>'
+            '<button type="button" id="font-inc">A+</button>'
+            "</div>"
+        )
     else:
         container_cls = "container is-module"
         css_text = BASE_CSS + MODULE_CSS
-    font_ctrl = (
-        '<div class="font-ctrl" aria-label="Ukuran teks">'
-        '<button type="button" id="font-dec" aria-label="Perkecil teks">A-</button>'
-        '<button type="button" id="font-reset" aria-label="Reset ukuran teks">A</button>'
-        '<button type="button" id="font-inc" aria-label="Perbesar teks">A+</button>'
-        "</div>"
-    )
+        js_text = INTERACTIVE_JS
+        font_ctrl = (
+            '<div class="font-ctrl" aria-label="Ukuran teks">'
+            '<button type="button" id="font-dec" aria-label="Perkecil teks">A-</button>'
+            '<button type="button" id="font-reset" aria-label="Reset ukuran teks">A</button>'
+            '<button type="button" id="font-inc" aria-label="Perbesar teks">A+</button>'
+            "</div>"
+        )
     return f"""<!doctype html>
 <html lang="id">
 <head>
@@ -3207,7 +3591,7 @@ def wrap_html(
     </div>
     <div class="footer">{html.escape(source_rel)} &middot; {now_str}</div>
   </main>
-  {INTERACTIVE_JS}
+  {js_text}
 </body>
 </html>
 """
