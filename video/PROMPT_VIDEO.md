@@ -71,22 +71,28 @@ Seluruh naskah `*.v4.json` wajib mematuhi 5 prinsip riset video pembelajaran (*M
 
 ---
 
-## 4. Kontrak Props 11 Komponen Aktif (`EndCard` Otomatis — Light Aero Prism v4.3)
+## 4. Kontrak Props 11 Komponen Aktif (`EndCard` Otomatis — Light Aero Prism v4.4 Full-Canvas & Concrete)
+
+**Aturan Visual Anti-Polos (Wajib):**
+- **Konteks Konkret di Layar:** Setiap `DirectOpener`, `LogicArrowVenn`, dan `RuleContrastDiff` wajib memuat contoh kalimat/premis nyata (`premise` / `context_sentence`) yang sedang dibahas audio—dilarang menaruh slogan abstrak tanpa contoh.
+- **Label Dinamis (0 Hardcoded):** Setiap node `LogicArrowVenn` wajib menyertakan `step_tag` (mis. `"SYARAT (P)"`, `"BALIK HUBUNG"`); dilarang mengandalkan label bawaan komponen.
+- **Aksi Transformasi:** Sertakan `strike_word` / `highlight_wrong` / `highlight_right` agar Remotion menganimasikan coretan merah & sorotan hijau tepat saat audio menyebutnya.
+- **Kuis Lengkap:** `QuickCheckBar` wajib menyertakan `context`, `question`, `options: [{id, text}]`, `correct_option`, `answer`, dan `explanation`.
 
 | Komponen | `mode` / `preset` | Props Wajib (Sesuai `remotion_web/`) |
 | :--- | :--- | :--- |
-| **`DirectOpener`** | `trap_statement` \| `broken_sentence` \| `question_first` \| `rule_corpus` | `mode`, `badge`, `headline`, `subline`, `hint` |
-| **`ChapterHeader`** | — | `pill`, `title`, `subtitle` |
-| **`RuleContrastDiff`** | `wrong_vs_right` \| `before_after` | `mode`, `title`, `left_label`, `right_label`, `left_text`, `right_text`, `diff_note` |
+| **`DirectOpener`** | `trap_statement` \| `broken_sentence` \| `question_first` \| `rule_corpus` | `mode`, `badge`, `premise`, `trap_text?`, `strike_word?`, `headline`, `subline`, `hint` |
+| **`ChapterHeader`** | — | `pill`, `title`, `subtitle`, `items?: [{num, label, formula}]` |
+| **`RuleContrastDiff`** | `wrong_vs_right` \| `before_after` | `mode`, `title`, `context_sentence?`, `left_label`, `right_label`, `left_text`, `right_text`, `highlight_wrong?`, `highlight_right?`, `diff_note` |
 | **`RuleContrastDiff`** | `mini_matrix` *(maks 5 baris)* | `mode: "mini_matrix"`, `title`, `columns: [c1, c2, c3]`, `rows: [{label, left, right, highlight?}]` |
-| **`LogicArrowVenn`** | `relation` \| `venn` | `relation`: `title`, `nodes: [{label, sub, tone}]`, `note?`. `venn`: `title`, `sets: [s1, s2]`, `center_label`, `note?` |
+| **`LogicArrowVenn`** | `relation` \| `venn` | `relation`: `title`, `context_sentence?`, `nodes: [{step_tag, label, sub, tone}]`, `note?`. `venn`: `title`, `sets: [s1, s2]`, `center_label`, `note?` |
 | **`StepMathBoard`** | — | `title`, `boundary_badge?`, `steps: [{latex, reason, highlight?}]` *(reason 3–8 kata, tanpa kotak pill berat)* |
-| **`GeoGraphCanvas`** | `cartesian_parabola` \| `number_line` \| `triangle_geo` \| `circle_tangent` \| `solid_3d_2d` \| `bar_line_chart` \| `pie_chart` atau `raw_svg` | `title`, `caption`, plus prop preset atau `raw_svg` *(XML 1 baris, kutip `'`, `viewBox`, tanpa `<script>`/`on*=`, kontras aman mode terang)* |
+| **`GeoGraphCanvas`** | `cartesian_parabola` \| `number_line` \| `triangle_geo` \| `circle_tangent` \| `solid_3d_2d` \| `bar_line_chart` \| `pie_chart` atau `raw_svg` | `title`, `caption`, `points?: [{badge, text}]`, plus prop preset (mis. `number_line`) atau `raw_svg` *(XML 1 baris, kutip `'`, `viewBox`, tanpa `<script>`/`on*=`, kontras aman mode terang)* |
 | **`LiveTraceTable`** | `trace_grid` \| `constraint_slots` \| `morfem_align` | `morfem_align`: `title`, `pairs: [{source, gloss, highlight?}]`, `note?`. `trace_grid`/`constraint_slots`: `title`, `headers[]`, `rows[][]`, `note?` |
 | **`DataFilterCard`** | — | `title`, `noise: [...]`, `key_data: [{label, value, unit}]` |
 | **`ThreeStageModel`** | — | `title`, `stages: [{label, content}]` *(hanya 1× di `anchor`/`recap`)* |
 | **`XRaySnippetBox`** | `lang: "ID" \| "EN"` | `lang`, `title`, `snippet`, `highlight`, `gloss?`, `distractors: [{label, text, reason}]` |
-| **`QuickCheckBar`** | `kind: "verbal" \| "calc"` | `kind`, `countdown_sec` (`5.0` verbal / `7.0` calc), `pause_text`, `question`, `answer`, `auto_sfx: true` |
+| **`QuickCheckBar`** | `kind: "verbal" \| "calc"` | `kind`, `countdown_sec` (`5.0` verbal / `7.0` calc), `pause_text`, `context?`, `question`, `options?: [{id, text}]`, `correct_option?`, `answer`, `explanation?`, `auto_sfx: true` |
 
 ---
 

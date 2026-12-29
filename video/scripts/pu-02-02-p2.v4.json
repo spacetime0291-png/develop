@@ -19,14 +19,21 @@
       "chapter_label": "Opener • Jebakan",
       "component": "DirectOpener",
       "sfx": "sfx_whoosh",
-      "reveal_anchors": ["jika hujan, jalan basah", "bukan fakta bantahan", "dua kata tidak"],
-      "narration_tts": "Banyak orang membantah kalimat jika hujan, jalan basah dengan berkata jika hujan, jalan tidak basah. Padahal itu masih berupa syarat, bukan fakta bantahan. Cukup satu celah kecil atau salah geser dua kata tidak, jawaban langsung meleset.",
+      "reveal_anchors": [
+        "jika hujan maka jalan basah",
+        "bukan fakta bantahan",
+        "menggeser batas angka"
+      ],
+      "narration_tts": "Banyak orang membantah kalimat jika hujan maka jalan basah, dengan berkata jika hujan maka jalan tidak basah. Padahal itu masih syarat, bukan fakta bantahan. Cukup salah membuang kata jika atau menggeser batas angka, jawaban langsung meleset.",
       "props": {
         "mode": "trap_statement",
-        "badge": "JEBAKAN NEGASI",
-        "headline": "Membantah \"jika ... maka\" bukan tambah \"tidak\".",
-        "subline": "Aturan satu arah patah oleh fakta nyata.",
-        "hint": "Tanpa jika • Balik dan/atau • Geser ="
+        "badge": "JEBAKAN NEGASI • PU",
+        "premise": "Aturan: \"Jika hujan, maka jalan basah.\"",
+        "trap_text": "Jika hujan, maka jalan tidak basah.",
+        "strike_word": "Jika",
+        "headline": "Membantah 'jika–maka' bukan sekadar tambah 'tidak'.",
+        "subline": "Bantahan sah: \"Hujan turun, tetapi jalan tidak basah.\"",
+        "hint": "Buang 'jika' • Balik dan/atau • Geser tanda ="
       }
     },
     {
@@ -35,12 +42,22 @@
       "chapter_label": "Peta • 4 Pola",
       "component": "ChapterHeader",
       "sfx": "sfx_swipe",
-      "reveal_anchors": ["bagian pertama", "empat pola negasi"],
-      "narration_tts": "Di bagian pertama kita sudah membahas kalimat yang maknanya setara. Sekarang kita masuk ke empat pola negasi yang paling sering mengecoh di ujian. Mulai dari bantahan implikasi, hukum De Morgan, biimplikasi, hingga titik batas angka. Mari kita bahas satu per satu secara ringkas dan tajam.",
+      "reveal_anchors": [
+        "empat pola ingkaran",
+        "hukum De Morgan",
+        "titik batas angka"
+      ],
+      "narration_tts": "Di bagian pertama kita sudah membahas kalimat yang setara. Sekarang kita bedah empat pola ingkaran yang paling sering menjebak di ujian. Mulai dari bantahan jika maka, hukum De Morgan, syarat dua arah, hingga titik batas angka.",
       "props": {
-        "pill": "BAGIAN 2 • NEGASI TRICKY",
+        "pill": "BAGIAN 2 • 4 POLA NEGASI TRICKY",
         "title": "Empat Pola Ingkaran yang Paling Sering Mengecoh",
-        "subtitle": "Bantahan implikasi • Hukum De Morgan • Biimplikasi • Titik batas angka"
+        "subtitle": "Kunci ubah kalimat syarat, majemuk, dua arah, dan batas angka",
+        "items": [
+          { "num": "01", "label": "Bantahan Implikasi", "formula": "P ∧ ¬Q" },
+          { "num": "02", "label": "Hukum De Morgan", "formula": "dan ↔ atau" },
+          { "num": "03", "label": "Bantahan Dua Arah", "formula": "Tak kompak" },
+          { "num": "04", "label": "Titik Batas Angka", "formula": "≥ ↔ <  |  > ↔ ≤" }
+        ]
       }
     },
     {
@@ -49,17 +66,22 @@
       "chapter_label": "Pola 1 • Implikasi",
       "component": "LogicArrowVenn",
       "sfx": "sfx_pop",
-      "reveal_anchors": ["syarat terjadi", "akibat gagal", "kata hubung tetapi"],
-      "narration_tts": "Pola pertama adalah membantah kalimat jika maka. Ingat rumusnya sederhana: syarat terjadi, lalu akibat gagal. Kalimat bantahan wajib berupa fakta kejadian nyata. Jadi kata jika harus dibuang seluruhnya. Sebagai pengganti, pakai kata hubung tetapi, padahal, atau dan. Pada contoh jika hujan maka jalan basah, bantahannya adalah hujan tetapi jalan tidak basah. Bagaimana kalau tidak hujan dan jalan tidak basah? Aturan awal itu sama sekali tidak terbantah. Itu hanya kondisi di luar jangkauan syarat. Satu-satunya bukti yang bisa mematahkan aturan satu arah adalah syarat lengkap, tetapi hasilnya gagal.",
+      "reveal_anchors": [
+        "syarat depan terjadi",
+        "kata jika wajib dibuang",
+        "hujan turun, tetapi jalan tidak basah"
+      ],
+      "narration_tts": "Pola pertama adalah membantah kalimat jika maka. Aturan satu arah ini hanya patah oleh satu fakta kejadian nyata. Syarat depan terjadi penuh, tetapi akibat belakang justru gagal. Karena berupa fakta, kata jika wajib dibuang seluruhnya. Ganti dengan kata hubung tetapi, padahal, atau dan. Pada kalimat jika hujan maka jalan basah, bantahannya adalah hujan turun, tetapi jalan tidak basah. Kalau tidak hujan dan jalan tidak basah, aturan awal tidak terbantah. Itu hanya kondisi di luar jangkauan syarat. Satu-satunya bukti penyangkal aturan satu arah adalah syarat lengkap tetapi hasil gagal.",
       "props": {
         "mode": "relation",
-        "title": "Rumus Bantahan Implikasi: ¬(P → Q) ≡ P ∧ ¬Q",
+        "title": "Bantahan Implikasi: ¬(P → Q) ≡ P ∧ ¬Q",
+        "context_sentence": "Aturan: \"Jika hujan [P], maka jalan basah [Q].\"",
         "nodes": [
-          { "label": "Syarat Terjadi (P)", "sub": "Hujan turun", "tone": "process" },
-          { "label": "Kata Hubung (∧)", "sub": "dan / tetapi", "tone": "warning" },
-          { "label": "Akibat Gagal (¬Q)", "sub": "Jalan tidak basah", "tone": "wrong" }
+          { "step_tag": "SYARAT (P)", "label": "Syarat Terjadi", "sub": "Hujan turun", "tone": "process" },
+          { "step_tag": "HUBUNG (∧)", "label": "Buang 'Jika'", "sub": "Ganti: tetapi / dan", "tone": "warning" },
+          { "step_tag": "AKIBAT (¬Q)", "label": "Hasil Gagal", "sub": "Jalan tidak basah", "tone": "wrong" }
         ],
-        "note": "Buang kata 'jika' — bantahan wajib berupa fakta nyata."
+        "note": "Tidak hujan & jalan kering ≠ bantahan (syarat belum terjadi)."
       }
     },
     {
@@ -68,16 +90,23 @@
       "chapter_label": "Pola 1 • Contoh",
       "component": "RuleContrastDiff",
       "sfx": "sfx_cross",
-      "reveal_anchors": ["suplemen X", "bukan membantah", "terbukti gagal"],
-      "narration_tts": "Mari lihat contoh soal iklan ini. Jika seseorang minum suplemen X dua kali sehari selama sebulan, kolesterolnya pasti turun. Pilihan jebakan biasanya menulis: tidak minum dan kolesterolnya tidak turun. Itu bukan membantah klaim iklan karena syaratnya tidak dijalankan. Ada juga jebakan lain yang masih memakai kata jika di depan. Bantahan yang sah hanya muncul saat syarat terpenuhi penuh, lalu hasilnya terbukti gagal. Jadi kalimatnya: seseorang minum suplemen X rutin sebulan, tetapi kolesterolnya tidak turun. Ingat, kata tetapi di sini bekerja persis seperti kata dan.",
+      "reveal_anchors": [
+        "iklan suplemen X",
+        "tidak minum dan kolesterolnya tidak turun",
+        "minum suplemen X rutin sebulan, tetapi kolesterolnya tidak turun"
+      ],
+      "narration_tts": "Uji di contoh iklan suplemen X ini. Jika seseorang minum suplemen X rutin sebulan, kolesterolnya pasti turun. Pilihan jebakan sering menulis: tidak minum dan kolesterolnya tidak turun. Itu salah karena syaratnya tidak dijalankan. Jebakan lain masih menaruh kata jika di depan kalimat. Bantahan yang sah harus memotret syarat terpenuhi, lalu hasilnya gagal. Jadi jawabannya: seseorang minum suplemen X rutin sebulan, tetapi kolesterolnya tidak turun. Ingat, kata tetapi di sini bekerja sama persis dengan kata dan.",
       "props": {
         "mode": "wrong_vs_right",
-        "title": "Bantahan Klaim Suplemen X",
-        "left_label": "SALAH",
-        "right_label": "BENAR (P ∧ ¬Q)",
-        "left_text": "Tidak minum dan tidak turun.",
-        "right_text": "Minum rutin, tetapi tidak turun.",
-        "diff_note": "Syarat nyata + tetapi."
+        "title": "Contoh Soal: Klaim Iklan Suplemen X",
+        "context_sentence": "\"Jika minum suplemen X rutin sebulan, kolesterol pasti turun.\"",
+        "left_label": "JEBAKAN (BUKAN BANTAHAN)",
+        "right_label": "BANTAHAN SAH (P ∧ ¬Q)",
+        "left_text": "Tidak minum suplemen X dan kolesterolnya tidak turun.",
+        "right_text": "Minum suplemen X rutin sebulan, tetapi kolesterolnya tidak turun.",
+        "highlight_wrong": "Tidak minum",
+        "highlight_right": "tetapi",
+        "diff_note": "Syarat wajib terjadi penuh, lalu akibatnya terbukti gagal."
       }
     },
     {
@@ -86,16 +115,23 @@
       "chapter_label": "Pola 2 • De Morgan Dan",
       "component": "RuleContrastDiff",
       "sfx": "sfx_swipe",
-      "reveal_anchors": ["hukum De Morgan", "kata hubung dan", "berubah menjadi atau"],
-      "narration_tts": "Pola kedua adalah hukum De Morgan. Aturan intinya cuma satu. Setiap kali mengingkari kalimat majemuk, kata hubung wajib dibalik. Kita mulai dari kata hubung dan. Ruang laboratorium dinyatakan aman jika teknisi memakai sarung tangan tahan kimia dan suhu ruang tidak lebih dari 25 derajat. Saat diingkari, kata dan berubah menjadi atau. Kenapa begitu? Karena untuk gagal, kita tidak perlu melanggar dua hal sekaligus. Cukup satu syarat gagal, ruang sudah tidak aman. Hasilnya: tidak memakai sarung tangan atau suhu ruang lebih dari 25 derajat.",
+      "reveal_anchors": [
+        "kata hubung wajib dibalik",
+        "kata dan berubah menjadi atau",
+        "suhu ruang lebih dari 25 derajat"
+      ],
+      "narration_tts": "Pola kedua adalah hukum De Morgan untuk kalimat majemuk. Kuncinya cuma satu: setiap kali diingkari, kata hubung wajib dibalik. Kita mulai dari kata dan. Laboratorium dinyatakan aman bila teknisi memakai sarung tangan dan suhu ruang maksimal 25 derajat. Saat diingkari, kata dan berubah menjadi atau. Kenapa? Karena untuk gagal, cukup salah satu syarat saja yang dilanggar. Hasil ingkarannya: tidak memakai sarung tangan, atau suhu ruang lebih dari 25 derajat. Jangan pernah membiarkan kata dan tetap utuh saat mengingkari syarat ganda.",
       "props": {
         "mode": "wrong_vs_right",
-        "title": "Ingkaran 'Dan': ¬(P ∧ Q)",
-        "left_label": "SALAH",
-        "right_label": "BENAR (¬P ∨ ¬Q)",
-        "left_text": "Tanpa sarung tangan dan suhu > 25°C.",
-        "right_text": "Tanpa sarung tangan atau suhu > 25°C.",
-        "diff_note": "Balik 'dan' jadi 'atau'."
+        "title": "Ingkaran 'Dan': ¬(P ∧ Q) ≡ ¬P ∨ ¬Q",
+        "context_sentence": "Syarat Aman: \"Pakai sarung tangan DAN suhu ruang ≤ 25°C.\"",
+        "left_label": "SALAH (LUPA BALIK)",
+        "right_label": "BENAR (DAN → ATAU)",
+        "left_text": "Tidak pakai sarung tangan DAN suhu ruang > 25°C.",
+        "right_text": "Tidak pakai sarung tangan ATAU suhu ruang > 25°C.",
+        "highlight_wrong": "DAN",
+        "highlight_right": "ATAU",
+        "diff_note": "Cukup 1 syarat gagal, lab sudah tidak aman (≤ 25°C → > 25°C)."
       }
     },
     {
@@ -104,17 +140,22 @@
       "chapter_label": "Pola 2 • De Morgan Atau",
       "component": "LogicArrowVenn",
       "sfx": "sfx_pop",
-      "reveal_anchors": ["berubah menjadi dan", "ingkaran ganda", "tanggungan denda"],
-      "narration_tts": "Sekarang arah sebaliknya: mengingkari kata atau. Saat diingkari, kata atau berubah menjadi dan. Artinya kedua syarat harus gagal secara bersamaan. Hati-hati bila kalimat awal sudah punya kata tidak, sebab kita bertemu ingkaran ganda. Contohnya aturan pinjam ruang ini: pemohon tidak memiliki tanggungan denda atau menyertakan surat izin pembina. Saat diingkari, bagian pertama yang sudah negatif kembali menjadi positif. Dua kata tidak itu saling meniadakan. Hasilnya: pemohon memiliki tanggungan denda dan tidak menyertakan surat izin pembina.",
+      "reveal_anchors": [
+        "kata atau berubah menjadi dan",
+        "ingkaran ganda",
+        "punya tanggungan denda dan tidak membawa surat izin"
+      ],
+      "narration_tts": "Sekarang arah sebaliknya, mengingkari kata atau. Saat diingkari, kata atau berubah menjadi dan. Artinya, kedua syarat harus gagal bersamaan. Waspadai kalimat awal yang sudah memuat kata tidak, karena akan muncul ingkaran ganda. Contohnya aturan pinjam ruang: pemohon tidak punya tanggungan denda atau membawa surat izin. Bagian pertama yang sudah negatif kembali menjadi positif. Dua kata tidak saling meniadakan. Jadi ingkarannya: pemohon punya tanggungan denda dan tidak membawa surat izin.",
       "props": {
         "mode": "relation",
-        "title": "¬(¬P ∨ Q) ≡ P ∧ ¬Q",
+        "title": "Ingkaran 'Atau' + Ganda: ¬(¬P ∨ Q) ≡ P ∧ ¬Q",
+        "context_sentence": "Syarat Pinjam: \"Tidak punya denda ATAU membawa surat izin.\"",
         "nodes": [
-          { "label": "¬(Tanpa denda)", "sub": "Punya denda", "tone": "correct" },
-          { "label": "Ubah 'Atau'", "sub": "Jadi 'Dan'", "tone": "warning" },
-          { "label": "¬(Ada izin)", "sub": "Tanpa izin", "tone": "wrong" }
+          { "step_tag": "INGKARAN GANDA", "label": "¬(Tidak punya denda)", "sub": "→ Punya tanggungan denda", "tone": "correct" },
+          { "step_tag": "BALIK HUBUNG", "label": "Ubah 'ATAU'", "sub": "→ Menjadi 'DAN'", "tone": "warning" },
+          { "step_tag": "INGKARI Q", "label": "¬(Membawa izin)", "sub": "→ Tidak membawa surat izin", "tone": "wrong" }
         ],
-        "note": "Dua 'tidak' saling meniadakan."
+        "note": "Dua kata 'tidak' saling meniadakan: ¬(¬P) kembali positif (P)."
       }
     },
     {
@@ -123,17 +164,22 @@
       "chapter_label": "Pola 3 • Biimplikasi",
       "component": "LogicArrowVenn",
       "sfx": "sfx_pop",
-      "reveal_anchors": ["dua arah", "tetap setara", "tidak kompak"],
-      "narration_tts": "Pola ketiga adalah bantahan syarat dua arah. Kalimat ini memakai penghubung jika dan hanya jika. Banyak siswa langsung menambahkan kata tidak di kedua sisi. Padahal itu justru salah. Kedua sisi yang sama-sama diingkari maknanya tetap setara dengan aturan awal. Pahami logikanya begini. Aturan dua arah menuntut kedua sisi kompak. Sama-sama terjadi, atau sama-sama gagal. Jadi bantahan barulah muncul saat keduanya tidak kompak. Satu sisi terjadi, sementara sisi pasangannya justru gagal. Polanya jadi dua kemungkinan yang dihubungkan kata atau.",
+      "reveal_anchors": [
+        "maknanya justru tetap setara",
+        "keduanya tidak kompak",
+        "dihubungkan kata atau"
+      ],
+      "narration_tts": "Pola ketiga adalah membantah syarat dua arah, yaitu jika dan hanya jika. Kesalahan paling umum adalah menambah kata tidak di kedua sisi. Padahal, jika keduanya sama-sama diingkari, maknanya justru tetap setara. Pahami logikanya begini. Aturan dua arah menuntut kedua sisi selalu kompak. Sama-sama terjadi, atau sama-sama gagal. Jadi bantahan baru muncul saat keduanya tidak kompak. Satu sisi terjadi, sementara pasangannya gagal. Maka bantahannya punya dua kemungkinan yang dihubungkan kata atau. Hafalkan kata kuncinya: aturan dua arah hanya patah bila kedua sisi berlawanan.",
       "props": {
         "mode": "relation",
-        "title": "Bantahan Biimplikasi: ¬(P ↔ Q)",
+        "title": "Bantahan Dua Arah: ¬(P ↔ Q) ≡ (P ∧ ¬Q) ∨ (¬P ∧ Q)",
+        "context_sentence": "Syarat Dua Arah (P ↔ Q): Kedua sisi wajib selalu kompak.",
         "nodes": [
-          { "label": "Kondisi 1: P ∧ ¬Q", "sub": "Depan jadi, belakang gagal", "tone": "wrong" },
-          { "label": "Atau (∨)", "sub": "Salah satu terjadi", "tone": "warning" },
-          { "label": "Kondisi 2: ¬P ∧ Q", "sub": "Depan gagal, belakang jadi", "tone": "wrong" }
+          { "step_tag": "TAK KOMPAK 1", "label": "P terjadi, Q gagal", "sub": "P ∧ ¬Q", "tone": "wrong" },
+          { "step_tag": "PILIHAN (∨)", "label": "Salah Satu Cukup", "sub": "ATAU", "tone": "warning" },
+          { "step_tag": "TAK KOMPAK 2", "label": "P gagal, Q terjadi", "sub": "¬P ∧ Q", "tone": "wrong" }
         ],
-        "note": "¬P ↔ ¬Q tetap setara, bukan bantahan."
+        "note": "Jebakan: ¬P ↔ ¬Q tetap SETARA (kompak gagal), bukan bantahan!"
       }
     },
     {
@@ -142,16 +188,23 @@
       "chapter_label": "Pola 3 • Contoh",
       "component": "RuleContrastDiff",
       "sfx": "sfx_cross",
-      "reveal_anchors": ["gerbang parkir", "tiket telah dipindai", "bantahan yang tepat"],
-      "narration_tts": "Kita uji di contoh gerbang parkir. Aturannya berbunyi: palang pintu terbuka jika dan hanya jika tiket telah dipindai. Pernyataan palang tidak terbuka jika dan hanya jika tiket belum dipindai bukanlah bantahan. Itu hanya versi setara dari aturan awal. Bantahan yang tepat punya dua kemungkinan nyata. Pertama, palang terbuka padahal tiket belum dipindai. Kedua, palang tertutup padahal tiket sudah dipindai. Pokoknya kedua kejadian saling bertolak belakang. Kalau salah satu saja terjadi, aturan parkir resmi terbantahkan.",
+      "reveal_anchors": [
+        "tiket belum dipindai bukanlah bantahan",
+        "palang terbuka padahal tiket belum dipindai",
+        "palang tertutup padahal tiket sudah dipindai"
+      ],
+      "narration_tts": "Kita uji di kasus gerbang parkir. Aturannya: palang terbuka jika dan hanya jika tiket dipindai. Kalimat palang tertutup jika dan hanya jika tiket belum dipindai bukanlah bantahan. Itu hanya versi setara yang kedua sisinya tetap kompak. Bantahan yang tepat punya dua fakta nyata. Pertama, palang terbuka padahal tiket belum dipindai. Kedua, palang tertutup padahal tiket sudah dipindai. Selama kedua kejadian saling bertolak belakang, aturan parkir resmi patah.",
       "props": {
         "mode": "wrong_vs_right",
-        "title": "Gerbang Parkir: P ↔ Q",
-        "left_label": "SETARA",
-        "right_label": "BANTAHAN",
-        "left_text": "Tertutup ↔ belum dipindai.",
-        "right_text": "Terbuka tanpa pindai / tertutup padahal dipindai.",
-        "diff_note": "Dua kondisi tak kompak."
+        "title": "Contoh Soal: Gerbang Parkir Otomatis",
+        "context_sentence": "\"Palang terbuka JIKA DAN HANYA JIKA tiket telah dipindai.\"",
+        "left_label": "SETARA (BUKAN BANTAHAN)",
+        "right_label": "BANTAHAN SAH (TAK KOMPAK)",
+        "left_text": "Palang tertutup jika dan hanya jika tiket belum dipindai.",
+        "right_text": "(Palang terbuka padahal belum dipindai) ATAU (tertutup padahal sudah dipindai).",
+        "highlight_wrong": "jika dan hanya jika",
+        "highlight_right": "padahal",
+        "diff_note": "Dua sisi saling bertolak belakang langsung mematahkan aturan."
       }
     },
     {
@@ -160,17 +213,22 @@
       "chapter_label": "Pola 4 • Batas Angka",
       "component": "RuleContrastDiff",
       "sfx": "sfx_swipe",
-      "reveal_anchors": ["titik batas angka", "minimal 75", "melampaui 75"],
-      "narration_tts": "Pola keempat adalah negasi titik batas angka. Kesalahan paling fatal di sini adalah lupa menggeser tanda sama dengan. Kuncinya sederhana. Kalau kalimat awal memuat angka batasnya, ingkarannya wajib membuang angka itu. Jadi ingkaran minimal 75 adalah kurang dari 75. Angka 75 ikut keluar. Sebaliknya, ingkaran melampaui 75 adalah tidak lebih dari 75. Angka 75 justru masuk ke ingkarannya. Aturan yang sama berlaku di soal beasiswa dan laboratorium. Ingkaran IPS minimal 3,50 adalah kurang dari 3,50. Sementara ingkaran suhu tidak lebih dari 25 derajat adalah lebih dari 25 derajat.",
+      "reveal_anchors": [
+        "menggeser tanda sama dengan",
+        "minimal 75 adalah kurang dari 75",
+        "melampaui 75 adalah tidak lebih dari 75",
+        "maksimal 25 derajat adalah lebih dari 25 derajat"
+      ],
+      "narration_tts": "Pola keempat adalah negasi titik batas angka. Kesalahan tersering di sini adalah lupa menggeser tanda sama dengan. Aturannya sangat praktis. Jika kalimat awal ikut memasukkan angka batasnya, ingkarannya wajib membuang angka itu. Jadi ingkaran minimal 75 adalah kurang dari 75. Angka 75 ikut keluar. Sebaliknya, ingkaran melampaui 75 adalah tidak lebih dari 75. Angka 75 justru masuk. Pola yang sama berlaku di soal beasiswa dan suhu ruang. Ingkaran maksimal 25 derajat adalah lebih dari 25 derajat.",
       "props": {
         "mode": "mini_matrix",
-        "title": "Pasangan Ingkaran Titik Batas Angka",
-        "columns": ["Pernyataan Awal", "Ingkaran Tepat", "Status Angka Batas"],
+        "title": "Pasangan Ingkaran Titik Batas Angka (Geser Tanda =)",
+        "columns": ["Kalimat Awal", "Ingkaran Tepat", "Nasib Angka Batas"],
         "rows": [
-          { "label": "Minimal 75 (≥ 75)", "left": "x ≥ 75", "right": "x < 75 (75 keluar)", "highlight": true },
-          { "label": "Melampaui 75 (> 75)", "left": "x > 75", "right": "x ≤ 75 (75 masuk)" },
-          { "label": "Maksimal 25 (≤ 25)", "left": "x ≤ 25", "right": "x > 25 (25 keluar)" },
-          { "label": "Kurang dari 25 (< 25)", "left": "x < 25", "right": "x ≥ 25 (25 masuk)" }
+          { "label": "Minimal 75 (x ≥ 75)", "left": "x ≥ 75", "right": "x < 75  (Kurang dari 75)", "highlight": true },
+          { "label": "Melampaui 75 (x > 75)", "left": "x > 75", "right": "x ≤ 75  (Maksimal 75)" },
+          { "label": "Maksimal 25°C (x ≤ 25)", "left": "x ≤ 25", "right": "x > 25  (Lebih dari 25°C)" },
+          { "label": "Kurang dari 25 (x < 25)", "left": "x < 25", "right": "x ≥ 25  (Minimal 25)" }
         ]
       }
     },
@@ -180,13 +238,39 @@
       "chapter_label": "Pola 4 • Garis Bilangan",
       "component": "GeoGraphCanvas",
       "sfx": "sfx_pop",
-      "reveal_anchors": ["garis bilangan", "bulatan penuh", "bulatan kosong"],
-      "narration_tts": "Supaya makin kebayang, cek di garis bilangan ini. Jika pernyataan awal berupa minimal 75, titik 75 digambar dengan bulatan penuh ke arah kanan. Begitu diingkari menjadi kurang dari 75, bulatan di angka 75 berubah menjadi bulatan kosong dan arah panah berbalik ke kiri. Keduanya saling melengkapi tanpa tumpang tindih. Jadi tidak ada satu pun angka yang terlewat atau terhitung dua kali di batas.",
+      "reveal_anchors": [
+        "bulatan penuh di angka 75",
+        "berubah jadi bulatan kosong",
+        "tanpa tumpang tindih"
+      ],
+      "narration_tts": "Lihat visualnya di garis bilangan ini supaya tidak tertukar. Pernyataan awal minimal 75 digambar dengan bulatan penuh di angka 75, lalu panah melaju ke kanan. Begitu diingkari menjadi kurang dari 75, bulatan penuh tadi langsung berubah jadi bulatan kosong dan panah berbalik ke kiri. Keduanya saling melengkapi tanpa tumpang tindih. Tidak ada satu pun angka di titik batas yang terlewat atau terhitung ganda. Kalau batas awal berupa lebih dari 75, bulatan kosongnya justru berganti jadi bulatan penuh.",
       "props": {
-        "preset": "raw_svg",
+        "preset": "number_line",
         "title": "Garis Bilangan Ingkaran: ≥ 75 vs. < 75",
-        "caption": "Bulatan penuh (≥ 75) berbalik menjadi bulatan kosong (< 75).",
-        "raw_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 280'><line x1='60' y1='175' x2='580' y2='175' stroke='#475569' stroke-width='4'/><polygon points='580,175 564,167 564,183' fill='#475569'/><polygon points='60,175 76,167 76,183' fill='#475569'/><line x1='160' y1='160' x2='160' y2='190' stroke='#475569' stroke-width='3'/><text x='160' y='218' font-size='20' font-weight='700' text-anchor='middle' fill='#0F172A'>65</text><line x1='320' y1='155' x2='320' y2='195' stroke='#0F172A' stroke-width='4'/><text x='320' y='222' font-size='22' font-weight='800' text-anchor='middle' fill='#0F172A'>75</text><line x1='480' y1='160' x2='480' y2='190' stroke='#475569' stroke-width='3'/><text x='480' y='218' font-size='20' font-weight='700' text-anchor='middle' fill='#0F172A'>85</text><line x1='320' y1='115' x2='555' y2='115' stroke='#2563EB' stroke-width='6'/><polygon points='565,115 546,105 546,125' fill='#2563EB'/><circle cx='320' cy='115' r='10' fill='#2563EB' stroke='#1E40AF' stroke-width='3'/><text x='440' y='88' font-size='19' font-weight='700' text-anchor='middle' fill='#1E40AF'>Awal: x ≥ 75 (penuh)</text><line x1='85' y1='145' x2='310' y2='145' stroke='#E11D48' stroke-width='6'/><polygon points='75,145 94,135 94,155' fill='#E11D48'/><circle cx='320' cy='145' r='10' fill='#F0F7FC' stroke='#E11D48' stroke-width='3.5'/><text x='195' y='125' font-size='19' font-weight='700' text-anchor='middle' fill='#9F1239'>Ingkaran: x &lt; 75 (kosong)</text><line x1='320' y1='115' x2='320' y2='175' stroke='#475569' stroke-width='2' stroke-dasharray='5,5'/></svg>"
+        "caption": "Titik 75 hanya boleh masuk di salah satu sisi.",
+        "number_line": {
+          "min": 60,
+          "max": 90,
+          "ticks": [65, 70, 75, 80, 85],
+          "boundary": 75,
+          "initial": {
+            "op": ">=",
+            "label": "Awal: Minimal 75 (x ≥ 75)",
+            "filled": true,
+            "dir": "right"
+          },
+          "negated": {
+            "op": "<",
+            "label": "Ingkaran: Kurang dari 75 (x < 75)",
+            "filled": false,
+            "dir": "left"
+          }
+        },
+        "points": [
+          { "badge": "AWAL (≥ 75)", "text": "Bulatan penuh di 75 → angka 75 ikut masuk, panah ke kanan." },
+          { "badge": "INGKARAN (< 75)", "text": "Bulatan kosong di 75 → angka 75 keluar, panah berbalik ke kiri." },
+          { "badge": "PRINSIP BATAS", "text": "Saling melengkapi tanpa celah dan tanpa hitung ganda." }
+        ]
       }
     },
     {
@@ -195,14 +279,18 @@
       "chapter_label": "Rekap • 3 Langkah",
       "component": "ThreeStageModel",
       "sfx": "sfx_chime",
-      "reveal_anchors": ["cek jenis penghubung", "balik penghubung", "geser tanda sama dengan"],
-      "narration_tts": "Sebelum kuis cepat, kunci tiga langkah cepat ini. Pertama, cek jenis penghubung: implikasi dibantah tanpa kata jika, biimplikasi dibantah saat tidak kompak. Kedua, saat kena negasi majemuk, selalu balik penghubung dan menjadi atau, serta sebaliknya. Ketiga, pada syarat angka, selalu geser tanda sama dengan supaya titik batasnya tepat.",
+      "reveal_anchors": [
+        "implikasi dibantah tanpa kata jika",
+        "balik kata dan menjadi atau",
+        "geser tanda sama dengan"
+      ],
+      "narration_tts": "Sebelum kuis cepat, kunci tiga langkah ini. Pertama, cek penghubungnya: implikasi dibantah tanpa kata jika, biimplikasi dibantah saat tidak kompak. Kedua, pada kalimat majemuk, selalu balik kata dan menjadi atau, serta sebaliknya. Ketiga, pada batas angka, selalu geser tanda sama dengan agar titik batasnya presisi.",
       "props": {
-        "title": "Ringkasan 3 Langkah Negasi Tricky",
+        "title": "3 Langkah Cepat Negasi Tricky",
         "stages": [
-          { "label": "1 • Cek Pola", "content": "Implikasi → P ∧ ¬Q; Biimplikasi → tak kompak." },
-          { "label": "2 • Balik Hubung", "content": "Negasi 'dan' jadi 'atau'; 'atau' jadi 'dan'." },
-          { "label": "3 • Geser Batas", "content": "≥ ↔ < dan > ↔ ≤ agar angka batas pas." }
+          { "label": "1 • Cek Penghubung", "content": "Implikasi → P ∧ ¬Q (tanpa 'jika'). Biimplikasi → 2 sisi tak kompak." },
+          { "label": "2 • Balik Dan ↔ Atau", "content": "Ingkaran 'dan' jadi 'atau'; 'atau' jadi 'dan' (+ cek ingkaran ganda)." },
+          { "label": "3 • Geser Tanda =", "content": "≥ 75 ↔ < 75  dan  > 75 ↔ ≤ 75 (angka batas pindah sisi)." }
         ]
       }
     },
@@ -211,14 +299,25 @@
       "role": "quiz",
       "chapter_label": "Kuis Cepat • 5 Dtk",
       "component": "QuickCheckBar",
-      "reveal_anchors": ["tekanan pipa", "jawabannya"],
-      "narration_tts": "Waktunya kuis cepat lima detik. Alarm berbunyi jika dan hanya jika kekeruhan di atas 5 NTU atau tekanan pipa kurang dari 2 bar. Kondisi manakah yang membuat alarm pasti tidak berbunyi? Opsi A: kekeruhan tidak lebih dari 5 NTU dan tekanan pipa minimal 2 bar. Opsi B: kekeruhan kurang dari 5 NTU atau tekanan pipa minimal 2 bar. Silakan pause dulu jika butuh waktu. [PAUSE_5S] Jawabannya opsi A. Kata atau berubah menjadi dan, lalu batas 5 tetap masuk dan batas 2 juga tetap masuk.",
+      "reveal_anchors": [
+        "kekeruhan lebih dari 5 NTU",
+        "Opsi A",
+        "Jawabannya opsi A"
+      ],
+      "narration_tts": "Waktunya kuis cepat lima detik. Alarm berbunyi jika dan hanya jika kekeruhan lebih dari 5 NTU atau tekanan pipa kurang dari 2 bar. Kondisi manakah yang membuat alarm pasti tidak berbunyi? Opsi A: kekeruhan tidak lebih dari 5 NTU dan tekanan minimal 2 bar. Opsi B: kekeruhan kurang dari 5 NTU atau tekanan minimal 2 bar. Silakan pause dulu jika butuh waktu. [PAUSE_5S] Jawabannya opsi A. Kata atau berbalik jadi dan, lalu batas 5 dan 2 ikut masuk.",
       "props": {
         "kind": "verbal",
         "countdown_sec": 5.0,
         "pause_text": "Jawab dalam 5 detik...",
-        "question": "¬(Kekeruhan > 5 ∨ Tekanan < 2) =",
-        "answer": "A • Kekeruhan ≤ 5 dan Tekanan ≥ 2",
+        "context": "Aturan: Alarm berbunyi ↔ (Kekeruhan > 5 NTU) ATAU (Tekanan < 2 bar)",
+        "question": "Kondisi manakah yang membuat alarm PASTI TIDAK berbunyi?",
+        "options": [
+          { "id": "A", "text": "Kekeruhan ≤ 5 NTU  DAN  Tekanan ≥ 2 bar" },
+          { "id": "B", "text": "Kekeruhan < 5 NTU  ATAU  Tekanan ≥ 2 bar" }
+        ],
+        "correct_option": "A",
+        "answer": "A • Kekeruhan ≤ 5 NTU dan Tekanan ≥ 2 bar",
+        "explanation": "'ATAU' berbalik jadi 'DAN'; batas > 5 jadi ≤ 5 dan < 2 jadi ≥ 2.",
         "auto_sfx": true
       }
     }
