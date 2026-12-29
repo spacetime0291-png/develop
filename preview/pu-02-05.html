@@ -345,12 +345,12 @@
   <main class="container">
     <div class="topbar">
       <a href="index.html">&larr; Daftar</a>
-      <div class="font-ctrl" aria-label="Ukuran teks"><button type="button" id="font-dec">A-</button><span class="font-pct" id="font-pct">100%</span><button type="button" id="font-reset">100%</button><button type="button" id="font-inc">A+</button></div>
+      <div class="font-ctrl" aria-label="Ukuran teks"><button type="button" id="font-dec">A-</button><button type="button" id="font-reset">100%</button><button type="button" id="font-inc">A+</button></div>
     </div>
     <div id="content-root">
       <div class="card"><div class="meta-row"><span class="badge">U01 · PU-02-05</span></div><h1>Penalaran Analitik (Urutan dan Kombinasi Posisi)</h1><p class="cell-sub" style="margin-top:8px;">Materi sampel ini masih kosong.</p></div>
     </div>
-    <div class="footer">content/pu/pu-02-05.json &middot; 2026-12-29 11:31 WIB</div>
+    <div class="footer">content/pu/pu-02-05.json &middot; 2026-12-29 11:39 WIB</div>
   </main>
   
 <script>
@@ -358,15 +358,14 @@
     const scales = [0.85, 0.92, 1, 1.1, 1.2, 1.32];
     let idx = 2;
     const root = document.documentElement;
-    const pct = document.getElementById('font-pct');
-    function applyScale() {
-      const s = scales[idx];
-      root.style.setProperty('--font-scale', String(s));
-      if (pct) pct.textContent = Math.round(s * 100) + '%';
-    }
     const btnDec = document.getElementById('font-dec');
     const btnReset = document.getElementById('font-reset');
     const btnInc = document.getElementById('font-inc');
+    function applyScale() {
+      const s = scales[idx];
+      root.style.setProperty('--font-scale', String(s));
+      if (btnReset) btnReset.textContent = Math.round(s * 100) + '%';
+    }
     if (btnDec) btnDec.addEventListener('click', () => { if (idx > 0) { idx--; applyScale(); } });
     if (btnReset) btnReset.addEventListener('click', () => { idx = 2; applyScale(); });
     if (btnInc) btnInc.addEventListener('click', () => { if (idx < scales.length - 1) { idx++; applyScale(); } });
