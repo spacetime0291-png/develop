@@ -3625,6 +3625,1965 @@ def wrap_html(
 """
 
 
+PREVIEW_V3_DAAE53D_CSS = """
+  :root {
+    --font-scale: 1;
+    --bg: #F8FAFC;
+    --text: #1E293B;
+    --text-strong: #0F172A;
+    --text-body: #334155;
+    --text-muted: #64748B;
+    --text-soft: #94A3B8;
+    --header-bg: rgba(248, 250, 252, 0.95);
+    --header-border: rgba(226, 232, 240, 0.85);
+    --surface: #FFFFFF;
+    --surface-subtle: rgba(248, 250, 252, 0.9);
+    --surface-alt: #F1F5F9;
+    --surface-ctrl: #F1F5F9;
+    --border: rgba(226, 232, 240, 0.95);
+    --border-strong: #CBD5E1;
+    --border-l-slate: #94A3B8;
+    --kode-bg: #1E293B;
+    --kode-fg: #FFFFFF;
+    --accent-blue: #3B82F6;
+    --blue-card-bg: #EFF6FF;
+    --blue-card-border: rgba(59, 130, 246, 0.4);
+    --blue-card-left: #2563EB;
+    --blue-title: #172554;
+    --table-head-bg: #F1F5F9;
+    --table-head-fg: #0F172A;
+    --table-row-hover: rgba(248, 250, 252, 0.85);
+    --table-border: rgba(191, 219, 254, 0.85);
+    --sym-bg: #EFF6FF;
+    --sym-fg: #1D4ED8;
+    --sym-border: rgba(191, 219, 254, 0.9);
+    --code-bg: #F1F5F9;
+    --code-fg: #1D4ED8;
+    --wrong-bg: rgba(255, 251, 235, 0.92);
+    --wrong-border: rgba(253, 230, 138, 0.9);
+    --wrong-fg: #451A03;
+    --wrong-label: #BE123C;
+    --amber-card-bg: #FFFBEB;
+    --amber-card-border: rgba(245, 158, 11, 0.45);
+    --amber-card-left: #F59E0B;
+    --amber-title: #451A03;
+    --amber-badge-bg: #FCD34D;
+    --amber-badge-fg: #451A03;
+    --divider-pill-bg: #F8FAFC;
+    --divider-pill-fg: #475569;
+    --divider-line: #E2E8F0;
+    --nav-box-bg: rgba(241, 245, 249, 0.9);
+    --nav-lbl-sky: #075985;
+    --nav-lbl-rose: #BE123C;
+    --pill-bg: #FFFFFF;
+    --pill-fg: #334155;
+    --pill-border: #E2E8F0;
+    --pill-rose-border: rgba(254, 205, 211, 0.9);
+    --pill-rose-fg: #9F1239;
+    --badge-sky-bg: #E0F2FE;
+    --badge-sky-fg: #0C4A6E;
+    --badge-sky-border: rgba(125, 211, 252, 0.8);
+    --badge-blue-bg: #DBEAFE;
+    --badge-blue-fg: #1E3A8A;
+    --badge-blue-border: #BFDBFE;
+    --badge-rose-bg: #FFE4E6;
+    --badge-rose-fg: #881337;
+    --badge-rose-border: rgba(253, 164, 175, 0.8);
+    --badge-amber-bg: #FFFBEB;
+    --badge-amber-fg: #78350F;
+    --badge-amber-border: #FDE68A;
+    --ok-bg: #ECFDF5;
+    --ok-bg-soft: rgba(236, 253, 245, 0.72);
+    --ok-border: #10B981;
+    --ok-border-soft: rgba(52, 211, 153, 0.8);
+    --ok-fg: #064E3B;
+    --ok-pill-bg: #D1FAE5;
+    --ok-pill-fg: #065F46;
+    --warn-bg: #FFFBEB;
+    --warn-border: #F59E0B;
+    --warn-fg: #451A03;
+    --warn-pill-bg: #FEF3C7;
+    --warn-pill-fg: #92400E;
+    --err-bg: #FFF1F2;
+    --err-border: #FB7185;
+    --err-fg: #881337;
+    --indigo-bg: rgba(238, 242, 255, 0.82);
+    --indigo-border: rgba(199, 210, 254, 0.9);
+    --indigo-left: #4F46E5;
+    --indigo-title: #1E1B4B;
+    --indigo-icon: #4F46E5;
+    --opt-badge-bg: #F1F5F9;
+    --opt-badge-fg: #334155;
+    --next-btn-bg: #1E293B;
+    --next-btn-fg: #FFFFFF;
+    --card-foot-bg: rgba(248, 250, 252, 0.92);
+    --shadow-2xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-xs: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  html.dark {
+    --bg: #070913;
+    --text: #F8FAFC;
+    --text-strong: #FFFFFF;
+    --text-body: #CBD5E1;
+    --text-muted: #94A3B8;
+    --text-soft: #64748B;
+    --header-bg: rgba(12, 18, 36, 0.95);
+    --header-border: rgba(30, 41, 59, 0.85);
+    --surface: #0F172A;
+    --surface-subtle: #141E36;
+    --surface-alt: #1E293B;
+    --surface-ctrl: #1E293B;
+    --border: #1E293B;
+    --border-strong: #334155;
+    --border-l-slate: rgba(71, 85, 105, 0.75);
+    --kode-bg: #334155;
+    --kode-fg: #FFFFFF;
+    --blue-card-bg: rgba(23, 37, 84, 0.25);
+    --blue-card-border: rgba(30, 58, 138, 0.55);
+    --blue-card-left: rgba(30, 64, 175, 0.8);
+    --blue-title: #DBEAFE;
+    --table-head-bg: #1E293B;
+    --table-head-fg: #F1F5F9;
+    --table-row-hover: rgba(30, 41, 59, 0.42);
+    --table-border: rgba(51, 65, 85, 0.8);
+    --sym-bg: rgba(23, 37, 84, 0.75);
+    --sym-fg: #93C5FD;
+    --sym-border: rgba(30, 64, 175, 0.75);
+    --code-bg: #1E293B;
+    --code-fg: #93C5FD;
+    --wrong-bg: rgba(69, 26, 3, 0.36);
+    --wrong-border: rgba(120, 53, 15, 0.62);
+    --wrong-fg: #FEF3C7;
+    --wrong-label: #FDA4AF;
+    --amber-card-bg: rgba(69, 26, 3, 0.22);
+    --amber-card-border: rgba(120, 53, 15, 0.48);
+    --amber-card-left: rgba(180, 83, 9, 0.68);
+    --amber-title: #FEF3C7;
+    --amber-badge-bg: rgba(120, 53, 15, 0.82);
+    --amber-badge-fg: #FEF3C7;
+    --divider-pill-bg: #0D1426;
+    --divider-pill-fg: #CBD5E1;
+    --divider-line: #1E293B;
+    --nav-box-bg: #0B1222;
+    --nav-lbl-sky: #7DD3FC;
+    --nav-lbl-rose: #FDA4AF;
+    --pill-bg: rgba(30, 41, 59, 0.75);
+    --pill-fg: #CBD5E1;
+    --pill-border: #334155;
+    --pill-rose-border: rgba(136, 19, 55, 0.65);
+    --pill-rose-fg: #FECDD3;
+    --badge-sky-bg: rgba(12, 74, 110, 0.52);
+    --badge-sky-fg: #BAE6FD;
+    --badge-sky-border: rgba(7, 89, 133, 0.58);
+    --badge-blue-bg: #172554;
+    --badge-blue-fg: #BFDBFE;
+    --badge-blue-border: rgba(30, 58, 138, 0.65);
+    --badge-rose-bg: rgba(76, 5, 25, 0.6);
+    --badge-rose-fg: #FECDD3;
+    --badge-rose-border: #9F1239;
+    --badge-amber-bg: rgba(69, 26, 3, 0.55);
+    --badge-amber-fg: #FDE68A;
+    --badge-amber-border: #92400E;
+    --ok-bg: rgba(2, 44, 34, 0.72);
+    --ok-bg-soft: rgba(2, 44, 34, 0.38);
+    --ok-border: #10B981;
+    --ok-border-soft: rgba(16, 185, 129, 0.72);
+    --ok-fg: #D1FAE5;
+    --ok-pill-bg: rgba(2, 44, 34, 0.85);
+    --ok-pill-fg: #A7F3D0;
+    --warn-bg: rgba(69, 26, 3, 0.65);
+    --warn-border: #F59E0B;
+    --warn-fg: #FEF3C7;
+    --warn-pill-bg: rgba(69, 26, 3, 0.85);
+    --warn-pill-fg: #FDE68A;
+    --err-bg: rgba(76, 5, 25, 0.68);
+    --err-border: #F43F5E;
+    --err-fg: #FFE4E6;
+    --indigo-bg: rgba(30, 27, 75, 0.28);
+    --indigo-border: rgba(49, 46, 129, 0.55);
+    --indigo-left: #6366F1;
+    --indigo-title: #E0E7FF;
+    --indigo-icon: #818CF8;
+    --opt-badge-bg: #334155;
+    --opt-badge-fg: #CBD5E1;
+    --next-btn-bg: #334155;
+    --next-btn-fg: #FFFFFF;
+    --card-foot-bg: #0B1222;
+    --shadow-2xs: 0 1px 2px rgba(0, 0, 0, 0.22);
+    --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    padding: 0 0 56px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    overflow-x: hidden;
+  }
+  /* Sticky Header matching AcaPeak daae53d PreviewV3Page.tsx */
+  .v3-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    width: 100%;
+    background: var(--header-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--header-border);
+    box-shadow: var(--shadow-2xs);
+  }
+  .v3-header-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 10px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .v3-header-left, .v3-header-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .v3-header-right { flex-shrink: 0; }
+  .v3-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px;
+    border-radius: 8px;
+    color: var(--text-body);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .v3-back-btn:hover { background: var(--surface-alt); color: var(--text-strong); }
+  .v3-back-label { display: none; }
+  .v3-kode-pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 4px 7px;
+    border-radius: 6px;
+    background: var(--kode-bg);
+    color: var(--kode-fg);
+    text-transform: uppercase;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .v3-header-title {
+    display: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-body);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 210px;
+  }
+  .v3-progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .v3-progress-pct {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-body);
+    min-width: 28px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .v3-progress-track {
+    display: none;
+    width: 64px;
+    height: 8px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--border-strong);
+  }
+  .v3-progress-fill {
+    height: 100%;
+    background: var(--accent-blue);
+    border-radius: 999px;
+    transition: width 0.45s ease-out;
+  }
+  .v3-font-ctrl {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px;
+    border-radius: 11px;
+    background: var(--surface-ctrl);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-2xs);
+  }
+  .v3-font-ctrl button {
+    border: none;
+    background: transparent;
+    color: var(--text-body);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 5px;
+    border-radius: 8px;
+    cursor: pointer;
+    line-height: 1;
+    transition: background-color 0.15s ease, opacity 0.15s ease;
+  }
+  .v3-font-ctrl button:hover:not(:disabled) { background: rgba(148, 163, 184, 0.2); }
+  .v3-font-ctrl button:disabled { opacity: 0.3; cursor: not-allowed; }
+  .v3-font-ctrl #v3-font-reset {
+    color: #3B82F6;
+    font-weight: 700;
+    font-size: 10.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  html.dark .v3-font-ctrl #v3-font-reset { color: #60A5FA; }
+  .v3-theme-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    border-radius: 11px;
+    background: var(--surface-ctrl);
+    border: 1px solid var(--border-strong);
+    color: var(--text-body);
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+  .v3-theme-btn:hover { background: var(--surface-alt); }
+  .v3-icon-sun { display: none; }
+  .v3-icon-moon { display: block; }
+  html.dark .v3-icon-sun { display: block; }
+  html.dark .v3-icon-moon { display: none; }
+
+  /* Main article container */
+  .v3-main { padding: 24px 0 0; width: 100%; }
+  .v3-article {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 12px 56px;
+    font-size: calc(15.5px * var(--font-scale));
+    transition: font-size 0.15s ease;
+  }
+  .v3-zone { display: flex; flex-direction: column; gap: 20px; }
+  .v3-title-block { display: flex; flex-direction: column; gap: 10px; padding: 0 2px; }
+  .v3-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    font-size: calc(12px * var(--font-scale));
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+  .v3-breadcrumb strong { color: var(--text-body); font-weight: 600; }
+  .v3-h1 {
+    margin: 0;
+    font-size: calc(20px * var(--font-scale));
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--text-strong);
+  }
+  .v3-freq-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 2px; }
+  .v3-freq-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: calc(12px * var(--font-scale));
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text-body);
+    box-shadow: var(--shadow-2xs);
+  }
+  .v3-freq-pill strong { font-weight: 700; color: var(--text-strong); }
+
+  /* Generic markdown typography */
+  .v3-md p {
+    margin: 0 0 12px;
+    line-height: 1.78;
+    color: var(--text-body);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  html.dark .v3-md p { color: #E2E8F0; }
+  .v3-md p:last-child { margin-bottom: 0; }
+  .v3-md strong { font-weight: 700; color: var(--text-strong); }
+  .v3-md em { font-style: italic; }
+  .v3-md code {
+    background: var(--code-bg);
+    color: var(--code-fg);
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.89em;
+    overflow-wrap: anywhere;
+  }
+  .v3-md ul, .v3-md ol {
+    margin: 8px 0 10px;
+    padding-left: 20px;
+    color: var(--text-body);
+    line-height: 1.75;
+  }
+  html.dark .v3-md ul, html.dark .v3-md ol { color: #E2E8F0; }
+  .v3-md li { margin: 6px 0; overflow-wrap: anywhere; }
+  .v3-md li > ul { margin: 6px 0 4px; padding-left: 18px; }
+  .v3-md > ol > li { margin-bottom: 14px; }
+  .v3-md > ol > li:last-child { margin-bottom: 0; }
+  .v3-inline code {
+    background: var(--code-bg);
+    color: var(--code-fg);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.89em;
+  }
+  .v3-inline strong { font-weight: 700; color: inherit; }
+
+  /* Cards */
+  .v3-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: var(--shadow-xs);
+    max-width: 100%;
+    overflow-x: clip;
+  }
+  .v3-card-stack { display: flex; flex-direction: column; gap: 14px; }
+  .v3-hook-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .v3-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: calc(11.5px * var(--font-scale));
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-body);
+  }
+  .v3-eyebrow-muted {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: calc(11.5px * var(--font-scale));
+    font-weight: 500;
+    color: var(--text-soft);
+  }
+  .v3-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--accent-blue);
+    flex-shrink: 0;
+  }
+  .v3-dot-pulse { animation: v3pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+  .v3-dot-sky { background: #0EA5E9; }
+  .v3-dot-rose { background: #F43F5E; }
+  @keyframes v3pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+  .v3-stim-box {
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--border-l-slate);
+    background: var(--surface-subtle);
+    padding: 14px;
+    font-size: calc(15px * var(--font-scale));
+  }
+  .v3-hook-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding-top: 2px;
+  }
+  .v3-opt-btn {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: calc(14px * var(--font-scale));
+    font-weight: 600;
+    line-height: 1.45;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+  .v3-opt-btn:hover { border-color: var(--border-l-slate); }
+  html.dark .v3-opt-btn:not(.is-correct):not(.is-correct-soft):not(.is-warn):not(.is-wrong) {
+    background: #1E293B;
+    color: #E2E8F0;
+    border-color: #334155;
+  }
+  .v3-opt-btn.is-correct {
+    border-color: var(--ok-border);
+    background: var(--ok-bg);
+    color: var(--ok-fg);
+    box-shadow: var(--shadow-2xs);
+  }
+  .v3-opt-btn.is-correct-soft {
+    border-color: var(--ok-border-soft);
+    background: var(--ok-bg-soft);
+    color: var(--ok-fg);
+  }
+  .v3-opt-btn.is-warn {
+    border-color: var(--warn-border);
+    background: var(--warn-bg);
+    color: var(--warn-fg);
+    box-shadow: var(--shadow-2xs);
+  }
+  .v3-opt-btn.is-wrong {
+    border-color: var(--err-border);
+    background: var(--err-bg);
+    color: var(--err-fg);
+    box-shadow: var(--shadow-2xs);
+  }
+  .v3-feedback-box {
+    display: none;
+    border-radius: 12px;
+    border-left: 4px solid var(--ok-border);
+    padding: 14px;
+    font-size: calc(14.5px * var(--font-scale));
+    line-height: 1.7;
+  }
+  .v3-feedback-box.open { display: block; }
+  .v3-feedback-box.is-ok {
+    background: var(--ok-bg);
+    border-left-color: var(--ok-border);
+    color: var(--ok-fg);
+  }
+  .v3-feedback-box.is-warn {
+    background: var(--warn-bg);
+    border-left-color: var(--warn-border);
+    color: var(--warn-fg);
+  }
+  .v3-feedback-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .v3-feedback-box .v3-md p { color: inherit; }
+
+  /* Dividers */
+  .v3-divider {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 26px 0;
+    user-select: none;
+  }
+  .v3-divider-line {
+    width: 100%;
+    border-top: 1px dashed var(--border-strong);
+  }
+  .v3-divider-line.solid { border-top: 1px solid var(--divider-line); }
+  .v3-divider-pill {
+    position: absolute;
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow-2xs);
+    white-space: nowrap;
+  }
+  .v3-divider-pill.zone {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: var(--divider-pill-bg);
+    color: var(--divider-pill-fg);
+    border-color: var(--divider-line);
+  }
+
+  /* Blue Gambaran Garis Besar card + daae53d table */
+  .v3-blue-card {
+    background: var(--blue-card-bg);
+    border: 1px solid var(--blue-card-border);
+    border-left: 4px solid var(--blue-card-left);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: var(--shadow-xs);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+  .v3-card-head { display: flex; align-items: center; gap: 8px; }
+  .v3-card-head h2 {
+    margin: 0;
+    font-size: calc(17px * var(--font-scale));
+    font-weight: 800;
+    color: var(--blue-title);
+    line-height: 1.3;
+  }
+  .v3-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 12px;
+    border: 1px solid var(--table-border);
+    background: var(--surface);
+    box-shadow: var(--shadow-2xs);
+  }
+  .v3-table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: calc(14px * var(--font-scale));
+    line-height: 1.6;
+  }
+  .v3-table thead {
+    background: var(--table-head-bg);
+    border-bottom: 1px solid var(--border-strong);
+    color: var(--table-head-fg);
+  }
+  .v3-table th {
+    padding: 10px 12px;
+    font-weight: 700;
+    font-size: calc(13.5px * var(--font-scale));
+    vertical-align: top;
+  }
+  .v3-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background-color 0.15s ease;
+  }
+  .v3-table tbody tr:last-child { border-bottom: none; }
+  .v3-table tbody tr:hover { background: var(--table-row-hover); }
+  .v3-table td {
+    padding: 12px;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+  .v3-cell-stack { display: flex; flex-direction: column; gap: 6px; }
+  .v3-pola-inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    line-height: 1.35;
+  }
+  .v3-pola-name {
+    font-weight: 800;
+    color: var(--text-strong);
+    font-size: calc(14px * var(--font-scale));
+  }
+  .v3-pola-sym {
+    display: inline-block;
+    background: var(--sym-bg);
+    color: var(--sym-fg);
+    border: 1px solid var(--sym-border);
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .v3-pola-ex {
+    font-size: calc(13.5px * var(--font-scale));
+    color: var(--text-body);
+    line-height: 1.55;
+  }
+  .v3-err-rule {
+    font-size: calc(13.5px * var(--font-scale));
+    font-weight: 600;
+    color: var(--text-strong);
+    line-height: 1.55;
+  }
+  .v3-wrong-box {
+    border-radius: 8px;
+    background: var(--wrong-bg);
+    border: 1px solid var(--wrong-border);
+    padding: 6px 10px;
+    font-size: calc(13px * var(--font-scale));
+    color: var(--wrong-fg);
+    line-height: 1.52;
+  }
+  .v3-wrong-label {
+    font-weight: 700;
+    color: var(--wrong-label);
+    margin-right: 4px;
+  }
+  .v3-table-note {
+    border-radius: 12px;
+    border: 1px solid var(--table-border);
+    background: var(--surface);
+    padding: 10px 14px;
+    font-size: calc(13.5px * var(--font-scale));
+  }
+
+  /* Amber Radar Jebakan UTBK card */
+  .v3-amber-card {
+    background: var(--amber-card-bg);
+    border: 1px solid var(--amber-card-border);
+    border-left: 4px solid var(--amber-card-left);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: var(--shadow-xs);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .v3-amber-card h2 {
+    margin: 0;
+    font-size: calc(17px * var(--font-scale));
+    font-weight: 800;
+    color: var(--amber-title);
+  }
+  .v3-trap-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: calc(15px * var(--font-scale));
+  }
+  .v3-trap-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .v3-trap-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 5px;
+    background: var(--amber-badge-bg);
+    color: var(--amber-badge-fg);
+    margin-top: 3px;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-2xs);
+  }
+  .v3-trap-text {
+    flex: 1;
+    min-width: 0;
+    line-height: 1.75;
+    color: var(--text-strong);
+  }
+
+  /* Zona 2 Variasi */
+  .v3-z2-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 2px;
+  }
+  .v3-z2-head h2 {
+    margin: 0;
+    font-size: calc(17px * var(--font-scale));
+    font-weight: 800;
+    color: var(--text-strong);
+  }
+  .v3-count-pill {
+    align-self: flex-start;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border-strong);
+    color: var(--text-body);
+  }
+  .v3-var-nav {
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--nav-box-bg);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .v3-var-nav-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .v3-var-nav-row + .v3-var-nav-row {
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  .v3-var-row-lbl {
+    width: 54px;
+    flex-shrink: 0;
+    line-height: 1.15;
+    user-select: none;
+    font-size: 10.5px;
+    color: var(--nav-lbl-sky);
+  }
+  .v3-var-row-lbl.is-rose { color: var(--nav-lbl-rose); }
+  .v3-var-row-lbl strong { display: block; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; }
+  .v3-var-row-lbl span { font-weight: 600; opacity: 0.85; }
+  .v3-var-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+    flex: 1;
+    min-width: 0;
+  }
+  .v3-var-grid.single {
+    grid-template-columns: repeat(auto-fit, minmax(36px, 1fr));
+    gap: 4px;
+  }
+  .v3-tab-btn {
+    height: 34px;
+    padding: 0 2px;
+    border-radius: 9px;
+    border: 1px solid var(--pill-border);
+    background: var(--pill-bg);
+    color: var(--pill-fg);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    white-space: nowrap;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+  .v3-tab-btn:hover { border-color: #38BDF8; }
+  .v3-tab-btn.active {
+    background: #0284C7;
+    border-color: #0284C7;
+    color: #FFFFFF;
+    font-weight: 800;
+    box-shadow: var(--shadow-xs);
+  }
+  .v3-tab-btn.is-tricky {
+    border-color: var(--pill-rose-border);
+    color: var(--pill-rose-fg);
+  }
+  .v3-tab-btn.is-tricky:hover { border-color: #FB7185; }
+  .v3-tab-btn.is-tricky.active {
+    background: #E11D48;
+    border-color: #E11D48;
+    color: #FFFFFF;
+  }
+  .v3-tab-dot {
+    display: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #10B981;
+    flex-shrink: 0;
+  }
+  .v3-tab-btn.is-read .v3-tab-dot { display: inline-block; }
+  .v3-tab-btn.active .v3-tab-dot { background: #FFFFFF; }
+
+  .v3-var-card {
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    border-top: 2px solid rgba(14, 165, 233, 0.85);
+    background: var(--surface);
+    box-shadow: var(--shadow-xs);
+    overflow: hidden;
+  }
+  .v3-var-card.is-tricky { border-top-color: #F43F5E; }
+  .v3-var-panel {
+    display: none;
+    padding: 14px;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .v3-var-panel.active { display: flex; }
+  .v3-var-panel-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .v3-badge-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .v3-tag {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--badge-sky-border);
+    background: var(--badge-sky-bg);
+    color: var(--badge-sky-fg);
+  }
+  .v3-tag.blue {
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--badge-blue-bg);
+    color: var(--badge-blue-fg);
+    border-color: var(--badge-blue-border);
+  }
+  .v3-tag.rose {
+    background: var(--badge-rose-bg);
+    color: var(--badge-rose-fg);
+    border-color: var(--badge-rose-border);
+  }
+  .v3-tag.amber {
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--badge-amber-bg);
+    color: var(--badge-amber-fg);
+    border-color: var(--badge-amber-border);
+  }
+  .v3-tag.slate {
+    background: var(--surface-alt);
+    color: var(--text-strong);
+    border-color: var(--border-strong);
+  }
+  .v3-var-title {
+    margin: 0;
+    font-size: calc(17px * var(--font-scale));
+    font-weight: 800;
+    color: var(--text-strong);
+    line-height: 1.35;
+  }
+  .v3-quote {
+    margin: 0;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--border-l-slate);
+    background: var(--surface-subtle);
+    font-size: calc(15px * var(--font-scale));
+  }
+  .v3-tc-wrap { display: flex; flex-direction: column; gap: 10px; }
+  .v3-tc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .v3-status-pill {
+    display: none;
+    align-items: center;
+    gap: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .v3-status-pill.show { display: inline-flex; }
+  .v3-status-pill.ok {
+    background: var(--ok-pill-bg);
+    color: var(--ok-pill-fg);
+    border: 1px solid rgba(16, 185, 129, 0.5);
+  }
+  .v3-status-pill.bad {
+    background: var(--warn-pill-bg);
+    color: var(--warn-pill-fg);
+    border: 1px solid rgba(245, 158, 11, 0.5);
+  }
+  .v3-tc-list { display: flex; flex-direction: column; gap: 8px; }
+  .v3-reveal-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: none;
+    padding: 4px 0;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+    align-self: center;
+  }
+  .v3-reveal-link:hover { color: var(--text-strong); }
+  .v3-reveal-link.hidden { display: none; }
+  .v3-var-explain {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .v3-var-explain.open { display: flex; }
+  .v3-bedah-block {
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .v3-bedah-h4 {
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .v3-kunci-card {
+    border-radius: 12px;
+    background: var(--ok-bg-soft);
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    border-left: 4px solid var(--ok-border);
+    padding: 14px;
+    color: var(--ok-fg);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .v3-kunci-card .v3-md p { color: inherit; }
+  .v3-kunci-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    color: var(--ok-fg);
+  }
+  .v3-var-footer {
+    border-top: 1px solid var(--border);
+    background: var(--card-foot-bg);
+    padding: 12px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .v3-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 7px 10px;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text-body);
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+  }
+  html.dark .v3-nav-btn:not(.primary) { background: #1E293B; color: #E2E8F0; border-color: #334155; }
+  .v3-nav-btn.primary {
+    background: var(--next-btn-bg);
+    color: var(--next-btn-fg);
+    border-color: transparent;
+  }
+  .v3-nav-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+  .v3-var-counter {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Indigo Ringkasan Kontras Cepat card */
+  .v3-indigo-card {
+    border-radius: 16px;
+    border: 1px solid var(--indigo-border);
+    border-left: 4px solid var(--indigo-left);
+    background: var(--indigo-bg);
+    padding: 14px;
+    box-shadow: var(--shadow-xs);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-x: clip;
+  }
+  .v3-indigo-head { display: flex; align-items: center; gap: 8px; }
+  .v3-indigo-head h3 {
+    margin: 0;
+    font-size: calc(16px * var(--font-scale));
+    font-weight: 800;
+    color: var(--indigo-title);
+  }
+  .v3-indigo-icon { color: var(--indigo-icon); flex-shrink: 0; }
+
+  /* Zona 3 Uji Pemahaman */
+  .v3-z3-head { padding: 0 2px; }
+  .v3-z3-head h2 {
+    margin: 2px 0 0;
+    font-size: calc(17px * var(--font-scale));
+    font-weight: 800;
+    color: var(--text-strong);
+  }
+  .v3-soal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .v3-soal-opts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .v3-quiz-opt {
+    width: 100%;
+    text-align: left;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: calc(14.5px * var(--font-scale));
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.55;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .v3-quiz-opt:hover { border-color: var(--border-l-slate); }
+  html.dark .v3-quiz-opt:not(.is-correct):not(.is-correct-soft):not(.is-wrong) {
+    background: rgba(30, 41, 59, 0.8);
+    color: #E2E8F0;
+    border-color: #334155;
+  }
+  .v3-quiz-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--opt-badge-bg);
+    color: var(--opt-badge-fg);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .v3-quiz-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .v3-quiz-opt.is-correct {
+    border: 2px solid var(--ok-border);
+    background: var(--ok-bg);
+    color: var(--ok-fg);
+  }
+  .v3-quiz-opt.is-correct .v3-quiz-badge { background: #10B981; color: #FFFFFF; }
+  .v3-quiz-opt.is-correct-soft {
+    border: 2px solid var(--ok-border-soft);
+    background: var(--ok-bg-soft);
+    color: var(--ok-fg);
+  }
+  .v3-quiz-opt.is-correct-soft .v3-quiz-badge { background: #10B981; color: #FFFFFF; }
+  .v3-quiz-opt.is-wrong {
+    border: 2px solid var(--err-border);
+    background: var(--err-bg);
+    color: var(--err-fg);
+  }
+  .v3-quiz-opt.is-wrong .v3-quiz-badge { background: #F43F5E; color: #FFFFFF; }
+
+  .v3-acc-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-subtle);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+  html.dark .v3-acc-btn { background: rgba(30, 41, 59, 0.65); color: #E2E8F0; border-color: #334155; }
+  .v3-acc-btn:hover { background: var(--surface-alt); }
+  .v3-acc-left { display: flex; align-items: center; gap: 8px; }
+  .v3-acc-chev { transition: transform 0.2s ease; flex-shrink: 0; color: var(--text-muted); }
+  .v3-acc-btn[aria-expanded="true"] .v3-acc-chev { transform: rotate(180deg); }
+  .v3-acc-body {
+    display: none;
+    margin-top: 8px;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    font-size: calc(15px * var(--font-scale));
+  }
+  html.dark .v3-acc-body { background: rgba(30, 41, 59, 0.42); border-color: #334155; }
+  .v3-acc-body.open { display: block; }
+  .v3-kunci-line { font-weight: 700; color: var(--text-strong); margin-bottom: 8px; }
+  .v3-kunci-line span { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #10B981; }
+
+  .v3-svg-wrap {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    overflow-x: auto;
+    text-align: center;
+  }
+  .v3-svg-wrap svg { max-width: 100%; height: auto; display: inline-block; }
+
+  .v3-page-footer {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .v3-back-footer {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-body);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .v3-back-footer:hover { background: var(--surface-alt); }
+  .v3-meta-foot { font-size: 11px; color: var(--text-muted); }
+
+  @media (min-width: 640px) {
+    .v3-header-inner { padding: 10px 32px; gap: 16px; }
+    .v3-header-left, .v3-header-right { gap: 10px; }
+    .v3-back-btn { padding: 5px 8px; }
+    .v3-back-label { display: inline; }
+    .v3-kode-pill { font-size: 12px; padding: 4px 10px; }
+    .v3-progress-track { display: block; }
+    .v3-font-ctrl button { padding: 5px 7px; }
+    .v3-article { padding: 0 32px 64px; }
+    .v3-zone { gap: 24px; }
+    .v3-h1 { font-size: calc(24px * var(--font-scale)); }
+    .v3-card, .v3-blue-card, .v3-amber-card, .v3-indigo-card, .v3-var-panel { padding: 24px; }
+    .v3-var-footer { padding: 16px 24px; }
+    .v3-hook-grid { grid-template-columns: 1fr 1fr; }
+    .v3-z2-head { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+    .v3-var-row-lbl { width: 66px; }
+    .v3-tab-btn { height: 36px; }
+    .v3-reveal-link { align-self: flex-start; }
+  }
+  @media (min-width: 768px) {
+    .v3-header-title { display: inline; }
+  }
+"""
+
+PREVIEW_V3_DAAE53D_JS = """
+<script>
+  (function () {
+    // 1. Theme toggle (default dark, persisted in localStorage)
+    const root = document.documentElement;
+    try {
+      const savedTheme = localStorage.getItem('skolace_preview_theme');
+      if (savedTheme === 'light') root.classList.remove('dark');
+      else root.classList.add('dark');
+    } catch (_) {
+      root.classList.add('dark');
+    }
+    const themeBtn = document.getElementById('v3-theme-btn');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const isDark = root.classList.toggle('dark');
+        try { localStorage.setItem('skolace_preview_theme', isDark ? 'dark' : 'light'); } catch (_) {}
+      });
+    }
+
+    // 2. Font scale controls (A- | 100% | A+), step 0.1, range 0.85..1.3
+    let fontScale = 1.0;
+    const btnDec = document.getElementById('v3-font-dec');
+    const btnReset = document.getElementById('v3-font-reset');
+    const btnInc = document.getElementById('v3-font-inc');
+    function applyFontScale(next) {
+      fontScale = Math.min(1.3, Math.max(0.85, Number(next.toFixed(2))));
+      root.style.setProperty('--font-scale', String(fontScale));
+      if (btnReset) btnReset.textContent = Math.round(fontScale * 100) + '%';
+      if (btnDec) btnDec.disabled = fontScale <= 0.85;
+      if (btnInc) btnInc.disabled = fontScale >= 1.3;
+    }
+    applyFontScale(1.0);
+    if (btnDec) btnDec.addEventListener('click', () => applyFontScale(fontScale - 0.1));
+    if (btnReset) btnReset.addEventListener('click', () => applyFontScale(1.0));
+    if (btnInc) btnInc.addEventListener('click', () => applyFontScale(fontScale + 0.1));
+
+    // 3. Progress tracking (matches AcaPeak daae53d formula)
+    const stateEl = document.getElementById('v3-state');
+    const totalTabs = Math.max(1, Number((stateEl && stateEl.dataset.totalTabs) || 1));
+    const totalSoal = Math.max(1, Number((stateEl && stateEl.dataset.totalSoal) || 1));
+    const hasTabs = Number((stateEl && stateEl.dataset.totalTabs) || 0) > 0;
+    const progressPct = document.getElementById('v3-progress-pct');
+    const progressFill = document.getElementById('v3-progress-fill');
+    const readCountEl = document.getElementById('v3-read-count');
+
+    let hookAnswered = false;
+    const readTabs = new Set();
+    const answeredSoal = new Set();
+
+    function updateProgress() {
+      let score = 10;
+      if (hookAnswered) score += 15;
+      score += Math.round((readTabs.size / totalTabs) * 55);
+      score += Math.round(Math.min(1, answeredSoal.size / totalSoal) * 20);
+      const finalScore = Math.min(100, Math.max(10, score));
+      if (progressPct) progressPct.textContent = finalScore + '%';
+      if (progressFill) progressFill.style.width = finalScore + '%';
+      if (readCountEl && hasTabs) readCountEl.textContent = readTabs.size + '/' + totalTabs + ' Selesai';
+    }
+    updateProgress();
+
+    // 4. Pemantik Logika (exam_hook) interactive options
+    const hookBtns = document.querySelectorAll('[data-hook-opt]');
+    const hookFb = document.getElementById('v3-hook-feedback');
+    const hookFbTitle = document.getElementById('v3-hook-feedback-title');
+    const hookCorrectIdx = Number((hookFb && hookFb.dataset.correctIdx) ?? -1);
+    hookBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const picked = Number(btn.dataset.hookOpt);
+        const isOk = picked === hookCorrectIdx;
+        hookAnswered = true;
+        hookBtns.forEach((b) => {
+          b.classList.remove('is-correct', 'is-warn');
+          if (Number(b.dataset.hookOpt) === picked) {
+            b.classList.add(isOk ? 'is-correct' : 'is-warn');
+          }
+        });
+        if (hookFb) {
+          hookFb.classList.add('open');
+          hookFb.classList.toggle('is-ok', isOk);
+          hookFb.classList.toggle('is-warn', !isOk);
+        }
+        if (hookFbTitle) {
+          hookFbTitle.innerHTML = isOk
+            ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Tepat Sekali!</span>'
+            : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Penjelasan Kilat:</span>';
+        }
+        updateProgress();
+      });
+    });
+
+    // 5. Zona 2 Variasi tabs + Prev/Next footer
+    const tabBtns = Array.from(document.querySelectorAll('.v3-tab-btn[data-var-idx]'));
+    const panels = Array.from(document.querySelectorAll('.v3-var-panel[data-var-idx]'));
+    const varCard = document.getElementById('v3-var-card');
+    const prevBtn = document.getElementById('v3-prev-var');
+    const nextBtn = document.getElementById('v3-next-var');
+    const counterEl = document.getElementById('v3-var-counter');
+    let activeIdx = 0;
+
+    function selectVariasi(idx) {
+      if (!panels.length) return;
+      activeIdx = Math.max(0, Math.min(panels.length - 1, idx));
+      tabBtns.forEach((b) => {
+        const isAct = Number(b.dataset.varIdx) === activeIdx;
+        b.classList.toggle('active', isAct);
+        b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        if (isAct && varCard) {
+          varCard.classList.toggle('is-tricky', b.classList.contains('is-tricky'));
+        }
+      });
+      panels.forEach((p) => {
+        p.classList.toggle('active', Number(p.dataset.varIdx) === activeIdx);
+      });
+      if (prevBtn) prevBtn.disabled = activeIdx === 0;
+      if (nextBtn) nextBtn.disabled = activeIdx === panels.length - 1;
+      if (counterEl) counterEl.textContent = (activeIdx + 1) + ' / ' + panels.length;
+    }
+
+    tabBtns.forEach((b) => b.addEventListener('click', () => selectVariasi(Number(b.dataset.varIdx))));
+    if (prevBtn) prevBtn.addEventListener('click', () => selectVariasi(activeIdx - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => selectVariasi(activeIdx + 1));
+    selectVariasi(0);
+
+    function markTabRead(varIdx) {
+      readTabs.add(varIdx);
+      const tab = document.querySelector('.v3-tab-btn[data-var-idx="' + varIdx + '"]');
+      if (tab) tab.classList.add('is-read');
+      updateProgress();
+    }
+
+    // 6. Tebak Cepat inside each Variasi panel
+    panels.forEach((panel) => {
+      const varIdx = Number(panel.dataset.varIdx);
+      const opts = panel.querySelectorAll('[data-tc-opt]');
+      const status = panel.querySelector('.v3-status-pill');
+      const explain = panel.querySelector('.v3-var-explain');
+      const directBtn = panel.querySelector('[data-reveal-var]');
+      const correctIdx = Number(panel.dataset.correctIdx ?? -1);
+
+      opts.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const picked = Number(btn.dataset.tcOpt);
+          const isOk = picked === correctIdx;
+          opts.forEach((b) => {
+            const bi = Number(b.dataset.tcOpt);
+            b.classList.remove('is-correct', 'is-correct-soft', 'is-wrong');
+            if (bi === picked) b.classList.add(isOk ? 'is-correct' : 'is-wrong');
+            else if (bi === correctIdx) b.classList.add('is-correct-soft');
+          });
+          if (status) {
+            status.classList.add('show');
+            status.classList.toggle('ok', isOk);
+            status.classList.toggle('bad', !isOk);
+            status.innerHTML = isOk ? '&#10003; Benar!' : '&#10005; Kurang Tepat';
+          }
+          if (explain) explain.classList.add('open');
+          if (directBtn) directBtn.classList.add('hidden');
+          markTabRead(varIdx);
+        });
+      });
+
+      if (directBtn) {
+        directBtn.addEventListener('click', () => {
+          opts.forEach((b) => {
+            if (Number(b.dataset.tcOpt) === correctIdx && !b.classList.contains('is-correct')) {
+              b.classList.add('is-correct-soft');
+            }
+          });
+          if (explain) explain.classList.add('open');
+          directBtn.classList.add('hidden');
+          markTabRead(varIdx);
+        });
+      }
+    });
+
+    // 7. Zona 3 Uji Pemahaman interactive 5-option buttons + accordion
+    document.querySelectorAll('.v3-soal-card[data-soal-no]').forEach((card) => {
+      const soalNo = card.dataset.soalNo;
+      const key = String(card.dataset.kunci || '').trim().toUpperCase();
+      const opts = card.querySelectorAll('[data-quiz-key]');
+      const status = card.querySelector('.v3-status-pill');
+      const accBtn = card.querySelector('.v3-acc-btn');
+      const accBody = card.querySelector('.v3-acc-body');
+
+      function setAccordion(open) {
+        if (accBtn) accBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (accBody) accBody.classList.toggle('open', open);
+      }
+
+      opts.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const picked = String(btn.dataset.quizKey || '').trim().toUpperCase();
+          const isOk = picked === key;
+          opts.forEach((b) => {
+            const bk = String(b.dataset.quizKey || '').trim().toUpperCase();
+            b.classList.remove('is-correct', 'is-correct-soft', 'is-wrong');
+            if (bk === picked) b.classList.add(isOk ? 'is-correct' : 'is-wrong');
+            else if (bk === key) b.classList.add('is-correct-soft');
+          });
+          if (status) {
+            status.classList.add('show');
+            status.classList.toggle('ok', isOk);
+            status.classList.toggle('bad', !isOk);
+            status.innerHTML = isOk ? '&#10003; Tepat' : '&#128161; Analisis';
+          }
+          setAccordion(true);
+          answeredSoal.add(soalNo);
+          updateProgress();
+        });
+      });
+
+      if (accBtn) {
+        accBtn.addEventListener('click', () => {
+          const isOpen = accBtn.getAttribute('aria-expanded') === 'true';
+          setAccordion(!isOpen);
+        });
+      }
+    });
+  })();
+</script>
+"""
+
+
+def _render_nested_md(text: str) -> str:
+    """Render ordered lists (1. / 2. / 3.) with nested indented bullet lists cleanly."""
+    lines = text.splitlines()
+    has_ol = any(re.match(r"^\d+\.\s+", ln.strip()) for ln in lines)
+    if not has_ol:
+        return render_block_md(text)
+    items: list[tuple[str, list[str]]] = []
+    cur_title: str | None = None
+    cur_bullets: list[str] = []
+    prefix_lines: list[str] = []
+    for raw in lines:
+        s = raw.strip()
+        if not s:
+            continue
+        m_ol = re.match(r"^\d+\.\s+(.*)$", s)
+        m_ul = re.match(r"^[-*•]\s+(.*)$", s)
+        if m_ol and not raw.startswith(("  ", "\t")):
+            if cur_title is not None:
+                items.append((cur_title, cur_bullets))
+            cur_title = m_ol.group(1)
+            cur_bullets = []
+        elif m_ul and cur_title is not None:
+            cur_bullets.append(m_ul.group(1))
+        elif cur_title is None:
+            prefix_lines.append(raw)
+        else:
+            cur_bullets.append(s)
+    if cur_title is not None:
+        items.append((cur_title, cur_bullets))
+    if not items:
+        return render_block_md(text)
+    out = []
+    if prefix_lines:
+        out.append(render_block_md("\n".join(prefix_lines)))
+    li_html = []
+    for title_md, bullets in items:
+        sub = ""
+        if bullets:
+            sub = "<ul>" + "".join(f"<li>{render_inline_md(b)}</li>" for b in bullets) + "</ul>"
+        li_html.append(f"<li>{render_inline_md(title_md)}{sub}</li>")
+    out.append(f"<ol>{''.join(li_html)}</ol>")
+    return "".join(out)
+
+
+def _render_v3_table(tabel: dict) -> str:
+    judul = str(tabel.get("judul") or "Gambaran Garis Besar")
+    raw_labels = tabel.get("label_kolom")
+    if isinstance(raw_labels, dict):
+        c1 = str(raw_labels.get("kolom_1") or "Pola & Contoh")
+        c2 = str(raw_labels.get("kolom_2") or "Cara Baca")
+        c3 = str(raw_labels.get("kolom_3") or "Dilanggar Jika")
+    elif isinstance(raw_labels, list) and len(raw_labels) >= 3:
+        c1, c2, c3 = str(raw_labels[0]), str(raw_labels[1]), str(raw_labels[2])
+    else:
+        c1, c2, c3 = "Pola & Contoh", "Cara Baca", "Dilanggar Jika"
+
+    rows_html: list[str] = []
+    for b in tabel.get("baris") or []:
+        if not isinstance(b, dict):
+            continue
+        nama_pola = str(b.get("nama_pola") or "").strip()
+        simbol = str(b.get("simbol") or "").strip()
+        contoh = str(b.get("contoh") or "").strip()
+        cara_baca = str(b.get("cara_baca") or "").strip()
+        aturan_salah = str(b.get("aturan_salah") or "").strip()
+        contoh_salah = str(b.get("contoh_salah") or "").strip()
+
+        sym_html = f'<code class="v3-pola-sym">{html.escape(simbol)}</code>' if simbol else ""
+        ex_html = f'<div class="v3-pola-ex v3-inline">{render_inline_md(contoh)}</div>' if contoh else ""
+        col1 = (
+            '<div class="v3-cell-stack">'
+            f'<div class="v3-pola-inline"><span class="v3-pola-name">{render_inline_md(nama_pola)}</span>{sym_html}</div>'
+            f"{ex_html}"
+            "</div>"
+        )
+        col2 = f'<div class="v3-inline">{render_inline_md(cara_baca)}</div>'
+        wrong_box = (
+            f'<div class="v3-wrong-box v3-inline"><span class="v3-wrong-label">Salah:</span>'
+            f"{render_inline_md(contoh_salah)}</div>"
+            if contoh_salah
+            else ""
+        )
+        col3 = (
+            '<div class="v3-cell-stack">'
+            f'<div class="v3-err-rule v3-inline">{render_inline_md(aturan_salah)}</div>'
+            f"{wrong_box}"
+            "</div>"
+        )
+        rows_html.append(f"<tr><td>{col1}</td><td>{col2}</td><td>{col3}</td></tr>")
+
+    parts = [f'<div class="v3-card-head"><span aria-hidden="true">&#128216;</span><h2>{html.escape(judul)}</h2></div>']
+    if tabel.get("catatan_atas_markdown"):
+        parts.append(f'<div class="v3-md">{render_block_md(str(tabel["catatan_atas_markdown"]))}</div>')
+    if rows_html:
+        parts.append(
+            '<div class="v3-table-wrap"><table class="v3-table">'
+            f'<thead><tr><th style="width:38%">{html.escape(c1)}</th>'
+            f'<th style="width:24%">{html.escape(c2)}</th>'
+            f'<th style="width:38%">{html.escape(c3)}</th></tr></thead>'
+            f'<tbody>{"".join(rows_html)}</tbody></table></div>'
+        )
+    if tabel.get("catatan_bawah_markdown"):
+        parts.append(f'<div class="v3-table-note v3-md">{render_block_md(str(tabel["catatan_bawah_markdown"]))}</div>')
+    return f'<div class="v3-blue-card">{"".join(parts)}</div>'
+
+
+def render_preview_v3_page(data: dict, meta: dict | None = None) -> tuple[str, str, int, int]:
+    """Render halaman preview interaktif sesuai desain AcaPeak commit daae53d (25 Des 2026)."""
+    kode = str(data.get("kode_subbab") or (meta or {}).get("kode") or "")
+    subtes = str(data.get("subtes") or (meta or {}).get("subtes") or "PU")
+    bab = str(data.get("bab") or "").strip()
+    judul = str(data.get("judul_subbab") or kode)
+    z1 = data.get("zona_1_peta_taktis") or {}
+    frek = clean_freq_label(str(z1.get("frekuensi_utbk") or ""))
+
+    chev_right = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:.65;flex-shrink:0"><path d="m9 18 6-6-6-6"/></svg>'
+    chev_left = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>'
+    chev_right_btn = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>'
+    chev_down = '<svg class="v3-acc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>'
+    flame_svg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>'
+    eye_svg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>'
+    sparkle_svg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>'
+    zap_svg = '<svg class="v3-indigo-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>'
+    bulb_svg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>'
+
+    z1_parts: list[str] = []
+    bc = f'<span>{html.escape(subtes)}</span>'
+    if bab:
+        bc += f"{chev_right}<strong>{html.escape(bab)}</strong>"
+    freq_html = (
+        f'<div class="v3-freq-row"><span class="v3-freq-pill">{flame_svg}'
+        f'<span>Frekuensi UTBK:</span><strong>{html.escape(frek)}</strong></span></div>'
+        if frek
+        else ""
+    )
+    z1_parts.append(
+        f'<div class="v3-title-block"><nav class="v3-breadcrumb" aria-label="Breadcrumb">{bc}</nav>'
+        f'<h1 class="v3-h1" id="subbab-title">{html.escape(judul)}</h1>{freq_html}</div>'
+    )
+
+    # 1. Pemantik Logika (Exam Hook)
+    hook = z1.get("exam_hook")
+    if isinstance(hook, dict) and hook.get("pertanyaan_pemantik"):
+        ans_idx = hook.get("jawaban_benar_index")
+        opsi_btns = "".join(
+            f'<button type="button" class="v3-opt-btn v3-inline" data-hook-opt="{i}">{render_inline_md(str(op))}</button>'
+            for i, op in enumerate(hook.get("opsi_cepat") or [])
+        )
+        penjelasan = str(hook.get("penjelasan_kilat") or "")
+        z1_parts.append(
+            '<div class="v3-card v3-card-stack">'
+            '<div class="v3-hook-head">'
+            '<span class="v3-eyebrow"><span class="v3-dot v3-dot-pulse"></span>Pemantik Logika</span>'
+            '<span class="v3-eyebrow-muted">Tebak Dulu</span></div>'
+            f'<div class="v3-stim-box v3-md">{render_block_md(str(hook["pertanyaan_pemantik"]))}</div>'
+            f'<div class="v3-hook-grid">{opsi_btns}</div>'
+            f'<div class="v3-feedback-box" id="v3-hook-feedback" data-correct-idx="{ans_idx if ans_idx is not None else -1}">'
+            '<div class="v3-feedback-title" id="v3-hook-feedback-title"></div>'
+            f'<div class="v3-md">{render_block_md(penjelasan)}</div>'
+            '</div></div>'
+        )
+
+    # Divider + Gambaran Garis Besar
+    tabel = z1.get("tabel_garis_besar")
+    konsep_raw = str(z1.get("konsep_inti_markdown") or "").strip()
+    if (isinstance(tabel, dict) and tabel.get("baris")) or konsep_raw:
+        z1_parts.append(
+            '<div class="v3-divider"><div class="v3-divider-line"></div>'
+            '<span class="v3-divider-pill">&#128216; Gambaran Garis Besar</span></div>'
+        )
+        if isinstance(tabel, dict) and tabel.get("baris"):
+            z1_parts.append(_render_v3_table(tabel))
+        else:
+            z1_parts.append(
+                '<div class="v3-blue-card">'
+                '<div class="v3-card-head"><span aria-hidden="true">&#128216;</span><h2>Gambaran Garis Besar</h2></div>'
+                f'<div class="v3-md">{render_block_md(konsep_raw)}</div></div>'
+            )
+
+    if z1.get("visual"):
+        vis_html = render_visual(z1["visual"])
+        if vis_html:
+            z1_parts.append(f'<div class="v3-card">{vis_html}</div>')
+
+    # Radar Jebakan UTBK
+    jebakan = z1.get("radar_jebakan_utbk") or []
+    if isinstance(jebakan, list) and jebakan:
+        traps_html = "".join(
+            f'<li><span class="v3-trap-num">{idx:02d}</span>'
+            f'<div class="v3-trap-text v3-inline">{render_inline_md(str(t))}</div></li>'
+            for idx, t in enumerate(jebakan, start=1)
+        )
+        z1_parts.append(
+            '<div class="v3-amber-card">'
+            '<div class="v3-card-head"><span aria-hidden="true">&#9888;&#65039;</span><h2>Radar Jebakan UTBK</h2></div>'
+            f'<ol class="v3-trap-list">{traps_html}</ol></div>'
+        )
+
+    sections = [f'<section class="v3-zone" aria-labelledby="subbab-title">{"".join(z1_parts)}</section>']
+
+    # Zona 2 — Variasi Pola Soal
+    variasi_list = [v for v in (data.get("zona_2_variasi_inti") or []) if isinstance(v, dict)]
+    if variasi_list:
+        sections.append(
+            '<div class="v3-divider"><div class="v3-divider-line solid"></div>'
+            '<span class="v3-divider-pill zone">Zona 2 &bull; Variasi Pola Soal</span></div>'
+        )
+        cats = [str(v.get("kategori_variasi") or "Variasi").strip() for v in variasi_list]
+        has_split = len(set(cats)) > 1 and any(
+            int(v.get("nomor_variasi") or (i + 1)) >= 6 for i, v in enumerate(variasi_list)
+        )
+
+        if has_split:
+            b1 = [(v, i) for i, v in enumerate(variasi_list) if int(v.get("nomor_variasi") or (i + 1)) <= 5]
+            b2 = [(v, i) for i, v in enumerate(variasi_list) if int(v.get("nomor_variasi") or (i + 1)) >= 6]
+            nav_rows = []
+            if b1:
+                p1 = "".join(
+                    f'<button type="button" class="v3-tab-btn{" active" if i == 0 else ""}" role="tab" '
+                    f'aria-selected="{"true" if i == 0 else "false"}" data-var-idx="{i}">'
+                    f'<span class="v3-tab-dot"></span><span>V{html.escape(str(v.get("nomor_variasi") or (i + 1)))}</span></button>'
+                    for v, i in b1
+                )
+                nav_rows.append(
+                    '<div class="v3-var-nav-row"><div class="v3-var-row-lbl"><strong>Bagian 1</strong><span>Umum</span></div>'
+                    f'<div class="v3-var-grid" role="tablist" aria-label="Bagian 1 Variasi Umum">{p1}</div></div>'
+                )
+            if b2:
+                p2 = "".join(
+                    f'<button type="button" class="v3-tab-btn is-tricky{" active" if i == 0 else ""}" role="tab" '
+                    f'aria-selected="{"true" if i == 0 else "false"}" data-var-idx="{i}">'
+                    f'<span class="v3-tab-dot"></span><span>V{html.escape(str(v.get("nomor_variasi") or (i + 1)))}</span></button>'
+                    for v, i in b2
+                )
+                nav_rows.append(
+                    '<div class="v3-var-nav-row"><div class="v3-var-row-lbl is-rose"><strong>Bagian 2</strong><span>Sulit</span></div>'
+                    f'<div class="v3-var-grid" role="tablist" aria-label="Bagian 2 Variasi Sulit">{p2}</div></div>'
+                )
+            nav_html = f'<div class="v3-var-nav">{"".join(nav_rows)}</div>'
+        else:
+            pills = "".join(
+                f'<button type="button" class="v3-tab-btn{" active" if i == 0 else ""}" role="tab" '
+                f'aria-selected="{"true" if i == 0 else "false"}" data-var-idx="{i}">'
+                f'<span class="v3-tab-dot"></span><span>V{html.escape(str(v.get("nomor_variasi") or (i + 1)))}</span></button>'
+                for i, v in enumerate(variasi_list)
+            )
+            nav_html = f'<div class="v3-var-nav"><div class="v3-var-grid single" role="tablist" aria-label="Daftar Variasi">{pills}</div></div>'
+
+        panels_html: list[str] = []
+        for i, v in enumerate(variasi_list):
+            no = int(v.get("nomor_variasi") or (i + 1))
+            is_tricky = has_split and no >= 6
+            nama = str(v.get("nama_variasi") or f"Variasi {no}")
+            stim = str(v.get("stimulus_mini") or "")
+            tebak = v.get("tebak_cepat") if isinstance(v.get("tebak_cepat"), dict) else {}
+            opsi_tc = tebak.get("opsi") if isinstance(tebak.get("opsi"), list) else []
+            ans_idx = tebak.get("jawaban_benar_index")
+            bedah = str(v.get("bedah_pola_markdown") or "")
+            kunci = str(v.get("kunci_pembeda") or "")
+
+            tag_cls = "v3-tag rose" if is_tricky else "v3-tag"
+            cat_badge = (
+                f'<span class="v3-tag {"amber" if is_tricky else "blue"}">{"Bagian 2 &bull; Sulit" if is_tricky else "Bagian 1 &bull; Umum"}</span>'
+                if has_split
+                else ""
+            )
+            vis_v = render_visual(v.get("visual"))
+            tc_block = ""
+            if opsi_tc:
+                tc_btns = "".join(
+                    f'<button type="button" class="v3-opt-btn v3-inline" data-tc-opt="{oi}">{render_inline_md(str(op))}</button>'
+                    for oi, op in enumerate(opsi_tc)
+                )
+                tc_block = (
+                    '<div class="v3-tc-wrap">'
+                    '<div class="v3-tc-head">'
+                    f'<span class="v3-eyebrow"><span class="v3-dot {"v3-dot-rose" if is_tricky else "v3-dot-sky"}"></span>Tebak Cepat</span>'
+                    '<span class="v3-status-pill"></span></div>'
+                    f'<div class="v3-tc-list">{tc_btns}</div>'
+                    f'<button type="button" class="v3-reveal-link" data-reveal-var="{i}">{eye_svg}<span>Lihat pembahasan langsung</span></button>'
+                    '</div>'
+                )
+            else:
+                tc_block = (
+                    f'<button type="button" class="v3-nav-btn" style="align-self:flex-start" data-reveal-var="{i}">'
+                    f'{eye_svg}<span>Lihat pembahasan</span></button>'
+                )
+
+            bedah_html = (
+                '<div class="v3-bedah-block"><h4 class="v3-bedah-h4">Bedah Pola &amp; Pembahasan</h4>'
+                f'<div class="v3-md">{render_block_md(bedah)}</div></div>'
+                if bedah
+                else ""
+            )
+            kunci_html = (
+                f'<div class="v3-kunci-card"><div class="v3-kunci-head">{sparkle_svg}'
+                '<span>Kunci Pembeda &amp; Jebakan:</span></div>'
+                f'<div class="v3-md">{render_block_md(kunci)}</div></div>'
+                if kunci
+                else ""
+            )
+            panels_html.append(
+                f'<div class="v3-var-panel{" active" if i == 0 else ""}" role="tabpanel" '
+                f'data-var-idx="{i}" data-correct-idx="{ans_idx if ans_idx is not None else -1}">'
+                '<div class="v3-var-panel-head">'
+                f'<div class="v3-badge-row"><span class="{tag_cls}">Variasi {no}</span>{cat_badge}</div>'
+                f'<h3 class="v3-var-title v3-inline">{render_inline_md(nama)}</h3></div>'
+                + (f'<blockquote class="v3-quote v3-md">{render_block_md(stim)}</blockquote>' if stim else "")
+                + (f'<div class="v3-svg-wrap">{vis_v}</div>' if vis_v else "")
+                + tc_block
+                + f'<div class="v3-var-explain">{bedah_html}{kunci_html}</div>'
+                '</div>'
+            )
+
+        z2_parts = [
+            '<div class="v3-z2-head">'
+            f'<h2 id="zona2-title">Eksplorasi {len(variasi_list)} Variasi Pola Soal</h2>'
+            f'<span class="v3-count-pill" id="v3-read-count">0/{len(variasi_list)} Selesai</span></div>',
+            nav_html,
+            f'<div class="v3-var-card" id="v3-var-card">{"".join(panels_html)}'
+            '<div class="v3-var-footer">'
+            f'<button type="button" class="v3-nav-btn" id="v3-prev-var">{chev_left}<span>Sebelumnya</span></button>'
+            f'<span class="v3-var-counter" id="v3-var-counter">1 / {len(variasi_list)}</span>'
+            f'<button type="button" class="v3-nav-btn primary" id="v3-next-var"><span>Berikutnya</span>{chev_right_btn}</button>'
+            '</div></div>',
+        ]
+        kontras = str(data.get("ringkasan_kontras_cepat_markdown") or "").strip()
+        if kontras:
+            z2_parts.append(
+                f'<div class="v3-indigo-card"><div class="v3-indigo-head">{zap_svg}<h3>Ringkasan Kontras Cepat</h3></div>'
+                f'<div class="v3-md">{_render_nested_md(kontras)}</div></div>'
+            )
+        sections.append(f'<section class="v3-zone" aria-labelledby="zona2-title">{"".join(z2_parts)}</section>')
+
+    # Zona 3 — Uji Pemahaman
+    soal_list = [s for s in (data.get("zona_3_uji_pemahaman") or []) if isinstance(s, dict)]
+    if soal_list:
+        sections.append(
+            '<div class="v3-divider"><div class="v3-divider-line solid"></div>'
+            '<span class="v3-divider-pill zone">Zona 3 &bull; Uji Pemahaman</span></div>'
+        )
+        soal_cards = []
+        for idx, s in enumerate(soal_list, start=1):
+            no = s.get("nomor_soal") or idx
+            tipe = str(s.get("tipe_soal_utbk") or "PG 5 Opsi").strip()
+            pertanyaan = str(s.get("pertanyaan_markdown") or "")
+            opsi = s.get("opsi_jawaban") if isinstance(s.get("opsi_jawaban"), list) else []
+            kunci = str(s.get("kunci_jawaban") or "").strip().upper()
+            bedah = DUP_KUNCI_RE.sub("", str(s.get("bedah_cepat_markdown") or "")).strip()
+
+            opts_html = []
+            for oi, raw_op in enumerate(opsi):
+                op_str = str(raw_op)
+                m = re.match(r"^([A-Ea-e])\.\s*(.*)", op_str, re.DOTALL)
+                op_key = m.group(1).upper() if m else chr(65 + oi)
+                clean_txt = m.group(2) if m else op_str
+                opts_html.append(
+                    f'<button type="button" class="v3-quiz-opt" data-quiz-key="{html.escape(op_key)}">'
+                    f'<span class="v3-quiz-badge">{html.escape(op_key)}</span>'
+                    f'<span class="v3-quiz-text v3-inline">{render_inline_md(clean_txt)}</span></button>'
+                )
+
+            acc_html = ""
+            if bedah:
+                acc_html = (
+                    '<div>'
+                    f'<button type="button" class="v3-acc-btn" aria-expanded="false">'
+                    f'<span class="v3-acc-left">{bulb_svg}<span>Pembahasan &amp; Analisis Pengecoh</span></span>{chev_down}</button>'
+                    '<div class="v3-acc-body">'
+                    f'<div class="v3-kunci-line">Kunci Jawaban: <span>{html.escape(kunci)}</span></div>'
+                    f'<div class="v3-md">{render_block_md(bedah)}</div></div></div>'
+                )
+
+            vis_s = render_visual(s.get("visual"))
+            soal_cards.append(
+                f'<div class="v3-card v3-card-stack v3-soal-card" data-soal-no="{html.escape(str(no))}" data-kunci="{html.escape(kunci)}">'
+                '<div class="v3-soal-head">'
+                f'<div class="v3-badge-row"><span class="v3-tag slate">Soal {html.escape(str(no))}</span>'
+                + (f'<span class="v3-tag blue">{html.escape(tipe)}</span>' if tipe else "")
+                + '</div><span class="v3-status-pill"></span></div>'
+                + (f'<div class="v3-svg-wrap">{vis_s}</div>' if vis_s else "")
+                + f'<div class="v3-md">{render_block_md(pertanyaan)}</div>'
+                + f'<div class="v3-soal-opts">{"".join(opts_html)}</div>'
+                + acc_html
+                + '</div>'
+            )
+
+        sections.append(
+            '<section class="v3-zone" aria-labelledby="zona3-title">'
+            '<div class="v3-z3-head"><span class="v3-eyebrow-muted" style="text-transform:uppercase;letter-spacing:.05em;font-weight:700;">Zona 3 &bull; Active Recall</span>'
+            f'<h2 id="zona3-title">Uji Pemahaman ({len(soal_list)} Soal Sulit &mdash; 5 Opsi UTBK)</h2></div>'
+            + "".join(soal_cards)
+            + '</section>'
+        )
+
+    return judul, "\n".join(sections), len(variasi_list), len(soal_list)
+
+
+def wrap_preview_v3_html(
+    title: str,
+    body_html: str,
+    source_rel: str,
+    kode_subbab: str,
+    total_tabs: int,
+    total_soal: int,
+) -> str:
+    now_str = datetime.now(WIB).strftime("%Y-%m-%d %H:%M WIB")
+    kode_disp = html.escape((kode_subbab or "MODUL").upper())
+    title_esc = html.escape(title)
+    chev_left = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>'
+    sun_svg = '<svg class="v3-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>'
+    moon_svg = '<svg class="v3-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>'
+    return f"""<!doctype html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>{title_esc} — Preview UTBK</title>
+  <style>{PREVIEW_V3_DAAE53D_CSS}</style>{KATEX_HEAD}
+</head>
+<body>
+  <div id="v3-state" data-total-tabs="{total_tabs}" data-total-soal="{total_soal}" hidden></div>
+  <header class="v3-header">
+    <div class="v3-header-inner">
+      <div class="v3-header-left">
+        <a href="index.html" class="v3-back-btn" aria-label="Kembali ke Daftar Preview" title="Kembali ke Daftar Preview">{chev_left}<span class="v3-back-label">Preview</span></a>
+        <span class="v3-kode-pill">{kode_disp}</span>
+        <span class="v3-header-title">{title_esc}</span>
+      </div>
+      <div class="v3-header-right">
+        <div class="v3-progress-wrap">
+          <span class="v3-progress-pct" id="v3-progress-pct">10%</span>
+          <div class="v3-progress-track"><div class="v3-progress-fill" id="v3-progress-fill" style="width:10%"></div></div>
+        </div>
+        <div class="v3-font-ctrl" aria-label="Ukuran teks">
+          <button type="button" id="v3-font-dec" aria-label="Perkecil Ukuran Teks">A-</button>
+          <button type="button" id="v3-font-reset" aria-label="Reset Ukuran Normal">100%</button>
+          <button type="button" id="v3-font-inc" aria-label="Perbesar Ukuran Teks">A+</button>
+        </div>
+        <button type="button" class="v3-theme-btn" id="v3-theme-btn" aria-label="Ganti tema terang/gelap">{sun_svg}{moon_svg}</button>
+      </div>
+    </div>
+  </header>
+  <main class="v3-main">
+    <article class="v3-article">
+      {body_html}
+      <footer class="v3-page-footer">
+        <a href="index.html" class="v3-back-footer">{chev_left}<span>Kembali ke Daftar Preview</span></a>
+        <span class="v3-meta-foot">{html.escape(source_rel)} &middot; {now_str}</span>
+      </footer>
+    </article>
+  </main>
+  {PREVIEW_V3_DAAE53D_JS}
+</body>
+</html>
+"""
+
+
 def build_file(path: Path, tracker_index: dict[str, dict]) -> tuple[str, Path, str, str]:
     PREVIEW_DIR.mkdir(parents=True, exist_ok=True)
     try:
@@ -3635,6 +5594,7 @@ def build_file(path: Path, tracker_index: dict[str, dict]) -> tuple[str, Path, s
     raw = path.read_text(encoding="utf-8")
     subtes = "LAIN"
     use_legacy_module = False
+    out_path = PREVIEW_DIR / f"{path.stem}.html"
     if path.suffix.lower() == ".json":
         data = json.loads(raw)
         if isinstance(data, dict):
@@ -3642,17 +5602,20 @@ def build_file(path: Path, tracker_index: dict[str, dict]) -> tuple[str, Path, s
             meta = tracker_index.get(kode_key)
             sub_raw = str(data.get("kode_subbab") or path.stem).split("-")[0].upper()
             subtes = sub_raw if sub_raw else "LAIN"
-            use_legacy_module = subtes == "PU" or _is_empty_module_data(data)
-            if subtes == "PU":
-                title, body_html = render_three_zone_page_legacy(data, meta)
-            else:
-                title, body_html = render_three_zone_page(data, meta)
+            if subtes == "PU" and not _is_empty_module_data(data):
+                title, body_html, total_tabs, total_soal = render_preview_v3_page(data, meta)
+                out_path.write_text(
+                    wrap_preview_v3_html(title, body_html, source_rel, kode_key, total_tabs, total_soal),
+                    encoding="utf-8",
+                )
+                return title, out_path, source_rel, subtes
+            use_legacy_module = _is_empty_module_data(data)
+            title, body_html = render_three_zone_page(data, meta)
         else:
             title, body_html = source_rel, f'<div class="card"><pre>{html.escape(raw[:4000])}</pre></div>'
     else:
         title, body_html = render_markdown_page(raw, source_rel)
 
-    out_path = PREVIEW_DIR / f"{path.stem}.html"
     out_path.write_text(
         wrap_html(title, body_html, source_rel, use_legacy_module=use_legacy_module),
         encoding="utf-8",
