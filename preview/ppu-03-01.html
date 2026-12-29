@@ -650,11 +650,11 @@
   }
   .v3-table {
     width: 100%;
-    min-width: 560px;
+    min-width: 480px;
     border-collapse: collapse;
     text-align: left;
-    font-size: calc(14px * var(--font-scale));
-    line-height: 1.6;
+    font-size: calc(13px * var(--font-scale));
+    line-height: 1.45;
   }
   .v3-table thead {
     background: var(--table-head-bg);
@@ -662,9 +662,9 @@
     color: var(--table-head-fg);
   }
   .v3-table th {
-    padding: 10px 12px;
+    padding: 7px 8px;
     font-weight: 700;
-    font-size: calc(13.5px * var(--font-scale));
+    font-size: calc(12.5px * var(--font-scale));
     vertical-align: top;
   }
   .v3-table tbody tr {
@@ -674,11 +674,11 @@
   .v3-table tbody tr:last-child { border-bottom: none; }
   .v3-table tbody tr:hover { background: var(--table-row-hover); }
   .v3-table td {
-    padding: 12px;
+    padding: 8px;
     vertical-align: top;
     color: var(--text-body);
   }
-  .v3-cell-stack { display: flex; flex-direction: column; gap: 6px; }
+  .v3-cell-stack { display: flex; flex-direction: column; gap: 4px; }
   .v3-pola-inline {
     display: flex;
     flex-wrap: wrap;
@@ -729,7 +729,12 @@
     margin-right: 4px;
   }
   .v3-table.cols-4 {
-    min-width: 780px;
+    min-width: 520px;
+    table-layout: fixed;
+  }
+  .v3-table.cols-4 th,
+  .v3-table.cols-4 td {
+    overflow-wrap: break-word;
   }
   .v3-syarat-list {
     list-style: none;
@@ -737,14 +742,14 @@
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 4px;
   }
   .v3-syarat-list li {
     display: flex;
     align-items: flex-start;
-    gap: 6px;
-    font-size: calc(13.5px * var(--font-scale));
-    line-height: 1.52;
+    gap: 5px;
+    font-size: calc(12.5px * var(--font-scale));
+    line-height: 1.42;
     color: var(--text-body);
   }
   .v3-syarat-check {
@@ -756,13 +761,13 @@
   .v3-jebakan-list {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 6px;
   }
   .v3-jebakan-item {
     display: flex;
     flex-direction: column;
-    gap: 5px;
-    padding-bottom: 9px;
+    gap: 3px;
+    padding-bottom: 6px;
     border-bottom: 1px dashed var(--border);
   }
   .v3-jebakan-item:last-child {
@@ -772,11 +777,11 @@
   .v3-jebakan-poin {
     display: flex;
     align-items: flex-start;
-    gap: 6px;
-    font-size: calc(13.5px * var(--font-scale));
+    gap: 5px;
+    font-size: calc(12.5px * var(--font-scale));
     font-weight: 600;
     color: var(--text-strong);
-    line-height: 1.5;
+    line-height: 1.4;
   }
   .v3-jebakan-num {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -792,14 +797,14 @@
     margin-top: 1px;
   }
   .v3-jebakan-ex {
-    border-radius: 8px;
+    border-radius: 6px;
     background: var(--wrong-bg);
     border: 1px solid var(--wrong-border);
     border-left: 3px solid var(--wrong-label);
-    padding: 6px 9px;
-    font-size: calc(12.8px * var(--font-scale));
+    padding: 4px 7px;
+    font-size: calc(12px * var(--font-scale));
     color: var(--wrong-fg);
-    line-height: 1.55;
+    line-height: 1.42;
   }
   .v3-hl {
     background: var(--hl-bg);
