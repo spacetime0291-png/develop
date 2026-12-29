@@ -3486,15 +3486,14 @@ LEGACY_67DD332_JS = """
     const scales = [0.85, 0.92, 1, 1.1, 1.2, 1.32];
     let idx = 2;
     const root = document.documentElement;
-    const pct = document.getElementById('font-pct');
-    function applyScale() {
-      const s = scales[idx];
-      root.style.setProperty('--font-scale', String(s));
-      if (pct) pct.textContent = Math.round(s * 100) + '%';
-    }
     const btnDec = document.getElementById('font-dec');
     const btnReset = document.getElementById('font-reset');
     const btnInc = document.getElementById('font-inc');
+    function applyScale() {
+      const s = scales[idx];
+      root.style.setProperty('--font-scale', String(s));
+      if (btnReset) btnReset.textContent = Math.round(s * 100) + '%';
+    }
     if (btnDec) btnDec.addEventListener('click', () => { if (idx > 0) { idx--; applyScale(); } });
     if (btnReset) btnReset.addEventListener('click', () => { idx = 2; applyScale(); });
     if (btnInc) btnInc.addEventListener('click', () => { if (idx < scales.length - 1) { idx++; applyScale(); } });
@@ -3555,7 +3554,6 @@ def wrap_html(
         font_ctrl = (
             '<div class="font-ctrl" aria-label="Ukuran teks">'
             '<button type="button" id="font-dec">A-</button>'
-            '<span class="font-pct" id="font-pct">100%</span>'
             '<button type="button" id="font-reset">100%</button>'
             '<button type="button" id="font-inc">A+</button>'
             "</div>"
