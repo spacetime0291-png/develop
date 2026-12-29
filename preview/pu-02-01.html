@@ -11,7 +11,6 @@
     --bg: #0B1120;
     --surface: #111827;
     --surface-2: #0F172A;
-    --surface-3: #162033;
     --border: #1E293B;
     --border-strong: #334155;
     --text: #E2E8F0;
@@ -20,29 +19,23 @@
     --accent: #38BDF8;
     --accent-soft: #7DD3FC;
     --ok: #22C55E;
-    --ok-soft: rgba(20, 83, 45, 0.34);
     --ok-text: #4ADE80;
-    --err: #EF4444;
-    --err-soft: rgba(127, 29, 29, 0.3);
-    --err-text: #FCA5A5;
     --warn-text: #FCD34D;
-    --warn-soft: rgba(245, 158, 11, 0.14);
   }
   * { box-sizing: border-box; }
-  html, body { max-width: 100%; overflow-x: hidden; }
   body {
     margin: 0;
-    padding: 10px 8px 48px;
+    padding: 12px 10px 48px;
     background: var(--bg);
     color: var(--text);
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 15px;
-    line-height: 1.58;
+    line-height: 1.6;
   }
   .container {
     width: 100%;
     max-width: 460px;
-    min-width: 0;
+    min-width: 300px;
     margin: 0 auto;
   }
   .topbar {
@@ -55,10 +48,10 @@
     color: var(--text-muted);
     position: sticky;
     top: 0;
-    z-index: 25;
-    background: rgba(11, 17, 32, 0.96);
+    z-index: 20;
+    background: rgba(11, 17, 32, 0.94);
     backdrop-filter: blur(8px);
-    padding: 7px 2px;
+    padding: 8px 2px;
     border-bottom: 1px solid var(--border);
   }
   .topbar a {
@@ -70,7 +63,7 @@
   .font-ctrl {
     display: inline-flex;
     align-items: center;
-    gap: 2px;
+    gap: 4px;
     background: var(--surface);
     border: 1px solid var(--border-strong);
     border-radius: 999px;
@@ -82,61 +75,42 @@
     color: var(--text-strong);
     font-size: 12px;
     font-weight: 700;
-    padding: 4px 10px;
+    padding: 3px 8px;
     border-radius: 999px;
     cursor: pointer;
-    min-width: 30px;
   }
   .font-ctrl button:hover { background: #1E293B; }
-  .font-ctrl button#font-reset {
+  .font-ctrl .font-pct {
+    font-size: 11px;
     color: var(--accent-soft);
-    border-left: 1px solid var(--border);
-    border-right: 1px solid var(--border);
-    border-radius: 0;
+    min-width: 34px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
   }
   #content-root {
     font-size: calc(15px * var(--font-scale));
-    line-height: 1.58;
-    min-width: 0;
-  }
-  #content-root, .card, .card-soft, .rule-card, .diff-card, .tc-box,
-  .xray-box, .bs-card, .drawer-card, .drawer-item, .opsi-item,
-  p, li, h1, h2, h3, td, th, blockquote {
-    overflow-wrap: anywhere;
-    word-break: break-word;
-    min-width: 0;
+    line-height: 1.6;
   }
   #content-root h1 {
-    margin: 0 0 6px;
-    font-size: 1.28em;
+    margin: 0 0 8px;
+    font-size: 1.32em;
     line-height: 1.3;
     color: var(--text-strong);
   }
   #content-root h2 {
     margin: 0 0 8px;
-    font-size: 1.02em;
-    line-height: 1.35;
+    font-size: 1.04em;
     color: var(--accent-soft);
   }
   #content-root h3 {
-    margin: 10px 0 6px;
+    margin: 12px 0 6px;
     font-size: 0.96em;
-    line-height: 1.38;
     color: var(--text-strong);
   }
   #content-root p { margin: 0 0 8px; font-size: 1em; }
   #content-root p:last-child { margin-bottom: 0; }
   #content-root ul, #content-root ol { margin: 6px 0 10px 18px; padding: 0; font-size: 1em; }
   #content-root li { margin-bottom: 5px; }
-  blockquote {
-    margin: 8px 0;
-    padding: 9px 11px;
-    background: var(--surface-2);
-    border-left: 3px solid var(--accent);
-    border-radius: 0 10px 10px 0;
-    color: var(--text-strong);
-    font-size: 0.95em;
-  }
   .badge {
     display: inline-block;
     padding: 2px 8px;
@@ -144,38 +118,18 @@
     background: #1E293B;
     border: 1px solid var(--border-strong);
     color: var(--accent-soft);
-    font-size: 0.72em;
-    font-weight: 700;
+    font-size: 0.74em;
+    font-weight: 600;
   }
   .badge-freq {
     display: inline-block;
     padding: 2px 9px;
     border-radius: 999px;
-    background: var(--warn-soft);
+    background: rgba(245, 158, 11, 0.14);
     border: 1px solid rgba(245, 158, 11, 0.4);
     color: var(--warn-text);
-    font-size: 0.72em;
+    font-size: 0.75em;
     font-weight: 600;
-  }
-  .badge-pola {
-    display: inline-block;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: rgba(56, 189, 248, 0.14);
-    border: 1px solid rgba(56, 189, 248, 0.42);
-    color: #BAE6FD;
-    font-size: 0.71em;
-    font-weight: 700;
-  }
-  .badge-en {
-    display: inline-block;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: rgba(167, 139, 250, 0.16);
-    border: 1px solid rgba(167, 139, 250, 0.42);
-    color: #DDD6FE;
-    font-size: 0.71em;
-    font-weight: 700;
   }
   .meta-row {
     display: flex;
@@ -188,37 +142,19 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 13px;
+    padding: 14px;
     margin-bottom: 12px;
   }
   .card-soft {
     background: var(--surface-2);
     border: 1px solid var(--border);
     border-radius: 11px;
-    padding: 10px 12px;
+    padding: 11px 12px;
     margin-top: 10px;
-  }
-  .card-intro {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--accent);
-    border-radius: 10px;
-    padding: 10px 12px;
-    margin-top: 10px;
-    font-size: 0.94em;
-  }
-  .card-warn {
-    background: rgba(127, 29, 29, 0.25);
-    border: 1px solid rgba(239, 68, 68, 0.55);
-    border-radius: 10px;
-    padding: 10px 12px;
-    color: var(--err-text);
-    font-size: 0.88em;
-    margin: 8px 0;
   }
   code {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.86em;
+    font-size: 0.88em;
     background: #1E293B;
     padding: 1px 5px;
     border-radius: 4px;
@@ -230,8 +166,8 @@
     border-radius: 10px;
     padding: 10px 12px;
     overflow-x: auto;
-    font-size: 0.8em;
-    line-height: 1.48;
+    font-size: 0.82em;
+    line-height: 1.5;
   }
   .svg-wrap {
     background: var(--surface-2);
@@ -239,142 +175,31 @@
     border-radius: 12px;
     padding: 8px;
     margin: 10px 0;
-    overflow: hidden;
+    overflow-x: auto;
     text-align: center;
   }
   .svg-wrap svg {
-    width: 100%;
     max-width: 100%;
     height: auto;
-    display: block;
-    margin: 0 auto;
-  }
-  .cell-sub {
-    color: var(--text-muted);
-    font-size: 0.88em;
-    line-height: 1.48;
-  }
-  .cell-simbol {
     display: inline-block;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.82em;
-    color: var(--accent-soft);
-    background: #1E293B;
-    border: 1px solid var(--border-strong);
-    padding: 1px 6px;
-    border-radius: 6px;
-    font-weight: 600;
   }
-  /* Stacked Rule Card (pengganti tabel 3 kolom sempit di HP 360px) */
-  .rule-list { display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }
-  .rule-card {
-    background: var(--surface-2);
-    border: 1px solid var(--border-strong);
-    border-radius: 11px;
-    padding: 10px 11px;
-  }
-  .rule-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    margin-bottom: 5px;
-  }
-  .rule-title { font-weight: 700; color: var(--text-strong); font-size: 0.94em; }
-  .rule-example {
-    font-size: 0.88em;
-    color: var(--text);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 7px 9px;
-    margin-bottom: 7px;
-  }
-  .rule-pair { display: flex; flex-direction: column; gap: 6px; }
-  .rule-ok, .rule-err {
-    border-radius: 8px;
-    padding: 7px 9px;
-    font-size: 0.87em;
-    line-height: 1.45;
-  }
-  .rule-ok {
-    background: rgba(20, 83, 45, 0.22);
-    border: 1px solid rgba(34, 197, 94, 0.35);
-    border-left: 3px solid var(--ok);
-  }
-  .rule-err {
-    background: rgba(127, 29, 29, 0.22);
-    border: 1px solid rgba(239, 68, 68, 0.35);
-    border-left: 3px solid var(--err);
-  }
-  .rule-tag {
-    display: block;
-    font-size: 0.78em;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    margin-bottom: 2px;
-  }
-  .rule-ok .rule-tag { color: var(--ok-text); }
-  .rule-err .rule-tag { color: var(--err-text); }
-  /* Stacked Diff Card (T1B Salah -> Benar) */
-  .diff-list { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
-  .diff-card {
-    background: var(--surface-2);
-    border: 1px solid var(--border-strong);
-    border-radius: 10px;
-    padding: 9px 10px;
-    font-size: 0.89em;
-  }
-  .diff-label { font-size: 0.76em; font-weight: 700; color: var(--accent-soft); margin-bottom: 5px; }
-  .diff-bad {
-    background: var(--err-soft);
-    border-left: 3px solid var(--err);
-    padding: 6px 8px;
-    border-radius: 6px;
-    margin-bottom: 5px;
-    color: #FEE2E2;
-  }
-  .diff-good {
-    background: var(--ok-soft);
-    border-left: 3px solid var(--ok);
-    padding: 6px 8px;
-    border-radius: 6px;
-    color: #DCFCE7;
-  }
-  .diff-note {
-    margin-top: 5px;
-    font-size: 0.84em;
-    color: var(--text-muted);
-  }
-  /* Safe-Scroll Trace Table (khusus T2B / tabel data) */
-  .scroll-hint {
-    display: none;
-    font-size: 0.74em;
-    color: var(--accent-soft);
-    margin: 2px 0 4px;
-    text-align: right;
-  }
-  .scroll-hint.show { display: block; }
   .table-wrap {
     width: 100%;
     overflow-x: auto;
     margin: 8px 0;
     border-radius: 10px;
     border: 1px solid var(--border-strong);
-    -webkit-overflow-scrolling: touch;
   }
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.84em;
+    font-size: 0.85em;
     line-height: 1.42;
   }
   th, td {
     border-bottom: 1px solid var(--border);
     border-right: 1px solid var(--border);
-    padding: 7px 8px;
+    padding: 8px 7px;
     text-align: left;
     vertical-align: top;
   }
@@ -384,42 +209,71 @@
     background: #1E293B;
     color: var(--text-strong);
     font-weight: 700;
+    font-size: 0.92em;
   }
   .cell-top {
     font-weight: 700;
     color: var(--text-strong);
     margin-bottom: 3px;
   }
+  .cell-sub {
+    color: var(--text-muted);
+    font-size: 0.93em;
+  }
   .cell-err-top {
     font-weight: 600;
     color: #FCA5A5;
     margin-bottom: 3px;
   }
-  .trace-table-wrap table { min-width: 340px; width: max-content; }
-  .trace-table-wrap th:first-child,
-  .trace-table-wrap td:first-child {
-    position: sticky;
-    left: 0;
-    z-index: 2;
-    background: #172033;
-    font-weight: 700;
+  .cell-simbol {
+    display: inline-block;
+    margin-left: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88em;
     color: var(--accent-soft);
-    box-shadow: 2px 0 4px rgba(0, 0, 0, 0.35);
+    background: #1E293B;
+    padding: 0 5px;
+    border-radius: 4px;
+    font-weight: 600;
   }
-  /* Navigasi variasi 1 deret progresif */
-  .var-nav { margin: 8px 0 12px; }
-  .var-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .var-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 10px 0 12px;
+  }
+  .var-nav-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+  .var-nav-single {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+  .var-nav-single .var-pills {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .var-pills {
+    display: flex;
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
   .var-pill {
     border: 1px solid var(--border-strong);
     background: var(--surface-2);
     color: var(--text);
     border-radius: 8px;
-    padding: 6px 10px;
-    font-size: 0.8em;
+    padding: 5px 8px;
+    font-size: 0.78em;
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
-    min-width: 38px;
+    min-width: 34px;
     text-align: center;
   }
   .var-pill.active {
@@ -429,249 +283,31 @@
   }
   .var-panel { display: none; }
   .var-panel.active { display: block; }
-  .legacy-note {
-    font-size: 0.75em;
-    color: var(--warn-text);
-    margin: 0 0 8px;
-    background: var(--warn-soft);
-    border: 1px solid rgba(245, 158, 11, 0.35);
-    border-radius: 8px;
-    padding: 5px 8px;
-  }
-  /* Tebak Cepat eksplisit & interaktif */
-  .tc-box {
-    background: var(--surface-3);
-    border: 1px solid var(--border-strong);
-    border-radius: 11px;
-    padding: 10px;
-    margin: 10px 0 6px;
-  }
-  .tc-tag {
-    display: inline-block;
-    font-size: 0.7em;
-    font-weight: 800;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--accent-soft);
-    margin-bottom: 4px;
-  }
-  .tc-question {
-    font-weight: 600;
-    color: var(--text-strong);
-    font-size: 0.94em;
-    margin-bottom: 8px;
-  }
-  .tc-explain {
-    background: var(--surface-2);
-    border-left: 3px solid var(--ok);
-    border-radius: 0 8px 8px 0;
-    padding: 8px 10px;
-    margin-bottom: 10px;
-    font-size: 0.89em;
-  }
   .opsi-item {
     display: flex;
-    align-items: flex-start;
     gap: 8px;
-    width: 100%;
-    text-align: left;
     padding: 8px 10px;
     margin-bottom: 6px;
     border-radius: 10px;
     background: var(--surface-2);
     border: 1px solid var(--border);
-    color: var(--text);
-    font-size: 0.92em;
-    font-family: inherit;
-    line-height: 1.46;
+    font-size: 0.94em;
   }
-  button.opsi-item { cursor: pointer; }
-  button.opsi-item:hover { border-color: var(--accent); }
-  .opsi-item:last-child { margin-bottom: 0; }
   .opsi-item.benar {
     border-color: var(--ok);
-    background: var(--ok-soft);
-    color: var(--text-strong);
-  }
-  .opsi-item.salah {
-    border-color: var(--err);
-    background: var(--err-soft);
-    color: #FEE2E2;
+    background: rgba(20, 83, 45, 0.35);
   }
   .opsi-label {
-    font-weight: 800;
+    font-weight: 700;
     color: var(--accent);
-    min-width: 20px;
-    flex-shrink: 0;
+    min-width: 18px;
   }
   .opsi-item.benar .opsi-label { color: var(--ok-text); }
-  .opsi-item.salah .opsi-label { color: var(--err-text); }
-  .opsi-text { flex: 1; min-width: 0; }
-  /* X-Ray Bukti (T4) */
-  .xray-box {
-    background: rgba(2, 132, 199, 0.12);
-    border: 1px solid rgba(56, 189, 248, 0.4);
-    border-left: 3px solid var(--accent);
-    border-radius: 9px;
-    padding: 9px 10px;
-    margin: 8px 0 10px;
-    font-size: 0.89em;
-  }
-  .xray-tag {
-    display: inline-block;
-    font-size: 0.72em;
-    font-weight: 800;
-    color: var(--accent-soft);
-    background: #0F172A;
-    border: 1px solid var(--border-strong);
-    border-radius: 999px;
-    padding: 1px 7px;
-    margin-bottom: 5px;
-  }
-  .xray-quote {
-    color: var(--text-strong);
-    font-style: italic;
-    margin-bottom: 5px;
-  }
-  .xray-para { color: #BBF7D0; font-size: 0.94em; }
-  /* Drawer Wacana inline (T4) */
-  details.passage-drawer {
-    background: var(--surface-2);
-    border: 1px solid var(--border-strong);
-    border-radius: 10px;
-    margin: 6px 0 10px;
-    overflow: hidden;
-  }
-  details.passage-drawer > summary {
-    list-style: none;
-    cursor: pointer;
-    padding: 8px 10px;
-    font-size: 0.84em;
-    font-weight: 700;
-    color: var(--accent-soft);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  details.passage-drawer > summary::-webkit-details-marker { display: none; }
-  details.passage-drawer > summary::after { content: "Buka ▾"; font-size: 0.85em; color: var(--text-muted); }
-  details.passage-drawer[open] > summary::after { content: "Tutup ▴"; }
-  .passage-box {
-    background: var(--bg);
-    border-top: 1px solid var(--border);
-    padding: 10px 12px;
-    max-height: 300px;
-    overflow-y: auto;
-    font-size: 0.9em;
-    line-height: 1.62;
-    -webkit-overflow-scrolling: touch;
-  }
-  .passage-hint {
-    font-size: 0.74em;
-    color: var(--text-muted);
-    margin-bottom: 6px;
-  }
-  /* Format Zona 3: P vs Q, KD, Pernyataan 1-2-3-4, Benar-Salah, Isian Singkat */
-  .pq-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin: 8px 0 10px;
-  }
-  .pq-col {
-    background: var(--surface-2);
-    border: 1px solid var(--border-strong);
-    border-radius: 10px;
-    padding: 8px 10px;
-    text-align: center;
-    min-width: 0;
-  }
-  .pq-head {
-    font-weight: 800;
-    color: var(--accent-soft);
-    font-size: 0.82em;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 4px;
-    margin-bottom: 6px;
-  }
-  .kd-stmt {
-    background: var(--surface-2);
-    border: 1px solid var(--border-strong);
-    border-left: 3px solid #A78BFA;
-    border-radius: 8px;
-    padding: 7px 10px;
-    margin: 6px 0;
-    font-size: 0.92em;
-  }
-  .bs-list { display: flex; flex-direction: column; gap: 7px; margin: 8px 0 10px; }
-  .bs-card {
-    background: var(--surface-2);
-    border: 1px solid var(--border-strong);
-    border-radius: 10px;
-    padding: 9px 10px;
-    font-size: 0.9em;
-  }
-  .bs-no { font-size: 0.75em; font-weight: 800; color: var(--accent-soft); margin-bottom: 3px; }
-  .bs-ans {
-    display: none;
-    margin-top: 6px;
-    padding-top: 5px;
-    border-top: 1px dashed var(--border-strong);
-    font-size: 0.85em;
-  }
-  .bs-ans.open { display: block; }
-  .bs-pill-true, .bs-pill-false {
-    display: inline-block;
-    padding: 1px 8px;
-    border-radius: 999px;
-    font-weight: 700;
-    font-size: 0.8em;
-    margin-right: 6px;
-  }
-  .bs-pill-true { background: var(--ok-soft); border: 1px solid var(--ok); color: var(--ok-text); }
-  .bs-pill-false { background: var(--err-soft); border: 1px solid var(--err); color: var(--err-text); }
-  .short-answer-box {
-    background: var(--surface-2);
-    border: 1px dashed var(--border-strong);
-    border-radius: 10px;
-    padding: 10px 12px;
-    margin: 8px 0 6px;
-  }
-  .short-answer-label {
-    font-size: 0.75em;
-    font-weight: 700;
-    color: var(--accent-soft);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    margin-bottom: 5px;
-  }
-  .short-answer-input {
-    width: 100%;
-    background: var(--bg);
-    border: 1px solid var(--border-strong);
-    border-radius: 8px;
-    color: var(--text-strong);
-    padding: 9px 10px;
-    font-size: 0.94em;
-    font-family: inherit;
-  }
-  .short-answer-input:focus { outline: none; border-color: var(--accent); }
-  .soal-meta-badge {
-    display: inline-block;
-    margin-left: 6px;
-    padding: 2px 7px;
-    border-radius: 999px;
-    background: #1E293B;
-    border: 1px solid var(--border-strong);
-    color: var(--accent-soft);
-    font-size: 0.7em;
-    font-weight: 700;
-    vertical-align: middle;
-  }
   .btn-toggle {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 6px;
     width: 100%;
     margin-top: 8px;
     padding: 9px 12px;
@@ -680,7 +316,7 @@
     background: #1E293B;
     color: var(--accent-soft);
     font-size: 0.88em;
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
   }
   .btn-toggle:hover { border-color: var(--accent); }
@@ -691,257 +327,12 @@
     border-top: 1px dashed var(--border-strong);
   }
   .reveal-box.open { display: block; }
-  /* Laci referensi detail_materi_lengkap (TABEL_LACI) */
-  details.drawer-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    margin-bottom: 12px;
-    overflow: hidden;
-  }
-  details.drawer-card > summary {
-    list-style: none;
-    cursor: pointer;
-    padding: 12px 13px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    font-weight: 700;
-    font-size: 0.94em;
-    color: var(--accent-soft);
-  }
-  details.drawer-card > summary::-webkit-details-marker { display: none; }
-  details.drawer-card > summary::after {
-    content: "▸";
-    color: var(--accent);
-    flex-shrink: 0;
-    transition: transform 0.15s ease;
-  }
-  details.drawer-card[open] > summary::after { transform: rotate(90deg); }
-  .drawer-body { padding: 0 11px 11px; border-top: 1px solid var(--border); }
-  details.drawer-group {
-    background: var(--surface-2);
-    border: 1px solid var(--border-strong);
-    border-radius: 10px;
-    margin-top: 8px;
-    overflow: hidden;
-  }
-  details.drawer-group > summary {
-    list-style: none;
-    cursor: pointer;
-    padding: 9px 11px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    font-weight: 600;
-    font-size: 0.88em;
-    color: var(--text-strong);
-  }
-  details.drawer-group > summary::-webkit-details-marker { display: none; }
-  details.drawer-group > summary::after { content: "+"; color: var(--accent-soft); font-weight: 700; }
-  details.drawer-group[open] > summary::after { content: "−"; }
-  .drawer-group-body { padding: 0 10px 10px; border-top: 1px solid var(--border); }
-  .drawer-item {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 8px 10px;
-    margin-top: 7px;
-    font-size: 0.86em;
-    line-height: 1.46;
-  }
-  .drawer-item-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; }
-  .drawer-field { margin-top: 4px; color: var(--text); }
-  .drawer-field-label {
-    font-size: 0.78em;
-    font-weight: 700;
-    color: var(--text-muted);
-    display: block;
-  }
-  .drawer-field-trap .drawer-field-label { color: var(--err-text); }
-  /* Step timeline (T3 / T2A) */
-  .step-block {
-    border-left: 2px solid var(--accent);
-    padding-left: 10px;
-    margin: 8px 0;
-  }
   .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
-  .katex { font-size: 1em; }
-  /* Index page (quieter, anti-slop per DESIGN.md) */
-  .topbar-title {
-    color: var(--text-strong);
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    white-space: nowrap;
-  }
-  .is-index .topbar {
-    background: rgba(11, 17, 32, 0.92);
-    border-bottom: 1px solid var(--border);
-    padding: 9px 2px;
-    margin-bottom: 18px;
-  }
-  .is-index .font-ctrl {
-    background: transparent;
-    border-color: var(--border);
-  }
-  .is-index .font-ctrl button {
-    font-weight: 500;
-    color: var(--text-muted);
-    padding: 4px 9px;
-  }
-  .is-index .font-ctrl button:hover {
-    color: var(--text-strong);
-    background: var(--surface);
-  }
-  .is-index .font-ctrl button#font-reset {
-    color: var(--text-strong);
-    border-color: var(--border);
-  }
-  .index-head {
-    margin: 0 2px 16px;
-  }
-  .index-head h1 {
-    margin: 0 0 4px;
-    font-size: 1.35em;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    color: var(--text-strong);
-    line-height: 1.25;
-  }
-  .index-head p {
-    margin: 0;
-    font-size: 0.9em;
-    color: var(--text-muted);
-    line-height: 1.5;
-  }
-  .filter-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin: 0 0 8px;
-  }
-  .filter-bar-sub {
-    margin-bottom: 16px;
-  }
-  .filter-chip {
-    background: transparent;
-    border: 1px solid var(--border);
-    color: var(--text-muted);
-    border-radius: 999px;
-    padding: 4px 10px;
-    font-size: 0.78em;
-    font-weight: 500;
-    cursor: pointer;
-    transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
-  }
-  .filter-chip:hover {
-    border-color: var(--border-strong);
-    color: var(--text);
-  }
-  .filter-chip.active {
-    background: var(--surface-3);
-    border-color: var(--border-strong);
-    color: var(--text-strong);
-  }
-  .index-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .index-link {
-    display: block;
-    text-decoration: none;
-    color: inherit;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 13px 14px;
-    transition: border-color 0.16s ease, background-color 0.16s ease;
-  }
-  .index-link:hover {
-    border-color: var(--border-strong);
-    background: #131c2e;
-  }
-  .index-link:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-  .index-link.is-todo .index-title {
-    color: var(--text);
-  }
-  .index-link.is-empty {
-    background: transparent;
-    border-style: dashed;
-    border-color: var(--border);
-    opacity: 0.72;
-    cursor: default;
-  }
-  .index-link.is-empty:hover {
-    border-color: var(--border);
-    background: transparent;
-  }
-  .index-link.is-empty .index-title {
-    color: var(--text-muted);
-    font-weight: 500;
-  }
-  .index-row-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 6px;
-  }
-  .index-code {
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-variant-numeric: tabular-nums;
-    font-size: 0.75em;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    color: var(--text-muted);
-  }
-  .index-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 0.75em;
-    font-weight: 500;
-    color: var(--text-muted);
-    white-space: nowrap;
-  }
-  .index-status.ready {
-    color: var(--ok-text);
-  }
-  .index-status-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 999px;
-    background: var(--ok);
-    flex-shrink: 0;
-  }
-  .index-title {
-    font-weight: 600;
-    color: var(--text-strong);
-    font-size: 1.02em;
-    line-height: 1.38;
-    margin: 0 0 4px;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .index-meta {
-    font-size: 0.8em;
-    color: var(--text-muted);
-    font-variant-numeric: tabular-nums;
-    line-height: 1.4;
-  }
-  .footer { margin-top: 20px; text-align: center; font-size: 11px; color: #64748B; }
-  @media (max-width: 390px) {
-    body { padding: 8px 6px 40px; }
-    .card { padding: 12px; }
+  .footer {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 11px;
+    color: #64748B;
   }
 </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
@@ -954,27 +345,30 @@
   <main class="container">
     <div class="topbar">
       <a href="index.html">&larr; Daftar</a>
-      <div class="font-ctrl" aria-label="Ukuran teks"><button type="button" id="font-dec" aria-label="Perkecil teks">A-</button><button type="button" id="font-reset" aria-label="Reset ukuran teks">A</button><button type="button" id="font-inc" aria-label="Perbesar teks">A+</button></div>
+      <div class="font-ctrl" aria-label="Ukuran teks"><button type="button" id="font-dec">A-</button><span class="font-pct" id="font-pct">100%</span><button type="button" id="font-reset">100%</button><button type="button" id="font-inc">A+</button></div>
     </div>
     <div id="content-root">
       <div class="card"><div class="meta-row"><span class="badge">PU</span><span class="badge">INTI</span><span class="badge-freq">&#128293; Frekuensi UTBK: Sangat Tinggi</span></div><h1>Logika Proposisi &amp; Struktur Kalimat Syarat</h1><div class="cell-sub">Bab 2: Penalaran Deduktif</div></div>
 <div class="card"><h2>Pemantik Cepat</h2><p>Sebuah kedai kopi memasang promo: &quot;Jika pelanggan membawa gelas sendiri, harga minuman dipotong Rp10.000.&quot; Siang ini, Dini membeli kopi tanpa membawa gelas sendiri, tetapi kasir tetap memberinya potongan Rp10.000 karena promo ulang tahun kedai.</p><p>Apakah tindakan kasir melanggar ketentuan promo tersebut?</p><div style="margin-top:8px;"><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Ya, karena Dini tidak membawa gelas sendiri.</div></div><div class="opsi-item benar" ><span class="opsi-label">B.</span><div class="opsi-text">Tidak, ketentuan promo tidak dilanggar.</div></div><p>Aturan satu arah (<strong>jika P, maka Q</strong>) hanya dilanggar bila syarat terpenuhi (membawa gelas sendiri), tetapi potongan ditolak. Ketika syarat tidak terpenuhi, tidak ada larangan bagi kasir untuk memberi potongan lewat jalur lain.</p></div></div></div>
 <div class="card"><h2>Gambaran Garis Besar</h2><div class="table-wrap"><table><thead><tr><th>kolom_1</th><th>kolom_2</th><th>kolom_3</th></tr></thead><tbody><tr><td><div class="cell-top">Dan<span class="cell-simbol">P ∧ Q</span></div><div class="cell-sub">&quot;Siswa hadir [P] dan mengumpulkan tugas [Q].&quot;</div></td><td>Keduanya wajib terjadi.</td><td><div class="cell-err-top">Salah satu tidak terjadi.</div><div class="cell-sub">Siswa hadir, tetapi tidak mengumpulkan tugas.</div></td></tr><tr><td><div class="cell-top">Atau<span class="cell-simbol">P ∨ Q</span></div><div class="cell-sub">&quot;Pembeli bayar tunai [P] atau pakai QRIS [Q].&quot;</div></td><td>Minimal satu terjadi (keduanya boleh).</td><td><div class="cell-err-top">Keduanya tidak terjadi.</div><div class="cell-sub">Tidak bayar tunai dan tidak pakai QRIS.</div></td></tr><tr><td><div class="cell-top">Jika P, maka Q<span class="cell-simbol">P → Q</span></div><div class="cell-sub">&quot;Jika hujan turun [P], jalanan basah [Q].&quot;</div></td><td>P terjadi, Q pasti ikut terjadi.</td><td><div class="cell-err-top">P terjadi, tetapi Q tidak.</div><div class="cell-sub">Hujan turun, tetapi jalanan tetap kering.</div></td></tr><tr><td><div class="cell-top">P hanya jika Q<span class="cell-simbol">P → Q</span></div><div class="cell-sub">&quot;Peserta lolos [P] hanya jika skor ≥ 80 [Q].&quot;</div></td><td>Q adalah syarat wajib agar P bisa terjadi.</td><td><div class="cell-err-top">P terjadi, padahal Q gagal.</div><div class="cell-sub">Peserta lolos, padahal skornya 75.</div></td></tr><tr><td><div class="cell-top">Q, kecuali P<span class="cell-simbol">¬P → Q</span></div><div class="cell-sub">&quot;Toko buka jam 8 [Q], kecuali hari libur [P].&quot;</div></td><td>Bila P tidak terjadi, Q pasti berjalan.</td><td><div class="cell-err-top">P tidak terjadi, tetapi Q batal.</div><div class="cell-sub">Bukan hari libur, tetapi toko tutup jam 8.</div></td></tr><tr><td><div class="cell-top">P jika dan hanya jika Q<span class="cell-simbol">P ↔ Q</span></div><div class="cell-sub">&quot;Kartu aktif [P] jika dan hanya jika iuran lunas [Q].&quot;</div></td><td>Dua arah (keduanya harus kompak).</td><td><div class="cell-err-top">Satu terjadi, satunya tidak.</div><div class="cell-sub">Kartu aktif, padahal iuran belum lunas.</div></td></tr></tbody></table></div></div>
 <div class="card"><h2>Yang Sering Bikin Terkecoh</h2><ul><li>Menyamakan <strong>&quot;hanya jika&quot;</strong> dengan <strong>&quot;jika&quot;</strong>, sehingga membalik arah panah syarat wajib menjadi syarat cukup.</li><li>Mengira gagalnya syarat cukup (<strong>apabila / jika</strong>) otomatis memastikan akibatnya batal, atau mengabaikan fakta setelah kata kontras (<strong>meskipun / tetapi / padahal</strong>).</li></ul></div>
-<div class="card"><h2>Variasi Soal</h2><div class="var-nav"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button><button type="button" class="var-pill" data-target="var-5">V5</button><button type="button" class="var-pill" data-target="var-6">V6</button><button type="button" class="var-pill" data-target="var-7">V7</button></div></div><div class="var-panel active" id="var-1"><h3>V1. Syarat &quot;Dan&quot; &amp; Kata Kontras (Meskipun / Tetapi)</h3><p>Perusahaan memberi tunjangan kinerja kepada karyawan yang mencapai target bulanan serta tidak pernah datang terlambat. Bulan ini, Fajar melampaui target bulanan, meskipun ia dua kali datang terlambat.</p><p><strong>Pertanyaan:</strong> Apakah Fajar berhak menerima tunjangan kinerja bulan ini?</p><div class="tc-box" id="tc-var-1" data-ans="1"><span class="tc-tag">Tebak Cepat</span><button type="button" class="opsi-item tc-opt" data-group="tc-var-1" data-oi="0"><span class="opsi-label">A.</span><div class="opsi-text">Ya, karena target utamanya terlampaui.</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-1" data-oi="1"><span class="opsi-label">B.</span><div class="opsi-text">Tidak, karena syarat bebas terlambat gagal.</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-1" data-oi="2"><span class="opsi-label">C.</span><div class="opsi-text">Belum dapat dipastikan dari informasi.</div></button></div><button type="button" class="btn-toggle" data-reveal="rev-var-1" data-tc="tc-var-1" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><p><strong>Pembahasan:</strong> Tidak berhak. Kata kontras seperti <em>meskipun</em>, <em>tetapi</em>, atau <em>padahal</em> tidak menghapus fakta setelahnya—dua informasi tersebut tetap dihitung bersama seperti kata <strong>dan</strong> (<code>∧</code>). Karena salah satu syarat gagal (pernah terlambat), Fajar tidak memenuhi ketentuan.</p><div class="card-soft"><p><strong>Jebakan:</strong> Mengira kata <em>meskipun</em> atau <em>tetapi</em> membuat syarat yang gagal boleh diabaikan selama target utama tercapai.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. &quot;Atau&quot; Boleh Keduanya vs. Pilih Salah Satu</h3><p>Toko buku memberi potongan harga bagi pembeli yang memakai kartu anggota atau berbelanja minimal Rp150.000. Sebaliknya, bonus pembatas buku hanya diberikan bila pembeli memilih salah satu saja: mengikuti akun media sosial atau mengisi ulasan (tidak keduanya). Sinta memakai kartu anggota, berbelanja Rp200.000, sekaligus mengikuti akun dan mengisi ulasan.</p><p><strong>Pertanyaan:</strong> Bagaimana hak Sinta atas potongan harga dan bonus pembatas buku?</p><div class="tc-box" id="tc-var-2" data-ans="0"><span class="tc-tag">Tebak Cepat</span><button type="button" class="opsi-item tc-opt" data-group="tc-var-2" data-oi="0"><span class="opsi-label">A.</span><div class="opsi-text">Dapat potongan harga, tidak dapat bonus.</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-2" data-oi="1"><span class="opsi-label">B.</span><div class="opsi-text">Tidak dapat potongan harga, dapat bonus.</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-2" data-oi="2"><span class="opsi-label">C.</span><div class="opsi-text">Dapat potongan harga sekaligus bonus.</div></button></div><button type="button" class="btn-toggle" data-reveal="rev-var-2" data-tc="tc-var-2" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><p><strong>Pembahasan:</strong> Berhak atas potongan harga, tetapi tidak berhak atas bonus pembatas buku. Dalam logika UTBK, kata <strong>atau</strong> (<code>∨</code>) secara bawaan bersifat <strong>inklusif</strong> (memenuhi keduanya sekaligus tetap sah). Kata <strong>atau</strong> baru bersifat <strong>eksklusif</strong> (melarang keduanya sekaligus) apabila teks mencantumkan pembatas tegas seperti <em>salah satu saja</em> atau <em>tidak keduanya</em>.</p><div class="card-soft"><p><strong>Jebakan:</strong> Membawa kebiasaan obrolan sehari-hari yang menganggap setiap kata <em>atau</em> wajib memilih satu saja, atau mengabaikan pembatas tegas <em>tidak keduanya</em>.</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Posisi Syarat Dibalik (Apabila / Asalkan) &amp; Jebakan Arah Balik</h3><p>Maskapai menunda jadwal keberangkatan apabila jarak pandang di landasan kurang dari 500 meter. Pagi ini, jadwal keberangkatan Penerbangan A ditunda, sedangkan Penerbangan B menghadapi jarak pandang 350 meter.</p><p><strong>Pertanyaan:</strong> Bagaimana kepastian kondisi jarak pandang Penerbangan A dan jadwal Penerbangan B?</p><div class="tc-box" id="tc-var-3" data-ans="1"><span class="tc-tag">Tebak Cepat</span><button type="button" class="opsi-item tc-opt" data-group="tc-var-3" data-oi="0"><span class="opsi-label">A.</span><div class="opsi-text">Jarak pandang A pasti &lt; 500 m; jadwal B pasti ditunda.</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-3" data-oi="1"><span class="opsi-label">B.</span><div class="opsi-text">Jarak pandang A belum tentu &lt; 500 m; jadwal B pasti ditunda.</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-3" data-oi="2"><span class="opsi-label">C.</span><div class="opsi-text">Jarak pandang A belum tentu &lt; 500 m; jadwal B belum tentu ditunda.</div></button></div><button type="button" class="btn-toggle" data-reveal="rev-var-3" data-tc="tc-var-3" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><p><strong>Pembahasan:</strong> Jarak pandang Penerbangan A belum tentu kurang dari 500 meter, sedangkan jadwal Penerbangan B pasti ditunda. Pemicu syarat selalu menempel tepat setelah kata <em>apabila</em>, <em>asalkan</em>, atau <em>selama</em> (<code>Jarak pandang &lt; 500 m → Ditunda</code>), meskipun ditaruh di belakang kalimat. Karena 350 meter memenuhi syarat (<code>350 &lt; 500</code>), Penerbangan B pasti ditunda. Sebaliknya, pada Penerbangan A akibatnya yang terjadi duluan—penundaan bisa saja berasal dari kendala teknis lain, bukan jarak pandang.</p><div class="card-soft"><p><strong>Jebakan:</strong> Membaca arah panah secara kaku dari kiri ke kanan, atau membalik arah aturan satu arah (mengira jadwal ditunda otomatis membuktikan jarak pandang kurang dari 500 meter).</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Syarat Wajib (Hanya Jika / Tanpa / Baru Bisa ... Jika)</h3><p>Tanpa skor bahasa Inggris minimal 550, mahasiswa tidak mungkin diterima pada program magang luar negeri. Diketahui skor bahasa Inggris Bima adalah 580, sedangkan Lala sudah dinyatakan diterima pada program tersebut.</p><p><strong>Pertanyaan:</strong> Bagaimana kepastian status penerimaan Bima dan skor bahasa Inggris Lala?</p><div class="tc-box" id="tc-var-4" data-ans="2"><span class="tc-tag">Tebak Cepat</span><button type="button" class="opsi-item tc-opt" data-group="tc-var-4" data-oi="0"><span class="opsi-label">A.</span><div class="opsi-text">Bima pasti diterima; skor Lala ≥ 550.</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-4" data-oi="1"><span class="opsi-label">B.</span><div class="opsi-text">Bima belum tentu diterima; skor Lala belum tentu ≥ 550.</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-4" data-oi="2"><span class="opsi-label">C.</span><div class="opsi-text">Bima belum tentu diterima; skor Lala pasti ≥ 550.</div></button></div><button type="button" class="btn-toggle" data-reveal="rev-var-4" data-tc="tc-var-4" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><p><strong>Pembahasan:</strong> Bima belum tentu diterima, tetapi skor bahasa Inggris Lala pasti minimal 550 (<code>≥ 550</code>). Ketiga frasa <em>hanya jika</em>, <em>tanpa ... tidak mungkin</em>, dan <em>baru bisa ... jika</em> memiliki pola yang sama: menempatkan syarat di ujung panah sebagai syarat wajib (<code>Diterima → Skor ≥ 550</code>). Bima baru mengantongi syarat wajibnya (masih bisa gugur di tahap lain), sedangkan Lala yang sudah diterima pasti sudah memenuhi syarat wajib tersebut.</p><div class="card-soft"><p><strong>Jebakan:</strong> Menyamakan syarat wajib (<em>hanya jika / tanpa / baru bisa ... jika</em>) dengan syarat cukup (<em>jika</em>), lalu mengira skor ≥ 550 otomatis menjamin kelulusan.</p></div></div></div><div class="var-panel" id="var-5"><h3>V5. Kalimat Larangan dengan &quot;Kecuali&quot;</h3><p>Pengunjung dilarang masuk ke ruang arsip langka, kecuali telah mendaftar minimal dua hari sebelumnya. Ardi baru mendaftar satu hari sebelumnya, sedangkan Mira sudah mendaftar tiga hari sebelumnya.</p><p><strong>Pertanyaan:</strong> Bagaimana kepastian izin masuk bagi Ardi dan Mira?</p><div class="tc-box" id="tc-var-5" data-ans="0"><span class="tc-tag">Tebak Cepat</span><button type="button" class="opsi-item tc-opt" data-group="tc-var-5" data-oi="0"><span class="opsi-label">A.</span><div class="opsi-text">Ardi pasti dilarang; Mira belum tentu boleh masuk.</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-5" data-oi="1"><span class="opsi-label">B.</span><div class="opsi-text">Ardi pasti dilarang; Mira pasti boleh masuk.</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-5" data-oi="2"><span class="opsi-label">C.</span><div class="opsi-text">Ardi belum tentu dilarang; Mira pasti boleh masuk.</div></button></div><button type="button" class="btn-toggle" data-reveal="rev-var-5" data-tc="tc-var-5" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-5"><p><strong>Pembahasan:</strong> Ardi pasti dilarang masuk, sedangkan Mira belum tentu diizinkan masuk. Selama syarat pengecualian gagal terpenuhi (Ardi), aturan larangan pasti berjalan (<code>¬P → Q</code>). Sebaliknya, lolos dari pengecualian (Mira) baru membuka peluang izin—ia tetap bisa tertahan jika ruangan penuh atau sedang tutup.</p><div class="card-soft"><p><strong>Jebakan:</strong> Terkecoh kata larangan lalu mengira lolos dari kata <em>kecuali</em> otomatis menjamin izin masuk.</p></div></div></div><div class="var-panel" id="var-6"><h3>V6. Syarat Dua Arah (Jika dan Hanya Jika) &amp; Uji Pelanggaran</h3><p>Kartu akses gedung berstatus aktif jika dan hanya jika karyawan telah memindai sidik jari. Hari ini, Nadia tidak memindai sidik jari tetapi kartunya aktif, sedangkan Dito tidak memindai sidik jari dan kartunya nonaktif.</p><p><strong>Pertanyaan:</strong> Kasus manakah yang melanggar ketentuan sistem akses gedung?</p><div class="tc-box" id="tc-var-6" data-ans="1"><span class="tc-tag">Tebak Cepat</span><button type="button" class="opsi-item tc-opt" data-group="tc-var-6" data-oi="0"><span class="opsi-label">A.</span><div class="opsi-text">Kasus Dito saja.</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-6" data-oi="1"><span class="opsi-label">B.</span><div class="opsi-text">Kasus Nadia saja.</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-6" data-oi="2"><span class="opsi-label">C.</span><div class="opsi-text">Kasus Nadia dan Dito keduanya.</div></button></div><button type="button" class="btn-toggle" data-reveal="rev-var-6" data-tc="tc-var-6" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-6"><p><strong>Pembahasan:</strong> Kasus Nadia melanggar ketentuan, sedangkan kasus Dito tidak melanggar. Frasa <em>jika dan hanya jika</em> (<code>↔</code>) mengunci kedua sisi secara bolak-balik agar selalu kompak (sama-sama terjadi atau sama-sama tidak). Kondisi Dito tetap sah karena kedua sisi sama-sama tidak terjadi, sedangkan kartu Nadia yang aktif tanpa sidik jari jelas melanggar.</p><div class="card-soft"><p><strong>Jebakan:</strong> Mengira kondisi sama-sama tidak terjadi (Dito) berarti melanggar aturan, atau membuka peluang jalur cadangan bagi Nadia padahal syarat dua arah menutup semua pintu tambahan.</p></div></div></div><div class="var-panel" id="var-7"><h3>V7. Syarat Majemuk &quot;Dan&quot; di Sebab vs. Akibat &amp; Titik Batas Angka</h3><p>Jika suhu reaktor melampaui 80°C dan tekanan stabil, sistem otomatis memutus aliran uap dan menyalakan sirene. Pagi ini suhu tepat 80°C dengan tekanan stabil sehingga sistem tetap berjalan normal; siang ini suhu 85°C dan tekanan stabil, aliran uap terputus, tetapi sirene tetap mati.</p><p><strong>Pertanyaan:</strong> Pada waktu manakah sistem pasti mengalami pelanggaran kerja?</p><div class="tc-box" id="tc-var-7" data-ans="1"><span class="tc-tag">Tebak Cepat</span><button type="button" class="opsi-item tc-opt" data-group="tc-var-7" data-oi="0"><span class="opsi-label">A.</span><div class="opsi-text">Pada pagi hari saja.</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-7" data-oi="1"><span class="opsi-label">B.</span><div class="opsi-text">Pada siang hari saja.</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-7" data-oi="2"><span class="opsi-label">C.</span><div class="opsi-text">Pada pagi dan siang hari.</div></button></div><button type="button" class="btn-toggle" data-reveal="rev-var-7" data-tc="tc-var-7" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-7"><p><strong>Pembahasan:</strong> Pada siang hari saja. Di sisi sebab, frasa <em>melampaui 80°C</em> berarti <code>&gt; 80</code> (tepat 80°C belum termasuk), dan kata <strong>dan</strong> (<code>∧</code>) menuntut kedua syarat terpenuhi bersamaan; karena suhu pagi baru tepat 80°C, sistem belum wajib berhenti. Di sisi akibat, kata <strong>dan</strong> mewajibkan kedua tindakan berjalan sekaligus; karena siang ini kedua syarat terpenuhi (<code>85 &gt; 80</code> dan tekanan stabil) tetapi sirene tetap mati, sistem jelas melanggar ketentuan.</p><div class="card-soft"><p><strong>Jebakan:</strong> Mengira angka yang tepat menyentuh batas (80°C) sudah memenuhi kata <em>melampaui</em>, atau menganggap cukup satu akibat saja yang terjadi agar aturan aman.</p></div></div></div></div>
+<div class="card"><h2>Variasi Soal</h2><div class="var-nav"><div class="var-nav-row var-nav-single"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button><button type="button" class="var-pill" data-target="var-5">V5</button><button type="button" class="var-pill" data-target="var-6">V6</button><button type="button" class="var-pill" data-target="var-7">V7</button></div></div></div><div class="var-panel active" id="var-1"><h3>V1. Syarat &quot;Dan&quot; &amp; Kata Kontras (Meskipun / Tetapi)</h3><p>Perusahaan memberi tunjangan kinerja kepada karyawan yang mencapai target bulanan serta tidak pernah datang terlambat. Bulan ini, Fajar melampaui target bulanan, meskipun ia dua kali datang terlambat.</p><p><strong>Pertanyaan:</strong> Apakah Fajar berhak menerima tunjangan kinerja bulan ini?</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Ya, karena target utamanya terlampaui.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Tidak, karena syarat bebas terlambat gagal.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Belum dapat dipastikan dari informasi.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-1" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Ya, karena target utamanya terlampaui.</div></div><div class="opsi-item benar" ><span class="opsi-label">B.</span><div class="opsi-text">Tidak, karena syarat bebas terlambat gagal.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Belum dapat dipastikan dari informasi.</div></div><p><strong>Pembahasan:</strong> Tidak berhak. Kata kontras seperti <em>meskipun</em>, <em>tetapi</em>, atau <em>padahal</em> tidak menghapus fakta setelahnya—dua informasi tersebut tetap dihitung bersama seperti kata <strong>dan</strong> (<code>∧</code>). Karena salah satu syarat gagal (pernah terlambat), Fajar tidak memenuhi ketentuan.</p><div class="card-soft"><p><strong>Jebakan:</strong> Mengira kata <em>meskipun</em> atau <em>tetapi</em> membuat syarat yang gagal boleh diabaikan selama target utama tercapai.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. &quot;Atau&quot; Boleh Keduanya vs. Pilih Salah Satu</h3><p>Toko buku memberi potongan harga bagi pembeli yang memakai kartu anggota atau berbelanja minimal Rp150.000. Sebaliknya, bonus pembatas buku hanya diberikan bila pembeli memilih salah satu saja: mengikuti akun media sosial atau mengisi ulasan (tidak keduanya). Sinta memakai kartu anggota, berbelanja Rp200.000, sekaligus mengikuti akun dan mengisi ulasan.</p><p><strong>Pertanyaan:</strong> Bagaimana hak Sinta atas potongan harga dan bonus pembatas buku?</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Dapat potongan harga, tidak dapat bonus.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Tidak dapat potongan harga, dapat bonus.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Dapat potongan harga sekaligus bonus.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-2" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><div class="opsi-item benar" ><span class="opsi-label">A.</span><div class="opsi-text">Dapat potongan harga, tidak dapat bonus.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Tidak dapat potongan harga, dapat bonus.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Dapat potongan harga sekaligus bonus.</div></div><p><strong>Pembahasan:</strong> Berhak atas potongan harga, tetapi tidak berhak atas bonus pembatas buku. Dalam logika UTBK, kata <strong>atau</strong> (<code>∨</code>) secara bawaan bersifat <strong>inklusif</strong> (memenuhi keduanya sekaligus tetap sah). Kata <strong>atau</strong> baru bersifat <strong>eksklusif</strong> (melarang keduanya sekaligus) apabila teks mencantumkan pembatas tegas seperti <em>salah satu saja</em> atau <em>tidak keduanya</em>.</p><div class="card-soft"><p><strong>Jebakan:</strong> Membawa kebiasaan obrolan sehari-hari yang menganggap setiap kata <em>atau</em> wajib memilih satu saja, atau mengabaikan pembatas tegas <em>tidak keduanya</em>.</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Posisi Syarat Dibalik (Apabila / Asalkan) &amp; Jebakan Arah Balik</h3><p>Maskapai menunda jadwal keberangkatan apabila jarak pandang di landasan kurang dari 500 meter. Pagi ini, jadwal keberangkatan Penerbangan A ditunda, sedangkan Penerbangan B menghadapi jarak pandang 350 meter.</p><p><strong>Pertanyaan:</strong> Bagaimana kepastian kondisi jarak pandang Penerbangan A dan jadwal Penerbangan B?</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Jarak pandang A pasti &lt; 500 m; jadwal B pasti ditunda.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Jarak pandang A belum tentu &lt; 500 m; jadwal B pasti ditunda.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Jarak pandang A belum tentu &lt; 500 m; jadwal B belum tentu ditunda.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-3" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Jarak pandang A pasti &lt; 500 m; jadwal B pasti ditunda.</div></div><div class="opsi-item benar" ><span class="opsi-label">B.</span><div class="opsi-text">Jarak pandang A belum tentu &lt; 500 m; jadwal B pasti ditunda.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Jarak pandang A belum tentu &lt; 500 m; jadwal B belum tentu ditunda.</div></div><p><strong>Pembahasan:</strong> Jarak pandang Penerbangan A belum tentu kurang dari 500 meter, sedangkan jadwal Penerbangan B pasti ditunda. Pemicu syarat selalu menempel tepat setelah kata <em>apabila</em>, <em>asalkan</em>, atau <em>selama</em> (<code>Jarak pandang &lt; 500 m → Ditunda</code>), meskipun ditaruh di belakang kalimat. Karena 350 meter memenuhi syarat (<code>350 &lt; 500</code>), Penerbangan B pasti ditunda. Sebaliknya, pada Penerbangan A akibatnya yang terjadi duluan—penundaan bisa saja berasal dari kendala teknis lain, bukan jarak pandang.</p><div class="card-soft"><p><strong>Jebakan:</strong> Membaca arah panah secara kaku dari kiri ke kanan, atau membalik arah aturan satu arah (mengira jadwal ditunda otomatis membuktikan jarak pandang kurang dari 500 meter).</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Syarat Wajib (Hanya Jika / Tanpa / Baru Bisa ... Jika)</h3><p>Tanpa skor bahasa Inggris minimal 550, mahasiswa tidak mungkin diterima pada program magang luar negeri. Diketahui skor bahasa Inggris Bima adalah 580, sedangkan Lala sudah dinyatakan diterima pada program tersebut.</p><p><strong>Pertanyaan:</strong> Bagaimana kepastian status penerimaan Bima dan skor bahasa Inggris Lala?</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Bima pasti diterima; skor Lala ≥ 550.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Bima belum tentu diterima; skor Lala belum tentu ≥ 550.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Bima belum tentu diterima; skor Lala pasti ≥ 550.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-4" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Bima pasti diterima; skor Lala ≥ 550.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Bima belum tentu diterima; skor Lala belum tentu ≥ 550.</div></div><div class="opsi-item benar" ><span class="opsi-label">C.</span><div class="opsi-text">Bima belum tentu diterima; skor Lala pasti ≥ 550.</div></div><p><strong>Pembahasan:</strong> Bima belum tentu diterima, tetapi skor bahasa Inggris Lala pasti minimal 550 (<code>≥ 550</code>). Ketiga frasa <em>hanya jika</em>, <em>tanpa ... tidak mungkin</em>, dan <em>baru bisa ... jika</em> memiliki pola yang sama: menempatkan syarat di ujung panah sebagai syarat wajib (<code>Diterima → Skor ≥ 550</code>). Bima baru mengantongi syarat wajibnya (masih bisa gugur di tahap lain), sedangkan Lala yang sudah diterima pasti sudah memenuhi syarat wajib tersebut.</p><div class="card-soft"><p><strong>Jebakan:</strong> Menyamakan syarat wajib (<em>hanya jika / tanpa / baru bisa ... jika</em>) dengan syarat cukup (<em>jika</em>), lalu mengira skor ≥ 550 otomatis menjamin kelulusan.</p></div></div></div><div class="var-panel" id="var-5"><h3>V5. Kalimat Larangan dengan &quot;Kecuali&quot;</h3><p>Pengunjung dilarang masuk ke ruang arsip langka, kecuali telah mendaftar minimal dua hari sebelumnya. Ardi baru mendaftar satu hari sebelumnya, sedangkan Mira sudah mendaftar tiga hari sebelumnya.</p><p><strong>Pertanyaan:</strong> Bagaimana kepastian izin masuk bagi Ardi dan Mira?</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Ardi pasti dilarang; Mira belum tentu boleh masuk.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Ardi pasti dilarang; Mira pasti boleh masuk.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Ardi belum tentu dilarang; Mira pasti boleh masuk.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-5" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-5"><div class="opsi-item benar" ><span class="opsi-label">A.</span><div class="opsi-text">Ardi pasti dilarang; Mira belum tentu boleh masuk.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Ardi pasti dilarang; Mira pasti boleh masuk.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Ardi belum tentu dilarang; Mira pasti boleh masuk.</div></div><p><strong>Pembahasan:</strong> Ardi pasti dilarang masuk, sedangkan Mira belum tentu diizinkan masuk. Selama syarat pengecualian gagal terpenuhi (Ardi), aturan larangan pasti berjalan (<code>¬P → Q</code>). Sebaliknya, lolos dari pengecualian (Mira) baru membuka peluang izin—ia tetap bisa tertahan jika ruangan penuh atau sedang tutup.</p><div class="card-soft"><p><strong>Jebakan:</strong> Terkecoh kata larangan lalu mengira lolos dari kata <em>kecuali</em> otomatis menjamin izin masuk.</p></div></div></div><div class="var-panel" id="var-6"><h3>V6. Syarat Dua Arah (Jika dan Hanya Jika) &amp; Uji Pelanggaran</h3><p>Kartu akses gedung berstatus aktif jika dan hanya jika karyawan telah memindai sidik jari. Hari ini, Nadia tidak memindai sidik jari tetapi kartunya aktif, sedangkan Dito tidak memindai sidik jari dan kartunya nonaktif.</p><p><strong>Pertanyaan:</strong> Kasus manakah yang melanggar ketentuan sistem akses gedung?</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Kasus Dito saja.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Kasus Nadia saja.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Kasus Nadia dan Dito keduanya.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-6" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-6"><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Kasus Dito saja.</div></div><div class="opsi-item benar" ><span class="opsi-label">B.</span><div class="opsi-text">Kasus Nadia saja.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Kasus Nadia dan Dito keduanya.</div></div><p><strong>Pembahasan:</strong> Kasus Nadia melanggar ketentuan, sedangkan kasus Dito tidak melanggar. Frasa <em>jika dan hanya jika</em> (<code>↔</code>) mengunci kedua sisi secara bolak-balik agar selalu kompak (sama-sama terjadi atau sama-sama tidak). Kondisi Dito tetap sah karena kedua sisi sama-sama tidak terjadi, sedangkan kartu Nadia yang aktif tanpa sidik jari jelas melanggar.</p><div class="card-soft"><p><strong>Jebakan:</strong> Mengira kondisi sama-sama tidak terjadi (Dito) berarti melanggar aturan, atau membuka peluang jalur cadangan bagi Nadia padahal syarat dua arah menutup semua pintu tambahan.</p></div></div></div><div class="var-panel" id="var-7"><h3>V7. Syarat Majemuk &quot;Dan&quot; di Sebab vs. Akibat &amp; Titik Batas Angka</h3><p>Jika suhu reaktor melampaui 80°C dan tekanan stabil, sistem otomatis memutus aliran uap dan menyalakan sirene. Pagi ini suhu tepat 80°C dengan tekanan stabil sehingga sistem tetap berjalan normal; siang ini suhu 85°C dan tekanan stabil, aliran uap terputus, tetapi sirene tetap mati.</p><p><strong>Pertanyaan:</strong> Pada waktu manakah sistem pasti mengalami pelanggaran kerja?</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Pada pagi hari saja.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Pada siang hari saja.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Pada pagi dan siang hari.</div></div><button type="button" class="btn-toggle" data-reveal="rev-var-7" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-7"><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Pada pagi hari saja.</div></div><div class="opsi-item benar" ><span class="opsi-label">B.</span><div class="opsi-text">Pada siang hari saja.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Pada pagi dan siang hari.</div></div><p><strong>Pembahasan:</strong> Pada siang hari saja. Di sisi sebab, frasa <em>melampaui 80°C</em> berarti <code>&gt; 80</code> (tepat 80°C belum termasuk), dan kata <strong>dan</strong> (<code>∧</code>) menuntut kedua syarat terpenuhi bersamaan; karena suhu pagi baru tepat 80°C, sistem belum wajib berhenti. Di sisi akibat, kata <strong>dan</strong> mewajibkan kedua tindakan berjalan sekaligus; karena siang ini kedua syarat terpenuhi (<code>85 &gt; 80</code> dan tekanan stabil) tetapi sirene tetap mati, sistem jelas melanggar ketentuan.</p><div class="card-soft"><p><strong>Jebakan:</strong> Mengira angka yang tepat menyentuh batas (80°C) sudah memenuhi kata <em>melampaui</em>, atau menganggap cukup satu akibat saja yang terjadi agar aturan aman.</p></div></div></div></div>
 <div class="card"><h2>Ringkasan Kontras Cepat</h2><ol><li><strong>Beda 1 kata pada kalimat syarat (arah sebab–akibat):</strong></li></ol><ul><li><strong>Syarat cukup (<code>jika</code>):</strong> &quot;Lampu menyala <strong>jika</strong> sensor terpicu&quot; → Sensor terpicu pasti membuat lampu menyala; jika lampu menyala, belum tentu karena sensor.</li><li><strong>Syarat wajib (<code>hanya jika</code>):</strong> &quot;Lampu menyala <strong>hanya jika</strong> sensor terpicu&quot; → Lampu menyala pasti karena sensor terpicu; jika sensor terpicu, lampu belum tentu menyala.</li><li><strong>Syarat dua arah (<code>jika dan hanya jika</code>):</strong> &quot;Lampu menyala <strong>jika dan hanya jika</strong> sensor terpicu&quot; → Keduanya selalu kompak (sama-sama terjadi atau sama-sama tidak).</li></ul><ol><li><strong>Beda makna kata <code>atau</code> (terbuka vs. pilih satu):</strong></li></ol><ul><li><strong><code>Atau</code> inklusif (bawaan UTBK):</strong> &quot;Diskon bagi pengguna QRIS <strong>atau</strong> belanja minimal Rp100.000&quot; → Memenuhi keduanya (QRIS + Rp150.000) tetap sah dapat diskon.</li><li><strong><code>Atau</code> eksklusif (ada pembatas tegas):</strong> &quot;Pilih <strong>salah satu saja</strong>: potongan ongkir <strong>atau</strong> potongan harga&quot; → Mengambil keduanya tidak sah.</li></ul><ol><li><strong>Beda titik batas angka (angka batas masuk atau tidak):</strong></li></ol><ul><li><strong>Batas termasuk (<code>≥</code> dan <code>≤</code>):</strong> &quot;Minimal 80&quot; atau &quot;Tidak melebihi 80&quot; → Angka tepat <strong>80 ikut masuk</strong>.</li><li><strong>Batas tidak termasuk (<code>&gt;</code> dan <code>&lt;</code>):</strong> &quot;Melampaui 80&quot; atau &quot;Kurang dari 80&quot; → Angka tepat <strong>80 tidak masuk</strong>.</li></ul></div>
 <h3>Uji Pemahaman (3 Soal)</h3><div class="card"><h3>Soal 1<span class="soal-meta-badge">PG 5 Opsi</span></h3><p>Sebuah lembaga riset menetapkan bahwa peneliti tidak mungkin memperoleh hibah publikasi tanpa memiliki indeks sitasi lebih dari 12 dan tingkat plagiarisme tidak melebihi 15%. Sementara itu, makalah langsung masuk tahap peninjauan cepat apabila dikirim sebelum 10 Mei dan menyertakan data mentah.</p><p>Pada periode ini, makalah dr. Hadi telah memperoleh hibah publikasi. Selain itu, makalah tersebut dikirim pada 8 Mei, meskipun belum menyertakan data mentah.</p><p><strong>Simpulan manakah yang pasti benar mengenai makalah dr. Hadi?</strong></p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Indeks sitasinya minimal 12, plagiarismenya maksimal 15%, dan makalahnya belum tentu masuk peninjauan cepat.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Indeks sitasinya di atas 12, plagiarismenya kurang dari 15%, dan makalahnya belum tentu masuk peninjauan cepat.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Indeks sitasinya di atas 12, plagiarismenya paling tinggi 15%, dan makalahnya belum tentu masuk peninjauan cepat.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Indeks sitasinya di atas 12, plagiarismenya paling tinggi 15%, dan makalahnya pasti ditolak dari peninjauan cepat.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Indeks sitasinya di atas 12, plagiarismenya paling tinggi 15%, dan makalahnya pasti masuk peninjauan cepat.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: C</strong></p><p><strong>Pembahasan (Syarat Perlu Tanpa + Batas Angka + Syarat Majemuk Dan + Kata Kontras):</strong></p><p>Karena makalah dr. Hadi telah memperoleh hibah publikasi, kedua syarat wajibnya pasti terpenuhi: indeks sitasi di atas 12 (<code>&gt; 12</code>) dan tingkat plagiarisme paling tinggi 15% (<code>≤ 15%</code>). Pada aturan kedua, pengiriman 8 Mei tidak disertai data mentah (kata <em>meskipun</em> tetap berfungsi sebagai <em>dan</em>), sehingga syarat cukup belum lengkap dan status peninjauan cepatnya <strong>belum tentu</strong>.</p><ul><li><strong>Opsi A salah</strong> karena menggeser batas lebih dari 12 (<code>&gt; 12</code>) menjadi minimal 12 (<code>≥ 12</code>).</li><li><strong>Opsi B salah</strong> karena mempersempit batas tidak melebihi 15% (<code>≤ 15%</code>) menjadi kurang dari 15% (<code>&lt; 15%</code>).</li><li><strong>Opsi D salah</strong> karena mengira gagalnya syarat cukup (<em>apabila</em>) otomatis memblokir peninjauan cepat, padahal bisa saja ada jalur lain.</li><li><strong>Opsi E salah</strong> karena mengabaikan fakta setelah kata <em>meskipun</em> pada syarat majemuk <em>dan</em>.</li></ul></div></div><div class="card"><h3>Soal 2<span class="soal-meta-badge">PG 5 Opsi</span></h3><p>Di sebuah klinik rawat jalan, pasien dilarang menebus obat racikan di loket cepat, kecuali jumlah item resepnya kurang dari 4 jenis. Selain itu, pasien mendapatkan layanan antar gratis jika dan hanya jika termasuk kelompok lansia atau tinggal dalam radius maksimal 3 km dari klinik.</p><p>Pagi ini, Pak Arman membawa resep berisi tepat 4 jenis obat, berusia 68 tahun (kelompok lansia), dan tinggal berjarak 2 km dari klinik. Bu Ratna membawa resep berisi 2 jenis obat, bukan lansia, dan tinggal berjarak 5 km dari klinik.</p><p><strong>Berdasarkan ketentuan klinik tersebut, simpulan manakah yang pasti benar?</strong></p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Pak Arman pasti dilarang di loket cepat dan gagal mendapat antar gratis, sedangkan Bu Ratna pasti tidak mendapat antar gratis.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Pak Arman belum tentu dilarang di loket cepat dan pasti mendapat antar gratis, sedangkan Bu Ratna belum tentu boleh di loket cepat.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Pak Arman pasti dilarang di loket cepat dan pasti mendapat antar gratis, sedangkan Bu Ratna pasti boleh di loket cepat.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Pak Arman pasti dilarang di loket cepat dan pasti mendapat antar gratis, sedangkan Bu Ratna belum tentu gagal mendapat antar gratis.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Pak Arman pasti dilarang di loket cepat dan pasti mendapat antar gratis, sedangkan Bu Ratna belum tentu boleh di loket cepat.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: E</strong></p><p><strong>Pembahasan (Kecuali Larangan + Batas Angka + Jika dan Hanya Jika + Atau Inklusif):</strong></p><p>Resep Pak Arman berisi tepat 4 jenis (belum memenuhi <em>kurang dari 4</em>), sehingga ia <strong>pasti dilarang</strong> menebus di loket cepat. Ia juga memenuhi kedua syarat <em>atau</em> inklusif (lansia sekaligus berjarak 2 km <code>≤ 3 km</code>), sehingga pada aturan dua arah (<em>jika dan hanya jika</em>) ia <strong>pasti mendapat antar gratis</strong>. Sementara itu, resep Bu Ratna (2 jenis) memenuhi pengecualian <em>kecuali</em>, tetapi itu baru membuka peluang izin (<strong>belum tentu boleh</strong> di loket cepat), dan karena kedua syarat <em>atau</em> gagal, ia <strong>pasti tidak mendapat</strong> antar gratis.</p><ul><li><strong>Opsi A salah</strong> karena mengira kata <em>atau</em> bersifat eksklusif sehingga Pak Arman gugur saat memenuhi keduanya.</li><li><strong>Opsi B salah</strong> karena menganggap tepat 4 jenis sudah memenuhi syarat kurang dari 4 jenis.</li><li><strong>Opsi C salah</strong> karena mengira lolos dari kata <em>kecuali</em> pada kalimat larangan otomatis menjamin Bu Ratna pasti boleh di loket cepat.</li><li><strong>Opsi D salah</strong> karena membuka peluang jalur cadangan bagi Bu Ratna, padahal aturan <em>jika dan hanya jika</em> mengunci kedua arah.</li></ul></div></div><div class="card"><h3>Soal 3<span class="soal-meta-badge">PG 5 Opsi</span></h3><p>Sistem cadangan listrik gedung aktif apabila pasokan PLN padam atau tegangan turun di bawah 190 volt; saat sistem cadangan aktif, gedung menyalakan generator diesel atau baterai surya. Sementara itu, ruang server memutus pendingin utama hanya jika suhu ruang berada di bawah 16°C.</p><p>Sore ini, pasokan PLN normal dan tegangan stabil di 220 volt, namun sistem cadangan tetap diaktifkan teknisi untuk pengujian dengan menyalakan baterai surya saja (generator diesel mati). Di saat yang sama, suhu ruang server tercatat 18°C, tetapi sistem ruang server memutus pendingin utama.</p><p><strong>Berdasarkan ketentuan sistem gedung tersebut, evaluasi manakah yang tepat mengenai kejadian sore ini?</strong></p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Aktivasi sistem cadangan tidak melanggar ketentuan gedung, sedangkan pemutusan pendingin ruang server jelas melanggar ketentuan.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Aktivasi sistem cadangan melanggar ketentuan karena pasokan normal, sedangkan pemutusan pendingin ruang server tidak melanggar ketentuan.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Baik aktivasi sistem cadangan maupun pemutusan pendingin ruang server sama-sama tidak melanggar ketentuan sistem gedung.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Baik aktivasi sistem cadangan maupun pemutusan pendingin ruang server sama-sama melanggar ketentuan karena generator mati.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Aktivasi sistem cadangan melanggar ketentuan karena generator mati, sedangkan pemutusan pendingin ruang server tidak melanggar ketentuan.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: A</strong></p><p><strong>Pembahasan (Uji Pelanggaran Satu Arah + Akibat Atau Inklusif + Syarat Perlu Hanya Jika):</strong></p><p>Aturan aktivasi sistem cadangan bersifat satu arah (<em>apabila</em>), sehingga menyalakan sistem cadangan untuk pengujian saat pasokan normal <strong>tidak melanggar</strong> aturan. Saat sistem cadangan aktif, menyalakan baterai surya saja sudah memenuhi syarat akibat <em>atau</em> (cukup minimal satu). Sebaliknya, pada ruang server berlaku syarat perlu <em>hanya jika</em> (<code>memutus pendingin → suhu &lt; 16°C</code>); karena pendingin diputus padahal suhu 18°C (tidak di bawah 16°C), kejadian itu <strong>jelas melanggar</strong> ketentuan.</p><ul><li><strong>Opsi B salah</strong> karena menyamakan <em>apabila</em> dengan syarat dua arah sekaligus membalik arah <em>hanya jika</em>.</li><li><strong>Opsi C salah</strong> karena membalik arah <em>hanya jika</em> dan mengira pemutusan saat suhu 18°C tetap sah.</li><li><strong>Opsi D salah</strong> karena mengubah kata <em>atau</em> pada sumber daya cadangan menjadi <em>dan</em> (menuntut generator dan baterai menyala bersamaan).</li><li><strong>Opsi E salah</strong> karena menuntut generator ikut menyala pada pola <em>atau</em> sekaligus membalik arah <em>hanya jika</em>.</li></ul></div></div>
     </div>
-    <div class="footer">content/pu/pu-02-01.json &middot; 2026-12-29 11:16 WIB</div>
+    <div class="footer">content/pu/pu-02-01.json &middot; 2026-12-29 11:31 WIB</div>
   </main>
   
 <script>
   (function () {
-    const scales = [0.88, 0.94, 1, 1.1, 1.2, 1.3];
+    const scales = [0.85, 0.92, 1, 1.1, 1.2, 1.32];
     let idx = 2;
     const root = document.documentElement;
+    const pct = document.getElementById('font-pct');
     function applyScale() {
-      root.style.setProperty('--font-scale', String(scales[idx]));
+      const s = scales[idx];
+      root.style.setProperty('--font-scale', String(s));
+      if (pct) pct.textContent = Math.round(s * 100) + '%';
     }
     const btnDec = document.getElementById('font-dec');
     const btnReset = document.getElementById('font-reset');
@@ -983,18 +377,6 @@
     if (btnReset) btnReset.addEventListener('click', () => { idx = 2; applyScale(); });
     if (btnInc) btnInc.addEventListener('click', () => { if (idx < scales.length - 1) { idx++; applyScale(); } });
 
-    function updateScrollHints() {
-      document.querySelectorAll('.table-wrap').forEach((wrap) => {
-        const hint = wrap.previousElementSibling;
-        if (hint && hint.classList.contains('scroll-hint')) {
-          hint.classList.toggle('show', wrap.scrollWidth > wrap.clientWidth + 4);
-        }
-      });
-    }
-    window.addEventListener('resize', updateScrollHints);
-    setTimeout(updateScrollHints, 120);
-
-    // Tab variasi 1 deret
     const pills = document.querySelectorAll('.var-pill[data-target]');
     const panels = document.querySelectorAll('.var-panel');
     pills.forEach((pill) => {
@@ -1002,87 +384,17 @@
         const target = pill.getAttribute('data-target');
         pills.forEach((p) => p.classList.toggle('active', p === pill));
         panels.forEach((pn) => pn.classList.toggle('active', pn.id === target));
-        setTimeout(updateScrollHints, 50);
-      });
-    });
-
-    function highlightTcGroup(groupId, pickedIdx) {
-      const box = document.getElementById(groupId);
-      if (!box) return;
-      const ans = parseInt(box.getAttribute('data-ans'), 10);
-      box.querySelectorAll('.tc-opt').forEach((opt) => {
-        const oi = parseInt(opt.getAttribute('data-oi'), 10);
-        opt.classList.remove('benar', 'salah');
-        if (oi === ans) opt.classList.add('benar');
-        else if (pickedIdx !== null && oi === pickedIdx) opt.classList.add('salah');
-      });
-    }
-
-    function setRevealState(btn, open, pickedIdx = null) {
-      const revId = btn.getAttribute('data-reveal');
-      const box = document.getElementById(revId);
-      if (!box) return;
-      box.classList.toggle('open', open);
-      const labelClosed = btn.getAttribute('data-label-closed') || 'Lihat Jawaban & Bedah Pola';
-      const labelOpen = btn.getAttribute('data-label-open') || 'Sembunyikan Pembahasan';
-      btn.textContent = open ? labelOpen : labelClosed;
-      const tcId = btn.getAttribute('data-tc');
-      if (tcId && open) highlightTcGroup(tcId, pickedIdx);
-      const card = btn.closest('.card, .soal-item');
-      if (card) {
-        card.querySelectorAll('.bs-ans').forEach((el) => el.classList.toggle('open', open));
-      }
-      if (open) setTimeout(updateScrollHints, 50);
-    }
-
-    document.querySelectorAll('.tc-opt[data-group]').forEach((opt) => {
-      opt.addEventListener('click', () => {
-        const gid = opt.getAttribute('data-group');
-        const oi = parseInt(opt.getAttribute('data-oi'), 10);
-        const btn = document.querySelector('.btn-toggle[data-tc="' + gid + '"]');
-        if (btn) setRevealState(btn, true, oi);
-        else highlightTcGroup(gid, oi);
       });
     });
 
     document.querySelectorAll('.btn-toggle[data-reveal]').forEach((btn) => {
+      const labelClosed = btn.getAttribute('data-label-closed') || 'Lihat Jawaban & Bedah Pola';
+      const labelOpen = btn.getAttribute('data-label-open') || 'Sembunyikan Pembahasan';
       btn.addEventListener('click', () => {
         const box = document.getElementById(btn.getAttribute('data-reveal'));
         if (!box) return;
-        setRevealState(btn, !box.classList.contains('open'));
-      });
-    });
-
-    let activeFocus = 'ALL';
-    let activeSubtes = 'ALL';
-    function applyIndexFilters() {
-      document.querySelectorAll('.index-link[data-subtes]').forEach((link) => {
-        const sub = link.getAttribute('data-subtes') || '';
-        const role = link.getAttribute('data-role') || '';
-        const ready = link.getAttribute('data-ready') === '1';
-        const matchSub = (activeSubtes === 'ALL' || sub === activeSubtes);
-        let matchFocus = true;
-        if (activeFocus === 'READY') matchFocus = ready;
-        else if (activeFocus === 'TODO') matchFocus = !ready;
-        else if (activeFocus === 'KLASTER') matchFocus = (role === 'patokan_klaster');
-        else if (activeFocus === 'UNIK') matchFocus = (role === 'unik_manual');
-        link.style.display = (matchSub && matchFocus) ? 'block' : 'none';
-      });
-    }
-
-    document.querySelectorAll('.filter-chip[data-focus]').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        activeFocus = chip.getAttribute('data-focus') || 'ALL';
-        document.querySelectorAll('.filter-chip[data-focus]').forEach((c) => c.classList.toggle('active', c === chip));
-        applyIndexFilters();
-      });
-    });
-
-    document.querySelectorAll('.filter-chip[data-subtes]').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        activeSubtes = chip.getAttribute('data-subtes') || 'ALL';
-        document.querySelectorAll('.filter-chip[data-subtes]').forEach((c) => c.classList.toggle('active', c === chip));
-        applyIndexFilters();
+        const isOpen = box.classList.toggle('open');
+        btn.textContent = isOpen ? labelOpen : labelClosed;
       });
     });
   })();
