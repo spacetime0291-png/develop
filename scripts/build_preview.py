@@ -5962,7 +5962,15 @@ def _render_v3_materi_lengkap(dml: dict) -> str:
 
             col1_parts: list[str] = []
             if poin:
-                col1_parts.append(f'<div class="v3-ref-poin v3-inline">{render_inline_md(poin)}</div>')
+                if ":" in poin:
+                    affix_txt, meaning_txt = [p.strip() for p in poin.split(":", 1)]
+                    if affix_txt and meaning_txt:
+                        col1_parts.append(f'<div class="v3-ref-affix">{html.escape(affix_txt)}</div>')
+                        col1_parts.append(f'<div class="v3-ref-poin v3-inline">{render_inline_md(meaning_txt)}</div>')
+                    else:
+                        col1_parts.append(f'<div class="v3-ref-poin v3-inline">{render_inline_md(poin)}</div>')
+                else:
+                    col1_parts.append(f'<div class="v3-ref-poin v3-inline">{render_inline_md(poin)}</div>')
             if ket:
                 col1_parts.append(f'<div class="v3-ref-desc v3-inline">{render_inline_md(ket)}</div>')
             col1 = "".join(col1_parts) or "&mdash;"
@@ -6005,6 +6013,7 @@ def _render_v3_materi_lengkap(dml: dict) -> str:
             f'<th style="width:36%">{html.escape(c3)}</th></tr></thead>'
             f'<tbody>{"".join(rows)}</tbody>'
             "</table></div>"
+            '<div class="v3-ref-close-wrap"><button type="button" class="v3-ref-close-btn">Tutup Tabel <span aria-hidden="true">&#9650;</span></button></div>'
             "</div>"
             "</details>"
         )
@@ -6364,7 +6373,83 @@ def wrap_preview_v3_html(
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
   <title>{title_esc} — Preview UTBK</title>
-  <style>{PREVIEW_V3_DAAE53D_CSS}</style>{KATEX_HEAD}
+  <style>{PREVIEW_V3_DAAE53D_CSS}</style>
+  <style id="v3-ref-sync">
+    .v3-ref-box[open] {{
+      border-left-width: 1.5px;
+      border-left-color: var(--border-strong);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+    }}
+    html.dark .v3-ref-box[open] {{
+      border-left-color: #334155;
+      box-shadow: 0 6px 20px rgba(2, 6, 23, 0.6);
+    }}
+    .v3-ref-body {{
+      overflow: hidden;
+      transition: height 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, padding 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }}
+    .v3-ref-affix {{
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: calc(12.5px * var(--font-scale));
+      font-weight: 800;
+      color: var(--ref-badge-fg);
+      background: var(--ref-badge-bg);
+      border: 1px solid var(--ref-accent);
+      border-radius: 6px;
+      padding: 2px 7px;
+      margin-bottom: 5px;
+      line-height: 1.3;
+    }}
+    .v3-ref-desc {{
+      margin-top: 6px;
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 700;
+      color: #0F172A;
+      background: rgba(250, 204, 21, 0.24);
+      border-left: 3px solid #D97706;
+      border-radius: 6px;
+      padding: 5px 8px;
+      line-height: 1.45;
+    }}
+    html.dark .v3-ref-desc {{
+      color: #FEF3C7;
+      background: rgba(245, 158, 11, 0.16);
+      border-left-color: #FBBF24;
+    }}
+    .v3-ref-close-wrap {{
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+    }}
+    .v3-ref-close-btn {{
+      appearance: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-strong);
+      font-size: calc(13.5px * var(--font-scale));
+      font-weight: 700;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }}
+    html.dark .v3-ref-close-btn {{
+      background: #17243D;
+      border-color: #334155;
+      color: #E2E8F0;
+    }}
+    .v3-ref-close-btn:hover {{ background: var(--surface-alt); }}
+    html.dark .v3-ref-close-btn:hover {{ background: #1E2E4C; }}
+    .v3-ref-close-btn:active {{ transform: scale(0.985); }}
+  </style>{KATEX_HEAD}
 </head>
 <body>
   <div id="v3-state" data-total-tabs="{total_tabs}" data-total-soal="{total_soal}" hidden></div>
@@ -6399,6 +6484,90 @@ def wrap_preview_v3_html(
     </article>
   </main>
   {PREVIEW_V3_DAAE53D_JS}
+  <script id="v3-ref-sync-js">
+    (function () {{
+      document.querySelectorAll('.v3-ref-box').forEach((box) => {{
+        const summary = box.querySelector(':scope > summary');
+        const body = box.querySelector(':scope > .v3-ref-body');
+        if (!summary || !body) return;
+        const closeBtn = body.querySelector('.v3-ref-close-btn');
+        let animTimer = null;
+        let isAnimating = false;
+        function clearAnim() {{
+          if (animTimer) {{ clearTimeout(animTimer); animTimer = null; }}
+        }}
+        function openBox() {{
+          if (isAnimating || box.open) return;
+          isAnimating = true;
+          clearAnim();
+          box.open = true;
+          body.style.height = '0px';
+          body.style.opacity = '0';
+          body.style.paddingTop = '0px';
+          body.style.paddingBottom = '0px';
+          const targetHeight = body.scrollHeight + 24;
+          requestAnimationFrame(() => {{
+            requestAnimationFrame(() => {{
+              body.style.height = targetHeight + 'px';
+              body.style.opacity = '1';
+              body.style.paddingTop = '12px';
+              body.style.paddingBottom = '12px';
+            }});
+          }});
+          animTimer = setTimeout(() => {{
+            body.style.height = 'auto';
+            body.style.paddingTop = '';
+            body.style.paddingBottom = '';
+            isAnimating = false;
+          }}, 320);
+        }}
+        function closeBox(centerAfter) {{
+          if (isAnimating || !box.open) return;
+          isAnimating = true;
+          clearAnim();
+          const startHeight = body.scrollHeight;
+          body.style.height = startHeight + 'px';
+          body.style.opacity = '1';
+          body.style.paddingTop = '12px';
+          body.style.paddingBottom = '12px';
+          if (centerAfter) {{
+            const rect = summary.getBoundingClientRect();
+            const summaryCenterAbs = window.scrollY + rect.top + (rect.height / 2);
+            window.scrollTo({{ top: Math.max(0, summaryCenterAbs - (window.innerHeight / 2)), behavior: 'smooth' }});
+          }}
+          requestAnimationFrame(() => {{
+            requestAnimationFrame(() => {{
+              body.style.height = '0px';
+              body.style.opacity = '0';
+              body.style.paddingTop = '0px';
+              body.style.paddingBottom = '0px';
+            }});
+          }});
+          animTimer = setTimeout(() => {{
+            box.open = false;
+            body.style.height = '';
+            body.style.opacity = '';
+            body.style.paddingTop = '';
+            body.style.paddingBottom = '';
+            isAnimating = false;
+            if (centerAfter) {{
+              const finalRect = summary.getBoundingClientRect();
+              const finalDelta = (finalRect.top + finalRect.height / 2) - (window.innerHeight / 2);
+              if (Math.abs(finalDelta) > 24) {{
+                window.scrollTo({{ top: Math.max(0, window.scrollY + finalDelta), behavior: 'smooth' }});
+              }}
+            }}
+          }}, 310);
+        }}
+        summary.addEventListener('click', (e) => {{
+          e.preventDefault();
+          if (box.open) closeBox(false);
+          else openBox();
+        }});
+        if (closeBtn) closeBtn.addEventListener('click', () => closeBox(true));
+      }});
+    }})();
+  </script>
 </body>
 </html>
 """
