@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,1739 +8,1561 @@
   <style>
   :root {
     --font-scale: 1;
-    --bg: #0B1120;
-    --surface: #111827;
-    --surface-2: #0F172A;
-    --surface-3: #162033;
+    --bg: #F8FAFC;
+    --text: #1E293B;
+    --text-strong: #0F172A;
+    --text-body: #334155;
+    --text-muted: #64748B;
+    --text-soft: #94A3B8;
+    --header-bg: rgba(248, 250, 252, 0.95);
+    --header-border: rgba(226, 232, 240, 0.85);
+    --surface: #FFFFFF;
+    --surface-subtle: rgba(248, 250, 252, 0.9);
+    --surface-alt: #F1F5F9;
+    --surface-ctrl: #F1F5F9;
+    --border: rgba(226, 232, 240, 0.95);
+    --border-strong: #CBD5E1;
+    --border-l-slate: #94A3B8;
+    --kode-bg: #1E293B;
+    --kode-fg: #FFFFFF;
+    --accent-blue: #3B82F6;
+    --blue-card-bg: #EFF6FF;
+    --blue-card-border: rgba(59, 130, 246, 0.4);
+    --blue-card-left: #2563EB;
+    --blue-title: #172554;
+    --table-head-bg: #F1F5F9;
+    --table-head-fg: #0F172A;
+    --table-row-hover: rgba(248, 250, 252, 0.85);
+    --table-border: rgba(191, 219, 254, 0.85);
+    --sym-bg: #EFF6FF;
+    --sym-fg: #1D4ED8;
+    --sym-border: rgba(191, 219, 254, 0.9);
+    --code-bg: #F1F5F9;
+    --code-fg: #1D4ED8;
+    --wrong-bg: rgba(255, 251, 235, 0.92);
+    --wrong-border: rgba(253, 230, 138, 0.9);
+    --wrong-fg: #451A03;
+    --wrong-label: #BE123C;
+    --amber-card-bg: #FFFBEB;
+    --amber-card-border: rgba(245, 158, 11, 0.45);
+    --amber-card-left: #F59E0B;
+    --amber-title: #451A03;
+    --amber-badge-bg: #FCD34D;
+    --amber-badge-fg: #451A03;
+    --divider-pill-bg: #F8FAFC;
+    --divider-pill-fg: #475569;
+    --divider-line: #E2E8F0;
+    --nav-box-bg: rgba(241, 245, 249, 0.9);
+    --nav-lbl-sky: #075985;
+    --nav-lbl-rose: #BE123C;
+    --pill-bg: #FFFFFF;
+    --pill-fg: #334155;
+    --pill-border: #E2E8F0;
+    --pill-rose-border: rgba(254, 205, 211, 0.9);
+    --pill-rose-fg: #9F1239;
+    --badge-sky-bg: #E0F2FE;
+    --badge-sky-fg: #0C4A6E;
+    --badge-sky-border: rgba(125, 211, 252, 0.8);
+    --badge-blue-bg: #DBEAFE;
+    --badge-blue-fg: #1E3A8A;
+    --badge-blue-border: #BFDBFE;
+    --badge-rose-bg: #FFE4E6;
+    --badge-rose-fg: #881337;
+    --badge-rose-border: rgba(253, 164, 175, 0.8);
+    --badge-amber-bg: #FFFBEB;
+    --badge-amber-fg: #78350F;
+    --badge-amber-border: #FDE68A;
+    --ok-bg: #ECFDF5;
+    --ok-bg-soft: rgba(236, 253, 245, 0.72);
+    --ok-border: #10B981;
+    --ok-border-soft: rgba(52, 211, 153, 0.8);
+    --ok-fg: #064E3B;
+    --ok-pill-bg: #D1FAE5;
+    --ok-pill-fg: #065F46;
+    --warn-bg: #FFFBEB;
+    --warn-border: #F59E0B;
+    --warn-fg: #451A03;
+    --warn-pill-bg: #FEF3C7;
+    --warn-pill-fg: #92400E;
+    --err-bg: #FFF1F2;
+    --err-border: #FB7185;
+    --err-fg: #881337;
+    --indigo-bg: rgba(238, 242, 255, 0.82);
+    --indigo-border: rgba(199, 210, 254, 0.9);
+    --indigo-left: #4F46E5;
+    --indigo-title: #1E1B4B;
+    --indigo-icon: #4F46E5;
+    --opt-badge-bg: #F1F5F9;
+    --opt-badge-fg: #334155;
+    --next-btn-bg: #1E293B;
+    --next-btn-fg: #FFFFFF;
+    --card-foot-bg: rgba(248, 250, 252, 0.92);
+    --hl-bg: #FEF08A;
+    --hl-fg: #1E293B;
+    --shadow-2xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-xs: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  html.dark {
+    --bg: #070913;
+    --text: #F8FAFC;
+    --text-strong: #FFFFFF;
+    --text-body: #CBD5E1;
+    --text-muted: #94A3B8;
+    --text-soft: #64748B;
+    --header-bg: rgba(12, 18, 36, 0.95);
+    --header-border: rgba(30, 41, 59, 0.85);
+    --surface: #0F172A;
+    --surface-subtle: #141E36;
+    --surface-alt: #1E293B;
+    --surface-ctrl: #1E293B;
     --border: #1E293B;
     --border-strong: #334155;
-    --text: #E2E8F0;
-    --text-muted: #94A3B8;
-    --text-strong: #F8FAFC;
-    --accent: #38BDF8;
-    --accent-soft: #7DD3FC;
-    --ok: #22C55E;
-    --ok-soft: rgba(20, 83, 45, 0.34);
-    --ok-text: #4ADE80;
-    --err: #EF4444;
-    --err-soft: rgba(127, 29, 29, 0.3);
-    --err-text: #FCA5A5;
-    --warn-text: #FCD34D;
-    --warn-soft: rgba(245, 158, 11, 0.14);
+    --border-l-slate: rgba(71, 85, 105, 0.75);
+    --kode-bg: #334155;
+    --kode-fg: #FFFFFF;
+    --blue-card-bg: rgba(23, 37, 84, 0.25);
+    --blue-card-border: rgba(30, 58, 138, 0.55);
+    --blue-card-left: rgba(30, 64, 175, 0.8);
+    --blue-title: #DBEAFE;
+    --table-head-bg: #1E293B;
+    --table-head-fg: #F1F5F9;
+    --table-row-hover: rgba(30, 41, 59, 0.42);
+    --table-border: rgba(51, 65, 85, 0.8);
+    --sym-bg: rgba(23, 37, 84, 0.75);
+    --sym-fg: #93C5FD;
+    --sym-border: rgba(30, 64, 175, 0.75);
+    --code-bg: #1E293B;
+    --code-fg: #93C5FD;
+    --wrong-bg: rgba(69, 26, 3, 0.36);
+    --wrong-border: rgba(120, 53, 15, 0.62);
+    --wrong-fg: #FEF3C7;
+    --wrong-label: #FDA4AF;
+    --amber-card-bg: rgba(69, 26, 3, 0.22);
+    --amber-card-border: rgba(120, 53, 15, 0.48);
+    --amber-card-left: rgba(180, 83, 9, 0.68);
+    --amber-title: #FEF3C7;
+    --amber-badge-bg: rgba(120, 53, 15, 0.82);
+    --amber-badge-fg: #FEF3C7;
+    --divider-pill-bg: #0D1426;
+    --divider-pill-fg: #CBD5E1;
+    --divider-line: #1E293B;
+    --nav-box-bg: #0B1222;
+    --nav-lbl-sky: #7DD3FC;
+    --nav-lbl-rose: #FDA4AF;
+    --pill-bg: rgba(30, 41, 59, 0.75);
+    --pill-fg: #CBD5E1;
+    --pill-border: #334155;
+    --pill-rose-border: rgba(136, 19, 55, 0.65);
+    --pill-rose-fg: #FECDD3;
+    --badge-sky-bg: rgba(12, 74, 110, 0.52);
+    --badge-sky-fg: #BAE6FD;
+    --badge-sky-border: rgba(7, 89, 133, 0.58);
+    --badge-blue-bg: #172554;
+    --badge-blue-fg: #BFDBFE;
+    --badge-blue-border: rgba(30, 58, 138, 0.65);
+    --badge-rose-bg: rgba(76, 5, 25, 0.6);
+    --badge-rose-fg: #FECDD3;
+    --badge-rose-border: #9F1239;
+    --badge-amber-bg: rgba(69, 26, 3, 0.55);
+    --badge-amber-fg: #FDE68A;
+    --badge-amber-border: #92400E;
+    --ok-bg: rgba(2, 44, 34, 0.72);
+    --ok-bg-soft: rgba(2, 44, 34, 0.38);
+    --ok-border: #10B981;
+    --ok-border-soft: rgba(16, 185, 129, 0.72);
+    --ok-fg: #D1FAE5;
+    --ok-pill-bg: rgba(2, 44, 34, 0.85);
+    --ok-pill-fg: #A7F3D0;
+    --warn-bg: rgba(69, 26, 3, 0.65);
+    --warn-border: #F59E0B;
+    --warn-fg: #FEF3C7;
+    --warn-pill-bg: rgba(69, 26, 3, 0.85);
+    --warn-pill-fg: #FDE68A;
+    --err-bg: rgba(76, 5, 25, 0.68);
+    --err-border: #F43F5E;
+    --err-fg: #FFE4E6;
+    --indigo-bg: rgba(30, 27, 75, 0.28);
+    --indigo-border: rgba(49, 46, 129, 0.55);
+    --indigo-left: #6366F1;
+    --indigo-title: #E0E7FF;
+    --indigo-icon: #818CF8;
+    --opt-badge-bg: #334155;
+    --opt-badge-fg: #CBD5E1;
+    --next-btn-bg: #334155;
+    --next-btn-fg: #FFFFFF;
+    --card-foot-bg: #0B1222;
+    --hl-bg: rgba(250, 204, 21, 0.28);
+    --hl-fg: #FEF08A;
+    --shadow-2xs: 0 1px 2px rgba(0, 0, 0, 0.22);
+    --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.3);
   }
-  * { box-sizing: border-box; }
-  html, body { max-width: 100%; overflow-x: hidden; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    padding: 10px 8px 48px;
+    padding: 0 0 56px;
     background: var(--bg);
     color: var(--text);
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 15px;
-    line-height: 1.58;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    overflow-x: hidden;
   }
-  .container {
-    width: 100%;
-    max-width: 460px;
-    min-width: 0;
-    margin: 0 auto;
-  }
-  .topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 10px;
-    font-size: 12px;
-    color: var(--text-muted);
+  /* Sticky Header matching AcaPeak daae53d PreviewV3Page.tsx */
+  .v3-header {
     position: sticky;
     top: 0;
-    z-index: 25;
-    background: rgba(11, 17, 32, 0.96);
-    backdrop-filter: blur(8px);
-    padding: 7px 2px;
-    border-bottom: 1px solid var(--border);
+    z-index: 50;
+    width: 100%;
+    background: var(--header-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--header-border);
+    box-shadow: var(--shadow-2xs);
   }
-  .topbar a {
-    color: var(--accent);
-    text-decoration: none;
-    font-weight: 600;
-    white-space: nowrap;
+  .v3-header-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 10px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
   }
-  .font-ctrl {
+  .v3-header-left, .v3-header-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .v3-header-right { flex-shrink: 0; }
+  .v3-back-btn {
     display: inline-flex;
     align-items: center;
-    gap: 2px;
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
-    border-radius: 999px;
-    padding: 2px 4px;
-  }
-  .font-ctrl button {
-    background: transparent;
-    border: none;
-    color: var(--text-strong);
+    gap: 4px;
+    padding: 5px;
+    border-radius: 8px;
+    color: var(--text-body);
+    text-decoration: none;
     font-size: 12px;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 999px;
-    cursor: pointer;
-    min-width: 30px;
-  }
-  .font-ctrl button:hover { background: #1E293B; }
-  .font-ctrl button#font-reset {
-    color: var(--accent-soft);
-    border-left: 1px solid var(--border);
-    border-right: 1px solid var(--border);
-    border-radius: 0;
-  }
-  #content-root {
-    font-size: calc(15px * var(--font-scale));
-    line-height: 1.58;
-    min-width: 0;
-  }
-  #content-root, .card, .card-soft, .rule-card, .diff-card, .tc-box,
-  .xray-box, .bs-card, .drawer-card, .drawer-item, .opsi-item,
-  p, li, h1, h2, h3, td, th, blockquote {
-    overflow-wrap: anywhere;
-    word-break: break-word;
-    min-width: 0;
-  }
-  #content-root h1 {
-    margin: 0 0 6px;
-    font-size: 1.28em;
-    line-height: 1.3;
-    color: var(--text-strong);
-  }
-  #content-root h2 {
-    margin: 0 0 8px;
-    font-size: 1.02em;
-    line-height: 1.35;
-    color: var(--accent-soft);
-  }
-  #content-root h3 {
-    margin: 10px 0 6px;
-    font-size: 0.96em;
-    line-height: 1.38;
-    color: var(--text-strong);
-  }
-  #content-root p { margin: 0 0 8px; font-size: 1em; }
-  #content-root p:last-child { margin-bottom: 0; }
-  #content-root ul, #content-root ol { margin: 6px 0 10px 18px; padding: 0; font-size: 1em; }
-  #content-root li { margin-bottom: 5px; }
-  blockquote {
-    margin: 8px 0;
-    padding: 9px 11px;
-    background: var(--surface-2);
-    border-left: 3px solid var(--accent);
-    border-radius: 0 10px 10px 0;
-    color: var(--text-strong);
-    font-size: 0.95em;
-  }
-  .badge {
-    display: inline-block;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: #1E293B;
-    border: 1px solid var(--border-strong);
-    color: var(--accent-soft);
-    font-size: 0.72em;
-    font-weight: 700;
-  }
-  .badge-freq {
-    display: inline-block;
-    padding: 2px 9px;
-    border-radius: 999px;
-    background: var(--warn-soft);
-    border: 1px solid rgba(245, 158, 11, 0.4);
-    color: var(--warn-text);
-    font-size: 0.72em;
     font-weight: 600;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, color 0.15s ease;
   }
-  .badge-pola {
-    display: inline-block;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: rgba(56, 189, 248, 0.14);
-    border: 1px solid rgba(56, 189, 248, 0.42);
-    color: #BAE6FD;
-    font-size: 0.71em;
-    font-weight: 700;
-  }
-  .badge-en {
-    display: inline-block;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: rgba(167, 139, 250, 0.16);
-    border: 1px solid rgba(167, 139, 250, 0.42);
-    color: #DDD6FE;
-    font-size: 0.71em;
-    font-weight: 700;
-  }
-  .meta-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    align-items: center;
-    margin-bottom: 6px;
-  }
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 13px;
-    margin-bottom: 12px;
-  }
-  .card-soft {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 11px;
-    padding: 10px 12px;
-    margin-top: 10px;
-  }
-  .card-intro {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--accent);
-    border-radius: 10px;
-    padding: 10px 12px;
-    margin-top: 10px;
-    font-size: 0.94em;
-  }
-  .card-warn {
-    background: rgba(127, 29, 29, 0.25);
-    border: 1px solid rgba(239, 68, 68, 0.55);
-    border-radius: 10px;
-    padding: 10px 12px;
-    color: var(--err-text);
-    font-size: 0.88em;
-    margin: 8px 0;
-  }
-  code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.86em;
-    background: #1E293B;
-    padding: 1px 5px;
-    border-radius: 4px;
-    color: #FDE68A;
-  }
-  pre {
-    background: #020617;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 12px;
-    overflow-x: auto;
-    font-size: 0.8em;
-    line-height: 1.48;
-  }
-  .svg-wrap {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 8px;
-    margin: 10px 0;
-    overflow: hidden;
-    text-align: center;
-  }
-  .svg-wrap svg {
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    display: block;
-    margin: 0 auto;
-  }
-  .cell-sub {
-    color: var(--text-muted);
-    font-size: 0.88em;
-    line-height: 1.48;
-  }
-  .cell-simbol {
-    display: inline-block;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.82em;
-    color: var(--accent-soft);
-    background: #1E293B;
-    border: 1px solid var(--border-strong);
-    padding: 1px 6px;
+  .v3-back-btn:hover { background: var(--surface-alt); color: var(--text-strong); }
+  .v3-back-label { display: none; }
+  .v3-kode-pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 4px 7px;
     border-radius: 6px;
-    font-weight: 600;
-  }
-  /* Stacked Rule Card (pengganti tabel 3 kolom sempit di HP 360px) */
-  .rule-list { display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }
-  .rule-card {
-    background: var(--surface-2);
-    border: 1px solid var(--border-strong);
-    border-radius: 11px;
-    padding: 10px 11px;
-  }
-  .rule-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    margin-bottom: 5px;
-  }
-  .rule-title { font-weight: 700; color: var(--text-strong); font-size: 0.94em; }
-  .rule-example {
-    font-size: 0.88em;
-    color: var(--text);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 7px 9px;
-    margin-bottom: 7px;
-  }
-  .rule-pair { display: flex; flex-direction: column; gap: 6px; }
-  .rule-ok, .rule-err {
-    border-radius: 8px;
-    padding: 7px 9px;
-    font-size: 0.87em;
-    line-height: 1.45;
-  }
-  .rule-ok {
-    background: rgba(20, 83, 45, 0.22);
-    border: 1px solid rgba(34, 197, 94, 0.35);
-    border-left: 3px solid var(--ok);
-  }
-  .rule-err {
-    background: rgba(127, 29, 29, 0.22);
-    border: 1px solid rgba(239, 68, 68, 0.35);
-    border-left: 3px solid var(--err);
-  }
-  .rule-tag {
-    display: block;
-    font-size: 0.78em;
-    font-weight: 700;
+    background: var(--kode-bg);
+    color: var(--kode-fg);
     text-transform: uppercase;
-    letter-spacing: 0.03em;
-    margin-bottom: 2px;
-  }
-  .rule-ok .rule-tag { color: var(--ok-text); }
-  .rule-err .rule-tag { color: var(--err-text); }
-  /* Stacked Diff Card (T1B Salah -> Benar) */
-  .diff-list { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
-  .diff-card {
-    background: var(--surface-2);
-    border: 1px solid var(--border-strong);
-    border-radius: 10px;
-    padding: 9px 10px;
-    font-size: 0.89em;
-  }
-  .diff-label { font-size: 0.76em; font-weight: 700; color: var(--accent-soft); margin-bottom: 5px; }
-  .diff-bad {
-    background: var(--err-soft);
-    border-left: 3px solid var(--err);
-    padding: 6px 8px;
-    border-radius: 6px;
-    margin-bottom: 5px;
-    color: #FEE2E2;
-  }
-  .diff-good {
-    background: var(--ok-soft);
-    border-left: 3px solid var(--ok);
-    padding: 6px 8px;
-    border-radius: 6px;
-    color: #DCFCE7;
-  }
-  .diff-note {
-    margin-top: 5px;
-    font-size: 0.84em;
-    color: var(--text-muted);
-  }
-  /* Safe-Scroll Trace Table (khusus T2B / tabel data) */
-  .scroll-hint {
-    display: none;
-    font-size: 0.74em;
-    color: var(--accent-soft);
-    margin: 2px 0 4px;
-    text-align: right;
-  }
-  .scroll-hint.show { display: block; }
-  .table-wrap {
-    width: 100%;
-    overflow-x: auto;
-    margin: 8px 0;
-    border-radius: 10px;
-    border: 1px solid var(--border-strong);
-    -webkit-overflow-scrolling: touch;
-  }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.84em;
-    line-height: 1.42;
-  }
-  th, td {
-    border-bottom: 1px solid var(--border);
-    border-right: 1px solid var(--border);
-    padding: 7px 8px;
-    text-align: left;
-    vertical-align: top;
-  }
-  th:last-child, td:last-child { border-right: none; }
-  tr:last-child td { border-bottom: none; }
-  th {
-    background: #1E293B;
-    color: var(--text-strong);
-    font-weight: 700;
-  }
-  .cell-top {
-    font-weight: 700;
-    color: var(--text-strong);
-    margin-bottom: 3px;
-  }
-  .cell-err-top {
-    font-weight: 600;
-    color: #FCA5A5;
-    margin-bottom: 3px;
-  }
-  .trace-table-wrap table { min-width: 340px; width: max-content; }
-  .trace-table-wrap th:first-child,
-  .trace-table-wrap td:first-child {
-    position: sticky;
-    left: 0;
-    z-index: 2;
-    background: #172033;
-    font-weight: 700;
-    color: var(--accent-soft);
-    box-shadow: 2px 0 4px rgba(0, 0, 0, 0.35);
-  }
-  /* Navigasi variasi 1 deret progresif */
-  .var-nav { margin: 8px 0 12px; }
-  .var-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-  .var-pill {
-    border: 1px solid var(--border-strong);
-    background: var(--surface-2);
-    color: var(--text);
-    border-radius: 8px;
-    padding: 6px 10px;
-    font-size: 0.8em;
-    font-weight: 700;
-    cursor: pointer;
     white-space: nowrap;
-    min-width: 38px;
-    text-align: center;
-  }
-  .var-pill.active {
-    background: #0284C7;
-    border-color: var(--accent);
-    color: #FFFFFF;
-  }
-  .var-panel { display: none; }
-  .var-panel.active { display: block; }
-  .legacy-note {
-    font-size: 0.75em;
-    color: var(--warn-text);
-    margin: 0 0 8px;
-    background: var(--warn-soft);
-    border: 1px solid rgba(245, 158, 11, 0.35);
-    border-radius: 8px;
-    padding: 5px 8px;
-  }
-  /* Tebak Cepat eksplisit & interaktif */
-  .tc-box {
-    background: var(--surface-3);
-    border: 1px solid var(--border-strong);
-    border-radius: 11px;
-    padding: 10px;
-    margin: 10px 0 6px;
-  }
-  .tc-tag {
-    display: inline-block;
-    font-size: 0.7em;
-    font-weight: 800;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--accent-soft);
-    margin-bottom: 4px;
-  }
-  .tc-question {
-    font-weight: 600;
-    color: var(--text-strong);
-    font-size: 0.94em;
-    margin-bottom: 8px;
-  }
-  .tc-explain {
-    background: var(--surface-2);
-    border-left: 3px solid var(--ok);
-    border-radius: 0 8px 8px 0;
-    padding: 8px 10px;
-    margin-bottom: 10px;
-    font-size: 0.89em;
-  }
-  .opsi-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    width: 100%;
-    text-align: left;
-    padding: 8px 10px;
-    margin-bottom: 6px;
-    border-radius: 10px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    color: var(--text);
-    font-size: 0.92em;
-    font-family: inherit;
-    line-height: 1.46;
-  }
-  button.opsi-item { cursor: pointer; }
-  button.opsi-item:hover { border-color: var(--accent); }
-  .opsi-item:last-child { margin-bottom: 0; }
-  .opsi-item.benar {
-    border-color: var(--ok);
-    background: var(--ok-soft);
-    color: var(--text-strong);
-  }
-  .opsi-item.salah {
-    border-color: var(--err);
-    background: var(--err-soft);
-    color: #FEE2E2;
-  }
-  .opsi-label {
-    font-weight: 800;
-    color: var(--accent);
-    min-width: 20px;
     flex-shrink: 0;
   }
-  .opsi-item.benar .opsi-label { color: var(--ok-text); }
-  .opsi-item.salah .opsi-label { color: var(--err-text); }
-  .opsi-text { flex: 1; min-width: 0; }
-  /* X-Ray Bukti (T4) */
-  .xray-box {
-    background: rgba(2, 132, 199, 0.12);
-    border: 1px solid rgba(56, 189, 248, 0.4);
-    border-left: 3px solid var(--accent);
-    border-radius: 9px;
-    padding: 9px 10px;
-    margin: 8px 0 10px;
-    font-size: 0.89em;
-  }
-  .xray-tag {
-    display: inline-block;
-    font-size: 0.72em;
-    font-weight: 800;
-    color: var(--accent-soft);
-    background: #0F172A;
-    border: 1px solid var(--border-strong);
-    border-radius: 999px;
-    padding: 1px 7px;
-    margin-bottom: 5px;
-  }
-  .xray-quote {
-    color: var(--text-strong);
-    font-style: italic;
-    margin-bottom: 5px;
-  }
-  .xray-para { color: #BBF7D0; font-size: 0.94em; }
-  /* Drawer Wacana inline (T4) */
-  details.passage-drawer {
-    background: var(--surface-2);
-    border: 1px solid var(--border-strong);
-    border-radius: 10px;
-    margin: 6px 0 10px;
+  .v3-header-title {
+    display: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-body);
+    white-space: nowrap;
     overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 210px;
   }
-  details.passage-drawer > summary {
-    list-style: none;
-    cursor: pointer;
-    padding: 8px 10px;
-    font-size: 0.84em;
-    font-weight: 700;
-    color: var(--accent-soft);
+  .v3-progress-wrap {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: 6px;
   }
-  details.passage-drawer > summary::-webkit-details-marker { display: none; }
-  details.passage-drawer > summary::after { content: "Buka ▾"; font-size: 0.85em; color: var(--text-muted); }
-  details.passage-drawer[open] > summary::after { content: "Tutup ▴"; }
-  .passage-box {
-    background: var(--bg);
-    border-top: 1px solid var(--border);
-    padding: 10px 12px;
-    max-height: 300px;
-    overflow-y: auto;
-    font-size: 0.9em;
-    line-height: 1.62;
-    -webkit-overflow-scrolling: touch;
+  .v3-progress-pct {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-body);
+    min-width: 28px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
   }
-  .passage-hint {
-    font-size: 0.74em;
-    color: var(--text-muted);
-    margin-bottom: 6px;
-  }
-  /* Format Zona 3: P vs Q, KD, Pernyataan 1-2-3-4, Benar-Salah, Isian Singkat */
-  .pq-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin: 8px 0 10px;
-  }
-  .pq-col {
-    background: var(--surface-2);
-    border: 1px solid var(--border-strong);
-    border-radius: 10px;
-    padding: 8px 10px;
-    text-align: center;
-    min-width: 0;
-  }
-  .pq-head {
-    font-weight: 800;
-    color: var(--accent-soft);
-    font-size: 0.82em;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 4px;
-    margin-bottom: 6px;
-  }
-  .kd-stmt {
-    background: var(--surface-2);
-    border: 1px solid var(--border-strong);
-    border-left: 3px solid #A78BFA;
-    border-radius: 8px;
-    padding: 7px 10px;
-    margin: 6px 0;
-    font-size: 0.92em;
-  }
-  .bs-list { display: flex; flex-direction: column; gap: 7px; margin: 8px 0 10px; }
-  .bs-card {
-    background: var(--surface-2);
-    border: 1px solid var(--border-strong);
-    border-radius: 10px;
-    padding: 9px 10px;
-    font-size: 0.9em;
-  }
-  .bs-no { font-size: 0.75em; font-weight: 800; color: var(--accent-soft); margin-bottom: 3px; }
-  .bs-ans {
+  .v3-progress-track {
     display: none;
-    margin-top: 6px;
-    padding-top: 5px;
-    border-top: 1px dashed var(--border-strong);
-    font-size: 0.85em;
-  }
-  .bs-ans.open { display: block; }
-  .bs-pill-true, .bs-pill-false {
-    display: inline-block;
-    padding: 1px 8px;
+    width: 64px;
+    height: 8px;
     border-radius: 999px;
-    font-weight: 700;
-    font-size: 0.8em;
-    margin-right: 6px;
+    overflow: hidden;
+    background: var(--border-strong);
   }
-  .bs-pill-true { background: var(--ok-soft); border: 1px solid var(--ok); color: var(--ok-text); }
-  .bs-pill-false { background: var(--err-soft); border: 1px solid var(--err); color: var(--err-text); }
-  .short-answer-box {
-    background: var(--surface-2);
-    border: 1px dashed var(--border-strong);
-    border-radius: 10px;
-    padding: 10px 12px;
-    margin: 8px 0 6px;
+  .v3-progress-fill {
+    height: 100%;
+    background: var(--accent-blue);
+    border-radius: 999px;
+    transition: width 0.45s ease-out;
   }
-  .short-answer-label {
-    font-size: 0.75em;
-    font-weight: 700;
-    color: var(--accent-soft);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    margin-bottom: 5px;
-  }
-  .short-answer-input {
-    width: 100%;
-    background: var(--bg);
+  .v3-font-ctrl {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px;
+    border-radius: 11px;
+    background: var(--surface-ctrl);
     border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-2xs);
+  }
+  .v3-font-ctrl button {
+    border: none;
+    background: transparent;
+    color: var(--text-body);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 5px;
     border-radius: 8px;
-    color: var(--text-strong);
-    padding: 9px 10px;
-    font-size: 0.94em;
-    font-family: inherit;
+    cursor: pointer;
+    line-height: 1;
+    transition: background-color 0.15s ease, opacity 0.15s ease;
   }
-  .short-answer-input:focus { outline: none; border-color: var(--accent); }
-  .soal-meta-badge {
-    display: inline-block;
-    margin-left: 6px;
-    padding: 2px 7px;
-    border-radius: 999px;
-    background: #1E293B;
-    border: 1px solid var(--border-strong);
-    color: var(--accent-soft);
-    font-size: 0.7em;
+  .v3-font-ctrl button:hover:not(:disabled) { background: rgba(148, 163, 184, 0.2); }
+  .v3-font-ctrl button:disabled { opacity: 0.3; cursor: not-allowed; }
+  .v3-font-ctrl #v3-font-reset {
+    color: #3B82F6;
     font-weight: 700;
-    vertical-align: middle;
+    font-size: 10.5px;
+    font-variant-numeric: tabular-nums;
   }
-  .btn-toggle {
+  html.dark .v3-font-ctrl #v3-font-reset { color: #60A5FA; }
+  .v3-theme-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    padding: 6px;
+    border-radius: 11px;
+    background: var(--surface-ctrl);
+    border: 1px solid var(--border-strong);
+    color: var(--text-body);
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+  .v3-theme-btn:hover { background: var(--surface-alt); }
+  .v3-icon-sun { display: none; }
+  .v3-icon-moon { display: block; }
+  html.dark .v3-icon-sun { display: block; }
+  html.dark .v3-icon-moon { display: none; }
+
+  /* Main article container */
+  .v3-main { padding: 24px 0 0; width: 100%; }
+  .v3-article {
     width: 100%;
-    margin-top: 8px;
-    padding: 9px 12px;
-    border-radius: 10px;
-    border: 1px solid var(--border-strong);
-    background: #1E293B;
-    color: var(--accent-soft);
-    font-size: 0.88em;
-    font-weight: 700;
-    cursor: pointer;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 12px 56px;
+    font-size: calc(15.5px * var(--font-scale));
+    transition: font-size 0.15s ease;
   }
-  .btn-toggle:hover { border-color: var(--accent); }
-  .reveal-box {
-    display: none;
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1px dashed var(--border-strong);
-  }
-  .reveal-box.open { display: block; }
-  /* Laci referensi detail_materi_lengkap (TABEL_LACI) */
-  details.drawer-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    margin-bottom: 12px;
-    overflow: hidden;
-  }
-  details.drawer-card > summary {
-    list-style: none;
-    cursor: pointer;
-    padding: 12px 13px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    font-weight: 700;
-    font-size: 0.94em;
-    color: var(--accent-soft);
-  }
-  details.drawer-card > summary::-webkit-details-marker { display: none; }
-  details.drawer-card > summary::after {
-    content: "▸";
-    color: var(--accent);
-    flex-shrink: 0;
-    transition: transform 0.15s ease;
-  }
-  details.drawer-card[open] > summary::after { transform: rotate(90deg); }
-  .drawer-body { padding: 0 11px 11px; border-top: 1px solid var(--border); }
-  details.drawer-group {
-    background: var(--surface-2);
-    border: 1px solid var(--border-strong);
-    border-radius: 10px;
-    margin-top: 8px;
-    overflow: hidden;
-  }
-  details.drawer-group > summary {
-    list-style: none;
-    cursor: pointer;
-    padding: 9px 11px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    font-weight: 600;
-    font-size: 0.88em;
-    color: var(--text-strong);
-  }
-  details.drawer-group > summary::-webkit-details-marker { display: none; }
-  details.drawer-group > summary::after { content: "+"; color: var(--accent-soft); font-weight: 700; }
-  details.drawer-group[open] > summary::after { content: "−"; }
-  .drawer-group-body { padding: 0 10px 10px; border-top: 1px solid var(--border); }
-  .drawer-item {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 8px 10px;
-    margin-top: 7px;
-    font-size: 0.86em;
-    line-height: 1.46;
-  }
-  .drawer-item-title { font-weight: 700; color: var(--text-strong); margin-bottom: 3px; }
-  .drawer-field { margin-top: 4px; color: var(--text); }
-  .drawer-field-label {
-    font-size: 0.78em;
-    font-weight: 700;
-    color: var(--text-muted);
-    display: block;
-  }
-  .drawer-field-trap .drawer-field-label { color: var(--err-text); }
-  /* Step timeline (T3 / T2A) */
-  .step-block {
-    border-left: 2px solid var(--accent);
-    padding-left: 10px;
-    margin: 8px 0;
-  }
-  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
-  .katex { font-size: 1em; }
-  /* Index page (quieter, anti-slop per DESIGN.md) */
-  .topbar-title {
-    color: var(--text-strong);
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    white-space: nowrap;
-  }
-  .is-index .topbar {
-    background: rgba(11, 17, 32, 0.92);
-    border-bottom: 1px solid var(--border);
-    padding: 9px 2px;
-    margin-bottom: 18px;
-  }
-  .is-index .font-ctrl {
-    background: transparent;
-    border-color: var(--border);
-  }
-  .is-index .font-ctrl button {
-    font-weight: 500;
-    color: var(--text-muted);
-    padding: 4px 9px;
-  }
-  .is-index .font-ctrl button:hover {
-    color: var(--text-strong);
-    background: var(--surface);
-  }
-  .is-index .font-ctrl button#font-reset {
-    color: var(--text-strong);
-    border-color: var(--border);
-  }
-  .index-head {
-    margin: 0 2px 16px;
-  }
-  .index-head h1 {
-    margin: 0 0 4px;
-    font-size: 1.35em;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    color: var(--text-strong);
-    line-height: 1.25;
-  }
-  .index-head p {
-    margin: 0;
-    font-size: 0.9em;
-    color: var(--text-muted);
-    line-height: 1.5;
-  }
-  .filter-bar {
+  .v3-zone { display: flex; flex-direction: column; gap: 20px; }
+  .v3-title-block { display: flex; flex-direction: column; gap: 10px; padding: 0 2px; }
+  .v3-breadcrumb {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    margin: 0 0 8px;
-  }
-  .filter-bar-sub {
-    margin-bottom: 16px;
-  }
-  .filter-chip {
-    background: transparent;
-    border: 1px solid var(--border);
-    color: var(--text-muted);
-    border-radius: 999px;
-    padding: 4px 10px;
-    font-size: 0.78em;
+    align-items: center;
+    gap: 5px;
+    font-size: calc(12px * var(--font-scale));
     font-weight: 500;
-    cursor: pointer;
-    transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+    color: var(--text-muted);
   }
-  .filter-chip:hover {
-    border-color: var(--border-strong);
-    color: var(--text);
-  }
-  .filter-chip.active {
-    background: var(--surface-3);
-    border-color: var(--border-strong);
+  .v3-breadcrumb strong { color: var(--text-body); font-weight: 600; }
+  .v3-h1 {
+    margin: 0;
+    font-size: calc(20px * var(--font-scale));
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
     color: var(--text-strong);
   }
-  .index-list {
+  .v3-freq-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 2px; }
+  .v3-freq-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: calc(12px * var(--font-scale));
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text-body);
+    box-shadow: var(--shadow-2xs);
+  }
+  .v3-freq-pill strong { font-weight: 700; color: var(--text-strong); }
+
+  /* Generic markdown typography */
+  .v3-md p {
+    margin: 0 0 12px;
+    line-height: 1.78;
+    color: var(--text-body);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  html.dark .v3-md p { color: #E2E8F0; }
+  .v3-md p:last-child { margin-bottom: 0; }
+  .v3-md strong { font-weight: 700; color: var(--text-strong); }
+  .v3-md em { font-style: italic; }
+  .v3-md code {
+    background: var(--code-bg);
+    color: var(--code-fg);
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.89em;
+    overflow-wrap: anywhere;
+  }
+  .v3-md ul, .v3-md ol {
+    margin: 8px 0 10px;
+    padding-left: 20px;
+    color: var(--text-body);
+    line-height: 1.75;
+  }
+  html.dark .v3-md ul, html.dark .v3-md ol { color: #E2E8F0; }
+  .v3-md li { margin: 6px 0; overflow-wrap: anywhere; }
+  .v3-md li > ul { margin: 6px 0 4px; padding-left: 18px; }
+  .v3-md > ol > li { margin-bottom: 14px; }
+  .v3-md > ol > li:last-child { margin-bottom: 0; }
+  .v3-md blockquote {
+    margin: 8px 0 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--border-l-slate);
+    background: var(--surface-subtle);
+    color: var(--text-strong);
+    font-size: calc(15px * var(--font-scale));
+    line-height: 1.72;
+  }
+  .v3-inline code {
+    background: var(--code-bg);
+    color: var(--code-fg);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.89em;
+  }
+  .v3-inline strong { font-weight: 700; color: inherit; }
+
+  /* Cards */
+  .v3-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: var(--shadow-xs);
+    max-width: 100%;
+    overflow-x: clip;
+  }
+  .v3-card-stack { display: flex; flex-direction: column; gap: 14px; }
+  .v3-hook-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .v3-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: calc(11.5px * var(--font-scale));
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-body);
+  }
+  .v3-eyebrow-muted {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: calc(11.5px * var(--font-scale));
+    font-weight: 500;
+    color: var(--text-soft);
+  }
+  .v3-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--accent-blue);
+    flex-shrink: 0;
+  }
+  .v3-dot-pulse { animation: v3pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+  .v3-dot-sky { background: #0EA5E9; }
+  .v3-dot-rose { background: #F43F5E; }
+  @keyframes v3pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+  .v3-stim-box {
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--border-l-slate);
+    background: var(--surface-subtle);
+    padding: 14px;
+    font-size: calc(15px * var(--font-scale));
+  }
+  .v3-hook-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding-top: 2px;
+  }
+  .v3-opt-btn {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: calc(14px * var(--font-scale));
+    font-weight: 600;
+    line-height: 1.45;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+  .v3-opt-btn:hover { border-color: var(--border-l-slate); }
+  html.dark .v3-opt-btn:not(.is-correct):not(.is-correct-soft):not(.is-warn):not(.is-wrong) {
+    background: #1E293B;
+    color: #E2E8F0;
+    border-color: #334155;
+  }
+  .v3-opt-btn.is-correct {
+    border-color: var(--ok-border);
+    background: var(--ok-bg);
+    color: var(--ok-fg);
+    box-shadow: var(--shadow-2xs);
+  }
+  .v3-opt-btn.is-correct-soft {
+    border-color: var(--ok-border-soft);
+    background: var(--ok-bg-soft);
+    color: var(--ok-fg);
+  }
+  .v3-opt-btn.is-warn {
+    border-color: var(--warn-border);
+    background: var(--warn-bg);
+    color: var(--warn-fg);
+    box-shadow: var(--shadow-2xs);
+  }
+  .v3-opt-btn.is-wrong {
+    border-color: var(--err-border);
+    background: var(--err-bg);
+    color: var(--err-fg);
+    box-shadow: var(--shadow-2xs);
+  }
+  .v3-feedback-box {
+    display: none;
+    border-radius: 12px;
+    border-left: 4px solid var(--ok-border);
+    padding: 14px;
+    font-size: calc(14.5px * var(--font-scale));
+    line-height: 1.7;
+  }
+  .v3-feedback-box.open { display: block; }
+  .v3-feedback-box.is-ok {
+    background: var(--ok-bg);
+    border-left-color: var(--ok-border);
+    color: var(--ok-fg);
+  }
+  .v3-feedback-box.is-warn {
+    background: var(--warn-bg);
+    border-left-color: var(--warn-border);
+    color: var(--warn-fg);
+  }
+  .v3-feedback-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .v3-feedback-box .v3-md p { color: inherit; }
+
+  /* Dividers */
+  .v3-divider {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 26px 0;
+    user-select: none;
+  }
+  .v3-divider-line {
+    width: 100%;
+    border-top: 1px dashed var(--border-strong);
+  }
+  .v3-divider-line.solid { border-top: 1px solid var(--divider-line); }
+  .v3-divider-pill {
+    position: absolute;
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow-2xs);
+    white-space: nowrap;
+  }
+  .v3-divider-pill.zone {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: var(--divider-pill-bg);
+    color: var(--divider-pill-fg);
+    border-color: var(--divider-line);
+  }
+
+  /* Blue Gambaran Garis Besar card + daae53d table */
+  .v3-blue-card {
+    background: var(--blue-card-bg);
+    border: 1px solid var(--blue-card-border);
+    border-left: 4px solid var(--blue-card-left);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: var(--shadow-xs);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+  .v3-card-head { display: flex; align-items: center; gap: 8px; }
+  .v3-card-head h2 {
+    margin: 0;
+    font-size: calc(17px * var(--font-scale));
+    font-weight: 800;
+    color: var(--blue-title);
+    line-height: 1.3;
+  }
+  .v3-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 12px;
+    border: 1px solid var(--table-border);
+    background: var(--surface);
+    box-shadow: var(--shadow-2xs);
+  }
+  .v3-table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: calc(14px * var(--font-scale));
+    line-height: 1.6;
+  }
+  .v3-table thead {
+    background: var(--table-head-bg);
+    border-bottom: 1px solid var(--border-strong);
+    color: var(--table-head-fg);
+  }
+  .v3-table th {
+    padding: 10px 12px;
+    font-weight: 700;
+    font-size: calc(13.5px * var(--font-scale));
+    vertical-align: top;
+  }
+  .v3-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background-color 0.15s ease;
+  }
+  .v3-table tbody tr:last-child { border-bottom: none; }
+  .v3-table tbody tr:hover { background: var(--table-row-hover); }
+  .v3-table td {
+    padding: 12px;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+  .v3-cell-stack { display: flex; flex-direction: column; gap: 6px; }
+  .v3-pola-inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    line-height: 1.35;
+  }
+  .v3-pola-name {
+    font-weight: 800;
+    color: var(--text-strong);
+    font-size: calc(14px * var(--font-scale));
+  }
+  .v3-pola-sym {
+    display: inline-block;
+    background: var(--sym-bg);
+    color: var(--sym-fg);
+    border: 1px solid var(--sym-border);
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .v3-pola-ex {
+    font-size: calc(13.5px * var(--font-scale));
+    color: var(--text-body);
+    line-height: 1.55;
+  }
+  .v3-err-rule {
+    font-size: calc(13.5px * var(--font-scale));
+    font-weight: 600;
+    color: var(--text-strong);
+    line-height: 1.55;
+  }
+  .v3-wrong-box {
+    border-radius: 8px;
+    background: var(--wrong-bg);
+    border: 1px solid var(--wrong-border);
+    padding: 6px 10px;
+    font-size: calc(13px * var(--font-scale));
+    color: var(--wrong-fg);
+    line-height: 1.52;
+  }
+  .v3-wrong-label {
+    font-weight: 700;
+    color: var(--wrong-label);
+    margin-right: 4px;
+  }
+  .v3-table.cols-4 {
+    min-width: 780px;
+  }
+  .v3-syarat-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .v3-syarat-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: calc(13.5px * var(--font-scale));
+    line-height: 1.52;
+    color: var(--text-body);
+  }
+  .v3-syarat-check {
+    color: var(--ok-border);
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .v3-jebakan-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .v3-jebakan-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-bottom: 9px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .v3-jebakan-item:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  .v3-jebakan-poin {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: calc(13.5px * var(--font-scale));
+    font-weight: 600;
+    color: var(--text-strong);
+    line-height: 1.5;
+  }
+  .v3-jebakan-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--wrong-label);
+    background: var(--wrong-bg);
+    border: 1px solid var(--wrong-border);
+    border-radius: 5px;
+    padding: 0 5px;
+    line-height: 1.55;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .v3-jebakan-ex {
+    border-radius: 8px;
+    background: var(--wrong-bg);
+    border: 1px solid var(--wrong-border);
+    border-left: 3px solid var(--wrong-label);
+    padding: 6px 9px;
+    font-size: calc(12.8px * var(--font-scale));
+    color: var(--wrong-fg);
+    line-height: 1.55;
+  }
+  .v3-hl {
+    background: var(--hl-bg);
+    color: var(--hl-fg);
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-weight: 700;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .v3-table-note {
+    border-radius: 12px;
+    border: 1px solid var(--table-border);
+    background: var(--surface);
+    padding: 10px 14px;
+    font-size: calc(13.5px * var(--font-scale));
+  }
+
+  /* Amber Radar Jebakan UTBK card */
+  .v3-amber-card {
+    background: var(--amber-card-bg);
+    border: 1px solid var(--amber-card-border);
+    border-left: 4px solid var(--amber-card-left);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: var(--shadow-xs);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .v3-amber-card h2 {
+    margin: 0;
+    font-size: calc(17px * var(--font-scale));
+    font-weight: 800;
+    color: var(--amber-title);
+  }
+  .v3-trap-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: calc(15px * var(--font-scale));
+  }
+  .v3-trap-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .v3-trap-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 5px;
+    background: var(--amber-badge-bg);
+    color: var(--amber-badge-fg);
+    margin-top: 3px;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-2xs);
+  }
+  .v3-trap-text {
+    flex: 1;
+    min-width: 0;
+    line-height: 1.75;
+    color: var(--text-strong);
+  }
+
+  /* Zona 2 Variasi */
+  .v3-z2-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 2px;
+  }
+  .v3-z2-head h2 {
+    margin: 0;
+    font-size: calc(17px * var(--font-scale));
+    font-weight: 800;
+    color: var(--text-strong);
+  }
+  .v3-count-pill {
+    align-self: flex-start;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border-strong);
+    color: var(--text-body);
+  }
+  .v3-var-nav {
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--nav-box-bg);
+    padding: 8px;
     display: flex;
     flex-direction: column;
     gap: 8px;
   }
-  .index-link {
-    display: block;
-    text-decoration: none;
-    color: inherit;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 13px 14px;
-    transition: border-color 0.16s ease, background-color 0.16s ease;
-  }
-  .index-link:hover {
-    border-color: var(--border-strong);
-    background: #131c2e;
-  }
-  .index-link:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-  .index-link.is-todo .index-title {
-    color: var(--text);
-  }
-  .index-link.is-empty {
-    background: transparent;
-    border-style: dashed;
-    border-color: var(--border);
-    opacity: 0.72;
-    cursor: default;
-  }
-  .index-link.is-empty:hover {
-    border-color: var(--border);
-    background: transparent;
-  }
-  .index-link.is-empty .index-title {
-    color: var(--text-muted);
-    font-weight: 500;
-  }
-  .index-row-top {
+  .v3-var-nav-row {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 8px;
-    margin-bottom: 6px;
   }
-  .index-code {
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-variant-numeric: tabular-nums;
-    font-size: 0.75em;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    color: var(--text-muted);
+  .v3-var-nav-row + .v3-var-nav-row {
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
   }
-  .index-status {
+  .v3-var-row-lbl {
+    width: 54px;
+    flex-shrink: 0;
+    line-height: 1.15;
+    user-select: none;
+    font-size: 10.5px;
+    color: var(--nav-lbl-sky);
+  }
+  .v3-var-row-lbl.is-rose { color: var(--nav-lbl-rose); }
+  .v3-var-row-lbl strong { display: block; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; }
+  .v3-var-row-lbl span { font-weight: 600; opacity: 0.85; }
+  .v3-var-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+    flex: 1;
+    min-width: 0;
+  }
+  .v3-var-grid.single {
+    grid-template-columns: repeat(auto-fit, minmax(36px, 1fr));
+    gap: 4px;
+  }
+  .v3-tab-btn {
+    height: 34px;
+    padding: 0 2px;
+    border-radius: 9px;
+    border: 1px solid var(--pill-border);
+    background: var(--pill-bg);
+    color: var(--pill-fg);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    font-size: 0.75em;
-    font-weight: 500;
-    color: var(--text-muted);
+    justify-content: center;
+    gap: 4px;
     white-space: nowrap;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
   }
-  .index-status.ready {
-    color: var(--ok-text);
+  .v3-tab-btn:hover { border-color: #38BDF8; }
+  .v3-tab-btn.active {
+    background: #0284C7;
+    border-color: #0284C7;
+    color: #FFFFFF;
+    font-weight: 800;
+    box-shadow: var(--shadow-xs);
   }
-  .index-status-dot {
+  .v3-tab-btn.is-tricky {
+    border-color: var(--pill-rose-border);
+    color: var(--pill-rose-fg);
+  }
+  .v3-tab-btn.is-tricky:hover { border-color: #FB7185; }
+  .v3-tab-btn.is-tricky.active {
+    background: #E11D48;
+    border-color: #E11D48;
+    color: #FFFFFF;
+  }
+  .v3-tab-dot {
+    display: none;
     width: 6px;
     height: 6px;
     border-radius: 999px;
-    background: var(--ok);
+    background: #10B981;
     flex-shrink: 0;
   }
-  .index-title {
-    font-weight: 600;
-    color: var(--text-strong);
-    font-size: 1.02em;
-    line-height: 1.38;
-    margin: 0 0 4px;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
+  .v3-tab-btn.is-read .v3-tab-dot { display: inline-block; }
+  .v3-tab-btn.active .v3-tab-dot { background: #FFFFFF; }
+
+  .v3-var-card {
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    border-top: 2px solid rgba(14, 165, 233, 0.85);
+    background: var(--surface);
+    box-shadow: var(--shadow-xs);
     overflow: hidden;
   }
-  .index-meta {
-    font-size: 0.8em;
-    color: var(--text-muted);
-    font-variant-numeric: tabular-nums;
-    line-height: 1.4;
+  .v3-var-card.is-tricky { border-top-color: #F43F5E; }
+  .v3-var-panel {
+    display: none;
+    padding: 14px;
+    flex-direction: column;
+    gap: 18px;
   }
-  .footer { margin-top: 20px; text-align: center; font-size: 11px; color: #64748B; }
-  @media (max-width: 390px) {
-    body { padding: 8px 6px 40px; }
-    .card { padding: 12px; }
-  }
-
-  /* Module content page (quieter, anti-slop per DESIGN.md — scoped to .is-module) */
-  .is-module {
-    padding: 0 4px;
-  }
-  .is-module .topbar {
-    background: rgba(11, 17, 32, 0.94);
+  .v3-var-panel.active { display: flex; }
+  .v3-var-panel-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 14px;
     border-bottom: 1px solid var(--border);
-    padding: 9px 2px;
-    margin-bottom: 18px;
   }
-  .is-module .topbar a {
-    color: var(--text-muted);
-    font-weight: 500;
-    font-size: 13px;
-    transition: color 0.15s ease;
+  .v3-badge-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .v3-tag {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--badge-sky-border);
+    background: var(--badge-sky-bg);
+    color: var(--badge-sky-fg);
   }
-  .is-module .topbar a:hover {
+  .v3-tag.blue {
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--badge-blue-bg);
+    color: var(--badge-blue-fg);
+    border-color: var(--badge-blue-border);
+  }
+  .v3-tag.rose {
+    background: var(--badge-rose-bg);
+    color: var(--badge-rose-fg);
+    border-color: var(--badge-rose-border);
+  }
+  .v3-tag.amber {
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--badge-amber-bg);
+    color: var(--badge-amber-fg);
+    border-color: var(--badge-amber-border);
+  }
+  .v3-tag.slate {
+    background: var(--surface-alt);
     color: var(--text-strong);
+    border-color: var(--border-strong);
   }
-  .is-module .font-ctrl {
+  .v3-var-title {
+    margin: 0;
+    font-size: calc(17px * var(--font-scale));
+    font-weight: 800;
+    color: var(--text-strong);
+    line-height: 1.35;
+  }
+  .v3-quote {
+    margin: 0;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--border-l-slate);
+    background: var(--surface-subtle);
+    font-size: calc(15px * var(--font-scale));
+  }
+  .v3-tc-wrap { display: flex; flex-direction: column; gap: 10px; }
+  .v3-tc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .v3-status-pill {
+    display: none;
+    align-items: center;
+    gap: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .v3-status-pill.show { display: inline-flex; }
+  .v3-status-pill.ok {
+    background: var(--ok-pill-bg);
+    color: var(--ok-pill-fg);
+    border: 1px solid rgba(16, 185, 129, 0.5);
+  }
+  .v3-status-pill.bad {
+    background: var(--warn-pill-bg);
+    color: var(--warn-pill-fg);
+    border: 1px solid rgba(245, 158, 11, 0.5);
+  }
+  .v3-tc-list { display: flex; flex-direction: column; gap: 8px; }
+  .v3-reveal-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     background: transparent;
-    border-color: var(--border);
-  }
-  .is-module .font-ctrl button {
-    font-weight: 500;
+    border: none;
+    padding: 4px 0;
     color: var(--text-muted);
-    padding: 4px 9px;
-  }
-  .is-module .font-ctrl button:hover {
-    color: var(--text-strong);
-    background: var(--surface);
-  }
-  .is-module .font-ctrl button#font-reset {
-    color: var(--text-strong);
-    border-color: var(--border);
-  }
-  .is-module #content-root {
-    line-height: 1.64;
-  }
-  .is-module #content-root h1 {
-    margin: 0 0 6px;
-    font-size: 1.32em;
+    font-family: inherit;
+    font-size: 12px;
     font-weight: 600;
-    line-height: 1.28;
-    letter-spacing: -0.018em;
-    color: var(--text-strong);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+    align-self: center;
   }
-  .is-module #content-root h2 {
-    margin: 0 0 10px;
-    font-size: 1.08em;
-    font-weight: 600;
-    line-height: 1.34;
-    letter-spacing: -0.012em;
-    color: var(--text-strong);
+  .v3-reveal-link:hover { color: var(--text-strong); }
+  .v3-reveal-link.hidden { display: none; }
+  .v3-var-explain {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
   }
-  .is-module #content-root h3 {
-    margin: 0 0 8px;
-    font-size: 1em;
-    font-weight: 600;
-    line-height: 1.38;
-    color: var(--text-strong);
-  }
-  .is-module #content-root p {
-    margin: 0 0 10px;
-    color: var(--text);
-  }
-  .is-module #content-root ul,
-  .is-module #content-root ol {
-    margin: 6px 0 10px 18px;
-  }
-  .is-module #content-root li {
-    margin-bottom: 6px;
-    color: var(--text);
-  }
-  .is-module blockquote {
-    margin: 10px 0;
-    padding: 4px 0 4px 12px;
-    background: transparent;
-    border-left: 2px solid var(--border-strong);
-    border-radius: 0;
-    color: var(--text);
-    font-size: 0.95em;
-  }
-  .is-module code {
-    background: var(--surface-3);
-    color: var(--text-strong);
-    padding: 1px 5px;
-    border-radius: 4px;
-    font-size: 0.85em;
-  }
-  .is-module .footer {
-    margin-top: 32px;
+  .v3-var-explain.open { display: flex; }
+  .v3-bedah-block {
     padding-top: 14px;
     border-top: 1px solid var(--border);
-    font-size: 11px;
-    color: #64748B;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
   }
-
-  /* Module Header — max 2 quiet text markers, no badge soup */
-  .mod-header {
-    padding: 2px 0 4px;
+  .v3-bedah-h4 {
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
   }
-  .mod-meta {
+  .v3-kunci-card {
+    border-radius: 12px;
+    background: var(--ok-bg-soft);
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    border-left: 4px solid var(--ok-border);
+    padding: 14px;
+    color: var(--ok-fg);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .v3-kunci-card .v3-md p { color: inherit; }
+  .v3-kunci-head {
     display: flex;
     align-items: center;
-    gap: 8px;
-    margin-bottom: 8px;
-    font-size: 0.78em;
-    color: var(--text-muted);
-    line-height: 1.3;
+    gap: 6px;
+    font-weight: 700;
+    color: var(--ok-fg);
   }
-  .mod-code {
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-variant-numeric: tabular-nums;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    color: var(--text-muted);
-  }
-  .mod-meta-sep {
-    color: var(--border-strong);
-  }
-  .mod-sub {
-    margin-top: 4px;
-    font-size: 0.86em;
-    color: var(--text-muted);
-    line-height: 1.45;
-  }
-
-  /* Main Sections — strong top dividers & clear reading flow */
-  .mod-section {
-    margin-top: 26px;
-    padding-top: 22px;
-    border-top: 1px solid var(--border-strong);
-  }
-  .mod-section-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-  .mod-section-head .mod-sec-title {
-    margin: 0;
-  }
-  .mod-kicker {
-    display: block;
-    font-size: 0.76em;
-    font-weight: 500;
-    color: var(--accent-soft);
-    margin-bottom: 4px;
-    letter-spacing: 0.01em;
-  }
-  .mod-count {
-    font-size: 0.78em;
-    color: var(--text-muted);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-  .mod-intro {
-    margin: 0 0 14px;
-    padding-left: 12px;
-    border-left: 2px solid var(--border-strong);
-    color: var(--text);
-    font-size: 0.94em;
-  }
-  .mod-intro p { margin-bottom: 6px; }
-  .mod-intro p:last-child { margin-bottom: 0; }
-
-  /* Visuals & Diagrams — keep SVG clean without stacked frames */
-  .is-module .svg-wrap {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 8px;
-    margin: 12px 0;
-    overflow: hidden;
-    text-align: center;
-  }
-  .is-module .svg-wrap svg {
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    display: block;
-    margin: 0 auto;
-  }
-
-  /* Flattened Rule List (Konsep Inti) — hairlines & border-left, zero nested cards */
-  .is-module .rule-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    margin-top: 6px;
-  }
-  .is-module .rule-card {
-    background: transparent;
-    border: none;
+  .v3-var-footer {
     border-top: 1px solid var(--border);
-    border-radius: 0;
-    padding: 15px 0;
-  }
-  .is-module .rule-card:first-child {
-    border-top: none;
-    padding-top: 6px;
-  }
-  .is-module .rule-card:last-child {
-    padding-bottom: 2px;
-  }
-  .is-module .rule-head {
+    background: var(--card-foot-bg);
+    padding: 12px 10px;
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 6px;
-    margin-bottom: 6px;
   }
-  .is-module .rule-title {
+  .v3-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 7px 10px;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 12px;
     font-weight: 600;
-    color: var(--text-strong);
-    font-size: 0.98em;
-    line-height: 1.38;
-  }
-  .is-module .cell-simbol {
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.78em;
-    color: var(--text-muted);
-    background: transparent;
-    border: none;
-    padding: 0;
-    border-radius: 0;
-    font-weight: 500;
-  }
-  .is-module .rule-example {
-    font-size: 0.91em;
-    color: var(--text);
-    background: transparent;
-    border: none;
-    border-left: 2px solid var(--border-strong);
-    border-radius: 0;
-    padding: 2px 0 2px 11px;
-    margin: 0 0 10px;
-  }
-  .is-module .rule-pair {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .is-module .rule-ok,
-  .is-module .rule-err {
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    padding: 1px 0 1px 11px;
-    font-size: 0.89em;
-    line-height: 1.5;
-    color: var(--text);
-  }
-  .is-module .rule-ok {
-    border-left: 2px solid rgba(34, 197, 94, 0.55);
-  }
-  .is-module .rule-err {
-    border-left: 2px solid rgba(239, 68, 68, 0.48);
-  }
-  .is-module .rule-tag {
-    display: inline;
-    font-size: 0.88em;
-    font-weight: 600;
-    text-transform: none;
-    letter-spacing: 0;
-    margin-right: 5px;
-    margin-bottom: 0;
-  }
-  .is-module .rule-ok .rule-tag { color: var(--ok-text); }
-  .is-module .rule-err .rule-tag { color: var(--err-text); }
-  .is-module .rule-err .rule-tag::after,
-  .is-module .rule-ok .rule-tag::after {
-    content: ":";
-  }
-
-  /* Laci Referensi — single quiet outer surface, flat hairline groups & items */
-  .is-module details.drawer-card {
+    white-space: nowrap;
+    cursor: pointer;
+    border: 1px solid var(--border-strong);
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    margin: 0;
-    overflow: hidden;
+    color: var(--text-body);
+    transition: opacity 0.15s ease, background-color 0.15s ease;
   }
-  .is-module details.drawer-card > summary {
-    padding: 13px 14px;
-    font-weight: 600;
-    font-size: 0.94em;
-    color: var(--text-strong);
-    line-height: 1.38;
+  html.dark .v3-nav-btn:not(.primary) { background: #1E293B; color: #E2E8F0; border-color: #334155; }
+  .v3-nav-btn.primary {
+    background: var(--next-btn-bg);
+    color: var(--next-btn-fg);
+    border-color: transparent;
   }
-  .is-module details.drawer-card > summary::after {
+  .v3-nav-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+  .v3-var-counter {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 700;
     color: var(--text-muted);
-    font-size: 0.9em;
-  }
-  .is-module .drawer-body {
-    padding: 0 14px 12px;
-    border-top: 1px solid var(--border);
-  }
-  .drawer-meta {
-    margin: 10px 0 4px;
-    font-size: 0.81em;
-    color: var(--text-muted);
-    line-height: 1.45;
-  }
-  .drawer-legend {
-    margin: 4px 0 10px;
-    font-size: 0.76em;
-    color: #64748B;
-    line-height: 1.4;
-  }
-  .is-module details.drawer-group {
-    background: transparent;
-    border: none;
-    border-top: 1px solid var(--border);
-    border-radius: 0;
-    margin-top: 0;
-    overflow: visible;
-  }
-  .is-module details.drawer-group > summary {
-    padding: 11px 0;
-    font-weight: 600;
-    font-size: 0.89em;
-    color: var(--text-strong);
-  }
-  .is-module details.drawer-group > summary::after {
-    color: var(--text-muted);
-    font-weight: 500;
-  }
-  .is-module .drawer-group-body {
-    padding: 0 0 12px;
-    border-top: none;
-  }
-  .drawer-group-desc {
-    margin: 0 0 6px;
-    font-size: 0.82em;
-    color: var(--text-muted);
-    line-height: 1.45;
-  }
-  .is-module .drawer-item {
-    background: transparent;
-    border: none;
-    border-top: 1px solid rgba(30, 41, 59, 0.75);
-    border-radius: 0;
-    padding: 10px 0;
-    margin-top: 0;
-    font-size: 0.87em;
-    line-height: 1.5;
-  }
-  .is-module .drawer-item:first-of-type {
-    border-top: none;
-    padding-top: 4px;
-  }
-  .is-module .drawer-item:last-of-type {
-    padding-bottom: 2px;
-  }
-  .is-module .drawer-item-title {
-    font-weight: 600;
-    color: var(--text-strong);
-    margin-bottom: 3px;
-  }
-  .is-module .drawer-field {
-    margin-top: 4px;
-    color: var(--text);
-  }
-  .is-module .drawer-field-ex {
-    padding-left: 9px;
-    border-left: 2px solid var(--border-strong);
-    color: var(--text);
-    font-size: 0.96em;
-  }
-  .is-module .drawer-field-trap {
-    padding-left: 9px;
-    border-left: 2px solid rgba(252, 211, 77, 0.42);
-    color: var(--text-muted);
-    font-size: 0.94em;
-  }
-  .is-module .drawer-field-label {
-    display: inline;
-    font-size: 0.9em;
-    font-weight: 600;
-    color: var(--text-muted);
-    margin-right: 4px;
-  }
-  .is-module .drawer-field-trap .drawer-field-label {
-    color: var(--warn-text);
-  }
-  .is-module .drawer-item .svg-wrap {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    margin: 8px 0 2px;
-    padding: 6px;
-  }
-
-  /* Trap list (Yang Sering Bikin Terkecoh) */
-  .trap-list {
-    margin: 4px 0 0;
-    padding: 0 0 0 12px;
-    list-style: none;
-    border-left: 2px solid rgba(252, 211, 77, 0.42);
-  }
-  .trap-list li {
-    margin-bottom: 8px;
-    font-size: 0.93em;
-    line-height: 1.54;
-    color: var(--text);
-  }
-  .trap-list li:last-child { margin-bottom: 0; }
-
-  /* Wacana Drawer & Box */
-  .is-module details.passage-drawer {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    margin: 8px 0 12px;
-  }
-  .is-module details.passage-drawer > summary {
-    padding: 9px 12px;
-    font-size: 0.85em;
-    font-weight: 500;
-    color: var(--text-strong);
-  }
-  .is-module details.passage-drawer > summary::after {
-    font-size: 0.85em;
-    color: var(--text-muted);
-  }
-  .is-module .passage-box {
-    background: var(--bg);
-    border-top: 1px solid var(--border);
-    padding: 12px;
-    max-height: 300px;
-    font-size: 0.91em;
-    line-height: 1.65;
-  }
-  .passage-standalone {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px;
-    max-height: 320px;
-    overflow-y: auto;
-    font-size: 0.91em;
-    line-height: 1.65;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  /* Variasi Navigation — quiet single progressive strip */
-  .is-module .var-nav { margin: 2px 0 14px; }
-  .is-module .var-pills { gap: 6px; }
-  .is-module .var-pill {
-    border: 1px solid var(--border);
-    background: transparent;
-    color: var(--text-muted);
-    border-radius: 8px;
-    padding: 5px 11px;
-    font-size: 0.8em;
-    font-weight: 500;
-    min-width: 38px;
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     font-variant-numeric: tabular-nums;
-    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
-  }
-  .is-module .var-pill:hover {
-    border-color: var(--border-strong);
-    color: var(--text);
-  }
-  .is-module .var-pill.active {
-    background: var(--surface-3);
-    border-color: var(--accent);
-    color: var(--accent-soft);
-    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
-  /* Tebak Cepat — single calm surface directly on bg */
-  .is-module .tc-box {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px;
-    margin: 12px 0 8px;
-  }
-  .is-module .tc-tag {
-    display: block;
-    font-size: 0.76em;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-    text-transform: none;
-    color: var(--accent-soft);
-    margin-bottom: 5px;
-  }
-  .is-module .tc-question {
-    font-weight: 500;
-    color: var(--text-strong);
-    font-size: 0.94em;
-    margin-bottom: 10px;
-    line-height: 1.5;
-  }
-  .is-module .tc-explain {
-    background: transparent;
-    border-left: 2px solid rgba(34, 197, 94, 0.6);
-    border-radius: 0;
-    padding: 2px 0 2px 11px;
-    margin: 0 0 12px;
-    font-size: 0.91em;
-    color: var(--text);
-  }
-  .is-module .opsi-item {
-    background: transparent;
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 9px 11px;
-    margin-bottom: 7px;
-    font-size: 0.92em;
-    line-height: 1.48;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
-  }
-  .is-module .tc-box .opsi-item {
-    background: var(--bg);
-  }
-  .is-module button.opsi-item:not(.benar):not(.salah):hover {
-    border-color: var(--border-strong);
-    background: var(--surface-2);
-  }
-  .is-module .opsi-item.benar,
-  .is-module .tc-box .opsi-item.benar {
-    border-color: rgba(34, 197, 94, 0.65);
-    background: rgba(20, 83, 45, 0.24);
-    color: var(--text-strong);
-  }
-  .is-module .opsi-item.salah,
-  .is-module .tc-box .opsi-item.salah {
-    border-color: rgba(239, 68, 68, 0.55);
-    background: rgba(127, 29, 29, 0.22);
-    color: #FEE2E2;
-  }
-  .is-module .opsi-label {
-    font-weight: 600;
-    color: var(--text-muted);
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.9em;
-    min-width: 22px;
-  }
-  .is-module .opsi-item.benar .opsi-label { color: var(--ok-text); }
-  .is-module .opsi-item.salah .opsi-label { color: var(--err-text); }
-
-  /* Diff Cards (Salah -> Benar) — flattened hairlines */
-  .is-module .diff-list {
+  /* Indigo Ringkasan Kontras Cepat card */
+  .v3-indigo-card {
+    border-radius: 16px;
+    border: 1px solid var(--indigo-border);
+    border-left: 4px solid var(--indigo-left);
+    background: var(--indigo-bg);
+    padding: 14px;
+    box-shadow: var(--shadow-xs);
     display: flex;
     flex-direction: column;
-    gap: 0;
-    margin: 10px 0;
+    gap: 12px;
+    overflow-x: clip;
   }
-  .is-module .diff-card {
-    background: transparent;
-    border: none;
-    border-top: 1px solid var(--border);
-    border-radius: 0;
-    padding: 12px 0;
-    font-size: 0.9em;
+  .v3-indigo-head { display: flex; align-items: center; gap: 8px; }
+  .v3-indigo-head h3 {
+    margin: 0;
+    font-size: calc(16px * var(--font-scale));
+    font-weight: 800;
+    color: var(--indigo-title);
   }
-  .is-module .diff-card:first-child { border-top: none; padding-top: 4px; }
-  .is-module .diff-label {
-    font-size: 0.8em;
-    font-weight: 600;
-    color: var(--text-muted);
-    margin-bottom: 6px;
-  }
-  .is-module .diff-bad,
-  .is-module .diff-good {
-    background: transparent;
-    border-radius: 0;
-    padding: 2px 0 2px 10px;
-    margin-bottom: 6px;
-    font-size: 0.95em;
-  }
-  .is-module .diff-bad {
-    border-left: 2px solid rgba(239, 68, 68, 0.55);
-    color: #FECACA;
-  }
-  .is-module .diff-good {
-    border-left: 2px solid rgba(34, 197, 94, 0.6);
-    color: #DCFCE7;
-  }
-  .is-module .diff-note {
-    margin-top: 4px;
-    font-size: 0.86em;
-    color: var(--text-muted);
-  }
+  .v3-indigo-icon { color: var(--indigo-icon); flex-shrink: 0; }
 
-  /* X-Ray Bukti — quiet left-accent note, no bordered pill */
-  .is-module .xray-box {
-    background: transparent;
-    border: none;
-    border-left: 2px solid rgba(56, 189, 248, 0.6);
-    border-radius: 0;
-    padding: 2px 0 2px 12px;
-    margin: 10px 0 12px;
-    font-size: 0.9em;
-  }
-  .is-module .xray-tag {
-    display: block;
-    font-size: 0.82em;
-    font-weight: 600;
-    color: var(--accent-soft);
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    padding: 0;
-    margin-bottom: 4px;
-  }
-  .is-module .xray-quote {
+  /* Zona 3 Uji Pemahaman */
+  .v3-z3-head { padding: 0 2px; }
+  .v3-z3-head h2 {
+    margin: 2px 0 0;
+    font-size: calc(17px * var(--font-scale));
+    font-weight: 800;
     color: var(--text-strong);
-    font-style: italic;
-    margin-bottom: 4px;
   }
-  .is-module .xray-para {
-    color: var(--ok-text);
-    font-size: 0.94em;
-  }
-
-  /* Kunci Pembeda callout inside reveal box */
-  .kunci-note {
-    margin-top: 12px;
-    padding: 2px 0 2px 11px;
-    border-left: 2px solid var(--border-strong);
-    color: var(--text);
-    font-size: 0.91em;
-  }
-  .kunci-note p:last-child { margin-bottom: 0; }
-
-  /* Uji Pemahaman — separated by clean horizontal dividers */
-  .soal-list {
+  .v3-soal-head {
     display: flex;
-    flex-direction: column;
-  }
-  .soal-item {
-    padding: 20px 0;
-    border-top: 1px solid var(--border);
-  }
-  .soal-item:first-child {
-    border-top: none;
-    padding-top: 6px;
-  }
-  .soal-head {
-    display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-bottom: 10px;
-  }
-  .soal-head h3 {
-    margin: 0 !important;
-    font-size: 0.98em;
-    font-weight: 600;
-    color: var(--text-strong);
-  }
-  .soal-meta-text {
-    font-size: 0.78em;
-    color: var(--text-muted);
-    white-space: nowrap;
-  }
-
-  /* Format soal — flattened P vs Q, KD, BS, Isian Singkat */
-  .is-module .pq-grid {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    gap: 0;
-    margin: 10px 0 12px;
-    overflow: hidden;
-  }
-  .is-module .pq-col {
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    padding: 10px 12px;
-  }
-  .is-module .pq-col + .pq-col {
-    border-left: 1px solid var(--border);
-  }
-  .is-module .pq-head {
-    font-weight: 600;
-    color: var(--text-muted);
-    font-size: 0.8em;
+    padding-bottom: 12px;
     border-bottom: 1px solid var(--border);
-    padding-bottom: 4px;
-    margin-bottom: 6px;
   }
-  .is-module .kd-stmt {
-    background: transparent;
-    border: none;
-    border-left: 2px solid var(--border-strong);
-    border-radius: 0;
-    padding: 2px 0 2px 11px;
-    margin: 8px 0;
-    font-size: 0.93em;
-  }
-  .is-module .bs-list {
-    gap: 0;
-    margin: 10px 0 12px;
-    border-top: 1px solid var(--border);
-  }
-  .is-module .bs-card {
-    background: transparent;
-    border: none;
-    border-bottom: 1px solid var(--border);
-    border-radius: 0;
-    padding: 10px 0;
-    font-size: 0.91em;
-  }
-  .is-module .bs-no {
-    font-size: 0.78em;
-    font-weight: 600;
-    color: var(--text-muted);
-    margin-bottom: 3px;
-  }
-  .is-module .bs-ans {
-    margin-top: 6px;
-    padding-top: 6px;
-    border-top: 1px solid rgba(30, 41, 59, 0.7);
-    font-size: 0.88em;
-    color: var(--text-muted);
-  }
-  .is-module .bs-pill-true,
-  .is-module .bs-pill-false {
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    padding: 0;
-    margin-right: 6px;
-    font-size: 0.94em;
-    font-weight: 600;
-  }
-  .is-module .bs-pill-true { color: var(--ok-text); }
-  .is-module .bs-pill-false { color: var(--err-text); }
-  .is-module .short-answer-box {
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    padding: 0;
-    margin: 10px 0 6px;
-  }
-  .is-module .short-answer-label {
-    font-size: 0.78em;
-    font-weight: 500;
-    color: var(--text-muted);
-    text-transform: none;
-    letter-spacing: 0;
-    margin-bottom: 6px;
-  }
-  .is-module .short-answer-input {
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
-    border-radius: 9px;
-    padding: 10px 12px;
-  }
-
-  /* Buttons & Reveal */
-  .is-module .btn-toggle {
-    margin-top: 10px;
-    padding: 9px 12px;
-    border-radius: 9px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
-    color: var(--accent-soft);
-    font-size: 0.87em;
-    font-weight: 500;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
-  }
-  .is-module .btn-toggle:hover {
-    border-color: var(--accent);
-    background: var(--surface-3);
-  }
-  .is-module .reveal-box {
-    margin-top: 12px;
+  .v3-soal-opts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
     padding-top: 12px;
     border-top: 1px solid var(--border);
   }
-  .is-module .step-block {
-    border-left: 2px solid var(--border-strong);
-    padding-left: 12px;
-    margin: 8px 0;
+  .v3-quiz-opt {
+    width: 100%;
+    text-align: left;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: calc(14.5px * var(--font-scale));
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.55;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
   }
-  .is-module .table-wrap {
+  .v3-quiz-opt:hover { border-color: var(--border-l-slate); }
+  html.dark .v3-quiz-opt:not(.is-correct):not(.is-correct-soft):not(.is-wrong) {
+    background: rgba(30, 41, 59, 0.8);
+    color: #E2E8F0;
+    border-color: #334155;
+  }
+  .v3-quiz-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--opt-badge-bg);
+    color: var(--opt-badge-fg);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .v3-quiz-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .v3-quiz-opt.is-correct {
+    border: 2px solid var(--ok-border);
+    background: var(--ok-bg);
+    color: var(--ok-fg);
+  }
+  .v3-quiz-opt.is-correct .v3-quiz-badge { background: #10B981; color: #FFFFFF; }
+  .v3-quiz-opt.is-correct-soft {
+    border: 2px solid var(--ok-border-soft);
+    background: var(--ok-bg-soft);
+    color: var(--ok-fg);
+  }
+  .v3-quiz-opt.is-correct-soft .v3-quiz-badge { background: #10B981; color: #FFFFFF; }
+  .v3-quiz-opt.is-wrong {
+    border: 2px solid var(--err-border);
+    background: var(--err-bg);
+    color: var(--err-fg);
+  }
+  .v3-quiz-opt.is-wrong .v3-quiz-badge { background: #F43F5E; color: #FFFFFF; }
+
+  .v3-acc-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-subtle);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+  html.dark .v3-acc-btn { background: rgba(30, 41, 59, 0.65); color: #E2E8F0; border-color: #334155; }
+  .v3-acc-btn:hover { background: var(--surface-alt); }
+  .v3-acc-left { display: flex; align-items: center; gap: 8px; }
+  .v3-acc-chev { transition: transform 0.2s ease; flex-shrink: 0; color: var(--text-muted); }
+  .v3-acc-btn[aria-expanded="true"] .v3-acc-chev { transform: rotate(180deg); }
+  .v3-acc-body {
+    display: none;
+    margin-top: 8px;
+    padding: 14px;
+    border-radius: 12px;
     border: 1px solid var(--border);
-    border-radius: 10px;
+    background: var(--surface-subtle);
+    font-size: calc(15px * var(--font-scale));
   }
-  .is-module th {
-    background: var(--surface-3);
+  html.dark .v3-acc-body { background: rgba(30, 41, 59, 0.42); border-color: #334155; }
+  .v3-acc-body.open { display: block; }
+  .v3-kunci-line { font-weight: 700; color: var(--text-strong); margin-bottom: 8px; }
+  .v3-kunci-line span { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #10B981; }
+
+  .v3-svg-wrap {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    overflow-x: auto;
+    text-align: center;
+  }
+  .v3-svg-wrap svg { max-width: 100%; height: auto; display: inline-block; }
+
+  .v3-page-footer {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .v3-back-footer {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-body);
+    text-decoration: none;
+    font-size: 13px;
     font-weight: 600;
   }
-  @media (max-width: 390px) {
-    body { padding: 8px 10px 44px; }
-    .is-module { padding: 0 2px; }
+  .v3-back-footer:hover { background: var(--surface-alt); }
+  .v3-meta-foot { font-size: 11px; color: var(--text-muted); }
+
+  @media (min-width: 640px) {
+    .v3-header-inner { padding: 10px 32px; gap: 16px; }
+    .v3-header-left, .v3-header-right { gap: 10px; }
+    .v3-back-btn { padding: 5px 8px; }
+    .v3-back-label { display: inline; }
+    .v3-kode-pill { font-size: 12px; padding: 4px 10px; }
+    .v3-progress-track { display: block; }
+    .v3-font-ctrl button { padding: 5px 7px; }
+    .v3-article { padding: 0 32px 64px; }
+    .v3-zone { gap: 24px; }
+    .v3-h1 { font-size: calc(24px * var(--font-scale)); }
+    .v3-card, .v3-blue-card, .v3-amber-card, .v3-indigo-card, .v3-var-panel { padding: 24px; }
+    .v3-var-footer { padding: 16px 24px; }
+    .v3-hook-grid { grid-template-columns: 1fr 1fr; }
+    .v3-z2-head { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+    .v3-var-row-lbl { width: 66px; }
+    .v3-tab-btn { height: 36px; }
+    .v3-reveal-link { align-self: flex-start; }
+  }
+  @media (min-width: 768px) {
+    .v3-header-title { display: inline; }
+  }
+
+  /* Optional v3 blocks for cross-subtest modules (TABEL_LACI, wacana, diff cards) */
+  .v3-article .mod-section { margin: 0; }
+  .v3-article .mod-kicker {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--nav-lbl-sky);
+    margin-bottom: 8px;
+  }
+  .v3-article .drawer-card,
+  .v3-article .passage-drawer {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-2xs);
+  }
+  .v3-article .drawer-card > summary,
+  .v3-article .passage-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 16px;
+    font-size: calc(14px * var(--font-scale));
+    font-weight: 700;
+    color: var(--text-strong);
+    background: var(--surface-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .v3-article .drawer-card > summary::-webkit-details-marker,
+  .v3-article .passage-drawer > summary::-webkit-details-marker,
+  .v3-article .drawer-group > summary::-webkit-details-marker { display: none; }
+  .v3-article .drawer-card > summary::after,
+  .v3-article .passage-drawer > summary::after,
+  .v3-article .drawer-group > summary::after {
+    content: "▾";
+    color: var(--text-muted);
+    font-size: 12px;
+    flex-shrink: 0;
+    transition: transform 0.18s ease;
+  }
+  .v3-article .drawer-card[open] > summary::after,
+  .v3-article .passage-drawer[open] > summary::after,
+  .v3-article .drawer-group[open] > summary::after { transform: rotate(180deg); }
+  .v3-article .drawer-body {
+    padding: 14px 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .v3-article .drawer-meta,
+  .v3-article .drawer-legend {
+    font-size: calc(12px * var(--font-scale));
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .v3-article .drawer-group {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--surface-subtle);
+  }
+  .v3-article .drawer-group > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 11px 14px;
+    font-size: calc(13.5px * var(--font-scale));
+    font-weight: 600;
+    color: var(--text-strong);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .v3-article .drawer-group-body {
+    padding: 12px 14px;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .v3-article .drawer-group-desc {
+    font-size: calc(12.5px * var(--font-scale));
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+  .v3-article .drawer-item {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .v3-article .drawer-item-title {
+    font-size: calc(13.5px * var(--font-scale));
+    font-weight: 700;
+    color: var(--blue-title);
+  }
+  .v3-article .drawer-field {
+    font-size: calc(13px * var(--font-scale));
+    color: var(--text-body);
+    line-height: 1.58;
+  }
+  .v3-article .drawer-field-ex {
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--sym-bg);
+    border: 1px solid var(--sym-border);
+    color: var(--text-strong);
+  }
+  .v3-article .drawer-field-trap {
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--wrong-bg);
+    border: 1px solid var(--wrong-border);
+    color: var(--wrong-fg);
+  }
+  .v3-article .drawer-field-label {
+    font-weight: 700;
+    margin-right: 4px;
+    font-size: calc(11.5px * var(--font-scale));
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .v3-article .passage-box {
+    padding: 14px 16px;
+    border-top: 1px solid var(--border);
+    max-height: 320px;
+    overflow-y: auto;
+    font-size: calc(14px * var(--font-scale));
+    line-height: 1.72;
+    color: var(--text-body);
+  }
+  .v3-article .passage-hint {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  .v3-article .diff-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .v3-article .diff-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    background: var(--surface-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: calc(13.5px * var(--font-scale));
+    line-height: 1.58;
+  }
+  .v3-article .diff-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+  }
+  .v3-article .diff-bad {
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--err-bg);
+    border: 1px solid var(--err-border);
+    color: var(--err-fg);
+  }
+  .v3-article .diff-good {
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--ok-bg-soft);
+    border: 1px solid var(--ok-border-soft);
+    color: var(--ok-fg);
+  }
+  .v3-article .diff-note {
+    font-size: calc(12.5px * var(--font-scale));
+    color: var(--text-body);
   }
 </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
@@ -1750,140 +1572,260 @@
 
 </head>
 <body>
-  <main class="container is-module">
-    <div class="topbar">
-      <a href="index.html">&larr; Daftar</a>
-      <div class="font-ctrl" aria-label="Ukuran teks"><button type="button" id="font-dec" aria-label="Perkecil teks">A-</button><button type="button" id="font-reset" aria-label="Reset ukuran teks">A</button><button type="button" id="font-inc" aria-label="Perbesar teks">A+</button></div>
+  <div id="v3-state" data-total-tabs="5" data-total-soal="3" hidden></div>
+  <header class="v3-header">
+    <div class="v3-header-inner">
+      <div class="v3-header-left">
+        <a href="index.html" class="v3-back-btn" aria-label="Kembali ke Daftar Preview" title="Kembali ke Daftar Preview"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span class="v3-back-label">Preview</span></a>
+        <span class="v3-kode-pill">PPU-02-01</span>
+        <span class="v3-header-title">Afiksasi (Imbuhan) dan Maknanya</span>
+      </div>
+      <div class="v3-header-right">
+        <div class="v3-progress-wrap">
+          <span class="v3-progress-pct" id="v3-progress-pct">10%</span>
+          <div class="v3-progress-track"><div class="v3-progress-fill" id="v3-progress-fill" style="width:10%"></div></div>
+        </div>
+        <div class="v3-font-ctrl" aria-label="Ukuran teks">
+          <button type="button" id="v3-font-dec" aria-label="Perkecil Ukuran Teks">A-</button>
+          <button type="button" id="v3-font-reset" aria-label="Reset Ukuran Normal">100%</button>
+          <button type="button" id="v3-font-inc" aria-label="Perbesar Ukuran Teks">A+</button>
+        </div>
+        <button type="button" class="v3-theme-btn" id="v3-theme-btn" aria-label="Ganti tema terang/gelap"><svg class="v3-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="v3-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+      </div>
     </div>
-    <div id="content-root">
-      <header class="mod-header"><div class="mod-meta"><span class="mod-code">PPU-02-01</span><span class="mod-meta-sep">&middot;</span><span>Sangat Tinggi</span></div><h1>Afiksasi (Imbuhan) dan Maknanya</h1><div class="mod-sub">Morfologi dan Frasa</div></header>
-<section class="mod-section" id="pemantik"><span class="mod-kicker">Pemantik</span><h2 class="mod-sec-title">Pemantik Cepat</h2><p>Pada kalimat &#x27;Sepatu lari itu kesempitan dipakai Raka&#x27;, imbuhan ke-...-an pada kata kesempitan bermakna sama dengan kata bercetak tebal di kalimat mana?</p><button type="button" class="btn-toggle" data-reveal="hook-reveal" data-label-closed="Lihat Jawaban Pemantik" data-label-open="Sembunyikan Jawaban">Lihat Jawaban Pemantik</button><div class="reveal-box" id="hook-reveal"><div class="opsi-item" ><div class="opsi-text">Rumah warga kebanjiran sejak hujan deras semalam.</div></div><div class="opsi-item benar" ><div class="opsi-text">Meja belajar itu ketinggian untuk dipakai anak sekolah dasar.</div></div><p>Pada &#x27;kesempitan&#x27; dan &#x27;ketinggian&#x27;, apitan ke-...-an bermakna terlalu (terlalu sempit dan terlalu tinggi). Sementara itu, &#x27;kebanjiran&#x27; bermakna terkena atau mengalami hal yang tidak diinginkan.</p></div></section>
-<section class="mod-section" id="konsep-inti"><span class="mod-kicker">Konsep Inti</span><h2 class="mod-sec-title">5 Prinsip Uji Cepat Imbuhan</h2><div class="mod-intro"><p>Satu bentuk imbuhan bisa memunculkan makna berbeda bergantung pada kata dasarnya. Soal UTBK menguji ketepatan makna imbuhan, kesesuaian bentuk kata pada kalimat aktif atau pasif, serta padanan imbuhan serapan.</p></div><p>Gunakan 5 patokan ini untuk membedah makna dan ketepatan kata berimbuhan tanpa perlu menghafal istilah rumit.</p><div class="rule-list"><div class="rule-card"><div class="rule-head"><span class="rule-title">Uji Parafrasa Makna</span><span class="cell-simbol">ke-...-an / ber-</span></div><div class="rule-example">Baju itu kebesaran -&gt; terlalu besar.</div><div class="rule-pair"><div class="rule-ok"><span class="rule-tag">Uji cepat</span>Ganti kata berimbuhan dengan frasa maknanya; jika cocok, maknanya setara.</div><div class="rule-err"><span class="rule-tag">Kesalahan umum</span>Menyamakan dua kata hanya karena imbuhannya terlihat sama.<div class="cell-sub" style="margin-top:3px;">Contoh salah: Menyamakan kebesaran (terlalu) dengan kelurahan (tempat).</div></div></div></div><div class="rule-card"><div class="rule-head"><span class="rule-title">Pasangan peN-...-an vs per-...-an</span><span class="cell-simbol">meN- -&gt; peN- | ber- -&gt; per-</span></div><div class="rule-example">Membuat -&gt; pembuatan; berdagang -&gt; perdagangan.</div><div class="rule-pair"><div class="rule-ok"><span class="rule-tag">Uji cepat</span>Tarik kata benda ke kata kerjanya: meN- berpasangan dengan peN-...-an, ber- dengan per-...-an.</div><div class="rule-err"><span class="rule-tag">Kesalahan umum</span>Menukar pasangan imbuhan kata benda dari kata kerja asalnya.<div class="cell-sub" style="margin-top:3px;">Contoh salah: Menulis permakaian dari kata memakai (seharusnya pemakaian).</div></div></div></div><div class="rule-card"><div class="rule-head"><span class="rule-title">Pasangan Objek -kan vs -i</span><span class="cell-simbol">-kan (benda) | -i (sasaran)</span></div><div class="rule-example">Melemparkan batu (benda) vs melempari pohon (sasaran).</div><div class="rule-pair"><div class="rule-ok"><span class="rule-tag">Uji cepat</span>Cek objek di belakang kata kerja: benda digerakkan pakai -kan, sasaran atau tempat pakai -i.</div><div class="rule-err"><span class="rule-tag">Kesalahan umum</span>Menukar -kan dan -i sehingga objek tidak cocok dengan kata kerjanya.<div class="cell-sub" style="margin-top:3px;">Contoh salah: Menugaskan staf itu proyek baru (seharusnya menugasi staf itu).</div></div></div></div><div class="rule-card"><div class="rule-head"><span class="rule-title">Perubahan Jenis Kata</span><span class="cell-simbol">Dasar -&gt; Kerja / Benda</span></div><div class="rule-example">Cepat (sifat) -&gt; percepatan (benda) -&gt; mempercepat (kerja).</div><div class="rule-pair"><div class="rule-ok"><span class="rule-tag">Uji cepat</span>Cek jabatan kata di kalimat: apakah berperan sebagai tindakan, benda, atau sifat.</div><div class="rule-err"><span class="rule-tag">Kesalahan umum</span>Memakai kata benda pada posisi predikat tindakan aktif.<div class="cell-sub" style="margin-top:3px;">Contoh salah: Tim akan sosialisasi aturan (seharusnya menyosialisasikan aturan).</div></div></div></div><div class="rule-card"><div class="rule-head"><span class="rule-title">Padanan Imbuhan Serapan</span><span class="cell-simbol">pra- / -wan / -isasi</span></div><div class="rule-example">Pascapanen (sesudah) dan prasejarah (sebelum) sama-sama penanda urutan waktu.</div><div class="rule-pair"><div class="rule-ok"><span class="rule-tag">Uji cepat</span>Terjemahkan imbuhan serapan ke makna dasarnya: pelaku, proses, paham, waktu, atau bukan.</div><div class="rule-err"><span class="rule-tag">Kesalahan umum</span>Terkecoh bunyi akhiran yang mirip padahal maknanya berbeda.<div class="cell-sub" style="margin-top:3px;">Contoh salah: Menyamakan digitalisasi (proses) dengan idealisme (paham).</div></div></div></div></div><p>Jika lupa rincian makna tiap jenis awalan, akhiran, atau apitan, buka laci referensi di bawah ini.</p></section>
-<section class="mod-section" id="laci-referensi"><span class="mod-kicker">Laci Referensi</span><details class="drawer-card"><summary>Laci Referensi Lengkap Makna Imbuhan</summary><div class="drawer-body"><div class="drawer-meta">4 kelompok &middot; 16 entri — buka bila perlu. Buka saat perlu mengecek ragam makna awalan, akhiran, apitan, dan imbuhan serapan.</div><div class="drawer-legend">Format butir: Imbuhan &amp; Makna &middot; Contoh (Contoh dalam Frasa) &middot; Beda (Catatan Pembeda)</div><details class="drawer-group"><summary>Awalan meN-, ber-, ter-, dan di-</summary><div class="drawer-group-body"><div class="drawer-group-desc">Pembentuk kata kerja aktif, pasif, keadaan, dan tingkat paling.</div><div class="drawer-item"><div class="drawer-item-title">Awalan meN- (tindakan / arah / menjadi)</div><div class="drawer-field">Membentuk kata kerja aktif yang menyatakan aksi, menuju tempat, menjadi, atau memakai alat.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>melaut (menuju laut), menguning (menjadi kuning), mencangkul (memakai alat)</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Beda:</span>Tidak semua kata berawalan meN- membutuhkan objek di belakangnya.</div></div><div class="drawer-item"><div class="drawer-item-title">Awalan ber- (mempunyai / memakai / diri sendiri)</div><div class="drawer-field">Menyatakan kepemilikan, penggunaan benda, atau tindakan yang kembali ke pelaku.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>berkacamata (memakai), bercermin (diri sendiri), beranak (mempunyai)</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Beda:</span>Bentuknya berubah menjadi be- pada bekerja dan bel- pada belajar.</div></div><div class="drawer-item"><div class="drawer-item-title">Awalan ter- (paling / tidak sengaja / keadaan)</div><div class="drawer-field">Menyatakan tingkat paling pada kata sifat, atau tidak sengaja dan keadaan pada kata kerja.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>tertinggi (paling), terjatuh (tidak sengaja), terkunci (sudah dalam keadaan)</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Beda:</span>Cek jenis kata dasarnya agar tidak salah membedakan paling dan tidak sengaja.</div></div><div class="drawer-item"><div class="drawer-item-title">Awalan di- (tindakan pasif)</div><div class="drawer-field">Menunjukkan subjek kalimat dikenai tindakan oleh pelaku lain.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Naskah itu disunting editor sebelum naik cetak.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Beda:</span>Ditulis serangkai, berbeda dari kata depan di penunjuk lokasi yang ditulis terpisah.</div></div></div></details><details class="drawer-group"><summary>Akhiran -an, -kan, -i, dan -nya</summary><div class="drawer-group-body"><div class="drawer-group-desc">Pembentuk kata benda hasil/alat serta penentu objek kata kerja.</div><div class="drawer-item"><div class="drawer-item-title">Akhiran -an (hasil / alat / tempat / kumpulan)</div><div class="drawer-field">Mengubah kata dasar menjadi kata benda dengan makna beragam sesuai konteks.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>lukisan (hasil), timbangan (alat), pangkalan (tempat), sayuran (kumpulan)</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Beda:</span>Dua kata berakhiran -an belum tentu semakna meski sama-sama kata benda.</div></div><div class="drawer-item"><div class="drawer-item-title">Akhiran -kan (membuat jadi / untuk orang lain)</div><div class="drawer-field">Menyatakan tindakan mengubah keadaan atau melakukan sesuatu demi pihak lain.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>membelikan adik tas (untuk orang lain), menghijaukan bukit (membuat jadi)</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Beda:</span>Objek langsungnya berupa benda yang diubah atau pihak yang dibantu.</div></div><div class="drawer-item"><div class="drawer-item-title">Akhiran -i (berulang / memberi / mengenai sasaran)</div><div class="drawer-field">Menunjukkan perbuatan berkali-kali, memberi sesuatu, atau mengarah ke lokasi.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>memukuli bantal (berulang), menggarami sup (memberi), mendatangi posko (lokasi)</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Beda:</span>Tindakan yang dilakukan berkali-kali selalu memakai -i, bukan -kan.</div></div><div class="drawer-item"><div class="drawer-item-title">Bentuk -nya (pembentuk pokok pembicaraan)</div><div class="drawer-field">Mengubah kata sifat atau kata kerja menjadi kata benda yang dibicarakan.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Indahnya pantai itu memikat banyak pengunjung.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Beda:</span>Kata sifat indah berubah fungsi menjadi subjek kalimat.</div></div></div></details><details class="drawer-group"><summary>Apitan peN-...-an, per-...-an, ke-...-an, dan ber-...-an</summary><div class="drawer-group-body"><div class="drawer-group-desc">Imbuhan gabung depan-belakang yang hadir sekaligus sebagai satu kesatuan.</div><div class="drawer-item"><div class="drawer-item-title">Apitan peN-...-an (proses atau cara)</div><div class="drawer-field">Menyatakan proses atau tindakan yang diturunkan dari kata kerja berawalan meN-.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>penanaman bibit, pengiriman paket, penyaringan air</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Beda:</span>Selalu menekankan proses kejadiannya, bukan sekadar nama tempat.</div></div><div class="drawer-item"><div class="drawer-item-title">Apitan per-...-an (hal / hasil / kawasan)</div><div class="drawer-field">Menyatakan hal, bidang, hasil perbuatan ber-, atau kumpulan tempat.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>perhotelan (bidang), persahabatan (keadaan), perkantoran (kawasan)</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Beda:</span>Bandingkan maknanya dengan peN-...-an jika kata dasarnya sama.</div></div><div class="drawer-item"><div class="drawer-item-title">Apitan ke-...-an (keadaan / tempat / terkena / terlalu)</div><div class="drawer-field">Memiliki empat makna utama bergantung pada kata dasar dan kalimatnya.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>keadilan (keadaan), kerajaan (tempat), kedinginan (terkena), kepedasan (terlalu)</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Beda:</span>Selalu uji dengan kalimat utuh, jangan hanya membaca katanya secara lepas.</div></div><div class="drawer-item"><div class="drawer-item-title">Apitan ber-...-an (saling / banyak pelaku)</div><div class="drawer-field">Menyatakan dua pihak saling membalas tindakan atau banyak subjek bergerak bersamaan.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>bersalaman (saling), beterbangan (banyak pelaku serentak)</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Beda:</span>Jangan tambahkan kata saling di depan kata bermakna saling (saling bersalaman tidak efektif).</div></div></div></details><details class="drawer-group"><summary>Imbuhan Serapan Asing &amp; Daerah</summary><div class="drawer-group-body"><div class="drawer-group-desc">Unsur serapan yang produktif membentuk kata benda, sifat, dan penanda waktu.</div><div class="drawer-item"><div class="drawer-item-title">Akhiran -wan / -wati (ahli / pelaku bidang)</div><div class="drawer-field">Menyatakan orang yang ahli atau berkarya di bidang tertentu.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>sejarawan, pustakawan, peragawati</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Beda:</span>Bedakan dari kata dasar utuh seperti lawan atau rawan yang bukan imbuhan.</div></div><div class="drawer-item"><div class="drawer-item-title">Akhiran -isme (paham / aliran)</div><div class="drawer-field">Menyatakan ajaran, sistem kepercayaan, atau aliran pemikiran.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>nasionalisme, realisme, pragmatisme</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Beda:</span>Tidak pernah bermakna proses; untuk proses gunakan -isasi.</div></div><div class="drawer-item"><div class="drawer-item-title">Akhiran -isasi (proses penerapan)</div><div class="drawer-field">Menyatakan proses menjadikan atau menerapkan sesuatu secara meluas.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>urbanisasi, modernisasi, reboisasi</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Beda:</span>Maknanya setara dengan apitan peN-...-an pada imbuhan asli Indonesia.</div></div><div class="drawer-item"><div class="drawer-item-title">Awalan pra- / pasca- / non- (waktu / bukan)</div><div class="drawer-field">Menyatakan sebelum (pra-), sesudah (pasca-), dan bukan atau tidak (non-).</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>prakerja, pascabencana, nonformal</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Beda:</span>Ditulis serangkai dengan kata berikutnya; beri tanda hubung jika diikuti huruf kapital.</div></div></div></details></div></details></section>
-<section class="mod-section"><span class="mod-kicker">Catatan Jebakan</span><h2 class="mod-sec-title">Yang Sering Bikin Terkecoh</h2><ul class="trap-list"><li>Imbuhan semu sering mengecoh: kata seperti &#x27;selatan&#x27;, &#x27;kemarin&#x27;, atau &#x27;beruang&#x27; (hewan) tampak seperti berimbuhan, padahal merupakan kata dasar utuh.</li><li>Peluluhan huruf awal K-T-S-P hanya berlaku jika huruf keduanya vokal: &#x27;menyapu&#x27; (s + a luluh), sedangkan &#x27;mengkristal&#x27; (k + r konsonan rangkap) tidak luluh.</li><li>Imbuhan bertingkat dibentuk selapis demi selapis: &#x27;memperbaiki&#x27; berasal dari &#x27;baik&#x27; -&gt; &#x27;perbaik&#x27; -&gt; &#x27;memperbaiki&#x27; (menjadikan lebih baik), bukan langsung dari &#x27;membaik&#x27;.</li></ul></section>
-<section class="mod-section" id="variasi"><div class="mod-section-head"><div><span class="mod-kicker">Variasi</span><h2 class="mod-sec-title">Variasi Soal</h2></div><span class="mod-count">5 variasi</span></div><div class="var-nav"><div class="var-pills"><button type="button" class="var-pill active" data-target="var-1">V1</button><button type="button" class="var-pill" data-target="var-2">V2</button><button type="button" class="var-pill" data-target="var-3">V3</button><button type="button" class="var-pill" data-target="var-4">V4</button><button type="button" class="var-pill" data-target="var-5">V5</button></div></div><div class="var-panel active" id="var-1"><h3>V1. Kesamaan Makna Imbuhan Antar-Kalimat</h3><p>Perhatikan kalimat berikut: &#x27;Rombongan pendaki itu <strong>kesorean</strong> tiba di pos utama karena kabut tebal.&#x27;</p><div class="tc-box" id="tc-var-1" data-ans="1"><span class="tc-tag">Tebak cepat</span><div class="tc-question">Kata berimbuhan ke-...-an manakah yang bermakna sama dengan kata kesorean pada kalimat tersebut?</div><button type="button" class="opsi-item tc-opt" data-group="tc-var-1" data-oi="0"><div class="opsi-text">Warga di pengungsian sempat kelaparan sebelum bantuan tiba.</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-1" data-oi="1"><div class="opsi-text">Bus antarkota itu kemalaman saat melintasi jalur pantai utara.</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-1" data-oi="2"><div class="opsi-text">Petugas menjaga keamanan area pameran hingga pintu ditutup.</div></button></div><button type="button" class="btn-toggle" data-reveal="rev-var-1" data-tc="tc-var-1" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-1"><div class="tc-explain"><strong>Penjelasan cepat:</strong> &#x27;Kesorean&#x27; dan &#x27;kemalaman&#x27; sama-sama bermakna terlalu (terlalu sore dan terlalu malam). Sementara &#x27;kelaparan&#x27; bermakna mengalami dan &#x27;keamanan&#x27; bermakna keadaan.</div><div class="diff-list"><div class="diff-card"><div class="diff-label">Uji kesamaan makna ke-...-an</div><div class="diff-bad"><strong>&cross; Salah:</strong> Menyamakan kesorean (terlalu sore) dengan kelaparan (mengalami lapar).</div><div class="diff-good"><strong>&check; Benar:</strong> Menyamakan kesorean (terlalu sore) dengan kemalaman (terlalu malam).</div><div class="diff-note"><strong>Ubah 1 unsur:</strong> Ganti ke kata yang sama-sama bisa diparafrasakan dengan &#x27;terlalu + kata dasar&#x27;.</div></div></div><p>Soal kesamaan makna imbuhan tidak pernah cukup dijawab dengan melihat bentuk luarnya. Langkah tercepatnya adalah mengganti kata berimbuhan di soal dengan frasa makna aslinya, lalu mengetes frasa yang sama ke setiap opsi.</p><p>Pada contoh di atas, <strong>kesorean</strong> berarti &#x27;terlalu sore&#x27;. Saat diuji ke opsi, hanya <strong>kemalaman</strong> yang cocok menjadi &#x27;terlalu malam&#x27;, sedangkan <strong>kelaparan</strong> berarti &#x27;mengalami lapar&#x27; dan <strong>keamanan</strong> berarti &#x27;hal atau keadaan aman&#x27;.</p><div class="kunci-note"><p>Jika frasa pengganti (&#x27;terlalu ...&#x27;, &#x27;tempat ...&#x27;, &#x27;hasil ...&#x27;) cocok di kedua kalimat, barulah kedua imbuhan itu benar-benar semakna.</p></div></div></div><div class="var-panel" id="var-2"><h3>V2. Ketepatan Bentukan Kata pada Kalimat Aktif dan Pasif</h3><p>Perhatikan kalimat berikut: &#x27;Paman <strong>menghadiahi</strong> jam tangan baru kepada keponakannya yang lulus ujian.&#x27;</p><div class="tc-box" id="tc-var-2" data-ans="2"><span class="tc-tag">Tebak cepat</span><div class="tc-question">Perbaikan bentukan kata mana yang paling tepat untuk kalimat tersebut?</div><button type="button" class="opsi-item tc-opt" data-group="tc-var-2" data-oi="0"><div class="opsi-text">Ganti &#x27;menghadiahi&#x27; menjadi &#x27;dihadiahi&#x27; tanpa mengubah susunan kalimat.</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-2" data-oi="1"><div class="opsi-text">Tetap &#x27;menghadiahi&#x27; karena sudah diikuti kata depan &#x27;kepada&#x27;.</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-2" data-oi="2"><div class="opsi-text">Ganti &#x27;menghadiahi&#x27; menjadi &#x27;menghadiahkan&#x27; karena objek langsungnya benda.</div></button></div><button type="button" class="btn-toggle" data-reveal="rev-var-2" data-tc="tc-var-2" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-2"><div class="tc-explain"><strong>Penjelasan cepat:</strong> Objek tepat di belakang kata kerja adalah &#x27;jam tangan baru&#x27; (benda yang diberikan), sehingga wajib memakai akhiran -kan (&#x27;menghadiahkan&#x27;). Akhiran -i dipakai jika objek langsungnya penerima (&#x27;menghadiahi keponakannya jam tangan&#x27;).</div><div class="diff-list"><div class="diff-card"><div class="diff-label">Objek benda vs penerima (-kan / -i)</div><div class="diff-bad"><strong>&cross; Salah:</strong> Paman menghadiahi jam tangan baru kepada keponakannya.</div><div class="diff-good"><strong>&check; Benar:</strong> Paman menghadiahkan jam tangan baru kepada keponakannya.</div><div class="diff-note"><strong>Ubah 1 unsur:</strong> Akhiran -i diubah menjadi -kan karena objek langsungnya berupa benda.</div></div><div class="diff-card"><div class="diff-label">Proses vs kawasan (peN- / per-)</div><div class="diff-bad"><strong>&cross; Salah:</strong> Warga membangun rumah di kawasan pemukiman padat penduduk.</div><div class="diff-good"><strong>&check; Benar:</strong> Warga membangun rumah di kawasan permukiman padat penduduk.</div><div class="diff-note"><strong>Ubah 1 unsur:</strong> peN-...-an (proses memukimkan) diubah ke per-...-an (kawasan tempat tinggal).</div></div></div><p>Kesalahan bentukan kata aktif-pasif paling sering muncul di dua pasangan: <strong>-kan vs -i</strong> dan <strong>peN-...-an vs per-...-an</strong>. Untuk pasangan -kan dan -i, cukup periksa kata benda yang berdiri persis di belakang kata kerja.</p><p>Jika objeknya benda yang dipindahkan atau diberikan, pakai <strong>-kan</strong> (<em>menghadiahkan jam tangan</em>). Jika objeknya orang penerima atau lokasi yang dituju, pakai <strong>-i</strong> (<em>menghadiahi keponakan</em>). Pola yang sama berlaku saat kalimat diubah ke bentuk pasif: <em>jam tangan dihadiahkan</em> vs <em>keponakan dihadiahi</em>.</p><div class="kunci-note"><p>Objek tepat di belakang kata kerja menentukan akhiran: benda memakai -kan, penerima atau sasaran memakai -i.</p></div></div></div><div class="var-panel" id="var-3"><h3>V3. Perubahan Jenis Kata Akibat Pengimbuhan</h3><p>Perhatikan kalimat berikut: &#x27;Panitia daerah akan <strong>evaluasi</strong> seluruh laporan keuangan sebelum rapat tutup buku.&#x27;</p><div class="tc-box" id="tc-var-3" data-ans="0"><span class="tc-tag">Tebak cepat</span><div class="tc-question">Mengapa kata bercetak tebal pada kalimat tersebut tidak tepat dan bagaimana perbaikannya?</div><button type="button" class="opsi-item tc-opt" data-group="tc-var-3" data-oi="0"><div class="opsi-text">Kata &#x27;evaluasi&#x27; adalah kata benda; ubah menjadi kata kerja &#x27;mengevaluasi&#x27;.</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-3" data-oi="1"><div class="opsi-text">Kata &#x27;evaluasi&#x27; adalah kata sifat; ubah menjadi &#x27;berevaluasi&#x27;.</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-3" data-oi="2"><div class="opsi-text">Kata &#x27;evaluasi&#x27; sudah tepat karena didahului kata &#x27;akan&#x27;.</div></button></div><button type="button" class="btn-toggle" data-reveal="rev-var-3" data-tc="tc-var-3" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-3"><div class="tc-explain"><strong>Penjelasan cepat:</strong> Setelah kata &#x27;akan&#x27; yang diikuti objek langsung (&#x27;seluruh laporan keuangan&#x27;), posisi predikat membutuhkan kata kerja aktif berimbuhan (&#x27;mengevaluasi&#x27;), bukan kata benda dasar (&#x27;evaluasi&#x27;).</div><div class="diff-list"><div class="diff-card"><div class="diff-label">Kata benda dipakai jadi predikat aktif</div><div class="diff-bad"><strong>&cross; Salah:</strong> Panitia daerah akan evaluasi seluruh laporan keuangan.</div><div class="diff-good"><strong>&check; Benar:</strong> Panitia daerah akan mengevaluasi seluruh laporan keuangan.</div><div class="diff-note"><strong>Ubah 1 unsur:</strong> Tambahkan awalan meN- agar kata benda berubah menjadi kata kerja aktif.</div></div></div><p>Imbuhan tidak sekadar menambah arti, tetapi juga mengubah jenis kata agar sesuai dengan jabatannya di kalimat. Perhatikan rangkaian perubahan dari satu kata dasar <strong>manfaat</strong> (kata benda): menjadi <strong>bermanfaat</strong> (kata sifat), <strong>memanfaatkan</strong> (kata kerja aktif), lalu <strong>pemanfaatan</strong> (kata benda proses).</p><p>Di soal UTBK, jebakan paling sering adalah menaruh kata benda polos (seperti <em>evaluasi</em> atau <em>koordinasi</em>) langsung di posisi predikat aktif, padahal posisinya menuntut kata kerja berawalan <strong>meN-</strong> atau <strong>ber-</strong>.</p><div class="kunci-note"><p>Pastikan jenis kata hasil pengimbuhan cocok dengan jabatannya: predikat tindakan butuh kata kerja, sedangkan pokok bahasan butuh kata benda.</p></div></div></div><div class="var-panel" id="var-4"><h3>V4. Peluluhan Huruf Awal (K-T-S-P) dan Perubahan Awalan dalam Kalimat</h3><p>Perhatikan kalimat berikut: &#x27;Penampilan paduan suara itu sangat <strong>mempesona</strong> penonton dan berhasil <strong>mensukseskan</strong> acara amal.&#x27;</p><div class="tc-box" id="tc-var-4" data-ans="1"><span class="tc-tag">Tebak cepat</span><div class="tc-question">Perbaikan pasangan kata berimbuhan yang tepat untuk kalimat tersebut adalah ....</div><button type="button" class="opsi-item tc-opt" data-group="tc-var-4" data-oi="0"><div class="opsi-text">mempesona dan menyukseskan</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-4" data-oi="1"><div class="opsi-text">memesona dan menyukseskan</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-4" data-oi="2"><div class="opsi-text">memesona dan mensukseskan</div></button></div><button type="button" class="btn-toggle" data-reveal="rev-var-4" data-tc="tc-var-4" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-4"><div class="tc-explain"><strong>Penjelasan cepat:</strong> Kata dasar &#x27;pesona&#x27; (p + e) dan &#x27;sukses&#x27; (s + u) sama-sama diawali huruf K-T-S-P yang diikuti vokal, sehingga keduanya wajib luluh menjadi &#x27;memesona&#x27; dan &#x27;menyukseskan&#x27;.</div><div class="diff-list"><div class="diff-card"><div class="diff-label">Huruf K-T-S-P + vokal wajib luluh</div><div class="diff-bad"><strong>&cross; Salah:</strong> Pertunjukan itu mempesona penonton dan mensukseskan acara.</div><div class="diff-good"><strong>&check; Benar:</strong> Pertunjukan itu memesona penonton dan menyukseskan acara.</div><div class="diff-note"><strong>Ubah 1 unsur:</strong> Luluhkan huruf p pada pesona dan s pada sukses setelah awalan meN-.</div></div><div class="diff-card"><div class="diff-label">Konsonan rangkap &amp; kata 1 suku kata</div><div class="diff-bad"><strong>&cross; Salah:</strong> Warga mengritik aturan parkir dan membom gedung tua itu.</div><div class="diff-good"><strong>&check; Benar:</strong> Warga mengkritik aturan parkir dan mengebom gedung tua itu.</div><div class="diff-note"><strong>Ubah 1 unsur:</strong> Pertahankan k pada kritik (k+r rangkap) dan pakai menge- untuk bom (1 suku kata).</div></div></div><p>Saat awalan <strong>meN-</strong> atau <strong>peN-</strong> bertemu kata dasar berawalan <strong>K, T, S, atau P</strong>, cukup cek dua huruf pertama kata dasarnya. Jika huruf keduanya <strong>vokal</strong> (<em>pesona, sukses</em>), huruf pertama wajib luluh (<em>memesona, menyukseskan</em>).</p><p>Ada dua pengecualian utama yang sering keluar: pertama, jika dua huruf awalnya <strong>konsonan rangkap</strong> (<em>kritik, produksi</em>), huruf pertama tidak luluh (<em>mengkritik, memproduksi</em>). Kedua, jika kata dasarnya hanya <strong>1 suku kata</strong> (<em>bom, cat, tik</em>), awalannya berubah menjadi <strong>menge-</strong> (<em>mengebom, mengecat, mengetik</em>).</p><div class="kunci-note"><p>Cek dua huruf pertama kata dasar: K-T-S-P + vokal luluh, konsonan rangkap tetap utuh, dan kata 1 suku kata memakai menge-.</p></div></div></div><div class="var-panel" id="var-5"><h3>V5. Identifikasi Imbuhan Serapan yang Semakna</h3><p>Perhatikan kalimat berikut: &#x27;Perangkat <strong>nirkabel</strong> memudahkan pekerja memindahkan layar presentasi tanpa terhalang kabel panjang.&#x27;</p><div class="tc-box" id="tc-var-5" data-ans="2"><span class="tc-tag">Tebak cepat</span><div class="tc-question">Imbuhan serapan pada kata manakah yang memiliki makna paling dekat dengan awalan nir- pada kata nirkabel?</div><button type="button" class="opsi-item tc-opt" data-group="tc-var-5" data-oi="0"><div class="opsi-text">industrialisasi (proses menerapkan industri)</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-5" data-oi="1"><div class="opsi-text">kapitalisme (paham ekonomi berbasis modal)</div></button><button type="button" class="opsi-item tc-opt" data-group="tc-var-5" data-oi="2"><div class="opsi-text">tunawisma (orang yang tidak memiliki tempat tinggal)</div></button></div><button type="button" class="btn-toggle" data-reveal="rev-var-5" data-tc="tc-var-5" data-label-closed="Lihat Jawaban &amp; Bedah Pola" data-label-open="Sembunyikan Pembahasan">Lihat Jawaban &amp; Bedah Pola</button><div class="reveal-box" id="rev-var-5"><div class="tc-explain"><strong>Penjelasan cepat:</strong> Awalan serapan nir- (&#x27;tanpa / tidak memiliki&#x27;) pada &#x27;nirkabel&#x27; semakna dengan awalan tuna- (&#x27;tidak memiliki / kekurangan&#x27;) pada &#x27;tunawisma&#x27;, dan juga dekat dengan non- (&#x27;bukan / tidak&#x27;) seperti &#x27;nontunai&#x27;.</div><div class="diff-list"><div class="diff-card"><div class="diff-label">Membedakan imbuhan serapan asli vs bukan imbuhan</div><div class="diff-bad"><strong>&cross; Salah:</strong> Menyamakan nirkabel (tanpa kabel) dengan nirwana (bukan awalan nir-).</div><div class="diff-good"><strong>&check; Benar:</strong> Menyamakan nirkabel (tanpa kabel) dengan tunawisma (tanpa tempat tinggal).</div><div class="diff-note"><strong>Ubah 1 unsur:</strong> Pastikan sisa katanya berupa kata dasar mandiri (kabel, wisma), bukan kata utuh (nirwana).</div></div></div><p>Soal imbuhan serapan sering memasangkan unsur serapan dengan imbuhan asli Indonesia yang maknanya setara. Misalnya, <strong>industrialisasi</strong> (<em>-isasi</em> = proses) setara maknanya dengan <strong>pengolahan</strong> (<em>peN-...-an</em> = proses), bukan dengan <strong>kapitalisme</strong> (<em>-isme</em> = paham).</p><p>Selalu pisahkan imbuhan serapannya lalu cek apakah sisa katanya bisa berdiri sendiri. Pada <strong>nirkabel</strong>, sisanya adalah <em>kabel</em> sehingga <strong>nir-</strong> benar-benar awalan bermakna &#x27;tanpa&#x27;; sedangkan pada <strong>nirwana</strong>, kata tersebut utuh dan tidak bisa dipecah.</p><div class="kunci-note"><p>Lepas imbuhan serapannya, pastikan kata dasarnya mandiri, lalu cocokkan makna dasarnya (proses, paham, pelaku, waktu, atau tanpa).</p></div></div></div></section>
-<section class="mod-section"><span class="mod-kicker">Ringkasan</span><h2 class="mod-sec-title">Ringkasan Kontras Cepat</h2><ul><li><strong><code>ke-...-an</code> (terkena) vs <code>ke-...-an</code> (terlalu):</strong> <code>kecopetan</code> (mengalami kejadian buruk) berbeda dengan <code>kepanjangan</code> (melebihi batas wajar).</li><li><strong><code>meN-...-kan</code> (benda) vs <code>meN-...-i</code> (sasaran):</strong> <code>menyuguhkan teh kepada tamu</code> (objek benda) berbeda dengan <code>menyuguhi tamu secangkir teh</code> (objek penerima).</li><li><strong><code>-isasi</code> (proses) vs <code>-isme</code> (paham):</strong> <code>komputerisasi</code> (proses penerapan komputer) berbeda dengan <code>optimisme</code> (sikap atau paham berpengharapan baik).</li></ul></section>
-<section class="mod-section" id="uji-pemahaman"><div class="mod-section-head"><div><span class="mod-kicker">Latihan</span><h2 class="mod-sec-title">Uji Pemahaman</h2></div><span class="mod-count">3 soal</span></div><div class="soal-list"><article class="soal-item"><div class="soal-head"><h3>Soal 1</h3><span class="soal-meta-text">PG 5 Opsi</span></div><p>Perhatikan kalimat berikut:</p><blockquote><em>Akibat gudang logistik <strong>kebocoran</strong> saat badai, Nadia segera memindahkan seluruh arsip penting ke ruang lantai dua.</em></blockquote><p>Kata berimbuhan <code>ke-...-an</code> yang memiliki makna dan perubahan jenis kata yang sama dengan kata <strong>kebocoran</strong> pada kalimat tersebut adalah ....</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">ruangan itu terasa pengap karena <strong>kesesakan</strong> jumlah peserta seminar</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">rombongan peneliti mengunjungi <strong>kementerian</strong> bidang kelautan pagi ini</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">beberapa pendaki sempat <strong>keracunan</strong> gas belerang di dekat kawah aktif</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">pihak panitia menjaga <strong>ketertiban</strong> antrean sejak gerbang utama dibuka</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">tali jemuran di teras belakang tampak <strong>kekenduran</strong> setelah hujan reda</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-1" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-1"><p><strong>Kunci Jawaban: C</strong></p><p>Pada kalimat soal, kata <strong>kebocoran</strong> bermakna mengalami atau terkena hal yang tidak diinginkan (gudang mengalami bocor) dan berfungsi sebagai kata kerja keadaan di predikat. Kata <strong>keracunan</strong> pada Opsi C memiliki pola makna dan fungsi yang persis sama, yakni mengalami hal yang tidak diinginkan (terkena racun gas belerang).</p><ul><li><strong>Opsi A</strong> salah karena <strong>kesesakan</strong> di sini bermakna terlalu sesak (melebihi batas).</li><li><strong>Opsi B</strong> salah karena <strong>kementerian</strong> bermakna tempat atau lembaga (kata benda).</li><li><strong>Opsi D</strong> salah karena <strong>ketertiban</strong> bermakna hal atau keadaan tertib (kata benda), bukan mengalami kejadian buruk.</li><li><strong>Opsi E</strong> salah karena <strong>kekenduran</strong> bermakna terlalu kendur (kata sifat tingkat berlebih).</li></ul></div></article><article class="soal-item"><div class="soal-head"><h3>Soal 2</h3><span class="soal-meta-text">PG 5 Opsi</span></div><p>Manakah kalimat yang seluruh bentukan kata berimbuhannya tepat dari segi pasangan objek, makna, dan peluluhan huruf awalnya?</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">Bram <strong>memercayai</strong> teknisi senior itu untuk <strong>memeriksa</strong> panel listrik sebelum <strong>pengujian</strong> akhir dimulai.</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">Pengurus koperasi <strong>mempercayai</strong> bendahara baru untuk <strong>menyerahkan</strong> berkas audit kepada ketua.</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">Kepala gudang <strong>menyerahi</strong> surat jalan kepada kurir ekspedisi sebelum <strong>pendistribusian</strong> barang berjalan.</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">Panitia lomba <strong>mensosialisasikan</strong> aturan baru sambil <strong>membagikan</strong> peserta kartu nomor urut.</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">Tim redaksi <strong>mengkritisi</strong> naskah laporan itu sebelum masuk tahap <strong>perterjemahan</strong> ke bahasa asing.</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-2" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-2"><p><strong>Kunci Jawaban: A</strong></p><p>Seluruh kata berimbuhan pada Opsi A tepat: <strong>memercayai</strong> (huruf <code>p</code> + vokal <code>e</code> luluh, diikuti akhiran <code>-i</code> karena objeknya orang), <strong>memeriksa</strong> (huruf <code>p</code> + vokal <code>e</code> luluh), dan <strong>pengujian</strong> (pasangan proses dari kata kerja <em>menguji</em>).</p><ul><li><strong>Opsi B</strong> salah karena <strong>mempercayai</strong> tidak meluluhkan huruf <code>p</code> pada kata dasar <em>percaya</em> (seharusnya <strong>memercayai</strong>).</li><li><strong>Opsi C</strong> salah karena <strong>menyerahi</strong> diikuti objek benda (<em>surat jalan</em>); untuk objek benda yang diberikan seharusnya <strong>menyerahkan</strong>.</li><li><strong>Opsi D</strong> salah karena <strong>mensosialisasikan</strong> gagal meluluhkan huruf <code>s</code> (seharusnya <strong>menyosialisasikan</strong>) dan <strong>membagikan peserta</strong> salah pasangan objek (seharusnya <strong>membagi peserta</strong> atau <strong>membagikan kartu kepada peserta</strong>).</li><li><strong>Opsi E</strong> salah karena <strong>perterjemahan</strong> tidak sesuai pasangan kata kerjanya (<em>menerjemahkan</em>), seharusnya <strong>penerjemahan</strong>.</li></ul></div></article><article class="soal-item"><div class="soal-head"><h3>Soal 3</h3><span class="soal-meta-text">PG 5 Opsi</span></div><p>Perhatikan kalimat berikut:</p><blockquote><em>Tania menulis dalam makalahnya bahwa program <strong>elektrifikasi</strong> desa terpencil dapat mempercepat pertumbuhan usaha warga.</em></blockquote><p>Imbuhan pada kata <strong>elektrifikasi</strong> dalam kalimat tersebut memiliki kesamaan makna dengan imbuhan pada kata bercetak tebal dalam kalimat ....</p><div class="opsi-item" ><span class="opsi-label">A.</span><div class="opsi-text">gerakan <strong>patriotisme</strong> pemuda daerah itu menginspirasi banyak komunitas lokal</div></div><div class="opsi-item" ><span class="opsi-label">B.</span><div class="opsi-text">beberapa <strong>budayawan</strong> senior menghadiri diskusi pelestarian naskah kuno</div></div><div class="opsi-item" ><span class="opsi-label">C.</span><div class="opsi-text">peserta dengan status <strong>nonaktif</strong> tidak dapat mengakses portal pendaftaran daring</div></div><div class="opsi-item" ><span class="opsi-label">D.</span><div class="opsi-text">wilayah <strong>perkebunan</strong> teh di lereng gunung itu menjadi tujuan wisata baru</div></div><div class="opsi-item" ><span class="opsi-label">E.</span><div class="opsi-text">tahap <strong>pemurnian</strong> air baku membutuhkan penyaring karbon berlapis tiga</div></div><button type="button" class="btn-toggle" data-reveal="rev-soal-3" data-label-closed="Lihat Kunci &amp; Pembahasan" data-label-open="Sembunyikan Pembahasan">Lihat Kunci &amp; Pembahasan</button><div class="reveal-box" id="rev-soal-3"><p><strong>Kunci Jawaban: E</strong></p><p>Akhiran serapan <strong>-ifikasi</strong> (serumpun dengan <strong>-isasi</strong>) pada kata <strong>elektrifikasi</strong> bermakna proses menjadikan atau melengkapi dengan listrik. Makna proses ini setara dengan apitan <strong>peN-...-an</strong> pada kata <strong>pemurnian</strong> (proses membuat air menjadi murni) di Opsi E.</p><ul><li><strong>Opsi A</strong> salah karena akhiran <strong>-isme</strong> pada <strong>patriotisme</strong> bermakna paham atau sikap, bukan proses.</li><li><strong>Opsi B</strong> salah karena akhiran <strong>-wan</strong> pada <strong>budayawan</strong> bermakna orang yang ahli di suatu bidang.</li><li><strong>Opsi C</strong> salah karena awalan <strong>non-</strong> pada <strong>nonaktif</strong> bermakna tidak atau bukan.</li><li><strong>Opsi D</strong> salah karena apitan <strong>per-...-an</strong> pada <strong>perkebunan</strong> bermakna kawasan atau tempat, bukan proses.</li></ul></div></article></div></section>
-    </div>
-    <div class="footer">content/ppu/ppu-02-01.json &middot; 2026-12-30 00:58 WIB</div>
+  </header>
+  <main class="v3-main">
+    <article class="v3-article">
+      <section class="v3-zone" aria-labelledby="subbab-title"><div class="v3-title-block"><nav class="v3-breadcrumb" aria-label="Breadcrumb"><span>PPU</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:.65;flex-shrink:0"><path d="m9 18 6-6-6-6"/></svg><strong>Morfologi dan Frasa</strong></nav><h1 class="v3-h1" id="subbab-title">Afiksasi (Imbuhan) dan Maknanya</h1><div class="v3-freq-row"><span class="v3-freq-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span>Frekuensi UTBK:</span><strong>Sangat Tinggi</strong></span></div></div><div class="v3-card v3-card-stack"><div class="v3-hook-head"><span class="v3-eyebrow"><span class="v3-dot v3-dot-pulse"></span>Pemantik Logika</span><span class="v3-eyebrow-muted">Tebak Dulu</span></div><div class="v3-stim-box v3-md"><p>Pada kalimat &#x27;Sepatu lari itu kesempitan dipakai Raka&#x27;, imbuhan ke-...-an pada kata kesempitan bermakna sama dengan kata bercetak tebal di kalimat mana?</p></div><div class="v3-hook-grid"><button type="button" class="v3-opt-btn v3-inline" data-hook-opt="0">Rumah warga kebanjiran sejak hujan deras semalam.</button><button type="button" class="v3-opt-btn v3-inline" data-hook-opt="1">Meja belajar itu ketinggian untuk dipakai anak sekolah dasar.</button></div><div class="v3-feedback-box" id="v3-hook-feedback" data-correct-idx="1"><div class="v3-feedback-title" id="v3-hook-feedback-title"></div><div class="v3-md"><p>Pada &#x27;kesempitan&#x27; dan &#x27;ketinggian&#x27;, apitan ke-...-an bermakna terlalu (terlalu sempit dan terlalu tinggi). Sementara itu, &#x27;kebanjiran&#x27; bermakna terkena atau mengalami hal yang tidak diinginkan.</p></div></div></div><div class="v3-divider"><div class="v3-divider-line"></div><span class="v3-divider-pill">&#128216; Gambaran Garis Besar</span></div><div class="v3-blue-card"><div class="v3-card-head"><span aria-hidden="true">&#128216;</span><h2>5 Prinsip Uji Cepat Imbuhan</h2></div><div class="v3-md"><p>Gunakan 5 patokan ini untuk membedah makna dan ketepatan kata berimbuhan tanpa perlu menghafal istilah rumit.</p></div><div class="v3-table-wrap"><table class="v3-table"><thead><tr><th style="width:38%">Prinsip Uji</th><th style="width:24%">Cara Cek Cepat</th><th style="width:38%">Salah Jika</th></tr></thead><tbody><tr><td><div class="v3-cell-stack"><div class="v3-pola-inline"><span class="v3-pola-name">Uji Parafrasa Makna</span><code class="v3-pola-sym">ke-...-an / ber-</code></div><div class="v3-pola-ex v3-inline">Baju itu kebesaran -&gt; terlalu besar.</div></div></td><td><div class="v3-inline">Ganti kata berimbuhan dengan frasa maknanya; jika cocok, maknanya setara.</div></td><td><div class="v3-cell-stack"><div class="v3-err-rule v3-inline">Menyamakan dua kata hanya karena imbuhannya terlihat sama.</div><div class="v3-wrong-box v3-inline"><span class="v3-wrong-label">Salah:</span>Menyamakan kebesaran (terlalu) dengan kelurahan (tempat).</div></div></td></tr><tr><td><div class="v3-cell-stack"><div class="v3-pola-inline"><span class="v3-pola-name">Pasangan peN-...-an vs per-...-an</span><code class="v3-pola-sym">meN- -&gt; peN- | ber- -&gt; per-</code></div><div class="v3-pola-ex v3-inline">Membuat -&gt; pembuatan; berdagang -&gt; perdagangan.</div></div></td><td><div class="v3-inline">Tarik kata benda ke kata kerjanya: meN- berpasangan dengan peN-...-an, ber- dengan per-...-an.</div></td><td><div class="v3-cell-stack"><div class="v3-err-rule v3-inline">Menukar pasangan imbuhan kata benda dari kata kerja asalnya.</div><div class="v3-wrong-box v3-inline"><span class="v3-wrong-label">Salah:</span>Menulis permakaian dari kata memakai (seharusnya pemakaian).</div></div></td></tr><tr><td><div class="v3-cell-stack"><div class="v3-pola-inline"><span class="v3-pola-name">Pasangan Objek -kan vs -i</span><code class="v3-pola-sym">-kan (benda) | -i (sasaran)</code></div><div class="v3-pola-ex v3-inline">Melemparkan batu (benda) vs melempari pohon (sasaran).</div></div></td><td><div class="v3-inline">Cek objek di belakang kata kerja: benda digerakkan pakai -kan, sasaran atau tempat pakai -i.</div></td><td><div class="v3-cell-stack"><div class="v3-err-rule v3-inline">Menukar -kan dan -i sehingga objek tidak cocok dengan kata kerjanya.</div><div class="v3-wrong-box v3-inline"><span class="v3-wrong-label">Salah:</span>Menugaskan staf itu proyek baru (seharusnya menugasi staf itu).</div></div></td></tr><tr><td><div class="v3-cell-stack"><div class="v3-pola-inline"><span class="v3-pola-name">Perubahan Jenis Kata</span><code class="v3-pola-sym">Dasar -&gt; Kerja / Benda</code></div><div class="v3-pola-ex v3-inline">Cepat (sifat) -&gt; percepatan (benda) -&gt; mempercepat (kerja).</div></div></td><td><div class="v3-inline">Cek jabatan kata di kalimat: apakah berperan sebagai tindakan, benda, atau sifat.</div></td><td><div class="v3-cell-stack"><div class="v3-err-rule v3-inline">Memakai kata benda pada posisi predikat tindakan aktif.</div><div class="v3-wrong-box v3-inline"><span class="v3-wrong-label">Salah:</span>Tim akan sosialisasi aturan (seharusnya menyosialisasikan aturan).</div></div></td></tr><tr><td><div class="v3-cell-stack"><div class="v3-pola-inline"><span class="v3-pola-name">Padanan Imbuhan Serapan</span><code class="v3-pola-sym">pra- / -wan / -isasi</code></div><div class="v3-pola-ex v3-inline">Pascapanen (sesudah) dan prasejarah (sebelum) sama-sama penanda urutan waktu.</div></div></td><td><div class="v3-inline">Terjemahkan imbuhan serapan ke makna dasarnya: pelaku, proses, paham, waktu, atau bukan.</div></td><td><div class="v3-cell-stack"><div class="v3-err-rule v3-inline">Terkecoh bunyi akhiran yang mirip padahal maknanya berbeda.</div><div class="v3-wrong-box v3-inline"><span class="v3-wrong-label">Salah:</span>Menyamakan digitalisasi (proses) dengan idealisme (paham).</div></div></td></tr></tbody></table></div><div class="v3-table-note v3-md"><p>Jika lupa rincian makna tiap jenis awalan, akhiran, atau apitan, buka laci referensi di bawah ini.</p></div></div><section class="mod-section" id="laci-referensi"><span class="mod-kicker">Laci Referensi</span><details class="drawer-card"><summary>Laci Referensi Lengkap Makna Imbuhan</summary><div class="drawer-body"><div class="drawer-meta">4 kelompok &middot; 16 entri — buka bila perlu. Buka saat perlu mengecek ragam makna awalan, akhiran, apitan, dan imbuhan serapan.</div><div class="drawer-legend">Format butir: Imbuhan &amp; Makna &middot; Contoh (Contoh dalam Frasa) &middot; Beda (Catatan Pembeda)</div><details class="drawer-group"><summary>Awalan meN-, ber-, ter-, dan di-</summary><div class="drawer-group-body"><div class="drawer-group-desc">Pembentuk kata kerja aktif, pasif, keadaan, dan tingkat paling.</div><div class="drawer-item"><div class="drawer-item-title">Awalan meN- (tindakan / arah / menjadi)</div><div class="drawer-field">Membentuk kata kerja aktif yang menyatakan aksi, menuju tempat, menjadi, atau memakai alat.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>melaut (menuju laut), menguning (menjadi kuning), mencangkul (memakai alat)</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Beda:</span>Tidak semua kata berawalan meN- membutuhkan objek di belakangnya.</div></div><div class="drawer-item"><div class="drawer-item-title">Awalan ber- (mempunyai / memakai / diri sendiri)</div><div class="drawer-field">Menyatakan kepemilikan, penggunaan benda, atau tindakan yang kembali ke pelaku.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>berkacamata (memakai), bercermin (diri sendiri), beranak (mempunyai)</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Beda:</span>Bentuknya berubah menjadi be- pada bekerja dan bel- pada belajar.</div></div><div class="drawer-item"><div class="drawer-item-title">Awalan ter- (paling / tidak sengaja / keadaan)</div><div class="drawer-field">Menyatakan tingkat paling pada kata sifat, atau tidak sengaja dan keadaan pada kata kerja.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>tertinggi (paling), terjatuh (tidak sengaja), terkunci (sudah dalam keadaan)</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Beda:</span>Cek jenis kata dasarnya agar tidak salah membedakan paling dan tidak sengaja.</div></div><div class="drawer-item"><div class="drawer-item-title">Awalan di- (tindakan pasif)</div><div class="drawer-field">Menunjukkan subjek kalimat dikenai tindakan oleh pelaku lain.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Naskah itu disunting editor sebelum naik cetak.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Beda:</span>Ditulis serangkai, berbeda dari kata depan di penunjuk lokasi yang ditulis terpisah.</div></div></div></details><details class="drawer-group"><summary>Akhiran -an, -kan, -i, dan -nya</summary><div class="drawer-group-body"><div class="drawer-group-desc">Pembentuk kata benda hasil/alat serta penentu objek kata kerja.</div><div class="drawer-item"><div class="drawer-item-title">Akhiran -an (hasil / alat / tempat / kumpulan)</div><div class="drawer-field">Mengubah kata dasar menjadi kata benda dengan makna beragam sesuai konteks.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>lukisan (hasil), timbangan (alat), pangkalan (tempat), sayuran (kumpulan)</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Beda:</span>Dua kata berakhiran -an belum tentu semakna meski sama-sama kata benda.</div></div><div class="drawer-item"><div class="drawer-item-title">Akhiran -kan (membuat jadi / untuk orang lain)</div><div class="drawer-field">Menyatakan tindakan mengubah keadaan atau melakukan sesuatu demi pihak lain.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>membelikan adik tas (untuk orang lain), menghijaukan bukit (membuat jadi)</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Beda:</span>Objek langsungnya berupa benda yang diubah atau pihak yang dibantu.</div></div><div class="drawer-item"><div class="drawer-item-title">Akhiran -i (berulang / memberi / mengenai sasaran)</div><div class="drawer-field">Menunjukkan perbuatan berkali-kali, memberi sesuatu, atau mengarah ke lokasi.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>memukuli bantal (berulang), menggarami sup (memberi), mendatangi posko (lokasi)</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Beda:</span>Tindakan yang dilakukan berkali-kali selalu memakai -i, bukan -kan.</div></div><div class="drawer-item"><div class="drawer-item-title">Bentuk -nya (pembentuk pokok pembicaraan)</div><div class="drawer-field">Mengubah kata sifat atau kata kerja menjadi kata benda yang dibicarakan.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>Indahnya pantai itu memikat banyak pengunjung.</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Beda:</span>Kata sifat indah berubah fungsi menjadi subjek kalimat.</div></div></div></details><details class="drawer-group"><summary>Apitan peN-...-an, per-...-an, ke-...-an, dan ber-...-an</summary><div class="drawer-group-body"><div class="drawer-group-desc">Imbuhan gabung depan-belakang yang hadir sekaligus sebagai satu kesatuan.</div><div class="drawer-item"><div class="drawer-item-title">Apitan peN-...-an (proses atau cara)</div><div class="drawer-field">Menyatakan proses atau tindakan yang diturunkan dari kata kerja berawalan meN-.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>penanaman bibit, pengiriman paket, penyaringan air</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Beda:</span>Selalu menekankan proses kejadiannya, bukan sekadar nama tempat.</div></div><div class="drawer-item"><div class="drawer-item-title">Apitan per-...-an (hal / hasil / kawasan)</div><div class="drawer-field">Menyatakan hal, bidang, hasil perbuatan ber-, atau kumpulan tempat.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>perhotelan (bidang), persahabatan (keadaan), perkantoran (kawasan)</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Beda:</span>Bandingkan maknanya dengan peN-...-an jika kata dasarnya sama.</div></div><div class="drawer-item"><div class="drawer-item-title">Apitan ke-...-an (keadaan / tempat / terkena / terlalu)</div><div class="drawer-field">Memiliki empat makna utama bergantung pada kata dasar dan kalimatnya.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>keadilan (keadaan), kerajaan (tempat), kedinginan (terkena), kepedasan (terlalu)</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Beda:</span>Selalu uji dengan kalimat utuh, jangan hanya membaca katanya secara lepas.</div></div><div class="drawer-item"><div class="drawer-item-title">Apitan ber-...-an (saling / banyak pelaku)</div><div class="drawer-field">Menyatakan dua pihak saling membalas tindakan atau banyak subjek bergerak bersamaan.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>bersalaman (saling), beterbangan (banyak pelaku serentak)</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Beda:</span>Jangan tambahkan kata saling di depan kata bermakna saling (saling bersalaman tidak efektif).</div></div></div></details><details class="drawer-group"><summary>Imbuhan Serapan Asing &amp; Daerah</summary><div class="drawer-group-body"><div class="drawer-group-desc">Unsur serapan yang produktif membentuk kata benda, sifat, dan penanda waktu.</div><div class="drawer-item"><div class="drawer-item-title">Akhiran -wan / -wati (ahli / pelaku bidang)</div><div class="drawer-field">Menyatakan orang yang ahli atau berkarya di bidang tertentu.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>sejarawan, pustakawan, peragawati</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Beda:</span>Bedakan dari kata dasar utuh seperti lawan atau rawan yang bukan imbuhan.</div></div><div class="drawer-item"><div class="drawer-item-title">Akhiran -isme (paham / aliran)</div><div class="drawer-field">Menyatakan ajaran, sistem kepercayaan, atau aliran pemikiran.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>nasionalisme, realisme, pragmatisme</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Beda:</span>Tidak pernah bermakna proses; untuk proses gunakan -isasi.</div></div><div class="drawer-item"><div class="drawer-item-title">Akhiran -isasi (proses penerapan)</div><div class="drawer-field">Menyatakan proses menjadikan atau menerapkan sesuatu secara meluas.</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>urbanisasi, modernisasi, reboisasi</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Beda:</span>Maknanya setara dengan apitan peN-...-an pada imbuhan asli Indonesia.</div></div><div class="drawer-item"><div class="drawer-item-title">Awalan pra- / pasca- / non- (waktu / bukan)</div><div class="drawer-field">Menyatakan sebelum (pra-), sesudah (pasca-), dan bukan atau tidak (non-).</div><div class="drawer-field drawer-field-ex"><span class="drawer-field-label">Contoh:</span>prakerja, pascabencana, nonformal</div><div class="drawer-field drawer-field-trap"><span class="drawer-field-label">Beda:</span>Ditulis serangkai dengan kata berikutnya; beri tanda hubung jika diikuti huruf kapital.</div></div></div></details></div></details></section><div class="v3-amber-card"><div class="v3-card-head"><span aria-hidden="true">&#9888;&#65039;</span><h2>Radar Jebakan UTBK</h2></div><ol class="v3-trap-list"><li><span class="v3-trap-num">01</span><div class="v3-trap-text v3-inline">Imbuhan semu sering mengecoh: kata seperti &#x27;selatan&#x27;, &#x27;kemarin&#x27;, atau &#x27;beruang&#x27; (hewan) tampak seperti berimbuhan, padahal merupakan kata dasar utuh.</div></li><li><span class="v3-trap-num">02</span><div class="v3-trap-text v3-inline">Peluluhan huruf awal K-T-S-P hanya berlaku jika huruf keduanya vokal: &#x27;menyapu&#x27; (s + a luluh), sedangkan &#x27;mengkristal&#x27; (k + r konsonan rangkap) tidak luluh.</div></li><li><span class="v3-trap-num">03</span><div class="v3-trap-text v3-inline">Imbuhan bertingkat dibentuk selapis demi selapis: &#x27;memperbaiki&#x27; berasal dari &#x27;baik&#x27; -&gt; &#x27;perbaik&#x27; -&gt; &#x27;memperbaiki&#x27; (menjadikan lebih baik), bukan langsung dari &#x27;membaik&#x27;.</div></li></ol></div></section>
+<div class="v3-divider"><div class="v3-divider-line solid"></div><span class="v3-divider-pill zone">Zona 2 &bull; Variasi Pola Soal</span></div>
+<section class="v3-zone" aria-labelledby="zona2-title"><div class="v3-z2-head"><h2 id="zona2-title">Eksplorasi 5 Variasi Pola Soal</h2><span class="v3-count-pill" id="v3-read-count">0/5 Selesai</span></div><div class="v3-var-nav"><div class="v3-var-grid single" role="tablist" aria-label="Daftar Variasi"><button type="button" class="v3-tab-btn active" role="tab" aria-selected="true" data-var-idx="0"><span class="v3-tab-dot"></span><span>V1</span></button><button type="button" class="v3-tab-btn" role="tab" aria-selected="false" data-var-idx="1"><span class="v3-tab-dot"></span><span>V2</span></button><button type="button" class="v3-tab-btn" role="tab" aria-selected="false" data-var-idx="2"><span class="v3-tab-dot"></span><span>V3</span></button><button type="button" class="v3-tab-btn" role="tab" aria-selected="false" data-var-idx="3"><span class="v3-tab-dot"></span><span>V4</span></button><button type="button" class="v3-tab-btn" role="tab" aria-selected="false" data-var-idx="4"><span class="v3-tab-dot"></span><span>V5</span></button></div></div><div class="v3-var-card" id="v3-var-card"><div class="v3-var-panel active" role="tabpanel" data-var-idx="0" data-correct-idx="1"><div class="v3-var-panel-head"><div class="v3-badge-row"><span class="v3-tag">Variasi 1</span></div><h3 class="v3-var-title v3-inline">Kesamaan Makna Imbuhan Antar-Kalimat</h3></div><blockquote class="v3-quote v3-md"><p>Perhatikan kalimat berikut: &#x27;Rombongan pendaki itu <strong>kesorean</strong> tiba di pos utama karena kabut tebal.&#x27;</p></blockquote><div class="v3-tc-wrap"><div class="v3-tc-head"><span class="v3-eyebrow"><span class="v3-dot v3-dot-sky"></span>Tebak Cepat</span><span class="v3-status-pill"></span></div><div class="v3-md" style="font-weight:600"><p>Kata berimbuhan ke-...-an manakah yang bermakna sama dengan kata kesorean pada kalimat tersebut?</p></div><div class="v3-tc-list"><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="0">Warga di pengungsian sempat kelaparan sebelum bantuan tiba.</button><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="1">Bus antarkota itu kemalaman saat melintasi jalur pantai utara.</button><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="2">Petugas menjaga keamanan area pameran hingga pintu ditutup.</button></div><button type="button" class="v3-reveal-link" data-reveal-var="0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>Lihat pembahasan langsung</span></button></div><div class="v3-var-explain"><div class="diff-list"><div class="diff-card"><div class="diff-label">Uji kesamaan makna ke-...-an</div><div class="diff-bad"><strong>&cross; Salah:</strong> Menyamakan kesorean (terlalu sore) dengan kelaparan (mengalami lapar).</div><div class="diff-good"><strong>&check; Benar:</strong> Menyamakan kesorean (terlalu sore) dengan kemalaman (terlalu malam).</div><div class="diff-note"><strong>Ubah 1 unsur:</strong> Ganti ke kata yang sama-sama bisa diparafrasakan dengan &#x27;terlalu + kata dasar&#x27;.</div></div></div><div class="v3-bedah-block"><h4 class="v3-bedah-h4">Bedah Pola &amp; Pembahasan</h4><div class="v3-md"><p>Soal kesamaan makna imbuhan tidak pernah cukup dijawab dengan melihat bentuk luarnya. Langkah tercepatnya adalah mengganti kata berimbuhan di soal dengan frasa makna aslinya, lalu mengetes frasa yang sama ke setiap opsi.</p><p>Pada contoh di atas, <strong>kesorean</strong> berarti &#x27;terlalu sore&#x27;. Saat diuji ke opsi, hanya <strong>kemalaman</strong> yang cocok menjadi &#x27;terlalu malam&#x27;, sedangkan <strong>kelaparan</strong> berarti &#x27;mengalami lapar&#x27; dan <strong>keamanan</strong> berarti &#x27;hal atau keadaan aman&#x27;.</p></div></div><div class="v3-kunci-card"><div class="v3-kunci-head"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><span>Kunci Pembeda &amp; Jebakan:</span></div><div class="v3-md"><p>Jika frasa pengganti (&#x27;terlalu ...&#x27;, &#x27;tempat ...&#x27;, &#x27;hasil ...&#x27;) cocok di kedua kalimat, barulah kedua imbuhan itu benar-benar semakna.</p></div></div></div></div><div class="v3-var-panel" role="tabpanel" data-var-idx="1" data-correct-idx="2"><div class="v3-var-panel-head"><div class="v3-badge-row"><span class="v3-tag">Variasi 2</span></div><h3 class="v3-var-title v3-inline">Ketepatan Bentukan Kata pada Kalimat Aktif dan Pasif</h3></div><blockquote class="v3-quote v3-md"><p>Perhatikan kalimat berikut: &#x27;Paman <strong>menghadiahi</strong> jam tangan baru kepada keponakannya yang lulus ujian.&#x27;</p></blockquote><div class="v3-tc-wrap"><div class="v3-tc-head"><span class="v3-eyebrow"><span class="v3-dot v3-dot-sky"></span>Tebak Cepat</span><span class="v3-status-pill"></span></div><div class="v3-md" style="font-weight:600"><p>Perbaikan bentukan kata mana yang paling tepat untuk kalimat tersebut?</p></div><div class="v3-tc-list"><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="0">Ganti &#x27;menghadiahi&#x27; menjadi &#x27;dihadiahi&#x27; tanpa mengubah susunan kalimat.</button><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="1">Tetap &#x27;menghadiahi&#x27; karena sudah diikuti kata depan &#x27;kepada&#x27;.</button><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="2">Ganti &#x27;menghadiahi&#x27; menjadi &#x27;menghadiahkan&#x27; karena objek langsungnya benda.</button></div><button type="button" class="v3-reveal-link" data-reveal-var="1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>Lihat pembahasan langsung</span></button></div><div class="v3-var-explain"><div class="diff-list"><div class="diff-card"><div class="diff-label">Objek benda vs penerima (-kan / -i)</div><div class="diff-bad"><strong>&cross; Salah:</strong> Paman menghadiahi jam tangan baru kepada keponakannya.</div><div class="diff-good"><strong>&check; Benar:</strong> Paman menghadiahkan jam tangan baru kepada keponakannya.</div><div class="diff-note"><strong>Ubah 1 unsur:</strong> Akhiran -i diubah menjadi -kan karena objek langsungnya berupa benda.</div></div><div class="diff-card"><div class="diff-label">Proses vs kawasan (peN- / per-)</div><div class="diff-bad"><strong>&cross; Salah:</strong> Warga membangun rumah di kawasan pemukiman padat penduduk.</div><div class="diff-good"><strong>&check; Benar:</strong> Warga membangun rumah di kawasan permukiman padat penduduk.</div><div class="diff-note"><strong>Ubah 1 unsur:</strong> peN-...-an (proses memukimkan) diubah ke per-...-an (kawasan tempat tinggal).</div></div></div><div class="v3-bedah-block"><h4 class="v3-bedah-h4">Bedah Pola &amp; Pembahasan</h4><div class="v3-md"><p>Kesalahan bentukan kata aktif-pasif paling sering muncul di dua pasangan: <strong>-kan vs -i</strong> dan <strong>peN-...-an vs per-...-an</strong>. Untuk pasangan -kan dan -i, cukup periksa kata benda yang berdiri persis di belakang kata kerja.</p><p>Jika objeknya benda yang dipindahkan atau diberikan, pakai <strong>-kan</strong> (<em>menghadiahkan jam tangan</em>). Jika objeknya orang penerima atau lokasi yang dituju, pakai <strong>-i</strong> (<em>menghadiahi keponakan</em>). Pola yang sama berlaku saat kalimat diubah ke bentuk pasif: <em>jam tangan dihadiahkan</em> vs <em>keponakan dihadiahi</em>.</p></div></div><div class="v3-kunci-card"><div class="v3-kunci-head"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><span>Kunci Pembeda &amp; Jebakan:</span></div><div class="v3-md"><p>Objek tepat di belakang kata kerja menentukan akhiran: benda memakai -kan, penerima atau sasaran memakai -i.</p></div></div></div></div><div class="v3-var-panel" role="tabpanel" data-var-idx="2" data-correct-idx="0"><div class="v3-var-panel-head"><div class="v3-badge-row"><span class="v3-tag">Variasi 3</span></div><h3 class="v3-var-title v3-inline">Perubahan Jenis Kata Akibat Pengimbuhan</h3></div><blockquote class="v3-quote v3-md"><p>Perhatikan kalimat berikut: &#x27;Panitia daerah akan <strong>evaluasi</strong> seluruh laporan keuangan sebelum rapat tutup buku.&#x27;</p></blockquote><div class="v3-tc-wrap"><div class="v3-tc-head"><span class="v3-eyebrow"><span class="v3-dot v3-dot-sky"></span>Tebak Cepat</span><span class="v3-status-pill"></span></div><div class="v3-md" style="font-weight:600"><p>Mengapa kata bercetak tebal pada kalimat tersebut tidak tepat dan bagaimana perbaikannya?</p></div><div class="v3-tc-list"><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="0">Kata &#x27;evaluasi&#x27; adalah kata benda; ubah menjadi kata kerja &#x27;mengevaluasi&#x27;.</button><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="1">Kata &#x27;evaluasi&#x27; adalah kata sifat; ubah menjadi &#x27;berevaluasi&#x27;.</button><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="2">Kata &#x27;evaluasi&#x27; sudah tepat karena didahului kata &#x27;akan&#x27;.</button></div><button type="button" class="v3-reveal-link" data-reveal-var="2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>Lihat pembahasan langsung</span></button></div><div class="v3-var-explain"><div class="diff-list"><div class="diff-card"><div class="diff-label">Kata benda dipakai jadi predikat aktif</div><div class="diff-bad"><strong>&cross; Salah:</strong> Panitia daerah akan evaluasi seluruh laporan keuangan.</div><div class="diff-good"><strong>&check; Benar:</strong> Panitia daerah akan mengevaluasi seluruh laporan keuangan.</div><div class="diff-note"><strong>Ubah 1 unsur:</strong> Tambahkan awalan meN- agar kata benda berubah menjadi kata kerja aktif.</div></div></div><div class="v3-bedah-block"><h4 class="v3-bedah-h4">Bedah Pola &amp; Pembahasan</h4><div class="v3-md"><p>Imbuhan tidak sekadar menambah arti, tetapi juga mengubah jenis kata agar sesuai dengan jabatannya di kalimat. Perhatikan rangkaian perubahan dari satu kata dasar <strong>manfaat</strong> (kata benda): menjadi <strong>bermanfaat</strong> (kata sifat), <strong>memanfaatkan</strong> (kata kerja aktif), lalu <strong>pemanfaatan</strong> (kata benda proses).</p><p>Di soal UTBK, jebakan paling sering adalah menaruh kata benda polos (seperti <em>evaluasi</em> atau <em>koordinasi</em>) langsung di posisi predikat aktif, padahal posisinya menuntut kata kerja berawalan <strong>meN-</strong> atau <strong>ber-</strong>.</p></div></div><div class="v3-kunci-card"><div class="v3-kunci-head"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><span>Kunci Pembeda &amp; Jebakan:</span></div><div class="v3-md"><p>Pastikan jenis kata hasil pengimbuhan cocok dengan jabatannya: predikat tindakan butuh kata kerja, sedangkan pokok bahasan butuh kata benda.</p></div></div></div></div><div class="v3-var-panel" role="tabpanel" data-var-idx="3" data-correct-idx="1"><div class="v3-var-panel-head"><div class="v3-badge-row"><span class="v3-tag">Variasi 4</span></div><h3 class="v3-var-title v3-inline">Peluluhan Huruf Awal (K-T-S-P) dan Perubahan Awalan dalam Kalimat</h3></div><blockquote class="v3-quote v3-md"><p>Perhatikan kalimat berikut: &#x27;Penampilan paduan suara itu sangat <strong>mempesona</strong> penonton dan berhasil <strong>mensukseskan</strong> acara amal.&#x27;</p></blockquote><div class="v3-tc-wrap"><div class="v3-tc-head"><span class="v3-eyebrow"><span class="v3-dot v3-dot-sky"></span>Tebak Cepat</span><span class="v3-status-pill"></span></div><div class="v3-md" style="font-weight:600"><p>Perbaikan pasangan kata berimbuhan yang tepat untuk kalimat tersebut adalah ....</p></div><div class="v3-tc-list"><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="0">mempesona dan menyukseskan</button><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="1">memesona dan menyukseskan</button><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="2">memesona dan mensukseskan</button></div><button type="button" class="v3-reveal-link" data-reveal-var="3"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>Lihat pembahasan langsung</span></button></div><div class="v3-var-explain"><div class="diff-list"><div class="diff-card"><div class="diff-label">Huruf K-T-S-P + vokal wajib luluh</div><div class="diff-bad"><strong>&cross; Salah:</strong> Pertunjukan itu mempesona penonton dan mensukseskan acara.</div><div class="diff-good"><strong>&check; Benar:</strong> Pertunjukan itu memesona penonton dan menyukseskan acara.</div><div class="diff-note"><strong>Ubah 1 unsur:</strong> Luluhkan huruf p pada pesona dan s pada sukses setelah awalan meN-.</div></div><div class="diff-card"><div class="diff-label">Konsonan rangkap &amp; kata 1 suku kata</div><div class="diff-bad"><strong>&cross; Salah:</strong> Warga mengritik aturan parkir dan membom gedung tua itu.</div><div class="diff-good"><strong>&check; Benar:</strong> Warga mengkritik aturan parkir dan mengebom gedung tua itu.</div><div class="diff-note"><strong>Ubah 1 unsur:</strong> Pertahankan k pada kritik (k+r rangkap) dan pakai menge- untuk bom (1 suku kata).</div></div></div><div class="v3-bedah-block"><h4 class="v3-bedah-h4">Bedah Pola &amp; Pembahasan</h4><div class="v3-md"><p>Saat awalan <strong>meN-</strong> atau <strong>peN-</strong> bertemu kata dasar berawalan <strong>K, T, S, atau P</strong>, cukup cek dua huruf pertama kata dasarnya. Jika huruf keduanya <strong>vokal</strong> (<em>pesona, sukses</em>), huruf pertama wajib luluh (<em>memesona, menyukseskan</em>).</p><p>Ada dua pengecualian utama yang sering keluar: pertama, jika dua huruf awalnya <strong>konsonan rangkap</strong> (<em>kritik, produksi</em>), huruf pertama tidak luluh (<em>mengkritik, memproduksi</em>). Kedua, jika kata dasarnya hanya <strong>1 suku kata</strong> (<em>bom, cat, tik</em>), awalannya berubah menjadi <strong>menge-</strong> (<em>mengebom, mengecat, mengetik</em>).</p></div></div><div class="v3-kunci-card"><div class="v3-kunci-head"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><span>Kunci Pembeda &amp; Jebakan:</span></div><div class="v3-md"><p>Cek dua huruf pertama kata dasar: K-T-S-P + vokal luluh, konsonan rangkap tetap utuh, dan kata 1 suku kata memakai menge-.</p></div></div></div></div><div class="v3-var-panel" role="tabpanel" data-var-idx="4" data-correct-idx="2"><div class="v3-var-panel-head"><div class="v3-badge-row"><span class="v3-tag">Variasi 5</span></div><h3 class="v3-var-title v3-inline">Identifikasi Imbuhan Serapan yang Semakna</h3></div><blockquote class="v3-quote v3-md"><p>Perhatikan kalimat berikut: &#x27;Perangkat <strong>nirkabel</strong> memudahkan pekerja memindahkan layar presentasi tanpa terhalang kabel panjang.&#x27;</p></blockquote><div class="v3-tc-wrap"><div class="v3-tc-head"><span class="v3-eyebrow"><span class="v3-dot v3-dot-sky"></span>Tebak Cepat</span><span class="v3-status-pill"></span></div><div class="v3-md" style="font-weight:600"><p>Imbuhan serapan pada kata manakah yang memiliki makna paling dekat dengan awalan nir- pada kata nirkabel?</p></div><div class="v3-tc-list"><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="0">industrialisasi (proses menerapkan industri)</button><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="1">kapitalisme (paham ekonomi berbasis modal)</button><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="2">tunawisma (orang yang tidak memiliki tempat tinggal)</button></div><button type="button" class="v3-reveal-link" data-reveal-var="4"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>Lihat pembahasan langsung</span></button></div><div class="v3-var-explain"><div class="diff-list"><div class="diff-card"><div class="diff-label">Membedakan imbuhan serapan asli vs bukan imbuhan</div><div class="diff-bad"><strong>&cross; Salah:</strong> Menyamakan nirkabel (tanpa kabel) dengan nirwana (bukan awalan nir-).</div><div class="diff-good"><strong>&check; Benar:</strong> Menyamakan nirkabel (tanpa kabel) dengan tunawisma (tanpa tempat tinggal).</div><div class="diff-note"><strong>Ubah 1 unsur:</strong> Pastikan sisa katanya berupa kata dasar mandiri (kabel, wisma), bukan kata utuh (nirwana).</div></div></div><div class="v3-bedah-block"><h4 class="v3-bedah-h4">Bedah Pola &amp; Pembahasan</h4><div class="v3-md"><p>Soal imbuhan serapan sering memasangkan unsur serapan dengan imbuhan asli Indonesia yang maknanya setara. Misalnya, <strong>industrialisasi</strong> (<em>-isasi</em> = proses) setara maknanya dengan <strong>pengolahan</strong> (<em>peN-...-an</em> = proses), bukan dengan <strong>kapitalisme</strong> (<em>-isme</em> = paham).</p><p>Selalu pisahkan imbuhan serapannya lalu cek apakah sisa katanya bisa berdiri sendiri. Pada <strong>nirkabel</strong>, sisanya adalah <em>kabel</em> sehingga <strong>nir-</strong> benar-benar awalan bermakna &#x27;tanpa&#x27;; sedangkan pada <strong>nirwana</strong>, kata tersebut utuh dan tidak bisa dipecah.</p></div></div><div class="v3-kunci-card"><div class="v3-kunci-head"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><span>Kunci Pembeda &amp; Jebakan:</span></div><div class="v3-md"><p>Lepas imbuhan serapannya, pastikan kata dasarnya mandiri, lalu cocokkan makna dasarnya (proses, paham, pelaku, waktu, atau tanpa).</p></div></div></div></div><div class="v3-var-footer"><button type="button" class="v3-nav-btn" id="v3-prev-var"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Sebelumnya</span></button><span class="v3-var-counter" id="v3-var-counter">1 / 5</span><button type="button" class="v3-nav-btn primary" id="v3-next-var"><span>Berikutnya</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div></div><div class="v3-indigo-card"><div class="v3-indigo-head"><svg class="v3-indigo-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg><h3>Ringkasan Kontras Cepat</h3></div><div class="v3-md"><ul><li><strong><code>ke-...-an</code> (terkena) vs <code>ke-...-an</code> (terlalu):</strong> <code>kecopetan</code> (mengalami kejadian buruk) berbeda dengan <code>kepanjangan</code> (melebihi batas wajar).</li><li><strong><code>meN-...-kan</code> (benda) vs <code>meN-...-i</code> (sasaran):</strong> <code>menyuguhkan teh kepada tamu</code> (objek benda) berbeda dengan <code>menyuguhi tamu secangkir teh</code> (objek penerima).</li><li><strong><code>-isasi</code> (proses) vs <code>-isme</code> (paham):</strong> <code>komputerisasi</code> (proses penerapan komputer) berbeda dengan <code>optimisme</code> (sikap atau paham berpengharapan baik).</li></ul></div></div></section>
+<div class="v3-divider"><div class="v3-divider-line solid"></div><span class="v3-divider-pill zone">Zona 3 &bull; Uji Pemahaman</span></div>
+<section class="v3-zone" aria-labelledby="zona3-title"><div class="v3-z3-head"><span class="v3-eyebrow-muted" style="text-transform:uppercase;letter-spacing:.05em;font-weight:700;">Zona 3 &bull; Active Recall</span><h2 id="zona3-title">Uji Pemahaman (3 Soal Sulit &mdash; 5 Opsi UTBK)</h2></div><div class="v3-card v3-card-stack v3-soal-card" data-soal-no="1" data-kunci="C"><div class="v3-soal-head"><div class="v3-badge-row"><span class="v3-tag slate">Soal 1</span><span class="v3-tag blue">PG 5 Opsi</span></div><span class="v3-status-pill"></span></div><div class="v3-md"><p>Perhatikan kalimat berikut:</p><blockquote><em>Akibat gudang logistik <strong>kebocoran</strong> saat badai, Nadia segera memindahkan seluruh arsip penting ke ruang lantai dua.</em></blockquote><p>Kata berimbuhan <code>ke-...-an</code> yang memiliki makna dan perubahan jenis kata yang sama dengan kata <strong>kebocoran</strong> pada kalimat tersebut adalah ....</p></div><div class="v3-soal-opts"><button type="button" class="v3-quiz-opt" data-quiz-key="A"><span class="v3-quiz-badge">A</span><span class="v3-quiz-text v3-inline">ruangan itu terasa pengap karena <strong>kesesakan</strong> jumlah peserta seminar</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="B"><span class="v3-quiz-badge">B</span><span class="v3-quiz-text v3-inline">rombongan peneliti mengunjungi <strong>kementerian</strong> bidang kelautan pagi ini</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="C"><span class="v3-quiz-badge">C</span><span class="v3-quiz-text v3-inline">beberapa pendaki sempat <strong>keracunan</strong> gas belerang di dekat kawah aktif</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="D"><span class="v3-quiz-badge">D</span><span class="v3-quiz-text v3-inline">pihak panitia menjaga <strong>ketertiban</strong> antrean sejak gerbang utama dibuka</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="E"><span class="v3-quiz-badge">E</span><span class="v3-quiz-text v3-inline">tali jemuran di teras belakang tampak <strong>kekenduran</strong> setelah hujan reda</span></button></div><div><button type="button" class="v3-acc-btn" aria-expanded="false"><span class="v3-acc-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Pembahasan &amp; Analisis Pengecoh</span></span><svg class="v3-acc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="v3-acc-body"><div class="v3-kunci-line">Kunci Jawaban: <span>C</span></div><div class="v3-md"><p>Pada kalimat soal, kata <strong>kebocoran</strong> bermakna mengalami atau terkena hal yang tidak diinginkan (gudang mengalami bocor) dan berfungsi sebagai kata kerja keadaan di predikat. Kata <strong>keracunan</strong> pada Opsi C memiliki pola makna dan fungsi yang persis sama, yakni mengalami hal yang tidak diinginkan (terkena racun gas belerang).</p><ul><li><strong>Opsi A</strong> salah karena <strong>kesesakan</strong> di sini bermakna terlalu sesak (melebihi batas).</li><li><strong>Opsi B</strong> salah karena <strong>kementerian</strong> bermakna tempat atau lembaga (kata benda).</li><li><strong>Opsi D</strong> salah karena <strong>ketertiban</strong> bermakna hal atau keadaan tertib (kata benda), bukan mengalami kejadian buruk.</li><li><strong>Opsi E</strong> salah karena <strong>kekenduran</strong> bermakna terlalu kendur (kata sifat tingkat berlebih).</li></ul></div></div></div></div><div class="v3-card v3-card-stack v3-soal-card" data-soal-no="2" data-kunci="A"><div class="v3-soal-head"><div class="v3-badge-row"><span class="v3-tag slate">Soal 2</span><span class="v3-tag blue">PG 5 Opsi</span></div><span class="v3-status-pill"></span></div><div class="v3-md"><p>Manakah kalimat yang seluruh bentukan kata berimbuhannya tepat dari segi pasangan objek, makna, dan peluluhan huruf awalnya?</p></div><div class="v3-soal-opts"><button type="button" class="v3-quiz-opt" data-quiz-key="A"><span class="v3-quiz-badge">A</span><span class="v3-quiz-text v3-inline">Bram <strong>memercayai</strong> teknisi senior itu untuk <strong>memeriksa</strong> panel listrik sebelum <strong>pengujian</strong> akhir dimulai.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="B"><span class="v3-quiz-badge">B</span><span class="v3-quiz-text v3-inline">Pengurus koperasi <strong>mempercayai</strong> bendahara baru untuk <strong>menyerahkan</strong> berkas audit kepada ketua.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="C"><span class="v3-quiz-badge">C</span><span class="v3-quiz-text v3-inline">Kepala gudang <strong>menyerahi</strong> surat jalan kepada kurir ekspedisi sebelum <strong>pendistribusian</strong> barang berjalan.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="D"><span class="v3-quiz-badge">D</span><span class="v3-quiz-text v3-inline">Panitia lomba <strong>mensosialisasikan</strong> aturan baru sambil <strong>membagikan</strong> peserta kartu nomor urut.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="E"><span class="v3-quiz-badge">E</span><span class="v3-quiz-text v3-inline">Tim redaksi <strong>mengkritisi</strong> naskah laporan itu sebelum masuk tahap <strong>perterjemahan</strong> ke bahasa asing.</span></button></div><div><button type="button" class="v3-acc-btn" aria-expanded="false"><span class="v3-acc-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Pembahasan &amp; Analisis Pengecoh</span></span><svg class="v3-acc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="v3-acc-body"><div class="v3-kunci-line">Kunci Jawaban: <span>A</span></div><div class="v3-md"><p>Seluruh kata berimbuhan pada Opsi A tepat: <strong>memercayai</strong> (huruf <code>p</code> + vokal <code>e</code> luluh, diikuti akhiran <code>-i</code> karena objeknya orang), <strong>memeriksa</strong> (huruf <code>p</code> + vokal <code>e</code> luluh), dan <strong>pengujian</strong> (pasangan proses dari kata kerja <em>menguji</em>).</p><ul><li><strong>Opsi B</strong> salah karena <strong>mempercayai</strong> tidak meluluhkan huruf <code>p</code> pada kata dasar <em>percaya</em> (seharusnya <strong>memercayai</strong>).</li><li><strong>Opsi C</strong> salah karena <strong>menyerahi</strong> diikuti objek benda (<em>surat jalan</em>); untuk objek benda yang diberikan seharusnya <strong>menyerahkan</strong>.</li><li><strong>Opsi D</strong> salah karena <strong>mensosialisasikan</strong> gagal meluluhkan huruf <code>s</code> (seharusnya <strong>menyosialisasikan</strong>) dan <strong>membagikan peserta</strong> salah pasangan objek (seharusnya <strong>membagi peserta</strong> atau <strong>membagikan kartu kepada peserta</strong>).</li><li><strong>Opsi E</strong> salah karena <strong>perterjemahan</strong> tidak sesuai pasangan kata kerjanya (<em>menerjemahkan</em>), seharusnya <strong>penerjemahan</strong>.</li></ul></div></div></div></div><div class="v3-card v3-card-stack v3-soal-card" data-soal-no="3" data-kunci="E"><div class="v3-soal-head"><div class="v3-badge-row"><span class="v3-tag slate">Soal 3</span><span class="v3-tag blue">PG 5 Opsi</span></div><span class="v3-status-pill"></span></div><div class="v3-md"><p>Perhatikan kalimat berikut:</p><blockquote><em>Tania menulis dalam makalahnya bahwa program <strong>elektrifikasi</strong> desa terpencil dapat mempercepat pertumbuhan usaha warga.</em></blockquote><p>Imbuhan pada kata <strong>elektrifikasi</strong> dalam kalimat tersebut memiliki kesamaan makna dengan imbuhan pada kata bercetak tebal dalam kalimat ....</p></div><div class="v3-soal-opts"><button type="button" class="v3-quiz-opt" data-quiz-key="A"><span class="v3-quiz-badge">A</span><span class="v3-quiz-text v3-inline">gerakan <strong>patriotisme</strong> pemuda daerah itu menginspirasi banyak komunitas lokal</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="B"><span class="v3-quiz-badge">B</span><span class="v3-quiz-text v3-inline">beberapa <strong>budayawan</strong> senior menghadiri diskusi pelestarian naskah kuno</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="C"><span class="v3-quiz-badge">C</span><span class="v3-quiz-text v3-inline">peserta dengan status <strong>nonaktif</strong> tidak dapat mengakses portal pendaftaran daring</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="D"><span class="v3-quiz-badge">D</span><span class="v3-quiz-text v3-inline">wilayah <strong>perkebunan</strong> teh di lereng gunung itu menjadi tujuan wisata baru</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="E"><span class="v3-quiz-badge">E</span><span class="v3-quiz-text v3-inline">tahap <strong>pemurnian</strong> air baku membutuhkan penyaring karbon berlapis tiga</span></button></div><div><button type="button" class="v3-acc-btn" aria-expanded="false"><span class="v3-acc-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Pembahasan &amp; Analisis Pengecoh</span></span><svg class="v3-acc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="v3-acc-body"><div class="v3-kunci-line">Kunci Jawaban: <span>E</span></div><div class="v3-md"><p>Akhiran serapan <strong>-ifikasi</strong> (serumpun dengan <strong>-isasi</strong>) pada kata <strong>elektrifikasi</strong> bermakna proses menjadikan atau melengkapi dengan listrik. Makna proses ini setara dengan apitan <strong>peN-...-an</strong> pada kata <strong>pemurnian</strong> (proses membuat air menjadi murni) di Opsi E.</p><ul><li><strong>Opsi A</strong> salah karena akhiran <strong>-isme</strong> pada <strong>patriotisme</strong> bermakna paham atau sikap, bukan proses.</li><li><strong>Opsi B</strong> salah karena akhiran <strong>-wan</strong> pada <strong>budayawan</strong> bermakna orang yang ahli di suatu bidang.</li><li><strong>Opsi C</strong> salah karena awalan <strong>non-</strong> pada <strong>nonaktif</strong> bermakna tidak atau bukan.</li><li><strong>Opsi D</strong> salah karena apitan <strong>per-...-an</strong> pada <strong>perkebunan</strong> bermakna kawasan atau tempat, bukan proses.</li></ul></div></div></div></div></section>
+      <footer class="v3-page-footer">
+        <a href="index.html" class="v3-back-footer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Kembali ke Daftar Preview</span></a>
+        <span class="v3-meta-foot">content/ppu/ppu-02-01.json &middot; 2026-12-30 10:25 WIB</span>
+      </footer>
+    </article>
   </main>
   
 <script>
   (function () {
-    const scales = [0.88, 0.94, 1, 1.1, 1.2, 1.3];
-    let idx = 2;
+    // 1. Theme toggle (default dark, persisted in localStorage)
     const root = document.documentElement;
-    function applyScale() {
-      root.style.setProperty('--font-scale', String(scales[idx]));
+    try {
+      const savedTheme = localStorage.getItem('skolace_preview_theme');
+      if (savedTheme === 'light') root.classList.remove('dark');
+      else root.classList.add('dark');
+    } catch (_) {
+      root.classList.add('dark');
     }
-    const btnDec = document.getElementById('font-dec');
-    const btnReset = document.getElementById('font-reset');
-    const btnInc = document.getElementById('font-inc');
-    if (btnDec) btnDec.addEventListener('click', () => { if (idx > 0) { idx--; applyScale(); } });
-    if (btnReset) btnReset.addEventListener('click', () => { idx = 2; applyScale(); });
-    if (btnInc) btnInc.addEventListener('click', () => { if (idx < scales.length - 1) { idx++; applyScale(); } });
+    const themeBtn = document.getElementById('v3-theme-btn');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const isDark = root.classList.toggle('dark');
+        try { localStorage.setItem('skolace_preview_theme', isDark ? 'dark' : 'light'); } catch (_) {}
+      });
+    }
 
-    function updateScrollHints() {
-      document.querySelectorAll('.table-wrap').forEach((wrap) => {
-        const hint = wrap.previousElementSibling;
-        if (hint && hint.classList.contains('scroll-hint')) {
-          hint.classList.toggle('show', wrap.scrollWidth > wrap.clientWidth + 4);
+    // 2. Font scale controls (A- | 100% | A+), step 0.1, range 0.85..1.3
+    let fontScale = 1.0;
+    const btnDec = document.getElementById('v3-font-dec');
+    const btnReset = document.getElementById('v3-font-reset');
+    const btnInc = document.getElementById('v3-font-inc');
+    function applyFontScale(next) {
+      fontScale = Math.min(1.3, Math.max(0.85, Number(next.toFixed(2))));
+      root.style.setProperty('--font-scale', String(fontScale));
+      if (btnReset) btnReset.textContent = Math.round(fontScale * 100) + '%';
+      if (btnDec) btnDec.disabled = fontScale <= 0.85;
+      if (btnInc) btnInc.disabled = fontScale >= 1.3;
+    }
+    applyFontScale(1.0);
+    if (btnDec) btnDec.addEventListener('click', () => applyFontScale(fontScale - 0.1));
+    if (btnReset) btnReset.addEventListener('click', () => applyFontScale(1.0));
+    if (btnInc) btnInc.addEventListener('click', () => applyFontScale(fontScale + 0.1));
+
+    // 3. Progress tracking (matches AcaPeak daae53d formula)
+    const stateEl = document.getElementById('v3-state');
+    const totalTabs = Math.max(1, Number((stateEl && stateEl.dataset.totalTabs) || 1));
+    const totalSoal = Math.max(1, Number((stateEl && stateEl.dataset.totalSoal) || 1));
+    const hasTabs = Number((stateEl && stateEl.dataset.totalTabs) || 0) > 0;
+    const progressPct = document.getElementById('v3-progress-pct');
+    const progressFill = document.getElementById('v3-progress-fill');
+    const readCountEl = document.getElementById('v3-read-count');
+
+    let hookAnswered = false;
+    const readTabs = new Set();
+    const answeredSoal = new Set();
+
+    function updateProgress() {
+      let score = 10;
+      if (hookAnswered) score += 15;
+      score += Math.round((readTabs.size / totalTabs) * 55);
+      score += Math.round(Math.min(1, answeredSoal.size / totalSoal) * 20);
+      const finalScore = Math.min(100, Math.max(10, score));
+      if (progressPct) progressPct.textContent = finalScore + '%';
+      if (progressFill) progressFill.style.width = finalScore + '%';
+      if (readCountEl && hasTabs) readCountEl.textContent = readTabs.size + '/' + totalTabs + ' Selesai';
+    }
+    updateProgress();
+
+    // 4. Pemantik Logika (exam_hook) interactive options
+    const hookBtns = document.querySelectorAll('[data-hook-opt]');
+    const hookFb = document.getElementById('v3-hook-feedback');
+    const hookFbTitle = document.getElementById('v3-hook-feedback-title');
+    const hookCorrectIdx = Number((hookFb && hookFb.dataset.correctIdx) ?? -1);
+    hookBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const picked = Number(btn.dataset.hookOpt);
+        const isOk = picked === hookCorrectIdx;
+        hookAnswered = true;
+        hookBtns.forEach((b) => {
+          b.classList.remove('is-correct', 'is-warn');
+          if (Number(b.dataset.hookOpt) === picked) {
+            b.classList.add(isOk ? 'is-correct' : 'is-warn');
+          }
+        });
+        if (hookFb) {
+          hookFb.classList.add('open');
+          hookFb.classList.toggle('is-ok', isOk);
+          hookFb.classList.toggle('is-warn', !isOk);
+        }
+        if (hookFbTitle) {
+          hookFbTitle.innerHTML = isOk
+            ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Tepat Sekali!</span>'
+            : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Penjelasan Kilat:</span>';
+        }
+        updateProgress();
+      });
+    });
+
+    // 5. Zona 2 Variasi tabs + Prev/Next footer
+    const tabBtns = Array.from(document.querySelectorAll('.v3-tab-btn[data-var-idx]'));
+    const panels = Array.from(document.querySelectorAll('.v3-var-panel[data-var-idx]'));
+    const varCard = document.getElementById('v3-var-card');
+    const prevBtn = document.getElementById('v3-prev-var');
+    const nextBtn = document.getElementById('v3-next-var');
+    const counterEl = document.getElementById('v3-var-counter');
+    let activeIdx = 0;
+
+    function selectVariasi(idx) {
+      if (!panels.length) return;
+      activeIdx = Math.max(0, Math.min(panels.length - 1, idx));
+      tabBtns.forEach((b) => {
+        const isAct = Number(b.dataset.varIdx) === activeIdx;
+        b.classList.toggle('active', isAct);
+        b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        if (isAct && varCard) {
+          varCard.classList.toggle('is-tricky', b.classList.contains('is-tricky'));
         }
       });
-    }
-    window.addEventListener('resize', updateScrollHints);
-    setTimeout(updateScrollHints, 120);
-
-    // Tab variasi 1 deret
-    const pills = document.querySelectorAll('.var-pill[data-target]');
-    const panels = document.querySelectorAll('.var-panel');
-    pills.forEach((pill) => {
-      pill.addEventListener('click', () => {
-        const target = pill.getAttribute('data-target');
-        pills.forEach((p) => p.classList.toggle('active', p === pill));
-        panels.forEach((pn) => pn.classList.toggle('active', pn.id === target));
-        setTimeout(updateScrollHints, 50);
+      panels.forEach((p) => {
+        p.classList.toggle('active', Number(p.dataset.varIdx) === activeIdx);
       });
-    });
-
-    function highlightTcGroup(groupId, pickedIdx) {
-      const box = document.getElementById(groupId);
-      if (!box) return;
-      const ans = parseInt(box.getAttribute('data-ans'), 10);
-      box.querySelectorAll('.tc-opt').forEach((opt) => {
-        const oi = parseInt(opt.getAttribute('data-oi'), 10);
-        opt.classList.remove('benar', 'salah');
-        if (oi === ans) opt.classList.add('benar');
-        else if (pickedIdx !== null && oi === pickedIdx) opt.classList.add('salah');
-      });
+      if (prevBtn) prevBtn.disabled = activeIdx === 0;
+      if (nextBtn) nextBtn.disabled = activeIdx === panels.length - 1;
+      if (counterEl) counterEl.textContent = (activeIdx + 1) + ' / ' + panels.length;
     }
 
-    function setRevealState(btn, open, pickedIdx = null) {
-      const revId = btn.getAttribute('data-reveal');
-      const box = document.getElementById(revId);
-      if (!box) return;
-      box.classList.toggle('open', open);
-      const labelClosed = btn.getAttribute('data-label-closed') || 'Lihat Jawaban & Bedah Pola';
-      const labelOpen = btn.getAttribute('data-label-open') || 'Sembunyikan Pembahasan';
-      btn.textContent = open ? labelOpen : labelClosed;
-      const tcId = btn.getAttribute('data-tc');
-      if (tcId && open) highlightTcGroup(tcId, pickedIdx);
-      const card = btn.closest('.card, .soal-item');
-      if (card) {
-        card.querySelectorAll('.bs-ans').forEach((el) => el.classList.toggle('open', open));
+    tabBtns.forEach((b) => b.addEventListener('click', () => selectVariasi(Number(b.dataset.varIdx))));
+    if (prevBtn) prevBtn.addEventListener('click', () => selectVariasi(activeIdx - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => selectVariasi(activeIdx + 1));
+    selectVariasi(0);
+
+    function markTabRead(varIdx) {
+      readTabs.add(varIdx);
+      const tab = document.querySelector('.v3-tab-btn[data-var-idx="' + varIdx + '"]');
+      if (tab) tab.classList.add('is-read');
+      updateProgress();
+    }
+
+    // 6. Tebak Cepat inside each Variasi panel
+    panels.forEach((panel) => {
+      const varIdx = Number(panel.dataset.varIdx);
+      const opts = panel.querySelectorAll('[data-tc-opt]');
+      const status = panel.querySelector('.v3-status-pill');
+      const explain = panel.querySelector('.v3-var-explain');
+      const directBtn = panel.querySelector('[data-reveal-var]');
+      const correctIdx = Number(panel.dataset.correctIdx ?? -1);
+
+      opts.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const picked = Number(btn.dataset.tcOpt);
+          const isOk = picked === correctIdx;
+          opts.forEach((b) => {
+            const bi = Number(b.dataset.tcOpt);
+            b.classList.remove('is-correct', 'is-correct-soft', 'is-wrong');
+            if (bi === picked) b.classList.add(isOk ? 'is-correct' : 'is-wrong');
+            else if (bi === correctIdx) b.classList.add('is-correct-soft');
+          });
+          if (status) {
+            status.classList.add('show');
+            status.classList.toggle('ok', isOk);
+            status.classList.toggle('bad', !isOk);
+            status.innerHTML = isOk ? '&#10003; Benar!' : '&#10005; Kurang Tepat';
+          }
+          if (explain) explain.classList.add('open');
+          if (directBtn) directBtn.classList.add('hidden');
+          markTabRead(varIdx);
+        });
+      });
+
+      if (directBtn) {
+        directBtn.addEventListener('click', () => {
+          opts.forEach((b) => {
+            if (Number(b.dataset.tcOpt) === correctIdx && !b.classList.contains('is-correct')) {
+              b.classList.add('is-correct-soft');
+            }
+          });
+          if (explain) explain.classList.add('open');
+          directBtn.classList.add('hidden');
+          markTabRead(varIdx);
+        });
       }
-      if (open) setTimeout(updateScrollHints, 50);
-    }
-
-    document.querySelectorAll('.tc-opt[data-group]').forEach((opt) => {
-      opt.addEventListener('click', () => {
-        const gid = opt.getAttribute('data-group');
-        const oi = parseInt(opt.getAttribute('data-oi'), 10);
-        const btn = document.querySelector('.btn-toggle[data-tc="' + gid + '"]');
-        if (btn) setRevealState(btn, true, oi);
-        else highlightTcGroup(gid, oi);
-      });
     });
 
-    document.querySelectorAll('.btn-toggle[data-reveal]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const box = document.getElementById(btn.getAttribute('data-reveal'));
-        if (!box) return;
-        setRevealState(btn, !box.classList.contains('open'));
-      });
-    });
+    // 7. Zona 3 Uji Pemahaman interactive 5-option buttons + accordion
+    document.querySelectorAll('.v3-soal-card[data-soal-no]').forEach((card) => {
+      const soalNo = card.dataset.soalNo;
+      const key = String(card.dataset.kunci || '').trim().toUpperCase();
+      const opts = card.querySelectorAll('[data-quiz-key]');
+      const status = card.querySelector('.v3-status-pill');
+      const accBtn = card.querySelector('.v3-acc-btn');
+      const accBody = card.querySelector('.v3-acc-body');
 
-    let activeFocus = 'ALL';
-    let activeSubtes = 'ALL';
-    function applyIndexFilters() {
-      document.querySelectorAll('.index-link[data-subtes]').forEach((link) => {
-        const sub = link.getAttribute('data-subtes') || '';
-        const role = link.getAttribute('data-role') || '';
-        const ready = link.getAttribute('data-ready') === '1';
-        const matchSub = (activeSubtes === 'ALL' || sub === activeSubtes);
-        let matchFocus = true;
-        if (activeFocus === 'READY') matchFocus = ready;
-        else if (activeFocus === 'TODO') matchFocus = !ready;
-        else if (activeFocus === 'KLASTER') matchFocus = (role === 'patokan_klaster');
-        else if (activeFocus === 'UNIK') matchFocus = (role === 'unik_manual');
-        link.style.display = (matchSub && matchFocus) ? 'block' : 'none';
-      });
-    }
+      function setAccordion(open) {
+        if (accBtn) accBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (accBody) accBody.classList.toggle('open', open);
+      }
 
-    document.querySelectorAll('.filter-chip[data-focus]').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        activeFocus = chip.getAttribute('data-focus') || 'ALL';
-        document.querySelectorAll('.filter-chip[data-focus]').forEach((c) => c.classList.toggle('active', c === chip));
-        applyIndexFilters();
+      opts.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const picked = String(btn.dataset.quizKey || '').trim().toUpperCase();
+          const isOk = picked === key;
+          opts.forEach((b) => {
+            const bk = String(b.dataset.quizKey || '').trim().toUpperCase();
+            b.classList.remove('is-correct', 'is-correct-soft', 'is-wrong');
+            if (bk === picked) b.classList.add(isOk ? 'is-correct' : 'is-wrong');
+            else if (bk === key) b.classList.add('is-correct-soft');
+          });
+          if (status) {
+            status.classList.add('show');
+            status.classList.toggle('ok', isOk);
+            status.classList.toggle('bad', !isOk);
+            status.innerHTML = isOk ? '&#10003; Tepat' : '&#128161; Analisis';
+          }
+          setAccordion(true);
+          answeredSoal.add(soalNo);
+          updateProgress();
+        });
       });
-    });
 
-    document.querySelectorAll('.filter-chip[data-subtes]').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        activeSubtes = chip.getAttribute('data-subtes') || 'ALL';
-        document.querySelectorAll('.filter-chip[data-subtes]').forEach((c) => c.classList.toggle('active', c === chip));
-        applyIndexFilters();
-      });
+      if (accBtn) {
+        accBtn.addEventListener('click', () => {
+          const isOpen = accBtn.getAttribute('aria-expanded') === 'true';
+          setAccordion(!isOpen);
+        });
+      }
     });
   })();
 </script>

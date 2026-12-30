@@ -4996,6 +4996,195 @@ PREVIEW_V3_DAAE53D_CSS = """
   @media (min-width: 768px) {
     .v3-header-title { display: inline; }
   }
+
+  /* Optional v3 blocks for cross-subtest modules (TABEL_LACI, wacana, diff cards) */
+  .v3-article .mod-section { margin: 0; }
+  .v3-article .mod-kicker {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--nav-lbl-sky);
+    margin-bottom: 8px;
+  }
+  .v3-article .drawer-card,
+  .v3-article .passage-drawer {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-2xs);
+  }
+  .v3-article .drawer-card > summary,
+  .v3-article .passage-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 16px;
+    font-size: calc(14px * var(--font-scale));
+    font-weight: 700;
+    color: var(--text-strong);
+    background: var(--surface-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .v3-article .drawer-card > summary::-webkit-details-marker,
+  .v3-article .passage-drawer > summary::-webkit-details-marker,
+  .v3-article .drawer-group > summary::-webkit-details-marker { display: none; }
+  .v3-article .drawer-card > summary::after,
+  .v3-article .passage-drawer > summary::after,
+  .v3-article .drawer-group > summary::after {
+    content: "▾";
+    color: var(--text-muted);
+    font-size: 12px;
+    flex-shrink: 0;
+    transition: transform 0.18s ease;
+  }
+  .v3-article .drawer-card[open] > summary::after,
+  .v3-article .passage-drawer[open] > summary::after,
+  .v3-article .drawer-group[open] > summary::after { transform: rotate(180deg); }
+  .v3-article .drawer-body {
+    padding: 14px 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .v3-article .drawer-meta,
+  .v3-article .drawer-legend {
+    font-size: calc(12px * var(--font-scale));
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .v3-article .drawer-group {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--surface-subtle);
+  }
+  .v3-article .drawer-group > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 11px 14px;
+    font-size: calc(13.5px * var(--font-scale));
+    font-weight: 600;
+    color: var(--text-strong);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .v3-article .drawer-group-body {
+    padding: 12px 14px;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .v3-article .drawer-group-desc {
+    font-size: calc(12.5px * var(--font-scale));
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+  .v3-article .drawer-item {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .v3-article .drawer-item-title {
+    font-size: calc(13.5px * var(--font-scale));
+    font-weight: 700;
+    color: var(--blue-title);
+  }
+  .v3-article .drawer-field {
+    font-size: calc(13px * var(--font-scale));
+    color: var(--text-body);
+    line-height: 1.58;
+  }
+  .v3-article .drawer-field-ex {
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--sym-bg);
+    border: 1px solid var(--sym-border);
+    color: var(--text-strong);
+  }
+  .v3-article .drawer-field-trap {
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--wrong-bg);
+    border: 1px solid var(--wrong-border);
+    color: var(--wrong-fg);
+  }
+  .v3-article .drawer-field-label {
+    font-weight: 700;
+    margin-right: 4px;
+    font-size: calc(11.5px * var(--font-scale));
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .v3-article .passage-box {
+    padding: 14px 16px;
+    border-top: 1px solid var(--border);
+    max-height: 320px;
+    overflow-y: auto;
+    font-size: calc(14px * var(--font-scale));
+    line-height: 1.72;
+    color: var(--text-body);
+  }
+  .v3-article .passage-hint {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  .v3-article .diff-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .v3-article .diff-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    background: var(--surface-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: calc(13.5px * var(--font-scale));
+    line-height: 1.58;
+  }
+  .v3-article .diff-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+  }
+  .v3-article .diff-bad {
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--err-bg);
+    border: 1px solid var(--err-border);
+    color: var(--err-fg);
+  }
+  .v3-article .diff-good {
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--ok-bg-soft);
+    border: 1px solid var(--ok-border-soft);
+    color: var(--ok-fg);
+  }
+  .v3-article .diff-note {
+    font-size: calc(12.5px * var(--font-scale));
+    color: var(--text-body);
+  }
 """
 
 PREVIEW_V3_DAAE53D_JS = """
@@ -5486,6 +5675,18 @@ def render_preview_v3_page(data: dict, meta: dict | None = None) -> tuple[str, s
         if vis_html:
             z1_parts.append(f'<div class="v3-card">{vis_html}</div>')
 
+    # Laci Referensi Lengkap (TABEL_LACI)
+    dml = z1.get("detail_materi_lengkap")
+    if isinstance(dml, dict) and dml.get("kelompok"):
+        dml_html = render_detail_materi_laci(dml, force_closed=True)
+        if dml_html:
+            z1_parts.append(dml_html)
+
+    # Wacana Utama Bersama (opsional)
+    stim_utama = str(z1.get("stimulus_utama_bersama") or "").strip()
+    if stim_utama:
+        z1_parts.append(render_passage_drawer(stim_utama))
+
     # Radar Jebakan UTBK
     jebakan = z1.get("radar_jebakan_utbk") or []
     if isinstance(jebakan, list) and jebakan:
@@ -5593,6 +5794,7 @@ def render_preview_v3_page(data: dict, meta: dict | None = None) -> tuple[str, s
                     f'{eye_svg}<span>Lihat pembahasan</span></button>'
                 )
 
+            diff_html = render_diff_cards(v.get("kontras_salah_benar"))
             bedah_html = (
                 '<div class="v3-bedah-block"><h4 class="v3-bedah-h4">Bedah Pola &amp; Pembahasan</h4>'
                 f'<div class="v3-md">{render_block_md(bedah)}</div></div>'
@@ -5615,7 +5817,7 @@ def render_preview_v3_page(data: dict, meta: dict | None = None) -> tuple[str, s
                 + (f'<blockquote class="v3-quote v3-md">{render_block_md(stim)}</blockquote>' if stim else "")
                 + (f'<div class="v3-svg-wrap">{vis_v}</div>' if vis_v else "")
                 + tc_block
-                + f'<div class="v3-var-explain">{bedah_html}{kunci_html}</div>'
+                + f'<div class="v3-var-explain">{diff_html}{bedah_html}{kunci_html}</div>'
                 '</div>'
             )
 
@@ -5791,7 +5993,7 @@ def build_file(path: Path, tracker_index: dict[str, dict]) -> tuple[str, Path, s
             meta = tracker_index.get(kode_key)
             sub_raw = str(data.get("kode_subbab") or path.stem).split("-")[0].upper()
             subtes = sub_raw if sub_raw else "LAIN"
-            if (subtes == "PU" or kode_key == "ppu-03-01") and not _is_empty_module_data(data):
+            if not _is_empty_module_data(data):
                 title, body_html, total_tabs, total_soal = render_preview_v3_page(data, meta)
                 out_path.write_text(
                     wrap_preview_v3_html(title, body_html, source_rel, kode_key, total_tabs, total_soal),
