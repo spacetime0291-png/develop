@@ -5185,6 +5185,148 @@ PREVIEW_V3_DAAE53D_CSS = """
     font-size: calc(12.5px * var(--font-scale));
     color: var(--text-body);
   }
+
+  /* List Lengkap Materi: kotak dropdown terpisah dengan kontras tegas + isi tabel */
+  .v3-ref-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .v3-ref-box {
+    --ref-accent: #0284C7;
+    --ref-badge-bg: rgba(14, 165, 233, 0.14);
+    --ref-badge-fg: #0369A1;
+    background: var(--surface);
+    border: 1.5px solid var(--border-strong);
+    border-left: 5px solid var(--ref-accent);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  html.dark .v3-ref-box {
+    --ref-badge-bg: rgba(56, 189, 248, 0.16);
+    --ref-badge-fg: #7DD3FC;
+    background: #111C31;
+    border-color: #334155;
+    border-left-color: var(--ref-accent);
+    box-shadow: 0 4px 12px rgba(2, 6, 23, 0.45);
+  }
+  .v3-ref-box[open] {
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+  }
+  html.dark .v3-ref-box[open] {
+    box-shadow: 0 6px 20px rgba(2, 6, 23, 0.6);
+  }
+  .v3-ref-c1 { --ref-accent: #0EA5E9; --ref-badge-bg: rgba(14, 165, 233, 0.15); --ref-badge-fg: #0369A1; }
+  .v3-ref-c2 { --ref-accent: #10B981; --ref-badge-bg: rgba(16, 185, 129, 0.15); --ref-badge-fg: #047857; }
+  .v3-ref-c3 { --ref-accent: #F59E0B; --ref-badge-bg: rgba(245, 158, 11, 0.16); --ref-badge-fg: #B45309; }
+  .v3-ref-c4 { --ref-accent: #8B5CF6; --ref-badge-bg: rgba(139, 92, 246, 0.15); --ref-badge-fg: #6D28D9; }
+  .v3-ref-c5 { --ref-accent: #F43F5E; --ref-badge-bg: rgba(244, 63, 94, 0.15); --ref-badge-fg: #BE123C; }
+  .v3-ref-c6 { --ref-accent: #14B8A6; --ref-badge-bg: rgba(20, 184, 166, 0.15); --ref-badge-fg: #0F766E; }
+  html.dark .v3-ref-c1 { --ref-badge-fg: #7DD3FC; }
+  html.dark .v3-ref-c2 { --ref-badge-fg: #6EE7B7; }
+  html.dark .v3-ref-c3 { --ref-badge-fg: #FCD34D; }
+  html.dark .v3-ref-c4 { --ref-badge-fg: #C4B5FD; }
+  html.dark .v3-ref-c5 { --ref-badge-fg: #FDA4AF; }
+  html.dark .v3-ref-c6 { --ref-badge-fg: #5EEAD4; }
+  .v3-ref-box > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 16px;
+    background: var(--surface-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    transition: background-color 0.15s ease;
+  }
+  html.dark .v3-ref-box > summary {
+    background: #17243D;
+  }
+  .v3-ref-box > summary:hover {
+    background: var(--surface-alt);
+  }
+  html.dark .v3-ref-box > summary:hover {
+    background: #1E2E4C;
+  }
+  .v3-ref-box > summary::-webkit-details-marker { display: none; }
+  .v3-ref-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .v3-ref-badge {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 26px;
+    padding: 0 7px;
+    border-radius: 8px;
+    background: var(--ref-badge-bg);
+    color: var(--ref-badge-fg);
+    font-size: 12px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .v3-ref-title {
+    font-size: calc(14.5px * var(--font-scale));
+    font-weight: 700;
+    color: var(--text-strong);
+    line-height: 1.35;
+  }
+  .v3-ref-right {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .v3-ref-count {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--ref-badge-bg);
+    color: var(--ref-badge-fg);
+    white-space: nowrap;
+  }
+  .v3-ref-chev {
+    color: var(--text-muted);
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+  .v3-ref-box[open] > summary .v3-ref-chev {
+    transform: rotate(180deg);
+  }
+  .v3-ref-body {
+    padding: 12px 14px 14px;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+  html.dark .v3-ref-body {
+    background: #0F172A;
+    border-top-color: #293548;
+  }
+  .v3-ref-table th {
+    font-size: calc(12px * var(--font-scale));
+  }
+  .v3-ref-table td {
+    vertical-align: top;
+    font-size: calc(13.5px * var(--font-scale));
+    line-height: 1.55;
+  }
+  .v3-ref-poin {
+    font-weight: 700;
+    color: var(--blue-title);
+    margin-bottom: 2px;
+  }
+  .v3-ref-desc {
+    font-size: calc(12.5px * var(--font-scale));
+    color: var(--text-muted);
+  }
 """
 
 PREVIEW_V3_DAAE53D_JS = """
@@ -5589,6 +5731,74 @@ def _render_v3_table(tabel: dict) -> str:
     return f'<div class="v3-blue-card">{"".join(parts)}</div>'
 
 
+def _render_v3_materi_lengkap(dml: dict) -> str:
+    """Render detail_materi_lengkap sebagai daftar kotak dropdown kontras berisi tabel."""
+    kelompok = [k for k in (dml.get("kelompok") or []) if isinstance(k, dict)]
+    if not kelompok:
+        return ""
+    judul_blok = str(dml.get("judul_blok") or "List Lengkap Materi").strip()
+    raw_labels = dml.get("label_kolom") if isinstance(dml.get("label_kolom"), dict) else {}
+    c1 = str(raw_labels.get("kolom_1") or "Imbuhan & Makna")
+    c2 = str(raw_labels.get("kolom_2") or "Kata Uji & Contoh")
+    c3 = str(raw_labels.get("kolom_3") or "Catatan Pembeda")
+    chev_svg = (
+        '<svg class="v3-ref-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" '
+        'stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'
+        '<path d="m6 9 6 6 6-6"/></svg>'
+    )
+
+    boxes: list[str] = []
+    for idx, k in enumerate(kelompok, start=1):
+        nama = str(k.get("nama_kelompok") or f"Bagian {idx}").strip()
+        butir = [b for b in (k.get("butir") or []) if isinstance(b, dict)]
+        if not butir:
+            continue
+        color_cls = f"v3-ref-c{((idx - 1) % 6) + 1}"
+        rows: list[str] = []
+        for b in butir:
+            poin = str(b.get("judul_poin") or "").strip()
+            ket = str(b.get("penjelasan_singkat") or "").strip()
+            ex = str(b.get("contoh_penerapan") or "").strip()
+            trap = str(b.get("jebakan_atau_catatan") or "").strip()
+            col1_parts: list[str] = []
+            if poin:
+                col1_parts.append(f'<div class="v3-ref-poin v3-inline">{render_inline_md(poin)}</div>')
+            if ket:
+                col1_parts.append(f'<div class="v3-ref-desc v3-inline">{render_inline_md(ket)}</div>')
+            col1 = "".join(col1_parts)
+            col2 = f'<div class="v3-inline">{render_inline_md(ex)}</div>' if ex else "&mdash;"
+            col3 = f'<div class="v3-inline">{render_inline_md(trap)}</div>' if trap else "&mdash;"
+            rows.append(f"<tr><td>{col1}</td><td>{col2}</td><td>{col3}</td></tr>")
+
+        boxes.append(
+            f'<details class="v3-ref-box {color_cls}">'
+            '<summary>'
+            '<span class="v3-ref-head">'
+            f'<span class="v3-ref-badge">{idx:02d}</span>'
+            f'<span class="v3-ref-title v3-inline">{render_inline_md(nama)}</span>'
+            '</span>'
+            f'<span class="v3-ref-right"><span class="v3-ref-count">{len(rows)} poin</span>{chev_svg}</span>'
+            '</summary>'
+            '<div class="v3-ref-body">'
+            '<div class="v3-table-wrap"><table class="v3-table v3-ref-table">'
+            f'<thead><tr><th style="width:32%">{html.escape(c1)}</th>'
+            f'<th style="width:38%">{html.escape(c2)}</th>'
+            f'<th style="width:30%">{html.escape(c3)}</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody>'
+            '</table></div>'
+            '</div>'
+            '</details>'
+        )
+
+    if not boxes:
+        return ""
+    return (
+        '<div class="v3-divider"><div class="v3-divider-line"></div>'
+        f'<span class="v3-divider-pill">&#128218; {html.escape(judul_blok)}</span></div>'
+        f'<div class="v3-ref-stack">{"".join(boxes)}</div>'
+    )
+
+
 def render_preview_v3_page(data: dict, meta: dict | None = None) -> tuple[str, str, int, int]:
     """Render halaman preview interaktif sesuai desain AcaPeak commit daae53d (25 Des 2026)."""
     kode = str(data.get("kode_subbab") or (meta or {}).get("kode") or "")
@@ -5675,10 +5885,10 @@ def render_preview_v3_page(data: dict, meta: dict | None = None) -> tuple[str, s
         if vis_html:
             z1_parts.append(f'<div class="v3-card">{vis_html}</div>')
 
-    # Laci Referensi Lengkap (TABEL_LACI)
+    # List Lengkap Materi (TABEL_LACI -> kotak dropdown kontras bertabel)
     dml = z1.get("detail_materi_lengkap")
     if isinstance(dml, dict) and dml.get("kelompok"):
-        dml_html = render_detail_materi_laci(dml, force_closed=True)
+        dml_html = _render_v3_materi_lengkap(dml)
         if dml_html:
             z1_parts.append(dml_html)
 
