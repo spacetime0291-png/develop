@@ -5843,6 +5843,7 @@ def _render_v3_table(tabel: dict) -> str:
         contoh_salah = str(b.get("contoh_salah") or "").strip()
 
         if is_col2:
+            show_ex_in_col1 = bool(contoh) and (contoh != cara_baca)
             r1 = f'<div class="v3-col1-r1">{render_inline_md(nama_pola)}</div>' if nama_pola else ""
             r2 = (
                 '<div class="v3-col1-r2">'
@@ -5857,7 +5858,7 @@ def _render_v3_table(tabel: dict) -> str:
                 '<span class="v3-mini-lbl">Contoh</span>'
                 f'<div class="v3-pola-ex v3-inline">{render_inline_md(contoh)}</div>'
                 "</div>"
-                if contoh
+                if show_ex_in_col1
                 else ""
             )
             col1 = f'<div class="v3-col1-3row">{r1}{r2}{r3}</div>'
@@ -6058,39 +6059,58 @@ def _render_v3_materi_lengkap(dml: dict) -> str:
         if is_col2:
             if not pairs_2col:
                 continue
-            max_rows = 8
-            num_pairs = max(1, (len(pairs_2col) + max_rows - 1) // max_rows)
-            row_count = (len(pairs_2col) + num_pairs - 1) // num_pairs
-            head_cells: list[str] = []
-            for p_idx in range(num_pairs):
-                start_cls = " v3-pair-start" if p_idx > 0 else ""
-                end_cls = " v3-pair-end" if p_idx < num_pairs - 1 else ""
-                head_cells.append(f'<th class="v3-baku-th-ok{start_cls}">{html.escape(c1)}</th>')
-                head_cells.append(f'<th class="v3-baku-th-err{end_cls}">{html.escape(c2)}</th>')
-            grid_rows: list[str] = []
-            for r_idx in range(row_count):
-                row_cells: list[str] = []
+            is_baku_grid = (
+                "baku" in c1.strip().lower()
+                or max((len(a) + len(b) for a, b in pairs_2col), default=0) <= 42
+            )
+            if is_baku_grid:
+                max_rows = 8
+                num_pairs = max(1, (len(pairs_2col) + max_rows - 1) // max_rows)
+                row_count = (len(pairs_2col) + num_pairs - 1) // num_pairs
+                head_cells: list[str] = []
                 for p_idx in range(num_pairs):
-                    item_idx = p_idx * row_count + r_idx
                     start_cls = " v3-pair-start" if p_idx > 0 else ""
                     end_cls = " v3-pair-end" if p_idx < num_pairs - 1 else ""
-                    if item_idx < len(pairs_2col):
-                        baku_txt, tidak_baku_txt = pairs_2col[item_idx]
-                        ok_html = render_inline_md(baku_txt) if baku_txt else "&mdash;"
-                        err_html = render_inline_md(tidak_baku_txt) if tidak_baku_txt else "&mdash;"
-                    else:
-                        ok_html = ""
-                        err_html = ""
-                    row_cells.append(f'<td class="v3-baku-ok v3-inline{start_cls}">{ok_html}</td>')
-                    row_cells.append(f'<td class="v3-baku-err v3-inline{end_cls}">{err_html}</td>')
-                grid_rows.append(f'<tr>{"".join(row_cells)}</tr>')
-            count_lbl = f"{len(pairs_2col)} kata"
-            table_html = (
-                '<div class="v3-table-wrap v3-baku-wrap"><table class="v3-table v3-ref-table v3-baku-table">'
-                f'<thead><tr>{"".join(head_cells)}</tr></thead>'
-                f'<tbody>{"".join(grid_rows)}</tbody>'
-                "</table></div>"
-            )
+                    head_cells.append(f'<th class="v3-baku-th-ok{start_cls}">{html.escape(c1)}</th>')
+                    head_cells.append(f'<th class="v3-baku-th-err{end_cls}">{html.escape(c2)}</th>')
+                grid_rows: list[str] = []
+                for r_idx in range(row_count):
+                    row_cells: list[str] = []
+                    for p_idx in range(num_pairs):
+                        item_idx = p_idx * row_count + r_idx
+                        start_cls = " v3-pair-start" if p_idx > 0 else ""
+                        end_cls = " v3-pair-end" if p_idx < num_pairs - 1 else ""
+                        if item_idx < len(pairs_2col):
+                            baku_txt, tidak_baku_txt = pairs_2col[item_idx]
+                            ok_html = render_inline_md(baku_txt) if baku_txt else "&mdash;"
+                            err_html = render_inline_md(tidak_baku_txt) if tidak_baku_txt else "&mdash;"
+                        else:
+                            ok_html = ""
+                            err_html = ""
+                        row_cells.append(f'<td class="v3-baku-ok v3-inline{start_cls}">{ok_html}</td>')
+                        row_cells.append(f'<td class="v3-baku-err v3-inline{end_cls}">{err_html}</td>')
+                    grid_rows.append(f'<tr>{"".join(row_cells)}</tr>')
+                count_lbl = f"{len(pairs_2col)} kata"
+                table_html = (
+                    '<div class="v3-table-wrap v3-baku-wrap"><table class="v3-table v3-ref-table v3-baku-table">'
+                    f'<thead><tr>{"".join(head_cells)}</tr></thead>'
+                    f'<tbody>{"".join(grid_rows)}</tbody>'
+                    "</table></div>"
+                )
+            else:
+                pair_rows = [
+                    f'<tr><td class="v3-pair-key v3-inline">{render_inline_md(a) if a else "&mdash;"}</td>'
+                    f'<td class="v3-pair-val v3-inline">{render_inline_md(b) if b else "&mdash;"}</td></tr>'
+                    for a, b in pairs_2col
+                ]
+                count_lbl = f"{len(pairs_2col)} poin"
+                table_html = (
+                    '<div class="v3-table-wrap"><table class="v3-table v3-ref-table v3-pair-list-table">'
+                    f'<thead><tr><th style="width:34%">{html.escape(c1)}</th>'
+                    f'<th style="width:66%">{html.escape(c2)}</th></tr></thead>'
+                    f'<tbody>{"".join(pair_rows)}</tbody>'
+                    "</table></div>"
+                )
         else:
             count_lbl = f"{len(rows)} poin"
             table_html = (
@@ -6623,6 +6643,28 @@ def wrap_preview_v3_html(
     }}
     .v3-table.v3-baku-table .v3-pair-start {{
       padding-left: 12px;
+    }}
+    .v3-table.v3-pair-list-table {{
+      min-width: 0;
+      width: 100%;
+      table-layout: fixed;
+    }}
+    .v3-table.v3-pair-list-table th,
+    .v3-table.v3-pair-list-table td {{
+      padding: 8px 10px;
+      font-size: calc(13.5px * var(--font-scale));
+      line-height: 1.48;
+      white-space: normal;
+      overflow-wrap: break-word;
+      vertical-align: top;
+    }}
+    .v3-table.v3-pair-list-table td.v3-pair-key {{
+      font-weight: 700;
+      color: var(--text-strong);
+      border-right: 1px solid rgba(148, 163, 184, 0.2);
+    }}
+    .v3-table.v3-pair-list-table td.v3-pair-val {{
+      color: var(--text-main);
     }}
     .v3-isian-hint {{
       font-size: calc(12.5px * var(--font-scale));
