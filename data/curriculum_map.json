@@ -1,0 +1,141 @@
+{
+  "version": "2.0-decoupled",
+  "updated_at": "2026-12-30T14:15:00+07:00",
+  "description": "Pemetaan fleksibel antara Silabus Materi (102 modul aktif) dan Silabus Bank Soal Drilling (106 ID imutabel). Kode bank soal lama tidak pernah didaur ulang atau digeser.",
+  "summary": {
+    "active_materi_modules": 102,
+    "merged_legacy_modules": 9,
+    "new_split_materi_modules": 5,
+    "bank_soal_immutable_ids": 106
+  },
+  "split_modules": [
+    {
+      "materi_kode": "pbm-01-05",
+      "judul": "Peluluhan K-T-S-P dan Bentukan Kata Baku",
+      "bank_soal_sources": ["pbm-01-03", "ppu-02-01"],
+      "mode": "split_subtag",
+      "subtag_filter": "ktsp_peluluhan",
+      "catatan": "Dipisahkan dari tambalan pbm-01-03 dan irisan ppu-02-01 agar K-T-S-P punya ruang mandiri."
+    },
+    {
+      "materi_kode": "pbm-02-05",
+      "judul": "Tanda Titik dan Titik Koma",
+      "bank_soal_sources": ["pbm-02-01"],
+      "mode": "split_subtag",
+      "subtag_filter": "titik_dan_titik_koma",
+      "catatan": "Dipisahkan dari pbm-02-01 agar Tanda Koma (EYD V) berdiri fokus tanpa kepenuhan. Sengaja melewati pbm-02-04 agar tidak bentrok dengan arsip bank soal lama."
+    },
+    {
+      "materi_kode": "pk-01-06",
+      "judul": "Logaritma Dasar",
+      "bank_soal_sources": ["pk-01-02"],
+      "mode": "split_subtag_or_new_pool",
+      "subtag_filter": "logaritma_dasar",
+      "catatan": "Dipisahkan dari tambalan pk-01-02 agar Eksponen/Akar dan Logaritma masing-masing tajam."
+    },
+    {
+      "materi_kode": "pk-01-07",
+      "judul": "Persamaan dan Pertidaksamaan Nilai Mutlak",
+      "bank_soal_sources": ["pk-01-04"],
+      "mode": "split_subtag",
+      "subtag_filter": "nilai_mutlak",
+      "catatan": "Dipisahkan dari pk-01-04 agar Linear/Rasional dan Nilai Mutlak masing-masing ringkas dan 1-to-1 dengan episode video."
+    },
+    {
+      "materi_kode": "pk-05-05",
+      "judul": "Bangun Datar: Segi Empat, Lingkaran, dan Luas Daerah Diarsir",
+      "bank_soal_sources": ["pk-05-02"],
+      "mode": "split_subtag",
+      "subtag_filter": "segi_empat_lingkaran_arsir",
+      "catatan": "Pecahan dari pk-05-02; pk-05-02 fokus pada Segitiga, Pythagoras, dan Kesebangunan."
+    }
+  ],
+  "merged_modules": [
+    {
+      "legacy_kode": "ppu-01-04",
+      "target_materi_kode": "ppu-01-03",
+      "bank_soal_action": "keep_id_route_to_target",
+      "catatan": "Pergeseran Makna & Nilai Rasa melebur ke ppu-01-03."
+    },
+    {
+      "legacy_kode": "ppu-02-04",
+      "target_materi_kode": "ppu-02-03",
+      "bank_soal_action": "keep_id_route_to_target",
+      "catatan": "Kelompok Kata & Pasangan Makna Sebidang melebur ke ppu-02-03 (Pola Frasa, Relasi Makna & Kesejajaran)."
+    },
+    {
+      "legacy_kode": "ppu-04-02",
+      "target_materi_kode": "ppu-04-01",
+      "bank_soal_action": "keep_id_route_to_target",
+      "catatan": "Kepaduan Paragraf melebur ke ppu-04-01 (pengurutan kalimat acak dirutekan ke pbm-04-04)."
+    },
+    {
+      "legacy_kode": "lbi-01-02",
+      "target_materi_kode": "lbi-01-01",
+      "bank_soal_action": "keep_id_route_to_target",
+      "catatan": "Verifikasi Pernyataan B/S melebur ke lbi-01-01 (Fakta Eksplisit & Verifikasi Benar-Salah)."
+    },
+    {
+      "legacy_kode": "lbi-03-02",
+      "target_materi_kode": "lbi-03-01",
+      "bank_soal_action": "keep_id_route_to_target",
+      "catatan": "Penokohan & Alur Sastra melebur ke lbi-03-01 (Prosa & Puisi Modern)."
+    },
+    {
+      "legacy_kode": "lbe-02-02",
+      "target_materi_kode": "lbe-02-01",
+      "bank_soal_action": "keep_id_route_to_target",
+      "catatan": "Unstated Details & Exceptions melebur ke lbe-02-01."
+    },
+    {
+      "legacy_kode": "lbe-03-02",
+      "target_materi_kode": "lbe-01-02",
+      "bank_soal_action": "keep_id_route_to_target",
+      "catatan": "Author's Tone, Attitude & Bias melebur ke lbe-01-02."
+    },
+    {
+      "legacy_kode": "lbe-03-03",
+      "target_materi_kode": "lbe-01-03",
+      "bank_soal_action": "keep_id_route_to_target",
+      "catatan": "Paragraph Prediction & Sentence Insertion melebur ke lbe-01-03."
+    },
+    {
+      "legacy_kode": "lbe-03-05",
+      "target_materi_kode": "lbe-01-01",
+      "bank_soal_action": "keep_id_route_to_target",
+      "catatan": "Summary & Conclusion melebur ke lbe-01-01."
+    }
+  ],
+  "scope_reassignments": [
+    {
+      "topik": "Penggabungan dan Pemisahan Kalimat",
+      "dari": "ppu-03-02",
+      "ke": "pbm-04-02"
+    },
+    {
+      "topik": "Pengurutan Kalimat Acak",
+      "dari": "ppu-04-02",
+      "ke": "pbm-04-04"
+    },
+    {
+      "topik": "Pencerminan Titik pada Bidang Kartesius",
+      "dari": "pk-05-04",
+      "ke": "pk-06-01"
+    },
+    {
+      "topik": "Panjang Sabuk Katrol (Pulley Belt) & Roda Berputar",
+      "dari": "pm-03-01",
+      "ke": "pm-03-02"
+    },
+    {
+      "topik": "Penulisan Unsur Terikat (pra-, pasca-, sub-, non-, antar-)",
+      "dari": "pbm-01-03",
+      "ke": "pbm-01-02"
+    },
+    {
+      "topik": "Singkatan, Akronim, dan Gelar (EYD V)",
+      "dari": "pbm-02-01",
+      "ke": "pbm-01-04"
+    }
+  ]
+}
