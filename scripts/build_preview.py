@@ -5937,8 +5937,13 @@ def _render_v3_materi_lengkap(dml: dict) -> str:
         return ""
     judul_blok = str(dml.get("judul_blok") or "List Lengkap Materi").strip()
     raw_labels = dml.get("label_kolom") if isinstance(dml.get("label_kolom"), dict) else {}
-    c1 = str(raw_labels.get("kolom_1") or "Imbuhan & Makna")
-    c2 = str(raw_labels.get("kolom_2") or "Kata Uji & Contoh Kalimat")
+    is_col2 = (
+        bool(raw_labels.get("kolom_1"))
+        and bool(raw_labels.get("kolom_2"))
+        and not str(raw_labels.get("kolom_3") or "").strip()
+    )
+    c1 = str(raw_labels.get("kolom_1") or ("Baku" if is_col2 else "Imbuhan & Makna"))
+    c2 = str(raw_labels.get("kolom_2") or ("Tidak Baku" if is_col2 else "Kata Uji & Contoh Kalimat"))
     c3 = str(raw_labels.get("kolom_3") or "Catatan Pembeda & Pengecoh")
     chev_svg = (
         '<svg class="v3-ref-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" '
@@ -5955,6 +5960,17 @@ def _render_v3_materi_lengkap(dml: dict) -> str:
         color_cls = f"v3-ref-c{((idx - 1) % 6) + 1}"
         rows: list[str] = []
         for b in butir:
+            if is_col2:
+                baku_txt = str(b.get("baku") or b.get("judul_poin") or "").strip()
+                tidak_baku_txt = str(b.get("tidak_baku") or b.get("contoh_penerapan") or "").strip()
+                if not baku_txt and not tidak_baku_txt:
+                    continue
+                rows.append(
+                    f'<tr><td class="v3-baku-ok v3-inline">{render_inline_md(baku_txt) if baku_txt else "&mdash;"}</td>'
+                    f'<td class="v3-baku-err v3-inline">{render_inline_md(tidak_baku_txt) if tidak_baku_txt else "&mdash;"}</td></tr>'
+                )
+                continue
+
             poin = str(b.get("judul_poin") or "").strip()
             ket = str(b.get("penjelasan_singkat") or "").strip()
             ex = str(b.get("contoh_penerapan") or "").strip()
@@ -5997,6 +6013,24 @@ def _render_v3_materi_lengkap(dml: dict) -> str:
 
             rows.append(f"<tr><td>{col1}</td><td>{col2}</td><td>{col3}</td></tr>")
 
+        count_lbl = f"{len(rows)} kata" if is_col2 else f"{len(rows)} poin"
+        if is_col2:
+            table_html = (
+                '<div class="v3-table-wrap"><table class="v3-table v3-ref-table cols-2 v3-baku-table">'
+                f'<thead><tr><th style="width:50%">{html.escape(c1)}</th>'
+                f'<th style="width:50%">{html.escape(c2)}</th></tr></thead>'
+                f'<tbody>{"".join(rows)}</tbody>'
+                "</table></div>"
+            )
+        else:
+            table_html = (
+                '<div class="v3-table-wrap"><table class="v3-table v3-ref-table">'
+                f'<thead><tr><th style="width:28%">{html.escape(c1)}</th>'
+                f'<th style="width:36%">{html.escape(c2)}</th>'
+                f'<th style="width:36%">{html.escape(c3)}</th></tr></thead>'
+                f'<tbody>{"".join(rows)}</tbody>'
+                "</table></div>"
+            )
         boxes.append(
             f'<details class="v3-ref-box {color_cls}">'
             "<summary>"
@@ -6004,15 +6038,10 @@ def _render_v3_materi_lengkap(dml: dict) -> str:
             f'<span class="v3-ref-badge">{idx:02d}</span>'
             f'<span class="v3-ref-title v3-inline">{render_inline_md(nama)}</span>'
             "</span>"
-            f'<span class="v3-ref-right"><span class="v3-ref-count">{len(rows)} poin</span>{chev_svg}</span>'
+            f'<span class="v3-ref-right"><span class="v3-ref-count">{count_lbl}</span>{chev_svg}</span>'
             "</summary>"
             '<div class="v3-ref-body">'
-            '<div class="v3-table-wrap"><table class="v3-table v3-ref-table">'
-            f'<thead><tr><th style="width:28%">{html.escape(c1)}</th>'
-            f'<th style="width:36%">{html.escape(c2)}</th>'
-            f'<th style="width:36%">{html.escape(c3)}</th></tr></thead>'
-            f'<tbody>{"".join(rows)}</tbody>'
-            "</table></div>"
+            f"{table_html}"
             '<div class="v3-ref-close-wrap"><button type="button" class="v3-ref-close-btn">Tutup Tabel <span aria-hidden="true">&#9650;</span></button></div>'
             "</div>"
             "</details>"
@@ -6449,6 +6478,25 @@ def wrap_preview_v3_html(
     .v3-ref-close-btn:hover {{ background: var(--surface-alt); }}
     html.dark .v3-ref-close-btn:hover {{ background: #1E2E4C; }}
     .v3-ref-close-btn:active {{ transform: scale(0.985); }}
+    .v3-table.v3-baku-table {{
+      min-width: 0;
+      width: 100%;
+      table-layout: fixed;
+    }}
+    .v3-table.v3-baku-table th,
+    .v3-table.v3-baku-table td {{
+      padding: 8px 10px;
+      font-size: calc(14px * var(--font-scale));
+    }}
+    .v3-baku-ok {{
+      font-weight: 700;
+      color: #047857;
+    }}
+    html.dark .v3-baku-ok {{ color: #6EE7B7; }}
+    .v3-baku-err {{
+      color: #B91C1C;
+    }}
+    html.dark .v3-baku-err {{ color: #FCA5A5; }}
   </style>{KATEX_HEAD}
 </head>
 <body>
