@@ -5931,7 +5931,7 @@ def _render_v3_table(tabel: dict) -> str:
 
 
 def _render_v3_materi_lengkap(dml: dict) -> str:
-    """Render detail_materi_lengkap sebagai daftar kotak dropdown kontras berisi kartu 3 baris."""
+    """Render detail_materi_lengkap sebagai daftar kotak dropdown kontras berisi tabel 3 kolom."""
     kelompok = [k for k in (dml.get("kelompok") or []) if isinstance(k, dict)]
     if not kelompok:
         return ""
@@ -5953,24 +5953,19 @@ def _render_v3_materi_lengkap(dml: dict) -> str:
         if not butir:
             continue
         color_cls = f"v3-ref-c{((idx - 1) % 6) + 1}"
-        cards: list[str] = []
+        rows: list[str] = []
         for b in butir:
             poin = str(b.get("judul_poin") or "").strip()
             ket = str(b.get("penjelasan_singkat") or "").strip()
             ex = str(b.get("contoh_penerapan") or "").strip()
             trap = str(b.get("jebakan_atau_catatan") or "").strip()
 
-            row1_inner: list[str] = []
+            col1_parts: list[str] = []
             if poin:
-                row1_inner.append(f'<div class="v3-ref-poin v3-inline">{render_inline_md(poin)}</div>')
+                col1_parts.append(f'<div class="v3-ref-poin v3-inline">{render_inline_md(poin)}</div>')
             if ket:
-                row1_inner.append(f'<div class="v3-ref-desc v3-inline">{render_inline_md(ket)}</div>')
-            row1 = (
-                '<div class="v3-ref-row v3-ref-row-head">'
-                f'<div class="v3-ref-row-lbl">{html.escape(c1)}</div>'
-                f'{"".join(row1_inner)}'
-                "</div>"
-            )
+                col1_parts.append(f'<div class="v3-ref-desc v3-inline">{render_inline_md(ket)}</div>')
+            col1 = "".join(col1_parts) or "&mdash;"
 
             ex_lines = [ln.strip() for ln in ex.splitlines() if ln.strip()]
             ex_parts: list[str] = []
@@ -5979,12 +5974,7 @@ def _render_v3_materi_lengkap(dml: dict) -> str:
                     ex_parts.append(f'<div class="v3-ref-ex-sent v3-inline">{render_inline_md(ln)}</div>')
                 else:
                     ex_parts.append(f'<div class="v3-inline">{render_inline_md(ln)}</div>')
-            row2 = (
-                '<div class="v3-ref-row">'
-                f'<div class="v3-ref-row-lbl">{html.escape(c2)}</div>'
-                f'<div class="v3-ref-ex-stack">{"".join(ex_parts) if ex_parts else "&mdash;"}</div>'
-                "</div>"
-            )
+            col2 = f'<div class="v3-ref-ex-stack">{"".join(ex_parts)}</div>' if ex_parts else "&mdash;"
 
             trap_lines = [ln.strip().lstrip("-• ").strip() for ln in trap.splitlines() if ln.strip()]
             if trap_lines:
@@ -5993,17 +5983,11 @@ def _render_v3_materi_lengkap(dml: dict) -> str:
                     is_fatal = ln.lower().startswith("pengecoh fatal:") or ln.lower().startswith("**pengecoh fatal")
                     cls_attr = ' class="is-fatal"' if is_fatal else ""
                     li_items.append(f'<li{cls_attr}><span class="v3-inline">{render_inline_md(ln)}</span></li>')
-                trap_html = f'<ul class="v3-ref-points">{"".join(li_items)}</ul>'
+                col3 = f'<ul class="v3-ref-points">{"".join(li_items)}</ul>'
             else:
-                trap_html = "&mdash;"
-            row3 = (
-                '<div class="v3-ref-row">'
-                f'<div class="v3-ref-row-lbl">{html.escape(c3)}</div>'
-                f"{trap_html}"
-                "</div>"
-            )
+                col3 = "&mdash;"
 
-            cards.append(f'<div class="v3-ref-item">{row1}{row2}{row3}</div>')
+            rows.append(f"<tr><td>{col1}</td><td>{col2}</td><td>{col3}</td></tr>")
 
         boxes.append(
             f'<details class="v3-ref-box {color_cls}">'
@@ -6012,10 +5996,15 @@ def _render_v3_materi_lengkap(dml: dict) -> str:
             f'<span class="v3-ref-badge">{idx:02d}</span>'
             f'<span class="v3-ref-title v3-inline">{render_inline_md(nama)}</span>'
             "</span>"
-            f'<span class="v3-ref-right"><span class="v3-ref-count">{len(cards)} poin</span>{chev_svg}</span>'
+            f'<span class="v3-ref-right"><span class="v3-ref-count">{len(rows)} poin</span>{chev_svg}</span>'
             "</summary>"
             '<div class="v3-ref-body">'
-            f'<div class="v3-ref-list">{"".join(cards)}</div>'
+            '<div class="v3-table-wrap"><table class="v3-table v3-ref-table">'
+            f'<thead><tr><th style="width:28%">{html.escape(c1)}</th>'
+            f'<th style="width:36%">{html.escape(c2)}</th>'
+            f'<th style="width:36%">{html.escape(c3)}</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody>'
+            "</table></div>"
             "</div>"
             "</details>"
         )
@@ -6276,7 +6265,7 @@ def render_preview_v3_page(data: dict, meta: dict | None = None) -> tuple[str, s
         kontras = str(data.get("ringkasan_kontras_cepat_markdown") or "").strip()
         if kontras:
             z2_parts.append(
-                f'<div class="v3-indigo-card"><div class="v3-indigo-head">{zap_svg}<h3>Ringkasan Kontras Cepat</h3></div>'
+                f'<div class="v3-indigo-card"><div class="v3-indigo-head">{zap_svg}<h3>Kesimpulan Cepat</h3></div>'
                 f'<div class="v3-md">{_render_nested_md(kontras)}</div></div>'
             )
         sections.append(f'<section class="v3-zone" aria-labelledby="zona2-title">{"".join(z2_parts)}</section>')
