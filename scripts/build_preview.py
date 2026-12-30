@@ -5947,10 +5947,19 @@ def _render_v3_table(tabel: dict) -> str:
         parts.append(f'<div class="v3-md">{render_block_md(str(tabel["catatan_atas_markdown"]))}</div>')
     if rows_html:
         if is_col2:
+            is_simple_pair = all(
+                not str(b.get("simbol") or "").strip()
+                and (
+                    not str(b.get("contoh") or "").strip()
+                    or str(b.get("contoh") or "").strip() == str(b.get("cara_baca") or "").strip()
+                )
+                for b in baris_list
+            )
+            w1, w2 = ("42%", "58%") if is_simple_pair else ("54%", "46%")
             parts.append(
                 '<div class="v3-table-wrap"><table class="v3-table cols-2">'
-                f'<thead><tr><th style="width:54%">{html.escape(c1)}</th>'
-                f'<th style="width:46%">{html.escape(c2)}</th></tr></thead>'
+                f'<thead><tr><th style="width:{w1}">{html.escape(c1)}</th>'
+                f'<th style="width:{w2}">{html.escape(c2)}</th></tr></thead>'
                 f'<tbody>{"".join(rows_html)}</tbody></table></div>'
             )
         elif has_col4:
@@ -6509,14 +6518,63 @@ def wrap_preview_v3_html(
   <title>{title_esc} — Preview UTBK</title>
   <style>{PREVIEW_V3_DAAE53D_CSS}</style>
   <style id="v3-ref-sync">
+    .v3-ref-box {{
+      border: 1.5px solid var(--ref-accent, #0EA5E9);
+      border-left: 4px solid var(--ref-accent, #0EA5E9);
+      background: #F8FAFC;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }}
+    html.dark .v3-ref-box {{
+      border-color: rgba(56, 189, 248, 0.55);
+      border-left: 4px solid var(--ref-accent, #38BDF8);
+      background: #132038;
+      box-shadow: 0 4px 16px rgba(2, 6, 23, 0.5), inset 0 1px 0 rgba(148, 163, 184, 0.14);
+    }}
+    .v3-ref-box > summary {{
+      background: linear-gradient(90deg, rgba(14, 165, 233, 0.12) 0%, rgba(248, 250, 252, 0.96) 100%);
+      padding: 13px 14px;
+    }}
+    html.dark .v3-ref-box > summary {{
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.22) 0%, rgba(23, 37, 64, 0.95) 100%);
+    }}
+    .v3-ref-box > summary:hover {{
+      filter: brightness(1.06);
+    }}
+    .v3-ref-title {{
+      color: #0F172A;
+      font-weight: 800;
+    }}
+    html.dark .v3-ref-title {{
+      color: #F8FAFC;
+      font-weight: 800;
+    }}
+    .v3-ref-count {{
+      background: rgba(14, 165, 233, 0.14);
+      color: #0369A1;
+      border: 1px solid rgba(14, 165, 233, 0.35);
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }}
+    html.dark .v3-ref-count {{
+      background: rgba(56, 189, 248, 0.2);
+      color: #BAE6FD;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+    }}
+    .v3-ref-chev {{
+      color: var(--ref-accent, #38BDF8);
+      opacity: 1;
+    }}
     .v3-ref-box[open] {{
-      border-left-width: 1.5px;
-      border-left-color: var(--border-strong);
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+      border-color: var(--ref-accent, #0EA5E9);
+      border-left-width: 4px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
     }}
     html.dark .v3-ref-box[open] {{
-      border-left-color: #334155;
-      box-shadow: 0 6px 20px rgba(2, 6, 23, 0.6);
+      border-color: rgba(56, 189, 248, 0.72);
+      border-left-color: var(--ref-accent, #38BDF8);
+      box-shadow: 0 8px 24px rgba(2, 6, 23, 0.65);
     }}
     .v3-ref-body {{
       overflow: hidden;
@@ -6647,21 +6705,29 @@ def wrap_preview_v3_html(
     .v3-table.v3-pair-list-table {{
       min-width: 0;
       width: 100%;
+      max-width: 100%;
       table-layout: fixed;
     }}
     .v3-table.v3-pair-list-table th,
     .v3-table.v3-pair-list-table td {{
-      padding: 8px 10px;
-      font-size: calc(13.5px * var(--font-scale));
-      line-height: 1.48;
+      padding: 8px 9px;
+      font-size: calc(13px * var(--font-scale));
+      line-height: 1.45;
       white-space: normal;
       overflow-wrap: break-word;
+      word-break: break-word;
       vertical-align: top;
+    }}
+    .v3-table.v3-pair-list-table tbody tr:nth-child(even) {{
+      background: rgba(148, 163, 184, 0.06);
+    }}
+    html.dark .v3-table.v3-pair-list-table tbody tr:nth-child(even) {{
+      background: rgba(56, 189, 248, 0.05);
     }}
     .v3-table.v3-pair-list-table td.v3-pair-key {{
       font-weight: 700;
       color: var(--text-strong);
-      border-right: 1px solid rgba(148, 163, 184, 0.2);
+      border-right: 1px solid rgba(148, 163, 184, 0.24);
     }}
     .v3-table.v3-pair-list-table td.v3-pair-val {{
       color: var(--text-main);
