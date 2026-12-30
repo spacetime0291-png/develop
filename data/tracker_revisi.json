@@ -1,6 +1,8 @@
 {
-  "updated_at": "2026-12-28T00:15:00+07:00",
-  "total_modules": 106,
+  "updated_at": "2026-12-30T14:20:00+07:00",
+  "total_modules": 111,
+  "active_modules": 102,
+  "merged_modules": 9,
   "modules": [
     {
       "kode": "pu-01-01",
@@ -213,7 +215,7 @@
     {
       "kode": "pu-03-03",
       "subtes": "PU",
-      "judul": "Operasi Hitung dan Aritmetika Dasar",
+      "judul": "Operasi Hitung, Aritmetika Dasar, dan Peluang Satu Langkah",
       "klasifikasi": "INTI",
       "file": "content/pu/pu-03-03.json",
       "catatan_tambalan": "",
@@ -304,10 +306,10 @@
     {
       "kode": "ppu-01-03",
       "subtes": "PPU",
-      "judul": "Relasi Kata Umum–Khusus dalam Kepaduan Wacana",
+      "judul": "Relasi Kata Umum–Khusus, Pergeseran Makna, dan Nilai Rasa",
       "klasifikasi": "PENGAYAAN",
       "file": "content/ppu/ppu-01-03.json",
-      "catatan_tambalan": "PPU: gabung dengan ppu-01-04.",
+      "catatan_tambalan": "",
       "status": "todo",
       "last_editor": "ag-setup",
       "notes": "",
@@ -378,7 +380,7 @@
     {
       "kode": "ppu-02-03",
       "subtes": "PPU",
-      "judul": "Pola Frasa Inti–Penjelas (DM/MD) dan Kesamaan Pola",
+      "judul": "Pola Frasa (DM/MD), Relasi Makna, dan Kesejajaran",
       "klasifikasi": "INTI",
       "file": "content/ppu/ppu-02-03.json",
       "catatan_tambalan": "",
@@ -398,15 +400,15 @@
       "judul": "Kelompok Kata dan Pasangan Makna Sebidang",
       "klasifikasi": "INTI",
       "file": "content/ppu/ppu-02-04.json",
-      "catatan_tambalan": "",
+      "catatan_tambalan": "Digabung ke ppu-02-03 (lihat data/curriculum_map.json).",
       "status": "todo",
-      "last_editor": "ag-setup",
+      "last_editor": "gemini-mcp",
       "notes": "",
-      "pola": "T1B",
+      "pola": "MERGED",
       "modifiers": [],
-      "klaster_format": "K03",
-      "peran_sampel": "kloning_patokan",
-      "patokan_rujukan": "ppu-02-01",
+      "klaster_format": "MERGED",
+      "peran_sampel": "merged",
+      "patokan_rujukan": "ppu-02-03",
       "sampel_prioritas": false
     },
     {
@@ -429,7 +431,7 @@
     {
       "kode": "ppu-03-02",
       "subtes": "PPU",
-      "judul": "Kalimat Inti dan Transformasi Kalimat",
+      "judul": "Kalimat Inti dan Perluasan Kalimat",
       "klasifikasi": "INTI",
       "file": "content/ppu/ppu-03-02.json",
       "catatan_tambalan": "",
@@ -480,10 +482,10 @@
     {
       "kode": "ppu-04-01",
       "subtes": "PPU",
-      "judul": "Ide Pokok dan Gagasan Pendukung",
+      "judul": "Ide Pokok, Kalimat Sumbang, dan Rujukan Kata",
       "klasifikasi": "INTI",
       "file": "content/ppu/ppu-04-01.json",
-      "catatan_tambalan": "PPU: gabung dengan ppu-04-02.",
+      "catatan_tambalan": "",
       "status": "todo",
       "last_editor": "ag-setup",
       "notes": "",
@@ -514,7 +516,7 @@
     {
       "kode": "ppu-04-03",
       "subtes": "PPU",
-      "judul": "Sikap, Nada, dan Tujuan Penulis",
+      "judul": "Sikap, Nada, Tujuan Penulis, dan Hubungan Antarkalimat",
       "klasifikasi": "INTI",
       "file": "content/ppu/ppu-04-03.json",
       "catatan_tambalan": "",
@@ -569,7 +571,7 @@
     {
       "kode": "pbm-01-02",
       "subtes": "PBM",
-      "judul": "Penulisan Kata Depan, Partikel, dan Gabungan Kata",
+      "judul": "Penulisan Spasi: Kata Depan, Partikel, Gabungan Kata, dan Unsur Terikat",
       "klasifikasi": "INTI",
       "file": "content/pbm/pbm-01-02.json",
       "catatan_tambalan": "",
@@ -588,13 +590,13 @@
     {
       "kode": "pbm-01-03",
       "subtes": "PBM",
-      "judul": "Penulisan Kata Serapan dan Kata Baku",
+      "judul": "Penulisan Kata Baku dan Kata Serapan",
       "klasifikasi": "INTI",
       "file": "content/pbm/pbm-01-03.json",
-      "catatan_tambalan": "Tambahkan materi K-T-S-P.",
+      "catatan_tambalan": "",
       "status": "revisi_gemini",
       "last_editor": "gemini-mcp",
-      "notes": "Sampel ke-4 K04 (T1B + TABEL_LACI + tambalan K-T-S-P): 5 prinsip uji Z1, laci 4x5 katalog baku/serapan/K-T-S-P/unsur terikat, 5 variasi progresif Z2 dengan kontras_salah_benar, 3 soal sulit Z3 (2 PG_5 + 1 ISIAN_SINGKAT) anti-kloning.",
+      "notes": "Sampel ke-4 K04 (T1B + TABEL_LACI) murni Kata Baku & Serapan (K-T-S-P dipindah ke sub-bab mandiri pbm-01-05, Unsur Terikat di pbm-01-02).",
       "pola": "T1B",
       "modifiers": [
         "TABEL_LACI"
@@ -605,9 +607,28 @@
       "sampel_prioritas": true
     },
     {
+      "kode": "pbm-01-05",
+      "subtes": "PBM",
+      "judul": "Peluluhan K-T-S-P dan Bentukan Kata Baku",
+      "klasifikasi": "INTI",
+      "file": "content/pbm/pbm-01-05.json",
+      "catatan_tambalan": "",
+      "status": "todo",
+      "last_editor": "gemini-mcp",
+      "notes": "Sub-bab mandiri hasil pemisahan K-T-S-P dari pbm-01-03 & ppu-02-01.",
+      "pola": "T1B",
+      "modifiers": [
+        "TABEL_LACI"
+      ],
+      "klaster_format": "K04",
+      "peran_sampel": "kloning_patokan",
+      "patokan_rujukan": "pbm-01-03",
+      "sampel_prioritas": false
+    },
+    {
       "kode": "pbm-01-04",
       "subtes": "PBM",
-      "judul": "Penulisan Angka dan Bilangan",
+      "judul": "Penulisan Angka, Bilangan, Singkatan, dan Gelar",
       "klasifikasi": "PENGAYAAN",
       "file": "content/pbm/pbm-01-04.json",
       "catatan_tambalan": "",
@@ -626,7 +647,7 @@
     {
       "kode": "pbm-02-01",
       "subtes": "PBM",
-      "judul": "Tanda Titik, Koma, dan Titik Koma",
+      "judul": "Tanda Koma (EYD V)",
       "klasifikasi": "INTI",
       "file": "content/pbm/pbm-02-01.json",
       "catatan_tambalan": "",
@@ -643,10 +664,29 @@
       "sampel_prioritas": true
     },
     {
+      "kode": "pbm-02-05",
+      "subtes": "PBM",
+      "judul": "Tanda Titik dan Titik Koma",
+      "klasifikasi": "INTI",
+      "file": "content/pbm/pbm-02-05.json",
+      "catatan_tambalan": "",
+      "status": "todo",
+      "last_editor": "gemini-mcp",
+      "notes": "Sub-bab mandiri hasil pemisahan Titik & Titik Koma dari pbm-02-01.",
+      "pola": "T1B",
+      "modifiers": [
+        "TABEL_LACI"
+      ],
+      "klaster_format": "K05",
+      "peran_sampel": "kloning_patokan",
+      "patokan_rujukan": "pbm-02-01",
+      "sampel_prioritas": false
+    },
+    {
       "kode": "pbm-02-02",
       "subtes": "PBM",
       "judul": "Tanda Titik Dua, Hubung, dan Pisah",
-      "klasifikasi": "PENGAYAAN",
+      "klasifikasi": "INTI",
       "file": "content/pbm/pbm-02-02.json",
       "catatan_tambalan": "",
       "status": "todo",
@@ -664,7 +704,7 @@
     {
       "kode": "pbm-02-03",
       "subtes": "PBM",
-      "judul": "Tanda Petik dan Tanda Kurung",
+      "judul": "Tanda Petik, Kurung, Elipsis, dan Garis Miring",
       "klasifikasi": "PENGAYAAN",
       "file": "content/pbm/pbm-02-03.json",
       "catatan_tambalan": "",
@@ -813,14 +853,14 @@
       "file": "content/pk/pk-01-01.json",
       "catatan_tambalan": "",
       "status": "todo",
-      "last_editor": "ag-setup",
-      "notes": "",
+      "last_editor": "gemini-mcp",
+      "notes": "Patokan klaster K06 (PK Non-Visual murni).",
       "pola": "T2A",
       "modifiers": [],
       "klaster_format": "K06",
-      "peran_sampel": "kloning_patokan",
-      "patokan_rujukan": "pk-01-04",
-      "sampel_prioritas": false
+      "peran_sampel": "patokan_klaster",
+      "patokan_rujukan": "",
+      "sampel_prioritas": true
     },
     {
       "kode": "pk-01-02",
@@ -828,7 +868,7 @@
       "judul": "Eksponen dan Bentuk Akar",
       "klasifikasi": "INTI",
       "file": "content/pk/pk-01-02.json",
-      "catatan_tambalan": "Sisipkan Logaritma Dasar.",
+      "catatan_tambalan": "",
       "status": "todo",
       "last_editor": "ag-setup",
       "notes": "",
@@ -840,6 +880,25 @@
       "peran_sampel": "patokan_klaster",
       "patokan_rujukan": "",
       "sampel_prioritas": true
+    },
+    {
+      "kode": "pk-01-06",
+      "subtes": "PK",
+      "judul": "Logaritma Dasar",
+      "klasifikasi": "INTI",
+      "file": "content/pk/pk-01-06.json",
+      "catatan_tambalan": "",
+      "status": "todo",
+      "last_editor": "gemini-mcp",
+      "notes": "Sub-bab mandiri hasil pemisahan Logaritma Dasar dari pk-01-02.",
+      "pola": "T2A",
+      "modifiers": [
+        "TABEL_LACI"
+      ],
+      "klaster_format": "K07",
+      "peran_sampel": "kloning_patokan",
+      "patokan_rujukan": "pk-01-02",
+      "sampel_prioritas": false
     },
     {
       "kode": "pk-01-03",
@@ -863,19 +922,40 @@
     {
       "kode": "pk-01-04",
       "subtes": "PK",
-      "judul": "Persamaan dan Pertidaksamaan Linear & Nilai Mutlak",
+      "judul": "Persamaan dan Pertidaksamaan Linear & Rasional",
       "klasifikasi": "INTI",
       "file": "content/pk/pk-01-04.json",
       "catatan_tambalan": "",
       "status": "todo",
-      "last_editor": "ag-setup",
-      "notes": "",
+      "last_editor": "gemini-mcp",
+      "notes": "Dipindah ke K08 (VISUAL_BERAT) untuk garis bilangan SVG pertidaksamaan rasional.",
       "pola": "T2A",
-      "modifiers": [],
-      "klaster_format": "K06",
-      "peran_sampel": "patokan_klaster",
-      "patokan_rujukan": "",
-      "sampel_prioritas": true
+      "modifiers": [
+        "VISUAL_BERAT"
+      ],
+      "klaster_format": "K08",
+      "peran_sampel": "kloning_patokan",
+      "patokan_rujukan": "pk-01-05",
+      "sampel_prioritas": false
+    },
+    {
+      "kode": "pk-01-07",
+      "subtes": "PK",
+      "judul": "Persamaan dan Pertidaksamaan Nilai Mutlak",
+      "klasifikasi": "PENGAYAAN",
+      "file": "content/pk/pk-01-07.json",
+      "catatan_tambalan": "",
+      "status": "todo",
+      "last_editor": "gemini-mcp",
+      "notes": "Sub-bab mandiri hasil pemisahan Nilai Mutlak dari pk-01-04.",
+      "pola": "T2A",
+      "modifiers": [
+        "VISUAL_BERAT"
+      ],
+      "klaster_format": "K08",
+      "peran_sampel": "kloning_patokan",
+      "patokan_rujukan": "pk-01-05",
+      "sampel_prioritas": false
     },
     {
       "kode": "pk-01-05",
@@ -910,7 +990,7 @@
       "modifiers": [],
       "klaster_format": "K06",
       "peran_sampel": "kloning_patokan",
-      "patokan_rujukan": "pk-01-04",
+      "patokan_rujukan": "pk-01-01",
       "sampel_prioritas": false
     },
     {
@@ -927,7 +1007,7 @@
       "modifiers": [],
       "klaster_format": "K06",
       "peran_sampel": "kloning_patokan",
-      "patokan_rujukan": "pk-01-04",
+      "patokan_rujukan": "pk-01-01",
       "sampel_prioritas": false
     },
     {
@@ -944,7 +1024,7 @@
       "modifiers": [],
       "klaster_format": "K06",
       "peran_sampel": "kloning_patokan",
-      "patokan_rujukan": "pk-01-04",
+      "patokan_rujukan": "pk-01-01",
       "sampel_prioritas": false
     },
     {
@@ -1018,7 +1098,7 @@
       "modifiers": [],
       "klaster_format": "K06",
       "peran_sampel": "kloning_patokan",
-      "patokan_rujukan": "pk-01-04",
+      "patokan_rujukan": "pk-01-01",
       "sampel_prioritas": false
     },
     {
@@ -1035,16 +1115,16 @@
       "modifiers": [],
       "klaster_format": "K06",
       "peran_sampel": "kloning_patokan",
-      "patokan_rujukan": "pk-01-04",
+      "patokan_rujukan": "pk-01-01",
       "sampel_prioritas": false
     },
     {
       "kode": "pk-04-01",
       "subtes": "PK",
-      "judul": "Ukuran Pemusatan (Mean, Median, Modus)",
+      "judul": "Ukuran Pemusatan (Data Tunggal & Data Berkelompok)",
       "klasifikasi": "INTI",
       "file": "content/pk/pk-04-01.json",
-      "catatan_tambalan": "Sisipkan Data Berkelompok.",
+      "catatan_tambalan": "",
       "status": "todo",
       "last_editor": "ag-setup",
       "notes": "",
@@ -1052,7 +1132,7 @@
       "modifiers": [],
       "klaster_format": "K06",
       "peran_sampel": "kloning_patokan",
-      "patokan_rujukan": "pk-01-04",
+      "patokan_rujukan": "pk-01-01",
       "sampel_prioritas": false
     },
     {
@@ -1069,7 +1149,7 @@
       "modifiers": [],
       "klaster_format": "K06",
       "peran_sampel": "kloning_patokan",
-      "patokan_rujukan": "pk-01-04",
+      "patokan_rujukan": "pk-01-01",
       "sampel_prioritas": false
     },
     {
@@ -1086,7 +1166,7 @@
       "modifiers": [],
       "klaster_format": "K06",
       "peran_sampel": "kloning_patokan",
-      "patokan_rujukan": "pk-01-04",
+      "patokan_rujukan": "pk-01-01",
       "sampel_prioritas": false
     },
     {
@@ -1111,7 +1191,7 @@
     {
       "kode": "pk-05-02",
       "subtes": "PK",
-      "judul": "Bangun Datar (Luas, Keliling, Kesebangunan)",
+      "judul": "Bangun Datar: Segitiga, Pythagoras, dan Kesebangunan",
       "klasifikasi": "INTI",
       "file": "content/pk/pk-05-02.json",
       "catatan_tambalan": "",
@@ -1126,6 +1206,25 @@
       "peran_sampel": "patokan_klaster",
       "patokan_rujukan": "",
       "sampel_prioritas": true
+    },
+    {
+      "kode": "pk-05-05",
+      "subtes": "PK",
+      "judul": "Bangun Datar: Segi Empat, Lingkaran, dan Luas Daerah Diarsir",
+      "klasifikasi": "INTI",
+      "file": "content/pk/pk-05-05.json",
+      "catatan_tambalan": "",
+      "status": "todo",
+      "last_editor": "gemini-mcp",
+      "notes": "Sub-bab mandiri hasil pemecahan Bangun Datar dari pk-05-02.",
+      "pola": "T2A",
+      "modifiers": [
+        "VISUAL_BERAT"
+      ],
+      "klaster_format": "K09",
+      "peran_sampel": "kloning_patokan",
+      "patokan_rujukan": "pk-05-02",
+      "sampel_prioritas": false
     },
     {
       "kode": "pk-05-03",
@@ -1149,7 +1248,7 @@
     {
       "kode": "pk-05-04",
       "subtes": "PK",
-      "judul": "Sistem Koordinat Kartesius dan Persamaan Garis Lurus",
+      "judul": "Sistem Koordinat Kartesius, Garis Lurus, dan SPtLDV",
       "klasifikasi": "INTI",
       "file": "content/pk/pk-05-04.json",
       "catatan_tambalan": "",
@@ -1189,7 +1288,7 @@
       "kode": "pk-06-02",
       "subtes": "PK",
       "judul": "Trigonometri Segitiga Siku-Siku dalam Pengukuran Geometri",
-      "klasifikasi": "PENGAYAAN",
+      "klasifikasi": "INTI",
       "file": "content/pk/pk-06-02.json",
       "catatan_tambalan": "",
       "status": "todo",
@@ -1208,12 +1307,12 @@
     {
       "kode": "lbi-01-01",
       "subtes": "LBI",
-      "judul": "Pencarian Fakta dan Data Langsung (Scanning & Skimming)",
+      "judul": "Pencarian Fakta Eksplisit dan Verifikasi Benar–Salah",
       "klasifikasi": "INTI",
       "file": "content/lbi/lbi-01-01.json",
       "catatan_tambalan": "",
       "status": "todo",
-      "last_editor": "ag-setup",
+      "last_editor": "gemini-mcp",
       "notes": "",
       "pola": "T4",
       "modifiers": [],
@@ -1228,21 +1327,21 @@
       "judul": "Verifikasi Pernyataan Sesuai/Tidak Sesuai Teks",
       "klasifikasi": "INTI",
       "file": "content/lbi/lbi-01-02.json",
-      "catatan_tambalan": "",
+      "catatan_tambalan": "Digabung ke lbi-01-01 (lihat data/curriculum_map.json).",
       "status": "todo",
-      "last_editor": "ag-setup",
+      "last_editor": "gemini-mcp",
       "notes": "",
-      "pola": "T4",
+      "pola": "MERGED",
       "modifiers": [],
-      "klaster_format": "K16",
-      "peran_sampel": "kloning_patokan",
-      "patokan_rujukan": "lbi-03-03",
+      "klaster_format": "MERGED",
+      "peran_sampel": "merged",
+      "patokan_rujukan": "lbi-01-01",
       "sampel_prioritas": false
     },
     {
       "kode": "lbi-01-03",
       "subtes": "LBI",
-      "judul": "Identifikasi Pokok Bahasan Tiap Paragraf",
+      "judul": "Pokok Bahasan dan Fungsi Antarparagraf",
       "klasifikasi": "INTI",
       "file": "content/lbi/lbi-01-03.json",
       "catatan_tambalan": "",
@@ -1276,7 +1375,7 @@
     {
       "kode": "lbi-02-02",
       "subtes": "LBI",
-      "judul": "Hubungan Antarparagraf dan Antarteks",
+      "judul": "Perbandingan dan Sintesis Antarteks (Dua Teks)",
       "klasifikasi": "INTI",
       "file": "content/lbi/lbi-02-02.json",
       "catatan_tambalan": "",
@@ -1293,7 +1392,7 @@
     {
       "kode": "lbi-02-03",
       "subtes": "LBI",
-      "judul": "Evaluasi Kredibilitas, Opini, dan Fakta dalam Bacaan",
+      "judul": "Evaluasi Kredibilitas, Fakta–Opini, dan Metodologi Bacaan",
       "klasifikasi": "INTI",
       "file": "content/lbi/lbi-02-03.json",
       "catatan_tambalan": "",
@@ -1329,10 +1428,10 @@
     {
       "kode": "lbi-03-01",
       "subtes": "LBI",
-      "judul": "Unsur Intrinsik, Konflik, dan Pesan Teks Sastra",
+      "judul": "Literasi Teks Sastra (Prosa dan Puisi Modern)",
       "klasifikasi": "PENGAYAAN",
       "file": "content/lbi/lbi-03-01.json",
-      "catatan_tambalan": "LIP SNPMB 2027: gabung dengan lbi-03-02 jadi 1 [PENGAYAAN] + puisi; Saintek/Soshum fokus glosarium mikro 8-10 istilah + bedah wacana.",
+      "catatan_tambalan": "",
       "status": "todo",
       "last_editor": "ag-setup",
       "notes": "",
@@ -1762,7 +1861,7 @@
     {
       "kode": "pm-02-04",
       "subtes": "PM",
-      "judul": "Barisan dan Pertumbuhan/Peluruhan Eksponensial",
+      "judul": "Barisan, Piecewise Sequence, dan Pertumbuhan/Peluruhan Eksponensial",
       "klasifikasi": "INTI",
       "file": "content/pm/pm-02-04.json",
       "catatan_tambalan": "",
@@ -1798,7 +1897,7 @@
     {
       "kode": "pm-03-02",
       "subtes": "PM",
-      "judul": "Luas dan Volume Bangun Gabungan dalam Konteks Fisik",
+      "judul": "Luas, Volume Bangun Gabungan, dan Lingkaran Fisik",
       "klasifikasi": "INTI",
       "file": "content/pm/pm-03-02.json",
       "catatan_tambalan": "",

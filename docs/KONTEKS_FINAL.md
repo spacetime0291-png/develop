@@ -12,27 +12,19 @@ Dokumen ini mengunci seluruh keputusan final kurikulum, standar konten v2 (mobil
 - **SSOT Video Final**: seluruh keputusan arsitektur & produksi video mengacu ke [KONTEKS_VIDEO_FINAL.md](KONTEKS_VIDEO_FINAL.md). Folder `web_player/` adalah **LEGACY** dan dilarang dihidupkan kembali.
 - **Rangkuman & drilling**: rangkuman dibuat ulang belakangan; bank soal drilling tetap memakai data lama yang disesuaikan seperlunya.
 
-## 2. Kurikulum Acuan (106 Sub-bab + 3 Tambalan Terarah)
+## 2. Kurikulum Acuan (102 Sub-bab Materi Murni — Decoupled dari Bank Soal)
 
-Sumber dasar: [final_silabus_106.md](final_silabus_106.md) (7 subtes, 106 sub-bab, 469 variasi), ditambah **3 Tambalan Terarah**:
+Sumber dasar: [final_silabus_106.md](final_silabus_106.md) (**7 subtes, 102 sub-bab materi aktif**, tanpa *tambalan numpang* dan bebas duplikasi lintas subtes). Pemetaan fleksibel terhadap 106 ID bank soal drilling lama dikunci di `data/curriculum_map.json` (tanpa mendaur ulang ID bank soal):
 
-1. **LBI → LIP (SNPMB 2027, 2 fokus Saintek/Soshum)**
-   - Gabung `lbi-03-01` + `lbi-03-02` menjadi 1 modul `[PENGAYAAN]` + puisi.
-   - Modul Saintek/Soshum fokus pada glosarium mikro 8–10 istilah + bedah wacana.
-2. **LBE 12 → 8 sub-bab**
-   - Gabung pasangan berikut (materi modul `MERGED` wajib diserap ke modul target):
-     - `lbe-01-01` + `lbe-03-05`
-     - `lbe-01-02` + `lbe-03-02`
-     - `lbe-01-03` + `lbe-03-03`
-     - `lbe-02-01` + `lbe-02-02`
-3. **PPU & celah variasi kecil**
-   - Gabung `ppu-01-03` + `ppu-01-04` dan `ppu-04-01` + `ppu-04-02`.
-   - Tambahkan **K-T-S-P** di `pbm-01-03`.
-   - Sisipkan **Logaritma Dasar** di `pk-01-02`.
-   - Sisipkan **Data Berkelompok** di `pk-04-01`.
-   - Tambahkan **Singkatan/Elipsis** di PBM.
-   - Tambahkan **Hedging/Inversion** & **Passage-Thread Hybrid** di LBE.
-   - Tambahkan **Piecewise Sequence** & **Roda Berputar** di PM.
+1. **Pemecahan Sub-bab Gemuk (1 Sub-bab = 1 Mekanisme Kerja):**
+   - **PBM:** `pbm-01-03` murni *Kata Baku & Serapan*, sedangkan **Peluluhan K-T-S-P** mandiri di `pbm-01-05`; `pbm-02-01` murni *Tanda Koma (EYD V)*, sedangkan **Tanda Titik & Titik Koma** mandiri di `pbm-02-05`; Singkatan/Akronim/Gelar resmi di `pbm-01-04` dan Elipsis/Garis Miring di `pbm-02-03`.
+   - **PK:** `pk-01-02` murni *Eksponen & Bentuk Akar*, sedangkan **Logaritma Dasar** mandiri di `pk-01-06`; `pk-01-04` murni *Linear & Rasional*, sedangkan **Nilai Mutlak** mandiri di `pk-01-07`; **Bangun Datar** dipecah menjadi `pk-05-02` (*Segitiga, Pythagoras & Kesebangunan*) dan `pk-05-05` (*Segi Empat, Lingkaran & Luas Arsiran*); **Data Berkelompok** resmi di `pk-04-01`; `pk-06-02` (*Trigonometri Segitiga Siku-Siku*) dinaikkan ke `[INTI]`.
+2. **Konsolidasi Modul Tumpang Tindih (9 Legacy `MERGED` di `data/curriculum_map.json`):**
+   - **PPU (13 aktif):** `ppu-01-04` → `ppu-01-03`, `ppu-02-04` → `ppu-02-03`, `ppu-04-02` → `ppu-04-01`.
+   - **LIP/LBI (10 aktif):** `lbi-01-02` → `lbi-01-01` (Fakta & Verifikasi B/S), `lbi-03-02` → `lbi-03-01` (Prosa & Puisi `[PENGAYAAN]`). Bab 1 fokus teknik bedah wacana; Bab 2 fokus anatomi genre (Saintek, Soshum, Ulasan, Sastra) + glosarium mikro 8–10 istilah tanpa mengulang teori Bab 1.
+   - **LBE (8 aktif):** `lbe-03-05` → `lbe-01-01`, `lbe-03-02` → `lbe-01-02`, `lbe-03-03` → `lbe-01-03`, `lbe-02-02` → `lbe-02-01` (+ *Hedging/Inversion* & *Passage-Thread Hybrid*).
+3. **Pemilik Tunggal (*Single Owner Rule*):**
+   - Penggabungan/pemisahan kalimat dipusatkan di `pbm-04-02` (dicabut dari `ppu-03-02`); pengurutan kalimat acak di `pbm-04-04` (dicabut dari `ppu-04-01`); pencerminan di `pk-06-01` (dicabut dari `pk-05-04`); sabuk katrol & roda berputar di `pm-03-02` (dicabut dari `pm-03-01`); *Piecewise Sequence* di `pm-02-04`; peluang satu langkah PU di `pu-03-03`.
 
 ## 3. Standar Konten v2 (Mobile-First 360px & 6 Pola Terdiferensiasi)
 
@@ -85,7 +77,7 @@ Referensi struktur JSON aktif: [schema_materi_reference.txt](schema_materi_refer
 
 ## 4. Protokol Kerja Baku `@Utbk-Mcp` & Alur HP
 
-> **Kunci Fase Aktif (Fokus Pola Materi Dasar):** Pekerjaan ke depan **HANYA** menggarap **28 sampel pola dasar** (`sampel_prioritas: true`: 18 `patokan_klaster` + 10 `unik_manual` di [PETA_SAMPEL_IDENTIK.md](PETA_SAMPEL_IDENTIK.md)). Seluruh 71 modul `kloning_patokan` dan 7 `merged` **ditahan & disembunyikan** dari preview deploy (`scripts/build_preview.py --all` default mode Pola Dasar; `--full` baru dibuka setelah fase review pola dasar selesai).
+> **Kunci Fase Aktif (Fokus Pola Materi Dasar):** Pekerjaan ke depan **HANYA** menggarap **28 sampel pola dasar** (`sampel_prioritas: true`: 18 `patokan_klaster` + 10 `unik_manual` di [PETA_SAMPEL_IDENTIK.md](PETA_SAMPEL_IDENTIK.md)). Seluruh 74 modul `kloning_patokan` dan 9 `merged` **ditahan & disembunyikan** dari preview deploy (`scripts/build_preview.py --all` default mode Pola Dasar; `--full` baru dibuka setelah fase review pola dasar selesai).
 
 ### Protokol Kerja Baku `@Utbk-Mcp`
 1. **Cek Gate Fase Aktif & baca acuan hemat token:** baca [PROMPT_POLA.md](PROMPT_POLA.md) + panggil `repo_read(action: "context", kode: ...)`. Pastikan `sampel_prioritas: true` selama fase review pola dasar aktif (jangan garap modul `kloning_patokan` kecuali user secara eksplisit membuka fase produksi massal).

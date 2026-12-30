@@ -19,7 +19,7 @@ Wajib dibaca sebelum menyusun atau merevisi materi/naskah video. **Selama fase r
    - Pertahankan `<svg>...</svg>` utuh dengan atribut `viewBox`. Jangan pernah meninggalkan placeholder SVG terpotong.
 
 3. **Validasi, Preview 360px (Mode Pola Dasar), & Tracker Wajib**
-   - **FASE AKTIF — FOKUS 28 SAMPEL TEKS & 28 SAMPEL VIDEO:** Seluruh pengerjaan materi teks saat ini **HANYA** untuk 28 modul `sampel_prioritas: true` (`18 patokan_klaster` `K01`–`K18` + `10 unik_manual` `U01`–`U10`). Seluruh pengerjaan video **HANYA** untuk 28 episode `sampel_video_prioritas: true` (`21 patokan_klaster` `VK01`–`VK21` + `7 unik_manual` `VU01`–`VU07`, mulai bersih dari `0/28`). **Dilarang** menggarap 71 modul teks / 118 episode video `kloning_patokan` sebelum fase review pola dasar selesai.
+   - **FASE AKTIF — FOKUS 28 SAMPEL TEKS & 28 SAMPEL VIDEO:** Seluruh pengerjaan materi teks saat ini **HANYA** untuk 28 modul `sampel_prioritas: true` (`18 patokan_klaster` `K01`–`K18` + `10 unik_manual` `U01`–`U10`, dari total 102 modul aktif decoupled; peta bank soal di `data/curriculum_map.json`). Seluruh pengerjaan video **HANYA** untuk 28 episode `sampel_video_prioritas: true` (`21 patokan_klaster` `VK01`–`VK21` + `7 unik_manual` `VU01`–`VU07`, dari total 147 episode, mulai bersih dari `0/28`). **Dilarang** menggarap 74 modul teks / 119 episode video `kloning_patokan` sebelum fase review pola dasar selesai.
    - Selalu `git pull --rebase` sebelum mengedit.
    - Validasi setiap perubahan:
      ```bash
