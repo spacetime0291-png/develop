@@ -1863,14 +1863,63 @@
   }
 </style>
   <style id="v3-ref-sync">
+    .v3-ref-box {
+      border: 1.5px solid var(--ref-accent, #0EA5E9);
+      border-left: 4px solid var(--ref-accent, #0EA5E9);
+      background: #F8FAFC;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    html.dark .v3-ref-box {
+      border-color: rgba(56, 189, 248, 0.55);
+      border-left: 4px solid var(--ref-accent, #38BDF8);
+      background: #132038;
+      box-shadow: 0 4px 16px rgba(2, 6, 23, 0.5), inset 0 1px 0 rgba(148, 163, 184, 0.14);
+    }
+    .v3-ref-box > summary {
+      background: linear-gradient(90deg, rgba(14, 165, 233, 0.12) 0%, rgba(248, 250, 252, 0.96) 100%);
+      padding: 13px 14px;
+    }
+    html.dark .v3-ref-box > summary {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.22) 0%, rgba(23, 37, 64, 0.95) 100%);
+    }
+    .v3-ref-box > summary:hover {
+      filter: brightness(1.06);
+    }
+    .v3-ref-title {
+      color: #0F172A;
+      font-weight: 800;
+    }
+    html.dark .v3-ref-title {
+      color: #F8FAFC;
+      font-weight: 800;
+    }
+    .v3-ref-count {
+      background: rgba(14, 165, 233, 0.14);
+      color: #0369A1;
+      border: 1px solid rgba(14, 165, 233, 0.35);
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    html.dark .v3-ref-count {
+      background: rgba(56, 189, 248, 0.2);
+      color: #BAE6FD;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+    }
+    .v3-ref-chev {
+      color: var(--ref-accent, #38BDF8);
+      opacity: 1;
+    }
     .v3-ref-box[open] {
-      border-left-width: 1.5px;
-      border-left-color: var(--border-strong);
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+      border-color: var(--ref-accent, #0EA5E9);
+      border-left-width: 4px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
     }
     html.dark .v3-ref-box[open] {
-      border-left-color: #334155;
-      box-shadow: 0 6px 20px rgba(2, 6, 23, 0.6);
+      border-color: rgba(56, 189, 248, 0.72);
+      border-left-color: var(--ref-accent, #38BDF8);
+      box-shadow: 0 8px 24px rgba(2, 6, 23, 0.65);
     }
     .v3-ref-body {
       overflow: hidden;
@@ -2001,21 +2050,29 @@
     .v3-table.v3-pair-list-table {
       min-width: 0;
       width: 100%;
+      max-width: 100%;
       table-layout: fixed;
     }
     .v3-table.v3-pair-list-table th,
     .v3-table.v3-pair-list-table td {
-      padding: 8px 10px;
-      font-size: calc(13.5px * var(--font-scale));
-      line-height: 1.48;
+      padding: 8px 9px;
+      font-size: calc(13px * var(--font-scale));
+      line-height: 1.45;
       white-space: normal;
       overflow-wrap: break-word;
+      word-break: break-word;
       vertical-align: top;
+    }
+    .v3-table.v3-pair-list-table tbody tr:nth-child(even) {
+      background: rgba(148, 163, 184, 0.06);
+    }
+    html.dark .v3-table.v3-pair-list-table tbody tr:nth-child(even) {
+      background: rgba(56, 189, 248, 0.05);
     }
     .v3-table.v3-pair-list-table td.v3-pair-key {
       font-weight: 700;
       color: var(--text-strong);
-      border-right: 1px solid rgba(148, 163, 184, 0.2);
+      border-right: 1px solid rgba(148, 163, 184, 0.24);
     }
     .v3-table.v3-pair-list-table td.v3-pair-val {
       color: var(--text-main);
@@ -2136,7 +2193,7 @@
 <section class="v3-zone" aria-labelledby="zona3-title"><div class="v3-z3-head"><span class="v3-eyebrow-muted" style="text-transform:uppercase;letter-spacing:.05em;font-weight:700;">Zona 3 &bull; Active Recall</span><h2 id="zona3-title">Uji Pemahaman (3 Soal Sulit &mdash; 5 Opsi UTBK)</h2></div><div class="v3-card v3-card-stack v3-soal-card" data-soal-no="1" data-kunci="C"><div class="v3-soal-head"><div class="v3-badge-row"><span class="v3-tag slate">Soal 1</span><span class="v3-tag blue">PG 5 Opsi</span></div><span class="v3-status-pill"></span></div><div class="v3-md"><p>Sebuah lembaga riset menetapkan bahwa peneliti tidak mungkin memperoleh hibah publikasi tanpa memiliki indeks sitasi lebih dari 12 dan tingkat plagiarisme tidak melebihi 15%. Sementara itu, makalah langsung masuk tahap peninjauan cepat apabila dikirim sebelum 10 Mei dan menyertakan data mentah.</p><p>Pada periode ini, makalah dr. Hadi telah memperoleh hibah publikasi. Selain itu, makalah tersebut dikirim pada 8 Mei, meskipun belum menyertakan data mentah.</p><p><strong>Simpulan manakah yang pasti benar mengenai makalah dr. Hadi?</strong></p></div><div class="v3-soal-opts"><button type="button" class="v3-quiz-opt" data-quiz-key="A"><span class="v3-quiz-badge">A</span><span class="v3-quiz-text v3-inline">Indeks sitasinya minimal 12, plagiarismenya maksimal 15%, dan makalahnya belum tentu masuk peninjauan cepat.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="B"><span class="v3-quiz-badge">B</span><span class="v3-quiz-text v3-inline">Indeks sitasinya di atas 12, plagiarismenya kurang dari 15%, dan makalahnya belum tentu masuk peninjauan cepat.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="C"><span class="v3-quiz-badge">C</span><span class="v3-quiz-text v3-inline">Indeks sitasinya di atas 12, plagiarismenya paling tinggi 15%, dan makalahnya belum tentu masuk peninjauan cepat.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="D"><span class="v3-quiz-badge">D</span><span class="v3-quiz-text v3-inline">Indeks sitasinya di atas 12, plagiarismenya paling tinggi 15%, dan makalahnya pasti ditolak dari peninjauan cepat.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="E"><span class="v3-quiz-badge">E</span><span class="v3-quiz-text v3-inline">Indeks sitasinya di atas 12, plagiarismenya paling tinggi 15%, dan makalahnya pasti masuk peninjauan cepat.</span></button></div><div><button type="button" class="v3-acc-btn" aria-expanded="false"><span class="v3-acc-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Pembahasan &amp; Analisis Pengecoh</span></span><svg class="v3-acc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="v3-acc-body"><div class="v3-kunci-line">Kunci Jawaban: <span>C</span></div><div class="v3-md"><p><strong>Pembahasan (Syarat Perlu Tanpa + Batas Angka + Syarat Majemuk Dan + Kata Kontras):</strong></p><p>Karena makalah dr. Hadi telah memperoleh hibah publikasi, kedua syarat wajibnya pasti terpenuhi: indeks sitasi di atas 12 (<code>&gt; 12</code>) dan tingkat plagiarisme paling tinggi 15% (<code>≤ 15%</code>). Pada aturan kedua, pengiriman 8 Mei tidak disertai data mentah (kata <em>meskipun</em> tetap berfungsi sebagai <em>dan</em>), sehingga syarat cukup belum lengkap dan status peninjauan cepatnya <strong>belum tentu</strong>.</p><ul><li><strong>Opsi A salah</strong> karena menggeser batas lebih dari 12 (<code>&gt; 12</code>) menjadi minimal 12 (<code>≥ 12</code>).</li><li><strong>Opsi B salah</strong> karena mempersempit batas tidak melebihi 15% (<code>≤ 15%</code>) menjadi kurang dari 15% (<code>&lt; 15%</code>).</li><li><strong>Opsi D salah</strong> karena mengira gagalnya syarat cukup (<em>apabila</em>) otomatis memblokir peninjauan cepat, padahal bisa saja ada jalur lain.</li><li><strong>Opsi E salah</strong> karena mengabaikan fakta setelah kata <em>meskipun</em> pada syarat majemuk <em>dan</em>.</li></ul></div></div></div></div><div class="v3-card v3-card-stack v3-soal-card" data-soal-no="2" data-kunci="E"><div class="v3-soal-head"><div class="v3-badge-row"><span class="v3-tag slate">Soal 2</span><span class="v3-tag blue">PG 5 Opsi</span></div><span class="v3-status-pill"></span></div><div class="v3-md"><p>Di sebuah klinik rawat jalan, pasien dilarang menebus obat racikan di loket cepat, kecuali jumlah item resepnya kurang dari 4 jenis. Selain itu, pasien mendapatkan layanan antar gratis jika dan hanya jika termasuk kelompok lansia atau tinggal dalam radius maksimal 3 km dari klinik.</p><p>Pagi ini, Pak Arman membawa resep berisi tepat 4 jenis obat, berusia 68 tahun (kelompok lansia), dan tinggal berjarak 2 km dari klinik. Bu Ratna membawa resep berisi 2 jenis obat, bukan lansia, dan tinggal berjarak 5 km dari klinik.</p><p><strong>Berdasarkan ketentuan klinik tersebut, simpulan manakah yang pasti benar?</strong></p></div><div class="v3-soal-opts"><button type="button" class="v3-quiz-opt" data-quiz-key="A"><span class="v3-quiz-badge">A</span><span class="v3-quiz-text v3-inline">Pak Arman pasti dilarang di loket cepat dan gagal mendapat antar gratis, sedangkan Bu Ratna pasti tidak mendapat antar gratis.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="B"><span class="v3-quiz-badge">B</span><span class="v3-quiz-text v3-inline">Pak Arman belum tentu dilarang di loket cepat dan pasti mendapat antar gratis, sedangkan Bu Ratna belum tentu boleh di loket cepat.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="C"><span class="v3-quiz-badge">C</span><span class="v3-quiz-text v3-inline">Pak Arman pasti dilarang di loket cepat dan pasti mendapat antar gratis, sedangkan Bu Ratna pasti boleh di loket cepat.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="D"><span class="v3-quiz-badge">D</span><span class="v3-quiz-text v3-inline">Pak Arman pasti dilarang di loket cepat dan pasti mendapat antar gratis, sedangkan Bu Ratna belum tentu gagal mendapat antar gratis.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="E"><span class="v3-quiz-badge">E</span><span class="v3-quiz-text v3-inline">Pak Arman pasti dilarang di loket cepat dan pasti mendapat antar gratis, sedangkan Bu Ratna belum tentu boleh di loket cepat.</span></button></div><div><button type="button" class="v3-acc-btn" aria-expanded="false"><span class="v3-acc-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Pembahasan &amp; Analisis Pengecoh</span></span><svg class="v3-acc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="v3-acc-body"><div class="v3-kunci-line">Kunci Jawaban: <span>E</span></div><div class="v3-md"><p><strong>Pembahasan (Kecuali Larangan + Batas Angka + Jika dan Hanya Jika + Atau Inklusif):</strong></p><p>Resep Pak Arman berisi tepat 4 jenis (belum memenuhi <em>kurang dari 4</em>), sehingga ia <strong>pasti dilarang</strong> menebus di loket cepat. Ia juga memenuhi kedua syarat <em>atau</em> inklusif (lansia sekaligus berjarak 2 km <code>≤ 3 km</code>), sehingga pada aturan dua arah (<em>jika dan hanya jika</em>) ia <strong>pasti mendapat antar gratis</strong>. Sementara itu, resep Bu Ratna (2 jenis) memenuhi pengecualian <em>kecuali</em>, tetapi itu baru membuka peluang izin (<strong>belum tentu boleh</strong> di loket cepat), dan karena kedua syarat <em>atau</em> gagal, ia <strong>pasti tidak mendapat</strong> antar gratis.</p><ul><li><strong>Opsi A salah</strong> karena mengira kata <em>atau</em> bersifat eksklusif sehingga Pak Arman gugur saat memenuhi keduanya.</li><li><strong>Opsi B salah</strong> karena menganggap tepat 4 jenis sudah memenuhi syarat kurang dari 4 jenis.</li><li><strong>Opsi C salah</strong> karena mengira lolos dari kata <em>kecuali</em> pada kalimat larangan otomatis menjamin Bu Ratna pasti boleh di loket cepat.</li><li><strong>Opsi D salah</strong> karena membuka peluang jalur cadangan bagi Bu Ratna, padahal aturan <em>jika dan hanya jika</em> mengunci kedua arah.</li></ul></div></div></div></div><div class="v3-card v3-card-stack v3-soal-card" data-soal-no="3" data-kunci="A"><div class="v3-soal-head"><div class="v3-badge-row"><span class="v3-tag slate">Soal 3</span><span class="v3-tag blue">PG 5 Opsi</span></div><span class="v3-status-pill"></span></div><div class="v3-md"><p>Sistem cadangan listrik gedung aktif apabila pasokan PLN padam atau tegangan turun di bawah 190 volt; saat sistem cadangan aktif, gedung menyalakan generator diesel atau baterai surya. Sementara itu, ruang server memutus pendingin utama hanya jika suhu ruang berada di bawah 16°C.</p><p>Sore ini, pasokan PLN normal dan tegangan stabil di 220 volt, namun sistem cadangan tetap diaktifkan teknisi untuk pengujian dengan menyalakan baterai surya saja (generator diesel mati). Di saat yang sama, suhu ruang server tercatat 18°C, tetapi sistem ruang server memutus pendingin utama.</p><p><strong>Berdasarkan ketentuan sistem gedung tersebut, evaluasi manakah yang tepat mengenai kejadian sore ini?</strong></p></div><div class="v3-soal-opts"><button type="button" class="v3-quiz-opt" data-quiz-key="A"><span class="v3-quiz-badge">A</span><span class="v3-quiz-text v3-inline">Aktivasi sistem cadangan tidak melanggar ketentuan gedung, sedangkan pemutusan pendingin ruang server jelas melanggar ketentuan.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="B"><span class="v3-quiz-badge">B</span><span class="v3-quiz-text v3-inline">Aktivasi sistem cadangan melanggar ketentuan karena pasokan normal, sedangkan pemutusan pendingin ruang server tidak melanggar ketentuan.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="C"><span class="v3-quiz-badge">C</span><span class="v3-quiz-text v3-inline">Baik aktivasi sistem cadangan maupun pemutusan pendingin ruang server sama-sama tidak melanggar ketentuan sistem gedung.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="D"><span class="v3-quiz-badge">D</span><span class="v3-quiz-text v3-inline">Baik aktivasi sistem cadangan maupun pemutusan pendingin ruang server sama-sama melanggar ketentuan karena generator mati.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="E"><span class="v3-quiz-badge">E</span><span class="v3-quiz-text v3-inline">Aktivasi sistem cadangan melanggar ketentuan karena generator mati, sedangkan pemutusan pendingin ruang server tidak melanggar ketentuan.</span></button></div><div><button type="button" class="v3-acc-btn" aria-expanded="false"><span class="v3-acc-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Pembahasan &amp; Analisis Pengecoh</span></span><svg class="v3-acc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="v3-acc-body"><div class="v3-kunci-line">Kunci Jawaban: <span>A</span></div><div class="v3-md"><p><strong>Pembahasan (Uji Pelanggaran Satu Arah + Akibat Atau Inklusif + Syarat Perlu Hanya Jika):</strong></p><p>Aturan aktivasi sistem cadangan bersifat satu arah (<em>apabila</em>), sehingga menyalakan sistem cadangan untuk pengujian saat pasokan normal <strong>tidak melanggar</strong> aturan. Saat sistem cadangan aktif, menyalakan baterai surya saja sudah memenuhi syarat akibat <em>atau</em> (cukup minimal satu). Sebaliknya, pada ruang server berlaku syarat perlu <em>hanya jika</em> (<code>memutus pendingin → suhu &lt; 16°C</code>); karena pendingin diputus padahal suhu 18°C (tidak di bawah 16°C), kejadian itu <strong>jelas melanggar</strong> ketentuan.</p><ul><li><strong>Opsi B salah</strong> karena menyamakan <em>apabila</em> dengan syarat dua arah sekaligus membalik arah <em>hanya jika</em>.</li><li><strong>Opsi C salah</strong> karena membalik arah <em>hanya jika</em> dan mengira pemutusan saat suhu 18°C tetap sah.</li><li><strong>Opsi D salah</strong> karena mengubah kata <em>atau</em> pada sumber daya cadangan menjadi <em>dan</em> (menuntut generator dan baterai menyala bersamaan).</li><li><strong>Opsi E salah</strong> karena menuntut generator ikut menyala pada pola <em>atau</em> sekaligus membalik arah <em>hanya jika</em>.</li></ul></div></div></div></div></section>
       <footer class="v3-page-footer">
         <a href="index.html" class="v3-back-footer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Kembali ke Daftar Preview</span></a>
-        <span class="v3-meta-foot">content/pu/pu-02-01.json &middot; 2026-12-30 21:24 WIB</span>
+        <span class="v3-meta-foot">content/pu/pu-02-01.json &middot; 2026-12-30 21:27 WIB</span>
       </footer>
     </article>
   </main>
