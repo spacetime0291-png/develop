@@ -5959,16 +5959,14 @@ def _render_v3_materi_lengkap(dml: dict) -> str:
             continue
         color_cls = f"v3-ref-c{((idx - 1) % 6) + 1}"
         rows: list[str] = []
+        pairs_2col: list[tuple[str, str]] = []
         for b in butir:
             if is_col2:
                 baku_txt = str(b.get("baku") or b.get("judul_poin") or "").strip()
                 tidak_baku_txt = str(b.get("tidak_baku") or b.get("contoh_penerapan") or "").strip()
                 if not baku_txt and not tidak_baku_txt:
                     continue
-                rows.append(
-                    f'<tr><td class="v3-baku-ok v3-inline">{render_inline_md(baku_txt) if baku_txt else "&mdash;"}</td>'
-                    f'<td class="v3-baku-err v3-inline">{render_inline_md(tidak_baku_txt) if tidak_baku_txt else "&mdash;"}</td></tr>'
-                )
+                pairs_2col.append((baku_txt, tidak_baku_txt))
                 continue
 
             poin = str(b.get("judul_poin") or "").strip()
@@ -6013,16 +6011,44 @@ def _render_v3_materi_lengkap(dml: dict) -> str:
 
             rows.append(f"<tr><td>{col1}</td><td>{col2}</td><td>{col3}</td></tr>")
 
-        count_lbl = f"{len(rows)} kata" if is_col2 else f"{len(rows)} poin"
         if is_col2:
+            if not pairs_2col:
+                continue
+            max_rows = 8
+            num_pairs = max(1, (len(pairs_2col) + max_rows - 1) // max_rows)
+            row_count = (len(pairs_2col) + num_pairs - 1) // num_pairs
+            head_cells: list[str] = []
+            for p_idx in range(num_pairs):
+                start_cls = " v3-pair-start" if p_idx > 0 else ""
+                end_cls = " v3-pair-end" if p_idx < num_pairs - 1 else ""
+                head_cells.append(f'<th class="v3-baku-th-ok{start_cls}">{html.escape(c1)}</th>')
+                head_cells.append(f'<th class="v3-baku-th-err{end_cls}">{html.escape(c2)}</th>')
+            grid_rows: list[str] = []
+            for r_idx in range(row_count):
+                row_cells: list[str] = []
+                for p_idx in range(num_pairs):
+                    item_idx = p_idx * row_count + r_idx
+                    start_cls = " v3-pair-start" if p_idx > 0 else ""
+                    end_cls = " v3-pair-end" if p_idx < num_pairs - 1 else ""
+                    if item_idx < len(pairs_2col):
+                        baku_txt, tidak_baku_txt = pairs_2col[item_idx]
+                        ok_html = render_inline_md(baku_txt) if baku_txt else "&mdash;"
+                        err_html = render_inline_md(tidak_baku_txt) if tidak_baku_txt else "&mdash;"
+                    else:
+                        ok_html = ""
+                        err_html = ""
+                    row_cells.append(f'<td class="v3-baku-ok v3-inline{start_cls}">{ok_html}</td>')
+                    row_cells.append(f'<td class="v3-baku-err v3-inline{end_cls}">{err_html}</td>')
+                grid_rows.append(f'<tr>{"".join(row_cells)}</tr>')
+            count_lbl = f"{len(pairs_2col)} kata"
             table_html = (
-                '<div class="v3-table-wrap"><table class="v3-table v3-ref-table cols-2 v3-baku-table">'
-                f'<thead><tr><th style="width:50%">{html.escape(c1)}</th>'
-                f'<th style="width:50%">{html.escape(c2)}</th></tr></thead>'
-                f'<tbody>{"".join(rows)}</tbody>'
+                '<div class="v3-table-wrap v3-baku-wrap"><table class="v3-table v3-ref-table v3-baku-table">'
+                f'<thead><tr>{"".join(head_cells)}</tr></thead>'
+                f'<tbody>{"".join(grid_rows)}</tbody>'
                 "</table></div>"
             )
         else:
+            count_lbl = f"{len(rows)} poin"
             table_html = (
                 '<div class="v3-table-wrap"><table class="v3-table v3-ref-table">'
                 f'<thead><tr><th style="width:28%">{html.escape(c1)}</th>'
@@ -6478,25 +6504,67 @@ def wrap_preview_v3_html(
     .v3-ref-close-btn:hover {{ background: var(--surface-alt); }}
     html.dark .v3-ref-close-btn:hover {{ background: #1E2E4C; }}
     .v3-ref-close-btn:active {{ transform: scale(0.985); }}
+    .v3-baku-wrap {{
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }}
     .v3-table.v3-baku-table {{
-      min-width: 0;
-      width: 100%;
-      table-layout: fixed;
+      min-width: 100%;
+      width: max-content;
+      table-layout: auto;
+      border-collapse: collapse;
     }}
     .v3-table.v3-baku-table th,
     .v3-table.v3-baku-table td {{
-      padding: 8px 10px;
-      font-size: calc(14px * var(--font-scale));
+      padding: 5px 9px;
+      font-size: calc(13px * var(--font-scale));
+      line-height: 1.32;
+      white-space: nowrap;
+      vertical-align: middle;
+    }}
+    .v3-table.v3-baku-table th {{
+      padding: 6px 9px;
+      font-size: calc(12px * var(--font-scale));
+      letter-spacing: 0.01em;
+    }}
+    .v3-table.v3-baku-table th.v3-baku-th-ok {{
+      color: #047857;
+      border-right: 1px solid rgba(148, 163, 184, 0.28);
+    }}
+    html.dark .v3-table.v3-baku-table th.v3-baku-th-ok {{
+      color: #6EE7B7;
+      border-right-color: rgba(148, 163, 184, 0.2);
+    }}
+    .v3-table.v3-baku-table th.v3-baku-th-err {{
+      color: #B91C1C;
+    }}
+    html.dark .v3-table.v3-baku-table th.v3-baku-th-err {{
+      color: #FCA5A5;
     }}
     .v3-baku-ok {{
       font-weight: 700;
       color: #047857;
+      border-right: 1px solid rgba(148, 163, 184, 0.25);
     }}
-    html.dark .v3-baku-ok {{ color: #6EE7B7; }}
+    html.dark .v3-baku-ok {{
+      color: #6EE7B7;
+      border-right-color: rgba(148, 163, 184, 0.16);
+    }}
     .v3-baku-err {{
       color: #B91C1C;
     }}
     html.dark .v3-baku-err {{ color: #FCA5A5; }}
+    .v3-table.v3-baku-table .v3-pair-end {{
+      border-right: 3px solid #64748B;
+      padding-right: 12px;
+    }}
+    html.dark .v3-table.v3-baku-table .v3-pair-end {{
+      border-right: 3px solid #475569;
+      box-shadow: inset -1px 0 0 rgba(56, 189, 248, 0.35);
+    }}
+    .v3-table.v3-baku-table .v3-pair-start {{
+      padding-left: 12px;
+    }}
   </style>{KATEX_HEAD}
 </head>
 <body>

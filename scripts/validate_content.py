@@ -362,6 +362,12 @@ def check_pattern_rules(
                         f"[TABEL_LACI/{status}] Seluruh kelompok wajib buka_default: false (masih terbuka: {', '.join(open_groups[:3])})."
                     )
                 is_glossary = "glosarium" in str(dml.get("judul_blok") or "").lower()
+                raw_dml_labels = dml.get("label_kolom") if isinstance(dml.get("label_kolom"), dict) else {}
+                is_pair_list = (
+                    bool(raw_dml_labels.get("kolom_1"))
+                    and bool(raw_dml_labels.get("kolom_2"))
+                    and not str(raw_dml_labels.get("kolom_3") or "").strip()
+                )
                 if len(kelompok) > 6:
                     target.append(f"[V5] detail_materi_lengkap memiliki {len(kelompok)} kelompok (batas maksimal: 6).")
                 total_butir = 0
@@ -372,7 +378,7 @@ def check_pattern_rules(
                         continue
                     butir = k.get("butir") or []
                     total_butir += len(butir)
-                    cap = 12 if (is_glossary and len(kelompok) <= 2) else 10
+                    cap = 30 if is_pair_list else (12 if (is_glossary and len(kelompok) <= 2) else 10)
                     if len(butir) > cap:
                         target.append(
                             f"[V5] Kelompok '{k.get('nama_kelompok')}' memiliki {len(butir)} butir (maks {cap})."
