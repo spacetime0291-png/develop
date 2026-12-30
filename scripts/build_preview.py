@@ -4349,6 +4349,65 @@ PREVIEW_V3_DAAE53D_CSS = """
     color: var(--wrong-label);
     margin-right: 4px;
   }
+  .v3-table.cols-2 {
+    min-width: 0;
+    width: 100%;
+    table-layout: fixed;
+  }
+  .v3-table.cols-2 th,
+  .v3-table.cols-2 td {
+    padding: 11px 10px;
+    overflow-wrap: anywhere;
+  }
+  .v3-table.cols-2 tbody tr {
+    border-bottom: 1.5px solid var(--border-strong);
+  }
+  .v3-col1-3row {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .v3-col1-r1 {
+    font-weight: 800;
+    font-size: calc(14.5px * var(--font-scale));
+    color: var(--blue-title);
+    line-height: 1.35;
+    padding-bottom: 6px;
+  }
+  .v3-col1-r2 {
+    padding: 6px 0;
+    border-top: 1px dashed var(--border-strong);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .v3-col1-r3 {
+    padding-top: 6px;
+    border-top: 1px dashed var(--border-strong);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .v3-mini-lbl {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    line-height: 1.2;
+  }
+  .v3-pola-sym-wrap {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+    padding: 3px 7px;
+    font-size: calc(12.5px * var(--font-scale));
+  }
+  .v3-col2-func {
+    font-size: calc(14px * var(--font-scale));
+    line-height: 1.62;
+    color: var(--text-strong);
+  }
   .v3-table.cols-4 {
     min-width: 780px;
   }
@@ -5302,13 +5361,118 @@ PREVIEW_V3_DAAE53D_CSS = """
     transform: rotate(180deg);
   }
   .v3-ref-body {
-    padding: 12px 14px 14px;
-    border-top: 1px solid var(--border);
-    background: var(--surface);
+    padding: 12px;
+    border-top: 1.5px solid var(--border-strong);
+    background: var(--surface-subtle);
   }
   html.dark .v3-ref-body {
-    background: #0F172A;
-    border-top-color: #293548;
+    background: #0B1222;
+    border-top-color: #334155;
+  }
+  .v3-ref-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .v3-ref-item {
+    border-radius: 12px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--surface);
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+  }
+  html.dark .v3-ref-item {
+    background: #131F36;
+    border-color: #334155;
+  }
+  .v3-ref-row {
+    padding: 10px 12px;
+  }
+  .v3-ref-row + .v3-ref-row {
+    border-top: 1px solid var(--border-strong);
+  }
+  html.dark .v3-ref-row + .v3-ref-row {
+    border-top-color: #293852;
+  }
+  .v3-ref-row-head {
+    background: var(--surface-subtle);
+  }
+  html.dark .v3-ref-row-head {
+    background: #192844;
+  }
+  .v3-ref-row-lbl {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+  }
+  .v3-ref-poin {
+    font-size: calc(15px * var(--font-scale));
+    font-weight: 800;
+    color: var(--blue-title);
+    line-height: 1.38;
+  }
+  .v3-ref-desc {
+    margin-top: 3px;
+    font-size: calc(13px * var(--font-scale));
+    font-weight: 600;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .v3-ref-ex-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: calc(14px * var(--font-scale));
+    line-height: 1.58;
+    color: var(--text-strong);
+  }
+  .v3-ref-ex-sent {
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: var(--sym-bg);
+    border: 1px solid var(--sym-border);
+    border-left: 3px solid var(--ref-accent, #0EA5E9);
+    color: var(--text-strong);
+    font-size: calc(13.8px * var(--font-scale));
+    line-height: 1.55;
+  }
+  .v3-ref-points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: calc(13.8px * var(--font-scale));
+    line-height: 1.56;
+    color: var(--text-body);
+  }
+  .v3-ref-points li {
+    position: relative;
+    padding-left: 14px;
+  }
+  .v3-ref-points li::before {
+    content: "•";
+    position: absolute;
+    left: 2px;
+    top: 0;
+    color: var(--ref-accent, #0EA5E9);
+    font-weight: 900;
+  }
+  .v3-ref-points li.is-fatal {
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: var(--wrong-bg);
+    border: 1px solid var(--wrong-border);
+    border-left: 3px solid var(--wrong-label);
+    color: var(--wrong-fg);
+    font-weight: 600;
+  }
+  .v3-ref-points li.is-fatal::before {
+    content: none;
   }
   .v3-ref-table th {
     font-size: calc(12px * var(--font-scale));
@@ -5317,15 +5481,6 @@ PREVIEW_V3_DAAE53D_CSS = """
     vertical-align: top;
     font-size: calc(13.5px * var(--font-scale));
     line-height: 1.55;
-  }
-  .v3-ref-poin {
-    font-weight: 700;
-    color: var(--blue-title);
-    margin-bottom: 2px;
-  }
-  .v3-ref-desc {
-    font-size: calc(12.5px * var(--font-scale));
-    color: var(--text-muted);
   }
 """
 
@@ -5607,6 +5762,18 @@ def _render_v3_table(tabel: dict) -> str:
         or (isinstance(raw_labels, list) and len(raw_labels) >= 4)
         or any(isinstance(b.get("syarat_jadi"), list) or isinstance(b.get("jebakan_list"), list) for b in baris_list)
     )
+    is_col2 = (
+        not has_col4
+        and (
+            (
+                isinstance(raw_labels, dict)
+                and bool(raw_labels.get("kolom_1"))
+                and bool(raw_labels.get("kolom_2"))
+                and not str(raw_labels.get("kolom_3") or "").strip()
+            )
+            or (isinstance(raw_labels, list) and len(raw_labels) == 2)
+        )
+    )
 
     if isinstance(raw_labels, dict):
         c1 = str(raw_labels.get("kolom_1") or "Pola & Contoh")
@@ -5617,6 +5784,8 @@ def _render_v3_table(tabel: dict) -> str:
         c1, c2, c3, c4 = str(raw_labels[0]), str(raw_labels[1]), str(raw_labels[2]), str(raw_labels[3])
     elif isinstance(raw_labels, list) and len(raw_labels) >= 3:
         c1, c2, c3, c4 = str(raw_labels[0]), str(raw_labels[1]), str(raw_labels[2]), "Jebakan"
+    elif isinstance(raw_labels, list) and len(raw_labels) == 2:
+        c1, c2, c3, c4 = str(raw_labels[0]), str(raw_labels[1]), "", ""
     else:
         c1, c2, c3, c4 = "Pola & Contoh", "Cara Baca", ("Syarat Jadi" if has_col4 else "Dilanggar Jika"), "Jebakan"
 
@@ -5628,6 +5797,29 @@ def _render_v3_table(tabel: dict) -> str:
         cara_baca = str(b.get("cara_baca") or "").strip()
         aturan_salah = str(b.get("aturan_salah") or "").strip()
         contoh_salah = str(b.get("contoh_salah") or "").strip()
+
+        if is_col2:
+            r1 = f'<div class="v3-col1-r1">{render_inline_md(nama_pola)}</div>' if nama_pola else ""
+            r2 = (
+                '<div class="v3-col1-r2">'
+                '<span class="v3-mini-lbl">Jenis</span>'
+                f'<code class="v3-pola-sym v3-pola-sym-wrap">{html.escape(simbol)}</code>'
+                "</div>"
+                if simbol
+                else ""
+            )
+            r3 = (
+                '<div class="v3-col1-r3">'
+                '<span class="v3-mini-lbl">Contoh</span>'
+                f'<div class="v3-pola-ex v3-inline">{render_inline_md(contoh)}</div>'
+                "</div>"
+                if contoh
+                else ""
+            )
+            col1 = f'<div class="v3-col1-3row">{r1}{r2}{r3}</div>'
+            col2 = f'<div class="v3-col2-func v3-inline">{render_inline_md(cara_baca)}</div>'
+            rows_html.append(f"<tr><td>{col1}</td><td>{col2}</td></tr>")
+            continue
 
         sym_html = f'<code class="v3-pola-sym">{html.escape(simbol)}</code>' if simbol else ""
         ex_html = f'<div class="v3-pola-ex v3-inline">{render_inline_md(contoh)}</div>' if contoh else ""
@@ -5709,7 +5901,14 @@ def _render_v3_table(tabel: dict) -> str:
     if tabel.get("catatan_atas_markdown"):
         parts.append(f'<div class="v3-md">{render_block_md(str(tabel["catatan_atas_markdown"]))}</div>')
     if rows_html:
-        if has_col4:
+        if is_col2:
+            parts.append(
+                '<div class="v3-table-wrap"><table class="v3-table cols-2">'
+                f'<thead><tr><th style="width:54%">{html.escape(c1)}</th>'
+                f'<th style="width:46%">{html.escape(c2)}</th></tr></thead>'
+                f'<tbody>{"".join(rows_html)}</tbody></table></div>'
+            )
+        elif has_col4:
             parts.append(
                 '<div class="v3-table-wrap"><table class="v3-table cols-4">'
                 f'<thead><tr><th style="width:21%">{html.escape(c1)}</th>'
@@ -5732,15 +5931,15 @@ def _render_v3_table(tabel: dict) -> str:
 
 
 def _render_v3_materi_lengkap(dml: dict) -> str:
-    """Render detail_materi_lengkap sebagai daftar kotak dropdown kontras berisi tabel."""
+    """Render detail_materi_lengkap sebagai daftar kotak dropdown kontras berisi kartu 3 baris."""
     kelompok = [k for k in (dml.get("kelompok") or []) if isinstance(k, dict)]
     if not kelompok:
         return ""
     judul_blok = str(dml.get("judul_blok") or "List Lengkap Materi").strip()
     raw_labels = dml.get("label_kolom") if isinstance(dml.get("label_kolom"), dict) else {}
     c1 = str(raw_labels.get("kolom_1") or "Imbuhan & Makna")
-    c2 = str(raw_labels.get("kolom_2") or "Kata Uji & Contoh")
-    c3 = str(raw_labels.get("kolom_3") or "Catatan Pembeda")
+    c2 = str(raw_labels.get("kolom_2") or "Kata Uji & Contoh Kalimat")
+    c3 = str(raw_labels.get("kolom_3") or "Catatan Pembeda & Pengecoh")
     chev_svg = (
         '<svg class="v3-ref-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" '
         'stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'
@@ -5754,40 +5953,71 @@ def _render_v3_materi_lengkap(dml: dict) -> str:
         if not butir:
             continue
         color_cls = f"v3-ref-c{((idx - 1) % 6) + 1}"
-        rows: list[str] = []
+        cards: list[str] = []
         for b in butir:
             poin = str(b.get("judul_poin") or "").strip()
             ket = str(b.get("penjelasan_singkat") or "").strip()
             ex = str(b.get("contoh_penerapan") or "").strip()
             trap = str(b.get("jebakan_atau_catatan") or "").strip()
-            col1_parts: list[str] = []
+
+            row1_inner: list[str] = []
             if poin:
-                col1_parts.append(f'<div class="v3-ref-poin v3-inline">{render_inline_md(poin)}</div>')
+                row1_inner.append(f'<div class="v3-ref-poin v3-inline">{render_inline_md(poin)}</div>')
             if ket:
-                col1_parts.append(f'<div class="v3-ref-desc v3-inline">{render_inline_md(ket)}</div>')
-            col1 = "".join(col1_parts)
-            col2 = f'<div class="v3-inline">{render_inline_md(ex)}</div>' if ex else "&mdash;"
-            col3 = f'<div class="v3-inline">{render_inline_md(trap)}</div>' if trap else "&mdash;"
-            rows.append(f"<tr><td>{col1}</td><td>{col2}</td><td>{col3}</td></tr>")
+                row1_inner.append(f'<div class="v3-ref-desc v3-inline">{render_inline_md(ket)}</div>')
+            row1 = (
+                '<div class="v3-ref-row v3-ref-row-head">'
+                f'<div class="v3-ref-row-lbl">{html.escape(c1)}</div>'
+                f'{"".join(row1_inner)}'
+                "</div>"
+            )
+
+            ex_lines = [ln.strip() for ln in ex.splitlines() if ln.strip()]
+            ex_parts: list[str] = []
+            for ln in ex_lines:
+                if ln.lower().startswith("kalimat:"):
+                    ex_parts.append(f'<div class="v3-ref-ex-sent v3-inline">{render_inline_md(ln)}</div>')
+                else:
+                    ex_parts.append(f'<div class="v3-inline">{render_inline_md(ln)}</div>')
+            row2 = (
+                '<div class="v3-ref-row">'
+                f'<div class="v3-ref-row-lbl">{html.escape(c2)}</div>'
+                f'<div class="v3-ref-ex-stack">{"".join(ex_parts) if ex_parts else "&mdash;"}</div>'
+                "</div>"
+            )
+
+            trap_lines = [ln.strip().lstrip("-• ").strip() for ln in trap.splitlines() if ln.strip()]
+            if trap_lines:
+                li_items: list[str] = []
+                for ln in trap_lines:
+                    is_fatal = ln.lower().startswith("pengecoh fatal:") or ln.lower().startswith("**pengecoh fatal")
+                    cls_attr = ' class="is-fatal"' if is_fatal else ""
+                    li_items.append(f'<li{cls_attr}><span class="v3-inline">{render_inline_md(ln)}</span></li>')
+                trap_html = f'<ul class="v3-ref-points">{"".join(li_items)}</ul>'
+            else:
+                trap_html = "&mdash;"
+            row3 = (
+                '<div class="v3-ref-row">'
+                f'<div class="v3-ref-row-lbl">{html.escape(c3)}</div>'
+                f"{trap_html}"
+                "</div>"
+            )
+
+            cards.append(f'<div class="v3-ref-item">{row1}{row2}{row3}</div>')
 
         boxes.append(
             f'<details class="v3-ref-box {color_cls}">'
-            '<summary>'
+            "<summary>"
             '<span class="v3-ref-head">'
             f'<span class="v3-ref-badge">{idx:02d}</span>'
             f'<span class="v3-ref-title v3-inline">{render_inline_md(nama)}</span>'
-            '</span>'
-            f'<span class="v3-ref-right"><span class="v3-ref-count">{len(rows)} poin</span>{chev_svg}</span>'
-            '</summary>'
+            "</span>"
+            f'<span class="v3-ref-right"><span class="v3-ref-count">{len(cards)} poin</span>{chev_svg}</span>'
+            "</summary>"
             '<div class="v3-ref-body">'
-            '<div class="v3-table-wrap"><table class="v3-table v3-ref-table">'
-            f'<thead><tr><th style="width:32%">{html.escape(c1)}</th>'
-            f'<th style="width:38%">{html.escape(c2)}</th>'
-            f'<th style="width:30%">{html.escape(c3)}</th></tr></thead>'
-            f'<tbody>{"".join(rows)}</tbody>'
-            '</table></div>'
-            '</div>'
-            '</details>'
+            f'<div class="v3-ref-list">{"".join(cards)}</div>'
+            "</div>"
+            "</details>"
         )
 
     if not boxes:
