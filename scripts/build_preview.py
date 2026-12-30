@@ -6566,14 +6566,14 @@ def wrap_preview_v3_html(
       color: var(--ref-accent, #38BDF8);
       opacity: 1;
     }}
-    .v3-ref-box[open] {{
-      border-color: var(--ref-accent, #0EA5E9);
-      border-left-width: 4px;
+    details.v3-ref-box[open] {{
+      border: 1.5px solid var(--border-strong);
+      border-left: 1.5px solid var(--border-strong);
       box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
     }}
-    html.dark .v3-ref-box[open] {{
-      border-color: rgba(56, 189, 248, 0.72);
-      border-left-color: var(--ref-accent, #38BDF8);
+    html.dark details.v3-ref-box[open] {{
+      border: 1.5px solid #334155;
+      border-left: 1.5px solid #334155;
       box-shadow: 0 8px 24px rgba(2, 6, 23, 0.65);
     }}
     .v3-ref-body {{
