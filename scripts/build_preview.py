@@ -5703,6 +5703,50 @@ PREVIEW_V3_DAAE53D_JS = """
           setAccordion(!isOpen);
         });
       }
+
+      const isianInput = card.querySelector('[data-isian-input]');
+      const isianBtn = card.querySelector('[data-isian-submit]');
+      const isianFb = card.querySelector('[data-isian-fb]');
+      if (isianInput && isianBtn) {
+        const expectedRaw = String(card.dataset.kunci || '').trim();
+        const norm = (s) => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+        const checkIsian = () => {
+          const val = isianInput.value.trim();
+          if (!val) {
+            if (isianFb) {
+              isianFb.textContent = 'Ketik jawaban terlebih dahulu.';
+              isianFb.className = 'v3-isian-fb show is-warn';
+            }
+            isianInput.focus();
+            return;
+          }
+          const isOk = norm(val) === norm(expectedRaw);
+          isianInput.classList.remove('is-correct', 'is-wrong');
+          isianInput.classList.add(isOk ? 'is-correct' : 'is-wrong');
+          if (isianFb) {
+            isianFb.className = 'v3-isian-fb show ' + (isOk ? 'is-ok' : 'is-bad');
+            isianFb.textContent = isOk
+              ? '✓ Jawaban tepat! (' + expectedRaw + ')'
+              : '✕ Kurang tepat. Kunci jawaban: ' + expectedRaw;
+          }
+          if (status) {
+            status.classList.add('show');
+            status.classList.toggle('ok', isOk);
+            status.classList.toggle('bad', !isOk);
+            status.innerHTML = isOk ? '&#10003; Tepat' : '&#128161; Analisis';
+          }
+          setAccordion(true);
+          answeredSoal.add(soalNo);
+          updateProgress();
+        };
+        isianBtn.addEventListener('click', checkIsian);
+        isianInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            checkIsian();
+          }
+        });
+      }
     });
   })();
 </script>
@@ -6356,20 +6400,35 @@ def render_preview_v3_page(data: dict, meta: dict | None = None) -> tuple[str, s
             tipe = tipe_labels.get(tipe_raw.upper(), tipe_raw)
             pertanyaan = str(s.get("pertanyaan_markdown") or "")
             opsi = s.get("opsi_jawaban") if isinstance(s.get("opsi_jawaban"), list) else []
-            kunci = str(s.get("kunci_jawaban") or "").strip().upper()
+            kunci_raw = str(s.get("kunci_jawaban") or "").strip()
+            is_isian = tipe_raw.upper() == "ISIAN_SINGKAT" or len(opsi) == 0
+            kunci = kunci_raw if is_isian else kunci_raw.upper()
             bedah = DUP_KUNCI_RE.sub("", str(s.get("bedah_cepat_markdown") or "")).strip()
 
             opts_html = []
-            for oi, raw_op in enumerate(opsi):
-                op_str = str(raw_op)
-                m = re.match(r"^([A-Ea-e])\.\s*(.*)", op_str, re.DOTALL)
-                op_key = m.group(1).upper() if m else chr(65 + oi)
-                clean_txt = m.group(2) if m else op_str
+            if is_isian:
+                petunjuk = str(s.get("petunjuk_format_isian") or "").strip()
+                if petunjuk:
+                    opts_html.append(f'<div class="v3-isian-hint">{html.escape(petunjuk)}</div>')
                 opts_html.append(
-                    f'<button type="button" class="v3-quiz-opt" data-quiz-key="{html.escape(op_key)}">'
-                    f'<span class="v3-quiz-badge">{html.escape(op_key)}</span>'
-                    f'<span class="v3-quiz-text v3-inline">{render_inline_md(clean_txt)}</span></button>'
+                    '<div class="v3-isian-row">'
+                    '<input type="text" class="v3-isian-input" data-isian-input '
+                    'placeholder="Ketik jawabanmu di sini..." autocomplete="off" spellcheck="false" />'
+                    '<button type="button" class="v3-isian-btn" data-isian-submit>Cek</button>'
+                    '</div>'
+                    '<div class="v3-isian-fb" data-isian-fb></div>'
                 )
+            else:
+                for oi, raw_op in enumerate(opsi):
+                    op_str = str(raw_op)
+                    m = re.match(r"^([A-Ea-e])\.\s*(.*)", op_str, re.DOTALL)
+                    op_key = m.group(1).upper() if m else chr(65 + oi)
+                    clean_txt = m.group(2) if m else op_str
+                    opts_html.append(
+                        f'<button type="button" class="v3-quiz-opt" data-quiz-key="{html.escape(op_key)}">'
+                        f'<span class="v3-quiz-badge">{html.escape(op_key)}</span>'
+                        f'<span class="v3-quiz-text v3-inline">{render_inline_md(clean_txt)}</span></button>'
+                    )
 
             acc_html = ""
             if bedah:
@@ -6565,6 +6624,83 @@ def wrap_preview_v3_html(
     .v3-table.v3-baku-table .v3-pair-start {{
       padding-left: 12px;
     }}
+    .v3-isian-hint {{
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-style: italic;
+    }}
+    .v3-isian-row {{
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }}
+    .v3-isian-input {{
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text-strong);
+      font-size: calc(14.5px * var(--font-scale));
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }}
+    .v3-isian-input:focus {{
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }}
+    .v3-isian-input.is-correct {{
+      border-color: #10B981;
+      background: rgba(16, 185, 129, 0.1);
+    }}
+    .v3-isian-input.is-wrong {{
+      border-color: #EF4444;
+      background: rgba(239, 68, 68, 0.1);
+    }}
+    .v3-isian-btn {{
+      flex-shrink: 0;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #0B1120;
+      font-size: calc(13.5px * var(--font-scale));
+      font-weight: 800;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }}
+    .v3-isian-btn:hover {{ opacity: 0.92; }}
+    .v3-isian-btn:active {{ transform: scale(0.98); }}
+    .v3-isian-fb {{
+      display: none;
+      margin-top: 8px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      font-size: calc(13.5px * var(--font-scale));
+      font-weight: 700;
+    }}
+    .v3-isian-fb.show {{ display: block; }}
+    .v3-isian-fb.is-ok {{
+      background: rgba(16, 185, 129, 0.14);
+      color: #047857;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }}
+    html.dark .v3-isian-fb.is-ok {{ color: #6EE7B7; }}
+    .v3-isian-fb.is-bad {{
+      background: rgba(239, 68, 68, 0.14);
+      color: #B91C1C;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }}
+    html.dark .v3-isian-fb.is-bad {{ color: #FCA5A5; }}
+    .v3-isian-fb.is-warn {{
+      background: rgba(245, 158, 11, 0.14);
+      color: #B45309;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }}
+    html.dark .v3-isian-fb.is-warn {{ color: #FCD34D; }}
   </style>{KATEX_HEAD}
 </head>
 <body>
