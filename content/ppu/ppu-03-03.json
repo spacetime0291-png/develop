@@ -1,240 +1,323 @@
 {
   "kode_subbab": "ppu-03-03",
-  "subtes": "Subtes 2: Pengetahuan dan Pemahaman Umum (PPU)",
+  "subtes": "PPU",
   "bab": "Bab 3: Sintaksis dan Kalimat",
   "judul_subbab": "Kelogisan Kalimat dan Kepaduan Makna",
   "klasifikasi_materi": "INTI",
-  "indikator_klasifikasi_web": "Inti (Prioritas Utama UTBK)",
   "zona_1_peta_taktis": {
     "estimasi_menit_baca": 7,
     "frekuensi_utbk": "Sangat Tinggi",
     "exam_hook": {
-      "pertanyaan_pemantik": "Perhatikan kalimat ini: 'Rapat evaluasi anggaran itu membahas tentang pemangkasan biaya operasional.' Secara logika, apakah subjeknya masuk akal melakukan tindakan tersebut?",
+      "pertanyaan_pemantik": "Perhatikan kalimat berikut: \"Kualitas udara di kawasan pegunungan itu jauh lebih bersih daripada kota besar.\" Sekilas kalimat ini terdengar wajar dalam percakapan harian.\n\nApakah perbandingan dalam kalimat tersebut sudah logis?",
       "opsi_cepat": [
-        "Ya, karena posisi subjek sudah berada di awal kalimat",
-        "Tidak, 'rapat' adalah kegiatan yang tidak bisa melakukan tindakan membahas"
+        "A. Sudah logis, karena pembaca langsung paham maksud perbandingannya.",
+        "B. Belum logis, karena membandingkan 'kualitas udara' dengan 'kota besar'."
       ],
       "jawaban_benar_index": 1,
-      "penjelasan_kilat": "Kegiatan atau benda mati seperti 'rapat' tidak bisa bertindak aktif sebagai pelaku ('membahas'). Selain itu, kata kerja aktif 'membahas' tidak boleh diikuti kata depan 'tentang' karena merusak pola [S]-[P]-[O]."
+      "penjelasan_kilat": "Dua hal yang dibandingkan wajib setara jenisnya. Kalimat itu membandingkan **kualitas udara** (kondisi lingkungan) dengan **kota besar** (wilayah), seharusnya dibandingkan dengan **kualitas udara di kota besar**."
     },
-    "konsep_inti_markdown": "**Kelogisan kalimat dan kepaduan makna** menguji masuk akalnya hubungan antarbagian kalimat serta ketepatan struktur sesuai EYD V dan KBBI VI:\n\n* **Kelogisan Pelaku–Tindakan:** Subjek [S] harus masuk akal melakukan atau mengalami tindakan pada predikat [P].\n* **Kepaduan Antarklausa:** Kata penghubung wajib selaras dengan arah logika sebab-akibat atau pertentangan.\n* **Antikalimat Rancu:** Hindari mencampur dua pola kalimat baku sekaligus, seperti *menurut X mengatakan* atau *membahas tentang*.",
-    "radar_jebakan_utbk": [
-      "Tertipu kalimat berpredikat aktif yang subjeknya berupa benda mati, waktu, atau tempat (misalnya: 'Waktu dan tempat kami persilakan' atau 'Artikel ini mengkaji').",
-      "Menggabungkan dua struktur kalimat benar menjadi satu kalimat rancu (misalnya: 'Menurut ahli menyatakan bahwa...' atau 'Meskipun hujan deras, tetapi perjalanan tetap dilanjutkan')."
-    ],
-    "stimulus_utama_bersama": null,
-    "visual": null,
-    "detail_materi_lengkap": {
-      "judul_blok": "Pembagian Lengkap Kaidah Kelogisan Kalimat dan Kepaduan Makna",
-      "subjudul_ringkas": "Panduan praktis memeriksa kelogisan pelaku-tindakan, hubungan antarklausa, maksud tersirat kalimat kompleks, serta perbaikan kalimat rancu sesuai EYD V.",
-      "mode_tampilan": "katalog_kaidah",
+    "konsep_inti_markdown": "Kelogisan kalimat menguji masuk akalnya hubungan antarbagian kalimat, sedangkan kepaduan makna memastikan arah antarklausa tidak bertabrakan. Di UTBK, cek empat hal: kecocokan pelaku-tindakan, kesetaraan perbandingan, arah kata hubung, dan bebasnya kalimat dari pola rancu.",
+    "tabel_garis_besar": {
+      "judul": "Peta Uji Kelogisan & Kepaduan Kalimat",
+      "catatan_atas_markdown": null,
       "label_kolom": {
-        "kolom_1": "Aturan / Kaidah",
-        "kolom_2": "Contoh Benar (1 Kalimat)",
-        "kolom_3": "Bentuk Salah / Jebakan UTBK"
+        "kolom_1": "Aspek & Contoh",
+        "kolom_2": "Cara Uji",
+        "kolom_3": "Syarat Logis",
+        "kolom_4": "Jebakan"
       },
-      "kelompok": [
+      "baris": [
         {
-          "nama_kelompok": "Kelogisan Pelaku, Tindakan, dan Nalar Kalimat",
-          "ringkasan_kelompok": "Memastikan hubungan subjek dan predikat masuk akal serta bebas dari pernyataan yang saling bertabrakan.",
-          "buka_default": true,
-          "butir": [
+          "nama_pola": "Pelaku–Tindakan",
+          "simbol": "S ↔ P",
+          "contoh": "\"Dalam [artikel ini] diulas dampak urbanisasi.\"",
+          "cara_baca": "Tanyakan apakah Subjek benar-benar mampu melakukan atau mengalami tindakan pada Predikat.",
+          "aturan_salah": "Menjadikan benda mati, waktu, tempat, atau kegiatan sebagai pelaku tindakan manusia.",
+          "contoh_salah": "Waktu dan tempat kami persilakan.",
+          "syarat_jadi": [
+            "Subjek pada predikat aktif wajib berupa pelaku yang masuk akal menjalankan tindakan itu.",
+            "Jika topik utamanya benda atau dokumen, ubah predikat ke bentuk pasif atau tambahkan kata depan di awal.",
+            "Subjek pada predikat pasif harus cocok menjadi sasaran tindakan tersebut."
+          ],
+          "jebakan_list": [
             {
-              "judul_poin": "Kesesuaian Subjek dengan Predikat Tindakan",
-              "penjelasan_singkat": "Subjek wajib berupa pelaku sah yang secara nyata mampu melakukan tindakan pada predikat.",
-              "contoh_penerapan": "**Tim peneliti** menganalisis sampel tanah untuk mengukur tingkat pencemaran logam berat di kawasan industri.",
-              "jebakan_atau_catatan": "Salah: *Penelitian ini menganalisis sampel tanah* (dokumen atau kegiatan penelitian tidak bisa melakukan tindakan menganalisis).",
-              "visual": null
+              "poin": "Menjadikan waktu atau tempat sebagai sasaran tindakan manusiawi.",
+              "contoh": "\"==Waktu dan tempat== kami persilakan.\" (seharusnya pembicara yang dipersilakan)"
             },
             {
-              "judul_poin": "Kelogisan Keterangan Waktu dan Tempat",
-              "penjelasan_singkat": "Keterangan waktu dan tempat tidak boleh dijadikan subjek yang dikenai tindakan manusiawi.",
-              "contoh_penerapan": "**Ketua panitia** mempersilakan narasumber utama untuk menyampaikan paparan di hadapan peserta seminar.",
-              "jebakan_atau_catatan": "Salah: *Waktu dan tempat kami persilakan* (waktu dan tempat adalah keterangan, bukan orang yang bisa maju berbicara).",
-              "visual": null
+              "poin": "Memakai dokumen atau kegiatan sebagai pelaku aktif.",
+              "contoh": "\"==Penelitian ini menganalisis== sampel air.\" (lebih logis: *Dalam penelitian ini dianalisis...*)"
             },
             {
-              "judul_poin": "Ketepatan Makna Kata Kerja Aktif dan Pasif",
-              "penjelasan_singkat": "Bentuk aktif atau pasif predikat harus selaras dengan sifat subjek dan tidak menciptakan makna bertabrakan.",
-              "contoh_penerapan": "**Korban kecelakaan** segera dilarikan warga menuju unit gawat darurat rumah sakit terdekat.",
-              "jebakan_atau_catatan": "Salah: *Mayat ditemukan warga tewas* (subjek berstatus mayat sudah pasti tewas sehingga predikatnya mubazir dan tidak logis).",
-              "visual": null
-            },
-            {
-              "judul_poin": "Ketiadaan Pertentangan Nalar dalam Satu Kalimat",
-              "penjelasan_singkat": "Dua bagian pernyataan dalam satu kalimat tidak boleh saling meniadakan kebenaran satu sama lain.",
-              "contoh_penerapan": "**Seluruh mahasiswa** wajib mengikuti ujian akhir, **kecuali** peserta yang memperoleh dispensasi resmi dari dekan.",
-              "jebakan_atau_catatan": "Salah: *Bagi mahasiswa yang tidak hadir harap melapor* (orang yang tidak hadir mustahil melapor langsung di tempat).",
-              "visual": null
+              "poin": "Memasang predikat yang maknanya tidak mungkin dialami subjek.",
+              "contoh": "\"==Kecepatan motornya== terpaksa dilarikan ke bengkel.\" (yang dibawa adalah motornya, bukan kecepatannya)"
             }
           ]
         },
         {
-          "nama_kelompok": "Kepaduan Makna Antarklausa dan Kalimat Kompleks",
-          "ringkasan_kelompok": "Menyelaraskan kata penghubung sebab-akibat, pertentangan, serta penarikan maksud tersirat pada kalimat bertingkat.",
-          "buka_default": false,
-          "butir": [
+          "nama_pola": "Nalar & Perbandingan",
+          "simbol": "A = B",
+          "contoh": "\"[Biaya kirim] jalur darat lebih hemat daripada [biaya kirim] jalur udara.\"",
+          "cara_baca": "Cek apakah dua klaim dalam kalimat saling meniadakan dan apakah dua hal yang dibanding setara.",
+          "aturan_salah": "Membandingkan sifat dengan benda, atau menuntut syarat yang mustahil dilakukan subjek.",
+          "contoh_salah": "Nilai ujian Rina lebih tinggi daripada kelas sebelah.",
+          "syarat_jadi": [
+            "Dua unsur yang dibandingkan dengan 'lebih/kurang ... daripada' wajib berada pada kategori yang sama.",
+            "Tidak ada pernyataan yang meniadakan syaratnya sendiri dalam satu kalimat.",
+            "Tidak mengulang makna yang sudah otomatis melekat pada subjek."
+          ],
+          "jebakan_list": [
             {
-              "judul_poin": "Kesesuaian Kata Penghubung Sebab-Akibat",
-              "penjelasan_singkat": "Kata *karena* mendahului faktor penyebab, sedangkan kata *sehingga* mendahului dampak yang ditimbulkan.",
-              "contoh_penerapan": "Curah hujan ekstrem mengguyur wilayah hulu **sehingga** debit air sungai meningkat drastis pada malam hari.",
-              "jebakan_atau_catatan": "Jebakan: Menukar posisi penyebab dan dampak dengan kata *karena* sehingga urutan sebab-akibat di bacaan menjadi terbalik.",
-              "visual": null
+              "poin": "Membandingkan ukuran/sifat di sisi kiri dengan tempat/orang di sisi kanan.",
+              "contoh": "\"Nilai ujian Rina lebih tinggi daripada ==kelas sebelah==.\" (seharusnya *daripada nilai siswa kelas sebelah*)"
             },
             {
-              "judul_poin": "Ketepatan Kata Penghubung Pertentangan",
-              "penjelasan_singkat": "Gunakan kata penghubung pertentangan di dalam kalimat (*meskipun*) atau antarkalimat (*namun*) secara tunggal.",
-              "contoh_penerapan": "**Meskipun** anggaran penelitian terbatas, tim lapangan tetap menyelesaikan pengambilan data sesuai jadwal.",
-              "jebakan_atau_catatan": "Salah: *Meskipun anggaran terbatas, tetapi penelitian tetap berjalan* (dua kata penghubung pertentangan dipakai bersamaan dalam satu kalimat).",
-              "visual": null
+              "poin": "Menyisipkan perintah yang bertentangan dengan kondisi subjek.",
+              "contoh": "\"Mahasiswa yang ==tidak hadir== harap ==maju ke depan==.\" (orang yang tidak hadir mustahil maju)"
             },
             {
-              "judul_poin": "Menangkap Maksud Tersirat Kalimat Bersyarat",
-              "penjelasan_singkat": "Kalimat bersyarat (*apabila..., maka...*) hanya menjamin akibat jika syarat terpenuhi, bukan memastikan syarat sudah terjadi.",
-              "contoh_penerapan": "**Apabila** suku bunga acuan turun, biaya pinjaman modal usaha **akan** menjadi lebih terjangkau bagi pelaku industri.",
-              "jebakan_atau_catatan": "Jebakan: Menganggap syarat pasti sudah terjadi, atau membalik logika seolah-olah biaya pinjaman turun pasti karena suku bunga turun.",
-              "visual": null
-            },
-            {
-              "judul_poin": "Membedakan Kata Penghubung Tujuan dan Syarat",
-              "penjelasan_singkat": "Kata tujuan (*agar*, *supaya*) menyatakan sasaran tindakan, sedangkan kata syarat (*jika*, *bila*) menyatakan prasyarat.",
-              "contoh_penerapan": "Pemerintah memperketat standar emisi kendaraan bermotor **agar** tingkat polusi udara di perkotaan menurun.",
-              "jebakan_atau_catatan": "Salah: *Standar emisi diperketat jika polusi udara menurun* (mengubah sasaran tindakan menjadi prasyarat yang keliru).",
-              "visual": null
+              "poin": "Memakai predikat yang bertabrakan atau mubazir dengan status subjek.",
+              "contoh": "\"==Jenazah korban ditemukan tewas== di pinggir sungai.\" (jenazah sudah pasti meninggal)"
             }
           ]
         },
         {
-          "nama_kelompok": "Perbaikan Kalimat Rancu (Campur Aduk Dua Pola)",
-          "ringkasan_kelompok": "Mencegah penggabungan dua pola kalimat baku yang menghilangkan subjek atau merusak predikat.",
-          "buka_default": false,
-          "butir": [
+          "nama_pola": "Arah Antarklausa",
+          "simbol": "Sebab ↔ Lawan",
+          "contoh": "\"Curah hujan ekstrem [sehingga] debit sungai meluap.\"",
+          "cara_baca": "Tutup kata hubungnya dulu, lalu baca hubungan fakta kiri dan kanan: searah (sebab-akibat) atau berlawanan?",
+          "aturan_salah": "Memakai kata hubung pertentangan untuk hubungan sebab-akibat, atau menukar posisi sebab dan akibat.",
+          "contoh_salah": "Hujan turun deras, padahal jalan raya tergenang banjir.",
+          "syarat_jadi": [
+            "Gunakan 'karena/sebab' tepat di depan pemicu, dan 'sehingga/akibatnya' tepat di depan dampak.",
+            "Gunakan 'meskipun/padahal/sedangkan' hanya jika fakta kedua berlawanan dengan harapan fakta pertama.",
+            "Pisahkan kata hubung tujuan ('agar/supaya') dari kata hubung syarat ('jika/apabila')."
+          ],
+          "jebakan_list": [
             {
-              "judul_poin": "Kata Kerja Aktif Bertemu Kata Depan",
-              "penjelasan_singkat": "Kata kerja aktif berawalan *me-* yang butuh objek wajib langsung diikuti objek tanpa disisipi kata depan (*tentang*, *akan*, *terhadap*).",
-              "contoh_penerapan": "Menteri Pertanian **membahas strategi** ketahanan pangan dalam rapat koordinasi nasional kemarin.",
-              "jebakan_atau_catatan": "Salah: *Membahas tentang strategi* (mencampur pola *membahas strategi* dengan *berbicara tentang strategi*).",
-              "visual": null
+              "poin": "Memakai kata hubung pertentangan padahal klausa kedua adalah dampak wajar.",
+              "contoh": "\"Hujan turun deras, ==padahal== jalan raya tergenang banjir.\" (seharusnya *sehingga*)"
             },
             {
-              "judul_poin": "Kata Menurut Bertemu Kata Kerja Pelaporan",
-              "penjelasan_singkat": "Jangan menggabungkan kata depan *menurut* dengan kata kerja *mengatakan* atau *menyatakan* karena menghilangkan subjek kalimat.",
-              "contoh_penerapan": "**Menurut laporan bank sentral**, laju inflasi tahunan tetap berada dalam kisaran sasaran yang ditetapkan.",
-              "jebakan_atau_catatan": "Salah: *Menurut laporan menyatakan bahwa...* (menggabungkan dua pola baku sehingga kalimat kehilangan subjek inti).",
-              "visual": null
+              "poin": "Menukar arah sebab dan akibat dengan kata 'karena' dan 'sehingga'.",
+              "contoh": "\"Kemacetan terjadi ==sehingga== jumlah kendaraan melonjak.\" (terbalik; seharusnya *karena*)"
             },
             {
-              "judul_poin": "Imbuhan Ganda yang Tidak Baku",
-              "penjelasan_singkat": "Hindari penggabungan dua pola imbuhan berbeda pada satu kata dasar karena menghasilkan bentuk tidak baku.",
-              "contoh_penerapan": "Semua pihak sepakat **mengesampingkan** kepentingan kelompok demi kelancaran pengambilan keputusan bersama.",
-              "jebakan_atau_catatan": "Salah: *Mengenyampingkan* atau *memperlebarkan* (gabungan rancu awalan *memper-* dan akhiran *-kan*; bentuk bakunya *memperlebar*).",
-              "visual": null
+              "poin": "Memakai dua kata hubung pertentangan sekaligus dalam satu kalimat.",
+              "contoh": "\"==Meskipun== dana terbatas, ==tetapi== proyek tetap selesai.\" (pilih salah satu saja)"
+            }
+          ]
+        },
+        {
+          "nama_pola": "Struktur Rancu",
+          "simbol": "Pola 1 + 2",
+          "contoh": "\"[Menurut catatan BMKG], suhu rata-rata meningkat.\"",
+          "cara_baca": "Pecah kalimat ke pola dasarnya; jika ada dua struktur baku yang tumpang tindih, buang salah satunya.",
+          "aturan_salah": "Mencampur dua pola kalimat baku hingga Subjek hilang atau Predikat terpotong kata depan.",
+          "contoh_salah": "Menurut catatan BMKG menyebutkan bahwa suhu meningkat.",
+          "syarat_jadi": [
+            "Pilih satu pola pelaporan: 'Menurut X, ...' ATAU 'X menyebutkan bahwa ...', jangan digabung.",
+            "Predikat aktif berawalan meN- yang butuh objek langsung diikuti objek tanpa kata depan.",
+            "Hindari penggabungan dua pola imbuhan pada satu kata dasar."
+          ],
+          "jebakan_list": [
+            {
+              "poin": "Menggabungkan 'menurut ...' dengan kata kerja pelaporan 'menyatakan/menyebutkan'.",
+              "contoh": "\"==Menurut laporan itu menyatakan== bahwa inflasi turun.\" (kalimat kehilangan Subjek)"
             },
             {
-              "judul_poin": "Kesejajaran Bentuk dalam Perincian",
-              "penjelasan_singkat": "Unsur-unsur yang dirinci dalam satu kalimat majemuk wajib memakai jenis kata dan bentuk imbuhan yang setara.",
-              "contoh_penerapan": "Tahapan metode ilmiah meliputi **pengumpulan** data, **pengolahan** sampel, dan **penarikan** kesimpulan secara objektif.",
-              "jebakan_atau_catatan": "Salah: *Meliputi pengumpulan data, mengolah sampel, dan penarikan kesimpulan* (mencampur kata benda dengan kata kerja aktif).",
-              "visual": null
+              "poin": "Menyelipkan kata depan di antara predikat aktif dan objeknya.",
+              "contoh": "\"Komite itu ==membahas tentang== revisi aturan.\" (campuran *membahas revisi* + *berbicara tentang revisi*)"
+            },
+            {
+              "poin": "Mencampur imbuhan 'memper-' dan akhiran '-kan' pada kata sifat dasar.",
+              "contoh": "\"Petugas ==memperlebarkan== bahu jalan.\" (bakunya *memperlebar* atau *melebarkan*)"
+            }
+          ]
+        },
+        {
+          "nama_pola": "Maksud Tersirat",
+          "simbol": "Inti + Penanda",
+          "contoh": "\"[Alih-alih] menekan biaya, kebijakan itu justru memperpanjang antrean.\"",
+          "cara_baca": "Tangkap inti S-P dulu, lalu gabungkan dengan penanda sikap/arah ('kendati', 'alih-alih', 'bukan hanya').",
+          "aturan_salah": "Menarik simpulan yang melampaui fakta teks atau mengabaikan kata pewatas jumlah dan syarat.",
+          "contoh_salah": "Menyimpulkan seluruh kebijakan publik selalu gagal dari satu kasus.",
+          "syarat_jadi": [
+            "Simpulan wajib bertumpu pada inti predikat dan kata hubung penanda hubungan di dalam kalimat.",
+            "Jaga batas kata pewatas (sebagian, belum tentu, cenderung) agar tidak melompat menjadi mutlak.",
+            "Bedakan tujuan yang diharapkan penulis dengan hasil nyata yang terjadi dalam kalimat."
+          ],
+          "jebakan_list": [
+            {
+              "poin": "Melebih-lebihkan simpulan dari kata 'terhambat' menjadi 'gagal total'.",
+              "contoh": "\"Program melambat\" disimpulkan ==program berhenti total==. (melampaui batas teks)"
+            },
+            {
+              "poin": "Mengabaikan makna penanda 'alih-alih' (bukannya terjadi X, malah terjadi Y).",
+              "contoh": "\"==Alih-alih== menurunkan harga, aturan itu menaikkan tarif.\" (artinya harga tidak turun)"
+            },
+            {
+              "poin": "Mengira anak kalimat konsesif ('kendati/meskipun') sebagai penyebab utama.",
+              "contoh": "\"==Kendati== anggaran naik, mutu tetap rendah.\" (kenaikan anggaran bukan penyebab mutu rendah)"
             }
           ]
         }
-      ]
-    }
+      ],
+      "catatan_bawah_markdown": null
+    },
+    "radar_jebakan_utbk": [
+      "Terjebak ungkapan sopan yang akrab di telinga sehari-hari (seperti **untuk mempersingkat waktu** atau **kursi depan diisi oleh kehadiran tamu**), padahal maknanya tidak masuk akal secara harfiah.",
+      "Tertukar antara **kata hubung tujuan** (**agar, supaya**) dan **kata hubung syarat** (**jika, apabila**): mengubah *pajak dinaikkan agar konsumsi rokok turun* menjadi *jika konsumsi rokok turun* langsung membalik logika kebijakan.",
+      "Memilih opsi simpulan yang terdengar pintar dan benar di dunia nyata, tetapi **melompati batas fakta** kalimat soal (misalnya mengubah *sebagian wilayah* menjadi *seluruh daerah*)."
+    ]
   },
   "zona_2_variasi_inti": [
     {
       "nomor_variasi": 1,
-      "nama_variasi": "Identifikasi Kalimat Tidak Logis (Subjek Tidak Dapat Melakukan Tindakan Predikat)",
-      "kategori_variasi": "Inti",
-      "stimulus_mini": "Dalam pengantar seminar nasional, pembawa acara menyampaikan, 'Acara berikutnya adalah sambutan ketua panitia, waktu dan tempat kami persilakan.'",
-      "bedah_pola_markdown": "**Bedah Pola Kelogisan & Fungsi:**\nCoba cek susunan bagian kalimatnya: [S] *waktu dan tempat* + [P] *kami persilakan*. Secara nalar, *waktu* dan *tempat* adalah hal abstrak yang tidak mungkin berjalan ke mimbar setelah dipersilakan. Pelaku yang seharusnya dipersilakan adalah [S] *ketua panitia* sesuai kaidah baku EYD V dan KBBI VI.\n\n| Salah (Before) | Benar (After - EYD V & KBBI VI) |\n| :--- | :--- |\n| [S] **Waktu dan tempat** [P] kami persilakan. | [K] Kepada ketua panitia, [S] **kami** [P] **persilakan**. |\n| [S] **Laporan ini** [P] **membahas** [O] dampak inflasi. | [K] Dalam laporan ini [P] **dibahas** [S] **dampak inflasi**. |\n\n**Strategi Eksekusi:** Uji kecocokan logika antara inti [S] dan [P]. Tanyakan apakah subjek tersebut memang bisa melakukan tindakan aktifnya; jika tidak, ganti subjeknya menjadi pelaku manusia atau ubah predikatnya menjadi bentuk pasif.",
-      "kunci_pembeda": "Memastikan inti subjek [S] secara masuk akal mampu melakukan atau mengalami tindakan yang dinyatakan oleh predikat [P].",
-      "visual": null
+      "nama_variasi": "Ketidaklogisan Pelaku dan Tindakan (Subjek Tak Mampu Melakukan Predikat)",
+      "kategori_variasi": "Variasi",
+      "stimulus_mini": "Perhatikan dua kalimat berikut:\n(1) Rapat komite sekolah pagi tadi menyepakati jadwal ujian susulan.\n(2) Para anggota komite sekolah menyepakati jadwal ujian susulan dalam rapat pagi tadi.",
+      "tebak_cepat": {
+        "pertanyaan": "Mengapa kalimat (1) dinilai tidak logis secara nalar bahasa baku?",
+        "opsi": [
+          "A. Karena kata 'jadwal ujian susulan' seharusnya diletakkan di awal kalimat.",
+          "B. Karena 'rapat' adalah kegiatan yang tidak bisa melakukan tindakan menyepakati.",
+          "C. Karena kalimat tersebut kekurangan keterangan tempat pelaksanaan rapat."
+        ],
+        "jawaban_benar_index": 1,
+        "penjelasan_kilat": "Tindakan **menyepakati** hanya bisa dilakukan oleh manusia atau lembaga pengambil keputusan, bukan oleh kegiatan **rapat**."
+      },
+      "bedah_pola_markdown": "Uji kelogisan pelaku dilakukan dengan mencocokkan **Subjek (S)** dan **Predikat (P)** secara harfiah:\n\n1. Pada kalimat (1), Subjeknya adalah *Rapat komite sekolah* dan Predikatnya *menyepakati*. Kegiatan rapat tidak memiliki kehendak untuk menyepakati sesuatu → **tidak logis**.\n2. Pada kalimat (2), Subjeknya diganti menjadi pelaku manusia (*Para anggota komite sekolah*), sedangkan *rapat* dipindah menjadi Keterangan (*dalam rapat pagi tadi*) → **logis**.\n3. Perbaikan alternatif lainnya adalah mengubah predikat ke bentuk pasif: *Dalam rapat komite sekolah pagi tadi disepakati jadwal ujian susulan.*\n\nPola kesalahan yang sama sering muncul pada kalimat seperti *Pengumuman itu meminta warga...* atau *Surat edaran itu mewajibkan setiap ruangan mematikan lampu* (ruangan tidak dapat mematikan lampu; pelakunya adalah penghuni ruangan).",
+      "kunci_pembeda": "**Jebakan:** Menganggap kalimat sudah logis hanya karena bentuknya lazim diucapkan dalam berita lisan atau sambutan acara."
     },
     {
       "nomor_variasi": 2,
-      "nama_variasi": "Evaluasi Kesesuaian Hubungan Sebab-Akibat dan Pertentangan Antar-Klausa dalam Bacaan",
-      "kategori_variasi": "Inti",
-      "stimulus_mini": "Curah hujan di wilayah hulu meningkat drastis selama sepekan terakhir, **sedangkan** debit air sungai di hilir meluap hingga merendam permukiman warga.",
-      "bedah_pola_markdown": "**Bedah Pola Relasi Klausa & Fungsi:**\nPerhatikan alur logika dua bagian kalimat ini: [Klausa 1] *Curah hujan meningkat drastis* + [Penghubung] ***sehingga*** + [Klausa 2] *debit air sungai meluap*. Bagian kedua adalah akibat langsung dari bagian pertama. Memakai kata penghubung pertentangan (*sedangkan*) justru merusak kepaduan maknanya.\n\n| Salah (Before) | Benar (After - EYD V & KBBI VI) |\n| :--- | :--- |\n| Hujan turun deras, **sedangkan** jalan raya tergenang banjir. | Hujan turun deras **sehingga** jalan raya tergenang banjir. |\n| Anggaran riset terbatas, **sehingga** inovasi tetap berjalan. | Anggaran riset terbatas, **tetapi** inovasi tetap berjalan. |\n\n**Strategi Eksekusi:** Baca arah gagasan antara induk kalimat dan anak kalimat. Gunakan penghubung sebab-akibat (*karena, sehingga, akibatnya*) jika gagasan kedua adalah dampak, dan gunakan penghubung pertentangan (*padahal, sedangkan, namun*) jika keduanya berlawanan.",
-      "kunci_pembeda": "Menyelaraskan kata penghubung antarklausa dengan arah logika gagasan apakah berupa hubungan sebab-akibat atau pertentangan.",
-      "visual": null
+      "nama_variasi": "Kontradiksi Makna dan Perbandingan Tak Setara dalam Satu Kalimat",
+      "kategori_variasi": "Variasi",
+      "stimulus_mini": "Perhatikan pengumuman berikut:\n\"Bagi peserta lokakarya yang berhalangan hadir di aula diminta segera menandatangani daftar hadir di meja panitia.\"",
+      "tebak_cepat": {
+        "pertanyaan": "Di manakah letak ketidaklogisan utama kalimat pengumuman tersebut?",
+        "opsi": [
+          "A. Orang yang berhalangan hadir di aula mustahil menandatangani daftar hadir di lokasi.",
+          "B. Kata 'segera' tidak baku dipakai bersama kata kerja 'menandatangani'.",
+          "C. Frasa 'meja panitia' tidak menjelaskan lokasi aula secara rinci."
+        ],
+        "jawaban_benar_index": 0,
+        "penjelasan_kilat": "Dua informasi di kalimat itu saling meniadakan: peserta yang **tidak hadir** secara fisik tidak mungkin **menandatangani daftar hadir** di meja panitia."
+      },
+      "bedah_pola_markdown": "Selain salah pelaku, ketidaklogisan di PPU UTBK sangat sering muncul dalam dua bentuk ini:\n\n1. **Kontradiksi internal:** Dua bagian kalimat saling meniadakan kenyataan. Pada stimulus, kondisi *berhalangan hadir* bertabrakan dengan tindakan *menandatangani daftar hadir di meja panitia*. Perbaikan logisnya: *Peserta lokakarya yang berhalangan hadir diminta mengirim surat konfirmasi melalui surel panitia.*\n2. **Perbandingan tak setara:** Unsur di kiri dan kanan kata *daripada* tidak sejenis. Contoh salah: *Kecepatan internet di kantor cabang ini lebih stabil daripada kantor pusat.* (membandingkan **kecepatan** dengan **kantor**). Perbaikan logisnya: *Kecepatan internet di kantor cabang ini lebih stabil daripada kecepatan internet di kantor pusat.*\n\nBiasakan mengecek dua hal sekaligus: apakah tindakannya mungkin terjadi, dan apakah dua hal yang dibanding sudah selevel.",
+      "kunci_pembeda": "**Jebakan:** Terlalu fokus mencari kesalahan ejaan huruf atau tanda baca sehingga melewatkan pertentangan akal sehat di dalam kalimat."
     },
     {
       "nomor_variasi": 3,
-      "nama_variasi": "Penafsiran Maksud Tersirat dari Kalimat Kompleks dalam Wacana Akademik",
-      "kategori_variasi": "Inti",
-      "stimulus_mini": "Kendati subsidi kendaraan listrik telah diperluas, adopsi di kalangan masyarakat berpenghasilan menengah ke bawah tetap tersendat karena keterbatasan stasiun pengisian daya di luar kota besar.",
-      "bedah_pola_markdown": "**Bedah Pola Kalimat Kompleks & Fungsi:**\nPisahkan dulu inti kalimat dari keterangan tambahannya: [K-pertentangan] *Kendati subsidi diperluas*, [S] *adopsi masyarakat* + [P] *tetap tersendat* + [K-sebab] *karena keterbatasan stasiun pengisian*. Susunan bertingkat ini menyiratkan bahwa potongan harga saja belum cukup mendorong peralihan kendaraan tanpa dukungan fasilitas pengisian yang merata.\n\n| Salah (Before) | Benar (After - EYD V & KBBI VI) |\n| :--- | :--- |\n| Menyimpulkan **subsidi kendaraan listrik gagal total** di semua wilayah. | Menyimpulkan **insentif finansial perlu diimbangi pemerataan fasilitas**. |\n| Menafsirkan **stasiun pengisian hanya tersedia di kota besar saja**. | Menafsirkan **minimnya stasiun pengisian menghambat adopsi luar kota**. |\n\n**Strategi Eksekusi:** Pangkas semua anak kalimat keterangan [K] untuk menangkap inti [S]-[P] terlebih dahulu. Setelah itu, gabungkan maknanya dengan kata kunci penanda hubungan (*kendati, karena, akibatnya*) tanpa melebih-lebihkan fakta teks.",
-      "kunci_pembeda": "Membedah relasi logis antara inti [S]-[P] dan anak kalimat perluasan untuk menarik makna tersirat tanpa melampaui batasan premis teks.",
-      "visual": null
+      "nama_variasi": "Kesesuaian Hubungan Sebab-Akibat dan Pertentangan Antarklausa",
+      "kategori_variasi": "Variasi",
+      "stimulus_mini": "Perhatikan kalimat berikut:\n\"Harga biji kopi robusta di tingkat petani melonjak tajam selama tiga bulan terakhir, padahal pasokan dari sentra perkebunan menyusut akibat kemarau panjang.\"",
+      "tebak_cepat": {
+        "pertanyaan": "Mengapa kata hubung 'padahal' membuat makna kalimat tersebut tidak padu?",
+        "opsi": [
+          "A. Karena kata 'padahal' hanya boleh diletakkan di awal kalimat baru.",
+          "B. Karena pasokan yang menyusut tidak berkaitan dengan harga kopi.",
+          "C. Karena pasokan yang menyusut justru menjadi penyebab harga melonjak, bukan pertentangan."
+        ],
+        "jawaban_benar_index": 2,
+        "penjelasan_kilat": "Saat barang langka (pasokan menyusut), harga naik adalah hal yang wajar dan searah, sehingga kata hubung yang tepat adalah **karena**, bukan kata pertentangan **padahal**."
+      },
+      "bedah_pola_markdown": "Untuk menguji kepaduan makna antarklausa, tutup dulu kata hubungnya lalu cek arah nalar kedua bagian kalimat:\n\n1. **Klausa 1 (dampak):** *Harga biji kopi robusta melonjak tajam.*\n2. **Klausa 2 (pemicu):** *Pasokan dari sentra perkebunan menyusut akibat kemarau panjang.*\n3. Secara logika ekonomi dasar, pasokan berkurang **menyebabkan** harga naik. Keduanya berhubungan **sebab-akibat**, bukan berlawanan.\n4. Memakai kata *padahal* (pertentangan) membuat kalimat seolah berkata harga naik itu aneh meski pasokan sedikit. Pengganti yang padu adalah **karena** (tanpa tanda koma sebelumnya).\n\nSebaliknya, kata hubung pertentangan (*padahal, meskipun, sedangkan*) baru tepat jika faktanya berlawanan arah—misalnya: *Harga biji kopi melonjak tajam, padahal hasil panen sedang melimpah.*",
+      "kunci_pembeda": "**Jebakan:** Hanya mengecek apakah kata hubungnya baku menurut ejaan, tanpa menguji apakah arah maknanya benar-benar sebab-akibat atau pertentangan."
     },
     {
       "nomor_variasi": 4,
-      "nama_variasi": "Perbaikan Kalimat Rancu (Pencampuran Dua Struktur Kalimat yang Berbeda)",
-      "kategori_variasi": "Pengayaan",
-      "stimulus_mini": "**Menurut** laporan Badan Pusat Statistik **menyatakan bahwa** tingkat pengangguran terbuka menurun pada kuartal ketiga tahun ini.",
-      "bedah_pola_markdown": "**Bedah Pola Kerancuan & Fungsi:**\nKalimat di atas mencampur dua pola baku menjadi satu sehingga kehilangan subjek: [K] *Menurut laporan BPS* + [P] *menyatakan bahwa...*. Sesuai EYD V dan KBBI VI, kata depan *menurut* membentuk keterangan [K] sehingga tidak boleh bertemu kata kerja aktif *menyatakan*. Cukup buang kata *menurut* agar [S] *laporan BPS* berdiri utuh.\n\n| Salah (Before) | Benar (After - EYD V & KBBI VI) |\n| :--- | :--- |\n| [K] **Menurut** pakar [P] **mengatakan** krisis air mengancam. | [S] **Pakar** [P] **mengatakan** krisis air mengancam. |\n| [K] **Meskipun** lelah, [Konj] **tetapi** [S] ia [P] tetap bekerja. | [K] **Meskipun** lelah, [S] ia [P] tetap bekerja. |\n\n**Strategi Eksekusi:** Urai kalimat rancu menjadi dua versi pola dasar yang terpisah. Pilih salah satu pola saja, lalu hapus kata tugas yang bertabrakan agar susunan [S]-[P]-[O]-[K] kembali bersih.",
-      "kunci_pembeda": "Memisahkan dua pola kalimat yang bertabrakan dan menghapus kata tugas berlebih agar struktur kalimat memiliki subjek serta predikat yang utuh.",
-      "visual": null
+      "nama_variasi": "Perbaikan Kalimat Rancu (Campur Aduk Dua Struktur Kalimat)",
+      "kategori_variasi": "Variasi",
+      "stimulus_mini": "Perhatikan kalimat berikut:\n\"Menurut hasil uji laboratorium dinas pangan menyatakan bahwa kadar pengawet pada sampel minuman tersebut masih di bawah ambang batas aman.\"",
+      "tebak_cepat": {
+        "pertanyaan": "Perbaikan manakah yang paling tepat untuk menghilangkan kerancuan kalimat tersebut?",
+        "opsi": [
+          "A. Menambahkan tanda koma tepat setelah kata 'bahwa'.",
+          "B. Menghilangkan kata 'Menurut' atau menghilangkan 'menyatakan bahwa'.",
+          "C. Mengganti kata 'menyatakan' menjadi kata 'mengatakan'."
+        ],
+        "jawaban_benar_index": 1,
+        "penjelasan_kilat": "Kalimat itu mencampur dua pola baku (*Menurut X, ...* dan *X menyatakan bahwa ...*). Membuang salah satunya langsung memulihkan Subjek dan Predikat kalimat."
+      },
+      "bedah_pola_markdown": "Kalimat rancu terjadi saat dua pola kalimat yang masing-masing benar dipaksa bergabung menjadi satu:\n\n1. **Pola A (keterangan sumber):** *Menurut hasil uji laboratorium dinas pangan, kadar pengawet pada sampel minuman tersebut masih di bawah ambang batas aman.* → Subjeknya **kadar pengawet**, Predikatnya **masih di bawah ambang batas aman**.\n2. **Pola B (kalimat aktif pelaporan):** *Hasil uji laboratorium dinas pangan menyatakan bahwa kadar pengawet...* → Subjeknya **Hasil uji laboratorium...**, Predikatnya **menyatakan**.\n3. Ketika *Menurut* dan *menyatakan bahwa* dipakai bersamaan, bagian depan turun menjadi Keterangan sehingga predikat *menyatakan* kehilangan Subjek.\n\nWaspadai pula bentuk rancu lain yang sering keluar di PPU: *Dalam seminar itu membahas...* (campuran *Dalam seminar itu dibahas...* dan *Seminar itu membahas...*) serta *membicarakan tentang...* (campuran *membicarakan hal itu* dan *berbicara tentang hal itu*).",
+      "kunci_pembeda": "**Jebakan:** Hanya mengganti pilihan kata (*menyatakan* → *mengatakan*) padahal cacat utamanya ada pada tabrakan dua pola struktur."
+    },
+    {
+      "nomor_variasi": 5,
+      "nama_variasi": "Menangkap Maksud Tersirat dari Kalimat Kompleks Wacana Akademik",
+      "kategori_variasi": "Variasi",
+      "stimulus_mini": "Perhatikan kalimat akademik berikut:\n\"Kendati biaya pemasangan panel surya rumah tangga telah turun hampir separuh dalam lima tahun terakhir, tingkat pemasangannya di kawasan permukiman padat tetap rendah akibat keterbatasan akses pembiayaan awal.\"",
+      "tebak_cepat": {
+        "pertanyaan": "Maksud tersirat manakah yang paling tepat sesuai kalimat tersebut?",
+        "opsi": [
+          "A. Penurunan harga saja belum cukup mendorong pemasangan panel surya tanpa kemudahan pembiayaan awal.",
+          "B. Warga permukiman padat menolak energi terbarukan karena harga panel surya masih sangat mahal.",
+          "C. Biaya pemasangan panel surya di kawasan permukiman padat justru naik dua kali lipat."
+        ],
+        "jawaban_benar_index": 0,
+        "penjelasan_kilat": "Penanda **Kendati** (meskipun) menunjukkan harga yang turun separuh belum mampu menaikkan pemasangan karena terhalang **keterbatasan akses pembiayaan awal**."
+      },
+      "bedah_pola_markdown": "Kalimat akademik panjang di UTBK selalu menyembunyikan maksud utamanya di balik tiga bagian: **konsesi**, **inti S-P**, dan **sebab**:\n\n1. **Konsesi (`Kendati ...`):** *biaya pemasangan panel surya turun hampir separuh* → faktor pendorong yang sebenarnya sudah membaik.\n2. **Inti S-P:** *tingkat pemasangannya di permukiman padat tetap rendah* → kenyataan utama yang terjadi.\n3. **Sebab (`akibat ...`):** *keterbatasan akses pembiayaan awal* → penghambat utamanya.\n4. Gabungkan ketiga petunjuk itu: meski lebih murah, pemasangan tetap rendah karena hambatan pembiayaan awal. Artinya, **penurunan harga saja belum cukup** tanpa dukungan akses pembiayaan.\n\nOpsi yang menyebut *warga menolak energi terbarukan* atau *harga naik* langsung gugur karena menambah asumsi di luar teks dan membalik fakta kalimat.",
+      "kunci_pembeda": "**Jebakan:** Memilih opsi yang terdengar masuk akal secara umum, tetapi tidak didukung atau malah melampaui kata penanda *kendati* dan *akibat* pada kalimat."
     }
   ],
+  "ringkasan_kontras_cepat_markdown": "1. **Pelaku Logis vs. Benda Mati sebagai Pelaku:**\n   - **Tidak logis:** \"**Papan skor** memutuskan pemenang lomba lari maraton itu.\" → Benda mati tidak bisa mengambil keputusan.\n   - **Logis:** \"**Dewan juri** memutuskan pemenang lomba lari maraton itu berdasarkan catatan waktu di papan skor.\" → Pelaku berupa manusia/lembaga.\n\n2. **Perbandingan Setara vs. Tak Setara:**\n   - **Tidak logis:** \"Koleksi buku sejarah di perpustakaan kota lebih lengkap daripada **perpustakaan kampus**.\" → Membandingkan *koleksi buku* dengan *gedung/lembaga perpustakaan*.\n   - **Logis:** \"Koleksi buku sejarah di perpustakaan kota lebih lengkap daripada **koleksi buku sejarah di perpustakaan kampus**.\" → Sama-sama membandingkan *koleksi buku*.\n\n3. **Pola Tunggal Baku vs. Pola Rancu Campuran:**\n   - **Rancu:** \"**Meskipun** menu baru restoran itu laris, **namun** keuntungan bulan ini tetap tipis.\" → Mencampur dua kata hubung pertentangan dalam satu kalimat.\n   - **Baku & Padu:** \"**Meskipun** menu baru restoran itu laris, keuntungan bulan ini tetap tipis.\" → Cukup satu penanda pertentangan di awal anak kalimat.",
   "zona_3_uji_pemahaman": [
     {
       "nomor_soal": 1,
       "menguji_variasi_ke": [
         1,
-        4
+        2
       ],
-      "tipe_soal_utbk": "Standard MC (5 Opsi)",
-      "pertanyaan_markdown": "Perhatikan kalimat berikut!\n\n> \"Dalam jurnal kesehatan masyarakat tersebut **membahas tentang** efektivitas vaksinasi musiman terhadap penurunan angka rawat inap lansia.\"\n\nPerbaikan yang PALING TEPAT agar kalimat di atas menjadi logis dan baku sesuai kaidah EYD V adalah ....",
+      "tipe_soal_utbk": "PG_5",
+      "pertanyaan_markdown": "Perhatikan lima kalimat berikut.\n\n**Manakah kalimat yang susunan dan maknanya paling logis?**",
       "opsi_jawaban": [
-        "A. mengganti frasa *membahas tentang* menjadi kata kerja pasif *dibahas*",
-        "B. menghapus kata *dalam* dan *tentang* agar *jurnal* menjadi pelaku aktif",
-        "C. menghilangkan kata *tersebut* supaya subjek kalimat lebih ringkas",
-        "D. menambahkan kata *yang* sebelum *membahas* untuk memperjelas subjek",
-        "E. mengganti kata *tentang* menjadi *mengenai* agar selaras dengan predikat"
+        "A. Acara pelepasan atlet daerah itu dihadiri oleh seluruh medali emas yang diraih kontingen provinsi.",
+        "B. Pengendara sepeda motor yang tidak memiliki surat izin mengemudi dilarang melintas tanpa membawa dokumen tersebut.",
+        "C. Daya tampung terminal bus antarkota di wilayah timur jauh lebih besar daripada daya tampung terminal di wilayah barat.",
+        "D. Peraturan daerah yang baru disahkan kemarin mewajibkan setiap pasar tradisional untuk memilah sampah organiknya sendiri.",
+        "E. Calon penumpang yang tertinggal jadwal penerbangan pagi diwajibkan segera melapor kepada pramugari di dalam kabin pesawat."
       ],
-      "kunci_jawaban": "A",
-      "bedah_cepat_markdown": "Kalimat ini punya dua masalah sekaligus: pertama, *jurnal* adalah benda mati yang tidak bisa melakukan tindakan aktif *membahas*; kedua, kata kerja aktif *membahas* tidak boleh bertemu kata depan *tentang*. Mengganti *membahas tentang* menjadi bentuk pasif *dibahas* (**opsi A**) langsung membereskan keduanya: *Dalam jurnal kesehatan masyarakat tersebut* menjadi keterangan tempat [K], *dibahas* menjadi predikat pasif [P], dan *efektivitas vaksinasi musiman...* menjadi subjek [S] yang logis. **Opsi B** adalah jebakan klasik karena membiarkan benda mati (*jurnal*) bertindak seperti manusia, sedangkan **opsi C, D, dan E** tidak memperbaiki kerancuan predikatnya. Jadi, jawaban yang tepat adalah **A**.",
-      "visual": null
+      "kunci_jawaban": "C",
+      "bedah_cepat_markdown": "**Opsi C** paling logis karena membandingkan dua hal yang setara jenisnya, yakni **daya tampung terminal di wilayah timur** dengan **daya tampung terminal di wilayah barat**, tanpa kontradiksi maupun kesalahan pelaku.\n\n- **Opsi A** salah karena menjadikan *medali emas* (benda mati) sebagai pelaku yang menghadiri acara pelepasan atlet, seharusnya *para atlet peraih medali emas*.\n- **Opsi B** salah karena mengandung kontradiksi makna: pengendara yang *tidak memiliki* SIM mustahil diminta *membawa* dokumen tersebut saat melintas.\n- **Opsi D** salah karena menjadikan *pasar tradisional* (tempat/lokasi) sebagai pelaku yang melakukan tindakan *memilah sampah sendiri*, seharusnya pengelola atau pedagang pasar.\n- **Opsi E** salah karena bertentangan dengan akal sehat: calon penumpang yang sudah *tertinggal pesawat* mustahil melapor langsung kepada pramugari *di dalam kabin pesawat*."
     },
     {
       "nomor_soal": 2,
       "menguji_variasi_ke": [
-        2
+        3,
+        4
       ],
-      "tipe_soal_utbk": "Standard MC (5 Opsi)",
-      "pertanyaan_markdown": "Bacalah kutipan teks berikut dengan saksama!\n\n> (1) Kawasan industri hijau di pesisir timur telah dilengkapi instalasi pengolahan air limbah terpadu. (2) **Meskipun** tingkat pencemaran sungai di sekitar kawasan tersebut berhasil ditekan secara signifikan, **tetapi** ekosistem perairan pesisir tetap membutuhkan pemantauan berkala.\n\nManakah evaluasi yang PALING TEPAT terhadap kepaduan makna dan struktur kalimat (2)?",
+      "tipe_soal_utbk": "PG_5",
+      "pertanyaan_markdown": "Bacalah kutipan paragraf berikut.\n\n> (1) Kerusakan hutan bakau di sepanjang garis pantai utara terus meluas selama satu dekade terakhir. (2) Menurut data lembaga pemantau pesisir menunjukkan bahwa abrasi telah menggerus ratusan hektare tambak warga. (3) Pemerintah daerah mulai menanam kembali ribuan bibit bakau **sehingga** akar tanaman tersebut mampu menahan laju ombak pasang. (4) Upaya pemulihan itu diharapkan dapat melindungi permukiman pesisir secara berkelanjutan.\n\n**Perbaikan manakah yang paling tepat untuk memulihkan kelogisan struktur dan kepaduan makna paragraf tersebut?**",
       "opsi_jawaban": [
-        "A. Kata *meskipun* dan *tetapi* digunakan bersamaan sehingga membuat hubungan pertentangan menjadi rancu.",
-        "B. Kata *meskipun* perlu diganti dengan kata *karena* agar menunjukkan hubungan sebab-akibat yang padu.",
-        "C. Kata *tetapi* harus diganti dengan kata *sehingga* untuk menegaskan dampak pemantauan ekosistem.",
-        "D. Kalimat (2) sudah efektif karena kedua kata penghubung saling menguatkan makna perlawanan.",
-        "E. Bagian awal kalimat (2) tidak memiliki pelaku sehingga kata *tetapi* wajib diubah menjadi *melainkan*."
+        "A. Menghilangkan kata 'Menurut' pada kalimat (2) dan mengganti 'sehingga' menjadi 'karena' pada kalimat (3).",
+        "B. Mengganti kata 'menunjukkan' menjadi 'menyatakan' pada kalimat (2) dan mengganti 'sehingga' menjadi 'meskipun' pada kalimat (3).",
+        "C. Menghilangkan kata 'bahwa' pada kalimat (2) dan mengganti 'sehingga' menjadi 'akibatnya' pada kalimat (3).",
+        "D. Memindahkan frasa 'selama satu dekade terakhir' ke awal kalimat (1) dan menghapus kalimat (4).",
+        "E. Menambahkan kata 'tetapi' di awal kalimat (3) dan mempertahankan kata 'Menurut' pada kalimat (2)."
       ],
       "kunci_jawaban": "A",
-      "bedah_cepat_markdown": "Kalimat (2) mempertentangkan keberhasilan menekan pencemaran sungai dengan perlunya pemantauan ekosistem secara berkala. Masalahnya, kata penghubung *meskipun* di awal dan *tetapi* di tengah dipakai bersamaan sehingga mencampur dua pola kalimat baku (**opsi A** benar, **opsi D** salah). Cukup gunakan salah satu kata penghubung saja agar kalimat tetap padu. **Opsi B** dan **C** keliru karena mengubah hubungan pertentangan menjadi sebab-akibat, sedangkan **opsi E** salah menunjuk letak kesalahannya. Jadi, jawaban yang tepat adalah **A**.",
-      "visual": null
+      "bedah_cepat_markdown": "Terdapat dua cacat utama pada paragraf tersebut. Pertama, kalimat (2) **rancu** karena menggabungkan *Menurut data...* dengan *menunjukkan bahwa...*; membuang kata **Menurut** langsung memulihkan Subjek (*Data lembaga pemantau pesisir*) dan Predikat (*menunjukkan*). Kedua, pada kalimat (3), kemampuan akar bakau menahan ombak adalah **alasan/sebab** pemerintah menanam bakau (bukan akibat yang baru tercipta karena ditanam), sehingga **sehingga** wajib diganti menjadi **karena**.\n\n- **Opsi B** salah karena mengganti *menunjukkan* menjadi *menyatakan* tidak menghilangkan kerancuan *Menurut ... + kata kerja*, dan *meskipun* justru mengubah hubungan menjadi pertentangan.\n- **Opsi C** salah karena membuang *bahwa* tidak memperbaiki hilangnya Subjek akibat kata *Menurut*, sedangkan *akibatnya* tetap membalik urutan sebab-akibat.\n- **Opsi D** salah karena kalimat (1) dan (4) sudah logis dan padu, sehingga tidak menyentuh cacat pada kalimat (2) dan (3).\n- **Opsi E** salah karena justru mempertahankan kalimat rancu pada kalimat (2) dan menyisipkan kata hubung pertentangan yang tidak tepat di awal kalimat (3)."
     },
     {
       "nomor_soal": 3,
       "menguji_variasi_ke": [
-        3
+        3,
+        5
       ],
-      "tipe_soal_utbk": "Standard MC (5 Opsi)",
-      "pertanyaan_markdown": "Bacalah kalimat kompleks berikut dengan saksama!\n\n> \"Walaupun efisiensi panel surya komersial terus meningkat dalam satu dekade terakhir, ketergantungan industri berat terhadap bahan bakar fosil belum tergantikan akibat tingginya kebutuhan energi berskala besar yang stabil sepanjang waktu.\"\n\nMaksud tersirat yang PALING TEPAT berdasarkan kalimat di atas adalah ....",
+      "tipe_soal_utbk": "PG_5",
+      "pertanyaan_markdown": "Perhatikan kalimat berikut.\n\n> \"Alih-alih mengurangi kepadatan truk di jalur pantura, pengoperasian jalur ganda kereta barang justru belum berdampak signifikan karena biaya bongkar muat di stasiun tujuan masih lebih tinggi dibandingkan tarif angkutan jalan raya.\"\n\n**Maksud tersirat manakah yang paling sesuai dengan kalimat tersebut?**",
       "opsi_jawaban": [
-        "A. Panel surya komersial belum mampu memasok kebutuhan daya besar secara stabil bagi industri berat.",
-        "B. Efisiensi panel surya komersial tidak mengalami perkembangan berarti selama sepuluh tahun terakhir.",
-        "C. Seluruh sektor industri nasional dilarang beralih menggunakan energi surya karena biayanya mahal.",
-        "D. Bahan bakar fosil akan segera habis sehingga industri berat terpaksa menghentikan kegiatan produksi.",
-        "E. Peningkatan efisiensi panel surya secara otomatis menghapus ketergantungan industri pada energi fosil."
+        "A. Pengoperasian jalur ganda kereta barang berhasil memindahkan seluruh distribusi logistik dari jalur pantura.",
+        "B. Tarif angkutan jalan raya di jalur pantura dinaikkan agar pengusaha beralih memakai kereta barang.",
+        "C. Jalur ganda kereta barang dihentikan operasinya karena seluruh stasiun tujuan tidak memiliki fasilitas bongkar muat.",
+        "D. Pengusaha logistik menolak jalur ganda kereta barang semata-mata karena waktu tempuhnya lebih lambat daripada truk.",
+        "E. Tingginya biaya bongkar muat di stasiun tujuan membuat tujuan awal pengurangan kepadatan truk lewat kereta barang belum tercapai optimal."
       ],
-      "kunci_jawaban": "A",
-      "bedah_cepat_markdown": "Inti kalimat ini menyatakan bahwa ketergantungan industri berat pada bahan bakar fosil belum tergantikan, dengan alasan kebutuhan energi besar yang stabil sepanjang waktu. Artinya, panel surya komersial saat ini belum sanggup memenuhi tuntutan daya besar dan stabil tersebut (**opsi A**). **Opsi B** dan **E** bertentangan langsung dengan isi kalimat, sedangkan **opsi C** dan **D** menambah kesimpulan baru di luar informasi teks. Jadi, jawaban yang tepat adalah **A**.",
-      "visual": null
+      "kunci_jawaban": "E",
+      "bedah_cepat_markdown": "Penanda **Alih-alih** menunjukkan bahwa target awal (mengurangi kepadatan truk) tidak terwujud sesuai harapan; inti kalimat menegaskan dampaknya **belum signifikan**; lalu penanda **karena** menunjuk penyebab utamanya, yakni **biaya bongkar muat di stasiun tujuan masih lebih tinggi** daripada tarif jalan raya. Gabungan ketiganya tepat terangkum pada **Opsi E**.\n\n- **Opsi A** salah karena bertolak belakang dengan frasa *belum berdampak signifikan* dan melompat ke klaim mutlak *seluruh distribusi*.\n- **Opsi B** salah karena kalimat sama sekali tidak menyebut adanya kebijakan menaikkan tarif angkutan jalan raya.\n- **Opsi C** salah karena melampaui fakta teks: kalimat menyebut biaya bongkar muat *masih lebih tinggi*, bukan fasilitasnya *tidak ada* atau operasinya *dihentikan*.\n- **Opsi D** salah karena menambahkan alasan *waktu tempuh lebih lambat* yang tidak pernah disinggung dalam kalimat."
     }
   ]
 }
