@@ -1,212 +1,365 @@
 {
   "kode_subbab": "pbm-04-02",
-  "subtes": "Subtes 3: Pemahaman Bacaan dan Menulis (PBM)",
+  "subtes": "PBM",
   "bab": "Bab 4: Penyuntingan Kalimat dan Wacana",
   "judul_subbab": "Penggabungan dan Pemisahan Kalimat",
   "klasifikasi_materi": "INTI",
-  "indikator_klasifikasi_web": "Inti (Prioritas Utama UTBK)",
   "zona_1_peta_taktis": {
     "estimasi_menit_baca": 7,
     "frekuensi_utbk": "Sangat Tinggi",
     "exam_hook": {
-      "pertanyaan_pemantik": "Manakah penggabungan yang baku untuk kalimat: 'Pemerintah menekan laju inflasi. Pemerintah menjaga daya beli masyarakat.'?",
+      "pertanyaan_pemantik": "Perhatikan dua kalimat ini: \"Petugas kesehatan memeriksa suhu warga. Petugas kesehatan membagikan vitamin gratis.\" Banyak siswa menggabungkannya menjadi: \"Petugas kesehatan memeriksa suhu warga dan petugas kesehatan membagikan vitamin gratis.\"\n\nApakah penggabungan tersebut sudah efektif?",
       "opsi_cepat": [
-        "Pemerintah menekan laju inflasi untuk pemerintah menjaga daya beli masyarakat.",
-        "Pemerintah menekan laju inflasi untuk menjaga daya beli masyarakat."
+        "A. Sudah efektif karena kedua kalimat digabung dengan kata hubung 'dan' yang tepat.",
+        "B. Belum efektif karena pelaku 'petugas kesehatan' ditulis ulang secara mubazir."
       ],
       "jawaban_benar_index": 1,
-      "penjelasan_kilat": "Subjek 'pemerintah' sudah disebut di awal, jadi kemunculan keduanya wajib dihapus agar kalimat tidak boros."
+      "penjelasan_kilat": "Karena pelakunya sama persis, penyebutan **petugas kesehatan** di bagian kedua wajib dihapus agar kalimat ringkas: *Petugas kesehatan memeriksa suhu warga dan membagikan vitamin gratis.*"
     },
-    "konsep_inti_markdown": "- **Gabung Setara:** Gunakan kata hubung *dan, serta, tetapi, sedangkan* untuk menghubungkan dua ide yang sejajar.\n- **Gabung Bertingkat:** Gunakan kata hubung *karena, sehingga, agar, ketika*. Jika pelakunya sama, **hapus pelaku di bagian kedua** agar ringkas.\n- **Pecah Kalimat Panjang:** Kalimat yang menumpuk banyak ide tanpa jeda wajib dipotong dengan tanda titik (`.`). Sambung kalimat barunya memakai kata hubung antarkalimat (*Oleh karena itu, Selain itu, Namun*).",
-    "radar_jebakan_utbk": [
-      "Menulis ulang subjek yang sama di bagian kedua kalimat (contoh: *...sehingga ia berhasil...* padahal pelakunya sudah disebut di awal).",
-      "Menaruh kata hubung tengah kalimat (*sehingga, tetapi*) di awal kalimat baru, atau memakai kata hubung antarkalimat (*namun, oleh karena itu*) di tengah kalimat."
-    ],
-    "stimulus_utama_bersama": null,
-    "visual": null,
-    "detail_materi_lengkap": {
-      "judul_blok": "Aturan Praktis Penggabungan dan Pemisahan Kalimat (EYD V)",
-      "subjudul_ringkas": "Panduan menggabungkan kalimat setara maupun bertingkat, membalik urutan ide, dan memecah kalimat kepanjangan.",
-      "mode_tampilan": "katalog_kaidah",
+    "konsep_inti_markdown": "",
+    "tabel_garis_besar": {
+      "judul": "Gambaran Singkat Penggabungan & Pemisahan Kalimat",
+      "catatan_atas_markdown": "",
       "label_kolom": {
-        "kolom_1": "Aturan / Kaidah",
-        "kolom_2": "Contoh Benar (1 Kalimat)",
-        "kolom_3": "Bentuk Salah / Jebakan UTBK"
+        "kolom_1": "Pola & Contoh",
+        "kolom_2": "Penjelasan Singkat"
       },
+      "baris": [
+        {
+          "aturan_salah": "Menulis ulang subjek yang sama di bagian kedua, lupa koma sebelum 'tetapi/sedangkan', atau menghapus subjek padahal pelakunya berbeda.",
+          "cara_baca": "Sambung dua ide sejajar dengan 'dan/serta/atau/tetapi/sedangkan', hapus pelaku kedua hanya jika sama persis.",
+          "contoh": "\"[Panitia] mencatat kehadiran peserta [dan] membagikan modul.\"",
+          "contoh_salah": "Karyawan menyusun laporan dan karyawan mengirim berkas.",
+          "nama_pola": "Gabung Setara",
+          "simbol": "Setara"
+        },
+        {
+          "aturan_salah": "Menumpuk dua kata hubung sekaligus (karena... maka, meskipun... tetapi) atau membubuhkan koma sebelum 'karena/sehingga/agar'.",
+          "cara_baca": "Gunakan satu kata hubung bertingkat sesuai relasi logis, lalu hapus pelaku yang sama di anak kalimat.",
+          "contoh": "\"Warga membersihkan selokan [agar] terhindar dari banjir.\"",
+          "contoh_salah": "Karena hujan lebat, sehingga jalanan tergenang.",
+          "nama_pola": "Gabung Bertingkat",
+          "simbol": "Tingkat"
+        },
+        {
+          "aturan_salah": "Menukar posisi sebab–akibat atau urutan waktu tanpa mengganti kata hubungnya, atau lupa koma saat anak kalimat di depan.",
+          "cara_baca": "Pasang koma jika anak kalimat di depan; tukar 'karena' ↔ 'sehingga' atau 'sebelum' ↔ 'setelah' saat posisi dibalik.",
+          "contoh": "\"[Karena] mesin rusak, produksi terhenti sementara.\"",
+          "contoh_salah": "Produksi terhenti, karena mesin rusak.",
+          "nama_pola": "Balik Urutan",
+          "simbol": "Balik"
+        },
+        {
+          "aturan_salah": "Menyambung dua kalimat lengkap memakai koma + 'namun/oleh karena itu', atau memotong kalimat hingga buntung tanpa S–P.",
+          "cara_baca": "Potong kalimat bertumpuk dengan titik (.), lalu buka kalimat baru memakai kata hubung antarkalimat diikuti koma.",
+          "contoh": "\"Biaya bahan baku melonjak[. Oleh karena itu,] tarif kirim naik.\"",
+          "contoh_salah": "Biaya bahan baku melonjak, oleh karena itu tarif kirim naik.",
+          "nama_pola": "Pecah Kalimat",
+          "simbol": "Pecah"
+        },
+        {
+          "aturan_salah": "Membuang keterangan penting saat meringkas gabungan atau menaruh kata hubung tengah kalimat (sehingga, sedangkan) di awal kalimat baru.",
+          "cara_baca": "Pastikan semua informasi asal utuh, struktur S–P lengkap di tiap kalimat, serta tanda baca sesuai EYD V.",
+          "contoh": "\"Tim riset menguji air [dan] mengumumkan hasilnya di situs resmi.\"",
+          "contoh_salah": "Tim riset menguji air. Sehingga, hasilnya segera diumumkan.",
+          "nama_pola": "Cek Utuh EYD V",
+          "simbol": "Utuh"
+        }
+      ],
+      "catatan_bawah_markdown": ""
+    },
+    "radar_jebakan_utbk": [
+      "Jebakan **menghapus subjek padahal pelakunya berbeda**: melesapkan subjek di bagian kedua hanya sah jika pelakunya 100% sama. Jika berbeda (*Warga menanam mangrove* + *Pemerintah menyalurkan bibit*), kedua subjek wajib tetap muncul.",
+      "Jebakan **kata hubung antarkalimat di tengah kalimat**: menaruh *namun*, *oleh karena itu*, atau *selain itu* tepat setelah tanda koma di tengah kalimat adalah pelanggaran EYD V; semuanya wajib didahului tanda titik dan diikuti tanda koma.",
+      "Jebakan **logika terbalik saat posisi ditukar**: memindah kalimat akibat ke depan tanpa mengganti *sehingga* menjadi *karena* (atau sebaliknya) membuat hubungan sebab-akibat bertolak belakang dari teks asal."
+    ],
+    "detail_materi_lengkap": {
+      "judul_blok": "List Lengkap Materi",
       "kelompok": [
         {
-          "nama_kelompok": "Menggabungkan Kalimat Setara dan Menghapus Kata Kembar",
-          "ringkasan_kelompok": "Cara menyambung dua ide sejajar, menghapus pelaku yang sama, dan menempatkan tanda koma.",
-          "buka_default": true,
-          "butir": [
-            {
-              "judul_poin": "Hapus Subjek Kembar Setelah Kata 'dan' atau 'serta'",
-              "penjelasan_singkat": "Jika dua kalimat punya pelaku yang sama, hapus pelaku di bagian kedua tepat setelah kata *dan* atau *serta*.",
-              "contoh_penerapan": "Peneliti mengumpulkan sampel tanah **dan** menganalisis kandungan mineralnya di laboratorium.",
-              "jebakan_atau_catatan": "Boros jika pelakunya diulang: *Peneliti mengumpulkan sampel tanah dan peneliti menganalisis kandungan mineralnya.*",
-              "visual": null
-            },
-            {
-              "judul_poin": "Tanda Koma Sebelum Kata Pertentangan",
-              "penjelasan_singkat": "Beri tanda koma tepat sebelum kata hubung pertentangan di tengah kalimat (*tetapi, sedangkan, melainkan*).",
-              "contoh_penerapan": "Produksi padi meningkat tajam pada kuartal pertama**, sedangkan** harga gabah di tingkat petani justru menurun.",
-              "jebakan_atau_catatan": "Jangan taruh kata *namun* di tengah kalimat; *namun* hanya boleh muncul di awal kalimat baru setelah tanda titik.",
-              "visual": null
-            },
-            {
-              "judul_poin": "Tanda Koma pada Rincian Lebih dari Dua",
-              "penjelasan_singkat": "Gunakan *atau* untuk pilihan setara. Beri koma sebelum kata hubung terakhir hanya jika rinciannya lebih dari dua.",
-              "contoh_penerapan": "Peserta ujian wajib membawa kartu identitas, pensil kayu**, atau** dokumen pendukung lain yang diminta panitia.",
-              "jebakan_atau_catatan": "Jangan beri tanda koma sebelum *dan* atau *atau* kalau yang dirinci cuma dua hal.",
-              "visual": null
-            }
-          ]
-        },
-        {
-          "nama_kelompok": "Menggabungkan Kalimat Bertingkat dan Membalik Urutan",
-          "ringkasan_kelompok": "Cara menyambung ide utama dan penjelasnya tanpa merusak hubungan sebab-akibat atau pelaku.",
           "buka_default": false,
           "butir": [
             {
-              "judul_poin": "Hapus Subjek yang Sama pada Anak Kalimat",
-              "penjelasan_singkat": "Kalau pelaku di bagian penjelas dan bagian utama sama, hapus pelaku pada bagian penjelas agar efektif.",
-              "contoh_penerapan": "**Setelah mempresentasikan** hasil risetnya, mahasiswa tersebut langsung menjawab seluruh pertanyaan dewan penguji.",
-              "jebakan_atau_catatan": "Salah kalau pelakunya ditulis dua kali: *Setelah dia mempresentasikan hasil risetnya, mahasiswa tersebut langsung menjawab pertanyaan.*",
-              "visual": null
+              "contoh_penerapan": "Jika dua kalimat setara punya pelaku yang sama, hapus pelaku di bagian kedua tepat setelah kata hubung *dan* atau *serta*.\nKalimat: ***Petani** memanen padi **dan** menjemur gabah di halaman.* (kata *petani* cukup disebut sekali)",
+              "jebakan_atau_catatan": "- Mengulang subjek yang sama atau menggantinya dengan kata ganti (*mereka/ia*) setelah *dan*.\n- Pengecoh fatal: *\"Petani memanen padi dan petani menjemur gabah di halaman.\"* (boros)",
+              "judul_poin": "Setara: Hapus subjek kembar setelah 'dan/serta'",
+              "penjelasan_singkat": "Subjek sama cukup ditulis sekali di klausa pertama"
             },
             {
-              "judul_poin": "Tanda Koma Saat Anak Kalimat di Depan",
-              "penjelasan_singkat": "Pasang tanda koma di akhir bagian penjelas jika ditaruh di awal kalimat. Hapus komanya jika posisinya dibalik ke belakang.",
-              "contoh_penerapan": "**Karena curah hujan sangat tinggi**, beberapa ruas jalan protokol di pusat kota tergenang banjir.",
-              "jebakan_atau_catatan": "Jangan pakai koma kalau ide utamanya di depan: *Jalan protokol tergenang banjir, karena curah hujan tinggi* (salah).",
-              "visual": null
+              "contoh_penerapan": "Pasang tanda koma tepat sebelum kata hubung pertentangan di tengah kalimat (*tetapi, sedangkan, melainkan*).\nKalimat: *Produksi kopi meningkat**, sedangkan** harga jualnya di tingkat kebun masih stagnan.*",
+              "jebakan_atau_catatan": "- Lupa memberi koma sebelum *tetapi/sedangkan*, atau malah menggantinya dengan *namun* di tengah kalimat.\n- Pengecoh fatal: *\"Produksi kopi meningkat, namun harga jualnya masih stagnan.\"* (*namun* wajib di awal kalimat baru)",
+              "judul_poin": "Setara: Koma sebelum 'tetapi/sedangkan/melainkan'",
+              "penjelasan_singkat": "Kata hubung pertentangan intrakalimat selalu didahului koma"
             },
             {
-              "judul_poin": "Membalik Sebab-Akibat Tanpa Mengubah Makna",
-              "penjelasan_singkat": "Saat posisi sebab dan akibat ditukar, wajib ganti kata hubungnya dari *karena* (sebab) menjadi *sehingga* (akibat) atau sebaliknya.",
-              "contoh_penerapan": "Suhu permukaan laut meningkat drastis **sehingga** terumbu karang di perairan dangkal mengalami pemutihan massal.",
-              "jebakan_atau_catatan": "Jebakan UTBK sering menukar posisi kalimat tanpa mengganti *karena* menjadi *sehingga*, akibatnya logika sebab-akibat terbalik.",
-              "visual": null
-            },
-            {
-              "judul_poin": "Menjaga Urutan Waktu dan Hubungan Tujuan",
-              "penjelasan_singkat": "Tukar kata *sebelum* dan *setelah* jika urutan kejadian dibalik. Untuk tujuan, cukup pakai *agar* atau *supaya*.",
-              "contoh_penerapan": "Pemerintah memperketat pengawasan distribusi pupuk **agar** alokasi subsidi tepat sasaran kepada petani kecil.",
-              "jebakan_atau_catatan": "Jangan menumpuk dua kata hubung bermakna sama sekaligus, seperti *agar supaya* atau *sehingga mengakibatkan*.",
-              "visual": null
+              "contoh_penerapan": "Jika pelaku di kalimat pertama dan kedua berbeda, pertahankan kedua subjeknya secara lengkap agar makna tidak rancu.\nKalimat: ***Guru** menjelaskan materi**, sedangkan siswa** mencatat poin penting.* (kedua pelaku tetap hadir)",
+              "jebakan_atau_catatan": "- Sembarangan melesapkan subjek kedua padahal pelakunya bukan orang/benda yang sama.\n- Pengecoh fatal: *\"Guru menjelaskan materi, sedangkan mencatat poin penting.\"* (siapa yang mencatat jadi keliru)",
+              "judul_poin": "Setara: Pertahankan subjek jika pelakunya berbeda",
+              "penjelasan_singkat": "Pelesapan hanya boleh dilakukan bila subjeknya identik"
             }
-          ]
+          ],
+          "nama_kelompok": "Gabung Setara (Setara)",
+          "ringkasan_kelompok": ""
         },
         {
-          "nama_kelompok": "Memecah Kalimat Kepanjangan dan Kata Hubung Antarkalimat",
-          "ringkasan_kelompok": "Cara memotong kalimat bertele-tele menjadi dua kalimat utuh dengan tanda titik dan kata hubung baru.",
           "buka_default": false,
           "butir": [
             {
-              "judul_poin": "Potong Kalimat Bertumpuk dengan Tanda Titik",
-              "penjelasan_singkat": "Kalimat yang menumpuk terlalu banyak ide utama wajib dipotong menjadi dua kalimat terpisah dengan tanda titik.",
-              "contoh_penerapan": "Inflasi pangan menekan daya beli masyarakat kelas menengah**. Oleh karena itu,** bank sentral menahan suku bunga acuan.",
-              "jebakan_atau_catatan": "Menyambung dua kalimat lengkap hanya dengan tanda koma tanpa kata hubung adalah jebakan fatal di UTBK.",
-              "visual": null
+              "contoh_penerapan": "Pada gabungan bertingkat berpelaku sama, hapus subjek di anak kalimat agar susunannya ringkas dan padu.\nKalimat: ***Setelah memeriksa berkas**, panitia mengumumkan daftar peserta.* (pelaku cukup di induk kalimat)",
+              "jebakan_atau_catatan": "- Menulis ulang subjek pada anak kalimat maupun induk kalimat secara bersamaan.\n- Pengecoh fatal: *\"Setelah panitia memeriksa berkas, panitia mengumumkan daftar peserta.\"* (mubazir)",
+              "judul_poin": "Tingkat: Hapus pelaku sama pada anak kalimat",
+              "penjelasan_singkat": "Cukup tampilkan pelaku satu kali di induk kalimat"
             },
             {
-              "judul_poin": "Wajib Koma Setelah Kata Hubung Antarkalimat",
-              "penjelasan_singkat": "Kata hubung di awal kalimat baru (*Oleh karena itu, Selain itu, Namun, Dengan demikian*) wajib diikuti tanda koma.",
-              "contoh_penerapan": "Anggaran riset tahun ini dipangkas cukup signifikan**. Namun,** tim peneliti tetap berhasil menerbitkan tiga jurnal internasional.",
-              "jebakan_atau_catatan": "Menulis *Namun* tanpa koma atau menaruh *Sedangkan* di awal kalimat tergolong tidak baku.",
-              "visual": null
+              "contoh_penerapan": "Gunakan tepat satu kata hubung bertingkat untuk menyatakan satu hubungan logis agar tidak kelebihan konjungsi.\nKalimat: ***Meskipun** cuaca mendung, pertandingan tetap digelar.* (hanya memakai *meskipun*, tanpa *tetapi*)",
+              "jebakan_atau_catatan": "- Menumpuk dua kata hubung sekaligus (*karena... maka*, *meskipun... tetapi*, *walaupun... namun*).\n- Pengecoh fatal: *\"Meskipun cuaca mendung, tetapi pertandingan tetap digelar.\"* (konjungsi ganda)",
+              "judul_poin": "Tingkat: Larangan menumpuk dua kata hubung",
+              "penjelasan_singkat": "Pilih satu kata hubung saja dalam satu kalimat bertingkat"
             },
             {
-              "judul_poin": "Hindari Kalimat Buntung Saat Memecah Kalimat",
-              "penjelasan_singkat": "Pastikan setiap pecahan kalimat punya subjek dan predikat sendiri. Jangan awali kalimat baru dengan kata hubung tengah kalimat.",
-              "contoh_penerapan": "Proyek pembangunan bendungan itu tertunda selama enam bulan**. Hal ini terjadi** karena pembebasan lahan belum tuntas.",
-              "jebakan_atau_catatan": "Salah jika langsung dipotong tanpa subjek baru: *Proyek bendungan itu tertunda. Karena pembebasan lahan belum tuntas.*",
-              "visual": null
+              "contoh_penerapan": "Jika induk kalimat mendahului anak kalimat, jangan bubuhkan tanda koma sebelum *karena, sehingga, agar,* atau *untuk*.\nKalimat: *Sekolah memperluas perpustakaan **agar** minat baca siswa meningkat.* (tanpa koma sebelum *agar*)",
+              "jebakan_atau_catatan": "- Membubuhkan tanda koma di tengah kalimat tepat sebelum *karena*, *sehingga*, atau *agar*.\n- Pengecoh fatal: *\"Sekolah memperluas perpustakaan, agar minat baca siswa meningkat.\"* (koma tidak baku)",
+              "judul_poin": "Tingkat: Tanpa koma sebelum 'karena/sehingga/agar'",
+              "penjelasan_singkat": "Anak kalimat di belakang induk tidak dipisahkan tanda koma"
             }
-          ]
+          ],
+          "nama_kelompok": "Gabung Bertingkat (Tingkat)",
+          "ringkasan_kelompok": ""
+        },
+        {
+          "buka_default": false,
+          "butir": [
+            {
+              "contoh_penerapan": "Jika anak kalimat penjelas diletakkan di awal kalimat, tutup bagian anak kalimat tersebut dengan tanda koma sebelum induk kalimat.\nKalimat: ***Karena pasokan listrik padam**, layanan loket terhenti.* (wajib koma setelah *padam*)",
+              "jebakan_atau_catatan": "- Lupa memasang tanda koma pemisah saat anak kalimat mendahului induk kalimat.\n- Pengecoh fatal: *\"Karena pasokan listrik padam layanan loket terhenti.\"* (kurang tanda koma)",
+              "judul_poin": "Balik: Wajib koma saat anak kalimat di depan",
+              "penjelasan_singkat": "Pola Anak Kalimat + koma (,) + Induk Kalimat"
+            },
+            {
+              "contoh_penerapan": "Saat menukar posisi sebab dan akibat, wajib ganti kata hubungnya dari *karena* (penanda sebab) menjadi *sehingga* (penanda akibat) atau sebaliknya.\nKalimat: *Suhu laut naik drastis **sehingga** terumbu karang memutih.* (setara: *Terumbu karang memutih **karena** suhu laut naik drastis.*)",
+              "jebakan_atau_catatan": "- Menukar letak dua klausa tetapi tetap mempertahankan kata hubung lama sehingga sebab dan akibat tertukar.\n- Pengecoh fatal: *\"Suhu laut naik drastis karena terumbu karang memutih.\"* (logika sebab-akibat terbalik)",
+              "judul_poin": "Balik: Tukar 'karena' ↔ 'sehingga' saat posisi dibalik",
+              "penjelasan_singkat": "Sesuaikan penanda sebab atau akibat mengikuti arah klausa"
+            },
+            {
+              "contoh_penerapan": "Pada kalimat berurutan waktu, tukar kata *sebelum* dan *setelah* saat posisi kejadian dibalik agar kronologi tidak berubah.\nKalimat: *Penumpang memindai tiket **sebelum** memasuki peron.* (setara: ***Setelah** memindai tiket, penumpang memasuki peron.*)",
+              "jebakan_atau_catatan": "- Membalik urutan klausa waktu tanpa mengganti *sebelum* menjadi *setelah*.\n- Pengecoh fatal: *\"Sebelum memindai tiket, penumpang memasuki peron.\"* (urutan kejadian terbalik)",
+              "judul_poin": "Balik: Jaga kronologi dengan 'sebelum' ↔ 'setelah'",
+              "penjelasan_singkat": "Pastikan peristiwa pertama tetap terjadi lebih dulu"
+            }
+          ],
+          "nama_kelompok": "Balik Urutan (Balik)",
+          "ringkasan_kelompok": ""
+        },
+        {
+          "buka_default": false,
+          "butir": [
+            {
+              "contoh_penerapan": "Potong kalimat yang menumpuk dua gagasan lengkap dengan tanda titik (.), lalu sambung memakai kata hubung antarkalimat.\nKalimat: *Permintaan ekspor menurun tajam**. Oleh karena itu,** pabrik mengurangi jam kerja.*",
+              "jebakan_atau_catatan": "- Menyambung dua kalimat lengkap hanya dengan tanda koma tanpa kata hubung setara yang sah.\n- Pengecoh fatal: *\"Permintaan ekspor menurun tajam, pabrik mengurangi jam kerja.\"* (salah sambung koma)",
+              "judul_poin": "Pecah: Potong kalimat bertumpuk dengan tanda titik",
+              "penjelasan_singkat": "Ganti koma pemaksa menjadi tanda titik agar tiap kalimat utuh"
+            },
+            {
+              "contoh_penerapan": "Setiap kata hubung antarkalimat di awal kalimat baru (*Namun, Oleh karena itu, Selain itu, Dengan demikian*) wajib diikuti tanda koma.\nKalimat: *Dana penelitian terbatas**. Namun,** tim berhasil merampungkan uji coba.*",
+              "jebakan_atau_catatan": "- Menulis *Namun* atau *Oleh karena itu* di awal kalimat tanpa diikuti tanda koma.\n- Pengecoh fatal: *\"Dana penelitian terbatas. Namun tim berhasil merampungkan uji coba.\"* (kurang koma)",
+              "judul_poin": "Pecah: Koma wajib setelah konjungsi antarkalimat",
+              "penjelasan_singkat": "Pola baku: titik (.) + Konjungsi Antarkalimat + koma (,)"
+            },
+            {
+              "contoh_penerapan": "Pastikan setiap pecahan kalimat tetap memiliki Subjek dan Predikat lengkap; tambahkan subjek penunjuk (*Hal itu*) bila perlu.\nKalimat: *Pembangunan jembatan tertunda**. Hal itu terjadi** karena pembebasan lahan belum selesai.*",
+              "jebakan_atau_catatan": "- Memotong kalimat tepat sebelum kata *karena* atau *sehingga* sehingga pecahan kedua hanya berupa anak kalimat.\n- Pengecoh fatal: *\"Pembangunan jembatan tertunda. Karena pembebasan lahan belum selesai.\"* (kalimat kedua buntung)",
+              "judul_poin": "Pecah: Cegah kalimat buntung saat memotong",
+              "penjelasan_singkat": "Kedua kalimat hasil pemecahan wajib punya S–P sendiri"
+            }
+          ],
+          "nama_kelompok": "Pecah Kalimat (Pecah)",
+          "ringkasan_kelompok": ""
+        },
+        {
+          "buka_default": false,
+          "butir": [
+            {
+              "contoh_penerapan": "Saat menggabungkan dua kalimat, seluruh keterangan waktu, tempat, atau jumlah dari kedua kalimat asal wajib tetap dipertahankan.\nKalimat: *Dinas kesehatan mengirim tim medis **ke tiga pulau terluar** untuk memeriksa balita.* (semua rincian utuh)",
+              "jebakan_atau_catatan": "- Memilih opsi gabungan paling pendek yang diam-diam membuang keterangan lokasi atau waktu.\n- Pengecoh fatal: *Opsi menghapus \"ke tiga pulau terluar\" sehingga cakupan informasi menyusut.*",
+              "judul_poin": "Utuh: Jangan buang fakta penting saat menggabung",
+              "penjelasan_singkat": "Ringkas hanya membuang pengulangan, bukan membuang data"
+            },
+            {
+              "contoh_penerapan": "Pertahankan kata hubung tengah kalimat (*sedangkan, sehingga, tetapi, melainkan*) tetap di dalam satu kalimat, bukan di awal kalimat baru.\nKalimat: *Angin bertiup kencang **sehingga** nelayan menunda pelayaran.* (utuh dalam satu kalimat)",
+              "jebakan_atau_catatan": "- Menaruh *Sedangkan,*, *Sehingga,*, atau *Tetapi,* di awal kalimat baru setelah tanda titik.\n- Pengecoh fatal: *\"Angin bertiup kencang. Sehingga, nelayan menunda pelayaran.\"* (tidak baku)",
+              "judul_poin": "Utuh: Larangan konjungsi intrakalimat di awal kalimat",
+              "penjelasan_singkat": "'Sedangkan', 'sehingga', dan 'tetapi' tidak boleh mengawali kalimat baku"
+            },
+            {
+              "contoh_penerapan": "Pilih kata hubung yang persis mencocokkan arah gagasan dua kalimat: pertentangan (*tetapi/sedangkan*), sebab (*karena*), akibat (*sehingga*), atau tujuan (*agar/untuk*).\nKalimat: *Biaya produksi rendah**, tetapi** kualitas kemasan tetap terjaga.* (relasi pertentangan tepat)",
+              "jebakan_atau_catatan": "- Memakai kata hubung sebab-akibat padahal hubungan dua kalimat asalnya adalah tujuan atau pertentangan.\n- Pengecoh fatal: *\"Biaya produksi rendah sehingga kualitas kemasan tetap terjaga.\"* (makna melenceng)",
+              "judul_poin": "Utuh: Cek kesesuaian makna kata hubung",
+              "penjelasan_singkat": "Struktur rapi tetap gugur bila arah logika konjungsinya meleset"
+            }
+          ],
+          "nama_kelompok": "Cek Utuh EYD V (Utuh)",
+          "ringkasan_kelompok": ""
         }
-      ]
+      ],
+      "label_kolom": {
+        "kolom_1": "Poin & Kaidah",
+        "kolom_2": "Syarat Baku & Contoh Benar",
+        "kolom_3": "Catatan Salah & Pengecoh"
+      },
+      "subjudul_ringkas": ""
     }
   },
   "zona_2_variasi_inti": [
     {
       "nomor_variasi": 1,
-      "nama_variasi": "Menggabungkan Dua Kalimat Tunggal dan Menghapus Subjek yang Sama",
-      "kategori_variasi": "Inti",
-      "stimulus_mini": "(1) Bank sentral menaikkan suku bunga acuan. (2) Bank sentral meredam tekanan pelemahan nilai tukar rupiah.",
-      "bedah_pola_markdown": "Saat kamu menggabungkan dua kalimat yang pelakunya sama, **hapus pelaku di bagian kedua** tepat setelah kata hubung (*untuk, agar, sehingga, karena*) agar kalimatnya ringkas.\n\n| Aspek | Salah (Before) | Benar (After) |\n| :--- | :--- | :--- |\n| **Kalimat** | Bank sentral [S] menaikkan [P] suku bunga acuan [O] untuk **bank sentral [S]** meredam [P] tekanan pelemahan nilai tukar rupiah [O]. | Bank sentral [S] menaikkan [P] suku bunga acuan [O] **untuk** meredam [P] tekanan pelemahan nilai tukar rupiah [O] [K. Tujuan]. |\n| **Analisis** | Pelaku kedua (**bank sentral**) ditulis ulang setelah kata *untuk* sehingga kalimat terasa boros. | Pelaku kedua dihapus; bagian kedua langsung berubah menjadi keterangan tujuan yang padu. |\n\n**Langkah Cepat:**\n1. Cek apakah pelaku [S] di kedua kalimat sama persis.\n2. Tentukan hubungan logikanya (tujuan, sebab, atau akibat).\n3. Masukkan kata hubung tengah kalimat tanpa tanda koma sebelumnya, lalu buang pelaku [S] di bagian kedua.",
-      "kunci_pembeda": "Fokus utamanya adalah membuang pelaku yang kembar di bagian kedua setelah kata hubung.",
-      "visual": null
+      "nama_variasi": "Menggabungkan Dua Kalimat Setara dan Melesapkan Subjek Kembar",
+      "kategori_variasi": "Variasi",
+      "stimulus_mini": "Perhatikan dua kalimat berikut:\n(1) Pustakawan menyusun katalog buku baru di ruang baca.\n(2) Pustakawan mendata buku yang mengalami kerusakan ringan.",
+      "tebak_cepat": {
+        "pertanyaan": "Penggabungan manakah yang paling efektif sesuai kaidah EYD V?",
+        "opsi": [
+          "A. Pustakawan menyusun katalog buku baru di ruang baca dan pustakawan mendata buku yang mengalami kerusakan ringan.",
+          "B. Pustakawan menyusun katalog buku baru di ruang baca dan mendata buku yang mengalami kerusakan ringan.",
+          "C. Pustakawan menyusun katalog buku baru di ruang baca, dan mendata buku yang mengalami kerusakan ringan."
+        ],
+        "jawaban_benar_index": 1,
+        "penjelasan_kilat": "Pelaku *pustakawan* sama persis sehingga cukup ditulis sekali, dan kata hubung **dan** untuk dua tindakan setara tidak perlu didahului tanda koma."
+      },
+      "bedah_pola_markdown": "Saat menggabungkan dua kalimat setara, lakukan **tiga cek cepat**:\n\n1. **Cek kesamaan subjek:** Kedua kalimat memiliki pelaku identik (**Pustakawan**), sehingga pelaku pada kalimat (2) wajib dihapus agar tidak boros.\n2. **Pilih kata hubung setara:** Kedua tindakan sejajar (bukan pertentangan), sehingga kata hubung yang tepat adalah **dan** atau **serta**.\n3. **Cek tanda koma:** Karena hanya menggabungkan dua unsur setara (bukan rincian tiga unsur atau pertentangan *tetapi/sedangkan*), **jangan** pasang koma sebelum *dan*.\n\nOpsi A gugur karena mengulang subjek *pustakawan*, sedangkan Opsi C gugur karena menyisipkan koma tidak baku sebelum *dan*.",
+      "kunci_pembeda": "**Jebakan:** Membubuhkan koma sebelum *dan* saat hanya menggabungkan dua tindakan, atau tetap menuliskan kata ganti *ia/mereka* di bagian kedua."
     },
     {
       "nomor_variasi": 2,
-      "nama_variasi": "Membalik Urutan Kalimat Tanpa Merusak Logika Sebab-Akibat",
-      "kategori_variasi": "Inti",
-      "stimulus_mini": "(1) Curah hujan ekstrem mengguyur wilayah hulu selama tiga hari. (2) Debit air sungai meluap hingga merendam permukiman warga.",
-      "bedah_pola_markdown": "Kamu boleh menaruh bagian penjelas (anak kalimat) di awal kalimat, asalkan hubungan sebab-akibatnya tidak terbalik dan kamu memberi tanda koma sebelum bagian utama.\n\n| Aspek | Salah (Before) | Benar (After) |\n| :--- | :--- | :--- |\n| **Kalimat** | Curah hujan ekstrem [S] mengguyur [P] wilayah hulu [O] **karena** debit air sungai [S] meluap [P]. | **Karena** curah hujan ekstrem [S] mengguyur [P] wilayah hulu [O] selama tiga hari [K], debit air sungai [S] meluap [P] hingga merendam permukiman warga [K]. |\n| **Analisis** | Kata *karena* salah tempat sehingga logikanya terbalik (hujan terjadi akibat sungai meluap). | Bagian sebab ditaruh di depan diikuti koma; logika sebab-akibat tetap akurat. |\n\n**Langkah Cepat:**\n1. Tandai mana kalimat penyebab (peristiwa awal) dan mana kalimat akibat.\n2. Pasang *karena/sejak/setelah* di depan bagian penyebab (wajib pakai koma) atau *sehingga/lalu* di tengah kalimat (tanpa koma).",
-      "kunci_pembeda": "Variasi ini menguji ketepatan posisi kata hubung dan tanda koma saat urutan kalimat dibalik.",
-      "visual": null
+      "nama_variasi": "Menggabungkan Kalimat Bertingkat dengan Subjek Berbeda",
+      "kategori_variasi": "Variasi",
+      "stimulus_mini": "Perhatikan dua kalimat berikut:\n(1) Dinas perhubungan memasang kamera pengawas di simpang utama.\n(2) Tingkat pelanggaran lalu lintas di kawasan tersebut menurun drastis.",
+      "tebak_cepat": {
+        "pertanyaan": "Penggabungan manakah yang paling tepat tanpa merusak struktur dan logika kalimat?",
+        "opsi": [
+          "A. Dinas perhubungan memasang kamera pengawas di simpang utama sehingga tingkat pelanggaran lalu lintas di kawasan tersebut menurun drastis.",
+          "B. Dinas perhubungan memasang kamera pengawas di simpang utama, sehingga tingkat pelanggaran lalu lintas di kawasan tersebut menurun drastis.",
+          "C. Dinas perhubungan memasang kamera pengawas di simpang utama sehingga menurun drastis di kawasan tersebut."
+        ],
+        "jawaban_benar_index": 0,
+        "penjelasan_kilat": "Subjek kalimat (1) (*Dinas perhubungan*) dan kalimat (2) (*Tingkat pelanggaran lalu lintas*) berbeda, jadi keduanya wajib tetap ditulis; kata hubung **sehingga** di tengah kalimat ditulis tanpa koma."
+      },
+      "bedah_pola_markdown": "Jangan otomatis menghapus subjek kedua setiap kali menggabungkan kalimat! Periksa dulu apakah pelakunya sama atau berbeda:\n\n1. **Bandingkan kedua subjek:** Kalimat (1) bersubjek *Dinas perhubungan*, sedangkan kalimat (2) bersubjek *Tingkat pelanggaran lalu lintas*. Karena **berbeda**, subjek kedua haram dilesapkan.\n2. **Tentukan arah logika:** Kalimat (1) adalah penyebab, kalimat (2) adalah akibat → hubungkan dengan **sehingga**.\n3. **Cek tanda koma:** Anak kalimat berada di belakang induk, sehingga tidak memakai tanda koma sebelum *sehingga*.\n\nOpsi B gugur karena memberi koma sebelum *sehingga*, sedangkan Opsi C gugur karena menghapus subjek kedua sehingga maknanya menjadi janggal (*Dinas perhubungan menurun drastis*).",
+      "kunci_pembeda": "**Jebakan:** Menghafal aturan \"hapus subjek kedua\" secara mentah-mentah hingga ikut menghapus subjek yang berbeda dari subjek pertama."
     },
     {
       "nomor_variasi": 3,
+      "nama_variasi": "Membalik Urutan Klausa Tanpa Mengubah Logika Sebab–Akibat atau Kronologi",
+      "kategori_variasi": "Variasi",
+      "stimulus_mini": "Perhatikan dua kalimat berikut sesuai urutan kejadian:\n(1) Peneliti memverifikasi ulang seluruh data lapangan.\n(2) Peneliti menerbitkan laporan hasil survei.",
+      "tebak_cepat": {
+        "pertanyaan": "Jika digabungkan dengan meletakkan anak kalimat di awal, manakah bentuk yang benar?",
+        "opsi": [
+          "A. Sebelum memverifikasi ulang seluruh data lapangan, peneliti menerbitkan laporan hasil survei.",
+          "B. Setelah peneliti memverifikasi ulang seluruh data lapangan, peneliti menerbitkan laporan hasil survei.",
+          "C. Setelah memverifikasi ulang seluruh data lapangan, peneliti menerbitkan laporan hasil survei."
+        ],
+        "jawaban_benar_index": 2,
+        "penjelasan_kilat": "Peristiwa (1) terjadi lebih dulu daripada (2), sehingga anak kalimat di depan memakai **Setelah** (diikuti koma) dan subjek kembar *peneliti* pada anak kalimat dihapus."
+      },
+      "bedah_pola_markdown": "Di UTBK, penggabungan sering menguji kemampuan menaruh anak kalimat di depan tanpa membalik kronologi atau sebab-akibat:\n\n1. **Kunci urutan peristiwa:** Verifikasi data terjadi **lebih dulu** daripada penerbitan laporan. Jadi, di depan klausa verifikasi wajib dipasang **Setelah** (atau jika ingin memakai *sebelum*, taruh di depan klausa penerbitan: *Peneliti memverifikasi ulang seluruh data lapangan **sebelum** menerbitkan laporan hasil survei*).\n2. **Hapus subjek kembar di anak kalimat:** Karena pelakunya sama (*peneliti*), hapus subjek di anak kalimat → *Setelah memverifikasi ulang seluruh data lapangan*.\n3. **Pasang tanda koma pemisah:** Karena anak kalimat berada di depan induk, beri koma tepat sebelum *peneliti menerbitkan...*.\n\nOpsi A gugur karena membalik urutan waktu, sedangkan Opsi B boros mengulang subjek *peneliti*.",
+      "kunci_pembeda": "**Jebakan:** Hanya mengecek tanda koma di akhir anak kalimat lalu luput menyadari kata hubung *sebelum/setelah* atau *karena/sehingga* justru membalik urutan peristiwa."
+    },
+    {
+      "nomor_variasi": 4,
       "nama_variasi": "Memecah Kalimat Kepanjangan Menjadi Dua Kalimat Efektif",
-      "kategori_variasi": "Pengayaan",
-      "stimulus_mini": "Transisi energi terbarukan memerlukan investasi infrastruktur jaringan listrik pintar yang sangat besar, namun keterbatasan anggaran negara membuat pemerintah harus menggandeng sektor swasta melalui skema kerja sama pendanaan hijau.",
-      "bedah_pola_markdown": "Kalimat yang menumpuk banyak ide dan memakai kata hubung antarkalimat (*namun, oleh karena itu*) di tengah wajib dipotong pakai tanda titik sesuai EYD V.\n\n| Aspek | Salah (Before) | Benar (After) |\n| :--- | :--- | :--- |\n| **Kalimat** | Transisi energi [S] memerlukan [P] investasi besar [O], **namun** keterbatasan anggaran [S] membuat [P] pemerintah menggandeng swasta [O]. | Transisi energi terbarukan [S] memerlukan [P] investasi infrastruktur jaringan listrik pintar yang sangat besar [O]. **Namun,** keterbatasan anggaran negara [S] membuat [P] pemerintah harus menggandeng sektor swasta [O]. |\n| **Analisis** | Kata *namun* tidak boleh ditaruh setelah tanda koma di tengah kalimat. | Pemotongan dengan tanda titik dan kata hubung **Namun,** membuat kedua kalimat utuh dan baku. |\n\n**Langkah Cepat:**\n1. Cari batas ide utama pertama yang sudah punya subjek dan predikat lengkap.\n2. Ganti tanda koma penyambung menjadi tanda titik (`.`).\n3. Mulai kalimat kedua dengan kata hubung antarkalimat (*Namun, Oleh karena itu, Selain itu*) dan ikuti dengan tanda koma.",
-      "kunci_pembeda": "Fokus utamanya adalah memotong satu kalimat bertele-tele menjadi dua kalimat utuh dengan kata hubung antarkalimat.",
-      "visual": null
+      "kategori_variasi": "Variasi",
+      "stimulus_mini": "Perhatikan kalimat berikut:\n\"Kapasitas tempat pembuangan akhir di wilayah timur hampir penuh sejak awal tahun, oleh karena itu pemerintah kota mempercepat pembangunan fasilitas pengolahan sampah terpadu.\"",
+      "tebak_cepat": {
+        "pertanyaan": "Pemecahan kalimat manakah yang paling tepat sesuai kaidah EYD V?",
+        "opsi": [
+          "A. Kapasitas tempat pembuangan akhir di wilayah timur hampir penuh sejak awal tahun. Oleh karena itu pemerintah kota mempercepat pembangunan fasilitas pengolahan sampah terpadu.",
+          "B. Kapasitas tempat pembuangan akhir di wilayah timur hampir penuh sejak awal tahun. Oleh karena itu, pemerintah kota mempercepat pembangunan fasilitas pengolahan sampah terpadu.",
+          "C. Kapasitas tempat pembuangan akhir di wilayah timur hampir penuh sejak awal tahun. Sehingga, pemerintah kota mempercepat pembangunan fasilitas pengolahan sampah terpadu."
+        ],
+        "jawaban_benar_index": 1,
+        "penjelasan_kilat": "Frasa *oleh karena itu* adalah kata hubung antarkalimat: wajib didahului tanda titik (`.`) untuk menutup kalimat pertama dan wajib diikuti tanda koma (`,`) di awal kalimat kedua."
+      },
+      "bedah_pola_markdown": "Kalimat kepanjangan di PBM sering menyembunyikan pelanggaran **salah sambung koma** dengan kata hubung antarkalimat (*namun, oleh karena itu, selain itu, dengan demikian*). Cara memecahnya:\n\n1. **Temukan batas kalimat pertama:** *Kapasitas tempat pembuangan akhir di wilayah timur hampir penuh sejak awal tahun* sudah memiliki Subjek dan Predikat lengkap → tutup dengan **tanda titik (`.`)**.\n2. **Buka kalimat kedua dengan konjungsi antarkalimat baku:** Ubah huruf awal menjadi kapital dan pasang tanda koma tepat setelahnya → **`Oleh karena itu,`**.\n3. **Cek kelengkapan kalimat kedua:** *pemerintah kota* (S) + *mempercepat* (P) + *pembangunan fasilitas pengolahan sampah terpadu* (O) → utuh.\n\nOpsi A gugur karena tidak memakai koma setelah *Oleh karena itu*, sedangkan Opsi C gugur karena *Sehingga* adalah kata hubung tengah kalimat yang tidak baku di awal kalimat.",
+      "kunci_pembeda": "**Jebakan:** Sudah mengganti koma menjadi titik, tetapi lupa membubuhkan tanda koma tepat setelah *Oleh karena itu* atau malah menggantinya dengan *Sehingga,*."
+    },
+    {
+      "nomor_variasi": 5,
+      "nama_variasi": "Mengevaluasi Penggabungan dan Pemisahan Kalimat Utuh",
+      "kategori_variasi": "Variasi",
+      "stimulus_mini": "Perhatikan tiga susunan kalimat berikut:\n(1) Untuk menekan angka kecelakaan, pengelola jalan tol menambah lampu penerangan di tikungan tajam.\n(2) Karena curah hujan meningkat di kawasan hulu, maka petugas membuka pintu air bendungan.\n(3) Jembatan penghubung antardesa mengalami retak struktural. Sehingga, kendaraan berat dilarang melintas sementara.",
+      "tebak_cepat": {
+        "pertanyaan": "Susunan manakah yang sepenuhnya baku dalam penggabungan atau pemisahan kalimatnya?",
+        "opsi": [
+          "A. Susunan (1) saja.",
+          "B. Susunan (2) saja.",
+          "C. Susunan (3) saja."
+        ],
+        "jawaban_benar_index": 0,
+        "penjelasan_kilat": "Susunan (1) tepat menempatkan anak kalimat tujuan di depan diikuti koma tanpa mengulang subjek; susunan (2) memakai konjungsi ganda (*Karena... maka*), dan susunan (3) memakai *Sehingga* di awal kalimat."
+      },
+      "bedah_pola_markdown": "Saat diminta menilai beberapa kandidat kalimat gabungan/pecahan sekaligus, jalankan **sapuan cepat tiga titik**:\n\n1. **Cek susunan (1):** Anak kalimat tujuan (*Untuk menekan angka kecelakaan*) di depan + tanda koma + induk kalimat lengkap (*pengelola jalan tol menambah lampu penerangan di tikungan tajam*) tanpa pengulangan pelaku → **sah 100%**.\n2. **Cek susunan (2):** Ada dua kata hubung bertingkat sekaligus (**Karena... maka**). Pilih salah satu saja → **gugur**.\n3. **Cek susunan (3):** Pemecahan memakai tanda titik lalu dibuka kata **Sehingga,** — padahal *sehingga* adalah kata hubung tengah kalimat (seharusnya digabung tanpa titik/koma, atau diganti *Oleh karena itu,* / *Akibatnya,*) → **gugur**.\n\nDengan memindai tiga titik ini—koma, konjungsi ganda, dan status antarkalimat—kamu dapat mengeliminasi pengecoh dalam sekejap.",
+      "kunci_pembeda": "**Jebakan:** Menganggap pasangan *Karena ... maka* atau kalimat baru berawal *Sehingga,* sudah baku karena sering terdengar dalam percakapan lisan."
     }
   ],
+  "ringkasan_kontras_cepat_markdown": "1. **Pelesapan Subjek Sama vs. Subjek Berbeda:**\n   - **Subjek sama (wajib hapus):** \"Koki menyiapkan bumbu **dan** memanaskan wajan.\" → Pelaku *koki* cukup disebut sekali.\n   - **Subjek berbeda (wajib utuh):** \"Koki menyiapkan bumbu**, sedangkan pramusaji** menata meja.\" → Kedua pelaku harus hadir agar makna tidak rancu.\n\n2. **Anak Kalimat di Depan vs. di Belakang Induk:**\n   - **Di depan (pakai koma):** \"**Karena debit air menyusut**, petani menunda masa tanam.\" → Koma memisahkan anak kalimat dari induknya.\n   - **Di belakang (tanpa koma):** \"Petani menunda masa tanam **karena** debit air menyusut.\" → Tidak boleh ada koma sebelum *karena*.\n\n3. **Kata Hubung Tengah Kalimat vs. Antarkalimat:**\n   - **Tengah kalimat (1 kalimat):** \"Stok bahan terbatas**, sedangkan** permintaan terus meningkat.\" → Koma sebelum *sedangkan*, tetap satu kalimat.\n   - **Antarkalimat (2 kalimat):** \"Stok bahan terbatas**. Namun,** permintaan terus meningkat.\" → Tutup dengan titik, buka dengan *Namun,* diikuti koma.",
   "zona_3_uji_pemahaman": [
     {
       "nomor_soal": 1,
       "menguji_variasi_ke": [
         1,
-        2
+        2,
+        3
       ],
-      "tipe_soal_utbk": "Standard MC (5 Opsi)",
-      "pertanyaan_markdown": "Perhatikan dua kalimat berikut!\n\n(1) Lembaga riset kelautan memetakan sebaran mikroplastik di pesisir utara.\n(2) Lembaga riset kelautan menyusun rekomendasi kebijakan pengendalian limbah industri.\n\nPenggabungan kedua kalimat tersebut yang paling efektif sesuai kaidah EYD V adalah ....",
+      "tipe_soal_utbk": "PG_5",
+      "pertanyaan_markdown": "Perhatikan dua kalimat berikut.\n\n> (1) Tim observatorium mengalibrasi lensa teleskop utama pada sore hari.\n> (2) Tim observatorium memperoleh citra permukaan bulan yang tajam pada malam hari.\n\n**Penggabungan manakah yang paling efektif, tepat hubungan tujuannya, dan menjaga keutuhan makna asal sesuai EYD V?**",
       "opsi_jawaban": [
-        "A. Lembaga riset kelautan memetakan sebaran mikroplastik di pesisir utara agar lembaga tersebut menyusun rekomendasi kebijakan pengendalian limbah industri.",
-        "B. Untuk menyusun rekomendasi kebijakan pengendalian limbah industri, lembaga riset kelautan memetakan sebaran mikroplastik di pesisir utara.",
-        "C. Lembaga riset kelautan memetakan sebaran mikroplastik di pesisir utara, sehingga menyusun rekomendasi kebijakan pengendalian limbah industri.",
-        "D. Karena menyusun rekomendasi kebijakan pengendalian limbah industri, maka lembaga riset kelautan memetakan sebaran mikroplastik di pesisir utara.",
-        "E. Lembaga riset kelautan memetakan sebaran mikroplastik di pesisir utara dan lembaga riset kelautan menyusun rekomendasi kebijakan pengendalian limbah industri."
+        "A. Tim observatorium mengalibrasi lensa teleskop utama pada sore hari agar tim observatorium memperoleh citra permukaan bulan yang tajam pada malam hari.",
+        "B. Karena memperoleh citra permukaan bulan yang tajam pada malam hari, tim observatorium mengalibrasi lensa teleskop utama pada sore hari.",
+        "C. Untuk memperoleh citra permukaan bulan yang tajam pada malam hari, tim observatorium mengalibrasi lensa teleskop utama pada sore hari.",
+        "D. Tim observatorium mengalibrasi lensa teleskop utama, sehingga memperoleh citra permukaan bulan yang tajam pada malam hari.",
+        "E. Agar supaya memperoleh citra permukaan bulan yang tajam pada malam hari, maka tim observatorium mengalibrasi lensa teleskop utama pada sore hari."
       ],
-      "kunci_jawaban": "B",
-      "bedah_cepat_markdown": "Perhatikan hubungan kedua kalimat: pemetaan dilakukan sebagai cara untuk mencapai tujuan pada kalimat (2).\n- **Opsi B benar** karena menaruh anak kalimat tujuan (*Untuk menyusun...*) di awal diikuti tanda koma, serta menghapus pelaku kedua yang kembar.\n- **Opsi A & E salah** karena boros mengulang pelaku (*lembaga tersebut* / *lembaga riset kelautan*).\n- **Opsi C salah** karena memakai koma sebelum *sehingga* dan hubungan sebab-akibatnya kurang pas.\n- **Opsi D salah** karena menumpuk dua kata hubung sekaligus (*Karena ... maka*).",
-      "visual": null
+      "kunci_jawaban": "C",
+      "bedah_cepat_markdown": "Kalibrasi pada sore hari dilakukan demi mencapai tujuan pada malam hari, dan pelakunya sama persis (*tim observatorium*). **Opsi C** menempatkan anak kalimat tujuan (*Untuk memperoleh...*) di awal diikuti tanda koma, melesapkan subjek kembar secara tepat, serta menjaga seluruh keterangan waktu (*pada malam hari*, *pada sore hari*) tetap utuh.\n\n- **Opsi A** salah karena boros mengulang subjek yang sama (*tim observatorium*) di bagian kedua kalimat.\n- **Opsi B** salah karena memakai kata hubung *Karena* di depan peristiwa malam hari, sehingga logika sebab-akibat dan kronologinya terbalik.\n- **Opsi D** salah karena membubuhkan tanda koma sebelum *sehingga* sekaligus membuang keterangan waktu *pada sore hari*.\n- **Opsi E** salah karena menumpuk sinonim mubazir (*Agar supaya*) sekaligus memakai kata hubung ganda (*Agar... maka*)."
     },
     {
       "nomor_soal": 2,
       "menguji_variasi_ke": [
-        3
+        4,
+        5
       ],
-      "tipe_soal_utbk": "Standard MC (5 Opsi)",
-      "pertanyaan_markdown": "Bacalah kalimat berikut dengan saksama!\n\n*Peningkatan suhu permukaan laut secara berkala memicu pemutihan terumbu karang secara masif di kawasan konservasi perairan timur, oleh karena itu para peneliti mendesak penerapan zona larang tangkap sementara.*\n\nPemecahan kalimat di atas menjadi dua kalimat efektif yang sesuai dengan EYD V adalah ....",
+      "tipe_soal_utbk": "PG_5",
+      "pertanyaan_markdown": "Perhatikan kalimat kepanjangan berikut.\n\n> \"Harga kayu ulin bermutu tinggi terus merangkak naik dalam dua tahun terakhir, namun perajin kapal pinisi di pesisir selatan tetap mempertahankan teknik sambungan pasak tradisional tanpa paku besi.\"\n\n**Pemecahan kalimat manakah yang paling efektif dan sesuai dengan kaidah EYD V?**",
       "opsi_jawaban": [
-        "A. Peningkatan suhu permukaan laut secara berkala memicu pemutihan terumbu karang secara masif di kawasan konservasi perairan timur. Oleh karena itu para peneliti mendesak penerapan zona larang tangkap sementara.",
-        "B. Peningkatan suhu permukaan laut secara berkala memicu pemutihan terumbu karang secara masif di kawasan konservasi perairan timur. Sehingga, para peneliti mendesak penerapan zona larang tangkap sementara.",
-        "C. Peningkatan suhu permukaan laut secara berkala memicu pemutihan terumbu karang secara masif di kawasan konservasi perairan timur. Oleh karena itu, para peneliti mendesak penerapan zona larang tangkap sementara.",
-        "D. Peningkatan suhu permukaan laut secara berkala memicu pemutihan terumbu karang secara masif di kawasan konservasi perairan timur, sehingga para peneliti mendesak. Penerapan zona larang tangkap sementara.",
-        "E. Peningkatan suhu permukaan laut secara berkala memicu pemutihan terumbu karang secara masif. Di kawasan konservasi perairan timur, oleh karena itu para peneliti mendesak penerapan zona larang tangkap sementara."
+        "A. Harga kayu ulin bermutu tinggi terus merangkak naik dalam dua tahun terakhir. Namun, perajin kapal pinisi di pesisir selatan tetap mempertahankan teknik sambungan pasak tradisional tanpa paku besi.",
+        "B. Harga kayu ulin bermutu tinggi terus merangkak naik dalam dua tahun terakhir. Namun perajin kapal pinisi di pesisir selatan tetap mempertahankan teknik sambungan pasak tradisional tanpa paku besi.",
+        "C. Harga kayu ulin bermutu tinggi terus merangkak naik dalam dua tahun terakhir. Tetapi, perajin kapal pinisi di pesisir selatan tetap mempertahankan teknik sambungan pasak tradisional tanpa paku besi.",
+        "D. Harga kayu ulin bermutu tinggi terus merangkak naik. Dalam dua tahun terakhir, namun perajin kapal pinisi di pesisir selatan tetap mempertahankan teknik sambungan pasak tradisional tanpa paku besi.",
+        "E. Meskipun harga kayu ulin bermutu tinggi terus merangkak naik dalam dua tahun terakhir. Perajin kapal pinisi di pesisir selatan tetap mempertahankan teknik sambungan pasak tradisional tanpa paku besi."
       ],
-      "kunci_jawaban": "C",
-      "bedah_cepat_markdown": "Kalimat di soal salah karena menaruh kata hubung antarkalimat (*oleh karena itu*) setelah tanda koma. Cara memperbaikinya adalah memotong kalimat pertama dengan titik, lalu membuka kalimat kedua dengan *Oleh karena itu,*.\n- **Opsi C benar** karena tanda titik dan tanda koma setelah *Oleh karena itu* terpasang tepat.\n- **Opsi A salah** karena lupa tanda koma setelah *Oleh karena itu*.\n- **Opsi B salah** karena memakai kata hubung tengah kalimat (*Sehingga*) di awal kalimat.\n- **Opsi D & E salah** karena memotong bagian kalimat secara sembarangan hingga tidak punya subjek dan predikat.",
-      "visual": null
+      "kunci_jawaban": "A",
+      "bedah_cepat_markdown": "Kata *namun* merupakan kata hubung antarkalimat sehingga tidak boleh diletakkan setelah tanda koma di tengah kalimat. **Opsi A** menutup kalimat pertama yang sudah lengkap dengan tanda titik, lalu mengawali kalimat kedua dengan **`Namun,`** diikuti tanda koma sesuai EYD V.\n\n- **Opsi B** salah karena lupa membubuhkan tanda koma tepat setelah kata hubung antarkalimat *Namun*.\n- **Opsi C** salah karena menggunakan kata hubung tengah kalimat (*Tetapi*) sebagai pembuka kalimat baru.\n- **Opsi D** salah karena memutus keterangan waktu *Dalam dua tahun terakhir* ke kalimat kedua dan tetap menaruh *namun* setelah tanda koma.\n- **Opsi E** salah karena kalimat pertama diawali *Meskipun* lalu ditutup titik sehingga menjadi kalimat buntung tanpa induk kalimat."
     },
     {
       "nomor_soal": 3,
       "menguji_variasi_ke": [
         1,
-        3
+        2,
+        4,
+        5
       ],
-      "tipe_soal_utbk": "Isian Singkat",
-      "pertanyaan_markdown": "Cermati paragraf berikut!\n\n(1) Ketersediaan ruang terbuka hijau di kawasan perkotaan berperan vital dalam menekan efek pulau bahang. (2) Banyak pemerintah daerah menghadapi keterbatasan lahan akibat tingginya laju alih fungsi kawasan permukiman. (3) Pemerintah daerah mulai mengadopsi konsep taman vertikal pada fasad gedung bertingkat. (4) Langkah tersebut terbukti mampu menurunkan suhu mikro di sekitar bangunan hingga dua derajat Celsius.\n\nJika kalimat (2) dan (3) digabungkan menjadi satu kalimat majemuk bertingkat tanpa mengubah makna sebab-akibat dan dengan melesapkan subjek kedua, kata penghubung (konjungsi) paling tepat yang diletakkan di antara kedua klausa tersebut adalah .... *(Tuliskan satu kata saja dengan huruf kecil)*",
-      "opsi_jawaban": [],
-      "kunci_jawaban": "sehingga",
-      "bedah_cepat_markdown": "Cek dulu arah logikanya: kalimat (2) adalah **sebab** (*keterbatasan lahan*), sedangkan kalimat (3) adalah **akibat** (*mengadopsi taman vertikal*). Karena kedua kalimat punya pelaku yang sama (*pemerintah daerah*), kita gabungkan dari sebab ke akibat memakai kata hubung **sehingga** di tengah kalimat (tanpa koma) dan membuang pelaku kedua.",
-      "visual": null
+      "tipe_soal_utbk": "PG_5",
+      "pertanyaan_markdown": "**Manakah hasil penggabungan atau pemisahan kalimat berikut yang sepenuhnya efektif serta bebas dari kesalahan ejaan dan tanda baca sesuai EYD V?**",
+      "opsi_jawaban": [
+        "A. Jagawana memasang kamera jebak di jalur lintasan harimau, sehingga populasi satwa langka itu dapat dipantau secara berkala.",
+        "B. Karena kemarau panjang melanda kawasan sabana, maka petugas taman nasional menyiapkan bak penampungan air bersih.",
+        "C. Peneliti kehutanan mendata jenis anggrek endemik di zona inti. Sedangkan, tim pemetaan mencatat koordinat pohon inangnya.",
+        "D. Jalur pendakian puncak ditutup sementara akibat badai angin kencang. Oleh karena itu, pengelola mengembalikan biaya registrasi seluruh pendaki.",
+        "E. Warga desa membersihkan jalur irigasi di lereng bukit, oleh karena itu aliran air menuju petak sawah kembali lancar."
+      ],
+      "kunci_jawaban": "D",
+      "bedah_cepat_markdown": "**Opsi D** memenuhi seluruh kaidah pemisahan kalimat EYD V: kalimat pertama utuh berpola S–P–K ditutup tanda titik, kalimat kedua dibuka kata hubung antarkalimat **`Oleh karena itu,`** diikuti tanda koma dan struktur S–P–O yang lengkap, serta seluruh kosakatanya baku menurut KBBI VI.\n\n- **Opsi A** salah karena membubuhkan tanda koma sebelum kata hubung bertingkat *sehingga* di tengah kalimat.\n- **Opsi B** salah karena menumpuk dua kata hubung sekaligus (*Karena... maka*) dalam satu kalimat.\n- **Opsi C** salah karena menaruh kata hubung tengah kalimat (*Sedangkan*) di awal kalimat baru setelah tanda titik.\n- **Opsi E** salah karena menyambung dua kalimat lengkap memakai koma diikuti kata hubung antarkalimat *oleh karena itu* (seharusnya dipisah tanda titik dan koma setelahnya)."
     }
   ]
 }
