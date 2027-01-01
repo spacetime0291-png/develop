@@ -874,7 +874,23 @@ BASE_CSS = """
     margin: 0 0 8px;
   }
   .filter-bar-sub {
-    margin-bottom: 16px;
+    margin-bottom: 8px;
+  }
+  .filter-bar-klaster {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+    padding-bottom: 4px;
+    margin-bottom: 14px;
+  }
+  .filter-bar-klaster::-webkit-scrollbar {
+    height: 3px;
+  }
+  .filter-bar-klaster::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 999px;
   }
   .filter-chip {
     background: transparent;
@@ -887,6 +903,27 @@ BASE_CSS = """
     cursor: pointer;
     transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
   }
+  .filter-bar-klaster .filter-chip {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.74em;
+    padding: 4px 9px;
+  }
+  .filter-chip-cnt {
+    color: var(--text-muted);
+    font-weight: 400;
+    margin-left: 4px;
+  }
+  .filter-bar-klaster .filter-chip.has-ready:not(.active) {
+    border-color: rgba(34, 197, 94, 0.35);
+    color: var(--text);
+  }
+  .filter-bar-klaster .filter-chip.has-ready:not(.active) .filter-chip-cnt {
+    color: var(--ok-text);
+    opacity: 0.85;
+  }
   .filter-chip:hover {
     border-color: var(--border-strong);
     color: var(--text);
@@ -895,6 +932,17 @@ BASE_CSS = """
     background: var(--surface-3);
     border-color: var(--border-strong);
     color: var(--text-strong);
+  }
+  .filter-chip.active .filter-chip-cnt {
+    color: var(--accent-soft);
+  }
+  .index-empty-state {
+    padding: 20px 12px;
+    text-align: center;
+    font-size: 0.86em;
+    color: var(--text-muted);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
   }
   .index-list {
     display: flex;
@@ -1889,38 +1937,158 @@ INTERACTIVE_JS = """
       });
     });
 
+    const indexCards = Array.from(document.querySelectorAll('.index-link[data-subtes]'));
+    const focusChips = Array.from(document.querySelectorAll('.filter-chip[data-focus]'));
+    const subChips = Array.from(document.querySelectorAll('.filter-chip[data-subtes]'));
+    const klasterChips = Array.from(document.querySelectorAll('.filter-chip[data-klaster]'));
+    const summaryEl = document.getElementById('index-summary');
+    const emptyEl = document.getElementById('index-empty-state');
+
     let activeFocus = 'ALL';
     let activeSubtes = 'ALL';
+    let activeKlaster = 'ALL';
+
+    function setActiveChip(chips, attr, value) {
+      chips.forEach((c) => c.classList.toggle('active', (c.getAttribute(attr) || '') === value));
+    }
+
+    function syncKlasterUrl() {
+      try {
+        const url = new URL(window.location.href);
+        if (activeKlaster === 'ALL') url.searchParams.delete('klaster');
+        else url.searchParams.set('klaster', activeKlaster);
+        window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+      } catch (e) {}
+    }
+
     function applyIndexFilters() {
-      document.querySelectorAll('.index-link[data-subtes]').forEach((link) => {
+      if (!indexCards.length) return;
+      let poolTotal = 0;
+      let poolReady = 0;
+      let poolTodo = 0;
+      let poolPatokan = 0;
+      let poolUnik = 0;
+      let shown = 0;
+      const poolSubtes = new Set();
+
+      indexCards.forEach((link) => {
         const sub = link.getAttribute('data-subtes') || '';
         const role = link.getAttribute('data-role') || '';
+        const klaster = link.getAttribute('data-klaster') || '';
         const ready = link.getAttribute('data-ready') === '1';
+        const isDefault = link.getAttribute('data-default') !== '0';
+
+        const inKlaster = (activeKlaster === 'ALL') ? isDefault : (klaster === activeKlaster);
         const matchSub = (activeSubtes === 'ALL' || sub === activeSubtes);
+
+        if (inKlaster) {
+          poolSubtes.add(sub);
+          if (matchSub) {
+            poolTotal++;
+            if (ready) poolReady++;
+            else poolTodo++;
+            if (role === 'patokan_klaster') poolPatokan++;
+            else if (role === 'unik_manual') poolUnik++;
+          }
+        }
+
         let matchFocus = true;
         if (activeFocus === 'READY') matchFocus = ready;
         else if (activeFocus === 'TODO') matchFocus = !ready;
         else if (activeFocus === 'KLASTER') matchFocus = (role === 'patokan_klaster');
         else if (activeFocus === 'UNIK') matchFocus = (role === 'unik_manual');
-        link.style.display = (matchSub && matchFocus) ? 'block' : 'none';
+
+        const visible = inKlaster && matchSub && matchFocus;
+        link.style.display = visible ? 'block' : 'none';
+        if (visible) shown++;
       });
+
+      focusChips.forEach((chip) => {
+        const mode = chip.getAttribute('data-focus') || 'ALL';
+        const label = chip.getAttribute('data-label') || '';
+        if (!label) return;
+        let cnt = poolTotal;
+        if (mode === 'READY') cnt = poolReady;
+        else if (mode === 'TODO') cnt = poolTodo;
+        else if (mode === 'KLASTER') cnt = poolPatokan;
+        else if (mode === 'UNIK') cnt = poolUnik;
+        chip.textContent = label + ' (' + cnt + ')';
+      });
+
+      if (summaryEl) {
+        if (activeKlaster !== 'ALL') {
+          const kLabel = activeKlaster === 'UNIK' ? 'Unik' : activeKlaster;
+          summaryEl.textContent = kLabel + ' · ' + shown + ' modul · ' + poolReady + ' siap, ' + poolTodo + ' belum.';
+        } else if (activeSubtes !== 'ALL') {
+          summaryEl.textContent = activeSubtes + ' · ' + shown + ' modul · ' + poolReady + ' siap ditinjau.';
+        } else {
+          summaryEl.textContent = poolTotal + ' modul dari ' + poolSubtes.size + ' subtes · ' + poolReady + ' siap ditinjau.';
+        }
+      }
+      if (emptyEl) emptyEl.hidden = (shown > 0);
     }
 
-    document.querySelectorAll('.filter-chip[data-focus]').forEach((chip) => {
+    focusChips.forEach((chip) => {
       chip.addEventListener('click', () => {
         activeFocus = chip.getAttribute('data-focus') || 'ALL';
-        document.querySelectorAll('.filter-chip[data-focus]').forEach((c) => c.classList.toggle('active', c === chip));
+        setActiveChip(focusChips, 'data-focus', activeFocus);
         applyIndexFilters();
       });
     });
 
-    document.querySelectorAll('.filter-chip[data-subtes]').forEach((chip) => {
+    subChips.forEach((chip) => {
       chip.addEventListener('click', () => {
         activeSubtes = chip.getAttribute('data-subtes') || 'ALL';
-        document.querySelectorAll('.filter-chip[data-subtes]').forEach((c) => c.classList.toggle('active', c === chip));
+        setActiveChip(subChips, 'data-subtes', activeSubtes);
+        if (activeKlaster !== 'ALL' && activeSubtes !== 'ALL') {
+          const hasMatch = indexCards.some((link) => {
+            return (link.getAttribute('data-klaster') || '') === activeKlaster
+              && (link.getAttribute('data-subtes') || '') === activeSubtes;
+          });
+          if (!hasMatch) {
+            activeKlaster = 'ALL';
+            setActiveChip(klasterChips, 'data-klaster', 'ALL');
+            syncKlasterUrl();
+          }
+        }
         applyIndexFilters();
       });
     });
+
+    klasterChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        activeKlaster = chip.getAttribute('data-klaster') || 'ALL';
+        setActiveChip(klasterChips, 'data-klaster', activeKlaster);
+        if (activeKlaster !== 'ALL') {
+          activeSubtes = 'ALL';
+          setActiveChip(subChips, 'data-subtes', 'ALL');
+          if (activeFocus === 'KLASTER' || activeFocus === 'UNIK') {
+            activeFocus = 'ALL';
+            setActiveChip(focusChips, 'data-focus', 'ALL');
+          }
+        }
+        if (chip.scrollIntoView) {
+          chip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+        syncKlasterUrl();
+        applyIndexFilters();
+      });
+    });
+
+    if (indexCards.length && klasterChips.length) {
+      try {
+        const initKlaster = (new URLSearchParams(window.location.search).get('klaster') || '').toUpperCase();
+        if (initKlaster && klasterChips.some((c) => (c.getAttribute('data-klaster') || '') === initKlaster)) {
+          activeKlaster = initKlaster;
+          setActiveChip(klasterChips, 'data-klaster', activeKlaster);
+          const initChip = klasterChips.find((c) => (c.getAttribute('data-klaster') || '') === activeKlaster);
+          if (initChip && initChip.scrollIntoView) {
+            initChip.scrollIntoView({ inline: 'center', block: 'nearest' });
+          }
+        }
+      } catch (e) {}
+      applyIndexFilters();
+    }
   })();
 </script>
 """
@@ -7518,6 +7686,19 @@ def is_base_sample(kode: str, tracker_index: dict[str, dict]) -> bool:
     return str(meta.get("peran_sampel") or "") in {"patokan_klaster", "unik_manual"}
 
 
+def is_ready_module(kode: str, tracker_index: dict[str, dict]) -> bool:
+    meta = tracker_index.get(kode.lower())
+    if not isinstance(meta, dict):
+        return False
+    if str(meta.get("peran_sampel") or "").lower() == "merged":
+        return False
+    return str(meta.get("status") or "").lower() in READY_STATUSES
+
+
+def is_buildable_sample(kode: str, tracker_index: dict[str, dict]) -> bool:
+    return is_base_sample(kode, tracker_index) or is_ready_module(kode, tracker_index)
+
+
 def count_clone_children(tracker_index: dict[str, dict]) -> dict[str, int]:
     counts: dict[str, int] = {}
     for meta in tracker_index.values():
@@ -7536,98 +7717,126 @@ def build_index(
     include_full: bool = False,
 ) -> Path:
     PREVIEW_DIR.mkdir(parents=True, exist_ok=True)
-    visible_entries = (
-        entries
-        if include_full
-        else [e for e in entries if is_base_sample(e[1].stem, tracker_index)]
-    )
-    clone_counts = count_clone_children(tracker_index)
 
-    def _sort_key(item: tuple[str, Path, str, str]) -> tuple[int, int, str, str]:
-        stem = item[1].stem.lower()
-        meta = tracker_index.get(stem) or {}
+    # Kumpulkan modul aktif (non-merged): HTML yang sudah di-build + placeholder tracker untuk tiap kluster.
+    combined_items: list[tuple[str, str, Path | None, str, str, bool]] = []
+    seen_kodes: set[str] = set()
+    for title, out_path, source_rel, sub in entries:
+        kode = out_path.stem.lower()
+        seen_kodes.add(kode)
+        meta = tracker_index.get(kode) or {}
+        if str(meta.get("peran_sampel") or "").lower() == "merged":
+            continue
+        combined_items.append((kode, title, out_path, source_rel, sub, True))
+
+    for kode, meta in tracker_index.items():
+        if kode in seen_kodes or not isinstance(meta, dict):
+            continue
+        role = str(meta.get("peran_sampel") or "").lower()
+        klaster_raw = str(meta.get("klaster_format") or "").upper()
+        if role == "merged" or klaster_raw == "MERGED":
+            continue
+        sub = str(meta.get("subtes") or kode.split("-")[0]).upper()
+        title = str(meta.get("judul") or kode.upper())
+        source_rel = str(meta.get("file") or "")
+        combined_items.append((kode, title, None, source_rel, sub, False))
+
+    def _klaster_key(meta: dict) -> str:
+        role = str(meta.get("peran_sampel") or "")
+        if role == "unik_manual":
+            return "UNIK"
+        k = str(meta.get("klaster_format") or "").strip().upper()
+        return k if k else "LAIN"
+
+    def _sort_key(item: tuple[str, str, Path | None, str, str, bool]) -> tuple[int, int, int, str, str]:
+        kode = item[0]
+        meta = tracker_index.get(kode) or {}
         role = str(meta.get("peran_sampel") or "")
         klaster = str(meta.get("klaster_format") or "ZZZ")
+        group_rank = 1 if role == "unik_manual" else (0 if klaster.upper().startswith("K") else 2)
         role_rank = 0 if role == "patokan_klaster" else (1 if role == "unik_manual" else 2)
         m_num = re.search(r"(\d+)$", klaster)
         klaster_num = int(m_num.group(1)) if m_num else 999
-        return (role_rank, klaster_num, klaster, stem)
+        return (group_rank, klaster_num, role_rank, klaster, kode)
 
-    visible_entries = sorted(visible_entries, key=_sort_key)
+    combined_items = sorted(combined_items, key=_sort_key)
 
-    ready_count = 0
-    klaster_count = 0
-    unik_count = 0
-    todo_count = 0
-    for _, out_path, _, _ in visible_entries:
-        meta = tracker_index.get(out_path.stem.lower()) or {}
-        status = str(meta.get("status") or "todo").lower()
-        role = str(meta.get("peran_sampel") or "")
-        if status in READY_STATUSES:
-            ready_count += 1
-        else:
-            todo_count += 1
-        if role == "patokan_klaster":
-            klaster_count += 1
-        elif role == "unik_manual":
-            unik_count += 1
+    default_total = 0
+    default_ready = 0
+    default_patokan = 0
+    default_unik = 0
+    default_todo = 0
+    default_subtes: set[str] = set()
+    all_subtes: set[str] = set()
+    klaster_stats: dict[str, list[int]] = {}
+    cards: list[str] = []
 
-    focus_chips = [
-        f'<button type="button" class="filter-chip active" data-focus="ALL">Semua ({len(visible_entries)})</button>',
-        f'<button type="button" class="filter-chip" data-focus="READY">Siap ({ready_count})</button>',
-        f'<button type="button" class="filter-chip" data-focus="KLASTER">Klaster ({klaster_count})</button>',
-        f'<button type="button" class="filter-chip" data-focus="UNIK">Unik ({unik_count})</button>',
-        f'<button type="button" class="filter-chip" data-focus="TODO">Kosong ({todo_count})</button>',
-    ]
-
-    subtes_order = sorted({e[3] for e in visible_entries})
-    sub_chips = ['<button type="button" class="filter-chip active" data-subtes="ALL">Semua</button>']
-    for sub in subtes_order:
-        sub_chips.append(
-            f'<button type="button" class="filter-chip" data-subtes="{html.escape(sub)}">{html.escape(sub)}</button>'
-        )
-
-    cards = []
-    for title, out_path, source_rel, sub in visible_entries:
-        kode = out_path.stem.lower()
+    for kode, title, out_path, source_rel, sub, is_built in combined_items:
         meta = tracker_index.get(kode) or {}
         status = str(meta.get("status") or "todo")
         role = str(meta.get("peran_sampel") or "")
         klaster = str(meta.get("klaster_format") or "")
-        is_ready = status.lower() in READY_STATUSES
+        klaster_key = _klaster_key(meta)
+        is_status_ready = status.lower() in READY_STATUSES
+        is_default = include_full or (is_built and is_buildable_sample(kode, tracker_index))
 
-        # Baris atas: kode pembagian sampel + kode modul + status
+        all_subtes.add(sub)
         kode_label = f"{klaster} · {kode.upper()}" if klaster else kode.upper()
 
         meta_parts: list[str] = []
         is_empty = True
-        src_rel = str(meta.get("file") or source_rel)
-        src_path = Path(src_rel)
-        if not src_path.is_absolute():
-            src_path = REPO_ROOT / src_path
-        if src_path.exists() and src_path.suffix.lower() == ".json":
-            try:
-                mod_data = json.loads(src_path.read_text(encoding="utf-8"))
-                if isinstance(mod_data, dict):
-                    is_empty = _is_empty_module_data(mod_data)
-                    z2 = mod_data.get("zona_2_variasi_inti")
-                    z3 = mod_data.get("zona_3_uji_pemahaman")
-                    n_var = len(z2) if isinstance(z2, list) else 0
-                    n_soal = len(z3) if isinstance(z3, list) else 0
-                    if n_var > 0:
-                        meta_parts.append(f"{n_var} variasi")
-                    if n_soal > 0:
-                        meta_parts.append(f"{n_soal} soal")
-            except (OSError, json.JSONDecodeError):
-                pass
+        if is_built and out_path is not None:
+            src_rel = str(meta.get("file") or source_rel)
+            src_path = Path(src_rel)
+            if not src_path.is_absolute():
+                src_path = REPO_ROOT / src_path
+            if src_path.exists() and src_path.suffix.lower() == ".json":
+                try:
+                    mod_data = json.loads(src_path.read_text(encoding="utf-8"))
+                    if isinstance(mod_data, dict):
+                        is_empty = _is_empty_module_data(mod_data)
+                        z2 = mod_data.get("zona_2_variasi_inti")
+                        z3 = mod_data.get("zona_3_uji_pemahaman")
+                        n_var = len(z2) if isinstance(z2, list) else 0
+                        n_soal = len(z3) if isinstance(z3, list) else 0
+                        if role == "patokan_klaster":
+                            meta_parts.append("Patokan")
+                        if n_var > 0:
+                            meta_parts.append(f"{n_var} variasi")
+                        if n_soal > 0:
+                            meta_parts.append(f"{n_soal} soal")
+                except (OSError, json.JSONDecodeError):
+                    pass
+        elif role == "patokan_klaster":
+            meta_parts.append("Patokan")
 
-        if is_ready and not is_empty:
+        is_card_ready = bool(is_built and is_status_ready and not is_empty)
+        stats = klaster_stats.setdefault(klaster_key, [0, 0])
+        stats[1] += 1
+        if is_card_ready:
+            stats[0] += 1
+
+        if is_default:
+            default_subtes.add(sub)
+            default_total += 1
+            if is_card_ready:
+                default_ready += 1
+            else:
+                default_todo += 1
+            if role == "patokan_klaster":
+                default_patokan += 1
+            elif role == "unik_manual":
+                default_unik += 1
+
+        if is_card_ready:
             status_html = (
                 '<span class="index-status ready">'
                 '<span class="index-status-dot" aria-hidden="true"></span>'
                 "Siap"
                 "</span>"
             )
+        elif not is_built:
+            status_html = '<span class="index-status">Belum</span>'
         elif is_empty:
             status_html = '<span class="index-status">Kosong</span>'
         else:
@@ -7639,19 +7848,29 @@ def build_index(
             else ""
         )
 
-        if is_empty:
+        hidden_attr = "" if is_default else ' style="display:none"'
+        ready_attr = "1" if is_card_ready else "0"
+        default_attr = "1" if is_default else "0"
+        common_attrs = (
+            f'data-subtes="{html.escape(sub)}" '
+            f'data-role="{html.escape(role)}" '
+            f'data-klaster="{html.escape(klaster_key)}" '
+            f'data-ready="{ready_attr}" '
+            f'data-default="{default_attr}"'
+        )
+
+        if is_empty or out_path is None:
             cards.append(
-                f'<div class="index-link is-todo is-empty" data-subtes="{html.escape(sub)}" '
-                f'data-role="{html.escape(role)}" data-ready="0" aria-disabled="true">'
+                f'<div class="index-link is-todo is-empty" {common_attrs}{hidden_attr} aria-disabled="true">'
                 f'<div class="index-row-top"><span class="index-code">{html.escape(kode_label)}</span>{status_html}</div>'
                 f'<div class="index-title">{html.escape(title)}</div>'
+                f"{meta_html}"
                 "</div>"
             )
         else:
-            todo_cls = "" if is_ready else " is-todo"
+            todo_cls = "" if is_card_ready else " is-todo"
             cards.append(
-                f'<a class="index-link{todo_cls}" data-subtes="{html.escape(sub)}" '
-                f'data-role="{html.escape(role)}" data-ready="{"1" if is_ready else "0"}" '
+                f'<a class="index-link{todo_cls}" {common_attrs}{hidden_attr} '
                 f'href="{html.escape(out_path.name)}">'
                 f'<div class="index-row-top"><span class="index-code">{html.escape(kode_label)}</span>{status_html}</div>'
                 f'<div class="index-title">{html.escape(title)}</div>'
@@ -7659,19 +7878,55 @@ def build_index(
                 "</a>"
             )
 
+    focus_chips = [
+        f'<button type="button" class="filter-chip active" data-focus="ALL" data-label="Semua">Semua ({default_total})</button>',
+        f'<button type="button" class="filter-chip" data-focus="READY" data-label="Siap">Siap ({default_ready})</button>',
+        f'<button type="button" class="filter-chip" data-focus="KLASTER" data-label="Patokan">Patokan ({default_patokan})</button>',
+        f'<button type="button" class="filter-chip" data-focus="UNIK" data-label="Unik">Unik ({default_unik})</button>',
+        f'<button type="button" class="filter-chip" data-focus="TODO" data-label="Belum">Belum ({default_todo})</button>',
+    ]
+
+    subtes_order = sorted(all_subtes)
+    sub_chips = ['<button type="button" class="filter-chip active" data-subtes="ALL">Semua</button>']
+    for sub in subtes_order:
+        sub_chips.append(
+            f'<button type="button" class="filter-chip" data-subtes="{html.escape(sub)}">{html.escape(sub)}</button>'
+        )
+
+    def _klaster_chip_sort(k: str) -> tuple[int, int, str]:
+        if k == "UNIK":
+            return (1, 999, k)
+        if k.startswith("K"):
+            m = re.search(r"(\d+)$", k)
+            return (0, int(m.group(1)) if m else 999, k)
+        return (2, 999, k)
+
+    klaster_chips = ['<button type="button" class="filter-chip active" data-klaster="ALL">Semua</button>']
+    for k in sorted(klaster_stats.keys(), key=_klaster_chip_sort):
+        r_cnt, t_cnt = klaster_stats[k]
+        k_label = "Unik" if k == "UNIK" else k
+        ready_cls = " has-ready" if r_cnt > 0 else ""
+        klaster_chips.append(
+            f'<button type="button" class="filter-chip{ready_cls}" data-klaster="{html.escape(k)}">'
+            f'{html.escape(k_label)}<span class="filter-chip-cnt">{r_cnt}/{t_cnt}</span>'
+            f"</button>"
+        )
+
     if include_full:
         header_title = "Materi UTBK"
-        header_desc = f"{len(visible_entries)} modul dari {len(subtes_order)} subtes."
+        header_desc = f"{default_total} modul dari {len(default_subtes)} subtes."
     else:
         header_title = "Draft Materi"
-        header_desc = f"{len(visible_entries)} modul dari {len(subtes_order)} subtes · {ready_count} siap ditinjau."
+        header_desc = f"{default_total} modul dari {len(default_subtes)} subtes · {default_ready} siap ditinjau."
 
     body = (
         f'<div class="index-head"><h1>{html.escape(header_title)}</h1>'
-        f"<p>{html.escape(header_desc)}</p></div>"
+        f'<p id="index-summary">{html.escape(header_desc)}</p></div>'
         f'<div class="filter-bar" aria-label="Filter status">{"".join(focus_chips)}</div>'
         f'<div class="filter-bar filter-bar-sub" aria-label="Filter subtes">{"".join(sub_chips)}</div>'
+        f'<div class="filter-bar filter-bar-klaster" aria-label="Filter kluster">{"".join(klaster_chips)}</div>'
         f'<div class="index-list">{"".join(cards)}</div>'
+        f'<div class="index-empty-state" id="index-empty-state" hidden>Tidak ada modul yang cocok dengan filter ini.</div>'
     )
     index_path = PREVIEW_DIR / "index.html"
     index_path.write_text(
@@ -7703,12 +7958,12 @@ def collect_files(
         if not d.exists():
             return []
         found = sorted(p for p in d.rglob("*") if p.is_file() and p.suffix.lower() in SUPPORTED_EXTS)
-        return found if include_full else [p for p in found if is_base_sample(p.stem, tracker_index)]
+        return found if include_full else [p for p in found if is_buildable_sample(p.stem, tracker_index)]
     if scan_all:
         if not CONTENT_DIR.exists():
             return []
         found = sorted(p for p in CONTENT_DIR.rglob("*") if p.is_file() and p.suffix.lower() in SUPPORTED_EXTS)
-        return found if include_full else [p for p in found if is_base_sample(p.stem, tracker_index)]
+        return found if include_full else [p for p in found if is_buildable_sample(p.stem, tracker_index)]
     return []
 
 
@@ -7721,7 +7976,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--full",
         action="store_true",
-        help="Sertakan semua modul (termasuk kloning_patokan); default hanya 27 sampel pola dasar.",
+        help="Sertakan semua modul (termasuk kloning_patokan todo); default sampel pola dasar + modul siap.",
     )
     args = parser.parse_args(argv)
 
@@ -7743,11 +7998,11 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.all:
         if not args.full:
-            # Bersihkan HTML non-pola-dasar lama dari preview/ tanpa menyentuh _headers atau index.html
+            # Bersihkan HTML non-aktif lama dari preview/ tanpa menyentuh _headers atau index.html
             for existing in sorted(PREVIEW_DIR.glob("*.html")):
                 if existing.name == "index.html":
                     continue
-                if not is_base_sample(existing.stem, tracker_index):
+                if not is_buildable_sample(existing.stem, tracker_index):
                     existing.unlink(missing_ok=True)
         index_entries = entries
     else:
@@ -7755,14 +8010,14 @@ def main(argv: list[str] | None = None) -> int:
         for existing in sorted(PREVIEW_DIR.glob("*.html")):
             if existing.name == "index.html" or existing.name in seen:
                 continue
-            if not args.full and not is_base_sample(existing.stem, tracker_index):
+            if not args.full and not is_buildable_sample(existing.stem, tracker_index):
                 continue
             sub = existing.stem.split("-")[0].upper()
             seen[existing.name] = (_extract_html_title(existing), existing, f"preview/{existing.name}", sub)
         index_entries = sorted(seen.values(), key=lambda e: e[1].name)
 
     index_path = build_index(index_entries, tracker_index, include_full=args.full)
-    mode_label = "FULL" if args.full else "POLA DASAR ONLY"
+    mode_label = "FULL" if args.full else "POLA DASAR + SIAP"
     print(f"BUILT {index_path.relative_to(REPO_ROOT).as_posix()} ({len(index_entries)} file, mode={mode_label})")
     return 0
 
