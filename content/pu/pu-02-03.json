@@ -18,7 +18,7 @@
     },
     "tabel_garis_besar": {
       "judul": "Gambaran Garis Besar",
-      "catatan_atas_markdown": "Penanda singkat: `¬` = tidak/ingkaran, `∧` = dan, `∨` = atau, `→` = jika ... maka, `∴` = maka/simpulan.",
+      "catatan_atas_markdown": null,
       "label_kolom": {
         "kolom_1": "Pola & Contoh",
         "kolom_2": "Cara Baca",
@@ -74,7 +74,7 @@
           "contoh_salah": "\"Pipa tidak bocor, berarti dinding pasti kering.\""
         }
       ],
-      "catatan_bawah_markdown": "**Aturan Tambahan Penting:**\n- Saat menarik mundur syarat majemuk `(A ∧ B) → C` dari fakta `¬C`, kata hubung **dan** berubah menjadi **atau** (`¬A ∨ ¬B`).\n- Jika aturan berlaku untuk **setiap/semua** anggota tetapi fakta hanya menyebut **sebagian**, simpulannya wajib berhenti di **sebagian**."
+      "catatan_bawah_markdown": "**Penanda Singkat:** `¬` = tidak/ingkaran, `∧` = dan, `∨` = atau, `→` = jika ... maka, `∴` = maka/simpulan.\n\n**Aturan Tambahan Penting:**\n- Saat menarik mundur syarat majemuk `(A ∧ B) → C` dari fakta `¬C`, kata hubung **dan** berubah menjadi **atau** (`¬A ∨ ¬B`).\n- Jika aturan berlaku untuk **setiap/semua** anggota tetapi fakta hanya menyebut **sebagian**, simpulannya wajib berhenti di **sebagian**."
     },
     "konsep_inti_markdown": "Soal penarikan kesimpulan menguji ketepatanmu mengolah premis dan aturan menjadi simpulan yang sah. Bedakan langkah yang benar-benar pasti dari jebakan jalan buntu agar tidak terpeleset asumsi di luar teks.",
     "radar_jebakan_utbk": [
@@ -85,7 +85,7 @@
   "zona_2_variasi_inti": [
     {
       "nomor_variasi": 1,
-      "nama_variasi": "Modus Ponens & Tollens pada Klausa Negatif",
+      "nama_variasi": "Modus Tollens pada Klausa Negatif",
       "kategori_variasi": "Variasi",
       "stimulus_mini": "Dinas perhubungan menetapkan bahwa kendaraan niaga dilarang melintasi jembatan tua apabila tidak memiliki surat uji kelayakan yang masih berlaku. Pada pemeriksaan pagi ini, truk logistik PT Baruna diizinkan melintasi jembatan tua tersebut.",
       "tebak_cepat": {
@@ -116,8 +116,8 @@
         "pertanyaan": "Simpulan manakah yang pasti benar mengenai pembukaan kantor cabang PT Lentera Data?",
         "penjelasan_kilat": "Aturan `Seri A → Buka cabang` tidak menyebut pendanaan seri A sebagai satu-satunya jalan ekspansi. Saat syarat depan gagal (`¬P`), status buka cabang tetap terbuka—tidak dapat dipastikan."
       },
-      "bedah_pola_markdown": "**Pembahasan:** *Tidak dapat disimpulkan apakah PT Lentera Data membuka kantor cabang di luar Pulau Jawa.* Aturan satu arah `Terima seri A (P) → Buka cabang (Q)` tidak menyebut pendanaan seri A sebagai satu-satunya cara berekspansi. Saat syarat depan tidak terjadi (`¬P`), status akibat di belakang (`Q`) tetap terbuka—perusahaan bisa batal buka cabang, tetapi bisa juga tetap membuka cabang lewat jalur lain.",
-      "kunci_pembeda": "**Jebakan:** Mengira syarat yang tidak terpenuhi otomatis membatalkan akibat (*menyangkal sebab*), atau mengarang alasan baru (seperti \"pasti memakai modal internal\") yang tidak disebut premis."
+      "bedah_pola_markdown": "**Pembahasan:** *Tidak dapat disimpulkan apakah PT Lentera Data membuka kantor cabang di luar Pulau Jawa.* Aturan satu arah `Terima seri A (P) → Buka cabang (Q)` tidak menyebut pendanaan seri A sebagai satu-satunya cara berekspansi. Saat syarat depan tidak terjadi (`¬P`), status akibat di belakang (`Q`) tetap terbuka—perusahaan bisa batal buka cabang, tetapi bisa juga tetap membuka cabang lewat jalur lain. Hal yang sama berlaku pada jalan buntu kedua (*membenarkan akibat*): jika diketahui perusahaan membuka cabang (`Q`), kita tetap tidak bisa memastikan ia menerima pendanaan seri A (`P`).",
+      "kunci_pembeda": "**Jebakan:** Mengira syarat yang tidak terpenuhi otomatis membatalkan akibat (*menyangkal sebab*), membalik akibat menjadi sebab (*membenarkan akibat*), atau mengarang alasan baru yang tidak disebut premis."
     },
     {
       "nomor_variasi": 3,
@@ -127,14 +127,14 @@
       "tebak_cepat": {
         "opsi": [
           "A. Dika mempresentasikan prototipe alat, dan Hana pasti tidak mempresentasikan prototipe alat.",
-          "B. Dika mempresentasikan prototipe alat, sedangkan Hana belum tentu tidak mempresentasikan prototipe alat.",
+          "B. Dika mempresentasikan prototipe alat, sedangkan Hana tetap mungkin mempresentasikan prototipe alat.",
           "C. Baik Dika maupun Hana belum dapat dipastikan apakah mempresentasikan prototipe alat."
         ],
         "jawaban_benar_index": 1,
         "pertanyaan": "Jika Dika dan Hana sama-sama berhak mengikuti ujian akhir, simpulan manakah yang pasti benar?",
         "penjelasan_kilat": "Pada syarat **atau** (`L ∨ P`), gugurnya laporan Dika memaksanya melakukan presentasi. Karena *atau* bersifat inklusif, terpenuhinya laporan Hana tidak otomatis membatalkan presentasinya."
       },
-      "bedah_pola_markdown": "**Pembahasan:** *Dika mempresentasikan prototipe alat, sedangkan Hana belum tentu tidak mempresentasikan prototipe alat.* Pada kewajiban berbentuk **atau** (`Laporan ∨ Presentasi`), gugurnya satu pilihan memaksa pilihan tersisa terpenuhi—karena Dika tidak menyerahkan laporan (`¬L`), ia pasti melakukan presentasi (`P`). Sebaliknya, kata **atau** dalam logika bersifat inklusif (boleh keduanya), sehingga fakta Hana sudah menyerahkan laporan (`L`) tidak otomatis membuatnya batal presentasi.",
+      "bedah_pola_markdown": "**Pembahasan:** *Dika mempresentasikan prototipe alat, sedangkan Hana tetap mungkin mempresentasikan prototipe alat.* Pada kewajiban berbentuk **atau** (`Laporan ∨ Presentasi`), gugurnya satu pilihan memaksa pilihan tersisa terpenuhi—karena Dika tidak menyerahkan laporan (`¬L`), ia pasti melakukan presentasi (`P`). Sebaliknya, kata **atau** dalam logika bersifat inklusif (boleh keduanya), sehingga fakta Hana sudah menyerahkan laporan (`L`) tidak otomatis membuatnya batal presentasi.",
       "kunci_pembeda": "**Jebakan:** Menganggap kata *atau* selalu berarti \"hanya boleh satu pilihan\", sehingga keliru memastikan Hana tidak melakukan presentasi."
     },
     {
@@ -213,22 +213,22 @@
       "nomor_variasi": 8,
       "nama_variasi": "Aturan \"Setiap\" + Fakta \"Sebagian\" (Batas Kuantor)",
       "kategori_variasi": "Variasi",
-      "stimulus_mini": "Setiap peneliti yang terlibat dalam proyek pemetaan terumbu karang wajib memiliki sertifikat selam tingkat lanjut. Diketahui bahwa sebagian mahasiswa biologi laut Universitas Cendrawasih terlibat dalam proyek pemetaan terumbu karang, dan sebagian lainnya tidak memiliki sertifikat selam tingkat lanjut.",
+      "stimulus_mini": "Setiap peneliti yang terlibat dalam proyek pemetaan terumbu karang wajib memiliki sertifikat selam tingkat lanjut. Diketahui bahwa sebagian mahasiswa biologi laut Universitas Cenderawasih terlibat dalam proyek pemetaan terumbu karang, dan sebagian lainnya tidak memiliki sertifikat selam tingkat lanjut.",
       "tebak_cepat": {
         "opsi": [
-          "A. Sebagian mahasiswa biologi laut Universitas Cendrawasih tidak terlibat dalam proyek pemetaan terumbu karang.",
-          "B. Semua mahasiswa biologi laut Universitas Cendrawasih memiliki sertifikat selam tingkat lanjut.",
+          "A. Sebagian mahasiswa biologi laut Universitas Cenderawasih tidak terlibat dalam proyek pemetaan terumbu karang.",
+          "B. Semua mahasiswa biologi laut Universitas Cenderawasih memiliki sertifikat selam tingkat lanjut.",
           "C. Semua mahasiswa biologi laut yang memiliki sertifikat selam tingkat lanjut pasti terlibat dalam proyek pemetaan terumbu karang."
         ],
         "jawaban_benar_index": 0,
         "pertanyaan": "Simpulan manakah yang pasti benar berdasarkan informasi tersebut?",
         "penjelasan_kilat": "Aturan *setiap* berlaku bagi tiap individu: `Terlibat → Bersertifikat`. Kelompok *sebagian lainnya* yang tidak bersertifikat (`¬S`) pasti tidak terlibat (Tollens), dan simpulan tetap dibatasi kata **sebagian**."
       },
-      "bedah_pola_markdown": "**Pembahasan:** *Sebagian mahasiswa biologi laut Universitas Cendrawasih tidak terlibat dalam proyek pemetaan terumbu karang.* Aturan umum *setiap* bekerja seperti panah `Terlibat proyek (K) → Punya sertifikat (S)` bagi setiap individu. Untuk kelompok *sebagian lainnya* yang tidak memiliki sertifikat (`¬S`), Modus Tollens memastikan kelompok tersebut **tidak terlibat dalam proyek pemetaan terumbu karang** (`¬K`). Karena faktanya hanya mencakup sebagian mahasiswa, simpulan wajib berhenti di kata **sebagian**.",
+      "bedah_pola_markdown": "**Pembahasan:** *Sebagian mahasiswa biologi laut Universitas Cenderawasih tidak terlibat dalam proyek pemetaan terumbu karang.* Aturan umum *setiap* bekerja seperti panah `Terlibat proyek (K) → Punya sertifikat (S)` bagi setiap individu. Untuk kelompok *sebagian lainnya* yang tidak memiliki sertifikat (`¬S`), Modus Tollens memastikan kelompok tersebut **tidak terlibat dalam proyek pemetaan terumbu karang** (`¬K`). Karena faktanya hanya mencakup sebagian mahasiswa, simpulan wajib berhenti di kata **sebagian**.",
       "kunci_pembeda": "**Jebakan:** Melompat dari premis *sebagian* menjadi kesimpulan *semua*, atau membalik arah panah menjadi `Punya sertifikat → Terlibat proyek`."
     }
   ],
-  "ringkasan_kontras_cepat_markdown": "1. **Empat fakta berbeda pada aturan `\"Jika tamu membawa undangan VIP, staf mengarahkannya ke baris depan\"` (`P → Q`):**\n   - **Sah (Modus Ponens & Tollens):** `\"Membawa undangan VIP\"` → **Pasti diarahkan ke baris depan**; `\"Tidak diarahkan ke baris depan\"` → **Pasti tidak membawa undangan VIP**.\n   - **Jalan buntu (tak pasti):** `\"Diarahkan ke baris depan\"` → **Belum tentu membawa undangan VIP** (bisa karena kursi depan kosong); `\"Tidak membawa undangan VIP\"` → **Belum tentu tidak diarahkan ke baris depan**.\n\n2. **Beda fakta gugur vs. terpenuhi pada pilihan wajib `\"Mengikuti kelas tambahan atau proyek mandiri\"` (`K ∨ M`):**\n   - **Satu pilihan gugur (`¬K`):** `\"Tidak ikut kelas tambahan\"` → **Wajib mengerjakan proyek mandiri** (`M`).\n   - **Satu pilihan terpenuhi (`K`):** `\"Ikut kelas tambahan\"` → **Belum tentu tidak mengerjakan proyek mandiri** (kata *atau* tetap boleh keduanya).\n\n3. **Beda tarik mundur (Tollens) pada syarat majemuk `\"Dan\"` vs. `\"Atau\"` (fakta akibat gagal `¬C`):**\n   - **Syarat `\"Dan\"` (`(A ∧ B) → C`):** Berubah menjadi **`atau`** (`¬A ∨ ¬B`) — cukup satu syarat gagal.\n   - **Syarat `\"Atau\"` (`(A ∨ B) → C`):** Berubah menjadi **`dan`** (`¬A ∧ ¬B`) — kedua syarat pasti gagal bersamaan.",
+  "ringkasan_kontras_cepat_markdown": "1. **Empat fakta berbeda pada aturan `\"Jika tamu membawa undangan VIP, staf mengarahkannya ke baris depan\"` (`P → Q`):**\n   - **Sah (Modus Ponens & Tollens):** `\"Membawa undangan VIP\"` → **Pasti diarahkan ke baris depan**; `\"Tidak diarahkan ke baris depan\"` → **Pasti tidak membawa undangan VIP**.\n   - **Jalan buntu (tak pasti):** `\"Diarahkan ke baris depan\"` → **Belum tentu membawa undangan VIP** (bisa karena kursi depan kosong); `\"Tidak membawa undangan VIP\"` → **Belum tentu tidak diarahkan ke baris depan**.\n\n2. **Beda fakta gugur vs. terpenuhi pada pilihan wajib `\"Mengikuti kelas tambahan atau proyek mandiri\"` (`K ∨ M`):**\n   - **Satu pilihan gugur (`¬K`):** `\"Tidak ikut kelas tambahan\"` → **Wajib mengerjakan proyek mandiri** (`M`).\n   - **Satu pilihan terpenuhi (`K`):** `\"Ikut kelas tambahan\"` → **Belum tentu tidak mengerjakan proyek mandiri** (kata *atau* tetap boleh keduanya).\n\n3. **Beda tarik mundur (Tollens) pada syarat majemuk `\"Dan\"` vs. `\"Atau\"` (fakta akibat gagal `¬C`):**\n   - **Syarat `\"Dan\"` (`\"Jika lolos tes tulis dan sehat jasmani, diterima\"`, fakta `tidak diterima`):** Berubah menjadi **`atau`** (**gagal tes tulis atau tidak sehat jasmani** — cukup satu syarat gagal).\n   - **Syarat `\"Atau\"` (`\"Jika sakit atau izin keluarga, bebas hadir\"`, fakta `wajib hadir`):** Berubah menjadi **`dan`** (**tidak sakit dan tidak izin keluarga** — kedua syarat pasti gagal bersamaan).",
   "zona_3_uji_pemahaman": [
     {
       "nomor_soal": 1,
