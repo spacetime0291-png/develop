@@ -1,249 +1,303 @@
 {
   "kode_subbab": "ppu-03-02",
-  "subtes": "Subtes 2: Pengetahuan dan Pemahaman Umum (PPU)",
+  "subtes": "PPU",
   "bab": "Bab 3: Sintaksis dan Kalimat",
-  "judul_subbab": "Kalimat Inti dan Transformasi Kalimat",
+  "judul_subbab": "Kalimat Inti dan Perluasan Kalimat",
   "klasifikasi_materi": "INTI",
-  "indikator_klasifikasi_web": "Inti (Prioritas Utama UTBK)",
   "zona_1_peta_taktis": {
     "estimasi_menit_baca": 7,
     "frekuensi_utbk": "Sangat Tinggi",
     "exam_hook": {
-      "pertanyaan_pemantik": "Dalam kalimat 'Tim peneliti yang dipimpin oleh pakar klimatologi asal Bandung tersebut menemukan anomali suhu laut di Samudra Hindia', manakah inti kalimatnya?",
+      "pertanyaan_pemantik": "Perhatikan kalimat ini: \"Tim peneliti yang dipimpin pakar geologi asal Bandung menemukan sumber panas bumi di lereng utara.\" Banyak siswa menjawab intinya adalah \"Pakar geologi menemukan sumber panas bumi\".\n\nApakah \"Pakar geologi\" benar-benar Subjek inti kalimat tersebut?",
       "opsi_cepat": [
-        "Pakar klimatologi menemukan anomali suhu",
-        "Tim peneliti menemukan anomali"
+        "A. Ya, karena berada lebih dekat dengan kata kerja menemukan.",
+        "B. Tidak, karena frasa itu masih berada di dalam perluasan 'yang'."
       ],
       "jawaban_benar_index": 1,
-      "penjelasan_kilat": "Bagian 'yang dipimpin oleh pakar klimatologi asal Bandung' cuma penjelasan tambahan untuk subjek. Inti kalimat wajib mempertahankan pelaku utama ('Tim peneliti'), tindakan ('menemukan'), dan sasarannya ('anomali')."
+      "penjelasan_kilat": "Bagian *yang dipimpin pakar geologi asal Bandung* hanyalah penjelas bagi *Tim peneliti*. Jika perluasan itu dicoret, kerangka wajib yang tersisa adalah **Tim peneliti menemukan sumber panas bumi**."
     },
-    "konsep_inti_markdown": "**Kalimat inti dan transformasi kalimat** menguji kejelianmu memangkas kalimat panjang menjadi kerangka dasarnya, atau menggabungkan kalimat pendek secara logis sesuai EYD V dan KBBI VI:\n\n* **Inti Kalimat:** Hanya menyisakan kerangka wajib **S-P**, **S-P-O**, atau **S-P-Pel** tanpa embel-embel keterangan.\n* **Perluasan & Aposisi:** Menambah keterangan atau informasi tambahan setara yang wajib diapit dua tanda koma.\n* **Penggabungan & Pemecahan:** Menyatukan dua kalimat memakai kata hubung yang tepat atau memecah kalimat panjang menjadi beberapa kalimat tunggal.",
-    "radar_jebakan_utbk": [
-      "Terkecoh mengambil kata benda di dalam anak kalimat berawalan 'yang' sebagai Subjek inti, sehingga pelaku utamanya melenceng.",
-      "Salah memilih kata hubung saat menggabungkan dua kalimat atau lupa menutup keterangan tambahan (aposisi) dengan tanda koma kedua."
-    ],
-    "stimulus_utama_bersama": null,
-    "visual": null,
-    "detail_materi_lengkap": {
-      "judul_blok": "Katalog Kaidah Kalimat Inti dan Transformasi Kalimat",
-      "subjudul_ringkas": "Panduan praktis mencari inti kalimat, memberi keterangan tambahan, menggabungkan kalimat secara logis, dan memecah kalimat kompleks.",
-      "mode_tampilan": "katalog_kaidah",
+    "konsep_inti_markdown": "Mencari **kalimat inti** berarti memangkas perluasan (*yang*, sisipan koma, anak kalimat keterangan) hingga tersisa kerangka wajib **S-P**, **S-P-O**, atau **S-P-Pel** yang utuh maknanya. Kamu juga perlu peka melihat apakah penghapusan perluasan ikut mengubah pesan pokok kalimat.",
+    "tabel_garis_besar": {
+      "judul": "Peta Pola Kalimat Inti & Perluasan",
+      "catatan_atas_markdown": null,
       "label_kolom": {
-        "kolom_1": "Aturan / Kaidah",
-        "kolom_2": "Contoh Benar (1 Kalimat)",
-        "kolom_3": "Bentuk Salah / Jebakan UTBK"
+        "kolom_1": "Pola & Contoh",
+        "kolom_2": "Cara Uji",
+        "kolom_3": "Syarat Jadi",
+        "kolom_4": "Jebakan"
       },
-      "kelompok": [
+      "baris": [
         {
-          "nama_kelompok": "1. Menemukan Inti Kalimat (S-P, S-P-O, S-P-Pel)",
-          "ringkasan_kelompok": "Cara menyaring unsur wajib dari kalimat tunggal maupun kalimat bertingkat yang panjang.",
-          "buka_default": true,
-          "butir": [
+          "aturan_salah": "Membuang Objek/Pelengkap wajib atau ikut membawa keterangan tempat dan waktu ke dalam inti.",
+          "cara_baca": "Sisakan hanya Subjek inti, Predikat inti, serta Objek/Pelengkap wajib jika makna menggantung.",
+          "contoh": "\"[Warga] [membangun] [tanggul] di tepi sungai.\"",
+          "contoh_salah": "Warga membangun. (kehilangan Objek wajib)",
+          "jebakan_list": [
             {
-              "judul_poin": "Pola Dasar Inti Kalimat Tunggal",
-              "penjelasan_singkat": "Inti kalimat hanya menyisakan Subjek inti dan Predikat inti (bersama Objek atau Pelengkap wajib) tanpa kata sifat maupun keterangan.",
-              "contoh_penerapan": "Kalimat *Tim arkeolog menemukan situs kuno di pedalaman Kalimantan pekan lalu* memiliki inti **Tim arkeolog menemukan situs**.",
-              "jebakan_atau_catatan": "Jebakan: Ikut memasukkan kata sifat (*kuno*) atau keterangan tempat dan waktu ke dalam inti kalimat.",
-              "visual": null
+              "contoh": "\"Kebijakan itu berlandaskan ==data lapangan==.\" (jika 'data lapangan' dibuang, inti jadi menggantung)",
+              "poin": "Memangkas Pelengkap atau Objek wajib demi membuat inti hanya dua kata."
             },
             {
-              "judul_poin": "Inti Kalimat Majemuk Bertingkat (Ambil Induk Kalimat)",
-              "penjelasan_singkat": "Pada kalimat bertingkat, inti kalimat mutlak diambil dari induk kalimat. Anak kalimat yang diawali kata hubung harus dibuang.",
-              "contoh_penerapan": "Pada *Meskipun cuaca ekstrem melanda perairan selatan, kapal logistik tetap menyalurkan bantuan*, intinya adalah **Kapal logistik menyalurkan bantuan**.",
-              "jebakan_atau_catatan": "Jebakan: Mengambil inti dari anak kalimat (*Cuaca ekstrem melanda*) atau menyisakan kata hubung di awal inti.",
-              "visual": null
-            },
-            {
-              "judul_poin": "Memangkas Perluasan Subjek Berawalan 'Yang'",
-              "penjelasan_singkat": "Bagian kalimat yang diawali kata *yang* hanya menjelaskan kata benda di depannya, sehingga harus dicoret saat mencari inti kalimat.",
-              "contoh_penerapan": "Kalimat *Satelit observasi yang diluncurkan pada awal tahun tersebut memantau perubahan tutupan hutan* berinti **Satelit observasi memantau perubahan**.",
-              "jebakan_atau_catatan": "Jebakan: Menganggap kata kerja di dalam penjelasan *yang* (*diluncurkan*) sebagai Predikat utama kalimat.",
-              "visual": null
-            },
-            {
-              "judul_poin": "Menyertakan Objek dan Pelengkap Wajib",
-              "penjelasan_singkat": "Kata kerja tertentu tidak bisa berdiri sendiri karena maknanya akan menggantung. Kamu wajib menyertakan Objek atau Pelengkap setelah Predikat.",
-              "contoh_penerapan": "Kalimat *Kebijakan energi bersih berlandaskan prinsip pembangunan berkelanjutan sejak awal perumusannya* memiliki inti **Kebijakan berlandaskan prinsip** (S-P-Pel).",
-              "jebakan_atau_catatan": "Jebakan: Membuang Pelengkap wajib sehingga inti kalimat terdengar rancu (*Kebijakan berlandaskan*).",
-              "visual": null
+              "contoh": "\"Warga membangun tanggul ==di tepi sungai kemarin==.\" ('di tepi sungai kemarin' hanya Keterangan)",
+              "poin": "Ikut memasukkan Keterangan tempat atau waktu ke dalam kalimat inti."
             }
+          ],
+          "nama_pola": "Inti Dasar",
+          "simbol": "S-P-(O/Pel)",
+          "syarat_jadi": [
+            "Minimal memuat Subjek inti dan Predikat inti dari induk kalimat.",
+            "Wajib menyertakan Objek atau Pelengkap bila Predikat tidak bisa berdiri sendiri.",
+            "Bersih dari kata sifat penjelas panjang dan keterangan opsional."
           ]
         },
         {
-          "nama_kelompok": "2. Perluasan Kalimat dan Keterangan Tambahan (Aposisi)",
-          "ringkasan_kelompok": "Aturan memperkaya kalimat inti dengan keterangan tambahan dan tanda baca yang baku.",
-          "buka_default": false,
-          "butir": [
+          "aturan_salah": "Mengambil kata kerja di dalam perluasan 'yang' sebagai Predikat utama kalimat.",
+          "cara_baca": "Kurung mulai dari kata 'yang' sampai tepat sebelum Predikat utama, lalu coret bagian itu.",
+          "contoh": "\"Kapal [yang berlabuh di dermaga itu] mengangkut beras.\"",
+          "contoh_salah": "Kapal berlabuh di dermaga. (salah ambil kata kerja 'yang')",
+          "jebakan_list": [
             {
-              "judul_poin": "Keterangan Tambahan (Aposisi) Apit Dua Koma",
-              "penjelasan_singkat": "Aposisi menjelaskan kata benda sebelumnya secara setara dan bisa saling bertukar posisi. Jika berada di tengah kalimat, aposisi wajib diapit dua tanda koma.",
-              "contoh_penerapan": "B.J. Habibie**, Presiden ketiga Republik Indonesia,** merintis industri dirgantara nasional pada dekade 1990-an.",
-              "jebakan_atau_catatan": "Salah: *B.J. Habibie, Presiden ketiga Republik Indonesia merintis industri.* Koma penutup aposisi sering tertinggal.",
-              "visual": null
+              "contoh": "\"Kapal ==yang berlabuh di dermaga itu== mengangkut beras.\" (Predikat utamanya 'mengangkut')",
+              "poin": "Mengira kata kerja tepat setelah 'yang' adalah Predikat utama."
             },
             {
-              "judul_poin": "Menambah Keterangan dengan Kata Hubung yang Tepat",
-              "penjelasan_singkat": "Kalimat inti dapat diperluas dengan menambahkan keterangan waktu, syarat, atau tujuan memakai satu kata hubung yang baku.",
-              "contoh_penerapan": "Proyek pembangunan jembatan ditunda sementara **agar keselamatan pekerja tetap terjamin**.",
-              "jebakan_atau_catatan": "Salah: *Untuk demi menjaga keselamatan, proyek ditunda.* Hindari pemakaian dua kata hubung bermakna sama.",
-              "visual": null
-            },
-            {
-              "judul_poin": "Menjelaskan Kata Benda dengan Kata 'Yang'",
-              "penjelasan_singkat": "Kata *yang* dipakai untuk memberi keterangan tambahan pada Subjek atau Objek tanpa memutus hubungan langsung antara Subjek dan Predikat.",
-              "contoh_penerapan": "Kamus besar **yang diterbitkan oleh Badan Bahasa tersebut** menjadi rujukan utama peserta ujian.",
-              "jebakan_atau_catatan": "Salah: *Kamus besar itu yang menjadi rujukan utama.* Menyisipkan *yang* tepat sebelum Predikat membuat kalimat kehilangan predikat.",
-              "visual": null
+              "contoh": "\"Petugas memeriksa dokumen ==yang dibawa kurir==.\" (inti tetap butuh 'dokumen', bukan 'kurir')",
+              "poin": "Mengambil kata benda di ujung klausa 'yang' sebagai inti Objek."
             }
+          ],
+          "nama_pola": "Perluasan 'yang'",
+          "simbol": "Atribut",
+          "syarat_jadi": [
+            "Diawali kata penghubung penjelas 'yang' untuk menerangkan Subjek atau Objek.",
+            "Menempel langsung pada kata benda di depannya dan tidak bisa berdiri sebagai induk kalimat.",
+            "Kata kerja di dalamnya berstatus anak buah penjelas, bukan Predikat utama."
           ]
         },
         {
-          "nama_kelompok": "3. Penggabungan Kalimat dan Hubungan Logis",
-          "ringkasan_kelompok": "Kaidah menyatukan dua kalimat tunggal menggunakan kata hubung yang tepat secara makna dan tanda baca.",
-          "buka_default": false,
-          "butir": [
+          "aturan_salah": "Mengambil anak kalimat di posisi depan sebagai inti hanya karena muncul paling awal.",
+          "cara_baca": "Cari kata hubung keterangan (meskipun, karena, ketika, agar); buang seluruh klausanya.",
+          "contoh": "\"[Meskipun hujan deras], jadwal penerbangan tetap lancar.\"",
+          "contoh_salah": "Hujan deras melanda. (itu isi anak kalimat, bukan induk)",
+          "jebakan_list": [
             {
-              "judul_poin": "Menggabungkan Dua Gagasan yang Bertentangan",
-              "penjelasan_singkat": "Dua pernyataan yang berlawanan dalam satu kalimat digabung memakai *tetapi* atau *sedangkan* (didahului koma), atau memakai *meskipun* di awal.",
-              "contoh_penerapan": "Ekonomi global melambat, **tetapi** ekspor komoditas pangan nasional justru meningkat tajam.",
-              "jebakan_atau_catatan": "Salah: *Ekonomi melambat, namun ekspor meningkat.* Kata *namun* dipakai di awal kalimat baru, bukan di tengah kalimat.",
-              "visual": null
+              "contoh": "\"==Karena bahan bakar langka==, tarif angkutan naik.\" (intinya 'Tarif angkutan naik')",
+              "poin": "Mengambil klausa paling kiri yang diawali kata hubung sebagai inti kalimat."
             },
             {
-              "judul_poin": "Menggabungkan Hubungan Sebab dan Akibat",
-              "penjelasan_singkat": "Peristiwa penyebab dan dampaknya disatukan secara logis memakai *karena* (sebab) atau *sehingga* (akibat) tanpa kata hubung ganda.",
-              "contoh_penerapan": "Curah hujan ekstrem mengguyur hulu sungai **sehingga** permukiman warga terendam banjir.",
-              "jebakan_atau_catatan": "Salah: *Karena hujan deras, maka banjir terjadi.* Jangan pasangkan kata *karena* dan *maka* dalam satu kalimat.",
-              "visual": null
-            },
-            {
-              "judul_poin": "Menggabungkan Tindakan Setara Tanpa Mengulang Subjek",
-              "penjelasan_singkat": "Dua kalimat bersubjek sama digabung dengan *dan* atau *serta* sambil menghilangkan subjek kedua dan menjaga kesamaan bentuk kata kerja.",
-              "contoh_penerapan": "Tim peneliti **mengumpulkan data lapangan dan menganalisisnya** menggunakan perangkat lunak statistik.",
-              "jebakan_atau_catatan": "Salah: *Tim peneliti mengumpulkan data dan dianalisis.* Bentuk aktif (*me-*) tidak sejajar dengan bentuk pasif (*di-*).",
-              "visual": null
+              "contoh": "\"==Meskipun== jadwal penerbangan tetap lancar.\" (kata hubung masih terbawa)",
+              "poin": "Menyisakan kata hubung anak kalimat di awal kalimat inti."
             }
+          ],
+          "nama_pola": "Anak Kalimat",
+          "simbol": "Klausa K",
+          "syarat_jadi": [
+            "Diawali kata hubung keterangan (karena, meskipun, ketika, jika, agar, sejak).",
+            "Berfungsi memperluas kalimat induk dengan info sebab, waktu, syarat, atau pertentangan.",
+            "Jika di depan, dipisahkan tanda koma dari induk kalimat."
           ]
         },
         {
-          "nama_kelompok": "4. Memecah Kalimat Majemuk Kompleks",
-          "ringkasan_kelompok": "Langkah menguraikan kalimat panjang menjadi kalimat-kalimat tunggal mandiri yang utuh.",
-          "buka_default": false,
-          "butir": [
+          "aturan_salah": "Mengira kata benda atau kata kerja di dalam apitan dua koma adalah Subjek/Predikat inti.",
+          "cara_baca": "Tutup seluruh frasa di antara dua koma dengan jari; baca ulang sisanya untuk melihat inti.",
+          "contoh": "\"Danau Toba, [danau vulkanik terbesar], menarik wisatawan.\"",
+          "contoh_salah": "Danau vulkanik menarik wisatawan. (mengganti Subjek asli dengan aposisi)",
+          "jebakan_list": [
             {
-              "judul_poin": "Memecah Kalimat Bertingkat Menjadi Kalimat Tunggal",
-              "penjelasan_singkat": "Pisahkan induk kalimat dan anak kalimat menjadi dua kalimat mandiri dengan membuang kata hubungnya.",
-              "contoh_penerapan": "*Karena pasokan kedelai impor tersendat, harga tahu di pasar melonjak* dipecah menjadi: **Pasokan kedelai impor tersendat** dan **Harga tahu di pasar melonjak**.",
-              "jebakan_atau_catatan": "Salah: Mempertahankan kata hubung pada pecahan (*Karena pasokan kedelai impor tersendat.*) sehingga kalimat menggantung.",
-              "visual": null
+              "contoh": "\"Bambang, ==ketua tim yang baru terpilih==, membuka rapat.\" (Predikat utama 'membuka', bukan 'terpilih')",
+              "poin": "Mengira kata kerja di dalam sisipan dua koma adalah Predikat utama."
             },
             {
-              "judul_poin": "Menguraikan Keterangan Tambahan (Aposisi) Menjadi Kalimat Baru",
-              "penjelasan_singkat": "Keterangan aposisi atau penjelasan *yang* dipecah menjadi kalimat baru dengan memunculkan kembali kata benda yang dijelaskannya.",
-              "contoh_penerapan": "*Nusantara, ibu kota negara yang baru, dirancang dengan konsep kota hutan* dipecah menjadi **Nusantara dirancang dengan konsep kota hutan** dan **Nusantara adalah ibu kota negara yang baru**.",
-              "jebakan_atau_catatan": "Salah: Menghasilkan pecahan berupa potongan frasa tanpa predikat (*Ibu kota negara yang baru*).",
-              "visual": null
+              "contoh": "\"Gedung tua itu, ==saksi sejarah kota==, dipugar.\" (bila dicabut, 'Gedung tua itu dipugar' tetap utuh)",
+              "poin": "Memasukkan frasa aposisi ke dalam inti padahal sifatnya keterangan tambahan."
             }
+          ],
+          "nama_pola": "Aposisi",
+          "simbol": ", ...,",
+          "syarat_jadi": [
+            "Memberi keterangan tambahan yang setara bagi kata benda tepat di depannya.",
+            "Diapit sepasang tanda koma saat diselipkan di tengah kalimat.",
+            "Dapat dihilangkan tanpa merusak kelengkapan struktur S-P induk."
+          ]
+        },
+        {
+          "aturan_salah": "Menganggap menghapus atau memindah perluasan tidak pernah mengubah makna inti kalimat.",
+          "cara_baca": "Bandingkan cakupan kalimat sebelum dan sesudah perluasan dihapus atau dipindah tempat.",
+          "contoh": "\"Siswa [yang lulus tes fisik] berhak ikut seleksi tahap dua.\"",
+          "contoh_salah": "Siswa berhak ikut seleksi tahap dua. (makna melebar ke semua siswa)",
+          "jebakan_list": [
+            {
+              "contoh": "\"Warga ==yang memiliki kupon== mendapat beras gratis.\" (tanpa penjelas ini, seolah semua warga dapat)",
+              "poin": "Menghapus penjelas pembatas (tanpa koma) yang membatasi siapa Subjek sebenarnya."
+            },
+            {
+              "contoh": "\"Ia hanya membaca ==laporan singkat==.\" vs. \"Hanya ==ia== yang membaca laporan singkat.\"",
+              "poin": "Memindah letak kata pembatas atau perluasan sehingga fokus makna kalimat bergeser."
+            }
+          ],
+          "nama_pola": "Geser Makna",
+          "simbol": "Hapus/Pindah",
+          "syarat_jadi": [
+            "Perluasan pembatas (tanpa koma) menyempitkan kelompok Subjek atau Objek.",
+            "Perluasan tambahan (diapit koma) hanya menambah info sampingan yang aman dicabut.",
+            "Pemindahan frasa penjelas dapat mengubah kata benda mana yang sedang diterangkan."
           ]
         }
-      ]
-    }
+      ],
+      "catatan_bawah_markdown": null
+    },
+    "radar_jebakan_utbk": [
+      "Membuang **Objek** atau **Pelengkap** wajib hanya agar inti terlihat pendek: pada predikat seperti *menghasilkan* atau *berdasarkan*, memutus kalimat tepat setelah predikat membuat maknanya menggantung.",
+      "Terkecoh posisi paling awal pada kalimat majemuk: klausa yang muncul pertama kali belum tentu induk kalimat jika diawali kata hubung keterangan seperti **meskipun**, **sejak**, atau **karena**.",
+      "Mengira semua perluasan aman dihapus tanpa dampak makna: mencabut penjelas pembatas tanpa koma (seperti *yang telah terverifikasi*) sering membuat pernyataan menjadi terlalu umum dan melenceng dari teks."
+    ]
   },
   "zona_2_variasi_inti": [
     {
       "nomor_variasi": 1,
-      "nama_variasi": "Menentukan Inti Kalimat (S-P atau S-P-O Murni) dari Kalimat Majemuk Kompleks",
-      "kategori_variasi": "Inti",
-      "stimulus_mini": "Lembaga riset kelautan yang beroperasi di wilayah pesisir timur Indonesia **merilis** laporan pemetaan terumbu karang setelah melakukan survei selama enam bulan.",
-      "bedah_pola_markdown": "**Langkah Berpikir & Bedah Struktur:**\nLihat susunan kalimat panjang di atas: [S] *Lembaga riset kelautan (yang beroperasi di wilayah pesisir timur Indonesia)* + [P] ***merilis*** + [O] *laporan pemetaan terumbu karang* + [K] *setelah melakukan survei selama enam bulan*. Untuk mendapatkan inti kalimat sesuai EYD V, coret seluruh anak kalimat keterangan waktu dan penjelasan tambahan yang diawali kata *yang*. Hasilnya tinggal kerangka **S-P-O** murni: **Lembaga riset merilis laporan**.\n\n| Salah (Before) | Benar (After - EYD V & KBBI VI) |\n| :--- | :--- |\n| Mengambil kata di dalam penjelasan *yang*: *Wilayah pesisir merilis laporan*. | Mempertahankan inti pelaku utama: *Lembaga riset merilis laporan*. |\n| Menyertakan keterangan waktu: *Lembaga riset merilis laporan setelah survei*. | Memangkas seluruh keterangan: *Lembaga riset merilis laporan* (`S-P-O`). |\n\n**Strategi Eksekusi:** Coret bagian mulai dari kata *yang* hingga tepat sebelum kata kerja utama, lalu ambil inti pelaku [S], tindakan utama [P], dan sasarannya [O].",
-      "kunci_pembeda": "Memangkas seluruh anak kalimat keterangan dan penjelasan berawalan 'yang' hingga tersisa kerangka S-P atau S-P-O paling ringkas.",
-      "visual": null
+      "nama_variasi": "Memangkas Perluasan 'yang' untuk Menemukan Inti S-P-O",
+      "kategori_variasi": "Variasi",
+      "stimulus_mini": "Perhatikan kalimat berikut:\n\"Koperasi nelayan yang baru saja meresmikan gudang pendingin di pelabuhan selatan memasok ikan tuna segar ke beberapa pasar induk.\"",
+      "tebak_cepat": {
+        "pertanyaan": "Manakah kalimat inti yang tepat dari kalimat panjang tersebut?",
+        "opsi": [
+          "A. Gudang pendingin memasok ikan tuna segar.",
+          "B. Koperasi nelayan memasok ikan tuna.",
+          "C. Koperasi nelayan meresmikan gudang pendingin."
+        ],
+        "jawaban_benar_index": 1,
+        "penjelasan_kilat": "Bagian *yang baru saja meresmikan gudang pendingin di pelabuhan selatan* hanyalah perluasan Subjek, sedangkan *ke beberapa pasar induk* adalah Keterangan tujuan."
+      },
+      "bedah_pola_markdown": "Langkah tercepat mencari inti kalimat dengan perluasan **yang** adalah teknik **kurung dan pangkas**:\n\n1. Kurung seluruh rangkaian penjelas mulai dari kata *yang* hingga tepat sebelum predikat utama: *(yang baru saja meresmikan gudang pendingin di pelabuhan selatan)*.\n2. Buang juga keterangan di akhir kalimat: *(ke beberapa pasar induk)*.\n3. Baca unsur inti yang tersisa: *Koperasi nelayan* (**S**) + *memasok* (**P**) + *ikan tuna* (**O**).\n\nKata kerja *meresmikan* berada di dalam klausa *yang*, sehingga statusnya bukan Predikat utama kalimat.",
+      "kunci_pembeda": "**Jebakan:** Mengambil kata kerja di dalam klausa *yang* (*meresmikan*) atau kata benda di ujung perluasan (*gudang pendingin*) sebagai inti kalimat."
     },
     {
       "nomor_variasi": 2,
-      "nama_variasi": "Perluasan Kalimat Inti dengan Penambahan Keterangan atau Keterangan Tambahan (Aposisi)",
-      "kategori_variasi": "Pengayaan",
-      "stimulus_mini": "Bacharuddin Jusuf Habibie**, Presiden ketiga Republik Indonesia,** merintis pengembangan industri dirgantara nasional pada dekade 1990-an.",
-      "bedah_pola_markdown": "**Langkah Berpikir & Bedah Struktur:**\nPerhatikan posisi keterangan tambahan dalam kalimat ini: [S] *Bacharuddin Jusuf Habibie*, [Aposisi] ***Presiden ketiga Republik Indonesia***, + [P] *merintis* + [O] *pengembangan industri dirgantara* + [K] *pada dekade 1990-an*. Keterangan tambahan (aposisi) bersifat menjelaskan unsur sebelumnya secara setara dan bisa saling bertukar tempat. Sesuai kaidah EYD V, aposisi yang berada di tengah kalimat wajib diapit dua tanda koma.\n\n| Salah (Before) | Benar (After - EYD V & KBBI VI) |\n| :--- | :--- |\n| Satu koma hilang: *Raja Ampat, kawasan konservasi laut memiliki terumbu karang*. | Dua koma apit baku: *Raja Ampat, kawasan konservasi laut, memiliki terumbu karang*. |\n| Keterangan awal tanpa koma: *Untuk menekan emisi pemerintah memberi subsidi*. | Keterangan awal berkoma baku: *Untuk menekan emisi, pemerintah memberi subsidi*. |\n\n**Strategi Eksekusi:** Lakukan tes tukar posisi pada frasa di antara tanda koma; jika frasa itu bisa menggantikan subjek secara utuh, pastikan kedua tanda koma pembatas terpasang.",
-      "kunci_pembeda": "Memperluas kalimat inti dengan menyisipkan keterangan tambahan setara yang wajib diapit dua tanda koma secara konsisten.",
-      "visual": null
+      "nama_variasi": "Memisahkan Induk Kalimat dari Anak Kalimat Keterangan",
+      "kategori_variasi": "Variasi",
+      "stimulus_mini": "Perhatikan kalimat bertingkat berikut:\n\"Meskipun gelombang tinggi masih melanda perairan barat sejak pekan lalu, kapal logistik berhasil mengirimkan bahan pokok ke pulau terluar.\"",
+      "tebak_cepat": {
+        "pertanyaan": "Manakah inti kalimat yang tepat dari kalimat tersebut?",
+        "opsi": [
+          "A. Kapal logistik mengirimkan bahan pokok.",
+          "B. Gelombang tinggi melanda perairan barat.",
+          "C. Meskipun gelombang tinggi, kapal mengirimkan bahan pokok."
+        ],
+        "jawaban_benar_index": 0,
+        "penjelasan_kilat": "Klausa *Meskipun gelombang tinggi... pekan lalu,* adalah anak kalimat keterangan pertentangan sehingga harus dibuang penuh; inti kalimat diambil murni dari induk kalimat."
+      },
+      "bedah_pola_markdown": "Pada kalimat majemuk bertingkat, **inti kalimat selalu berasal dari induk kalimat**, bukan dari anak kalimat keterangan:\n\n1. Tandai kata hubung keterangan di awal (*Meskipun*) beserta seluruh klausanya sampai tanda koma → buang penuh karena statusnya hanya **Keterangan (K)**.\n2. Fokus ke induk kalimat setelah koma: *kapal logistik* (**S**) + *(berhasil) mengirimkan* (**P**) + *bahan pokok* (**O**) + *ke pulau terluar* (**K**).\n3. Pangkas keterangan tempat di akhir → tersisa inti bersih **Kapal logistik mengirimkan bahan pokok**.\n\nAturan praktis: kalimat inti tidak pernah diawali kata hubung seperti *meskipun*, *karena*, *ketika*, atau *sehingga*.",
+      "kunci_pembeda": "**Jebakan:** Mengambil klausa paling depan (*Gelombang tinggi melanda*) sebagai inti, atau masih menyisakan kata hubung *Meskipun* di dalam inti."
     },
     {
       "nomor_variasi": 3,
-      "nama_variasi": "Penggabungan Dua Kalimat Tunggal dengan Hubungan Logis yang Tepat",
-      "kategori_variasi": "Inti",
-      "stimulus_mini": "Kalimat (1): Curah hujan ekstrem mengguyur wilayah hulu selama tiga hari. Kalimat (2): Debit air sungai meluap hingga merendam permukiman warga.",
-      "bedah_pola_markdown": "**Langkah Berpikir & Bedah Struktur:**\nGabungan kedua kalimat ini membentuk hubungan sebab-akibat: [S1] *Curah hujan ekstrem* + [P1] *mengguyur wilayah hulu* + [Kata hubung akibat] ***sehingga*** + [S2] *debit air sungai* + [P2] *meluap*. Kata hubung yang kamu pilih wajib mencerminkan hubungan makna antarklausa (pertentangan, sebab-akibat, tujuan, atau syarat) sekaligus mematuhi aturan tanda baca EYD V dan kata baku KBBI VI.\n\n| Salah (Before) | Benar (After - EYD V & KBBI VI) |\n| :--- | :--- |\n| Kata hubung salah: *Hujan deras, **sedangkan** sungai meluap*. | Kata hubung sebab-akibat tepat: *Hujan deras **sehingga** sungai meluap*. |\n| Kata hubung ganda mubazir: ***Karena** hujan deras, **maka** banjir terjadi*. | Kata hubung tunggal baku: ***Karena** hujan deras, banjir terjadi*. |\n\n**Strategi Eksekusi:** Baca hubungan makna antara kejadian pertama dan kedua, pilih satu kata hubung yang paling pas, lalu hapus pengulangan subjek jika pelakunya sama.",
-      "kunci_pembeda": "Memilih satu kata hubung di dalam kalimat yang paling pas untuk menyatukan dua pernyataan tunggal sesuai hubungan maknanya.",
-      "visual": null
+      "nama_variasi": "Menyaring Keterangan Tambahan (Aposisi) di Antara Dua Koma",
+      "kategori_variasi": "Variasi",
+      "stimulus_mini": "Perhatikan kalimat berikut:\n\"Museum Kota Lama, gedung peninggalan abad ke-19 yang sempat dialihfungsikan sebagai kantor pos, menyimpan ratusan peta pelayaran kuno.\"",
+      "tebak_cepat": {
+        "pertanyaan": "Manakah kalimat inti yang paling tepat dari kalimat tersebut?",
+        "opsi": [
+          "A. Museum Kota Lama dialihfungsikan sebagai kantor pos.",
+          "B. Gedung peninggalan abad ke-19 menyimpan ratusan peta.",
+          "C. Museum Kota Lama menyimpan peta pelayaran."
+        ],
+        "jawaban_benar_index": 2,
+        "penjelasan_kilat": "Bagian di antara dua koma (*, gedung peninggalan... kantor pos,*) adalah aposisi yang menjelaskan Subjek *Museum Kota Lama*, sehingga dapat dicabut utuh untuk menemukan inti."
+      },
+      "bedah_pola_markdown": "Keterangan tambahan (**aposisi**) di tengah kalimat selalu dikunci oleh **sepasang tanda koma**. Cara cepat membedahnya:\n\n1. Tutup seluruh isi di antara koma pertama dan koma kedua: *(, gedung peninggalan abad ke-19 yang sempat dialihfungsikan sebagai kantor pos,)*.\n2. Periksa unsur wajib yang tersisa: *Museum Kota Lama* (**S**) + *menyimpan* (**P**) + *peta pelayaran* (**O**).\n3. Cek apakah intinya utuh dan tidak mengganti pelaku utama: **Museum Kota Lama menyimpan peta pelayaran** (utuh dan akurat).\n\nJangan menukar Subjek asli (*Museum Kota Lama*) dengan frasa aposisinya (*gedung peninggalan...*), dan jangan mengambil kata kerja di dalam aposisi (*dialihfungsikan*).",
+      "kunci_pembeda": "**Jebakan:** Mengganti Subjek asli dengan frasa aposisi atau mengira kata kerja di dalam sisipan dua koma adalah Predikat utama."
     },
     {
       "nomor_variasi": 4,
-      "nama_variasi": "Pemecahan Kalimat Majemuk Kompleks Menjadi Kalimat-Kalimat Dasar Pembentuknya",
-      "kategori_variasi": "Pengayaan",
-      "stimulus_mini": "Pemerintah mempercepat pembangunan jaringan kereta cepat yang menghubungkan pusat ekonomi antarkota agar biaya logistik nasional menurun.",
-      "bedah_pola_markdown": "**Langkah Berpikir & Bedah Struktur:**\nKalimat kompleks di atas sebenarnya gabungan dari tiga gagasan dasar: (1) [S] *Pemerintah* + [P] *mempercepat* + [O] *pembangunan jaringan kereta cepat*, (2) [S] *Jaringan kereta cepat* + [P] *menghubungkan* + [O] *pusat ekonomi antarkota*, dan (3) [S] *Biaya logistik nasional* + [P] *menurun*. Saat memecah kalimat, lepas semua kata hubung (*yang*, *agar*) dan munculkan kembali subjek tersembunyi pada tiap bagian agar bisa berdiri mandiri.\n\n| Salah (Before) | Benar (After - EYD V & KBBI VI) |\n| :--- | :--- |\n| Menyisakan kata hubung: *Yang menghubungkan pusat ekonomi antarkota*. | Memunculkan subjek utuh: *Jaringan kereta cepat menghubungkan pusat ekonomi*. |\n| Mencampur pelaku dan tindakan: *Pemerintah mempercepat jaringan kereta menurun*. | Memisahkan sesuai pelaku masing-masing: *Biaya logistik nasional menurun*. |\n\n**Strategi Eksekusi:** Tandai setiap kata kerja utama, pisahkan menjadi kalimat mandiri, lalu ganti kata *yang* dengan kata benda yang dirujuknya sebagai Subjek baru.",
-      "kunci_pembeda": "Menguraikan setiap kata kerja predikat dalam kalimat majemuk menjadi kalimat tunggal mandiri dengan mengembalikan subjek rujukannya.",
-      "visual": null
+      "nama_variasi": "Menjaga Unsur Wajib Inti & Membaca Inti Kalimat Inversi",
+      "kategori_variasi": "Variasi",
+      "stimulus_mini": "Perhatikan dua kalimat berikut:\n(1) Penilaian lomba robotika tingkat nasional itu berfokus pada ketepatan sensor jarak.\n(2) Di ruang pameran utama terpajang maket jembatan gantung karya siswa SMA.",
+      "tebak_cepat": {
+        "pertanyaan": "Pasangan inti kalimat manakah yang tepat untuk kalimat (1) dan (2)?",
+        "opsi": [
+          "A. (1) Penilaian berfokus; (2) Ruang pameran terpajang maket.",
+          "B. (1) Penilaian berfokus pada ketepatan sensor; (2) Terpajang maket jembatan gantung.",
+          "C. (1) Lomba robotika berfokus pada sensor; (2) Di ruang pameran terpajang maket."
+        ],
+        "jawaban_benar_index": 1,
+        "penjelasan_kilat": "Kalimat (1) wajib mempertahankan Pelengkap *pada ketepatan sensor* agar tidak menggantung, sedangkan kalimat (2) berpola inversi `K-P-S` sehingga intinya adalah `P-S` (*Terpajang maket jembatan gantung*)."
+      },
+      "bedah_pola_markdown": "Ada dua jebakan pemangkasan yang sering luput saat mencari kalimat inti:\n\n1. **Unsur wajib tidak boleh dibuang:** Pada kalimat (1), predikat *berfokus* membutuhkan Pelengkap (*pada ketepatan sensor*) agar maknanya utuh. Berhenti di *Penilaian berfokus* membuat kalimat terasa menggantung.\n2. **Inti kalimat inversi (`P-S`):** Pada kalimat (2), *Di ruang pameran utama* adalah Keterangan tempat (**K**), *terpajang* adalah Predikat (**P**), dan *maket jembatan gantung* adalah Subjek (**S**). Saat Keterangan dibuang, intinya tetap **Terpajang maket jembatan gantung** (atau disusun ulang *Maket jembatan gantung terpajang*).\n\nIntinya: pangkas keterangan opsional, tetapi jaga keutuhan unsur wajib Predikat dan jangan keliru membuang Subjek di belakang Predikat inversi.",
+      "kunci_pembeda": "**Jebakan:** Memaksa inti berhenti di dua kata hingga membuang Pelengkap wajib, atau ikut membawa frasa tempat berawal *Di* pada kalimat inversi."
+    },
+    {
+      "nomor_variasi": 5,
+      "nama_variasi": "Mengevaluasi Perubahan Makna Inti saat Perluasan Dihapus atau Dipindah",
+      "kategori_variasi": "Variasi",
+      "stimulus_mini": "Perhatikan kalimat aturan berikut:\n\"Petani yang telah mendaftarkan lahannya di aplikasi resmi berhak menerima subsidi pupuk pada musim tanam mendatang.\"",
+      "tebak_cepat": {
+        "pertanyaan": "Apa yang terjadi pada makna inti kalimat jika bagian 'yang telah mendaftarkan lahannya di aplikasi resmi' dihilangkan?",
+        "opsi": [
+          "A. Maknanya melebar menjadi terlalu umum karena syarat penerima subsidi hilang.",
+          "B. Maknanya tetap persis sama karena bagian 'yang' selalu hanya info sampingan.",
+          "C. Kalimat kehilangan Predikat utama sehingga tidak lagi berpola S-P-O."
+        ],
+        "jawaban_benar_index": 0,
+        "penjelasan_kilat": "Secara struktur, kalimat tetap sah (*Petani berhak menerima subsidi pupuk*), tetapi secara makna cakupannya melebar drastis seolah **semua** petani mendapat subsidi tanpa syarat pendaftaran."
+      },
+      "bedah_pola_markdown": "Tidak semua perluasan bernasib sama saat dihilangkan atau dipindahkan. Bedakan dua jenis perluasan:\n\n1. **Perluasan Pembatas (tanpa koma):** Frasa *yang telah mendaftarkan lahannya di aplikasi resmi* membatasi kelompok *petani* mana yang dimaksud. Jika dihapus, struktur S-P-O tetap utuh, tetapi **makna inti berubah** (dari petani bersyarat → seluruh petani).\n2. **Perluasan Tambahan (diapit koma):** Jika berbunyi *Petani Desa Suka Maju, yang mayoritas menanam padi, menerima subsidi*, mencabut sisipan di antara dua koma tidak mengubah siapa penerima subsidinya.\n3. **Pergeseran letak perluasan:** Memindahkan penjelas *di aplikasi resmi* ke posisi lain yang salah dapat membuat pembaca mengira subsidinya berupa aplikasi, bukan pupuk.\n\nSaat soal UTBK bertanya soal dampak penghilangan perluasan, bedakan tegas antara **keutuhan struktur** dan **ketepatan cakupan makna**.",
+      "kunci_pembeda": "**Jebakan:** Mengira setiap frasa berawalan *yang* boleh dihapus tanpa mengubah makna, padahal perluasan pembatas (tanpa koma) mengunci cakupan kebenaran kalimat."
     }
   ],
+  "ringkasan_kontras_cepat_markdown": "1. **Perluasan `yang` vs. Predikat Utama:**\n   - **Salah ambil dari dalam `yang`:** \"Satelit cuaca **yang mengorbit sejak 2022** mengirimkan citra awan.\" → Inti BUKAN *Satelit cuaca mengorbit*.\n   - **Ambil Predikat utama:** Corek klausa *yang...* → Inti yang tepat adalah **Satelit cuaca mengirimkan citra awan** (`S-P-O`).\n\n2. **Anak Kalimat di Depan vs. Induk Kalimat:**\n   - **Salah ambil klausa awal:** \"**Walaupun harga kedelai naik**, perajin tempe mempertahankan ukuran produknya.\" → Inti BUKAN *Harga kedelai naik*.\n   - **Ambil induk kalimat:** Buang klausa *Walaupun...* beserta komanya → Inti yang tepat adalah **Perajin tempe mempertahankan ukuran produknya**.\n\n3. **Perluasan Tambahan (`, ...,`) vs. Perluasan Pembatas (tanpa koma):**\n   - **Aman dihapus secara makna:** \"Gedung teater itu**, yang diresmikan tahun lalu,** ditutup sementara.\" → Cakupan Subjek (*Gedung teater itu*) tetap sama.\n   - **Mengubah makna jika dihapus:** \"Penonton **yang membawa tiket fisik** boleh masuk.\" → Tanpa perluasan itu, maknanya melenceng menjadi semua penonton boleh masuk.",
   "zona_3_uji_pemahaman": [
     {
       "nomor_soal": 1,
       "menguji_variasi_ke": [
         1,
-        4
+        3
       ],
-      "tipe_soal_utbk": "Standard MC (5 Opsi)",
-      "pertanyaan_markdown": "Perhatikan kalimat berikut!\n\n> \"Kementerian Perhubungan yang menggandeng konsorsium perusahaan transportasi nasional meluncurkan sistem pembayaran terintegrasi guna memudahkan mobilitas komuter di kawasan metropolitan.\"\n\nInti kalimat dari pernyataan panjang di atas adalah ....",
+      "tipe_soal_utbk": "PG_5",
+      "pertanyaan_markdown": "Perhatikan kalimat berikut.\n\n> \"Yayasan pelestarian satwa liar, lembaga nirlaba yang selama satu dekade memantau jalur migrasi burung pantai di pesisir selatan Jawa, meluncurkan peta kawasan lindung terbaru bagi pemerintah daerah.\"\n\n**Manakah kalimat inti yang paling tepat dari kalimat tersebut?**",
       "opsi_jawaban": [
-        "A. Kementerian Perhubungan menggandeng konsorsium perusahaan.",
-        "B. Konsorsium perusahaan meluncurkan sistem pembayaran.",
-        "C. Kementerian Perhubungan meluncurkan sistem pembayaran.",
-        "D. Sistem pembayaran memudahkan mobilitas komuter.",
-        "E. Mobilitas komuter berada di kawasan metropolitan."
+        "A. Lembaga nirlaba memantau jalur migrasi burung pantai.",
+        "B. Yayasan pelestarian satwa liar memantau jalur migrasi burung pantai.",
+        "C. Lembaga nirlaba meluncurkan peta kawasan lindung terbaru.",
+        "D. Yayasan pelestarian satwa liar meluncurkan peta kawasan lindung.",
+        "E. Yayasan pelestarian satwa liar meluncurkan peta bagi pemerintah daerah."
       ],
-      "kunci_jawaban": "C",
-      "bedah_cepat_markdown": "Untuk mencari inti kalimat, coret dulu perluasan subjek yang diawali kata *yang* (*yang menggandeng konsorsium perusahaan transportasi nasional*) serta keterangan tujuan dan tempat di bagian belakang (*guna memudahkan mobilitas komuter di kawasan metropolitan*). Kerangka wajib yang tersisa adalah Subjek inti **Kementerian Perhubungan**, Predikat inti **meluncurkan**, dan Objek inti **sistem pembayaran** (**opsi C**). **Opsi A**, **B**, **D**, dan **E** salah karena mengambil informasi dari bagian perluasan dan anak kalimat.",
-      "visual": null
+      "kunci_jawaban": "D",
+      "bedah_cepat_markdown": "Kurung seluruh sisipan aposisi di antara dua koma (*, lembaga nirlaba yang selama satu dekade memantau jalur migrasi burung pantai di pesisir selatan Jawa,*) lalu buang keterangan tujuan di akhir (*bagi pemerintah daerah*). Kerangka wajib yang tersisa adalah Subjek **Yayasan pelestarian satwa liar**, Predikat **meluncurkan**, dan Objek **peta kawasan lindung** (**Opsi D**).\n\n- **Opsi A** salah karena mengambil Subjek (*lembaga nirlaba*) dan kata kerja (*memantau*) dari dalam sisipan aposisi.\n- **Opsi B** salah karena memasangkan Subjek utama dengan kata kerja *memantau* yang berada di dalam perluasan *yang*.\n- **Opsi C** salah karena mengganti Subjek utama (*Yayasan pelestarian satwa liar*) dengan frasa aposisinya (*Lembaga nirlaba*).\n- **Opsi E** salah karena masih menyertakan keterangan tujuan (*bagi pemerintah daerah*) ke dalam kalimat inti."
     },
     {
       "nomor_soal": 2,
       "menguji_variasi_ke": [
         2,
-        3
+        4
       ],
-      "tipe_soal_utbk": "Standard MC (5 Opsi)",
-      "pertanyaan_markdown": "Perhatikan dua kalimat berikut!\n\n> (1) Gunung Semeru merupakan gunung api tertinggi di Pulau Jawa.\n> (2) Gunung Semeru mengalami peningkatan aktivitas vulkanik sejak pekan lalu.\n\nPenggabungan kedua kalimat di atas yang PALING TEPAT dan baku sesuai kaidah EYD V adalah ....",
+      "tipe_soal_utbk": "PG_5",
+      "pertanyaan_markdown": "Perhatikan kalimat berikut.\n\n> \"Walaupun anggaran perbaikan fasilitas publik di tingkat kabupaten mengalami pemangkasan sejak kuartal kedua, di pasar tradisional bersejarah itu terbangun selasar teduh berbahan bambu lokal.\"\n\n**Manakah kalimat inti yang tepat dari kalimat kompleks tersebut?**",
       "opsi_jawaban": [
-        "A. Gunung Semeru, gunung api tertinggi di Pulau Jawa mengalami peningkatan aktivitas vulkanik sejak pekan lalu.",
-        "B. Gunung Semeru, gunung api tertinggi di Pulau Jawa, mengalami peningkatan aktivitas vulkanik sejak pekan lalu.",
-        "C. Karena Gunung Semeru merupakan gunung api tertinggi di Pulau Jawa, sehingga mengalami peningkatan aktivitas vulkanik.",
-        "D. Gunung Semeru merupakan gunung api tertinggi di Pulau Jawa, sedangkan mengalami peningkatan aktivitas vulkanik.",
-        "E. Gunung Semeru gunung api tertinggi di Pulau Jawa, yang mengalami peningkatan aktivitas vulkanik sejak pekan lalu."
+        "A. Anggaran perbaikan fasilitas publik mengalami pemangkasan.",
+        "B. Terbangun selasar teduh berbahan bambu lokal.",
+        "C. Di pasar tradisional bersejarah itu terbangun selasar teduh.",
+        "D. Pasar tradisional bersejarah itu membangun selasar teduh.",
+        "E. Walaupun anggaran dipangkas, terbangun selasar teduh."
       ],
       "kunci_jawaban": "B",
-      "bedah_cepat_markdown": "Kalimat (1) menjelaskan identitas setara dari subjek *Gunung Semeru*, sehingga bisa disisipkan sebagai keterangan tambahan (aposisi). Sesuai kaidah EYD V, aposisi yang berada di tengah kalimat wajib diapit dua tanda koma (**opsi B**). **Opsi A** salah karena lupa menutup aposisi dengan koma kedua, **opsi C** memakai kata hubung ganda *karena... sehingga* yang tidak logis, **opsi D** salah memakai kata hubung pertentangan *sedangkan*, dan **opsi E** menjadi kalimat buntung tanpa predikat utama.",
-      "visual": null
+      "bedah_cepat_markdown": "Klausa pembuka *Walaupun anggaran... kuartal kedua,* adalah anak kalimat keterangan pertentangan sehingga harus dibuang penuh. Pada induk kalimatnya, frasa *di pasar tradisional bersejarah itu* diawali kata depan *di* sehingga berstatus **Keterangan tempat (K)**. Sisanya adalah induk kalimat berpola inversi `P-S`: Predikat **terbangun** dan Subjek **selasar teduh berbahan bambu lokal** (**Opsi B**).\n\n- **Opsi A** salah karena mengambil isi anak kalimat pertentangan (*Walaupun...*), bukan induk kalimatnya.\n- **Opsi C** salah karena masih memasukkan Keterangan tempat (*Di pasar tradisional bersejarah itu*) ke dalam inti.\n- **Opsi D** salah karena mengubah Keterangan tempat menjadi Subjek dan mengubah bentuk pasif *terbangun* menjadi aktif *membangun*.\n- **Opsi E** salah karena masih menyisakan bagian anak kalimat beserta kata hubung *Walaupun*."
     },
     {
       "nomor_soal": 3,
       "menguji_variasi_ke": [
-        1,
-        4
+        3,
+        5
       ],
-      "tipe_soal_utbk": "Standard MC (5 Opsi)",
-      "pertanyaan_markdown": "Bacalah kalimat berikut dengan saksama!\n\n> \"Para peneliti bidang bioteknologi pertanian mengembangkan varietas padi unggul yang tahan terhadap salinitas tinggi untuk membantu petani pesisir meskipun curah hujan tahunan menurun drastis.\"\n\nManakah pernyataan yang BUKAN merupakan kalimat dasar pembentuk kalimat majemuk kompleks di atas?",
+      "tipe_soal_utbk": "PG_5",
+      "pertanyaan_markdown": "Perhatikan dua kalimat berikut.\n\n> (1) \"Mahasiswa asal luar pulau yang belum menerima bantuan biaya hidup dari kampus wajib melapor ke bagian kemahasiswaan sebelum Jumat.\"\n> (2) \"Perpustakaan pusat, yang baru saja memperbarui sistem katalog digitalnya bulan lalu, tetap buka hingga pukul sembilan malam.\"\n\n**Jika bagian perluasan berawalan 'yang' pada kedua kalimat dihilangkan, manakah evaluasi yang paling tepat?**",
       "opsi_jawaban": [
-        "A. Para peneliti mengembangkan varietas padi unggul.",
-        "B. Varietas padi unggul tahan terhadap salinitas tinggi.",
-        "C. Curah hujan tahunan menurun drastis.",
-        "D. Para peneliti tahan terhadap salinitas tinggi.",
-        "E. Pengembangan varietas tersebut membantu petani pesisir."
+        "A. Kedua kalimat menjadi tidak baku secara struktur karena sama-sama kehilangan Predikat utama.",
+        "B. Kedua kalimat tetap mempertahankan cakupan makna yang persis sama tanpa pergeseran pesan.",
+        "C. Kalimat (1) tidak berubah maknanya, sedangkan kalimat (2) berubah menjadi terlalu umum.",
+        "D. Kalimat (1) kehilangan Subjek utama, sedangkan kalimat (2) kehilangan Keterangan waktu.",
+        "E. Cakupan makna kalimat (1) melebar dan menyimpang dari syarat awal, sedangkan makna inti kalimat (2) tetap utuh."
       ],
-      "kunci_jawaban": "D",
-      "bedah_cepat_markdown": "Jika diurai menjadi kalimat-kalimat dasar pembentuknya, kalimat panjang tersebut tersusun dari empat gagasan: (1) *Para peneliti mengembangkan varietas padi unggul* (**opsi A**), (2) *Varietas padi unggul tahan terhadap salinitas tinggi* (**opsi B**, rujukan kata *yang*), (3) *Pengembangan varietas tersebut membantu petani pesisir* (**opsi E**, keterangan tujuan), dan (4) *Curah hujan tahunan menurun drastis* (**opsi C**). Pernyataan pada **opsi D** (*Para peneliti tahan terhadap salinitas tinggi*) keliru karena sifat tahan salinitas dimiliki oleh varietas padi, bukan oleh para peneliti.",
-      "visual": null
+      "kunci_jawaban": "E",
+      "bedah_cepat_markdown": "Pada kalimat (1), perluasan *yang belum menerima bantuan biaya hidup dari kampus* ditulis tanpa koma sebagai **perluasan pembatas**. Jika dihapus, kalimat menjadi *Mahasiswa asal luar pulau wajib melapor...*, sehingga maknanya melebar seolah seluruh mahasiswa luar pulau (termasuk yang sudah menerima bantuan) wajib melapor. Sebaliknya, pada kalimat (2), sisipan di antara dua koma (*, yang baru saja... bulan lalu,*) adalah **perluasan tambahan** sehingga penghapusannya tidak mengubah makna inti (*Perpustakaan pusat tetap buka hingga pukul sembilan malam*). Jadi, **Opsi E** tepat.\n\n- **Opsi A** salah karena Predikat utama kedua kalimat (*wajib melapor* dan *tetap buka*) berada di luar klausa *yang* sehingga strukturnya tetap sah.\n- **Opsi B** salah karena penghapusan perluasan pembatas pada kalimat (1) secara nyata mengubah syarat kewajiban melapor.\n- **Opsi C** salah karena membalik peran kedua kalimat: justru kalimat (1) yang maknanya melebar, bukan kalimat (2).\n- **Opsi D** salah karena Subjek kalimat (1) (*Mahasiswa asal luar pulau*) dan Keterangan waktu kalimat (2) (*hingga pukul sembilan malam*) tetap ada."
     }
   ]
 }
