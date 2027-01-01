@@ -1,0 +1,2872 @@
+<!doctype html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Penarikan Kesimpulan (Modus Ponens, Modus Tollens, Silogisme) — Preview UTBK</title>
+  <style>
+  :root {
+    --font-scale: 1;
+    --bg: #F8FAFC;
+    --text: #1E293B;
+    --text-strong: #0F172A;
+    --text-body: #334155;
+    --text-muted: #64748B;
+    --text-soft: #94A3B8;
+    --header-bg: rgba(248, 250, 252, 0.95);
+    --header-border: rgba(226, 232, 240, 0.85);
+    --surface: #FFFFFF;
+    --surface-subtle: rgba(248, 250, 252, 0.9);
+    --surface-alt: #F1F5F9;
+    --surface-ctrl: #F1F5F9;
+    --border: rgba(226, 232, 240, 0.95);
+    --border-strong: #CBD5E1;
+    --border-l-slate: #94A3B8;
+    --kode-bg: #1E293B;
+    --kode-fg: #FFFFFF;
+    --accent-blue: #3B82F6;
+    --blue-card-bg: #EFF6FF;
+    --blue-card-border: rgba(59, 130, 246, 0.4);
+    --blue-card-left: #2563EB;
+    --blue-title: #172554;
+    --table-head-bg: #F1F5F9;
+    --table-head-fg: #0F172A;
+    --table-row-hover: rgba(248, 250, 252, 0.85);
+    --table-border: rgba(191, 219, 254, 0.85);
+    --sym-bg: #EFF6FF;
+    --sym-fg: #1D4ED8;
+    --sym-border: rgba(191, 219, 254, 0.9);
+    --code-bg: #F1F5F9;
+    --code-fg: #1D4ED8;
+    --wrong-bg: rgba(255, 251, 235, 0.92);
+    --wrong-border: rgba(253, 230, 138, 0.9);
+    --wrong-fg: #451A03;
+    --wrong-label: #BE123C;
+    --amber-card-bg: #FFFBEB;
+    --amber-card-border: rgba(245, 158, 11, 0.45);
+    --amber-card-left: #F59E0B;
+    --amber-title: #451A03;
+    --amber-badge-bg: #FCD34D;
+    --amber-badge-fg: #451A03;
+    --divider-pill-bg: #F8FAFC;
+    --divider-pill-fg: #475569;
+    --divider-line: #E2E8F0;
+    --nav-box-bg: rgba(241, 245, 249, 0.9);
+    --nav-lbl-sky: #075985;
+    --nav-lbl-rose: #BE123C;
+    --pill-bg: #FFFFFF;
+    --pill-fg: #334155;
+    --pill-border: #E2E8F0;
+    --pill-rose-border: rgba(254, 205, 211, 0.9);
+    --pill-rose-fg: #9F1239;
+    --badge-sky-bg: #E0F2FE;
+    --badge-sky-fg: #0C4A6E;
+    --badge-sky-border: rgba(125, 211, 252, 0.8);
+    --badge-blue-bg: #DBEAFE;
+    --badge-blue-fg: #1E3A8A;
+    --badge-blue-border: #BFDBFE;
+    --badge-rose-bg: #FFE4E6;
+    --badge-rose-fg: #881337;
+    --badge-rose-border: rgba(253, 164, 175, 0.8);
+    --badge-amber-bg: #FFFBEB;
+    --badge-amber-fg: #78350F;
+    --badge-amber-border: #FDE68A;
+    --ok-bg: #ECFDF5;
+    --ok-bg-soft: rgba(236, 253, 245, 0.72);
+    --ok-border: #10B981;
+    --ok-border-soft: rgba(52, 211, 153, 0.8);
+    --ok-fg: #064E3B;
+    --ok-pill-bg: #D1FAE5;
+    --ok-pill-fg: #065F46;
+    --warn-bg: #FFFBEB;
+    --warn-border: #F59E0B;
+    --warn-fg: #451A03;
+    --warn-pill-bg: #FEF3C7;
+    --warn-pill-fg: #92400E;
+    --err-bg: #FFF1F2;
+    --err-border: #FB7185;
+    --err-fg: #881337;
+    --indigo-bg: rgba(238, 242, 255, 0.82);
+    --indigo-border: rgba(199, 210, 254, 0.9);
+    --indigo-left: #4F46E5;
+    --indigo-title: #1E1B4B;
+    --indigo-icon: #4F46E5;
+    --opt-badge-bg: #F1F5F9;
+    --opt-badge-fg: #334155;
+    --next-btn-bg: #1E293B;
+    --next-btn-fg: #FFFFFF;
+    --card-foot-bg: rgba(248, 250, 252, 0.92);
+    --hl-bg: #FEF08A;
+    --hl-fg: #1E293B;
+    --shadow-2xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-xs: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  html.dark {
+    --bg: #070913;
+    --text: #F8FAFC;
+    --text-strong: #FFFFFF;
+    --text-body: #CBD5E1;
+    --text-muted: #94A3B8;
+    --text-soft: #64748B;
+    --header-bg: rgba(12, 18, 36, 0.95);
+    --header-border: rgba(30, 41, 59, 0.85);
+    --surface: #0F172A;
+    --surface-subtle: #141E36;
+    --surface-alt: #1E293B;
+    --surface-ctrl: #1E293B;
+    --border: #1E293B;
+    --border-strong: #334155;
+    --border-l-slate: rgba(71, 85, 105, 0.75);
+    --kode-bg: #334155;
+    --kode-fg: #FFFFFF;
+    --blue-card-bg: rgba(23, 37, 84, 0.25);
+    --blue-card-border: rgba(30, 58, 138, 0.55);
+    --blue-card-left: rgba(30, 64, 175, 0.8);
+    --blue-title: #DBEAFE;
+    --table-head-bg: #1E293B;
+    --table-head-fg: #F1F5F9;
+    --table-row-hover: rgba(30, 41, 59, 0.42);
+    --table-border: rgba(51, 65, 85, 0.8);
+    --sym-bg: rgba(23, 37, 84, 0.75);
+    --sym-fg: #93C5FD;
+    --sym-border: rgba(30, 64, 175, 0.75);
+    --code-bg: #1E293B;
+    --code-fg: #93C5FD;
+    --wrong-bg: rgba(69, 26, 3, 0.36);
+    --wrong-border: rgba(120, 53, 15, 0.62);
+    --wrong-fg: #FEF3C7;
+    --wrong-label: #FDA4AF;
+    --amber-card-bg: rgba(69, 26, 3, 0.22);
+    --amber-card-border: rgba(120, 53, 15, 0.48);
+    --amber-card-left: rgba(180, 83, 9, 0.68);
+    --amber-title: #FEF3C7;
+    --amber-badge-bg: rgba(120, 53, 15, 0.82);
+    --amber-badge-fg: #FEF3C7;
+    --divider-pill-bg: #0D1426;
+    --divider-pill-fg: #CBD5E1;
+    --divider-line: #1E293B;
+    --nav-box-bg: #0B1222;
+    --nav-lbl-sky: #7DD3FC;
+    --nav-lbl-rose: #FDA4AF;
+    --pill-bg: rgba(30, 41, 59, 0.75);
+    --pill-fg: #CBD5E1;
+    --pill-border: #334155;
+    --pill-rose-border: rgba(136, 19, 55, 0.65);
+    --pill-rose-fg: #FECDD3;
+    --badge-sky-bg: rgba(12, 74, 110, 0.52);
+    --badge-sky-fg: #BAE6FD;
+    --badge-sky-border: rgba(7, 89, 133, 0.58);
+    --badge-blue-bg: #172554;
+    --badge-blue-fg: #BFDBFE;
+    --badge-blue-border: rgba(30, 58, 138, 0.65);
+    --badge-rose-bg: rgba(76, 5, 25, 0.6);
+    --badge-rose-fg: #FECDD3;
+    --badge-rose-border: #9F1239;
+    --badge-amber-bg: rgba(69, 26, 3, 0.55);
+    --badge-amber-fg: #FDE68A;
+    --badge-amber-border: #92400E;
+    --ok-bg: rgba(2, 44, 34, 0.72);
+    --ok-bg-soft: rgba(2, 44, 34, 0.38);
+    --ok-border: #10B981;
+    --ok-border-soft: rgba(16, 185, 129, 0.72);
+    --ok-fg: #D1FAE5;
+    --ok-pill-bg: rgba(2, 44, 34, 0.85);
+    --ok-pill-fg: #A7F3D0;
+    --warn-bg: rgba(69, 26, 3, 0.65);
+    --warn-border: #F59E0B;
+    --warn-fg: #FEF3C7;
+    --warn-pill-bg: rgba(69, 26, 3, 0.85);
+    --warn-pill-fg: #FDE68A;
+    --err-bg: rgba(76, 5, 25, 0.68);
+    --err-border: #F43F5E;
+    --err-fg: #FFE4E6;
+    --indigo-bg: rgba(30, 27, 75, 0.28);
+    --indigo-border: rgba(49, 46, 129, 0.55);
+    --indigo-left: #6366F1;
+    --indigo-title: #E0E7FF;
+    --indigo-icon: #818CF8;
+    --opt-badge-bg: #334155;
+    --opt-badge-fg: #CBD5E1;
+    --next-btn-bg: #334155;
+    --next-btn-fg: #FFFFFF;
+    --card-foot-bg: #0B1222;
+    --hl-bg: rgba(250, 204, 21, 0.28);
+    --hl-fg: #FEF08A;
+    --shadow-2xs: 0 1px 2px rgba(0, 0, 0, 0.22);
+    --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    padding: 0 0 56px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    overflow-x: hidden;
+  }
+  /* Sticky Header matching AcaPeak daae53d PreviewV3Page.tsx */
+  .v3-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    width: 100%;
+    background: var(--header-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--header-border);
+    box-shadow: var(--shadow-2xs);
+  }
+  .v3-header-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 10px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .v3-header-left, .v3-header-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .v3-header-right { flex-shrink: 0; }
+  .v3-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px;
+    border-radius: 8px;
+    color: var(--text-body);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .v3-back-btn:hover { background: var(--surface-alt); color: var(--text-strong); }
+  .v3-back-label { display: none; }
+  .v3-kode-pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 4px 7px;
+    border-radius: 6px;
+    background: var(--kode-bg);
+    color: var(--kode-fg);
+    text-transform: uppercase;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .v3-header-title {
+    display: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-body);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 210px;
+  }
+  .v3-progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .v3-progress-pct {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-body);
+    min-width: 28px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .v3-progress-track {
+    display: none;
+    width: 64px;
+    height: 8px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--border-strong);
+  }
+  .v3-progress-fill {
+    height: 100%;
+    background: var(--accent-blue);
+    border-radius: 999px;
+    transition: width 0.45s ease-out;
+  }
+  .v3-font-ctrl {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px;
+    border-radius: 11px;
+    background: var(--surface-ctrl);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-2xs);
+  }
+  .v3-font-ctrl button {
+    border: none;
+    background: transparent;
+    color: var(--text-body);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 5px;
+    border-radius: 8px;
+    cursor: pointer;
+    line-height: 1;
+    transition: background-color 0.15s ease, opacity 0.15s ease;
+  }
+  .v3-font-ctrl button:hover:not(:disabled) { background: rgba(148, 163, 184, 0.2); }
+  .v3-font-ctrl button:disabled { opacity: 0.3; cursor: not-allowed; }
+  .v3-font-ctrl #v3-font-reset {
+    color: #3B82F6;
+    font-weight: 700;
+    font-size: 10.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  html.dark .v3-font-ctrl #v3-font-reset { color: #60A5FA; }
+  .v3-theme-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    border-radius: 11px;
+    background: var(--surface-ctrl);
+    border: 1px solid var(--border-strong);
+    color: var(--text-body);
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+  .v3-theme-btn:hover { background: var(--surface-alt); }
+  .v3-icon-sun { display: none; }
+  .v3-icon-moon { display: block; }
+  html.dark .v3-icon-sun { display: block; }
+  html.dark .v3-icon-moon { display: none; }
+
+  /* Main article container */
+  .v3-main { padding: 24px 0 0; width: 100%; }
+  .v3-article {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 12px 56px;
+    font-size: calc(15.5px * var(--font-scale));
+    transition: font-size 0.15s ease;
+  }
+  .v3-zone { display: flex; flex-direction: column; gap: 20px; }
+  .v3-title-block { display: flex; flex-direction: column; gap: 10px; padding: 0 2px; }
+  .v3-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    font-size: calc(12px * var(--font-scale));
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+  .v3-breadcrumb strong { color: var(--text-body); font-weight: 600; }
+  .v3-h1 {
+    margin: 0;
+    font-size: calc(20px * var(--font-scale));
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--text-strong);
+  }
+  .v3-freq-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 2px; }
+  .v3-freq-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: calc(12px * var(--font-scale));
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text-body);
+    box-shadow: var(--shadow-2xs);
+  }
+  .v3-freq-pill strong { font-weight: 700; color: var(--text-strong); }
+
+  /* Generic markdown typography */
+  .v3-md p {
+    margin: 0 0 12px;
+    line-height: 1.78;
+    color: var(--text-body);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  html.dark .v3-md p { color: #E2E8F0; }
+  .v3-md p:last-child { margin-bottom: 0; }
+  .v3-md strong { font-weight: 700; color: var(--text-strong); }
+  .v3-md em { font-style: italic; }
+  .v3-md code {
+    background: var(--code-bg);
+    color: var(--code-fg);
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.89em;
+    overflow-wrap: anywhere;
+  }
+  .v3-md ul, .v3-md ol {
+    margin: 8px 0 10px;
+    padding-left: 20px;
+    color: var(--text-body);
+    line-height: 1.75;
+  }
+  html.dark .v3-md ul, html.dark .v3-md ol { color: #E2E8F0; }
+  .v3-md li { margin: 6px 0; overflow-wrap: anywhere; }
+  .v3-md li > ul { margin: 6px 0 4px; padding-left: 18px; }
+  .v3-md > ol > li { margin-bottom: 14px; }
+  .v3-md > ol > li:last-child { margin-bottom: 0; }
+  .v3-md blockquote {
+    margin: 8px 0 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--border-l-slate);
+    background: var(--surface-subtle);
+    color: var(--text-strong);
+    font-size: calc(15px * var(--font-scale));
+    line-height: 1.72;
+  }
+  .v3-inline code {
+    background: var(--code-bg);
+    color: var(--code-fg);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.89em;
+  }
+  .v3-inline strong { font-weight: 700; color: inherit; }
+
+  /* Cards */
+  .v3-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: var(--shadow-xs);
+    max-width: 100%;
+    overflow-x: clip;
+  }
+  .v3-card-stack { display: flex; flex-direction: column; gap: 14px; }
+  .v3-hook-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .v3-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: calc(11.5px * var(--font-scale));
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-body);
+  }
+  .v3-eyebrow-muted {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: calc(11.5px * var(--font-scale));
+    font-weight: 500;
+    color: var(--text-soft);
+  }
+  .v3-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--accent-blue);
+    flex-shrink: 0;
+  }
+  .v3-dot-pulse { animation: v3pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+  .v3-dot-sky { background: #0EA5E9; }
+  .v3-dot-rose { background: #F43F5E; }
+  @keyframes v3pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+  .v3-stim-box {
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--border-l-slate);
+    background: var(--surface-subtle);
+    padding: 14px;
+    font-size: calc(15px * var(--font-scale));
+  }
+  .v3-hook-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding-top: 2px;
+  }
+  .v3-opt-btn {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: calc(14px * var(--font-scale));
+    font-weight: 600;
+    line-height: 1.45;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+  .v3-opt-btn:hover { border-color: var(--border-l-slate); }
+  html.dark .v3-opt-btn:not(.is-correct):not(.is-correct-soft):not(.is-warn):not(.is-wrong) {
+    background: #1E293B;
+    color: #E2E8F0;
+    border-color: #334155;
+  }
+  .v3-opt-btn.is-correct {
+    border-color: var(--ok-border);
+    background: var(--ok-bg);
+    color: var(--ok-fg);
+    box-shadow: var(--shadow-2xs);
+  }
+  .v3-opt-btn.is-correct-soft {
+    border-color: var(--ok-border-soft);
+    background: var(--ok-bg-soft);
+    color: var(--ok-fg);
+  }
+  .v3-opt-btn.is-warn {
+    border-color: var(--warn-border);
+    background: var(--warn-bg);
+    color: var(--warn-fg);
+    box-shadow: var(--shadow-2xs);
+  }
+  .v3-opt-btn.is-wrong {
+    border-color: var(--err-border);
+    background: var(--err-bg);
+    color: var(--err-fg);
+    box-shadow: var(--shadow-2xs);
+  }
+  .v3-feedback-box {
+    display: none;
+    border-radius: 12px;
+    border-left: 4px solid var(--ok-border);
+    padding: 14px;
+    font-size: calc(14.5px * var(--font-scale));
+    line-height: 1.7;
+  }
+  .v3-feedback-box.open { display: block; }
+  .v3-feedback-box.is-ok {
+    background: var(--ok-bg);
+    border-left-color: var(--ok-border);
+    color: var(--ok-fg);
+  }
+  .v3-feedback-box.is-warn {
+    background: var(--warn-bg);
+    border-left-color: var(--warn-border);
+    color: var(--warn-fg);
+  }
+  .v3-feedback-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .v3-feedback-box .v3-md p { color: inherit; }
+
+  /* Dividers */
+  .v3-divider {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 26px 0;
+    user-select: none;
+  }
+  .v3-divider-line {
+    width: 100%;
+    border-top: 1px dashed var(--border-strong);
+  }
+  .v3-divider-line.solid { border-top: 1px solid var(--divider-line); }
+  .v3-divider-pill {
+    position: absolute;
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow-2xs);
+    white-space: nowrap;
+  }
+  .v3-divider-pill.zone {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: var(--divider-pill-bg);
+    color: var(--divider-pill-fg);
+    border-color: var(--divider-line);
+  }
+
+  /* Blue Gambaran Garis Besar card + daae53d table */
+  .v3-blue-card {
+    background: var(--blue-card-bg);
+    border: 1px solid var(--blue-card-border);
+    border-left: 4px solid var(--blue-card-left);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: var(--shadow-xs);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+  .v3-card-head { display: flex; align-items: center; gap: 8px; }
+  .v3-card-head h2 {
+    margin: 0;
+    font-size: calc(17px * var(--font-scale));
+    font-weight: 800;
+    color: var(--blue-title);
+    line-height: 1.3;
+  }
+  .v3-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 12px;
+    border: 1px solid var(--table-border);
+    background: var(--surface);
+    box-shadow: var(--shadow-2xs);
+  }
+  .v3-table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: calc(14px * var(--font-scale));
+    line-height: 1.6;
+  }
+  .v3-table thead {
+    background: var(--table-head-bg);
+    border-bottom: 1px solid var(--border-strong);
+    color: var(--table-head-fg);
+  }
+  .v3-table th {
+    padding: 10px 12px;
+    font-weight: 700;
+    font-size: calc(13.5px * var(--font-scale));
+    vertical-align: top;
+  }
+  .v3-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background-color 0.15s ease;
+  }
+  .v3-table tbody tr:last-child { border-bottom: none; }
+  .v3-table tbody tr:hover { background: var(--table-row-hover); }
+  .v3-table td {
+    padding: 12px;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+  .v3-cell-stack { display: flex; flex-direction: column; gap: 6px; }
+  .v3-pola-inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    line-height: 1.35;
+  }
+  .v3-pola-name {
+    font-weight: 800;
+    color: var(--text-strong);
+    font-size: calc(14px * var(--font-scale));
+  }
+  .v3-pola-sym {
+    display: inline-block;
+    background: var(--sym-bg);
+    color: var(--sym-fg);
+    border: 1px solid var(--sym-border);
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .v3-pola-ex {
+    font-size: calc(13.5px * var(--font-scale));
+    color: var(--text-body);
+    line-height: 1.55;
+  }
+  .v3-err-rule {
+    font-size: calc(13.5px * var(--font-scale));
+    font-weight: 600;
+    color: var(--text-strong);
+    line-height: 1.55;
+  }
+  .v3-wrong-box {
+    border-radius: 8px;
+    background: var(--wrong-bg);
+    border: 1px solid var(--wrong-border);
+    padding: 6px 10px;
+    font-size: calc(13px * var(--font-scale));
+    color: var(--wrong-fg);
+    line-height: 1.52;
+  }
+  .v3-wrong-label {
+    font-weight: 700;
+    color: var(--wrong-label);
+    margin-right: 4px;
+  }
+  .v3-table.cols-2 {
+    min-width: 0;
+    width: 100%;
+    table-layout: fixed;
+  }
+  .v3-table.cols-2 th,
+  .v3-table.cols-2 td {
+    padding: 11px 10px;
+    overflow-wrap: anywhere;
+  }
+  .v3-table.cols-2 tbody tr {
+    border-bottom: 1.5px solid var(--border-strong);
+  }
+  .v3-col1-3row {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .v3-col1-r1 {
+    font-weight: 800;
+    font-size: calc(14.5px * var(--font-scale));
+    color: var(--blue-title);
+    line-height: 1.35;
+    padding-bottom: 6px;
+  }
+  .v3-col1-r2 {
+    padding: 6px 0;
+    border-top: 1px dashed var(--border-strong);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .v3-col1-r3 {
+    padding-top: 6px;
+    border-top: 1px dashed var(--border-strong);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .v3-mini-lbl {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    line-height: 1.2;
+  }
+  .v3-pola-sym-wrap {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+    padding: 3px 7px;
+    font-size: calc(12.5px * var(--font-scale));
+  }
+  .v3-col2-func {
+    font-size: calc(14px * var(--font-scale));
+    line-height: 1.62;
+    color: var(--text-strong);
+  }
+  .v3-table.cols-4 {
+    min-width: 780px;
+  }
+  .v3-syarat-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .v3-syarat-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: calc(13.5px * var(--font-scale));
+    line-height: 1.52;
+    color: var(--text-body);
+  }
+  .v3-syarat-check {
+    color: var(--ok-border);
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .v3-jebakan-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .v3-jebakan-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-bottom: 9px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .v3-jebakan-item:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  .v3-jebakan-poin {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: calc(13.5px * var(--font-scale));
+    font-weight: 600;
+    color: var(--text-strong);
+    line-height: 1.5;
+  }
+  .v3-jebakan-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--wrong-label);
+    background: var(--wrong-bg);
+    border: 1px solid var(--wrong-border);
+    border-radius: 5px;
+    padding: 0 5px;
+    line-height: 1.55;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .v3-jebakan-ex {
+    border-radius: 8px;
+    background: var(--wrong-bg);
+    border: 1px solid var(--wrong-border);
+    border-left: 3px solid var(--wrong-label);
+    padding: 6px 9px;
+    font-size: calc(12.8px * var(--font-scale));
+    color: var(--wrong-fg);
+    line-height: 1.55;
+  }
+  .v3-hl {
+    background: var(--hl-bg);
+    color: var(--hl-fg);
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-weight: 700;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .v3-table-note {
+    border-radius: 12px;
+    border: 1px solid var(--table-border);
+    background: var(--surface);
+    padding: 10px 14px;
+    font-size: calc(13.5px * var(--font-scale));
+  }
+
+  /* Amber Radar Jebakan UTBK card */
+  .v3-amber-card {
+    background: var(--amber-card-bg);
+    border: 1px solid var(--amber-card-border);
+    border-left: 4px solid var(--amber-card-left);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: var(--shadow-xs);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .v3-amber-card h2 {
+    margin: 0;
+    font-size: calc(17px * var(--font-scale));
+    font-weight: 800;
+    color: var(--amber-title);
+  }
+  .v3-trap-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: calc(15px * var(--font-scale));
+  }
+  .v3-trap-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .v3-trap-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 5px;
+    background: var(--amber-badge-bg);
+    color: var(--amber-badge-fg);
+    margin-top: 3px;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-2xs);
+  }
+  .v3-trap-text {
+    flex: 1;
+    min-width: 0;
+    line-height: 1.75;
+    color: var(--text-strong);
+  }
+
+  /* Zona 2 Variasi */
+  .v3-z2-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 2px;
+  }
+  .v3-z2-head h2 {
+    margin: 0;
+    font-size: calc(17px * var(--font-scale));
+    font-weight: 800;
+    color: var(--text-strong);
+  }
+  .v3-count-pill {
+    align-self: flex-start;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border-strong);
+    color: var(--text-body);
+  }
+  .v3-var-nav {
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--nav-box-bg);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .v3-var-nav-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .v3-var-nav-row + .v3-var-nav-row {
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  .v3-var-row-lbl {
+    width: 54px;
+    flex-shrink: 0;
+    line-height: 1.15;
+    user-select: none;
+    font-size: 10.5px;
+    color: var(--nav-lbl-sky);
+  }
+  .v3-var-row-lbl.is-rose { color: var(--nav-lbl-rose); }
+  .v3-var-row-lbl strong { display: block; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; }
+  .v3-var-row-lbl span { font-weight: 600; opacity: 0.85; }
+  .v3-var-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+    flex: 1;
+    min-width: 0;
+  }
+  .v3-var-grid.single {
+    grid-template-columns: repeat(auto-fit, minmax(36px, 1fr));
+    gap: 4px;
+  }
+  .v3-tab-btn {
+    height: 34px;
+    padding: 0 2px;
+    border-radius: 9px;
+    border: 1px solid var(--pill-border);
+    background: var(--pill-bg);
+    color: var(--pill-fg);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    white-space: nowrap;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+  .v3-tab-btn:hover { border-color: #38BDF8; }
+  .v3-tab-btn.active {
+    background: #0284C7;
+    border-color: #0284C7;
+    color: #FFFFFF;
+    font-weight: 800;
+    box-shadow: var(--shadow-xs);
+  }
+  .v3-tab-btn.is-tricky {
+    border-color: var(--pill-rose-border);
+    color: var(--pill-rose-fg);
+  }
+  .v3-tab-btn.is-tricky:hover { border-color: #FB7185; }
+  .v3-tab-btn.is-tricky.active {
+    background: #E11D48;
+    border-color: #E11D48;
+    color: #FFFFFF;
+  }
+  .v3-tab-dot {
+    display: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #10B981;
+    flex-shrink: 0;
+  }
+  .v3-tab-btn.is-read .v3-tab-dot { display: inline-block; }
+  .v3-tab-btn.active .v3-tab-dot { background: #FFFFFF; }
+
+  .v3-var-card {
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    border-top: 2px solid rgba(14, 165, 233, 0.85);
+    background: var(--surface);
+    box-shadow: var(--shadow-xs);
+    overflow: hidden;
+  }
+  .v3-var-card.is-tricky { border-top-color: #F43F5E; }
+  .v3-var-panel {
+    display: none;
+    padding: 14px;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .v3-var-panel.active { display: flex; }
+  .v3-var-panel-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .v3-badge-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .v3-tag {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--badge-sky-border);
+    background: var(--badge-sky-bg);
+    color: var(--badge-sky-fg);
+  }
+  .v3-tag.blue {
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--badge-blue-bg);
+    color: var(--badge-blue-fg);
+    border-color: var(--badge-blue-border);
+  }
+  .v3-tag.rose {
+    background: var(--badge-rose-bg);
+    color: var(--badge-rose-fg);
+    border-color: var(--badge-rose-border);
+  }
+  .v3-tag.amber {
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--badge-amber-bg);
+    color: var(--badge-amber-fg);
+    border-color: var(--badge-amber-border);
+  }
+  .v3-tag.slate {
+    background: var(--surface-alt);
+    color: var(--text-strong);
+    border-color: var(--border-strong);
+  }
+  .v3-var-title {
+    margin: 0;
+    font-size: calc(17px * var(--font-scale));
+    font-weight: 800;
+    color: var(--text-strong);
+    line-height: 1.35;
+  }
+  .v3-quote {
+    margin: 0;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--border-l-slate);
+    background: var(--surface-subtle);
+    font-size: calc(15px * var(--font-scale));
+  }
+  .v3-tc-wrap { display: flex; flex-direction: column; gap: 10px; }
+  .v3-tc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .v3-status-pill {
+    display: none;
+    align-items: center;
+    gap: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .v3-status-pill.show { display: inline-flex; }
+  .v3-status-pill.ok {
+    background: var(--ok-pill-bg);
+    color: var(--ok-pill-fg);
+    border: 1px solid rgba(16, 185, 129, 0.5);
+  }
+  .v3-status-pill.bad {
+    background: var(--warn-pill-bg);
+    color: var(--warn-pill-fg);
+    border: 1px solid rgba(245, 158, 11, 0.5);
+  }
+  .v3-tc-list { display: flex; flex-direction: column; gap: 8px; }
+  .v3-reveal-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: none;
+    padding: 4px 0;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+    align-self: center;
+  }
+  .v3-reveal-link:hover { color: var(--text-strong); }
+  .v3-reveal-link.hidden { display: none; }
+  .v3-var-explain {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .v3-var-explain.open { display: flex; }
+  .v3-bedah-block {
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .v3-bedah-h4 {
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .v3-kunci-card {
+    border-radius: 12px;
+    background: var(--ok-bg-soft);
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    border-left: 4px solid var(--ok-border);
+    padding: 14px;
+    color: var(--ok-fg);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .v3-kunci-card .v3-md p { color: inherit; }
+  .v3-kunci-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    color: var(--ok-fg);
+  }
+  .v3-var-footer {
+    border-top: 1px solid var(--border);
+    background: var(--card-foot-bg);
+    padding: 12px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .v3-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 7px 10px;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text-body);
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+  }
+  html.dark .v3-nav-btn:not(.primary) { background: #1E293B; color: #E2E8F0; border-color: #334155; }
+  .v3-nav-btn.primary {
+    background: var(--next-btn-bg);
+    color: var(--next-btn-fg);
+    border-color: transparent;
+  }
+  .v3-nav-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+  .v3-var-counter {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Indigo Ringkasan Kontras Cepat card */
+  .v3-indigo-card {
+    border-radius: 16px;
+    border: 1px solid var(--indigo-border);
+    border-left: 4px solid var(--indigo-left);
+    background: var(--indigo-bg);
+    padding: 14px;
+    box-shadow: var(--shadow-xs);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-x: clip;
+  }
+  .v3-indigo-head { display: flex; align-items: center; gap: 8px; }
+  .v3-indigo-head h3 {
+    margin: 0;
+    font-size: calc(16px * var(--font-scale));
+    font-weight: 800;
+    color: var(--indigo-title);
+  }
+  .v3-indigo-icon { color: var(--indigo-icon); flex-shrink: 0; }
+
+  /* Zona 3 Uji Pemahaman */
+  .v3-z3-head { padding: 0 2px; }
+  .v3-z3-head h2 {
+    margin: 2px 0 0;
+    font-size: calc(17px * var(--font-scale));
+    font-weight: 800;
+    color: var(--text-strong);
+  }
+  .v3-soal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .v3-soal-opts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .v3-quiz-opt {
+    width: 100%;
+    text-align: left;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: calc(14.5px * var(--font-scale));
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.55;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .v3-quiz-opt:hover { border-color: var(--border-l-slate); }
+  html.dark .v3-quiz-opt:not(.is-correct):not(.is-correct-soft):not(.is-wrong) {
+    background: rgba(30, 41, 59, 0.8);
+    color: #E2E8F0;
+    border-color: #334155;
+  }
+  .v3-quiz-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--opt-badge-bg);
+    color: var(--opt-badge-fg);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .v3-quiz-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .v3-quiz-opt.is-correct {
+    border: 2px solid var(--ok-border);
+    background: var(--ok-bg);
+    color: var(--ok-fg);
+  }
+  .v3-quiz-opt.is-correct .v3-quiz-badge { background: #10B981; color: #FFFFFF; }
+  .v3-quiz-opt.is-correct-soft {
+    border: 2px solid var(--ok-border-soft);
+    background: var(--ok-bg-soft);
+    color: var(--ok-fg);
+  }
+  .v3-quiz-opt.is-correct-soft .v3-quiz-badge { background: #10B981; color: #FFFFFF; }
+  .v3-quiz-opt.is-wrong {
+    border: 2px solid var(--err-border);
+    background: var(--err-bg);
+    color: var(--err-fg);
+  }
+  .v3-quiz-opt.is-wrong .v3-quiz-badge { background: #F43F5E; color: #FFFFFF; }
+
+  .v3-acc-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-subtle);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+  html.dark .v3-acc-btn { background: rgba(30, 41, 59, 0.65); color: #E2E8F0; border-color: #334155; }
+  .v3-acc-btn:hover { background: var(--surface-alt); }
+  .v3-acc-left { display: flex; align-items: center; gap: 8px; }
+  .v3-acc-chev { transition: transform 0.2s ease; flex-shrink: 0; color: var(--text-muted); }
+  .v3-acc-btn[aria-expanded="true"] .v3-acc-chev { transform: rotate(180deg); }
+  .v3-acc-body {
+    display: none;
+    margin-top: 8px;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    font-size: calc(15px * var(--font-scale));
+  }
+  html.dark .v3-acc-body { background: rgba(30, 41, 59, 0.42); border-color: #334155; }
+  .v3-acc-body.open { display: block; }
+  .v3-kunci-line { font-weight: 700; color: var(--text-strong); margin-bottom: 8px; }
+  .v3-kunci-line span { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #10B981; }
+
+  .v3-svg-wrap {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    overflow-x: auto;
+    text-align: center;
+  }
+  .v3-svg-wrap svg { max-width: 100%; height: auto; display: inline-block; }
+
+  .v3-page-footer {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .v3-back-footer {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-body);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .v3-back-footer:hover { background: var(--surface-alt); }
+  .v3-meta-foot { font-size: 11px; color: var(--text-muted); }
+
+  @media (min-width: 640px) {
+    .v3-header-inner { padding: 10px 32px; gap: 16px; }
+    .v3-header-left, .v3-header-right { gap: 10px; }
+    .v3-back-btn { padding: 5px 8px; }
+    .v3-back-label { display: inline; }
+    .v3-kode-pill { font-size: 12px; padding: 4px 10px; }
+    .v3-progress-track { display: block; }
+    .v3-font-ctrl button { padding: 5px 7px; }
+    .v3-article { padding: 0 32px 64px; }
+    .v3-zone { gap: 24px; }
+    .v3-h1 { font-size: calc(24px * var(--font-scale)); }
+    .v3-card, .v3-blue-card, .v3-amber-card, .v3-indigo-card, .v3-var-panel { padding: 24px; }
+    .v3-var-footer { padding: 16px 24px; }
+    .v3-hook-grid { grid-template-columns: 1fr 1fr; }
+    .v3-z2-head { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+    .v3-var-row-lbl { width: 66px; }
+    .v3-tab-btn { height: 36px; }
+    .v3-reveal-link { align-self: flex-start; }
+  }
+  @media (min-width: 768px) {
+    .v3-header-title { display: inline; }
+  }
+
+  /* Optional v3 blocks for cross-subtest modules (TABEL_LACI, wacana, diff cards) */
+  .v3-article .mod-section { margin: 0; }
+  .v3-article .mod-kicker {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--nav-lbl-sky);
+    margin-bottom: 8px;
+  }
+  .v3-article .drawer-card,
+  .v3-article .passage-drawer {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-2xs);
+  }
+  .v3-article .drawer-card > summary,
+  .v3-article .passage-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 16px;
+    font-size: calc(14px * var(--font-scale));
+    font-weight: 700;
+    color: var(--text-strong);
+    background: var(--surface-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .v3-article .drawer-card > summary::-webkit-details-marker,
+  .v3-article .passage-drawer > summary::-webkit-details-marker,
+  .v3-article .drawer-group > summary::-webkit-details-marker { display: none; }
+  .v3-article .drawer-card > summary::after,
+  .v3-article .passage-drawer > summary::after,
+  .v3-article .drawer-group > summary::after {
+    content: "▾";
+    color: var(--text-muted);
+    font-size: 12px;
+    flex-shrink: 0;
+    transition: transform 0.18s ease;
+  }
+  .v3-article .drawer-card[open] > summary::after,
+  .v3-article .passage-drawer[open] > summary::after,
+  .v3-article .drawer-group[open] > summary::after { transform: rotate(180deg); }
+  .v3-article .drawer-body {
+    padding: 14px 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .v3-article .drawer-meta,
+  .v3-article .drawer-legend {
+    font-size: calc(12px * var(--font-scale));
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .v3-article .drawer-group {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--surface-subtle);
+  }
+  .v3-article .drawer-group > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 11px 14px;
+    font-size: calc(13.5px * var(--font-scale));
+    font-weight: 600;
+    color: var(--text-strong);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .v3-article .drawer-group-body {
+    padding: 12px 14px;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .v3-article .drawer-group-desc {
+    font-size: calc(12.5px * var(--font-scale));
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+  .v3-article .drawer-item {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .v3-article .drawer-item-title {
+    font-size: calc(13.5px * var(--font-scale));
+    font-weight: 700;
+    color: var(--blue-title);
+  }
+  .v3-article .drawer-field {
+    font-size: calc(13px * var(--font-scale));
+    color: var(--text-body);
+    line-height: 1.58;
+  }
+  .v3-article .drawer-field-ex {
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--sym-bg);
+    border: 1px solid var(--sym-border);
+    color: var(--text-strong);
+  }
+  .v3-article .drawer-field-trap {
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--wrong-bg);
+    border: 1px solid var(--wrong-border);
+    color: var(--wrong-fg);
+  }
+  .v3-article .drawer-field-label {
+    font-weight: 700;
+    margin-right: 4px;
+    font-size: calc(11.5px * var(--font-scale));
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .v3-article .passage-box {
+    padding: 14px 16px;
+    border-top: 1px solid var(--border);
+    max-height: 320px;
+    overflow-y: auto;
+    font-size: calc(14px * var(--font-scale));
+    line-height: 1.72;
+    color: var(--text-body);
+  }
+  .v3-article .passage-hint {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  .v3-article .diff-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .v3-article .diff-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    background: var(--surface-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: calc(13.5px * var(--font-scale));
+    line-height: 1.58;
+  }
+  .v3-article .diff-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+  }
+  .v3-article .diff-bad {
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--err-bg);
+    border: 1px solid var(--err-border);
+    color: var(--err-fg);
+  }
+  .v3-article .diff-good {
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--ok-bg-soft);
+    border: 1px solid var(--ok-border-soft);
+    color: var(--ok-fg);
+  }
+  .v3-article .diff-note {
+    font-size: calc(12.5px * var(--font-scale));
+    color: var(--text-body);
+  }
+
+  /* List Lengkap Materi: kotak dropdown terpisah dengan kontras tegas + isi tabel */
+  .v3-ref-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .v3-ref-box {
+    --ref-accent: #0284C7;
+    --ref-badge-bg: rgba(14, 165, 233, 0.14);
+    --ref-badge-fg: #0369A1;
+    background: var(--surface);
+    border: 1.5px solid var(--border-strong);
+    border-left: 5px solid var(--ref-accent);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  html.dark .v3-ref-box {
+    --ref-badge-bg: rgba(56, 189, 248, 0.16);
+    --ref-badge-fg: #7DD3FC;
+    background: #111C31;
+    border-color: #334155;
+    border-left-color: var(--ref-accent);
+    box-shadow: 0 4px 12px rgba(2, 6, 23, 0.45);
+  }
+  .v3-ref-box[open] {
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+  }
+  html.dark .v3-ref-box[open] {
+    box-shadow: 0 6px 20px rgba(2, 6, 23, 0.6);
+  }
+  .v3-ref-c1 { --ref-accent: #0EA5E9; --ref-badge-bg: rgba(14, 165, 233, 0.15); --ref-badge-fg: #0369A1; }
+  .v3-ref-c2 { --ref-accent: #10B981; --ref-badge-bg: rgba(16, 185, 129, 0.15); --ref-badge-fg: #047857; }
+  .v3-ref-c3 { --ref-accent: #F59E0B; --ref-badge-bg: rgba(245, 158, 11, 0.16); --ref-badge-fg: #B45309; }
+  .v3-ref-c4 { --ref-accent: #8B5CF6; --ref-badge-bg: rgba(139, 92, 246, 0.15); --ref-badge-fg: #6D28D9; }
+  .v3-ref-c5 { --ref-accent: #F43F5E; --ref-badge-bg: rgba(244, 63, 94, 0.15); --ref-badge-fg: #BE123C; }
+  .v3-ref-c6 { --ref-accent: #14B8A6; --ref-badge-bg: rgba(20, 184, 166, 0.15); --ref-badge-fg: #0F766E; }
+  html.dark .v3-ref-c1 { --ref-badge-fg: #7DD3FC; }
+  html.dark .v3-ref-c2 { --ref-badge-fg: #6EE7B7; }
+  html.dark .v3-ref-c3 { --ref-badge-fg: #FCD34D; }
+  html.dark .v3-ref-c4 { --ref-badge-fg: #C4B5FD; }
+  html.dark .v3-ref-c5 { --ref-badge-fg: #FDA4AF; }
+  html.dark .v3-ref-c6 { --ref-badge-fg: #5EEAD4; }
+  .v3-ref-box > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 16px;
+    background: var(--surface-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    transition: background-color 0.15s ease;
+  }
+  html.dark .v3-ref-box > summary {
+    background: #17243D;
+  }
+  .v3-ref-box > summary:hover {
+    background: var(--surface-alt);
+  }
+  html.dark .v3-ref-box > summary:hover {
+    background: #1E2E4C;
+  }
+  .v3-ref-box > summary::-webkit-details-marker { display: none; }
+  .v3-ref-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .v3-ref-badge {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 26px;
+    padding: 0 7px;
+    border-radius: 8px;
+    background: var(--ref-badge-bg);
+    color: var(--ref-badge-fg);
+    font-size: 12px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .v3-ref-title {
+    font-size: calc(14.5px * var(--font-scale));
+    font-weight: 700;
+    color: var(--text-strong);
+    line-height: 1.35;
+  }
+  .v3-ref-right {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .v3-ref-count {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--ref-badge-bg);
+    color: var(--ref-badge-fg);
+    white-space: nowrap;
+  }
+  .v3-ref-chev {
+    color: var(--text-muted);
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+  .v3-ref-box[open] > summary .v3-ref-chev {
+    transform: rotate(180deg);
+  }
+  .v3-ref-body {
+    padding: 12px;
+    border-top: 1.5px solid var(--border-strong);
+    background: var(--surface-subtle);
+  }
+  html.dark .v3-ref-body {
+    background: #0B1222;
+    border-top-color: #334155;
+  }
+  .v3-ref-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .v3-ref-item {
+    border-radius: 12px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--surface);
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+  }
+  html.dark .v3-ref-item {
+    background: #131F36;
+    border-color: #334155;
+  }
+  .v3-ref-row {
+    padding: 10px 12px;
+  }
+  .v3-ref-row + .v3-ref-row {
+    border-top: 1px solid var(--border-strong);
+  }
+  html.dark .v3-ref-row + .v3-ref-row {
+    border-top-color: #293852;
+  }
+  .v3-ref-row-head {
+    background: var(--surface-subtle);
+  }
+  html.dark .v3-ref-row-head {
+    background: #192844;
+  }
+  .v3-ref-row-lbl {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+  }
+  .v3-ref-poin {
+    font-size: calc(15px * var(--font-scale));
+    font-weight: 800;
+    color: var(--blue-title);
+    line-height: 1.38;
+  }
+  .v3-ref-desc {
+    margin-top: 3px;
+    font-size: calc(13px * var(--font-scale));
+    font-weight: 600;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .v3-ref-ex-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: calc(14px * var(--font-scale));
+    line-height: 1.58;
+    color: var(--text-strong);
+  }
+  .v3-ref-ex-sent {
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: var(--sym-bg);
+    border: 1px solid var(--sym-border);
+    border-left: 3px solid var(--ref-accent, #0EA5E9);
+    color: var(--text-strong);
+    font-size: calc(13.8px * var(--font-scale));
+    line-height: 1.55;
+  }
+  .v3-ref-points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: calc(13.8px * var(--font-scale));
+    line-height: 1.56;
+    color: var(--text-body);
+  }
+  .v3-ref-points li {
+    position: relative;
+    padding-left: 14px;
+  }
+  .v3-ref-points li::before {
+    content: "•";
+    position: absolute;
+    left: 2px;
+    top: 0;
+    color: var(--ref-accent, #0EA5E9);
+    font-weight: 900;
+  }
+  .v3-ref-points li.is-fatal {
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: var(--wrong-bg);
+    border: 1px solid var(--wrong-border);
+    border-left: 3px solid var(--wrong-label);
+    color: var(--wrong-fg);
+    font-weight: 600;
+  }
+  .v3-ref-points li.is-fatal::before {
+    content: none;
+  }
+  .v3-ref-table th {
+    font-size: calc(12px * var(--font-scale));
+  }
+  .v3-ref-table td {
+    vertical-align: top;
+    font-size: calc(13.5px * var(--font-scale));
+    line-height: 1.55;
+  }
+</style>
+  <style id="v3-ref-sync">
+    .v3-ref-box {
+      border: 1.5px solid var(--ref-accent, #0EA5E9);
+      border-left: 4px solid var(--ref-accent, #0EA5E9);
+      background: #F8FAFC;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    html.dark .v3-ref-box {
+      border-color: rgba(56, 189, 248, 0.55);
+      border-left: 4px solid var(--ref-accent, #38BDF8);
+      background: #132038;
+      box-shadow: 0 4px 16px rgba(2, 6, 23, 0.5), inset 0 1px 0 rgba(148, 163, 184, 0.14);
+    }
+    .v3-ref-box > summary {
+      background: linear-gradient(90deg, rgba(14, 165, 233, 0.12) 0%, rgba(248, 250, 252, 0.96) 100%);
+      padding: 13px 14px;
+    }
+    html.dark .v3-ref-box > summary {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.22) 0%, rgba(23, 37, 64, 0.95) 100%);
+    }
+    .v3-ref-box > summary:hover {
+      filter: brightness(1.06);
+    }
+    .v3-ref-title {
+      color: #0F172A;
+      font-weight: 800;
+    }
+    html.dark .v3-ref-title {
+      color: #F8FAFC;
+      font-weight: 800;
+    }
+    .v3-ref-count {
+      background: rgba(14, 165, 233, 0.14);
+      color: #0369A1;
+      border: 1px solid rgba(14, 165, 233, 0.35);
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    html.dark .v3-ref-count {
+      background: rgba(56, 189, 248, 0.2);
+      color: #BAE6FD;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+    }
+    .v3-ref-chev {
+      color: var(--ref-accent, #38BDF8);
+      opacity: 1;
+    }
+    details.v3-ref-box[open] {
+      border: 1.5px solid var(--border-strong);
+      border-left: 1.5px solid var(--border-strong);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
+    }
+    html.dark details.v3-ref-box[open] {
+      border: 1.5px solid #334155;
+      border-left: 1.5px solid #334155;
+      box-shadow: 0 8px 24px rgba(2, 6, 23, 0.65);
+    }
+    .v3-ref-body {
+      overflow: hidden;
+      transition: height 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, padding 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .v3-ref-affix {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: calc(12.5px * var(--font-scale));
+      font-weight: 800;
+      color: var(--ref-badge-fg);
+      background: var(--ref-badge-bg);
+      border: 1px solid var(--ref-accent);
+      border-radius: 6px;
+      padding: 2px 7px;
+      margin-bottom: 5px;
+      line-height: 1.3;
+    }
+    .v3-ref-desc {
+      margin-top: 6px;
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 700;
+      color: #0F172A;
+      background: rgba(250, 204, 21, 0.24);
+      border-left: 3px solid #D97706;
+      border-radius: 6px;
+      padding: 5px 8px;
+      line-height: 1.45;
+    }
+    html.dark .v3-ref-desc {
+      color: #FEF3C7;
+      background: rgba(245, 158, 11, 0.16);
+      border-left-color: #FBBF24;
+    }
+    .v3-ref-close-wrap {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+    }
+    .v3-ref-close-btn {
+      appearance: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-strong);
+      font-size: calc(13.5px * var(--font-scale));
+      font-weight: 700;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    html.dark .v3-ref-close-btn {
+      background: #17243D;
+      border-color: #334155;
+      color: #E2E8F0;
+    }
+    .v3-ref-close-btn:hover { background: var(--surface-alt); }
+    html.dark .v3-ref-close-btn:hover { background: #1E2E4C; }
+    .v3-ref-close-btn:active { transform: scale(0.985); }
+    .v3-baku-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .v3-table.v3-baku-table {
+      min-width: 100%;
+      width: max-content;
+      table-layout: auto;
+      border-collapse: collapse;
+    }
+    .v3-table.v3-baku-table th,
+    .v3-table.v3-baku-table td {
+      padding: 5px 9px;
+      font-size: calc(13px * var(--font-scale));
+      line-height: 1.32;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    .v3-table.v3-baku-table th {
+      padding: 6px 9px;
+      font-size: calc(12px * var(--font-scale));
+      letter-spacing: 0.01em;
+    }
+    .v3-table.v3-baku-table th.v3-baku-th-ok {
+      color: #047857;
+      border-right: 1px solid rgba(148, 163, 184, 0.28);
+    }
+    html.dark .v3-table.v3-baku-table th.v3-baku-th-ok {
+      color: #6EE7B7;
+      border-right-color: rgba(148, 163, 184, 0.2);
+    }
+    .v3-table.v3-baku-table th.v3-baku-th-err {
+      color: #B91C1C;
+    }
+    html.dark .v3-table.v3-baku-table th.v3-baku-th-err {
+      color: #FCA5A5;
+    }
+    .v3-baku-ok {
+      font-weight: 700;
+      color: #047857;
+      border-right: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    html.dark .v3-baku-ok {
+      color: #6EE7B7;
+      border-right-color: rgba(148, 163, 184, 0.16);
+    }
+    .v3-baku-err {
+      color: #B91C1C;
+    }
+    html.dark .v3-baku-err { color: #FCA5A5; }
+    .v3-table.v3-baku-table .v3-pair-end {
+      border-right: 3px solid #64748B;
+      padding-right: 12px;
+    }
+    html.dark .v3-table.v3-baku-table .v3-pair-end {
+      border-right: 3px solid #475569;
+      box-shadow: inset -1px 0 0 rgba(56, 189, 248, 0.35);
+    }
+    .v3-table.v3-baku-table .v3-pair-start {
+      padding-left: 12px;
+    }
+    .v3-table.v3-pair-list-table {
+      min-width: 0;
+      width: 100%;
+      max-width: 100%;
+      table-layout: fixed;
+    }
+    .v3-table.v3-pair-list-table th,
+    .v3-table.v3-pair-list-table td {
+      padding: 8px 9px;
+      font-size: calc(13px * var(--font-scale));
+      line-height: 1.45;
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-break: break-word;
+      vertical-align: top;
+    }
+    .v3-table.v3-pair-list-table tbody tr:nth-child(even) {
+      background: rgba(148, 163, 184, 0.06);
+    }
+    html.dark .v3-table.v3-pair-list-table tbody tr:nth-child(even) {
+      background: rgba(56, 189, 248, 0.05);
+    }
+    .v3-table.v3-pair-list-table td.v3-pair-key {
+      font-weight: 700;
+      color: var(--text-strong);
+      border-right: 1px solid rgba(148, 163, 184, 0.24);
+    }
+    .v3-table.v3-pair-list-table td.v3-pair-val {
+      color: var(--text-main);
+    }
+    .v3-isian-hint {
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-style: italic;
+    }
+    .v3-isian-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .v3-isian-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text-strong);
+      font-size: calc(14.5px * var(--font-scale));
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .v3-isian-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+    .v3-isian-input.is-correct {
+      border-color: #10B981;
+      background: rgba(16, 185, 129, 0.1);
+    }
+    .v3-isian-input.is-wrong {
+      border-color: #EF4444;
+      background: rgba(239, 68, 68, 0.1);
+    }
+    .v3-isian-btn {
+      flex-shrink: 0;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #0B1120;
+      font-size: calc(13.5px * var(--font-scale));
+      font-weight: 800;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+    .v3-isian-btn:hover { opacity: 0.92; }
+    .v3-isian-btn:active { transform: scale(0.98); }
+    .v3-isian-fb {
+      display: none;
+      margin-top: 8px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      font-size: calc(13.5px * var(--font-scale));
+      font-weight: 700;
+    }
+    .v3-isian-fb.show { display: block; }
+    .v3-isian-fb.is-ok {
+      background: rgba(16, 185, 129, 0.14);
+      color: #047857;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    html.dark .v3-isian-fb.is-ok { color: #6EE7B7; }
+    .v3-isian-fb.is-bad {
+      background: rgba(239, 68, 68, 0.14);
+      color: #B91C1C;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+    html.dark .v3-isian-fb.is-bad { color: #FCA5A5; }
+    .v3-isian-fb.is-warn {
+      background: rgba(245, 158, 11, 0.14);
+      color: #B45309;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    html.dark .v3-isian-fb.is-warn { color: #FCD34D; }
+    .v3-hp-orient-txt { margin-bottom: 10px; }
+    .v3-hp-map-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .v3-hp-map-btn {
+      appearance: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      text-align: left;
+      padding: 8px 9px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-strong);
+      font-size: calc(12.5px * var(--font-scale));
+      font-weight: 700;
+      line-height: 1.28;
+      min-width: 0;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+    html.dark .v3-hp-map-btn {
+      background: #132038;
+      border-color: rgba(56, 189, 248, 0.28);
+      color: #E2E8F0;
+    }
+    .v3-hp-map-btn:hover { border-color: var(--accent); }
+    .v3-hp-map-btn:active { transform: scale(0.985); }
+    .v3-hp-map-no {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(56, 189, 248, 0.16);
+      color: #0369A1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+      font-weight: 800;
+    }
+    html.dark .v3-hp-map-no {
+      background: rgba(56, 189, 248, 0.22);
+      color: #7DD3FC;
+    }
+    .v3-hp-map-lbl {
+      overflow-wrap: break-word;
+      min-width: 0;
+    }
+    .v3-hp-panel { display: none; flex-direction: column; gap: 11px; }
+    .v3-hp-panel.active { display: flex; }
+    .v3-hp-block {
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 11px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+    html.dark .v3-hp-block {
+      background: #0F172A;
+      border-color: #1E293B;
+    }
+    .v3-hp-block.is-rule {
+      border-color: rgba(14, 165, 233, 0.45);
+      background: rgba(14, 165, 233, 0.05);
+    }
+    html.dark .v3-hp-block.is-rule {
+      border-color: rgba(56, 189, 248, 0.35);
+      background: rgba(14, 116, 144, 0.11);
+    }
+    .v3-hp-block.is-utbk {
+      border-color: rgba(245, 158, 11, 0.42);
+    }
+    html.dark .v3-hp-block.is-utbk {
+      border-color: rgba(251, 191, 36, 0.3);
+    }
+    .v3-hp-block-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .v3-hp-step-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: calc(11px * var(--font-scale));
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      background: rgba(148, 163, 184, 0.2);
+      color: var(--text-strong);
+    }
+    .v3-hp-step-pill.is-blue {
+      background: rgba(14, 165, 233, 0.18);
+      color: #0369A1;
+    }
+    html.dark .v3-hp-step-pill.is-blue {
+      background: rgba(56, 189, 248, 0.2);
+      color: #7DD3FC;
+    }
+    .v3-hp-step-pill.is-green {
+      background: rgba(16, 185, 129, 0.18);
+      color: #047857;
+    }
+    html.dark .v3-hp-step-pill.is-green {
+      background: rgba(34, 197, 94, 0.2);
+      color: #4ADE80;
+    }
+    .v3-hp-block-title {
+      font-size: calc(13.5px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text-strong);
+    }
+    .v3-hp-formula {
+      overflow-x: auto;
+      max-width: 100%;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-align: center;
+      font-size: calc(14px * var(--font-scale));
+    }
+    html.dark .v3-hp-formula {
+      background: #0B1120;
+      border-color: #1E293B;
+    }
+    .v3-hp-rule-text { font-size: calc(13.5px * var(--font-scale)); line-height: 1.55; }
+    .v3-hp-cond, .v3-hp-mini, .v3-hp-wrong {
+      font-size: calc(12.8px * var(--font-scale));
+      line-height: 1.48;
+      padding: 6px 9px;
+      border-radius: 8px;
+      border-left: 3px solid var(--border-strong);
+      background: var(--surface);
+    }
+    html.dark .v3-hp-cond { background: rgba(15, 23, 42, 0.85); border-left-color: #64748B; }
+    .v3-hp-mini { border-left-color: #10B981; background: rgba(16, 185, 129, 0.08); }
+    html.dark .v3-hp-mini { background: rgba(20, 83, 45, 0.22); border-left-color: #22C55E; }
+    .v3-hp-wrong { border-left-color: #EF4444; background: rgba(239, 68, 68, 0.08); }
+    html.dark .v3-hp-wrong { background: rgba(127, 29, 29, 0.24); border-left-color: #EF4444; }
+    .v3-hp-tag-lbl { font-weight: 800; color: var(--text-strong); }
+    .v3-hp-tag-lbl.is-ok { color: #047857; }
+    html.dark .v3-hp-tag-lbl.is-ok { color: #4ADE80; }
+    .v3-hp-tag-lbl.is-err { color: #B91C1C; }
+    html.dark .v3-hp-tag-lbl.is-err { color: #FCA5A5; }
+    .v3-hp-soal {
+      font-size: calc(13.8px * var(--font-scale));
+      line-height: 1.55;
+      color: var(--text-strong);
+    }
+    .v3-hp-steps { display: flex; flex-direction: column; gap: 6px; }
+    .v3-hp-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      min-width: 0;
+    }
+    html.dark .v3-hp-step { background: #0B1120; border-color: #1E293B; }
+    .v3-hp-step-no {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      margin-top: 1px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.2);
+      color: var(--text-strong);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .v3-hp-step-body { flex: 1 1 auto; min-width: 0; }
+    .v3-hp-step-math {
+      overflow-x: auto;
+      max-width: 100%;
+      font-size: calc(13.6px * var(--font-scale));
+      color: var(--text-strong);
+    }
+    .v3-hp-step-why {
+      margin-top: 2px;
+      font-size: calc(12px * var(--font-scale));
+      color: var(--text-muted);
+      line-height: 1.38;
+    }
+    .v3-hp-result {
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      font-size: calc(13.4px * var(--font-scale));
+      font-weight: 700;
+      color: #065F46;
+    }
+    html.dark .v3-hp-result { color: #6EE7B7; }
+    .v3-hp-res-lbl { font-weight: 800; }
+    .v3-hp-taktis {
+      padding: 8px 10px;
+      border-radius: 9px;
+      border-left: 3px solid #F59E0B;
+      background: rgba(245, 158, 11, 0.1);
+      font-size: calc(12.8px * var(--font-scale));
+      line-height: 1.48;
+    }
+    html.dark .v3-hp-taktis {
+      background: rgba(245, 158, 11, 0.12);
+      border-left-color: #FBBF24;
+    }
+    .v3-hp-taktis-head {
+      font-weight: 800;
+      color: #B45309;
+      margin-bottom: 3px;
+    }
+    html.dark .v3-hp-taktis-head { color: #FCD34D; }
+    .v3-hp-taktis-cond { font-weight: 600; color: var(--text-muted); }
+    .v3-hp-cek {
+      border: 1.5px solid rgba(16, 185, 129, 0.38);
+      border-radius: 12px;
+      padding: 11px;
+      background: rgba(16, 185, 129, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    html.dark .v3-hp-cek {
+      background: rgba(20, 83, 45, 0.14);
+      border-color: rgba(34, 197, 94, 0.36);
+    }
+    .v3-hp-cek-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .v3-hp-cek-fb {
+      display: none;
+      padding: 9px 10px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      font-size: calc(13px * var(--font-scale));
+      line-height: 1.5;
+    }
+    html.dark .v3-hp-cek-fb { background: #0B1120; }
+    .v3-hp-cek-fb.open { display: block; }
+  </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+
+</head>
+<body>
+  <div id="v3-state" data-total-tabs="8" data-total-soal="3" hidden></div>
+  <header class="v3-header">
+    <div class="v3-header-inner">
+      <div class="v3-header-left">
+        <a href="index.html" class="v3-back-btn" aria-label="Kembali ke Daftar Preview" title="Kembali ke Daftar Preview"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span class="v3-back-label">Preview</span></a>
+        <span class="v3-kode-pill">PU-02-03</span>
+        <span class="v3-header-title">Penarikan Kesimpulan (Modus Ponens, Modus Tollens, Silogisme)</span>
+      </div>
+      <div class="v3-header-right">
+        <div class="v3-progress-wrap">
+          <span class="v3-progress-pct" id="v3-progress-pct">10%</span>
+          <div class="v3-progress-track"><div class="v3-progress-fill" id="v3-progress-fill" style="width:10%"></div></div>
+        </div>
+        <div class="v3-font-ctrl" aria-label="Ukuran teks">
+          <button type="button" id="v3-font-dec" aria-label="Perkecil Ukuran Teks">A-</button>
+          <button type="button" id="v3-font-reset" aria-label="Reset Ukuran Normal">100%</button>
+          <button type="button" id="v3-font-inc" aria-label="Perbesar Ukuran Teks">A+</button>
+        </div>
+        <button type="button" class="v3-theme-btn" id="v3-theme-btn" aria-label="Ganti tema terang/gelap"><svg class="v3-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="v3-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main class="v3-main">
+    <article class="v3-article">
+      <section class="v3-zone" aria-labelledby="subbab-title"><div class="v3-title-block"><nav class="v3-breadcrumb" aria-label="Breadcrumb"><span>PU</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:.65;flex-shrink:0"><path d="m9 18 6-6-6-6"/></svg><strong>Bab 2: Penalaran Deduktif</strong></nav><h1 class="v3-h1" id="subbab-title">Penarikan Kesimpulan (Modus Ponens, Modus Tollens, Silogisme)</h1><div class="v3-freq-row"><span class="v3-freq-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span>Frekuensi UTBK:</span><strong>Sangat Tinggi</strong></span></div></div><div class="v3-card v3-card-stack"><div class="v3-hook-head"><span class="v3-eyebrow"><span class="v3-dot v3-dot-pulse"></span>Pemantik Logika</span><span class="v3-eyebrow-muted">Tebak Dulu</span></div><div class="v3-stim-box v3-md"><p>Aturan gedung perkantoran berbunyi: &quot;Jika pintu darurat terbuka, sirene lantai dua berbunyi.&quot;</p><p>Siang ini sirene lantai dua terdengar berbunyi. Apakah pintu darurat pasti dalam keadaan terbuka?</p></div><div class="v3-hook-grid"><button type="button" class="v3-opt-btn v3-inline" data-hook-opt="0">A. Ya, pintu darurat pasti terbuka</button><button type="button" class="v3-opt-btn v3-inline" data-hook-opt="1">B. Belum tentu pintu darurat terbuka</button></div><div class="v3-feedback-box" id="v3-hook-feedback" data-correct-idx="1"><div class="v3-feedback-title" id="v3-hook-feedback-title"></div><div class="v3-md"><p><strong>B.</strong> Terjadinya akibat (sirene berbunyi) tidak menjamin sebab (pintu darurat terbuka) pasti terjadi. Aturan <em>jika–maka</em> hanya bekerja satu arah—sirene bisa saja berbunyi karena sensor asap aktif atau uji berkala teknisi.</p></div></div></div><div class="v3-divider"><div class="v3-divider-line"></div><span class="v3-divider-pill">&#128216; Gambaran Garis Besar</span></div><div class="v3-blue-card"><div class="v3-card-head"><span aria-hidden="true">&#128216;</span><h2>Gambaran Garis Besar</h2></div><div class="v3-md"><p>Penanda singkat: <code>[P]</code> = syarat awal, <code>[Q]</code>/<code>[R]</code> = akibat, <code>¬</code> = tidak/ingkaran, <code>∧</code> = dan, <code>∨</code> = atau, <code>→</code> = jika ... maka, <code>∴</code> = maka/simpulan.</p></div><div class="v3-table-wrap"><table class="v3-table"><thead><tr><th style="width:38%">Pola &amp; Contoh</th><th style="width:24%">Cara Baca</th><th style="width:38%">Jebakan / Salahnya</th></tr></thead><tbody><tr><td><div class="v3-cell-stack"><div class="v3-pola-inline"><span class="v3-pola-name">Modus Ponens</span><code class="v3-pola-sym">P → Q, P ∴ Q</code></div><div class="v3-pola-ex v3-inline">&quot;Jika hujan [P], latihan batal [Q].&quot; Fakta: hujan [P] ∴ latihan batal [Q].</div></div></td><td><div class="v3-inline">Syarat depan terjadi, akibat pasti ikut terjadi.</div></td><td><div class="v3-cell-stack"><div class="v3-err-rule v3-inline">Menyangkal akibat padahal syarat depan terpenuhi.</div><div class="v3-wrong-box v3-inline"><span class="v3-wrong-label">Salah:</span>&quot;Hari ini hujan, latihan tetap berjalan.&quot;</div></div></td></tr><tr><td><div class="v3-cell-stack"><div class="v3-pola-inline"><span class="v3-pola-name">Modus Tollens</span><code class="v3-pola-sym">P → Q, ¬Q ∴ ¬P</code></div><div class="v3-pola-ex v3-inline">&quot;Jika hujan [P], latihan batal [Q].&quot; Fakta: latihan berjalan [¬Q] ∴ tidak hujan [¬P].</div></div></td><td><div class="v3-inline">Akibat tidak terjadi, syarat depan pasti tidak terjadi.</div></td><td><div class="v3-cell-stack"><div class="v3-err-rule v3-inline">Lupa mengingkari syarat depan saat menarik mundur.</div><div class="v3-wrong-box v3-inline"><span class="v3-wrong-label">Salah:</span>&quot;Latihan tidak batal, berarti hari ini hujan.&quot;</div></div></td></tr><tr><td><div class="v3-cell-stack"><div class="v3-pola-inline"><span class="v3-pola-name">Silogisme Berantai</span><code class="v3-pola-sym">P → Q, Q → R ∴ P → R</code></div><div class="v3-pola-ex v3-inline">&quot;Jika hujan [P], jalan licin [Q]; jika licin [Q], macet [R]&quot; ∴ &quot;Jika hujan [P], macet [R].&quot;</div></div></td><td><div class="v3-inline">Sambungkan panah searah dari pangkal ke ujung akhir.</div></td><td><div class="v3-cell-stack"><div class="v3-err-rule v3-inline">Membalik arah panah dari ujung akhir ke pangkal.</div><div class="v3-wrong-box v3-inline"><span class="v3-wrong-label">Salah:</span>&quot;Jika jalan macet, berarti hari ini hujan.&quot;</div></div></td></tr><tr><td><div class="v3-cell-stack"><div class="v3-pola-inline"><span class="v3-pola-name">Pilihan Wajib (Disjungtif)</span><code class="v3-pola-sym">P ∨ Q, ¬P ∴ Q</code></div><div class="v3-pola-ex v3-inline">&quot;Rapat daring [P] atau luring [Q].&quot; Fakta: daring batal [¬P] ∴ rapat luring [Q].</div></div></td><td><div class="v3-inline">Pada kalimat <em>atau</em>, satu pilihan gugur memaksa pilihan lain terjadi.</div></td><td><div class="v3-cell-stack"><div class="v3-err-rule v3-inline">Mengira satu pilihan terpenuhi otomatis membatalkan pilihan lain.</div><div class="v3-wrong-box v3-inline"><span class="v3-wrong-label">Salah:</span>&quot;Rapat daring berjalan, berarti luring pasti batal.&quot;</div></div></td></tr><tr><td><div class="v3-cell-stack"><div class="v3-pola-inline"><span class="v3-pola-name">Jalan Buntu 1: Membenarkan Akibat</span><code class="v3-pola-sym">P → Q, Q ∴ belum pasti</code></div><div class="v3-pola-ex v3-inline">&quot;Jika hujan [P], jalan basah [Q].&quot; Fakta: jalan basah [Q] ∴ belum tentu hujan.</div></div></td><td><div class="v3-inline">Akibat bisa muncul dari faktor lain; panah tidak bisa ditarik balik.</div></td><td><div class="v3-cell-stack"><div class="v3-err-rule v3-inline">Langsung memastikan sebab terjadi hanya karena akibat muncul.</div><div class="v3-wrong-box v3-inline"><span class="v3-wrong-label">Salah:</span>&quot;Jalan basah, berarti pasti baru saja hujan.&quot;</div></div></td></tr><tr><td><div class="v3-cell-stack"><div class="v3-pola-inline"><span class="v3-pola-name">Jalan Buntu 2: Menyangkal Sebab</span><code class="v3-pola-sym">P → Q, ¬P ∴ belum pasti</code></div><div class="v3-pola-ex v3-inline">&quot;Jika hujan [P], jalan basah [Q].&quot; Fakta: tidak hujan [¬P] ∴ belum tentu kering.</div></div></td><td><div class="v3-inline">Syarat awal gagal tidak otomatis membatalkan akibat.</div></td><td><div class="v3-cell-stack"><div class="v3-err-rule v3-inline">Langsung memastikan akibat batal saat syarat tidak terpenuhi.</div><div class="v3-wrong-box v3-inline"><span class="v3-wrong-label">Salah:</span>&quot;Tidak hujan, berarti jalan pasti kering.&quot;</div></div></td></tr></tbody></table></div><div class="v3-table-note v3-md"><p><strong>Catatan Tambahan Saat Menarik Kesimpulan:</strong></p><ul><li>Saat menarik mundur (Tollens) syarat majemuk <code>(A ∧ B) → C</code> dari fakta <code>¬C</code>, kata hubung <strong>dan</strong> wajib berubah menjadi <strong>atau</strong> (<code>¬A ∨ ¬B</code>).</li><li>Jika aturan berlaku untuk <strong>setiap/semua</strong> anggota tetapi fakta hanya menyebut <strong>sebagian</strong>, simpulannya wajib berhenti di <strong>sebagian</strong>.</li></ul></div></div><div class="v3-amber-card"><div class="v3-card-head"><span aria-hidden="true">&#9888;&#65039;</span><h2>Radar Jebakan UTBK</h2></div><ol class="v3-trap-list"><li><span class="v3-trap-num">01</span><div class="v3-trap-text v3-inline">Menarik kesimpulan pasti dari dua jalan buntu (<strong>membenarkan akibat</strong> <code>Q</code> atau <strong>menyangkal sebab</strong> <code>¬P</code>), serta lupa mengubah kata hubung <strong><code>dan</code> ↔ <code>atau</code></strong> saat menarik mundur syarat majemuk.</div></li><li><span class="v3-trap-num">02</span><div class="v3-trap-text v3-inline">Menganggap terpenuhinya satu pilihan pada kalimat <strong><code>atau</code></strong> otomatis menggugurkan pilihan lainnya, atau melompat dari fakta <strong><code>sebagian</code></strong> menjadi kesimpulan <strong><code>semua</code></strong>.</div></li></ol></div></section>
+<div class="v3-divider"><div class="v3-divider-line solid"></div><span class="v3-divider-pill zone">Zona 2 &bull; Variasi Pola Soal</span></div>
+<section class="v3-zone" aria-labelledby="zona2-title"><div class="v3-z2-head"><h2 id="zona2-title">Eksplorasi 8 Variasi Pola Soal</h2><span class="v3-count-pill" id="v3-read-count">0/8 Selesai</span></div><div class="v3-var-nav"><div class="v3-var-grid single" role="tablist" aria-label="Daftar Variasi"><button type="button" class="v3-tab-btn active" role="tab" aria-selected="true" data-var-idx="0"><span class="v3-tab-dot"></span><span>V1</span></button><button type="button" class="v3-tab-btn" role="tab" aria-selected="false" data-var-idx="1"><span class="v3-tab-dot"></span><span>V2</span></button><button type="button" class="v3-tab-btn" role="tab" aria-selected="false" data-var-idx="2"><span class="v3-tab-dot"></span><span>V3</span></button><button type="button" class="v3-tab-btn" role="tab" aria-selected="false" data-var-idx="3"><span class="v3-tab-dot"></span><span>V4</span></button><button type="button" class="v3-tab-btn" role="tab" aria-selected="false" data-var-idx="4"><span class="v3-tab-dot"></span><span>V5</span></button><button type="button" class="v3-tab-btn" role="tab" aria-selected="false" data-var-idx="5"><span class="v3-tab-dot"></span><span>V6</span></button><button type="button" class="v3-tab-btn" role="tab" aria-selected="false" data-var-idx="6"><span class="v3-tab-dot"></span><span>V7</span></button><button type="button" class="v3-tab-btn" role="tab" aria-selected="false" data-var-idx="7"><span class="v3-tab-dot"></span><span>V8</span></button></div></div><div class="v3-var-card" id="v3-var-card"><div class="v3-var-panel active" role="tabpanel" data-var-idx="0" data-correct-idx="2"><div class="v3-var-panel-head"><div class="v3-badge-row"><span class="v3-tag">Variasi 1</span></div><h3 class="v3-var-title v3-inline">Modus Ponens &amp; Tollens pada Klausa Negatif</h3></div><blockquote class="v3-quote v3-md"><p>Dinas perhubungan menetapkan bahwa kendaraan niaga dilarang melintasi jembatan tua apabila tidak memiliki surat uji kelayakan yang masih berlaku. Pada pemeriksaan pagi ini, truk logistik PT Baruna diizinkan melintasi jembatan tua tersebut.</p><p><strong>Pertanyaan:</strong> Simpulan manakah yang pasti benar mengenai truk logistik PT Baruna?</p></blockquote><div class="v3-tc-wrap"><div class="v3-tc-head"><span class="v3-eyebrow"><span class="v3-dot v3-dot-sky"></span>Tebak Cepat</span><span class="v3-status-pill"></span></div><div class="v3-tc-list"><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="0">A. Truk tersebut tidak memiliki surat uji kelayakan, tetapi mendapat pengecualian petugas.</button><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="1">B. Truk tersebut belum tentu memiliki surat uji kelayakan yang masih berlaku.</button><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="2">C. Truk tersebut memiliki surat uji kelayakan yang masih berlaku.</button></div><button type="button" class="v3-reveal-link" data-reveal-var="0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>Lihat pembahasan langsung</span></button></div><div class="v3-var-explain"><div class="v3-bedah-block"><h4 class="v3-bedah-h4">Bedah Pola &amp; Pembahasan</h4><div class="v3-md"><p><strong>Pembahasan:</strong> <em>Truk tersebut memiliki surat uji kelayakan yang masih berlaku.</em> Letakkan syarat yang menempel pada kata <em>apabila</em> di sisi depan panah: <code>Tidak punya surat uji (¬S) → Dilarang melintas (D)</code>. Karena faktanya truk diizinkan melintas (<code>¬D</code>, akibat tidak terjadi), Modus Tollens mengingkari syarat depan: ingkaran dari <em>tidak memiliki surat uji</em> saling meniadakan (<code>¬(¬S) ≡ S</code>) sehingga menjadi <strong>memiliki surat uji kelayakan yang masih berlaku</strong>.</p></div></div><div class="v3-kunci-card"><div class="v3-kunci-head"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><span>Kunci Pembeda &amp; Jebakan:</span></div><div class="v3-md"><p><strong>Jebakan:</strong> Salah arah membaca kata <em>apabila</em> (mengira <em>dilarang melintas</em> sebagai syarat awal) atau lupa melepas kata <em>tidak</em> saat mengingkari klausa yang sudah negatif.</p></div></div></div></div><div class="v3-var-panel" role="tabpanel" data-var-idx="1" data-correct-idx="0"><div class="v3-var-panel-head"><div class="v3-badge-row"><span class="v3-tag">Variasi 2</span></div><h3 class="v3-var-title v3-inline">Dua Jalan Buntu Panah (Tidak Dapat Dipastikan)</h3></div><blockquote class="v3-quote v3-md"><p>Apabila sebuah perusahaan rintisan menerima pendanaan tahap seri A, perusahaan tersebut membuka kantor cabang di luar Pulau Jawa. Laporan tahunan mencatat bahwa PT Lentera Data tidak menerima pendanaan tahap seri A tahun ini.</p><p><strong>Pertanyaan:</strong> Simpulan manakah yang pasti benar mengenai pembukaan kantor cabang PT Lentera Data?</p></blockquote><div class="v3-tc-wrap"><div class="v3-tc-head"><span class="v3-eyebrow"><span class="v3-dot v3-dot-sky"></span>Tebak Cepat</span><span class="v3-status-pill"></span></div><div class="v3-tc-list"><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="0">A. Tidak dapat disimpulkan apakah PT Lentera Data membuka kantor cabang di luar Pulau Jawa.</button><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="1">B. PT Lentera Data pasti tidak membuka kantor cabang di luar Pulau Jawa tahun ini.</button><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="2">C. PT Lentera Data tetap membuka kantor cabang dengan menggunakan modal internal.</button></div><button type="button" class="v3-reveal-link" data-reveal-var="1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>Lihat pembahasan langsung</span></button></div><div class="v3-var-explain"><div class="v3-bedah-block"><h4 class="v3-bedah-h4">Bedah Pola &amp; Pembahasan</h4><div class="v3-md"><p><strong>Pembahasan:</strong> <em>Tidak dapat disimpulkan apakah PT Lentera Data membuka kantor cabang di luar Pulau Jawa.</em> Aturan satu arah <code>Terima seri A (P) → Buka cabang (Q)</code> tidak menyebut pendanaan seri A sebagai satu-satunya cara berekspansi. Saat syarat depan tidak terjadi (<code>¬P</code>), status akibat di belakang (<code>Q</code>) tetap terbuka—perusahaan bisa batal buka cabang, tetapi bisa juga tetap membuka cabang lewat jalur lain.</p></div></div><div class="v3-kunci-card"><div class="v3-kunci-head"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><span>Kunci Pembeda &amp; Jebakan:</span></div><div class="v3-md"><p><strong>Jebakan:</strong> Mengira syarat yang tidak terpenuhi otomatis membatalkan akibat (<em>menyangkal sebab</em>), atau mengarang alasan baru (seperti &quot;pasti memakai modal internal&quot;) yang tidak disebut premis.</p></div></div></div></div><div class="v3-var-panel" role="tabpanel" data-var-idx="2" data-correct-idx="1"><div class="v3-var-panel-head"><div class="v3-badge-row"><span class="v3-tag">Variasi 3</span></div><h3 class="v3-var-title v3-inline">Pilihan Wajib (&quot;Atau&quot;) vs. Jebakan Pilihan Terpenuhi</h3></div><blockquote class="v3-quote v3-md"><p>Untuk mengikuti ujian akhir praktikum, setiap mahasiswa wajib menyerahkan laporan tertulis atau mempresentasikan prototipe alat di hadapan dosen. Catatan asisten laboratorium menunjukkan Dika tidak menyerahkan laporan tertulis, sedangkan Hana menyerahkan laporan tertulis tepat waktu.</p><p><strong>Pertanyaan:</strong> Jika Dika dan Hana sama-sama berhak mengikuti ujian akhir, simpulan manakah yang pasti benar?</p></blockquote><div class="v3-tc-wrap"><div class="v3-tc-head"><span class="v3-eyebrow"><span class="v3-dot v3-dot-sky"></span>Tebak Cepat</span><span class="v3-status-pill"></span></div><div class="v3-tc-list"><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="0">A. Dika mempresentasikan prototipe alat, dan Hana pasti tidak mempresentasikan prototipe alat.</button><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="1">B. Dika mempresentasikan prototipe alat, sedangkan Hana belum tentu tidak mempresentasikan prototipe alat.</button><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="2">C. Baik Dika maupun Hana belum dapat dipastikan apakah mempresentasikan prototipe alat.</button></div><button type="button" class="v3-reveal-link" data-reveal-var="2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>Lihat pembahasan langsung</span></button></div><div class="v3-var-explain"><div class="v3-bedah-block"><h4 class="v3-bedah-h4">Bedah Pola &amp; Pembahasan</h4><div class="v3-md"><p><strong>Pembahasan:</strong> <em>Dika mempresentasikan prototipe alat, sedangkan Hana belum tentu tidak mempresentasikan prototipe alat.</em> Pada kewajiban berbentuk <strong>atau</strong> (<code>Laporan ∨ Presentasi</code>), gugurnya satu pilihan memaksa pilihan tersisa terpenuhi—karena Dika tidak menyerahkan laporan (<code>¬L</code>), ia pasti melakukan presentasi (<code>P</code>). Sebaliknya, kata <strong>atau</strong> dalam logika bersifat inklusif (boleh keduanya), sehingga fakta Hana sudah menyerahkan laporan (<code>L</code>) tidak otomatis membuatnya batal presentasi.</p></div></div><div class="v3-kunci-card"><div class="v3-kunci-head"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><span>Kunci Pembeda &amp; Jebakan:</span></div><div class="v3-md"><p><strong>Jebakan:</strong> Menganggap kata <em>atau</em> selalu berarti &quot;hanya boleh satu pilihan&quot;, sehingga keliru memastikan Hana tidak melakukan presentasi.</p></div></div></div></div><div class="v3-var-panel" role="tabpanel" data-var-idx="3" data-correct-idx="2"><div class="v3-var-panel-head"><div class="v3-badge-row"><span class="v3-tag">Variasi 4</span></div><h3 class="v3-var-title v3-inline">Rantai Syarat Berurutan &amp; Tarik Mundur</h3></div><blockquote class="v3-quote v3-md"><p>Penurunan populasi fitoplankton menyebabkan stok ikan pelagis menyusut tajam. Stok ikan pelagis yang menyusut tajam memicu kenaikan harga ikan laut di pasar tradisional. Sementara itu, suhu permukaan laut yang naik drastis membuat populasi fitoplankton menurun. Bulan ini, harga ikan laut di pasar tradisional tercatat tidak mengalami kenaikan.</p><p><strong>Pertanyaan:</strong> Simpulan manakah yang pasti benar berdasarkan rangkaian informasi tersebut?</p></blockquote><div class="v3-tc-wrap"><div class="v3-tc-head"><span class="v3-eyebrow"><span class="v3-dot v3-dot-sky"></span>Tebak Cepat</span><span class="v3-status-pill"></span></div><div class="v3-tc-list"><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="0">A. Harga ikan laut di pasar tradisional mengalami penurunan drastis bulan ini.</button><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="1">B. Populasi fitoplankton meningkat tajam sehingga pasokan ikan melimpah.</button><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="2">C. Suhu permukaan laut tidak mengalami kenaikan drastis.</button></div><button type="button" class="v3-reveal-link" data-reveal-var="3"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>Lihat pembahasan langsung</span></button></div><div class="v3-var-explain"><div class="v3-bedah-block"><h4 class="v3-bedah-h4">Bedah Pola &amp; Pembahasan</h4><div class="v3-md"><p><strong>Pembahasan:</strong> <em>Suhu permukaan laut tidak mengalami kenaikan drastis.</em> Urutkan kalimat yang teracak menjadi satu rantai panah searah: <code>Suhu laut naik drastis (P) → Fitoplankton turun (Q) → Stok ikan menyusut (R) → Harga ikan naik (S)</code>. Karena ujung akhir tidak terjadi (<code>¬S</code>), tarik mundur penyangkalannya lewat Modus Tollens berantai (<code>¬S → ¬R → ¬Q → ¬P</code>), sehingga suhu permukaan laut dipastikan <strong>tidak naik drastis</strong> (<code>¬P</code>).</p></div></div><div class="v3-kunci-card"><div class="v3-kunci-head"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><span>Kunci Pembeda &amp; Jebakan:</span></div><div class="v3-md"><p><strong>Jebakan:</strong> Menyamakan <em>tidak naik</em> dengan <em>turun drastis</em> (padahal bisa stabil), atau melompat ke klaim peningkatan yang tidak pernah dibahas di premis.</p></div></div></div></div><div class="v3-var-panel" role="tabpanel" data-var-idx="4" data-correct-idx="0"><div class="v3-var-panel-head"><div class="v3-badge-row"><span class="v3-tag">Variasi 5</span></div><h3 class="v3-var-title v3-inline">Tarik Mundur pada Syarat Majemuk &quot;Dan&quot; &amp; Batas Angka</h3></div><blockquote class="v3-quote v3-md"><p>Suatu batch obat herbal dinyatakan lolos uji mutu jika kadar airnya tidak melebihi 10% dan jumlah cemaran mikrobanya di bawah 100 koloni per gram. Hasil pemeriksaan terbaru menyatakan bahwa batch ke-14 tidak lolos uji mutu.</p><p><strong>Pertanyaan:</strong> Simpulan manakah yang pasti benar tentang batch ke-14 tersebut?</p></blockquote><div class="v3-tc-wrap"><div class="v3-tc-head"><span class="v3-eyebrow"><span class="v3-dot v3-dot-sky"></span>Tebak Cepat</span><span class="v3-status-pill"></span></div><div class="v3-tc-list"><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="0">A. Kadar airnya melebihi 10% atau jumlah cemaran mikrobanya minimal 100 koloni per gram.</button><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="1">B. Kadar airnya melebihi 10% dan jumlah cemaran mikrobanya minimal 100 koloni per gram.</button><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="2">C. Kadar airnya melebihi 10% atau jumlah cemaran mikrobanya lebih dari 100 koloni per gram.</button></div><button type="button" class="v3-reveal-link" data-reveal-var="4"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>Lihat pembahasan langsung</span></button></div><div class="v3-var-explain"><div class="v3-bedah-block"><h4 class="v3-bedah-h4">Bedah Pola &amp; Pembahasan</h4><div class="v3-md"><p><strong>Pembahasan:</strong> <em>Kadar airnya melebihi 10% atau jumlah cemaran mikrobanya minimal 100 koloni per gram.</em> Aturan berbentuk <code>(Air ≤ 10% ∧ Mikroba &lt; 100) → Lolos</code>. Saat akibat gagal (<code>¬Lolos</code>), ingkari seluruh syarat depan: kata <strong>dan</strong> wajib berubah menjadi <strong>atau</strong>, ingkaran <code>≤ 10%</code> adalah <code>&gt; 10%</code> (melebihi 10%), dan ingkaran <code>&lt; 100</code> adalah <code>≥ 100</code> (minimal 100). Cukup salah satu parameter melanggar batas, batch sudah tidak lolos.</p></div></div><div class="v3-kunci-card"><div class="v3-kunci-head"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><span>Kunci Pembeda &amp; Jebakan:</span></div><div class="v3-md"><p><strong>Jebakan:</strong> Membiarkan kata <em>dan</em> tetap utuh seolah kedua syarat pasti gagal bersamaan, atau menggeser batas <code>&lt; 100</code> menjadi <code>&gt; 100</code> sehingga melewatkan angka tepat 100.</p></div></div></div></div><div class="v3-var-panel" role="tabpanel" data-var-idx="5" data-correct-idx="1"><div class="v3-var-panel-head"><div class="v3-badge-row"><span class="v3-tag">Variasi 6</span></div><h3 class="v3-var-title v3-inline">Penarikan Kesimpulan Pola &quot;Hanya Jika&quot; &amp; &quot;Kecuali&quot;</h3></div><blockquote class="v3-quote v3-md"><p>Peraturan bandara menyatakan bahwa penumpang boleh masuk ruang tunggu prioritas hanya jika memegang tiket kelas bisnis. Selain itu, seluruh barang bawaan kabin wajib diperiksa secara manual, kecuali telah melewati pemindai sinar-X jalur cepat. Pagi ini, Nadia tidak memegang tiket kelas bisnis dan barang bawaannya belum melewati pemindai sinar-X jalur cepat.</p><p><strong>Pertanyaan:</strong> Simpulan manakah yang pasti benar mengenai Nadia pagi ini?</p></blockquote><div class="v3-tc-wrap"><div class="v3-tc-head"><span class="v3-eyebrow"><span class="v3-dot v3-dot-sky"></span>Tebak Cepat</span><span class="v3-status-pill"></span></div><div class="v3-tc-list"><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="0">A. Nadia belum tentu dilarang masuk ruang tunggu prioritas, tetapi barangnya wajib diperiksa secara manual.</button><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="1">B. Nadia tidak boleh masuk ruang tunggu prioritas, dan barang bawaannya wajib diperiksa secara manual.</button><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="2">C. Nadia tidak boleh masuk ruang tunggu prioritas, sedangkan pemeriksaan manual barangnya belum dapat dipastikan.</button></div><button type="button" class="v3-reveal-link" data-reveal-var="5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>Lihat pembahasan langsung</span></button></div><div class="v3-var-explain"><div class="v3-bedah-block"><h4 class="v3-bedah-h4">Bedah Pola &amp; Pembahasan</h4><div class="v3-md"><p><strong>Pembahasan:</strong> <em>Nadia tidak boleh masuk ruang tunggu prioritas, dan barang bawaannya wajib diperiksa secara manual.</em> Petakan arah panah kedua pola khusus terlebih dahulu. Pola <em>hanya jika</em> berarti <code>Masuk ruang tunggu → Tiket bisnis</code>; karena Nadia tidak memegang tiket bisnis (<code>¬Tiket bisnis</code>), Modus Tollens memastikan ia <strong>tidak boleh masuk ruang tunggu prioritas</strong>. Pola <em>kecuali</em> berarti <code>Belum lewat sinar-X → Wajib periksa manual</code>; karena faktanya belum lewat sinar-X, Modus Ponens memastikan <strong>barang bawaannya wajib diperiksa secara manual</strong>.</p></div></div><div class="v3-kunci-card"><div class="v3-kunci-head"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><span>Kunci Pembeda &amp; Jebakan:</span></div><div class="v3-md"><p><strong>Jebakan:</strong> Salah arah memetakan <em>hanya jika</em> menjadi <code>Tiket bisnis → Masuk</code>, lalu mengira ketiadaan tiket bisnis adalah jalan buntu menyangkal sebab.</p></div></div></div></div><div class="v3-var-panel" role="tabpanel" data-var-idx="6" data-correct-idx="2"><div class="v3-var-panel-head"><div class="v3-badge-row"><span class="v3-tag">Variasi 7</span></div><h3 class="v3-var-title v3-inline">Gabungan Rantai Syarat &amp; Pilihan &quot;Atau&quot; (2 Langkah)</h3></div><blockquote class="v3-quote v3-md"><p>Setiap laporan audit keuangan yang sah harus ditandatangani oleh direktur utama atau disahkan melalui rapat umum pemegang saham. Apabila laporan disahkan melalui rapat umum pemegang saham, risalah rapat wajib diunggah ke portal keterbukaan publik dalam 24 jam. Hingga tenggat 24 jam berlalu, tidak ada risalah rapat yang diunggah untuk laporan audit PT Sinar Karya yang sah.</p><p><strong>Pertanyaan:</strong> Simpulan manakah yang pasti benar mengenai laporan audit PT Sinar Karya?</p></blockquote><div class="v3-tc-wrap"><div class="v3-tc-head"><span class="v3-eyebrow"><span class="v3-dot v3-dot-sky"></span>Tebak Cepat</span><span class="v3-status-pill"></span></div><div class="v3-tc-list"><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="0">A. Laporan audit tersebut batal disahkan dan ditolak oleh direktur utama.</button><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="1">B. Direktur utama belum menandatangani laporan, tetapi rapat umum tetap sah.</button><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="2">C. Laporan audit tersebut ditandatangani oleh direktur utama.</button></div><button type="button" class="v3-reveal-link" data-reveal-var="6"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>Lihat pembahasan langsung</span></button></div><div class="v3-var-explain"><div class="v3-bedah-block"><h4 class="v3-bedah-h4">Bedah Pola &amp; Pembahasan</h4><div class="v3-md"><p><strong>Pembahasan:</strong> <em>Laporan audit tersebut ditandatangani oleh direktur utama.</em> Kerjakan secara bertahap. <strong>Langkah 1 (Modus Tollens):</strong> karena tidak ada risalah rapat yang diunggah (<code>¬Unggah</code>), aturan <code>Disahkan RUPS → Unggah risalah</code> memastikan laporan tidak disahkan lewat RUPS (<code>¬RUPS</code>). <strong>Langkah 2 (Pilihan Wajib):</strong> pada syarat sah <code>Tanda tangan dirut ∨ Disahkan RUPS</code>, gugurnya jalur RUPS (<code>¬RUPS</code>) memaksa satu-satunya jalur tersisa terpenuhi, yaitu <strong>ditandatangani oleh direktur utama</strong>.</p></div></div><div class="v3-kunci-card"><div class="v3-kunci-head"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><span>Kunci Pembeda &amp; Jebakan:</span></div><div class="v3-md"><p><strong>Jebakan:</strong> Berhenti setelah langkah pertama lalu menyimpulkan laporan audit langsung gugur total, padahal masih ada jalur alternatif di kalimat <em>atau</em>.</p></div></div></div></div><div class="v3-var-panel" role="tabpanel" data-var-idx="7" data-correct-idx="0"><div class="v3-var-panel-head"><div class="v3-badge-row"><span class="v3-tag">Variasi 8</span></div><h3 class="v3-var-title v3-inline">Aturan &quot;Setiap&quot; + Fakta &quot;Sebagian&quot; (Batas Kuantor)</h3></div><blockquote class="v3-quote v3-md"><p>Setiap peneliti yang terlibat dalam proyek pemetaan terumbu karang wajib memiliki sertifikat selam tingkat lanjut. Diketahui bahwa sebagian mahasiswa biologi laut Universitas Cendrawasih terlibat dalam proyek pemetaan terumbu karang, dan sebagian lainnya tidak memiliki sertifikat selam tingkat lanjut.</p><p><strong>Pertanyaan:</strong> Simpulan manakah yang pasti benar berdasarkan informasi tersebut?</p></blockquote><div class="v3-tc-wrap"><div class="v3-tc-head"><span class="v3-eyebrow"><span class="v3-dot v3-dot-sky"></span>Tebak Cepat</span><span class="v3-status-pill"></span></div><div class="v3-tc-list"><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="0">A. Sebagian mahasiswa biologi laut Universitas Cendrawasih tidak terlibat dalam proyek pemetaan terumbu karang.</button><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="1">B. Semua mahasiswa biologi laut Universitas Cendrawasih memiliki sertifikat selam tingkat lanjut.</button><button type="button" class="v3-opt-btn v3-inline" data-tc-opt="2">C. Semua mahasiswa biologi laut yang memiliki sertifikat selam tingkat lanjut pasti terlibat dalam proyek pemetaan terumbu karang.</button></div><button type="button" class="v3-reveal-link" data-reveal-var="7"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>Lihat pembahasan langsung</span></button></div><div class="v3-var-explain"><div class="v3-bedah-block"><h4 class="v3-bedah-h4">Bedah Pola &amp; Pembahasan</h4><div class="v3-md"><p><strong>Pembahasan:</strong> <em>Sebagian mahasiswa biologi laut Universitas Cendrawasih tidak terlibat dalam proyek pemetaan terumbu karang.</em> Aturan umum <em>setiap</em> bekerja seperti panah <code>Terlibat proyek (K) → Punya sertifikat (S)</code> bagi setiap individu. Untuk kelompok <em>sebagian lainnya</em> yang tidak memiliki sertifikat (<code>¬S</code>), Modus Tollens memastikan kelompok tersebut <strong>tidak terlibat dalam proyek pemetaan terumbu karang</strong> (<code>¬K</code>). Karena faktanya hanya mencakup sebagian mahasiswa, simpulan wajib berhenti di kata <strong>sebagian</strong>.</p></div></div><div class="v3-kunci-card"><div class="v3-kunci-head"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><span>Kunci Pembeda &amp; Jebakan:</span></div><div class="v3-md"><p><strong>Jebakan:</strong> Melompat dari premis <em>sebagian</em> menjadi kesimpulan <em>semua</em>, atau membalik arah panah menjadi <code>Punya sertifikat → Terlibat proyek</code>.</p></div></div></div></div><div class="v3-var-footer"><button type="button" class="v3-nav-btn" id="v3-prev-var"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Sebelumnya</span></button><span class="v3-var-counter" id="v3-var-counter">1 / 8</span><button type="button" class="v3-nav-btn primary" id="v3-next-var"><span>Berikutnya</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div></div><div class="v3-indigo-card"><div class="v3-indigo-head"><svg class="v3-indigo-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg><h3>Kesimpulan Cepat</h3></div><div class="v3-md"><ol><li><strong>Empat fakta berbeda pada satu aturan <code>&quot;Jika hujan, latihan dibatalkan&quot;</code> (<code>P → Q</code>):</strong><ul><li><strong>Sah (Modus Ponens):</strong> <code>&quot;Hari ini hujan&quot;</code> (<code>P</code>) → <strong>Latihan pasti dibatalkan</strong> (<code>Q</code>).</li><li><strong>Sah (Modus Tollens):</strong> <code>&quot;Latihan tidak dibatalkan&quot;</code> (<code>¬Q</code>) → <strong>Pasti tidak hujan</strong> (<code>¬P</code>).</li><li><strong>Jalan Buntu (Membenarkan Akibat):</strong> <code>&quot;Latihan dibatalkan&quot;</code> (<code>Q</code>) → <strong>Belum tentu hujan</strong> (bisa batal karena alasan lain).</li><li><strong>Jalan Buntu (Menyangkal Sebab):</strong> <code>&quot;Tidak hujan&quot;</code> (<code>¬P</code>) → <strong>Latihan belum tentu berjalan</strong> (hujan bukan satu-satunya penyebab batal).</li></ul></li><li><strong>Beda fakta gugur vs. terpenuhi pada pilihan wajib <code>&quot;Bayar tunai atau QRIS&quot;</code> (<code>P ∨ Q</code>):</strong><ul><li><strong>Satu pilihan gugur (<code>¬P</code>):</strong> <code>&quot;Tidak bayar tunai&quot;</code> → <strong>Wajib pakai QRIS</strong> (<code>Q</code>).</li><li><strong>Satu pilihan terpenuhi (<code>P</code>):</strong> <code>&quot;Sudah bayar tunai&quot;</code> → <strong>Belum tentu tidak pakai QRIS</strong> (kata <em>atau</em> bersifat inklusif).</li></ul></li><li><strong>Beda tarik mundur (Tollens) pada syarat majemuk <code>&quot;Dan&quot;</code> vs. <code>&quot;Atau&quot;</code>:</strong><ul><li><strong>Syarat <code>&quot;Dan&quot;</code> (<code>(A ∧ B) → C</code>, fakta <code>¬C</code>):</strong> Hasilnya <strong><code>atau</code></strong> (<code>¬A ∨ ¬B</code>) — cukup salah satu syarat gagal.</li><li><strong>Syarat <code>&quot;Atau&quot;</code> (<code>(A ∨ B) → C</code>, fakta <code>¬C</code>):</strong> Hasilnya <strong><code>dan</code></strong> (<code>¬A ∧ ¬B</code>) — kedua syarat pasti gagal bersamaan.</li></ul></li></ol></div></div></section>
+<div class="v3-divider"><div class="v3-divider-line solid"></div><span class="v3-divider-pill zone">Zona 3 &bull; Uji Pemahaman</span></div>
+<section class="v3-zone" aria-labelledby="zona3-title"><div class="v3-z3-head"><span class="v3-eyebrow-muted" style="text-transform:uppercase;letter-spacing:.05em;font-weight:700;">Zona 3 &bull; Active Recall</span><h2 id="zona3-title">Uji Pemahaman (3 Soal Sulit &mdash; 5 Opsi UTBK)</h2></div><div class="v3-card v3-card-stack v3-soal-card" data-soal-no="1" data-kunci="B"><div class="v3-soal-head"><div class="v3-badge-row"><span class="v3-tag slate">Soal 1</span><span class="v3-tag blue">PG 5 Opsi</span></div><span class="v3-status-pill"></span></div><div class="v3-md"><p>Prosedur kepelabuhanan menetapkan bahwa jika kedalaman alur pasang minimal 12 meter dan kecepatan angin dermaga tidak melebihi 25 knot, kapal kargo diizinkan langsung bersandar di dermaga utama. Selain itu, bongkar muat derek otomatis dilakukan hanya jika pengiriman peti kemas ke gudang berikat dimulai pada shift yang sama. Sementara itu, apabila kapal kargo diizinkan langsung bersandar di dermaga utama, bongkar muat derek otomatis langsung dilakukan.</p><p>Pada pemantauan sore ini, pengiriman peti kemas KM Samudra 07 ke gudang berikat belum dimulai pada shift yang sama. <strong>Manakah simpulan yang pasti benar mengenai kondisi KM Samudra 07 sore ini?</strong></p></div><div class="v3-soal-opts"><button type="button" class="v3-quiz-opt" data-quiz-key="A"><span class="v3-quiz-badge">A</span><span class="v3-quiz-text v3-inline">Kedalaman alur pasang kurang dari 12 meter dan kecepatan angin dermaga melebihi 25 knot sehingga kapal gagal bersandar.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="B"><span class="v3-quiz-badge">B</span><span class="v3-quiz-text v3-inline">Kedalaman alur pasang kurang dari 12 meter atau kecepatan angin dermaga melebihi 25 knot pada sore hari tersebut.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="C"><span class="v3-quiz-badge">C</span><span class="v3-quiz-text v3-inline">Kedalaman alur pasang tidak melebihi 12 meter atau kecepatan angin dermaga minimal 25 knot pada sore hari tersebut.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="D"><span class="v3-quiz-badge">D</span><span class="v3-quiz-text v3-inline">Bongkar muat derek otomatis tetap dilakukan meskipun pengiriman peti kemas ke gudang berikat belum dimulai.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="E"><span class="v3-quiz-badge">E</span><span class="v3-quiz-text v3-inline">Kapal kargo tidak diizinkan bersandar, sedangkan kedalaman alur pasang dan kecepatan angin dermaga belum dapat dipastikan.</span></button></div><div><button type="button" class="v3-acc-btn" aria-expanded="false"><span class="v3-acc-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Pembahasan &amp; Analisis Pengecoh</span></span><svg class="v3-acc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="v3-acc-body"><div class="v3-kunci-line">Kunci Jawaban: <span>B</span></div><div class="v3-md"><p><strong>Pembahasan (Rantai Syarat + Hanya Jika + Tarik Mundur Syarat Majemuk Dan + Batas Angka):</strong></p><p>Petakan ketiga aturan menjadi satu rantai searah:</p><ol><li><code>(Pasang ≥ 12 ∧ Angin ≤ 25) → Bersandar</code></li><li><code>Bersandar → Derek otomatis</code></li><li>Pola <em>hanya jika</em>: <code>Derek otomatis → Pengiriman dimulai</code></li></ol><p>Rantai utuhnya adalah <code>(Pasang ≥ 12 ∧ Angin ≤ 25) → Bersandar → Derek otomatis → Pengiriman dimulai</code>. Karena faktanya pengiriman belum dimulai (<code>¬Pengiriman</code>), tarik mundur berantai lewat Modus Tollens: derek otomatis tidak dilakukan (<code>¬Derek</code>), kapal tidak diizinkan bersandar (<code>¬Bersandar</code>), hingga mengingkari syarat majemuk di pangkal: <code>¬(Pasang ≥ 12 ∧ Angin ≤ 25)</code> yang berubah menjadi <code>Pasang &lt; 12 ∨ Angin &gt; 25</code> (<em>kedalaman alur pasang kurang dari 12 meter atau kecepatan angin dermaga melebihi 25 knot</em>).</p><ul><li><strong>Opsi A salah</strong> karena lupa mengubah kata hubung <em>dan</em> menjadi <em>atau</em> saat mengingkari syarat majemuk, seolah kedua kondisi alam pasti gagal bersamaan.</li><li><strong>Opsi C salah</strong> karena salah menggeser titik batas angka (<code>&lt; 12</code> diubah menjadi <code>≤ 12</code> dan <code>&gt; 25</code> diubah menjadi <code>≥ 25</code>, padahal tepat 12 meter dan tepat 25 knot justru memenuhi syarat).</li><li><strong>Opsi D salah</strong> karena bertentangan langsung dengan aturan <em>hanya jika</em> (<code>Derek → Pengiriman</code>): saat pengiriman belum dimulai, derek otomatis mustahil dilakukan.</li><li><strong>Opsi E salah</strong> karena berhenti di tengah rantai dan mengira kegagalan izin bersandar tidak bisa ditarik mundur ke syarat kedalaman alur dan kecepatan angin.</li></ul></div></div></div></div><div class="v3-card v3-card-stack v3-soal-card" data-soal-no="2" data-kunci="E"><div class="v3-soal-head"><div class="v3-badge-row"><span class="v3-tag slate">Soal 2</span><span class="v3-tag blue">PG 5 Opsi</span></div><span class="v3-status-pill"></span></div><div class="v3-md"><p>Sistem pendingin pusat data Menara Cakra dialihkan ke generator cadangan, kecuali pasokan listrik gardu induk stabil. Setiap kali sistem pendingin dialihkan ke generator cadangan, ruang server wajib mengaktifkan mode hemat daya atau membuka katup ventilasi darurat. Apabila katup ventilasi darurat dibuka, lampu indikator merah di ruang kendali menyala. Di sisi lain, jika suhu ruang server melampaui 28°C, ruang server mengaktifkan mode hemat daya.</p><p>Malam ini, pasokan listrik gardu induk tidak stabil, sementara lampu indikator merah di ruang kendali terpantau padam. <strong>Manakah simpulan yang pasti benar mengenai kondisi pusat data Menara Cakra malam ini?</strong></p></div><div class="v3-soal-opts"><button type="button" class="v3-quiz-opt" data-quiz-key="A"><span class="v3-quiz-badge">A</span><span class="v3-quiz-text v3-inline">Ruang server mengaktifkan mode hemat daya dan suhu ruang server dipastikan melampaui 28°C.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="B"><span class="v3-quiz-badge">B</span><span class="v3-quiz-text v3-inline">Sistem pendingin tidak dialihkan ke generator cadangan karena lampu indikator merah tetap padam.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="C"><span class="v3-quiz-badge">C</span><span class="v3-quiz-text v3-inline">Katup ventilasi darurat tetap dibuka agar sistem pendingin generator cadangan bekerja normal.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="D"><span class="v3-quiz-badge">D</span><span class="v3-quiz-text v3-inline">Ruang server tidak mengaktifkan mode hemat daya karena suhu ruang server belum tentu melampaui 28°C.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="E"><span class="v3-quiz-badge">E</span><span class="v3-quiz-text v3-inline">Ruang server mengaktifkan mode hemat daya, sedangkan kondisi suhu ruang server melampaui 28°C belum dapat dipastikan.</span></button></div><div><button type="button" class="v3-acc-btn" aria-expanded="false"><span class="v3-acc-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Pembahasan &amp; Analisis Pengecoh</span></span><svg class="v3-acc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="v3-acc-body"><div class="v3-kunci-line">Kunci Jawaban: <span>E</span></div><div class="v3-md"><p><strong>Pembahasan (Pola Kecuali + Rantai Pilihan Wajib 2 Langkah + Jalan Buntu Membenarkan Akibat):</strong></p><p>Susun seluruh aturan ke bentuk panah terlebih dahulu:</p><ol><li>Pola <em>kecuali</em>: <code>¬Stabil → Generator</code></li><li><code>Generator → (Hemat daya ∨ Ventilasi darurat)</code></li><li><code>Ventilasi darurat → Lampu merah</code></li><li><code>Suhu &gt; 28°C → Hemat daya</code></li></ol><p>Tarik kesimpulan secara bertahap dari fakta <code>¬Stabil</code> dan <code>¬Lampu merah</code>:</p><ul><li>Dari (1) dan <code>¬Stabil</code> (Modus Ponens) → sistem dialihkan ke <strong>generator cadangan</strong>.</li><li>Dari (2) dan <code>Generator</code> (Modus Ponens) → berlaku kewajiban <code>Hemat daya ∨ Ventilasi darurat</code>.</li><li>Dari (3) dan <code>¬Lampu merah</code> (Modus Tollens) → katup <strong>ventilasi darurat tidak dibuka</strong> (<code>¬Ventilasi</code>).</li><li>Dengan Pilihan Wajib, gugurnya ventilasi memaksa <strong>ruang server mengaktifkan mode hemat daya</strong>.</li><li>Terakhir, pada aturan (4) <code>Suhu &gt; 28°C → Hemat daya</code>, fakta mode hemat daya aktif (<code>Q</code>) adalah jalan buntu <strong>membenarkan akibat</strong>, sehingga suhu melampaui 28°C <strong>belum dapat dipastikan</strong>.</li></ul><ul><li><strong>Opsi A salah</strong> karena terjebak membenarkan akibat pada aturan keempat—mode hemat daya aktif malam ini dipicu oleh pengalihan generator dan tertutupnya ventilasi, bukan otomatis membuktikan suhu di atas 28°C.</li><li><strong>Opsi B salah</strong> karena mencampur jalur aturan pertama dan ketiga; ketidakstabilan gardu induk sudah langsung memastikan pengalihan ke generator cadangan.</li><li><strong>Opsi C salah</strong> karena menyalahi Modus Tollens pada aturan ketiga—lampu merah yang padam membuktikan katup ventilasi darurat tidak dibuka.</li><li><strong>Opsi D salah</strong> karena mengabaikan kewajiban <em>atau</em> dari pengalihan generator yang sudah memaksa mode hemat daya aktif, meski status suhu tidak diketahui.</li></ul></div></div></div></div><div class="v3-card v3-card-stack v3-soal-card" data-soal-no="3" data-kunci="C"><div class="v3-soal-head"><div class="v3-badge-row"><span class="v3-tag slate">Soal 3</span><span class="v3-tag blue">PG 5 Opsi</span></div><span class="v3-status-pill"></span></div><div class="v3-md"><p>Setiap peserta sertifikasi auditor lingkungan yang tidak menyerahkan laporan studi kasus lapangan akan dinyatakan gugur pada tahap verifikasi berkas. Selain itu, setiap peserta yang lolos tahap verifikasi berkas wajib mengikuti ujian praktik pemetaan risiko atau wawancara panel ahli. Pada gelombang tahun ini, sebagian peserta asal Kalimantan lolos tahap verifikasi berkas, tetapi tidak mengikuti wawancara panel ahli.</p><p><strong>Manakah simpulan yang pasti benar mengenai peserta sertifikasi pada gelombang tahun ini?</strong></p></div><div class="v3-soal-opts"><button type="button" class="v3-quiz-opt" data-quiz-key="A"><span class="v3-quiz-badge">A</span><span class="v3-quiz-text v3-inline">Semua peserta asal Kalimantan telah menyerahkan laporan studi kasus lapangan serta mengikuti ujian praktik pemetaan risiko.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="B"><span class="v3-quiz-badge">B</span><span class="v3-quiz-text v3-inline">Sebagian peserta asal Kalimantan tidak menyerahkan laporan studi kasus lapangan, tetapi wajib mengikuti ujian praktik pemetaan risiko.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="C"><span class="v3-quiz-badge">C</span><span class="v3-quiz-text v3-inline">Sebagian peserta asal Kalimantan menyerahkan laporan studi kasus lapangan dan wajib mengikuti ujian praktik pemetaan risiko.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="D"><span class="v3-quiz-badge">D</span><span class="v3-quiz-text v3-inline">Sebagian peserta asal Kalimantan menyerahkan laporan studi kasus lapangan, tetapi kewajiban ujian praktik pemetaan risikonya belum pasti.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="E"><span class="v3-quiz-badge">E</span><span class="v3-quiz-text v3-inline">Semua peserta sertifikasi yang mengikuti ujian praktik pemetaan risiko dipastikan berasal dari Kalimantan dan tidak mengikuti wawancara.</span></button></div><div><button type="button" class="v3-acc-btn" aria-expanded="false"><span class="v3-acc-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Pembahasan &amp; Analisis Pengecoh</span></span><svg class="v3-acc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="v3-acc-body"><div class="v3-kunci-line">Kunci Jawaban: <span>C</span></div><div class="v3-md"><p><strong>Pembahasan (Tollens Klausa Negatif + Pilihan Wajib Atau + Batas Kuantor Sebagian):</strong></p><p>Petakan kedua aturan umum yang berlaku bagi setiap peserta:</p><ol><li><code>Tidak serah laporan (¬L) → Gugur (G)</code></li><li><code>Lolos / tidak gugur (¬G) → (Ujian praktik ∨ Wawancara panel)</code></li></ol><p>Fakta membahas subkelompok <em>sebagian peserta asal Kalimantan</em> yang lolos (<code>¬G</code>) sekaligus tidak mengikuti wawancara (<code>¬Wawancara</code>).</p><ul><li>Terapkan Modus Tollens pada (1) untuk subkelompok tersebut: karena lolos (<code>¬G</code>), ingkaran dari <code>¬L</code> saling meniadakan sehingga mereka pasti <strong>menyerahkan laporan studi kasus lapangan</strong> (<code>L</code>).</li><li>Terapkan Modus Ponens pada (2): karena lolos, mereka wajib <code>Ujian praktik ∨ Wawancara panel</code>. Karena tidak mengikuti wawancara (<code>¬Wawancara</code>), Pilihan Wajib memaksa mereka <strong>wajib mengikuti ujian praktik pemetaan risiko</strong>.</li><li>Karena fakta hanya mencakup sebagian peserta asal Kalimantan, simpulan tetap dibatasi dengan kata <strong>sebagian</strong>.</li></ul><ul><li><strong>Opsi A salah</strong> karena melompat dari premis <em>sebagian</em> menjadi kesimpulan <em>semua</em> peserta asal Kalimantan.</li><li><strong>Opsi B salah</strong> karena lupa melepas kata <em>tidak</em> pada klausa negatif saat menerapkan Modus Tollens dari fakta lolos verifikasi berkas.</li><li><strong>Opsi D salah</strong> karena gagal menerapkan aturan pilihan wajib (<code>atau</code>) setelah salah satu jalur (wawancara panel) tidak diikuti.</li><li><strong>Opsi E salah</strong> karena membalik arah hubungan kelompok dan menyamaratakan seluruh peserta ujian praktik berasal dari Kalimantan.</li></ul></div></div></div></div></section>
+      <footer class="v3-page-footer">
+        <a href="index.html" class="v3-back-footer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Kembali ke Daftar Preview</span></a>
+        <span class="v3-meta-foot">content/pu/pu-02-03.json &middot; 2027-01-01 10:13 WIB</span>
+      </footer>
+    </article>
+  </main>
+  
+<script>
+  (function () {
+    // 1. Theme toggle (default dark, persisted in localStorage)
+    const root = document.documentElement;
+    try {
+      const savedTheme = localStorage.getItem('skolace_preview_theme');
+      if (savedTheme === 'light') root.classList.remove('dark');
+      else root.classList.add('dark');
+    } catch (_) {
+      root.classList.add('dark');
+    }
+    const themeBtn = document.getElementById('v3-theme-btn');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const isDark = root.classList.toggle('dark');
+        try { localStorage.setItem('skolace_preview_theme', isDark ? 'dark' : 'light'); } catch (_) {}
+      });
+    }
+
+    // 2. Font scale controls (A- | 100% | A+), step 0.1, range 0.85..1.3
+    let fontScale = 1.0;
+    const btnDec = document.getElementById('v3-font-dec');
+    const btnReset = document.getElementById('v3-font-reset');
+    const btnInc = document.getElementById('v3-font-inc');
+    function applyFontScale(next) {
+      fontScale = Math.min(1.3, Math.max(0.85, Number(next.toFixed(2))));
+      root.style.setProperty('--font-scale', String(fontScale));
+      if (btnReset) btnReset.textContent = Math.round(fontScale * 100) + '%';
+      if (btnDec) btnDec.disabled = fontScale <= 0.85;
+      if (btnInc) btnInc.disabled = fontScale >= 1.3;
+    }
+    applyFontScale(1.0);
+    if (btnDec) btnDec.addEventListener('click', () => applyFontScale(fontScale - 0.1));
+    if (btnReset) btnReset.addEventListener('click', () => applyFontScale(1.0));
+    if (btnInc) btnInc.addEventListener('click', () => applyFontScale(fontScale + 0.1));
+
+    // 3. Progress tracking (matches AcaPeak daae53d formula)
+    const stateEl = document.getElementById('v3-state');
+    const totalTabs = Math.max(1, Number((stateEl && stateEl.dataset.totalTabs) || 1));
+    const totalSoal = Math.max(1, Number((stateEl && stateEl.dataset.totalSoal) || 1));
+    const hasTabs = Number((stateEl && stateEl.dataset.totalTabs) || 0) > 0;
+    const progressPct = document.getElementById('v3-progress-pct');
+    const progressFill = document.getElementById('v3-progress-fill');
+    const readCountEl = document.getElementById('v3-read-count');
+
+    let hookAnswered = false;
+    const readTabs = new Set();
+    const answeredSoal = new Set();
+
+    function updateProgress() {
+      let score = 10;
+      if (hookAnswered) score += 15;
+      score += Math.round((readTabs.size / totalTabs) * 55);
+      score += Math.round(Math.min(1, answeredSoal.size / totalSoal) * 20);
+      const finalScore = Math.min(100, Math.max(10, score));
+      if (progressPct) progressPct.textContent = finalScore + '%';
+      if (progressFill) progressFill.style.width = finalScore + '%';
+      if (readCountEl && hasTabs) readCountEl.textContent = readTabs.size + '/' + totalTabs + ' Selesai';
+    }
+    updateProgress();
+
+    // 4. Pemantik Logika (exam_hook) interactive options
+    const hookBtns = document.querySelectorAll('[data-hook-opt]');
+    const hookFb = document.getElementById('v3-hook-feedback');
+    const hookFbTitle = document.getElementById('v3-hook-feedback-title');
+    const hookCorrectIdx = Number((hookFb && hookFb.dataset.correctIdx) ?? -1);
+    hookBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const picked = Number(btn.dataset.hookOpt);
+        const isOk = picked === hookCorrectIdx;
+        hookAnswered = true;
+        hookBtns.forEach((b) => {
+          b.classList.remove('is-correct', 'is-warn');
+          if (Number(b.dataset.hookOpt) === picked) {
+            b.classList.add(isOk ? 'is-correct' : 'is-warn');
+          }
+        });
+        if (hookFb) {
+          hookFb.classList.add('open');
+          hookFb.classList.toggle('is-ok', isOk);
+          hookFb.classList.toggle('is-warn', !isOk);
+        }
+        if (hookFbTitle) {
+          hookFbTitle.innerHTML = isOk
+            ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Tepat Sekali!</span>'
+            : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Penjelasan Kilat:</span>';
+        }
+        updateProgress();
+      });
+    });
+
+    // 5. Zona 2 Variasi tabs + Prev/Next footer
+    const tabBtns = Array.from(document.querySelectorAll('.v3-tab-btn[data-var-idx]'));
+    const panels = Array.from(document.querySelectorAll('.v3-var-panel[data-var-idx]'));
+    const varCard = document.getElementById('v3-var-card');
+    const prevBtn = document.getElementById('v3-prev-var');
+    const nextBtn = document.getElementById('v3-next-var');
+    const counterEl = document.getElementById('v3-var-counter');
+    let activeIdx = 0;
+
+    function selectVariasi(idx) {
+      if (!panels.length) return;
+      activeIdx = Math.max(0, Math.min(panels.length - 1, idx));
+      tabBtns.forEach((b) => {
+        const isAct = Number(b.dataset.varIdx) === activeIdx;
+        b.classList.toggle('active', isAct);
+        b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        if (isAct && varCard) {
+          varCard.classList.toggle('is-tricky', b.classList.contains('is-tricky'));
+        }
+      });
+      panels.forEach((p) => {
+        p.classList.toggle('active', Number(p.dataset.varIdx) === activeIdx);
+      });
+      if (prevBtn) prevBtn.disabled = activeIdx === 0;
+      if (nextBtn) nextBtn.disabled = activeIdx === panels.length - 1;
+      if (counterEl) counterEl.textContent = (activeIdx + 1) + ' / ' + panels.length;
+    }
+
+    tabBtns.forEach((b) => b.addEventListener('click', () => selectVariasi(Number(b.dataset.varIdx))));
+    if (prevBtn) prevBtn.addEventListener('click', () => selectVariasi(activeIdx - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => selectVariasi(activeIdx + 1));
+    selectVariasi(0);
+
+    function markTabRead(varIdx) {
+      readTabs.add(varIdx);
+      const tab = document.querySelector('.v3-tab-btn[data-var-idx="' + varIdx + '"]');
+      if (tab) tab.classList.add('is-read');
+      updateProgress();
+    }
+
+    // 6. Tebak Cepat inside each Variasi panel
+    panels.forEach((panel) => {
+      const varIdx = Number(panel.dataset.varIdx);
+      const opts = panel.querySelectorAll('[data-tc-opt]');
+      const status = panel.querySelector('.v3-status-pill');
+      const explain = panel.querySelector('.v3-var-explain');
+      const directBtn = panel.querySelector('[data-reveal-var]');
+      const correctIdx = Number(panel.dataset.correctIdx ?? -1);
+
+      opts.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const picked = Number(btn.dataset.tcOpt);
+          const isOk = picked === correctIdx;
+          opts.forEach((b) => {
+            const bi = Number(b.dataset.tcOpt);
+            b.classList.remove('is-correct', 'is-correct-soft', 'is-wrong');
+            if (bi === picked) b.classList.add(isOk ? 'is-correct' : 'is-wrong');
+            else if (bi === correctIdx) b.classList.add('is-correct-soft');
+          });
+          if (status) {
+            status.classList.add('show');
+            status.classList.toggle('ok', isOk);
+            status.classList.toggle('bad', !isOk);
+            status.innerHTML = isOk ? '&#10003; Benar!' : '&#10005; Kurang Tepat';
+          }
+          if (explain) explain.classList.add('open');
+          if (directBtn) directBtn.classList.add('hidden');
+          markTabRead(varIdx);
+        });
+      });
+
+      if (directBtn) {
+        directBtn.addEventListener('click', () => {
+          opts.forEach((b) => {
+            if (Number(b.dataset.tcOpt) === correctIdx && !b.classList.contains('is-correct')) {
+              b.classList.add('is-correct-soft');
+            }
+          });
+          if (explain) explain.classList.add('open');
+          directBtn.classList.add('hidden');
+          markTabRead(varIdx);
+        });
+      }
+    });
+
+    // 7. Zona 3 Uji Pemahaman interactive 5-option buttons + accordion
+    document.querySelectorAll('.v3-soal-card[data-soal-no]').forEach((card) => {
+      const soalNo = card.dataset.soalNo;
+      const key = String(card.dataset.kunci || '').trim().toUpperCase();
+      const opts = card.querySelectorAll('[data-quiz-key]');
+      const status = card.querySelector('.v3-status-pill');
+      const accBtn = card.querySelector('.v3-acc-btn');
+      const accBody = card.querySelector('.v3-acc-body');
+
+      function setAccordion(open) {
+        if (accBtn) accBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (accBody) accBody.classList.toggle('open', open);
+      }
+
+      opts.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const picked = String(btn.dataset.quizKey || '').trim().toUpperCase();
+          const isOk = picked === key;
+          opts.forEach((b) => {
+            const bk = String(b.dataset.quizKey || '').trim().toUpperCase();
+            b.classList.remove('is-correct', 'is-correct-soft', 'is-wrong');
+            if (bk === picked) b.classList.add(isOk ? 'is-correct' : 'is-wrong');
+            else if (bk === key) b.classList.add('is-correct-soft');
+          });
+          if (status) {
+            status.classList.add('show');
+            status.classList.toggle('ok', isOk);
+            status.classList.toggle('bad', !isOk);
+            status.innerHTML = isOk ? '&#10003; Tepat' : '&#128161; Analisis';
+          }
+          setAccordion(true);
+          answeredSoal.add(soalNo);
+          updateProgress();
+        });
+      });
+
+      if (accBtn) {
+        accBtn.addEventListener('click', () => {
+          const isOpen = accBtn.getAttribute('aria-expanded') === 'true';
+          setAccordion(!isOpen);
+        });
+      }
+
+      const isianInput = card.querySelector('[data-isian-input]');
+      const isianBtn = card.querySelector('[data-isian-submit]');
+      const isianFb = card.querySelector('[data-isian-fb]');
+      if (isianInput && isianBtn) {
+        const expectedRaw = String(card.dataset.kunci || '').trim();
+        const norm = (s) => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+        const checkIsian = () => {
+          const val = isianInput.value.trim();
+          if (!val) {
+            if (isianFb) {
+              isianFb.textContent = 'Ketik jawaban terlebih dahulu.';
+              isianFb.className = 'v3-isian-fb show is-warn';
+            }
+            isianInput.focus();
+            return;
+          }
+          const isOk = norm(val) === norm(expectedRaw);
+          isianInput.classList.remove('is-correct', 'is-wrong');
+          isianInput.classList.add(isOk ? 'is-correct' : 'is-wrong');
+          if (isianFb) {
+            isianFb.className = 'v3-isian-fb show ' + (isOk ? 'is-ok' : 'is-bad');
+            isianFb.textContent = isOk
+              ? '✓ Jawaban tepat! (' + expectedRaw + ')'
+              : '✕ Kurang tepat. Kunci jawaban: ' + expectedRaw;
+          }
+          if (status) {
+            status.classList.add('show');
+            status.classList.toggle('ok', isOk);
+            status.classList.toggle('bad', !isOk);
+            status.innerHTML = isOk ? '&#10003; Tepat' : '&#128161; Analisis';
+          }
+          setAccordion(true);
+          answeredSoal.add(soalNo);
+          updateProgress();
+        };
+        isianBtn.addEventListener('click', checkIsian);
+        isianInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            checkIsian();
+          }
+        });
+      }
+    });
+  })();
+</script>
+
+  <script id="v3-ref-sync-js">
+    (function () {
+      document.querySelectorAll('.v3-ref-box').forEach((box) => {
+        const summary = box.querySelector(':scope > summary');
+        const body = box.querySelector(':scope > .v3-ref-body');
+        if (!summary || !body) return;
+        const closeBtn = body.querySelector('.v3-ref-close-btn');
+        let animTimer = null;
+        let isAnimating = false;
+        function clearAnim() {
+          if (animTimer) { clearTimeout(animTimer); animTimer = null; }
+        }
+        function openBox() {
+          if (isAnimating || box.open) return;
+          isAnimating = true;
+          clearAnim();
+          box.open = true;
+          body.style.height = '0px';
+          body.style.opacity = '0';
+          body.style.paddingTop = '0px';
+          body.style.paddingBottom = '0px';
+          const targetHeight = body.scrollHeight + 24;
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              body.style.height = targetHeight + 'px';
+              body.style.opacity = '1';
+              body.style.paddingTop = '12px';
+              body.style.paddingBottom = '12px';
+            });
+          });
+          animTimer = setTimeout(() => {
+            body.style.height = 'auto';
+            body.style.paddingTop = '';
+            body.style.paddingBottom = '';
+            isAnimating = false;
+          }, 320);
+        }
+        function closeBox(centerAfter) {
+          if (isAnimating || !box.open) return;
+          isAnimating = true;
+          clearAnim();
+          const startHeight = body.scrollHeight;
+          body.style.height = startHeight + 'px';
+          body.style.opacity = '1';
+          body.style.paddingTop = '12px';
+          body.style.paddingBottom = '12px';
+          if (centerAfter) {
+            const rect = summary.getBoundingClientRect();
+            const summaryCenterAbs = window.scrollY + rect.top + (rect.height / 2);
+            window.scrollTo({ top: Math.max(0, summaryCenterAbs - (window.innerHeight / 2)), behavior: 'smooth' });
+          }
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              body.style.height = '0px';
+              body.style.opacity = '0';
+              body.style.paddingTop = '0px';
+              body.style.paddingBottom = '0px';
+            });
+          });
+          animTimer = setTimeout(() => {
+            box.open = false;
+            body.style.height = '';
+            body.style.opacity = '';
+            body.style.paddingTop = '';
+            body.style.paddingBottom = '';
+            isAnimating = false;
+            if (centerAfter) {
+              const finalRect = summary.getBoundingClientRect();
+              const finalDelta = (finalRect.top + finalRect.height / 2) - (window.innerHeight / 2);
+              if (Math.abs(finalDelta) > 24) {
+                window.scrollTo({ top: Math.max(0, window.scrollY + finalDelta), behavior: 'smooth' });
+              }
+            }
+          }, 310);
+        }
+        summary.addEventListener('click', (e) => {
+          e.preventDefault();
+          if (box.open) closeBox(false);
+          else openBox();
+        });
+        if (closeBtn) closeBtn.addEventListener('click', () => closeBox(true));
+      });
+
+      document.querySelectorAll('[data-jump-var]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = btn.getAttribute('data-jump-var');
+          const tabBtn = document.querySelector('.v3-tab-btn[data-var-idx="' + idx + '"]');
+          const card = document.getElementById('v3-var-card');
+          if (tabBtn) tabBtn.click();
+          if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      document.querySelectorAll('[data-hp-cek-idx]').forEach((box) => {
+        const varIdx = box.getAttribute('data-hp-cek-idx');
+        const correctIdx = Number(box.getAttribute('data-correct-idx') ?? -1);
+        const opts = box.querySelectorAll('[data-hp-opt]');
+        const fb = box.querySelector('[data-hp-fb]');
+        const status = box.querySelector('[data-hp-status]');
+        const revealBtn = box.querySelector('[data-hp-reveal]');
+        const readPill = document.getElementById('v3-read-count');
+        const markRead = () => {
+          const tab = document.querySelector('.v3-tab-btn[data-var-idx="' + varIdx + '"]');
+          if (tab) tab.classList.add('is-read');
+          if (readPill) {
+            const total = document.querySelectorAll('.v3-tab-btn[data-var-idx]').length;
+            const done = document.querySelectorAll('.v3-tab-btn[data-var-idx].is-read').length;
+            readPill.textContent = done + '/' + total + ' Selesai';
+          }
+        };
+        opts.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const picked = Number(btn.getAttribute('data-hp-opt'));
+            const isOk = picked === correctIdx;
+            opts.forEach((b) => {
+              const bi = Number(b.getAttribute('data-hp-opt'));
+              b.classList.remove('is-correct', 'is-correct-soft', 'is-wrong');
+              if (bi === picked) b.classList.add(isOk ? 'is-correct' : 'is-wrong');
+              else if (bi === correctIdx) b.classList.add('is-correct-soft');
+            });
+            if (status) {
+              status.classList.add('show');
+              status.classList.toggle('ok', isOk);
+              status.classList.toggle('bad', !isOk);
+              status.innerHTML = isOk ? '&#10003; Benar!' : '&#10005; Kurang Tepat';
+            }
+            if (fb) fb.classList.add('open');
+            if (revealBtn) revealBtn.classList.add('hidden');
+            markRead();
+          });
+        });
+        if (revealBtn) {
+          revealBtn.addEventListener('click', () => {
+            opts.forEach((b) => {
+              if (Number(b.getAttribute('data-hp-opt')) === correctIdx && !b.classList.contains('is-correct')) {
+                b.classList.add('is-correct-soft');
+              }
+            });
+            if (fb) fb.classList.add('open');
+            revealBtn.classList.add('hidden');
+            markRead();
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
