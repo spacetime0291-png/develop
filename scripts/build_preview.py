@@ -6155,12 +6155,165 @@ def _render_v3_materi_lengkap(dml: dict) -> str:
     )
 
 
+def _render_hp_steps(steps: object) -> str:
+    if not isinstance(steps, list) or not steps:
+        return ""
+    rows: list[str] = []
+    for idx, st in enumerate(steps, start=1):
+        if not isinstance(st, dict):
+            continue
+        op = str(st.get("operasi") or "").strip()
+        alasan = str(st.get("alasan") or "").strip()
+        op_html = render_inline_md(f"${op}$") if op else ""
+        alasan_html = render_inline_md(alasan) if alasan else ""
+        rows.append(
+            '<div class="v3-hp-step">'
+            f'<span class="v3-hp-step-no">{idx}</span>'
+            '<div class="v3-hp-step-body">'
+            f'<div class="v3-hp-step-math">{op_html}</div>'
+            + (f'<div class="v3-hp-step-why v3-inline">{alasan_html}</div>' if alasan_html else "")
+            + "</div></div>"
+        )
+    return f'<div class="v3-hp-steps">{"".join(rows)}</div>' if rows else ""
+
+
+def _render_hp_example(ex: object, step_badge: str, is_utbk: bool = False) -> str:
+    if not isinstance(ex, dict):
+        return ""
+    judul = str(ex.get("judul") or ("Variasi Ujian" if is_utbk else "Contoh Dasar")).strip()
+    soal = str(ex.get("soal") or "").strip()
+    hasil = str(ex.get("hasil_akhir") or "").strip()
+    taktis = ex.get("jalur_taktis") if isinstance(ex.get("jalur_taktis"), dict) else None
+    taktis_html = ""
+    if taktis and str(taktis.get("langkah") or "").strip():
+        syarat_t = str(taktis.get("syarat") or "").strip()
+        syarat_html = f' <span class="v3-hp-taktis-cond">({render_inline_md(syarat_t)})</span>' if syarat_t else ""
+        langkah_html = render_inline_md(str(taktis.get("langkah") or ""))
+        taktis_html = (
+            '<div class="v3-hp-taktis">'
+            f'<div class="v3-hp-taktis-head">Jalur Cepat{syarat_html}</div>'
+            f'<div class="v3-md">{langkah_html}</div>'
+            "</div>"
+        )
+    cls = "v3-hp-block is-utbk" if is_utbk else "v3-hp-block is-base"
+    soal_html = f'<div class="v3-hp-soal v3-md">{render_block_md(soal)}</div>' if soal else ""
+    hasil_html = (
+        f'<div class="v3-hp-result"><span class="v3-hp-res-lbl">Hasil:</span> '
+        f'<span class="v3-inline">{render_inline_md(hasil)}</span></div>'
+        if hasil
+        else ""
+    )
+    return (
+        f'<div class="{cls}">'
+        '<div class="v3-hp-block-head">'
+        f'<span class="v3-hp-step-pill">{html.escape(step_badge)}</span>'
+        f'<span class="v3-hp-block-title v3-inline">{render_inline_md(judul)}</span>'
+        "</div>"
+        f"{soal_html}"
+        f"{_render_hp_steps(ex.get('langkah_vertikal'))}"
+        f"{hasil_html}"
+        f"{taktis_html}"
+        "</div>"
+    )
+
+
+def _render_hp_panel(v: dict, i: int, sparkle_svg: str) -> str:
+    no = int(v.get("nomor_variasi") or (i + 1))
+    nama = str(v.get("nama_variasi") or f"Sub-konsep {no}")
+    ia = v.get("inti_aturan") if isinstance(v.get("inti_aturan"), dict) else {}
+    rumus = str(ia.get("rumus_latex") or "").strip()
+    aturan = str(ia.get("aturan_markdown") or "").strip()
+    syarat = str(ia.get("syarat_wajib") or "").strip()
+    mini = str(ia.get("contoh_mini") or "").strip()
+    salah = str(ia.get("salah_umum") or "").strip()
+    kunci = str(v.get("kunci_pembeda") or "").strip()
+    cek = v.get("cek_cepat") if isinstance(v.get("cek_cepat"), dict) else {}
+    ck_opsi = cek.get("opsi") if isinstance(cek.get("opsi"), list) else []
+    ck_ans = cek.get("jawaban_benar_index")
+    ck_q = str(cek.get("pertanyaan") or "").strip()
+    ck_exp = str(cek.get("penjelasan_kilat") or "").strip()
+
+    ia_judul = render_inline_md(str(ia.get("judul") or "Aturan Utama"))
+    rumus_html = f'<div class="v3-hp-formula">{render_inline_md("$$" + rumus + "$$")}</div>' if rumus else ""
+    aturan_html = f'<div class="v3-hp-rule-text v3-md">{render_block_md(aturan)}</div>' if aturan else ""
+    syarat_html = (
+        f'<div class="v3-hp-cond"><span class="v3-hp-tag-lbl">Syarat:</span> '
+        f'<span class="v3-inline">{render_inline_md(syarat)}</span></div>'
+        if syarat
+        else ""
+    )
+    mini_html = (
+        f'<div class="v3-hp-mini"><span class="v3-hp-tag-lbl is-ok">Contoh mini:</span> '
+        f'<span class="v3-inline">{render_inline_md(mini)}</span></div>'
+        if mini
+        else ""
+    )
+    salah_html = (
+        f'<div class="v3-hp-wrong"><span class="v3-hp-tag-lbl is-err">Salah umum:</span> '
+        f'<span class="v3-inline">{render_inline_md(salah)}</span></div>'
+        if salah
+        else ""
+    )
+    inti_html = (
+        '<div class="v3-hp-block is-rule">'
+        '<div class="v3-hp-block-head">'
+        '<span class="v3-hp-step-pill is-blue">1. Inti &amp; Syarat</span>'
+        f'<span class="v3-hp-block-title v3-inline">{ia_judul}</span>'
+        "</div>"
+        f"{rumus_html}{aturan_html}{syarat_html}{mini_html}{salah_html}"
+        "</div>"
+    )
+
+    vis_v = render_visual(v.get("visual"))
+    vis_html = f'<div class="v3-svg-wrap">{vis_v}</div>' if vis_v else ""
+    dasar_html = _render_hp_example(v.get("contoh_dasar"), "2. Contoh Dasar", is_utbk=False)
+    utbk_html = _render_hp_example(v.get("contoh_utbk"), "3. Variasi UTBK", is_utbk=True)
+    kunci_html = (
+        f'<div class="v3-kunci-card"><div class="v3-kunci-head">{sparkle_svg}'
+        "<span>Kunci Pembeda:</span></div>"
+        f'<div class="v3-md">{render_block_md(kunci)}</div></div>'
+        if kunci
+        else ""
+    )
+
+    cek_html = ""
+    if ck_opsi:
+        ck_btns = "".join(
+            f'<button type="button" class="v3-opt-btn v3-inline" data-hp-opt="{oi}">{render_inline_md(str(op))}</button>'
+            for oi, op in enumerate(ck_opsi)
+        )
+        ck_q_html = f'<div class="v3-hp-soal v3-md">{render_block_md(ck_q)}</div>' if ck_q else ""
+        cek_html = (
+            f'<div class="v3-hp-cek" data-hp-cek-idx="{i}" data-correct-idx="{ck_ans if ck_ans is not None else -1}">'
+            '<div class="v3-hp-cek-head">'
+            '<span class="v3-hp-step-pill is-green">4. Cek Cepat</span>'
+            '<span class="v3-status-pill" data-hp-status></span></div>'
+            f"{ck_q_html}"
+            f'<div class="v3-tc-list">{ck_btns}</div>'
+            '<button type="button" class="v3-reveal-link" data-hp-reveal>Lihat jawaban &amp; penjelasan</button>'
+            '<div class="v3-hp-cek-fb" data-hp-fb>'
+            f'<div class="v3-md">{render_block_md(ck_exp)}</div>'
+            "</div></div>"
+        )
+
+    return (
+        f'<div class="v3-var-panel v3-hp-panel{" active" if i == 0 else ""}" role="tabpanel" '
+        f'data-var-idx="{i}" data-correct-idx="-1">'
+        '<div class="v3-var-panel-head">'
+        f'<div class="v3-badge-row"><span class="v3-tag">Sub-konsep {no}</span></div>'
+        f'<h3 class="v3-var-title v3-inline">{render_inline_md(nama)}</h3></div>'
+        f"{vis_html}{inti_html}{dasar_html}{utbk_html}{kunci_html}{cek_html}"
+        "</div>"
+    )
+
+
 def render_preview_v3_page(data: dict, meta: dict | None = None) -> tuple[str, str, int, int]:
     """Render halaman preview interaktif sesuai desain AcaPeak commit daae53d (25 Des 2026)."""
     kode = str(data.get("kode_subbab") or (meta or {}).get("kode") or "")
     subtes = str(data.get("subtes") or (meta or {}).get("subtes") or "PU")
     bab = str(data.get("bab") or "").strip()
     judul = str(data.get("judul_subbab") or kode)
+    is_hitungan_padat = str(data.get("mode_belajar") or "").strip().lower() == "hitungan_padat"
     z1 = data.get("zona_1_peta_taktis") or {}
     frek = clean_freq_label(str(z1.get("frekuensi_utbk") or ""))
 
@@ -6211,10 +6364,29 @@ def render_preview_v3_page(data: dict, meta: dict | None = None) -> tuple[str, s
             '</div></div>'
         )
 
-    # Divider + Gambaran Garis Besar
+    # Divider + Gambaran Garis Besar (atau Peta Topik klik-langsung untuk hitungan_padat)
+    variasi_preview = [v for v in (data.get("zona_2_variasi_inti") or []) if isinstance(v, dict)]
     tabel = z1.get("tabel_garis_besar")
     konsep_raw = str(z1.get("konsep_inti_markdown") or "").strip()
-    if (isinstance(tabel, dict) and tabel.get("baris")) or konsep_raw:
+    if is_hitungan_padat:
+        nav_items = []
+        for idx_p, vp in enumerate(variasi_preview):
+            vno = int(vp.get("nomor_variasi") or (idx_p + 1))
+            lbl = str(vp.get("label_singkat") or vp.get("nama_variasi") or f"Topik {vno}").strip()
+            nav_items.append(
+                f'<button type="button" class="v3-hp-map-btn" data-jump-var="{idx_p}">'
+                f'<span class="v3-hp-map-no">{vno}</span>'
+                f'<span class="v3-hp-map-lbl">{html.escape(lbl)}</span></button>'
+            )
+        if konsep_raw or nav_items:
+            z1_parts.append(
+                '<div class="v3-blue-card v3-hp-orient">'
+                '<div class="v3-card-head"><h2>Peta Sub-konsep</h2></div>'
+                + (f'<div class="v3-md v3-hp-orient-txt">{render_block_md(konsep_raw)}</div>' if konsep_raw else "")
+                + (f'<div class="v3-hp-map-grid">{"".join(nav_items)}</div>' if nav_items else "")
+                + "</div>"
+            )
+    elif (isinstance(tabel, dict) and tabel.get("baris")) or konsep_raw:
         z1_parts.append(
             '<div class="v3-divider"><div class="v3-divider-line"></div>'
             '<span class="v3-divider-pill">&#128216; Gambaran Garis Besar</span></div>'
@@ -6241,11 +6413,12 @@ def render_preview_v3_page(data: dict, meta: dict | None = None) -> tuple[str, s
         if vis_html:
             z1_parts.append(f'<div class="v3-card">{vis_html}</div>')
 
-    # List Lengkap Materi (TABEL_LACI -> kotak dropdown kontras bertabel)
+    # List Lengkap Materi (untuk hitungan_padat dipindah ke bawah setelah latihan sebagai review H-7)
     dml = z1.get("detail_materi_lengkap")
+    dml_html = ""
     if isinstance(dml, dict) and dml.get("kelompok"):
         dml_html = _render_v3_materi_lengkap(dml)
-        if dml_html:
+        if dml_html and not is_hitungan_padat:
             z1_parts.append(dml_html)
 
     # Wacana Utama Bersama (opsional)
@@ -6272,10 +6445,16 @@ def render_preview_v3_page(data: dict, meta: dict | None = None) -> tuple[str, s
     # Zona 2 — Variasi Pola Soal
     variasi_list = [v for v in (data.get("zona_2_variasi_inti") or []) if isinstance(v, dict)]
     if variasi_list:
-        sections.append(
-            '<div class="v3-divider"><div class="v3-divider-line solid"></div>'
-            '<span class="v3-divider-pill zone">Zona 2 &bull; Variasi Pola Soal</span></div>'
-        )
+        if is_hitungan_padat:
+            sections.append(
+                '<div class="v3-divider"><div class="v3-divider-line solid"></div>'
+                '<span class="v3-divider-pill zone">Sub-konsep Inti</span></div>'
+            )
+        else:
+            sections.append(
+                '<div class="v3-divider"><div class="v3-divider-line solid"></div>'
+                '<span class="v3-divider-pill zone">Zona 2 &bull; Variasi Pola Soal</span></div>'
+            )
         cats = [str(v.get("kategori_variasi") or "Variasi").strip() for v in variasi_list]
         has_split = len(set(cats)) > 1 and any(
             int(v.get("nomor_variasi") or (i + 1)) >= 6 for i, v in enumerate(variasi_list)
@@ -6319,6 +6498,9 @@ def render_preview_v3_page(data: dict, meta: dict | None = None) -> tuple[str, s
 
         panels_html: list[str] = []
         for i, v in enumerate(variasi_list):
+            if is_hitungan_padat:
+                panels_html.append(_render_hp_panel(v, i, sparkle_svg))
+                continue
             no = int(v.get("nomor_variasi") or (i + 1))
             is_tricky = has_split and no >= 6
             nama = str(v.get("nama_variasi") or f"Variasi {no}")
@@ -6387,9 +6569,14 @@ def render_preview_v3_page(data: dict, meta: dict | None = None) -> tuple[str, s
                 '</div>'
             )
 
+        z2_heading = (
+            f"Eksplorasi {len(variasi_list)} Sub-konsep"
+            if is_hitungan_padat
+            else f"Eksplorasi {len(variasi_list)} Variasi Pola Soal"
+        )
         z2_parts = [
             '<div class="v3-z2-head">'
-            f'<h2 id="zona2-title">Eksplorasi {len(variasi_list)} Variasi Pola Soal</h2>'
+            f'<h2 id="zona2-title">{z2_heading}</h2>'
             f'<span class="v3-count-pill" id="v3-read-count">0/{len(variasi_list)} Selesai</span></div>',
             nav_html,
             f'<div class="v3-var-card" id="v3-var-card">{"".join(panels_html)}'
@@ -6410,10 +6597,16 @@ def render_preview_v3_page(data: dict, meta: dict | None = None) -> tuple[str, s
     # Zona 3 — Uji Pemahaman
     soal_list = [s for s in (data.get("zona_3_uji_pemahaman") or []) if isinstance(s, dict)]
     if soal_list:
-        sections.append(
-            '<div class="v3-divider"><div class="v3-divider-line solid"></div>'
-            '<span class="v3-divider-pill zone">Zona 3 &bull; Uji Pemahaman</span></div>'
-        )
+        if is_hitungan_padat:
+            sections.append(
+                '<div class="v3-divider"><div class="v3-divider-line solid"></div>'
+                '<span class="v3-divider-pill zone">Uji Campuran</span></div>'
+            )
+        else:
+            sections.append(
+                '<div class="v3-divider"><div class="v3-divider-line solid"></div>'
+                '<span class="v3-divider-pill zone">Zona 3 &bull; Uji Pemahaman</span></div>'
+            )
         soal_cards = []
         for idx, s in enumerate(soal_list, start=1):
             no = s.get("nomor_soal") or idx
@@ -6484,13 +6677,25 @@ def render_preview_v3_page(data: dict, meta: dict | None = None) -> tuple[str, s
                 + '</div>'
             )
 
+        if is_hitungan_padat:
+            z3_head_html = (
+                '<div class="v3-z3-head"><span class="v3-eyebrow-muted" style="text-transform:uppercase;letter-spacing:.05em;font-weight:700;">Lintas Sub-konsep</span>'
+                f'<h2 id="zona3-title">Uji Campuran ({len(soal_list)} Soal)</h2></div>'
+            )
+        else:
+            z3_head_html = (
+                '<div class="v3-z3-head"><span class="v3-eyebrow-muted" style="text-transform:uppercase;letter-spacing:.05em;font-weight:700;">Zona 3 &bull; Active Recall</span>'
+                f'<h2 id="zona3-title">Uji Pemahaman ({len(soal_list)} Soal Sulit &mdash; 5 Opsi UTBK)</h2></div>'
+            )
         sections.append(
             '<section class="v3-zone" aria-labelledby="zona3-title">'
-            '<div class="v3-z3-head"><span class="v3-eyebrow-muted" style="text-transform:uppercase;letter-spacing:.05em;font-weight:700;">Zona 3 &bull; Active Recall</span>'
-            f'<h2 id="zona3-title">Uji Pemahaman ({len(soal_list)} Soal Sulit &mdash; 5 Opsi UTBK)</h2></div>'
+            + z3_head_html
             + "".join(soal_cards)
             + '</section>'
         )
+
+    if is_hitungan_padat and dml_html:
+        sections.append(f'<section class="v3-zone" aria-label="Kartu Rumus Cepat">{dml_html}</section>')
 
     return judul, "\n".join(sections), len(variasi_list), len(soal_list)
 
@@ -6809,6 +7014,264 @@ def wrap_preview_v3_html(
       border: 1px solid rgba(245, 158, 11, 0.35);
     }}
     html.dark .v3-isian-fb.is-warn {{ color: #FCD34D; }}
+    .v3-hp-orient-txt {{ margin-bottom: 10px; }}
+    .v3-hp-map-grid {{
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }}
+    .v3-hp-map-btn {{
+      appearance: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      text-align: left;
+      padding: 8px 9px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-strong);
+      font-size: calc(12.5px * var(--font-scale));
+      font-weight: 700;
+      line-height: 1.28;
+      min-width: 0;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }}
+    html.dark .v3-hp-map-btn {{
+      background: #132038;
+      border-color: rgba(56, 189, 248, 0.28);
+      color: #E2E8F0;
+    }}
+    .v3-hp-map-btn:hover {{ border-color: var(--accent); }}
+    .v3-hp-map-btn:active {{ transform: scale(0.985); }}
+    .v3-hp-map-no {{
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(56, 189, 248, 0.16);
+      color: #0369A1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+      font-weight: 800;
+    }}
+    html.dark .v3-hp-map-no {{
+      background: rgba(56, 189, 248, 0.22);
+      color: #7DD3FC;
+    }}
+    .v3-hp-map-lbl {{
+      overflow-wrap: break-word;
+      min-width: 0;
+    }}
+    .v3-hp-panel {{ display: none; flex-direction: column; gap: 11px; }}
+    .v3-hp-panel.active {{ display: flex; }}
+    .v3-hp-block {{
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 11px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }}
+    html.dark .v3-hp-block {{
+      background: #0F172A;
+      border-color: #1E293B;
+    }}
+    .v3-hp-block.is-rule {{
+      border-color: rgba(14, 165, 233, 0.45);
+      background: rgba(14, 165, 233, 0.05);
+    }}
+    html.dark .v3-hp-block.is-rule {{
+      border-color: rgba(56, 189, 248, 0.35);
+      background: rgba(14, 116, 144, 0.11);
+    }}
+    .v3-hp-block.is-utbk {{
+      border-color: rgba(245, 158, 11, 0.42);
+    }}
+    html.dark .v3-hp-block.is-utbk {{
+      border-color: rgba(251, 191, 36, 0.3);
+    }}
+    .v3-hp-block-head {{
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }}
+    .v3-hp-step-pill {{
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: calc(11px * var(--font-scale));
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      background: rgba(148, 163, 184, 0.2);
+      color: var(--text-strong);
+    }}
+    .v3-hp-step-pill.is-blue {{
+      background: rgba(14, 165, 233, 0.18);
+      color: #0369A1;
+    }}
+    html.dark .v3-hp-step-pill.is-blue {{
+      background: rgba(56, 189, 248, 0.2);
+      color: #7DD3FC;
+    }}
+    .v3-hp-step-pill.is-green {{
+      background: rgba(16, 185, 129, 0.18);
+      color: #047857;
+    }}
+    html.dark .v3-hp-step-pill.is-green {{
+      background: rgba(34, 197, 94, 0.2);
+      color: #4ADE80;
+    }}
+    .v3-hp-block-title {{
+      font-size: calc(13.5px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text-strong);
+    }}
+    .v3-hp-formula {{
+      overflow-x: auto;
+      max-width: 100%;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-align: center;
+      font-size: calc(14px * var(--font-scale));
+    }}
+    html.dark .v3-hp-formula {{
+      background: #0B1120;
+      border-color: #1E293B;
+    }}
+    .v3-hp-rule-text {{ font-size: calc(13.5px * var(--font-scale)); line-height: 1.55; }}
+    .v3-hp-cond, .v3-hp-mini, .v3-hp-wrong {{
+      font-size: calc(12.8px * var(--font-scale));
+      line-height: 1.48;
+      padding: 6px 9px;
+      border-radius: 8px;
+      border-left: 3px solid var(--border-strong);
+      background: var(--surface);
+    }}
+    html.dark .v3-hp-cond {{ background: rgba(15, 23, 42, 0.85); border-left-color: #64748B; }}
+    .v3-hp-mini {{ border-left-color: #10B981; background: rgba(16, 185, 129, 0.08); }}
+    html.dark .v3-hp-mini {{ background: rgba(20, 83, 45, 0.22); border-left-color: #22C55E; }}
+    .v3-hp-wrong {{ border-left-color: #EF4444; background: rgba(239, 68, 68, 0.08); }}
+    html.dark .v3-hp-wrong {{ background: rgba(127, 29, 29, 0.24); border-left-color: #EF4444; }}
+    .v3-hp-tag-lbl {{ font-weight: 800; color: var(--text-strong); }}
+    .v3-hp-tag-lbl.is-ok {{ color: #047857; }}
+    html.dark .v3-hp-tag-lbl.is-ok {{ color: #4ADE80; }}
+    .v3-hp-tag-lbl.is-err {{ color: #B91C1C; }}
+    html.dark .v3-hp-tag-lbl.is-err {{ color: #FCA5A5; }}
+    .v3-hp-soal {{
+      font-size: calc(13.8px * var(--font-scale));
+      line-height: 1.55;
+      color: var(--text-strong);
+    }}
+    .v3-hp-steps {{ display: flex; flex-direction: column; gap: 6px; }}
+    .v3-hp-step {{
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      min-width: 0;
+    }}
+    html.dark .v3-hp-step {{ background: #0B1120; border-color: #1E293B; }}
+    .v3-hp-step-no {{
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      margin-top: 1px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.2);
+      color: var(--text-strong);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }}
+    .v3-hp-step-body {{ flex: 1 1 auto; min-width: 0; }}
+    .v3-hp-step-math {{
+      overflow-x: auto;
+      max-width: 100%;
+      font-size: calc(13.6px * var(--font-scale));
+      color: var(--text-strong);
+    }}
+    .v3-hp-step-why {{
+      margin-top: 2px;
+      font-size: calc(12px * var(--font-scale));
+      color: var(--text-muted);
+      line-height: 1.38;
+    }}
+    .v3-hp-result {{
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      font-size: calc(13.4px * var(--font-scale));
+      font-weight: 700;
+      color: #065F46;
+    }}
+    html.dark .v3-hp-result {{ color: #6EE7B7; }}
+    .v3-hp-res-lbl {{ font-weight: 800; }}
+    .v3-hp-taktis {{
+      padding: 8px 10px;
+      border-radius: 9px;
+      border-left: 3px solid #F59E0B;
+      background: rgba(245, 158, 11, 0.1);
+      font-size: calc(12.8px * var(--font-scale));
+      line-height: 1.48;
+    }}
+    html.dark .v3-hp-taktis {{
+      background: rgba(245, 158, 11, 0.12);
+      border-left-color: #FBBF24;
+    }}
+    .v3-hp-taktis-head {{
+      font-weight: 800;
+      color: #B45309;
+      margin-bottom: 3px;
+    }}
+    html.dark .v3-hp-taktis-head {{ color: #FCD34D; }}
+    .v3-hp-taktis-cond {{ font-weight: 600; color: var(--text-muted); }}
+    .v3-hp-cek {{
+      border: 1.5px solid rgba(16, 185, 129, 0.38);
+      border-radius: 12px;
+      padding: 11px;
+      background: rgba(16, 185, 129, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }}
+    html.dark .v3-hp-cek {{
+      background: rgba(20, 83, 45, 0.14);
+      border-color: rgba(34, 197, 94, 0.36);
+    }}
+    .v3-hp-cek-head {{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }}
+    .v3-hp-cek-fb {{
+      display: none;
+      padding: 9px 10px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      font-size: calc(13px * var(--font-scale));
+      line-height: 1.5;
+    }}
+    html.dark .v3-hp-cek-fb {{ background: #0B1120; }}
+    .v3-hp-cek-fb.open {{ display: block; }}
   </style>{KATEX_HEAD}
 </head>
 <body>
@@ -6925,6 +7388,68 @@ def wrap_preview_v3_html(
           else openBox();
         }});
         if (closeBtn) closeBtn.addEventListener('click', () => closeBox(true));
+      }});
+
+      document.querySelectorAll('[data-jump-var]').forEach((btn) => {{
+        btn.addEventListener('click', () => {{
+          const idx = btn.getAttribute('data-jump-var');
+          const tabBtn = document.querySelector('.v3-tab-btn[data-var-idx="' + idx + '"]');
+          const card = document.getElementById('v3-var-card');
+          if (tabBtn) tabBtn.click();
+          if (card) card.scrollIntoView({{ behavior: 'smooth', block: 'start' }});
+        }});
+      }});
+
+      document.querySelectorAll('[data-hp-cek-idx]').forEach((box) => {{
+        const varIdx = box.getAttribute('data-hp-cek-idx');
+        const correctIdx = Number(box.getAttribute('data-correct-idx') ?? -1);
+        const opts = box.querySelectorAll('[data-hp-opt]');
+        const fb = box.querySelector('[data-hp-fb]');
+        const status = box.querySelector('[data-hp-status]');
+        const revealBtn = box.querySelector('[data-hp-reveal]');
+        const readPill = document.getElementById('v3-read-count');
+        const markRead = () => {{
+          const tab = document.querySelector('.v3-tab-btn[data-var-idx="' + varIdx + '"]');
+          if (tab) tab.classList.add('is-read');
+          if (readPill) {{
+            const total = document.querySelectorAll('.v3-tab-btn[data-var-idx]').length;
+            const done = document.querySelectorAll('.v3-tab-btn[data-var-idx].is-read').length;
+            readPill.textContent = done + '/' + total + ' Selesai';
+          }}
+        }};
+        opts.forEach((btn) => {{
+          btn.addEventListener('click', () => {{
+            const picked = Number(btn.getAttribute('data-hp-opt'));
+            const isOk = picked === correctIdx;
+            opts.forEach((b) => {{
+              const bi = Number(b.getAttribute('data-hp-opt'));
+              b.classList.remove('is-correct', 'is-correct-soft', 'is-wrong');
+              if (bi === picked) b.classList.add(isOk ? 'is-correct' : 'is-wrong');
+              else if (bi === correctIdx) b.classList.add('is-correct-soft');
+            }});
+            if (status) {{
+              status.classList.add('show');
+              status.classList.toggle('ok', isOk);
+              status.classList.toggle('bad', !isOk);
+              status.innerHTML = isOk ? '&#10003; Benar!' : '&#10005; Kurang Tepat';
+            }}
+            if (fb) fb.classList.add('open');
+            if (revealBtn) revealBtn.classList.add('hidden');
+            markRead();
+          }});
+        }});
+        if (revealBtn) {{
+          revealBtn.addEventListener('click', () => {{
+            opts.forEach((b) => {{
+              if (Number(b.getAttribute('data-hp-opt')) === correctIdx && !b.classList.contains('is-correct')) {{
+                b.classList.add('is-correct-soft');
+              }}
+            }});
+            if (fb) fb.classList.add('open');
+            revealBtn.classList.add('hidden');
+            markRead();
+          }});
+        }}
       }});
     }})();
   </script>

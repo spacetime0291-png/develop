@@ -4,8 +4,9 @@
   "bab": "Bab 1: Bilangan dan Operasi Aljabar",
   "judul_subbab": "Sifat Bilangan (Bulat, Prima, KPK, FPB)",
   "klasifikasi_materi": "INTI",
+  "mode_belajar": "hitungan_padat",
   "zona_1_peta_taktis": {
-    "estimasi_menit_baca": 7,
+    "estimasi_menit_baca": 8,
     "frekuensi_utbk": "Sangat Tinggi",
     "exam_hook": {
       "pertanyaan_pemantik": "Diketahui $x$ adalah bilangan bulat. Jika $x^2$ habis dibagi $4$, apakah $x$ pasti habis dibagi $4$?",
@@ -16,188 +17,492 @@
       "jawaban_benar_index": 1,
       "penjelasan_kilat": "Uji dengan $x = 2$: nilai $x^2 = 4$ jelas habis dibagi $4$, padahal $2$ bukan kelipatan $4$. Menguadratkan bilangan otomatis menggandakan pangkat setiap faktor primanya ($2^1 \\to 2^2 = 4$)."
     },
-    "konsep_inti_markdown": "Soal sifat bilangan di Pengetahuan Kuantitatif jarang menuntut hitungan besar. Kuncinya adalah mengenali struktur angka—seperti ganjil-genap, faktor prima, atau sisa bagi—lalu menguji kasus tepi ($0$, negatif, dan pecahan) sebelum menyimpulkan.",
-    "tabel_garis_besar": {
-      "judul": "Peta Cepat Sifat & Rumus Bilangan",
-      "catatan_atas_markdown": null,
-      "label_kolom": {
-        "kolom_1": "Pola & Rumus",
-        "kolom_2": "Cara Pakai",
-        "kolom_3": "Salah Jika"
-      },
-      "baris": [
-        {
-          "nama_pola": "Paritas & Tanda Pangkat",
-          "simbol": "a² ≥ 0",
-          "contoh": "Jika $n$ ganjil, maka $5n + 3$ pasti genap (ganjil $+$ ganjil).",
-          "cara_baca": "Sama jenis dijumlahkan hasilnya genap; perkalian cukup memuat satu genap agar genap. Pangkat genap membuat bilangan tak nol jadi positif.",
-          "aturan_salah": "Lupa mengecek kemungkinan $0$ (genap & netral) atau bilangan negatif.",
-          "contoh_salah": "Mengira $y^2 > 0$ selalu benar padahal saat $y = 0$ nilainya $0$."
-        },
-        {
-          "nama_pola": "Habis Dibagi & Sisa (Modulo)",
-          "simbol": "a mod m",
-          "contoh": "$5148$ habis dibagi $9$ ($5+1+4+8=18$) dan habis dibagi $4$ ($48$ kelipatan $4$).",
-          "cara_baca": "Habis dibagi $3/9$ cek jumlah digit; habis dibagi $4$ cek $2$ digit akhir; sisa perkalian/pangkat cukup pakai sisa basisnya.",
-          "aturan_salah": "Memakai pangkat $0$ saat pangkat habis dibagi $4$ pada siklus satuan.",
-          "contoh_salah": "Sisa $20 \\div 4 = 0$ lalu dihitung $2^0 = 1$, padahal satuan $2^{20}$ sama dengan $2^4 \\to 6$."
-        },
-        {
-          "nama_pola": "Prima & Banyak Faktor Positif",
-          "simbol": "(a+1)(b+1)",
-          "contoh": "$72 = 2^3 \\times 3^2$ memiliki $(3+1)(2+1) = 12$ faktor positif.",
-          "cara_baca": "Ubah ke faktorisasi prima dulu, lalu kalikan setiap $(\\text{pangkat} + 1)$. Satu-satunya bilangan prima genap adalah $2$.",
-          "aturan_salah": "Basis belum prima atau menganggap $1$ sebagai bilangan prima.",
-          "contoh_salah": "Menghitung faktor $36 = 4^1 \\times 9^1$ jadi $(1+1)(1+1) = 4$, padahal aslinya $9$."
-        },
-        {
-          "nama_pola": "Hubungan KPK & FPB",
-          "simbol": "KPK × FPB = a·b",
-          "contoh": "Jika $\\text{FPB}(a, 18) = 6$ dan $\\text{KPK}(a, 18) = 90$, maka $a = \\frac{6 \\times 90}{18} = 30$.",
-          "cara_baca": "Misalkan $a = d \\cdot p$ dan $b = d \\cdot q$ dengan $d = \\text{FPB}$ serta $\\text{FPB}(p, q) = 1$, lalu gunakan $\\text{KPK} = d \\cdot p \\cdot q$.",
-          "aturan_salah": "Lupa syarat $p$ dan $q$ harus saling prima, atau memakai rumus untuk $3$ bilangan.",
-          "contoh_salah": "Memilih pasangan $(p, q) = (2, 4)$ padahal $\\text{FPB}(2, 4) = 2 \\neq 1$."
-        },
-        {
-          "nama_pola": "Pecahan & Desimal Berulang",
-          "simbol": "0,ab = ab/99",
-          "contoh": "$0{,}2727\\dots = \\frac{27}{99} = \\frac{3}{11}$; untuk $x = \\frac{1}{4}$, berlaku $x^2 < x < \\sqrt{x}$.",
-          "cara_baca": "Desimal berulang $n$ digit berpenyebut angka $9$ sebanyak $n$ kali. Pada rentang $0 < x < 1$, pemangkatan justru mengecilkan nilai.",
-          "aturan_salah": "Menyamaratakan sifat bulat $x^2 > x$ ke pecahan di antara $0$ dan $1$.",
-          "contoh_salah": "Menyimpulkan $x^2 > x$ untuk semua $x > 0$, padahal untuk $x = 0{,}5$ justru $0{,}25 < 0{,}5$."
-        },
-        {
-          "nama_pola": "Berurutan & Nilai Tempat Digit",
-          "simbol": "10a + b",
-          "contoh": "Tiga ganjil berurutan dimisalkan $n-2, n, n+2$; bilangan dua digit $\\overline{ab} = 10a + b$.",
-          "cara_baca": "Pakai bentuk simetris agar suku saling mencoret saat dijumlahkan. Selisih $\\overline{ab} - \\overline{ba}$ selalu sama dengan $9(a-b)$.",
-          "aturan_salah": "Membaca notasi digit $\\overline{ab}$ sebagai perkalian $a \\times b$.",
-          "contoh_salah": "Menulis nilai bilangan dua digit $\\overline{ab}$ sebagai $a + b$ atau $a \\cdot b$."
-        }
-      ],
-      "catatan_bawah_markdown": null
-    },
+    "konsep_inti_markdown": "Setiap sifat bilangan di sini dipelajari satu per satu: pahami **aturan & syaratnya**, ikuti **contoh dasar**, bedah **variasi ujian**, baru uji lewat **cek cepat** di akhir kartu. Pilih sub-konsep di bawah untuk langsung mulai.",
+    "tabel_garis_besar": null,
     "radar_jebakan_utbk": [
-      "Pada soal **Kecukupan Data** atau **Kuantitas P vs Q** yang hanya menyebut *bilangan real* atau *bilangan bulat*, selalu uji angka $0$, negatif ($-1, -2$), dan pecahan ($\\frac{1}{2}$) sebelum memastikan satu arah hubungan.",
+      "Jika soal hanya menyebut *bilangan real* atau *bilangan bulat* (tanpa kata *positif*), selalu uji angka $0$, negatif ($-1, -2$), dan pecahan ($\\frac{1}{2}$) sebelum memastikan satu arah hubungan.",
       "Dua bilangan **saling prima** ($\\text{FPB} = 1$) tidak harus berupa bilangan prima—contohnya $8$ dan $9$ keduanya komposit, tetapi tetap saling prima."
     ],
     "stimulus_utama_bersama": null,
     "visual": null,
-    "detail_materi_lengkap": null
+    "detail_materi_lengkap": {
+      "judul_blok": "Kartu Rumus Cepat (Review H-7)",
+      "subjudul_ringkas": "Buka saat mengulang cepat; berisi ciri bagi dan siklus tambahan.",
+      "mode_tampilan": "katalog_rumus_sifat",
+      "label_kolom": {
+        "kolom_1": "Pola / Aturan",
+        "kolom_2": "Cara Uji & Contoh",
+        "kolom_3": "Catatan Syarat"
+      },
+      "kelompok": [
+        {
+          "nama_kelompok": "Ciri Habis Dibagi Cepat",
+          "ringkasan_kelompok": "Saring kelipatan tanpa pembagian bersusun.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Habis Dibagi 3 & 9",
+              "penjelasan_singkat": "Cek jumlah seluruh digitnya.",
+              "contoh_penerapan": "Pada $738$, jumlah digit $7 + 3 + 8 = 18$ (kelipatan $9$), jadi habis dibagi $3$ maupun $9$.",
+              "jebakan_atau_catatan": "Berlaku juga untuk sisa bagi: sisa $739 \\div 9$ sama dengan sisa $19 \\div 9 = 1$."
+            },
+            {
+              "judul_poin": "Habis Dibagi 4 & 8",
+              "penjelasan_singkat": "Cek $2$ digit akhir untuk $4$, dan $3$ digit akhir untuk $8$.",
+              "contoh_penerapan": "$1{.}316$ habis dibagi $4$ ($16$ kelipatan $4$), sedangkan $2{.}248$ habis dibagi $8$ ($248 = 8 \\times 31$).",
+              "jebakan_atau_catatan": "Dua digit akhir habis dibagi $4$ belum menjamin habis dibagi $8$ (contoh $1{.}316$ bersisa $4$ dibagi $8$)."
+            },
+            {
+              "judul_poin": "Habis Dibagi 6 & 12",
+              "penjelasan_singkat": "Pecah pembagi ke pasangan faktor yang saling prima.",
+              "contoh_penerapan": "$516$ genap, jumlah digitnya $12$ (kelipatan $3$), dan $16$ kelipatan $4$, sehingga habis dibagi $6$ dan $12$.",
+              "jebakan_atau_catatan": "Jangan memecah $12$ menjadi $2 \\times 6$ karena $2$ dan $6$ tidak saling prima."
+            }
+          ]
+        },
+        {
+          "nama_kelompok": "Siklus & Pola Nilai Tambahan",
+          "ringkasan_kelompok": "Ringkasan rumus pendek yang kerap muncul sebagai selingan.",
+          "buka_default": false,
+          "butir": [
+            {
+              "judul_poin": "Siklus Satuan Basis 4 & 9",
+              "penjelasan_singkat": "Keduanya berperiode $2$ (pangkat ganjil vs genap).",
+              "contoh_penerapan": "Basis $4$: ganjil $\\to 4$, genap $\\to 6$. Basis $9$: ganjil $\\to 9$, genap $\\to 1$.",
+              "jebakan_atau_catatan": "Basis $0, 1, 5, 6$ selalu mempertahankan digit satuannya untuk setiap pangkat asli."
+            },
+            {
+              "judul_poin": "Jumlah Bilangan Asli Berurutan",
+              "penjelasan_singkat": "$1 + 2 + \\dots + n = \\frac{n(n+1)}{2}$.",
+              "contoh_penerapan": "Untuk $n = 10$, hasilnya $\\frac{10 \\times 11}{2} = 55$.",
+              "jebakan_atau_catatan": "Pastikan deret mulai dari $1$ tanpa ada suku yang terlewat."
+            },
+            {
+              "judul_poin": "Desimal Berulang Campuran",
+              "penjelasan_singkat": "Gunakan $0{,}a\\overline{b} = \\frac{\\overline{ab} - a}{90}$.",
+              "contoh_penerapan": "$0{,}2\\overline{3} = \\frac{23 - 2}{90} = \\frac{21}{90} = \\frac{7}{30}$.",
+              "jebakan_atau_catatan": "Banyak angka $9$ mengikuti digit berulang, lalu angka $0$ mengikuti digit tak berulang di belakang koma."
+            }
+          ]
+        }
+      ]
+    }
   },
   "zona_2_variasi_inti": [
     {
       "nomor_variasi": 1,
+      "label_singkat": "Paritas & Tanda",
       "nama_variasi": "Paritas (Ganjil-Genap) pada Operasi Aljabar",
       "kategori_variasi": "Variasi",
-      "stimulus_mini": "Diketahui $a$ dan $b$ adalah bilangan bulat yang memenuhi $5a + 6b = 31$.",
-      "tebak_cepat": {
-        "pertanyaan": "Berdasarkan persamaan tersebut, manakah sifat yang pasti benar untuk bentuk $a^2 + 4b + 3$?",
+      "inti_aturan": {
+        "judul": "Aturan Paritas & Sifat Kuadrat",
+        "rumus_latex": "\\begin{gathered} \\text{Ganjil} \\pm \\text{Ganjil} = \\text{Genap} \\\\ \\text{Genap} \\times \\text{Bulat} = \\text{Genap} \\end{gathered}",
+        "aturan_markdown": "Suku berkoefisien genap ($2k, 4b, 6b$) selalu genap untuk bilangan bulat apa pun. Penjumlahan dua bilangan sejenis menghasilkan genap, sedangkan berbeda jenis menghasilkan ganjil.",
+        "syarat_wajib": "Berlaku khusus bilangan bulat (termasuk $0$ dan bilangan negatif).",
+        "contoh_mini": "Untuk semua bulat $n$, nilai $4n + 3$ pasti ganjil.",
+        "salah_umum": "Mengira $0$ bukan genap, atau menyimpulkan $y^2 > 0$ selalu benar padahal saat $y = 0$ nilainya $0$."
+      },
+      "contoh_dasar": {
+        "judul": "Uji Paritas Langsung",
+        "soal": "Jika $n$ bilangan bulat ganjil, apakah $3n + 7$ bernilai ganjil atau genap?",
+        "langkah_vertikal": [
+          {
+            "operasi": "3n = \\text{ganjil} \\times \\text{ganjil} = \\text{ganjil}",
+            "alasan": "Hasil kali dua bilangan ganjil"
+          },
+          {
+            "operasi": "3n + 7 = \\text{ganjil} + \\text{ganjil} = \\text{genap}",
+            "alasan": "Dua bilangan sejenis dijumlahkan"
+          }
+        ],
+        "hasil_akhir": "Pasti bernilai genap."
+      },
+      "contoh_utbk": {
+        "judul": "Menarik Paritas Variabel dari Persamaan",
+        "soal": "Diketahui $a$ dan $b$ bilangan bulat yang memenuhi $5a + 6b = 31$. Apakah $a^2 + 4b + 3$ ganjil atau genap?",
+        "langkah_vertikal": [
+          {
+            "operasi": "6b = \\text{genap}",
+            "alasan": "Koefisien $6$ selalu genap untuk bulat $b$"
+          },
+          {
+            "operasi": "5a + \\text{genap} = 31 \\;(\\text{ganjil})",
+            "alasan": "Substitusi paritas suku $6b$"
+          },
+          {
+            "operasi": "5a = \\text{ganjil} \\implies a = \\text{ganjil}",
+            "alasan": "Agar jumlah tetap ganjil"
+          },
+          {
+            "operasi": "a^2 + 4b + 3 = \\text{ganjil} + \\text{genap} + \\text{ganjil} = \\text{genap}",
+            "alasan": "Evaluasi tiap suku target"
+          }
+        ],
+        "hasil_akhir": "Pasti bernilai genap.",
+        "jalur_taktis": {
+          "syarat": "Sah selama soal hanya menanyakan sifat ganjil–genap.",
+          "langkah": "Ambil satu pasangan bulat termudah: $b = 1 \\implies 5a = 25 \\implies a = 5$. Hitung $5^2 + 4(1) + 3 = 32$ (genap)."
+        }
+      },
+      "kunci_pembeda": "Paritas ekspresi bulat dikunci oleh suku berkoefisien ganjil; semua suku berkoefisien genap otomatis bernilai genap.",
+      "cek_cepat": {
+        "pertanyaan": "Jika $p$ bilangan bulat dan $7p - 4$ bernilai ganjil, manakah sifat yang pasti benar untuk $p^2 + 2p$?",
         "opsi": [
           "Pasti bernilai ganjil",
           "Pasti bernilai genap",
-          "Bisa ganjil atau genap tergantung nilai $b$"
+          "Bergantung pada tanda positif atau negatif $p$"
         ],
-        "jawaban_benar_index": 1,
-        "penjelasan_kilat": "Suku $6b$ selalu genap, sehingga agar jumlahnya $31$ (ganjil), $5a$ wajib ganjil dan $a$ pasti ganjil. Akibatnya $a^2 + 4b + 3 = \\text{ganjil} + \\text{genap} + \\text{ganjil} = \\text{genap}$."
+        "jawaban_benar_index": 0,
+        "penjelasan_kilat": "Karena $4$ genap dan $7p - 4$ ganjil, maka $7p$ dan $p$ wajib ganjil. Akibatnya $p^2 + 2p = \\text{ganjil} + \\text{genap} = \\text{ganjil}$."
       },
-      "bedah_pola_markdown": "**Langkah Vertikal**\n1. Suku berkoefisien genap selalu genap: $6b = \\text{genap}$ (berlaku untuk semua bulat $b$).\n2. Cari paritas $a$ dari $5a + \\text{genap} = 31$: karena $31$ ganjil, maka $5a = \\text{ganjil} \\implies a = \\text{ganjil}$.\n3. Masukkan sifat paritas ke bentuk target:\n   - $a^2 = \\text{ganjil} \\times \\text{ganjil} = \\text{ganjil}$\n   - $4b = \\text{genap}$ (koefisien genap)\n   - $a^2 + 4b + 3 = \\text{ganjil} + \\text{genap} + \\text{ganjil} = \\mathbf{genap}$\n\n**Jalur Taktis** *(sah selama pertanyaan hanya menanyakan sifat ganjil-genap)*\nAmbil satu pasangan bulat termudah yang memenuhi $5a + 6b = 31$, yaitu $b = 1 \\implies a = 5$. Hitung $5^2 + 4(1) + 3 = 32$ (genap).",
-      "kunci_pembeda": "Suku berkoefisien genap ($2k, 4b, 6b$) selalu genap apa pun nilai bulat variabelnya, sehingga paritas seluruh bentuk dikunci oleh suku berkoefisien ganjil.",
       "visual": null
     },
     {
       "nomor_variasi": 2,
+      "label_singkat": "Modulo & Satuan",
       "nama_variasi": "Sisa Pembagian (Modulo) & Pola Digit Satuan",
       "kategori_variasi": "Variasi",
-      "stimulus_mini": "Perhatikan penjumlahan bilangan berpangkat besar: $2^{2027} + 3^{2026}$.",
-      "tebak_cepat": {
-        "pertanyaan": "Berapakah digit satuan dari hasil penjumlahan $2^{2027} + 3^{2026}$?",
-        "opsi": [
-          "$7$",
-          "$5$",
-          "$1$"
-        ],
-        "jawaban_benar_index": 0,
-        "penjelasan_kilat": "Siklus satuan basis $2$ dan $3$ sama-sama berperiode $4$. Sisa $27 \\div 4 = 3$ ($2^3 \\to 8$) dan sisa $26 \\div 4 = 2$ ($3^2 \\to 9$), sehingga $8 + 9 = 17$ berdigit satuan $7$."
+      "inti_aturan": {
+        "judul": "Sifat Sisa & Siklus Digit Satuan",
+        "rumus_latex": "a \\equiv r \\pmod{m} \\implies a^n \\equiv r^n \\pmod{m}",
+        "aturan_markdown": "Digit satuan perkalian atau pangkat cukup dihitung dari digit satuannya saja. Siklus satuan basis $2$ adalah $(2, 4, 8, 6)$, basis $3$ adalah $(3, 9, 7, 1)$, basis $7$ adalah $(7, 9, 3, 1)$, dan basis $8$ adalah $(8, 4, 2, 6)$—semuanya berperiode $4$.",
+        "syarat_wajib": "Untuk cek sisa bagi $4$, cukup ambil dua digit terakhir pangkat. Sisa $1, 2, 3, 0$ berturut-turut menunjuk urutan ke-$1, 2, 3, 4$ pada siklus.",
+        "contoh_mini": "Satuan $3^{4} = 81$ adalah $1$, jadi setiap pangkat kelipatan $4$ dari basis $3$ berakhiran $1$.",
+        "salah_umum": "Saat pangkat habis dibagi $4$ (sisa $0$), jangan menghitung pangkat $0$ ($2^0 = 1$); ambil urutan ke-$4$ ($2^4 \\to 6$)."
       },
-      "bedah_pola_markdown": "**Langkah Vertikal**\n1. Catat siklus satuan basis $2$ (periode $4$): $2, 4, 8, 6$.\n2. Cek sisa pangkat $2027$ dibagi $4$ lewat dua digit terakhir: $27 = 4(6) + 3$ (sisa $3$) $\\implies$ satuan $2^{2027} = 8$.\n3. Catat siklus satuan basis $3$ (periode $4$): $3, 9, 7, 1$.\n4. Cek sisa pangkat $2026$ dibagi $4$: $26 = 4(6) + 2$ (sisa $2$) $\\implies$ satuan $3^{2026} = 9$.\n5. Jumlahkan kedua satuannya: $8 + 9 = 17 \\implies$ digit satuan akhir $= \\mathbf{7}$.\n\n**Catatan Kasus Sisa 0**\nJika pangkat habis dibagi $4$ (misalnya $2^{2028}$), ambil posisi ke-$4$ pada siklus ($6$), **bukan** pangkat $0$.",
-      "kunci_pembeda": "Sisa pembagian dengan $4$ cukup diambil dari dua digit terakhir pangkat, lalu sisa $1, 2, 3, 0$ berturut-turut menunjuk posisi ke-$1, 2, 3, 4$ pada siklus.",
+      "contoh_dasar": {
+        "judul": "Satu Bilangan Berpangkat",
+        "soal": "Berapakah digit satuan dari $7^{15}$?",
+        "langkah_vertikal": [
+          {
+            "operasi": "\\text{Siklus } 7: \\; 7, 9, 3, 1",
+            "alasan": "Berperiode $4$ langkah"
+          },
+          {
+            "operasi": "15 = 4(3) + 3",
+            "alasan": "Bagi pangkat dengan $4$, sisa $3$"
+          },
+          {
+            "operasi": "\\text{Posisi ke-}3 = 3",
+            "alasan": "Angka ketiga pada siklus basis $7$"
+          }
+        ],
+        "hasil_akhir": "Digit satuan adalah $3$."
+      },
+      "contoh_utbk": {
+        "judul": "Penjumlahan Dua Pangkat Besar",
+        "soal": "Berapakah digit satuan dari hasil penjumlahan $2^{2027} + 3^{2026}$?",
+        "langkah_vertikal": [
+          {
+            "operasi": "27 = 4(6) + 3 \\implies 2^{2027} \\to 2^3 \\to 8",
+            "alasan": "Cek dua digit akhir pada siklus $(2,4,8,6)$"
+          },
+          {
+            "operasi": "26 = 4(6) + 2 \\implies 3^{2026} \\to 3^2 \\to 9",
+            "alasan": "Cek dua digit akhir pada siklus $(3,9,7,1)$"
+          },
+          {
+            "operasi": "8 + 9 = 17 \\to 7",
+            "alasan": "Ambil digit satuan hasil jumlah"
+          }
+        ],
+        "hasil_akhir": "Digit satuan akhir adalah $7$.",
+        "jalur_taktis": {
+          "syarat": "Sah karena hanya digit satuan yang ditanyakan.",
+          "langkah": "Abaikan digit ribuan/ratusan pangkat: cukup hitung sisa $27 \\div 4 = 3$ ($8$) dan $26 \\div 4 = 2$ ($9$), lalu ambil satuan dari $8 + 9 = 17$."
+        }
+      },
+      "kunci_pembeda": "Sisa $0$ saat membagi pangkat dengan periode $4$ selalu menunjuk urutan ke-$4$ dalam siklus, bukan pangkat $0$.",
+      "cek_cepat": {
+        "pertanyaan": "Berapakah digit satuan dari $2^{2028} + 7^{2025}$?",
+        "opsi": [
+          "$1$",
+          "$3$",
+          "$8$"
+        ],
+        "jawaban_benar_index": 1,
+        "penjelasan_kilat": "Sisa $28 \\div 4 = 0$ menunjuk posisi ke-$4$ siklus $2$ yaitu $6$ (bukan $1$), dan sisa $25 \\div 4 = 1$ menunjuk $7$. Jumlah $6 + 7 = 13$ bersatuan $3$."
+      },
       "visual": null
     },
     {
       "nomor_variasi": 3,
+      "label_singkat": "Faktor Prima",
       "nama_variasi": "Faktorisasi Prima & Banyak Faktor Bersyarat",
       "kategori_variasi": "Variasi",
-      "stimulus_mini": "Diketahui bilangan bulat positif $540$.",
-      "tebak_cepat": {
-        "pertanyaan": "Berapa banyak faktor positif dari $540$ yang merupakan kelipatan $15$?",
+      "inti_aturan": {
+        "judul": "Rumus Banyak Faktor Positif",
+        "rumus_latex": "N = p^a \\cdot q^b \\implies \\text{Banyak faktor} = (a+1)(b+1)",
+        "aturan_markdown": "Setiap pangkat faktor prima $p$ memiliki $a + 1$ pilihan eksponen (mulai dari $0$ hingga $a$). Kalikan banyak pilihan dari semua faktor prima berbeda.",
+        "syarat_wajib": "Basis $p, q$ wajib bilangan prima ($2, 3, 5, 7, \\dots$). Angka $1$ bukan bilangan prima.",
+        "contoh_mini": "$12 = 2^2 \\times 3^1$ memiliki $(2+1)(1+1) = 6$ faktor positif.",
+        "salah_umum": "Menulis $36 = 4^1 \\times 9^1 \\to (1+1)(1+1) = 4$ faktor; seharusnya $36 = 2^2 \\times 3^2 \\to 9$ faktor."
+      },
+      "contoh_dasar": {
+        "judul": "Total Faktor Positif",
+        "soal": "Berapa banyak faktor positif dari $72$?",
+        "langkah_vertikal": [
+          {
+            "operasi": "72 = 8 \\times 9 = 2^3 \\times 3^2",
+            "alasan": "Ubah ke basis bilangan prima"
+          },
+          {
+            "operasi": "(3 + 1)(2 + 1) = 4 \\times 3 = 12",
+            "alasan": "Kalikan setiap (pangkat + 1)"
+          }
+        ],
+        "hasil_akhir": "$12$ faktor positif."
+      },
+      "contoh_utbk": {
+        "judul": "Banyak Faktor yang Kelipatan Tertentu",
+        "soal": "Berapa banyak faktor positif dari $540$ yang merupakan kelipatan $15$?",
+        "langkah_vertikal": [
+          {
+            "operasi": "540 = 54 \\times 10 = 2^2 \\times 3^3 \\times 5^1",
+            "alasan": "Faktorisasi prima $540$"
+          },
+          {
+            "operasi": "a \\in \\{0,1,2\\},\\; b \\in \\{1,2,3\\},\\; c \\in \\{1\\}",
+            "alasan": "Kelipatan $15 = 3^1 \\times 5^1$ membatasi minimal $b,c \\ge 1$"
+          },
+          {
+            "operasi": "3 \\times 3 \\times 1 = 9",
+            "alasan": "Kalikan banyak pilihan tiap eksponen"
+          }
+        ],
+        "hasil_akhir": "$9$ faktor positif kelipatan $15$.",
+        "jalur_taktis": {
+          "syarat": "Berlaku selama syarat kelipatan $k$ habis membagi $N$.",
+          "langkah": "Bagi langsung $540 \\div 15 = 36 = 2^2 \\times 3^2$, lalu hitung faktor hasil baginya: $(2+1)(2+1) = 9$."
+        }
+      },
+      "kunci_pembeda": "Untuk mencari banyak faktor $N$ yang kelipatan $k$, sisihkan faktor $k$ lewat $N \\div k$ lalu terapkan rumus $(a+1)(b+1)\\cdots$ pada hasil baginya.",
+      "cek_cepat": {
+        "pertanyaan": "Berapa banyak faktor positif dari $120$ yang merupakan bilangan genap?",
         "opsi": [
-          "$6$ faktor",
-          "$9$ faktor",
-          "$12$ faktor"
+          "$8$ faktor",
+          "$12$ faktor",
+          "$16$ faktor"
         ],
         "jawaban_benar_index": 1,
-        "penjelasan_kilat": "Bagi $540$ dengan syarat kelipatannya: $540 \\div 15 = 36 = 2^2 \\times 3^2$. Banyak faktor positif dari $36$ adalah $(2+1)(2+1) = 9$."
+        "penjelasan_kilat": "Bilangan genap berarti kelipatan $2$. Hitung $120 \\div 2 = 60 = 2^2 \\times 3^1 \\times 5^1$, sehingga banyak faktornya $(2+1)(1+1)(1+1) = 12$."
       },
-      "bedah_pola_markdown": "**Langkah Vertikal**\n1. Ubah $540$ ke faktorisasi prima: $540 = 54 \\times 10 = 2^2 \\times 3^3 \\times 5^1$.\n2. Setiap faktor positif berbentuk $2^a \\times 3^b \\times 5^c$. Agar menjadi kelipatan $15 = 3^1 \\times 5^1$, pangkat $3$ dan $5$ minimal harus $1$:\n   - $a \\in \\{0, 1, 2\\} \\implies 3$ pilihan\n   - $b \\in \\{1, 2, 3\\} \\implies 3$ pilihan\n   - $c \\in \\{1\\} \\implies 1$ pilihan\n3. Kalikan seluruh pilihan: $3 \\times 3 \\times 1 = \\mathbf{9}$ faktor.\n\n**Jalur Taktis** *(berlaku selama $k$ habis membagi $N$)*\nBagi langsung $N \\div k = 540 \\div 15 = 36 = 2^2 \\times 3^2$, lalu hitung total faktor positif hasil baginya: $(2+1)(2+1) = \\mathbf{9}$.",
-      "kunci_pembeda": "Untuk mencari banyak faktor $N$ yang merupakan kelipatan $k$, bagi $N$ dengan $k$ terlebih dahulu lalu terapkan rumus $(a+1)(b+1)\\cdots$ pada hasil baginya.",
       "visual": null
     },
     {
       "nomor_variasi": 4,
+      "label_singkat": "KPK & FPB",
       "nama_variasi": "Hubungan KPK, FPB, & Syarat Saling Prima",
       "kategori_variasi": "Variasi",
-      "stimulus_mini": "Dua bilangan asli $x$ dan $y$ memiliki $\\text{FPB}(x, y) = 8$ dan $\\text{KPK}(x, y) = 192$. Diketahui selisih kedua bilangan tersebut adalah $40$.",
-      "tebak_cepat": {
-        "pertanyaan": "Berapakah nilai dari $x + y$?",
-        "opsi": [
-          "$72$",
-          "$88$",
-          "$104$"
-        ],
-        "jawaban_benar_index": 1,
-        "penjelasan_kilat": "Dengan memisalkan $x = 8p$ dan $y = 8q$ (saling prima), didapat $p \\cdot q = 192 \\div 8 = 24$ dan $|p - q| = 40 \\div 8 = 5$. Pasangan yang cocok adalah $8$ dan $3$, sehingga $x + y = 8(8 + 3) = 88$."
+      "inti_aturan": {
+        "judul": "Pemisalan Saling Prima KPK–FPB",
+        "rumus_latex": "\\begin{gathered} a = d \\cdot p,\\; b = d \\cdot q \\implies \\text{KPK} = d \\cdot p \\cdot q \\\\ \\text{KPK}(a,b) \\times \\text{FPB}(a,b) = a \\cdot b \\end{gathered}",
+        "aturan_markdown": "Dengan $d = \\text{FPB}(a, b)$, membagi KPK, jumlah, maupun selisih oleh $d$ akan menyederhanakan soal ke pasangan faktor kecil $(p, q)$.",
+        "syarat_wajib": "Rumus $\\text{KPK} \\times \\text{FPB} = a \\cdot b$ hanya berlaku untuk tepat $2$ bilangan asli, dan wajib $\\text{FPB}(p, q) = 1$.",
+        "contoh_mini": "Jika $\\text{FPB}(a, 18) = 6$ dan $\\text{KPK}(a, 18) = 90$, maka $a = \\frac{6 \\times 90}{18} = 30$.",
+        "salah_umum": "Memilih pasangan $(p, q) = (2, 4)$ padahal $\\text{FPB}(2, 4) = 2 \\neq 1$, sehingga FPB hasil akhirnya berubah."
       },
-      "bedah_pola_markdown": "**Langkah Vertikal**\n1. Misalkan $x = 8p$ dan $y = 8q$ dengan syarat wajib $\\text{FPB}(p, q) = 1$.\n2. Pakai rumus $\\text{KPK} = \\text{FPB} \\cdot p \\cdot q$:\n   - $8pq = 192 \\implies pq = 24$\n3. Saring pasangan faktor $24$ yang saling prima:\n   - Valid: $(1, 24)$ dan $(3, 8)$\n   - Gugur: $(2, 12)$ dan $(4, 6)$ karena FPB-nya bukan $1$\n4. Gunakan syarat selisih $|x - y| = 40$:\n   - $8|p - q| = 40 \\implies |p - q| = 5$\n5. Pasangan yang memenuhi adalah $p = 8$ dan $q = 3$, maka $x = 64$ dan $y = 24$.\n6. Jumlahkan kedua bilangan: $x + y = 64 + 24 = \\mathbf{88}$.\n\n**Jalur Taktis** *(berlaku untuk dua bilangan asli)*\nLangsung bagi KPK dan selisihnya dengan FPB ($pq = 24$, $|p-q| = 5$), temukan pasangan saling prima $(8, 3)$, lalu hitung $(8 + 3) \\times 8 = \\mathbf{88}$.",
-      "kunci_pembeda": "Selalu saring pasangan faktor $(p, q)$ dengan syarat $\\text{FPB}(p, q) = 1$; jika terlewat, FPB hasil akhirnya akan membesar dan melanggar soal.",
+      "contoh_dasar": {
+        "judul": "Mencari Bilangan Pasangan",
+        "soal": "Dua bilangan asli memiliki $\\text{FPB} = 4$ dan $\\text{KPK} = 60$. Jika salah satu bilangannya $12$, berapakah bilangan lainnya?",
+        "langkah_vertikal": [
+          {
+            "operasi": "12 \\cdot b = \\text{FPB} \\times \\text{KPK} = 4 \\times 60",
+            "alasan": "Terapkan identitas dua bilangan asli"
+          },
+          {
+            "operasi": "b = \\frac{240}{12} = 20",
+            "alasan": "Isolasi variabel $b$"
+          }
+        ],
+        "hasil_akhir": "Bilangan lainnya adalah $20$."
+      },
+      "contoh_utbk": {
+        "judul": "Menyaring Pasangan Saling Prima dengan Syarat Selisih",
+        "soal": "Dua bilangan asli $x$ dan $y$ memiliki $\\text{FPB}(x, y) = 8$, $\\text{KPK}(x, y) = 192$, dan selisih $|x - y| = 40$. Berapakah $x + y$?",
+        "langkah_vertikal": [
+          {
+            "operasi": "x = 8p,\\; y = 8q \\quad \\text{dengan } \\text{FPB}(p, q) = 1",
+            "alasan": "Pemisalan wajib saling prima"
+          },
+          {
+            "operasi": "8pq = 192 \\implies pq = 24",
+            "alasan": "Bagi KPK dengan FPB"
+          },
+          {
+            "operasi": "\\text{Valid: } (1, 24),\\; (3, 8) \\quad \\text{Gugur: } (2, 12),\\; (4, 6)",
+            "alasan": "Saring hanya yang saling prima"
+          },
+          {
+            "operasi": "8|p - q| = 40 \\implies |p - q| = 5 \\implies (p, q) = (8, 3)",
+            "alasan": "Cocokkan dengan syarat selisih"
+          },
+          {
+            "operasi": "x + y = 8(8 + 3) = 88",
+            "alasan": "Substitusi kembali ke $x = 64, y = 24$"
+          }
+        ],
+        "hasil_akhir": "$x + y = 88$.",
+        "jalur_taktis": {
+          "syarat": "Berlaku untuk tepat dua bilangan asli.",
+          "langkah": "Bagi langsung KPK dan selisih dengan $8$ ($pq = 24$, $|p - q| = 5$), temukan $(8, 3)$, lalu kalikan $(8 + 3) \\times 8 = 88$."
+        }
+      },
+      "kunci_pembeda": "Selalu buang pasangan faktor $(p, q)$ yang masih punya faktor persekutuan $> 1$; jika lolos, FPB hasil akhir membesar.",
+      "cek_cepat": {
+        "pertanyaan": "Dua bilangan asli $a$ dan $b$ memiliki $\\text{FPB} = 6$ dan $\\text{KPK} = 72$. Jika keduanya lebih besar dari $6$, berapakah $a + b$?",
+        "opsi": [
+          "$42$",
+          "$48$",
+          "$78$"
+        ],
+        "jawaban_benar_index": 0,
+        "penjelasan_kilat": "Diperoleh $pq = 72 \\div 6 = 12$. Pasangan $(2, 6)$ gugur karena tidak saling prima, dan $(1, 12)$ gugur karena menghasilkan $a = 6$. Tersisa $(3, 4) \\implies 6(3 + 4) = 42$."
+      },
       "visual": null
     },
     {
       "nomor_variasi": 5,
+      "label_singkat": "Desimal & Pecahan",
       "nama_variasi": "Desimal Berulang & Perbandingan Pecahan",
       "kategori_variasi": "Variasi",
-      "stimulus_mini": "Diketahui tiga bilangan real: $p = 0{,}\\overline{36}$, $q = \\frac{3}{8}$, dan $r = \\frac{4}{11}$.",
-      "tebak_cepat": {
-        "pertanyaan": "Urutan ketiga bilangan tersebut dari yang terkecil hingga terbesar adalah ....",
-        "opsi": [
-          "$q < p = r$",
-          "$p = r < q$",
-          "$r < p < q$"
-        ],
-        "jawaban_benar_index": 1,
-        "penjelasan_kilat": "Ubah $0{,}\\overline{36} = \\frac{36}{99} = \\frac{4}{11} = r$. Bandingkan $\\frac{4}{11}$ dan $\\frac{3}{8}$ lewat kali silang ke atas ($32 < 33$), sehingga $p = r < q$."
+      "inti_aturan": {
+        "judul": "Konversi Desimal Berulang & Kali Silang",
+        "rumus_latex": "0{,}\\overline{a_1\\dots a_n} = \\frac{a_1\\dots a_n}{\\underbrace{9\\dots 9}_{n\\text{ digit}}}",
+        "aturan_markdown": "Untuk membandingkan dua pecahan positif $\\frac{a}{b}$ dan $\\frac{c}{d}$, kalikan silang ke atas lalu bandingkan $a \\cdot d$ dengan $c \\cdot b$. Pada rentang $0 < x < 1$, pemangkatan justru mengecilkan nilai ($x^2 < x < \\sqrt{x}$).",
+        "syarat_wajib": "Kali silang ke atas hanya sah jika kedua penyebut bernilai positif.",
+        "contoh_mini": "$0{,}\\overline{27} = \\frac{27}{99} = \\frac{3}{11}$, dan untuk $x = \\frac{1}{4}$ berlaku $\\frac{1}{16} < \\frac{1}{4} < \\frac{1}{2}$.",
+        "salah_umum": "Menulis $0{,}\\overline{27} = \\frac{27}{100}$ atau mengira $x^2 > x$ selalu benar untuk semua $x > 0$."
       },
-      "bedah_pola_markdown": "**Langkah Vertikal**\n1. Ubah desimal berulang $p = 0{,}363636\\dots$ ke pecahan biasa:\n   - $100p = 36{,}3636\\dots$\n   - $100p - p = 36 \\implies 99p = 36$\n   - $p = \\frac{36}{99} = \\frac{4}{11}$ (sama persis dengan $r$)\n2. Samakan penyebut $\\frac{4}{11}$ dan $q = \\frac{3}{8}$ ke $88$:\n   - $p = r = \\frac{32}{88}$\n   - $q = \\frac{33}{88}$\n3. Karena $32 < 33$, urutannya adalah $\\mathbf{p = r < q}$.\n\n**Jalur Taktis** *(khusus membandingkan dua pecahan positif)*\nKalikan silang ke atas: $4 \\times 8 = 32$ (sisi $\\frac{4}{11}$) vs $3 \\times 11 = 33$ (sisi $\\frac{3}{8}$). Sisi dengan hasil kali lebih besar pasti bernilai lebih besar.",
-      "kunci_pembeda": "Desimal berulang murni $n$ digit langsung berpenyebut $n$ buah angka $9$, sedangkan perbandingan dua pecahan positif paling cepat dicek dengan kali silang ke atas.",
+      "contoh_dasar": {
+        "judul": "Mengubah Desimal Berulang ke Pecahan",
+        "soal": "Ubahlah $0{,}\\overline{45}$ menjadi pecahan biasa paling sederhana.",
+        "langkah_vertikal": [
+          {
+            "operasi": "n = 0{,}454545\\dots",
+            "alasan": "Misalkan bilangan sebagai $n$"
+          },
+          {
+            "operasi": "100n = 45{,}4545\\dots",
+            "alasan": "Kalikan $100$ karena berulang $2$ digit"
+          },
+          {
+            "operasi": "100n - n = 45 \\implies 99n = 45",
+            "alasan": "Kurangkan agar ekor desimal hilang"
+          },
+          {
+            "operasi": "n = \\frac{45}{99} = \\frac{5}{11}",
+            "alasan": "Bagi pembilang dan penyebut dengan $9$"
+          }
+        ],
+        "hasil_akhir": "$\\frac{5}{11}$."
+      },
+      "contoh_utbk": {
+        "judul": "Mengurutkan Desimal Berulang dan Pecahan",
+        "soal": "Urutkan $p = 0{,}\\overline{36}$, $q = \\frac{3}{8}$, dan $r = \\frac{4}{11}$ dari yang terkecil hingga terbesar.",
+        "langkah_vertikal": [
+          {
+            "operasi": "p = 0{,}\\overline{36} = \\frac{36}{99} = \\frac{4}{11} = r",
+            "alasan": "Konversi langsung berpenyebut $99$"
+          },
+          {
+            "operasi": "\\frac{4}{11} \\text{ vs } \\frac{3}{8} \\implies 4 \\times 8 = 32 \\text{ vs } 3 \\times 11 = 33",
+            "alasan": "Kali silang ke atas penyebut positif"
+          },
+          {
+            "operasi": "32 < 33 \\implies \\frac{4}{11} < \\frac{3}{8}",
+            "alasan": "Sisi hasil kali lebih besar bernilai lebih besar"
+          }
+        ],
+        "hasil_akhir": "Urutannya adalah $p = r < q$.",
+        "jalur_taktis": {
+          "syarat": "Khusus dua pecahan berpenyebut positif.",
+          "langkah": "Ubah desimal berulang dengan penyebut angka $9$, lalu cukup kali silang ke atas tanpa menyamakan penyebut penuh."
+        }
+      },
+      "kunci_pembeda": "Desimal berulang murni $n$ digit selalu berpenyebut $n$ buah angka $9$, bukan $10^n$.",
+      "cek_cepat": {
+        "pertanyaan": "Manakah bilangan yang bernilai paling besar di antara ketiganya?",
+        "opsi": [
+          "$\\frac{5}{12}$",
+          "$0{,}\\overline{42}$",
+          "$\\frac{3}{7}$"
+        ],
+        "jawaban_benar_index": 2,
+        "penjelasan_kilat": "Ubah $0{,}\\overline{42} = \\frac{42}{99} = \\frac{14}{33}$. Kali silang menunjukkan $\\frac{5}{12} < \\frac{14}{33}$ ($165 < 168$) dan $\\frac{14}{33} < \\frac{3}{7}$ ($98 < 99$), jadi $\\frac{3}{7}$ terbesar."
+      },
       "visual": null
     },
     {
       "nomor_variasi": 6,
-      "nama_variasi": "Representasi Digit Bilangan (10a + b)",
+      "label_singkat": "Digit & Berurutan",
+      "nama_variasi": "Representasi Digit Bilangan (10a + b) & Berurutan",
       "kategori_variasi": "Variasi",
-      "stimulus_mini": "Sebuah bilangan bulat positif dua digit $\\overline{ab}$ memiliki jumlah digit $a + b = 13$. Jika posisi kedua digitnya ditukar, bilangan baru bernilai $45$ lebih kecil daripada bilangan semula.",
-      "tebak_cepat": {
-        "pertanyaan": "Berapakah bilangan semula $\\overline{ab}$ tersebut?",
-        "opsi": [
-          "$49$",
-          "$85$",
-          "$94$"
-        ],
-        "jawaban_benar_index": 2,
-        "penjelasan_kilat": "Bilangan baru lebih kecil $45$ berarti $a > b$ dengan $a - b = 45 \\div 9 = 5$. Bersama $a + b = 13$, diperoleh $a = 9$ dan $b = 4$, sehingga bilangan semula $94$."
+      "inti_aturan": {
+        "judul": "Nilai Tempat Digit & Pemisalan Simetris",
+        "rumus_latex": "\\overline{ab} = 10a + b \\implies \\overline{ab} - \\overline{ba} = 9(a - b)",
+        "aturan_markdown": "Untuk bilangan berurutan atau ganjil/genap berurutan, pakai bentuk simetris ($n-1, n, n+1$ atau $n-2, n, n+2$) agar suku konstan saling mencoret saat dijumlahkan.",
+        "syarat_wajib": "Digit $a, b$ berupa bulat $0$–$9$, dengan digit terdepan $a \\neq 0$.",
+        "contoh_mini": "Jumlah tiga ganjil berurutan selalu kelipatan $3$: $(n-2) + n + (n+2) = 3n$.",
+        "salah_umum": "Membaca notasi digit $\\overline{ab}$ sebagai perkalian $a \\times b$, padahal maknanya $10a + b$."
       },
-      "bedah_pola_markdown": "**Langkah Vertikal**\n1. Ubah notasi digit ke nilai tempat: bilangan semula $= 10a + b$ dan bilangan baru $= 10b + a$.\n2. Terjemahkan kalimat bilangan baru lebih kecil $45$:\n   - $(10a + b) - (10b + a) = 45$\n   - $9a - 9b = 45$\n   - $a - b = 5$ (bagi kedua ruas dengan $9$)\n3. Eliminasi dengan persamaan $a + b = 13$:\n   - $(a + b) + (a - b) = 13 + 5 \\implies 2a = 18 \\implies a = 9$\n   - $b = 13 - 9 = 4$\n4. Susun kembali sebagai bilangan dua digit: $\\overline{ab} = \\mathbf{94}$.\n\n**Jalur Taktis** *(berlaku untuk semua pembalikan bilangan dua digit)*\nSelisih $\\overline{ab}$ dan $\\overline{ba}$ selalu $9|a - b|$. Bagi selisihnya dengan $9$ ($45 \\div 9 = 5$), tentukan mana digit yang lebih besar dari kalimat soal (baru lebih kecil berarti $a > b$), lalu cari pasangan berjumlah $13$ berselisih $5$.",
-      "kunci_pembeda": "Cek arah kalimat 'lebih besar' atau 'lebih kecil' agar urutan $a$ dan $b$ tidak tertukar antara $94$ dan $49$.",
+      "contoh_dasar": {
+        "judul": "Tiga Bilangan Genap Berurutan",
+        "soal": "Jumlah tiga bilangan genap berurutan adalah $54$. Berapakah bilangan terbesarnya?",
+        "langkah_vertikal": [
+          {
+            "operasi": "(n - 2) + n + (n + 2) = 54",
+            "alasan": "Pemisalan simetris beda $2$"
+          },
+          {
+            "operasi": "3n = 54 \\implies n = 18",
+            "alasan": "Suku $-2$ dan $+2$ saling mencoret"
+          },
+          {
+            "operasi": "n + 2 = 18 + 2 = 20",
+            "alasan": "Hitung bilangan terbesar, bukan $n$"
+          }
+        ],
+        "hasil_akhir": "Bilangan terbesar adalah $20$."
+      },
+      "contoh_utbk": {
+        "judul": "Membalik Posisi Dua Digit",
+        "soal": "Bilangan positif dua digit $\\overline{ab}$ memiliki jumlah digit $a + b = 13$. Jika kedua digitnya ditukar, nilainya menjadi $45$ lebih kecil dari semula. Berapakah $\\overline{ab}$?",
+        "langkah_vertikal": [
+          {
+            "operasi": "(10a + b) - (10b + a) = 45",
+            "alasan": "Baru lebih kecil berarti semula dikurangi baru"
+          },
+          {
+            "operasi": "9(a - b) = 45 \\implies a - b = 5",
+            "alasan": "Sederhanakan dan bagi kedua ruas dengan $9$"
+          },
+          {
+            "operasi": "(a + b) + (a - b) = 13 + 5 \\implies 2a = 18 \\implies a = 9",
+            "alasan": "Eliminasi dengan syarat $a + b = 13$"
+          },
+          {
+            "operasi": "b = 13 - 9 = 4 \\implies \\overline{ab} = 94",
+            "alasan": "Susun kembali puluhan dan satuan"
+          }
+        ],
+        "hasil_akhir": "Bilangan semula adalah $94$.",
+        "jalur_taktis": {
+          "syarat": "Berlaku untuk semua pembalikan bilangan dua digit.",
+          "langkah": "Bagi selisihnya dengan $9$ ($45 \\div 9 = 5$). Karena bilangan baru lebih kecil, pastikan $a > b$, lalu cari dua digit berjumlah $13$ berselisih $5$ ($9$ dan $4$)."
+        }
+      },
+      "kunci_pembeda": "Periksa kalimat 'lebih besar' atau 'lebih kecil' pada bilangan baru agar nilai $a$ dan $b$ tidak tertukar antara $94$ dan $49$.",
+      "cek_cepat": {
+        "pertanyaan": "Jumlah digit bilangan dua digit $\\overline{ab}$ adalah $11$. Jika posisinya ditukar, bilangan baru menjadi $27$ lebih besar daripada bilangan semula. Berapakah bilangan semula?",
+        "opsi": [
+          "$47$",
+          "$74$",
+          "$56$"
+        ],
+        "jawaban_benar_index": 0,
+        "penjelasan_kilat": "Bilangan baru lebih besar berarti $b > a$ dengan $b - a = 27 \\div 9 = 3$. Bersama $a + b = 11$, didapat $b = 7$ dan $a = 4$, sehingga bilangan semula $47$."
+      },
       "visual": null
     }
   ],

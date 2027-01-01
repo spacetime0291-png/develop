@@ -301,11 +301,16 @@ def check_pattern_rules(
     z1 = parsed.get("zona_1_peta_taktis")
     z2 = parsed.get("zona_2_variasi_inti")
     z3 = parsed.get("zona_3_uji_pemahaman")
+    is_hitungan_padat = str(parsed.get("mode_belajar") or "").strip().lower() == "hitungan_padat"
 
     # V1: tabel_garis_besar.baris[] wajib key kanonik & larang kolom_1..3 di baris[]
+    # (Dikecualikan untuk mode_belajar='hitungan_padat' agar rumus tidak ditumpuk di atas.)
     tgb = z1.get("tabel_garis_besar") if isinstance(z1, dict) else None
     tgb_text = ""
-    if not isinstance(tgb, dict) or not isinstance(tgb.get("baris"), list) or len(tgb.get("baris") or []) < 1:
+    if is_hitungan_padat:
+        if isinstance(tgb, dict) and isinstance(tgb.get("baris"), list) and len(tgb.get("baris") or []) >= 1:
+            warnings.append("[hitungan_padat] tabel_garis_besar sebaiknya null; pindahkan rumus ke inti_aturan tiap tab atau laci H-7.")
+    elif not isinstance(tgb, dict) or not isinstance(tgb.get("baris"), list) or len(tgb.get("baris") or []) < 1:
         target.append(f"[{pola or 'POLA'}/{status}] [V1] zona_1_peta_taktis.tabel_garis_besar wajib ada minimal 1 baris.")
     else:
         baris = tgb.get("baris") or []
@@ -414,6 +419,47 @@ def check_pattern_rules(
             no = v.get("nomor_variasi")
             if isinstance(no, int) and not isinstance(no, bool):
                 valid_var_nums.add(no)
+            if is_hitungan_padat:
+                ia = v.get("inti_aturan")
+                if not isinstance(ia, dict):
+                    target.append(f"[zona_2[{idx}]] [HP] inti_aturan wajib ada pada mode hitungan_padat.")
+                else:
+                    for req_k in ("rumus_latex", "aturan_markdown", "salah_umum"):
+                        if not str(ia.get(req_k) or "").strip():
+                            target.append(f"[zona_2[{idx}].inti_aturan] [HP] Field '{req_k}' wajib diisi.")
+                for ex_key in ("contoh_dasar", "contoh_utbk"):
+                    ex = v.get(ex_key)
+                    if not isinstance(ex, dict):
+                        target.append(f"[zona_2[{idx}]] [HP] {ex_key} wajib ada pada mode hitungan_padat.")
+                        continue
+                    if not str(ex.get("soal") or "").strip():
+                        target.append(f"[zona_2[{idx}].{ex_key}] [HP] Field 'soal' wajib diisi.")
+                    steps = ex.get("langkah_vertikal")
+                    if not isinstance(steps, list) or len(steps) < 2:
+                        target.append(f"[zona_2[{idx}].{ex_key}] [HP] langkah_vertikal wajib list minimal 2 langkah.")
+                    else:
+                        for si, st in enumerate(steps, start=1):
+                            if not isinstance(st, dict) or not str(st.get("operasi") or "").strip() or not str(st.get("alasan") or "").strip():
+                                target.append(f"[zona_2[{idx}].{ex_key}.langkah_vertikal[{si}]] [HP] Wajib memuat 'operasi' dan 'alasan'.")
+                    if not str(ex.get("hasil_akhir") or "").strip():
+                        target.append(f"[zona_2[{idx}].{ex_key}] [HP] Field 'hasil_akhir' wajib diisi.")
+                ck = v.get("cek_cepat")
+                if not isinstance(ck, dict):
+                    target.append(f"[zona_2[{idx}]] [HP] cek_cepat wajib ada di akhir tab.")
+                else:
+                    q = str(ck.get("pertanyaan") or "").strip()
+                    if len(q) < 10:
+                        target.append(f"[zona_2[{idx}].cek_cepat] [HP] pertanyaan wajib diisi (>= 10 karakter).")
+                    opsi = ck.get("opsi")
+                    if not isinstance(opsi, list) or len(opsi) != 3 or any(not str(x or "").strip() for x in opsi):
+                        target.append(f"[zona_2[{idx}].cek_cepat] [HP] opsi wajib tepat 3 opsi non-kosong.")
+                    ans_idx = ck.get("jawaban_benar_index")
+                    if not isinstance(ans_idx, int) or isinstance(ans_idx, bool) or ans_idx not in {0, 1, 2}:
+                        target.append(f"[zona_2[{idx}].cek_cepat] [HP] jawaban_benar_index wajib 0, 1, atau 2.")
+                    pk = str(ck.get("penjelasan_kilat") or "").strip()
+                    if len(pk) < 10:
+                        target.append(f"[zona_2[{idx}].cek_cepat] [HP] penjelasan_kilat wajib diisi (>= 10 karakter).")
+                continue
             tc = v.get("tebak_cepat")
             if not isinstance(tc, dict):
                 target.append(f"[zona_2[{idx}]] [V2] tebak_cepat wajib ada.")
@@ -470,7 +516,7 @@ def check_pattern_rules(
                     )
             elif len(distinct_types) < 2:
                 target.append(f"[T2A] [V8] Zona 3 wajib merotasi >= 2 format soal PK berbeda (ditemukan: {sorted(distinct_types)}).")
-        if isinstance(z2, list):
+        if isinstance(z2, list) and not is_hitungan_padat:
             for idx, v in enumerate(z2, start=1):
                 if not isinstance(v, dict):
                     continue
@@ -562,6 +608,11 @@ def check_pattern_rules(
             v_blob = " ".join(
                 str(v.get(k) or "") for k in ("stimulus_mini", "bedah_pola_markdown")
             ) + " " + json.dumps(v.get("tebak_cepat") or {}, ensure_ascii=False)
+            if is_hitungan_padat:
+                v_blob += " " + json.dumps(
+                    {k: v.get(k) for k in ("inti_aturan", "contoh_dasar", "contoh_utbk", "cek_cepat")},
+                    ensure_ascii=False,
+                )
             nums = {n for n in re.findall(r"\b\d+(?:[.,]\d+)?\b", v_blob) if len(n) >= 2 or n in {"3", "4", "5", "6", "7", "8", "9"}}
             toks = _content_tokens(v_blob)
             z2_profiles.append((idx_v, nums, toks))

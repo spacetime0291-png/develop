@@ -196,10 +196,56 @@ export interface ThreeZoneMaterial {
   // Opsional cerminan tracker_revisi.json (SSOT tetap tracker_revisi.json).
   pola?: PolaType;
   modifiers?: ModifierType[];
+  // Mode khusus hitungan padat (mis. T2A PK): pisahkan dari template bahasa.
+  // - 'standar' (default): tabel_garis_besar + tebak_cepat di awal tab.
+  // - 'hitungan_padat': Orientasi + Peta Topik di atas, tiap tab 4 langkah
+  //   (Inti & Syarat -> Contoh Dasar -> Variasi UTBK -> Cek Cepat), laci H-7 di bawah.
+  mode_belajar?: 'standar' | 'hitungan_padat';
   zona_1_peta_taktis: Zona1PetaTaktis;
   zona_2_variasi_inti: VariasiInti[];
   ringkasan_kontras_cepat_markdown: string;
   zona_3_uji_pemahaman: SoalUjiPemahaman[];
+}
+
+// Komponen khusus mode_belajar = 'hitungan_padat' (T2A Hitungan Padat)
+export interface IntiAturanCard {
+  judul: string;
+  rumus_latex: string; // LaTeX murni tanpa delimiter $
+  aturan_markdown: string;
+  syarat_wajib?: string;
+  contoh_mini?: string;
+  salah_umum: string;
+}
+
+export interface ContohHitunganLangkah {
+  operasi: string; // LaTeX murni tanpa delimiter $
+  alasan: string;  // Alasan mikro singkat (3-10 kata)
+}
+
+export interface JalurTaktisData {
+  syarat: string;
+  langkah: string;
+}
+
+export interface ContohHitunganCard {
+  judul: string;
+  soal: string;
+  langkah_vertikal: ContohHitunganLangkah[];
+  hasil_akhir: string;
+  jalur_taktis?: JalurTaktisData | null;
+}
+
+export interface VariasiHitunganPadat {
+  nomor_variasi: number;
+  label_singkat?: string;
+  nama_variasi: string;
+  kategori_variasi: 'Variasi';
+  inti_aturan: IntiAturanCard;
+  contoh_dasar: ContohHitunganCard;
+  contoh_utbk: ContohHitunganCard;
+  kunci_pembeda: string;
+  cek_cepat: VariasiTebakCepat;
+  visual?: VisualData | null;
 }
 
 // -------------------------------------------------------------
