@@ -1,245 +1,324 @@
 {
   "kode_subbab": "pbm-04-01",
-  "subtes": "Subtes 3: Pemahaman Bacaan dan Menulis (PBM)",
+  "subtes": "PBM",
   "bab": "Bab 4: Penyuntingan Kalimat dan Wacana",
   "judul_subbab": "Perbaikan Kalimat Tidak Efektif dan Ambigu",
   "klasifikasi_materi": "INTI",
-  "indikator_klasifikasi_web": "Inti (Prioritas Utama UTBK)",
   "zona_1_peta_taktis": {
-    "estimasi_menit_baca": 8,
+    "estimasi_menit_baca": 7,
     "frekuensi_utbk": "Sangat Tinggi",
     "exam_hook": {
-      "pertanyaan_pemantik": "Manakah kalimat yang tepat: (A) Bagi peserta yang terlambat dilarang masuk ruang ujian, atau (B) Peserta yang terlambat dilarang masuk ruang ujian?",
+      "pertanyaan_pemantik": "Perhatikan kalimat ini: \"Bagi mahasiswa yang belum melunasi biaya administrasi tidak diperkenankan mengikuti ujian akhir.\" Banyak peserta menganggap kalimat tersebut sudah sangat formal dan baku.\n\nApakah kalimat tersebut sudah efektif?",
       "opsi_cepat": [
-        "Kalimat (A) karena terdengar lebih formal",
-        "Kalimat (B) karena punya subjek yang jelas"
+        "A. Sudah efektif karena susunannya sopan dan sering dipakai di pengumuman resmi.",
+        "B. Belum efektif karena kata depan 'Bagi' membuat kalimat kehilangan Subjek."
       ],
       "jawaban_benar_index": 1,
-      "penjelasan_kilat": "Kata depan 'bagi' di awal kalimat (A) mengubah pelaku menjadi keterangan, sehingga kalimatnya kehilangan subjek inti."
+      "penjelasan_kilat": "Kata depan **Bagi** di awal kalimat menurunkan frasa *mahasiswa yang belum melunasi biaya administrasi* menjadi Keterangan (K), sehingga kalimat tidak punya Subjek. Cukup hapus kata **Bagi** agar strukturnya lengkap."
     },
-    "konsep_inti_markdown": "Kalimat efektif harus sesuai kaidah **EYD V** dan **KBBI VI** tanpa mengubah makna aslinya:\n- **Struktur Jelas:** Wajib punya pasangan **Subjek [S] + Predikat [P]** yang tegas. Jangan taruh kata depan (*bagi, untuk, dalam, pada*) di depan subjek.\n- **Hemat Kata:** Buang kata bermakna ganda (*agar supaya, sangat sekali*) dan pengulangan subjek.\n- **Logis & Tidak Bermakna Ganda:** Pastikan urutan kata tidak memicu dua tafsir (ambigu) dan hindari kata tanya (*di mana, yang mana*) sebagai kata hubung.",
-    "radar_jebakan_utbk": [
-      "Opsi perbaikan terlihat singkat dan rapi, tetapi malah menghapus informasi penting atau mengubah makna kalimat asal.",
-      "Terjebak menganggap kata tanya 'di mana' atau 'yang mana' di tengah kalimat sebagai bentuk formal yang benar."
-    ],
-    "stimulus_utama_bersama": null,
-    "visual": null,
-    "detail_materi_lengkap": {
-      "judul_blok": "Panduan Praktis Memperbaiki Kalimat Tidak Efektif dan Ambigu",
-      "subjudul_ringkas": "Cara cepat membereskan struktur kalimat rusak, kata mubazir, gaya bahasa asing, dan makna ganda sesuai EYD V.",
-      "mode_tampilan": "katalog_kaidah",
+    "konsep_inti_markdown": "Menyunting kalimat di UTBK berarti membetulkan struktur, kehematan, dan kejelasan makna **tanpa membuang informasi penting** dari kalimat asal. Kunci tercepatnya adalah menjaga pasangan **Subjek–Predikat** tetap utuh, memangkas kata mubazir, membersihkan pengaruh terjemahan asing, serta menghilangkan makna ganda.",
+    "tabel_garis_besar": {
+      "judul": "Peta Perbaikan Kalimat Efektif & Anti-Ambigu",
+      "catatan_atas_markdown": null,
       "label_kolom": {
-        "kolom_1": "Aturan / Kaidah",
-        "kolom_2": "Contoh Benar (1 Kalimat)",
-        "kolom_3": "Bentuk Salah / Jebakan UTBK"
+        "kolom_1": "Pola & Contoh",
+        "kolom_2": "Cara Uji",
+        "kolom_3": "Syarat Jadi",
+        "kolom_4": "Jebakan"
       },
-      "kelompok": [
+      "baris": [
         {
-          "nama_kelompok": "Kejelasan Struktur dan Pengaruh Bahasa Asing",
-          "ringkasan_kelompok": "Menjaga kelengkapan subjek-predikat serta membersihkan pola kalimat dari terjemahan bahasa asing yang kaku.",
-          "buka_default": true,
-          "butir": [
+          "aturan_salah": "Memakai kata depan di depan Subjek, memasang dua kata hubung berlawanan, atau membuang keterangan penting saat meringkas.",
+          "cara_baca": "Pastikan pasangan S–P utuh tanpa kata depan pengganggu, lalu cek semua informasi inti kalimat asal tetap hadir.",
+          "contoh": "\"[Tim audit] [menemukan] selisih anggaran pada laporan kuartal kedua.\"",
+          "contoh_salah": "Dalam rapat itu membahas jadwal baru. (tanpa Subjek)",
+          "jebakan_list": [
             {
-              "judul_poin": "Hapus Kata Depan di Awal Subjek",
-              "penjelasan_singkat": "Kata depan seperti bagi, untuk, dalam, atau pada tidak boleh ditaruh sebelum subjek karena mengubahnya menjadi keterangan.",
-              "contoh_penerapan": "**Peserta UTBK** wajib membawa kartu tanda peserta ujian asli saat memasuki ruang tes.",
-              "jebakan_atau_catatan": "Salah: Bagi peserta UTBK wajib membawa kartu ujian (kalimat kehilangan subjek inti).",
-              "visual": null
+              "contoh": "\"==Dalam rapat itu== membahas jadwal baru.\" (kata depan 'Dalam' menghilangkan Subjek)",
+              "poin": "Frasa awal berawal kata depan (dalam, bagi, untuk, pada, dari) langsung menjadi Keterangan, bukan Subjek."
             },
             {
-              "judul_poin": "Ganti Kata Hubung 'di mana' dan 'yang mana'",
-              "penjelasan_singkat": "Kata tanya di mana dan yang mana tidak boleh dipakai sebagai kata hubung di tengah kalimat; ganti dengan yang atau tempat.",
-              "contoh_penerapan": "Kami mengunjungi museum bersejarah **tempat** naskah asli proklamasi kemerdekaan disimpan dengan aman.",
-              "jebakan_atau_catatan": "Salah: Museum di mana naskah disimpan atau kebijakan yang mana merugikan masyarakat luas.",
-              "visual": null
+              "contoh": "\"==Meskipun== hujan lebat, ==tetapi== acara tetap berjalan.\" (cukup pakai salah satu)",
+              "poin": "Memakai dua kata hubung sekaligus dalam satu kalimat (meskipun... namun, karena... maka)."
             },
             {
-              "judul_poin": "Sejajarkan Bentuk Kata dalam Rincian",
-              "penjelasan_singkat": "Daftar rincian yang setara dalam satu kalimat wajib memakai jenis kata atau imbuhan yang seragam.",
-              "contoh_penerapan": "Tahapan penelitian ini meliputi **pengumpulan** data lapangan, **pengolahan** sampel, dan **penarikan** kesimpulan akhir.",
-              "jebakan_atau_catatan": "Salah: Tahapan meliputi pengumpulan data, mengolah sampel, dan ditarik kesimpulan (imbuhan belang-belang).",
-              "visual": null
-            },
-            {
-              "judul_poin": "Lengkapi Induk Kalimat dan Hindari Kata Hubung Ganda",
-              "penjelasan_singkat": "Jika kalimat diawali kata hubung bertingkat (seperti meskipun), induk kalimatnya wajib punya subjek-predikat tanpa kata hubung tambahan.",
-              "contoh_penerapan": "Meskipun hujan turun sangat deras, **para relawan tetap mengevakuasi** warga dari lokasi banjir.",
-              "jebakan_atau_catatan": "Salah: Meskipun hujan deras, namun para relawan tetap mengevakuasi warga (kata hubung ganda).",
-              "visual": null
+              "contoh": "Kalimat asal menyebut 'remaja desa', lalu opsi singkat ==menghapus kata 'desa'==.",
+              "poin": "Opsi perbaikan tampak ringkas, tetapi diam-diam membuang informasi penting sehingga makna berubah."
             }
+          ],
+          "nama_pola": "Struktur Utuh (S-P)",
+          "simbol": "S-P",
+          "syarat_jadi": [
+            "Minimal memiliki satu Subjek (tanpa kata depan) dan satu Predikat utama yang jelas.",
+            "Hanya memakai satu kata hubung bertingkat untuk menghubungkan dua bagian kalimat.",
+            "Mempertahankan 100% pesan dan keterangan penting dari kalimat asal."
           ]
         },
         {
-          "nama_kelompok": "Kehematan Kata dan Pembuangan Unsur Mubazir",
-          "ringkasan_kelompok": "Memangkas kata atau imbuhan yang berulang agar kalimat ringkas tanpa mengurangi pesan aslinya.",
-          "buka_default": false,
-          "butir": [
+          "aturan_salah": "Menumpuk dua kata bermakna sama, menggandakan penanda jamak, atau mengulang makna gerak/arah.",
+          "cara_baca": "Coret salah satu kata yang maknanya sudah terkandung pada kata di sebelahnya tanpa merusak inti kalimat.",
+          "contoh": "\"[Warga] membersihkan saluran air agar tidak banjir.\"",
+          "contoh_salah": "Para tamu-tamu undangan agar supaya duduk kembali.",
+          "jebakan_list": [
             {
-              "judul_poin": "Buang Kata Bersinonim yang Berjejer",
-              "penjelasan_singkat": "Jangan pakai dua kata dengan arti yang sama secara berurutan karena membuat kalimat boros.",
-              "contoh_penerapan": "Seluruh warga bekerja sama **agar** lingkungan permukiman tetap bersih dan terbebas dari penyakit.",
-              "jebakan_atau_catatan": "Salah: agar supaya, demi untuk, sangat indah sekali, hanya sekadar, adalah merupakan.",
-              "visual": null
+              "contoh": "\"==Para guru-guru== mengikuti lokakarya.\" (cukup 'Para guru' atau 'Guru-guru')",
+              "poin": "Penanda jamak (para, semua, banyak, sejumlah) tidak boleh diikuti kata benda ulang."
             },
             {
-              "judul_poin": "Hindari Subjek Ganda dalam Satu Klausa",
-              "penjelasan_singkat": "Jangan mengulang subjek yang sama atau menyelipkan akhiran -nya pada subjek dalam satu bagian kalimat.",
-              "contoh_penerapan": "**Penyusunan laporan keuangan tahunan itu** memerlukan ketelitian tinggi dari seluruh staf akuntansi.",
-              "jebakan_atau_catatan": "Salah: Penyusunan laporan itu, ia memerlukan ketelitian atau Buku itu saya sudah baca.",
-              "visual": null
+              "contoh": "\"Petugas menaikkan bendera ==ke atas==.\" (kata 'menaikkan' sudah bermakna ke atas)",
+              "poin": "Menambah keterangan arah/sifat yang sudah melekat pada kata kerjanya (turun ke bawah, mundur ke belakang, saling tolong-menolong)."
             },
             {
-              "judul_poin": "Hemat Kata Jamak dan Kata Ulang",
-              "penjelasan_singkat": "Kata bermakna banyak seperti para, seluruh, semua, atau beberapa tidak boleh diikuti kata benda ulang.",
-              "contoh_penerapan": "**Para peneliti** mempresentasikan temuan terbaru mereka dalam konferensi nasional ilmu pengetahuan.",
-              "jebakan_atau_catatan": "Salah: Para peneliti-peneliti atau banyak buku-buku referensi (makna jamaknya jadi ganda).",
-              "visual": null
-            },
-            {
-              "judul_poin": "Hapus Kata Kategori Sebelum Nama Khusus",
-              "penjelasan_singkat": "Buang kata umum seperti warna, bulan, atau hari jika langsung diikuti oleh nama spesifiknya.",
-              "contoh_penerapan": "Pameran teknologi pendidikan tersebut akan diselenggarakan pada **Oktober** mendatang di pusat konvensi.",
-              "jebakan_atau_catatan": "Salah: pada bulan Oktober, mengenakan kemeja warna biru, dilaksanakan pada hari Senin.",
-              "visual": null
+              "contoh": "\"Kantor itu ==adalah merupakan== pusat arsip.\" (pilih 'adalah' atau 'merupakan' saja)",
+              "poin": "Menjejerkan dua kata bersinonim (agar supaya, demi untuk, sangat indah sekali, sejak dari)."
             }
+          ],
+          "nama_pola": "Kehematan Kata",
+          "simbol": "Hemat",
+          "syarat_jadi": [
+            "Setiap kata membawa informasi baru dan tidak mengulang makna kata di sebelahnya.",
+            "Penanda jamak hanya muncul sekali (pilih kata bilangan/jamak atau kata ulang, jangan keduanya).",
+            "Tidak mengulang subjek yang sama di dalam satu bagian kalimat."
           ]
         },
         {
-          "nama_kelompok": "Kelogisan, Anti-Ambiguitas, dan Cek Utuh EYD V",
-          "ringkasan_kelompok": "Menjaga kelogisan pesan, ketepatan posisi keterangan, serta kepatuhan penuh pada ejaan EYD V.",
-          "buka_default": false,
-          "butir": [
+          "aturan_salah": "Memakai kata tanya (di mana, yang mana, dalam mana) sebagai penghubung di tengah kalimat pernyataan.",
+          "cara_baca": "Ganti 'di mana' dengan 'tempat/yang/ketika', ganti 'yang mana' dengan 'yang', lalu buang subjek ganda setelahnya.",
+          "contoh": "\"Kota [tempat] konferensi digelar sangat bersih.\"",
+          "contoh_salah": "Gedung di mana rapat berlangsung baru direnovasi.",
+          "jebakan_list": [
             {
-              "judul_poin": "Ubah Urutan Kata untuk Mencegah Makna Ganda",
-              "penjelasan_singkat": "Atur ulang urutan kata atau sisipkan kata penjelas agar frasa benda tidak memicu dua tafsir berbeda.",
-              "contoh_penerapan": "Lukisan **milik pelukis terkenal** itu terjual dengan harga sangat tinggi pada lelang semalam.",
-              "jebakan_atau_catatan": "Salah: Lukisan pelukis terkenal (bisa berarti karya pelukis atau lukisan yang bergambar wajah pelukis).",
-              "visual": null
+              "contoh": "\"Gedung ==di mana== rapat berlangsung baru direnovasi.\" (ganti dengan 'tempat')",
+              "poin": "Kata tanya 'di mana' adalah terjemahan kaku dari bahasa asing dan tidak baku sebagai penghubung."
             },
             {
-              "judul_poin": "Dekatkan Keterangan pada Kata yang Dijelaskan",
-              "penjelasan_singkat": "Taruh keterangan penjelas tepat di belakang kata intinya supaya tidak salah menunjuk pelaku.",
-              "contoh_penerapan": "Polisi menangkap pencuri **yang membawa senjata tajam itu** di area stasiun kereta.",
-              "jebakan_atau_catatan": "Salah: Polisi menangkap pencuri di stasiun yang membawa senjata (stasiunnya terkesan membawa senjata).",
-              "visual": null
+              "contoh": "\"Aturan ==yang mana== merugikan pedagang segera dicabut.\" (cukup pakai 'yang')",
+              "poin": "Frasa 'yang mana' di tengah kalimat berita harus diganti langsung dengan kata 'yang'."
             },
             {
-              "judul_poin": "Pastikan Hubungan Subjek dan Predikat Masuk Akal",
-              "penjelasan_singkat": "Makna kalimat harus logis; pelaku tindakan pada predikat wajib cocok dengan subjeknya.",
-              "contoh_penerapan": "**Pembicara berikutnya dipersilakan** menyampaikan gagasan utama dalam waktu maksimal sepuluh menit.",
-              "jebakan_atau_catatan": "Salah: Waktu dan tempat kami persilakan (waktu dan tempat adalah benda mati, bukan orang).",
-              "visual": null
-            },
-            {
-              "judul_poin": "Cek Utuh EYD V, KBBI VI, dan Keefektifan",
-              "penjelasan_singkat": "Kalimat sempurna harus menggabungkan struktur yang rapi, kata baku KBBI VI, dan tanda baca EYD V.",
-              "contoh_penerapan": "Oleh karena itu, pemerintah **menganalisis** dampak **risiko** kebijakan tersebut secara komprehensif.",
-              "jebakan_atau_catatan": "Jebakan UTBK sering menyelipkan kata tidak baku (analisa, resiko) atau lupa koma setelah kata hubung antarkalimat.",
-              "visual": null
+              "contoh": "\"Proposal itu ==saya telah kirim== pagi tadi.\" (seharusnya 'telah saya kirim')",
+              "poin": "Pada pasif pelaku orang pertama/kedua, kata bantu waktu (telah, sudah, akan) wajib mendahului pelaku."
             }
+          ],
+          "nama_pola": "Anti-Terjemahan Kaku",
+          "simbol": "Baku",
+          "syarat_jadi": [
+            "Menggunakan kata penghubung baku bahasa Indonesia ('yang', 'tempat', 'ketika', atau 'bahwa').",
+            "Tidak menyisakan subjek berulang setelah mengganti 'di mana' dengan 'yang'.",
+            "Menempatkan kata bantu (sudah, telah, akan, dapat) sebelum kata ganti pelaku pada kalimat pasif."
+          ]
+        },
+        {
+          "aturan_salah": "Meletakkan kata penjelas atau keterangan jauh dari benda/kata kerja yang dijelaskan sehingga memicu dua tafsir.",
+          "cara_baca": "Uji dua arti: tanyakan bagian mana yang dijelaskan oleh frasa penjelasnya, lalu dekatkan posisinya atau sisipkan kata hubung.",
+          "contoh": "\"Lukisan [karya pelukis muda] itu terjual mahal.\"",
+          "contoh_salah": "Polisi menangkap pencuri di stasiun yang membawa pisau.",
+          "jebakan_list": [
+            {
+              "contoh": "\"Polisi menangkap pencuri ==di stasiun yang membawa pisau==.\" (stasiun terkesan membawa pisau)",
+              "poin": "Keterangan penjelas terpisah terlalu jauh dari benda/orang yang dimaksud."
+            },
+            {
+              "contoh": "\"==Istri camat yang ramah== itu menyapa warga.\" (siapa yang ramah: istri atau camat?)",
+              "poin": "Frasa benda beruntun memicu dua tafsir jika tidak diberi koma pengapit atau kata penjelas ('milik', 'karya')."
+            },
+            {
+              "contoh": "\"==Anak pejabat baru== itu terpilih jadi ketua.\" (anak baru atau pejabat baru?)",
+              "poin": "Kata sifat di ujung frasa beruntun bisa menempel ke kata pertama maupun kata kedua."
+            }
+          ],
+          "nama_pola": "Anti-Ambiguitas",
+          "simbol": "Tegas",
+          "syarat_jadi": [
+            "Kalimat hanya memiliki tepat satu tafsir yang jelas dan tidak membingungkan pembaca.",
+            "Keterangan penjelas diletakkan persis di belakang kata inti yang dijelaskan.",
+            "Memakai tanda koma pengapit atau kata penjelas ('milik', 'dari', 'karya') bila ada dua kata benda beruntun."
+          ]
+        },
+        {
+          "aturan_salah": "Hanya mengecek struktur S–P lalu meloloskan kata tidak baku KBBI VI, tanda baca keliru, atau rincian tidak sejajar.",
+          "cara_baca": "Lakukan sapuan tiga lapis berurutan: cek S–P & kehematan → cek kesejajaran rincian → cek ejaan KBBI VI & tanda baca EYD V.",
+          "contoh": "\"Oleh karena itu, panitia [menganalisis] [risiko] acara.\"",
+          "contoh_salah": "Namun panitia gagal menganalisa resiko dan pengecekan alat.",
+          "jebakan_list": [
+            {
+              "contoh": "\"Tim segera ==menganalisa resiko== di lapangan.\" (baku: 'menganalisis', 'risiko')",
+              "poin": "Struktur kalimat sudah rapi, tetapi terselip satu kata tidak baku yang menggugurkan opsi."
+            },
+            {
+              "contoh": "\"==Namun== proyek tetap dilanjutkan.\" (wajib koma setelah 'Namun')",
+              "poin": "Lupa membubuhkan tanda koma setelah kata hubung antarkalimat di awal kalimat (Oleh karena itu, Namun, Selain itu)."
+            },
+            {
+              "contoh": "\"Tahapannya meliputi ==penulisan==, ==menyunting==, dan ==pencetakan==.\" (seharusnya 'penyuntingan')",
+              "poin": "Bentuk kata dalam daftar rincian tidak sejajar (mencampur kata benda peN-an dengan kata kerja meN-)."
+            }
+          ],
+          "nama_pola": "Cek Utuh EYD V",
+          "simbol": "Utuh",
+          "syarat_jadi": [
+            "Struktur kalimat lengkap, hemat kata, dan bebas makna ganda.",
+            "Seluruh rincian setara memakai bentuk/imbuhan kata yang seragam.",
+            "100% kata mengikuti ejaan baku KBBI VI dan tanda baca EYD V."
           ]
         }
-      ]
-    }
+      ],
+      "catatan_bawah_markdown": null
+    },
+    "radar_jebakan_utbk": [
+      "Jebakan mengira **opsi terpendek pasti paling efektif**: di UTBK, opsi yang paling ringkas sering sengaja membuang keterangan waktu, tempat, atau syarat penting sehingga maknanya menyusut dari kalimat asal.",
+      "Jebakan **koma pemisah Subjek dan Predikat**: membubuhkan tanda koma tepat di antara Subjek panjang dan Predikat (*Keputusan dewan direksi tentang pemangkasan biaya operasional, mulai berlaku besok*) langsung membuat kalimat tidak baku.",
+      "Jebakan **subjek tidak logis**: kalimat seperti *Waktu dan tempat kami persilakan* atau *Acara berikutnya adalah sambutan yang akan dibawakan oleh ketua* tampak biasa di telinga, padahal pelaku pada predikat tidak cocok dengan subjeknya."
+    ]
   },
   "zona_2_variasi_inti": [
     {
       "nomor_variasi": 1,
-      "nama_variasi": "Memperbaiki Kalimat Tidak Efektif Tanpa Mengubah Makna Asli",
-      "kategori_variasi": "Inti",
-      "stimulus_mini": "Dalam penelitian terbaru membuktikan bahwa konsumsi gula berlebih memicu resistensi insulin pada remaja.",
-      "bedah_pola_markdown": "Coba cek bagian awal kalimat soal. Ada kata depan *dalam* yang menempel di depan *penelitian terbaru*. Akibatnya, frasa itu berubah menjadi Keterangan [K], bukan Subjek [S]. Kalimat ini pun jadi kehilangan pelakunya.\n\n| Status | Bedah Pola [S]-[P]-[O]-[K] |\n| :--- | :--- |\n| **Salah** | *Dalam penelitian terbaru* [K] *membuktikan* [P] *bahwa konsumsi gula berlebih memicu resistensi insulin pada remaja* [O]. |\n| **Benar** | ***Penelitian terbaru*** [S] ***membuktikan*** [P] *bahwa konsumsi gula berlebih memicu resistensi insulin pada remaja* [O]. |\n\n**Langkah Pengerjaan:**\n1. Coret kata depan (*dalam, bagi, untuk, pada*) di awal kalimat agar *penelitian terbaru* kembali menjadi Subjek [S] yang sah.\n2. Langsung coret opsi jawaban yang membuang keterangan penting (misalnya menghapus frasa *pada remaja*) karena itu mengubah informasi asli.\n3. Pastikan kata kerja aktif (*membuktikan*) tetap cocok dengan subjek pelakunya (*penelitian terbaru*).",
-      "kunci_pembeda": "Fokus membereskan struktur yang rusak sambil menjaga 100% informasi asli tetap utuh.",
-      "visual": null
+      "nama_variasi": "Menyunting Kalimat Tidak Efektif Tanpa Mengubah Makna Asli",
+      "kategori_variasi": "Variasi",
+      "stimulus_mini": "Perhatikan kalimat berikut:\n\"Dari hasil survei nasional menunjukkan bahwa minat baca pelajar pedesaan meningkat tajam selama dua tahun terakhir.\"",
+      "tebak_cepat": {
+        "pertanyaan": "Perbaikan kalimat manakah yang paling efektif tanpa mengubah makna kalimat asal?",
+        "opsi": [
+          "A. Hasil survei nasional menunjukkan bahwa minat baca pelajar meningkat tajam.",
+          "B. Hasil survei nasional menunjukkan bahwa minat baca pelajar pedesaan meningkat tajam selama dua tahun terakhir.",
+          "C. Dari hasil survei nasional, minat baca pelajar pedesaan yang meningkat tajam selama dua tahun terakhir."
+        ],
+        "jawaban_benar_index": 1,
+        "penjelasan_kilat": "Menghapus kata depan **Dari** langsung mengembalikan *Hasil survei nasional* menjadi Subjek utuh tanpa membuang keterangan *pedesaan* dan *selama dua tahun terakhir*."
+      },
+      "bedah_pola_markdown": "Saat menyunting kalimat utuh, selalu cek **dua syarat berurutan**: struktur `S-P` lengkap dan **informasi asli tetap 100% utuh**.\n\n1. **Temukan cacat struktur:** Kata depan *Dari* di awal kalimat membuat *hasil survei nasional* berubah menjadi Keterangan (K), sehingga predikat *menunjukkan* tidak memiliki Subjek.\n2. **Perbaiki seminimal mungkin:** Hapus kata *Dari* agar *Hasil survei nasional* menjadi Subjek (S) yang sah berpasangan dengan Predikat *menunjukkan* (P).\n3. **Eliminasi pengecoh:** Opsi A gugur karena membuang informasi *pedesaan* dan *selama dua tahun terakhir* (makna menyusut). Opsi C gugur karena menyisipkan kata *yang* sebelum *meningkat tajam*, sehingga klausa utamanya kehilangan Predikat.\n\nIngat: perbaikan efektif tidak boleh memotong fakta penting yang ada pada kalimat soal.",
+      "kunci_pembeda": "**Jebakan:** Tergiur memilih opsi yang paling pendek dan terlihat rapi, padahal opsi tersebut diam-diam membuang keterangan penting dari kalimat asal."
     },
     {
       "nomor_variasi": 2,
-      "nama_variasi": "Menentukan Kata atau Frasa Mubazir yang Harus Dibuang",
-      "kategori_variasi": "Inti",
-      "stimulus_mini": "Para hadirin sekalian dimohon berdiri sejenak untuk menyanyikan lagu kebangsaan secara bersama-sama.",
-      "bedah_pola_markdown": "Pemborosan kata terjadi saat dua kata dengan arti yang sama muncul berbarengan dalam satu kalimat. Tugas kita cukup membuang kata yang berlebih tanpa mengacak-acak susunan inti [S]-[P]-[O]-[K].\n\n| Status | Perbaikan Kehematan Kata (EYD V & KBBI VI) |\n| :--- | :--- |\n| **Salah** | *Para hadirin sekalian* [S] *dimohon berdiri sejenak* [P] *untuk menyanyikan lagu kebangsaan secara bersama-sama* [K]. |\n| **Benar** | ***Hadirin*** [S] *dimohon berdiri sejenak* [P] *untuk menyanyikan lagu kebangsaan* [K]. |\n\n**Bentuk Kata Mubazir Langganan UTBK:**\n1. **Jamak ganda:** *para hadirin*, *banyak siswa-siswa*, *daftar nama-nama* (cukup *hadirin* atau *banyak siswa*).\n2. **Sinonim berjejer:** *agar supaya*, *demi untuk*, *sejak dari*, *adalah merupakan* (pilih salah satu saja).\n3. **Makna ganda pada kata kerja:** *naik ke atas*, *turun ke bawah*, *mundur ke belakang*, atau *saling tolong-menolong* (cukup *saling menolong*).",
-      "kunci_pembeda": "Hanya menghapus kata mubazir tertentu tanpa mengubah susunan klausa lainnya.",
-      "visual": null
+      "nama_variasi": "Menentukan Kata atau Frasa Mubazir yang Harus Dihilangkan",
+      "kategori_variasi": "Variasi",
+      "stimulus_mini": "Perhatikan kalimat berikut:\n\"Sejumlah wisatawan-wisatawan mancanegara hanya sekadar singgah sebentar demi untuk menikmati kuliner khas pesisir.\"",
+      "tebak_cepat": {
+        "pertanyaan": "Perbaikan kehematan manakah yang paling tepat tanpa mengubah makna kalimat tersebut?",
+        "opsi": [
+          "A. Sejumlah wisatawan mancanegara sekadar singgah untuk menikmati kuliner khas pesisir.",
+          "B. Wisatawan-wisatawan mancanegara hanya singgah sebentar demi menikmati kuliner pesisir.",
+          "C. Sejumlah wisatawan mancanegara hanya sekadar singgah untuk menikmati kuliner khas pesisir."
+        ],
+        "jawaban_benar_index": 0,
+        "penjelasan_kilat": "Kalimat soal memuat empat pemborosan sekaligus: *sejumlah wisatawan-wisatawan* (jamak ganda), *hanya sekadar* (sinonim), *singgah sebentar* (makna ganda), dan *demi untuk* (sinonim). Semuanya bersih pada Opsi A."
+      },
+      "bedah_pola_markdown": "Untuk membersihkan kalimat boros secara cepat, pindai **tiga sumber pemborosan** paling sering muncul di UTBK:\n\n1. **Jamak ganda:** Kata *sejumlah* sudah bermakna banyak, jadi kata ulang *wisatawan-wisatawan* harus diringkas menjadi **wisatawan**.\n2. **Sinonim berjejer:** Pilih salah satu dari pasangan *hanya sekadar* (cukup **sekadar**) dan *demi untuk* (cukup **untuk**).\n3. **Makna ganda pada kata kerja:** Kata *singgah* dalam KBBI sudah berarti *berhenti sebentar di suatu tempat*, sehingga kata *sebentar* di belakangnya mubazir dan wajib dibuang.\n\nOpsi B gugur karena masih menyisakan *singgah sebentar* sekaligus membuang kata *sejumlah* dan *khas*, sedangkan Opsi C masih menyisakan pasangan mubazir *hanya sekadar*.",
+      "kunci_pembeda": "**Jebakan:** Hanya membuang satu kata mubazir yang paling mencolok (*demi untuk*), lalu luput melihat pemborosan halus seperti *hanya sekadar* atau *singgah sebentar*."
     },
     {
       "nomor_variasi": 3,
-      "nama_variasi": "Memperbaiki Kalimat Terjemahan Kaku atau Pengaruh Bahasa Asing",
-      "kategori_variasi": "Inti",
-      "stimulus_mini": "Pemerintah meresmikan kawasan industri hijau di mana proyek tersebut menyerap ribuan tenaga kerja lokal.",
-      "bedah_pola_markdown": "Pola bahasa Inggris (*where, which, in which*) sering diterjemahkan mentah-mentah menjadi *di mana*, *yang mana*, atau *dalam mana* sebagai penyambung kalimat. Padahal dalam bahasa Indonesia baku, kata *di mana* hanya dipakai untuk bertanya soal tempat.\n\n| Status | Perbaikan Kata Hubung Pengaruh Asing |\n| :--- | :--- |\n| **Salah** | *Pemerintah meresmikan kawasan industri hijau* [Induk] ***di mana*** *proyek tersebut menyerap ribuan tenaga kerja lokal* [Anak]. |\n| **Benar** | *Pemerintah meresmikan kawasan industri hijau* [Induk] ***yang*** *menyerap ribuan tenaga kerja lokal* [Anak]. |\n\n**Cara Menggantinya:**\n1. Ganti *di mana* atau *dalam mana* dengan **yang**, **tempat**, atau **ketika** sesuai konteks kalimat.\n2. Ganti *yang mana* dengan kata **yang**, atau pecah saja menjadi dua kalimat terpisah.\n3. Hapus subjek ulang (*proyek tersebut*) jika perannya sudah digantikan oleh kata **yang**.",
-      "kunci_pembeda": "Mengganti kata tanya (*di mana, yang mana*) yang salah dipakai sebagai kata hubung di tengah kalimat.",
-      "visual": null
+      "nama_variasi": "Memperbaiki Pola Terjemahan Kaku dan Pengaruh Bahasa Asing",
+      "kategori_variasi": "Variasi",
+      "stimulus_mini": "Perhatikan kalimat berikut:\n\"Kementerian meresmikan jembatan gantung di mana fasilitas tersebut menghubungkan dua desa terpencil di lereng barat.\"",
+      "tebak_cepat": {
+        "pertanyaan": "Perbaikan manakah yang paling tepat menggantikan pola terjemahan asing pada kalimat tersebut?",
+        "opsi": [
+          "A. Kementerian meresmikan jembatan gantung yang mana fasilitas tersebut menghubungkan dua desa terpencil di lereng barat.",
+          "B. Kementerian meresmikan jembatan gantung tempat di mana menghubungkan dua desa terpencil di lereng barat.",
+          "C. Kementerian meresmikan jembatan gantung yang menghubungkan dua desa terpencil di lereng barat."
+        ],
+        "jawaban_benar_index": 2,
+        "penjelasan_kilat": "Kata tanya *di mana* bukan kata hubung baku; ganti dengan **yang** dan hapus subjek ulang *fasilitas tersebut* karena perannya sudah diwakili oleh kata **yang**."
+      },
+      "bedah_pola_markdown": "Kata **di mana**, **yang mana**, dan **dalam mana** di tengah kalimat berita merupakan terjemahan kaku dari bahasa Inggris (*where, which, in which*). Cara memperbaikinya bergantung pada fungsi anak kalimatnya:\n\n1. **Jika menjelaskan ciri atau fungsi benda sebelumnya:** Ganti *di mana* dengan kata **yang**, lalu hapus kata ganti pengulang (*fasilitas tersebut*) → *...jembatan gantung **yang** menghubungkan dua desa terpencil...*\n2. **Jika benar-benar merujuk lokasi terjadinya suatu kegiatan:** Ganti *di mana* dengan kata **tempat** (misalnya *gedung **tempat** pameran digelar*).\n3. **Jika merujuk waktu:** Ganti dengan **ketika** atau **saat**.\n\nOpsi A dan B langsung gugur karena masih mempertahankan bentuk terjemahan tak baku (*yang mana* dan *tempat di mana*).",
+      "kunci_pembeda": "**Jebakan:** Menganggap frasa *di mana* atau *yang mana* di tengah kalimat sebagai ragam bahasa formal, padahal keduanya selalu salah jika dipakai sebagai kata hubung."
     },
     {
       "nomor_variasi": 4,
-      "nama_variasi": "Menghilangkan Makna Ganda (Ambiguitas) Akibat Urutan Kata yang Salah",
-      "kategori_variasi": "Inti",
-      "stimulus_mini": "Kucing tetangga yang baru melahirkan itu mengejar tikus di halaman belakang rumah.",
-      "bedah_pola_markdown": "Ambiguitas muncul saat keterangan penjelas (*yang baru melahirkan*) diletakkan pada posisi yang membingungkan. Pembaca jadi ragu: siapa sebenarnya yang baru melahirkan, kucingnya atau tetangganya?\n\n| Status | Perbaikan Urutan Kata & Peletakan Keterangan |\n| :--- | :--- |\n| **Salah (Ambigu)** | *Kucing tetangga yang baru melahirkan itu* [S] *mengejar* [P] *tikus* [O] *di halaman belakang rumah* [K]. |\n| **Benar (Tegas)** | *Kucing milik tetangga yang baru melahirkan itu* [S] *mengejar* [P] *tikus* [O] *di halaman belakang rumah* [K]. |\n\n**Trik Menghilangkan Tafsir Ganda:**\n1. **Sisipkan kata penjelas:** Tambahkan kata *milik* jika yang melahirkan adalah tetangga. Jika yang melahirkan adalah kucingnya, apit penjelasnya dengan tanda koma: *Kucing tetangga, yang baru melahirkan itu,*.\n2. **Dekatkan keterangan:** Taruh keterangan alat atau cara tepat setelah kata kerja yang dijelaskan.\n3. **Uji dua makna:** Pastikan kalimat revisi hanya punya satu arti yang masuk akal.",
-      "kunci_pembeda": "Kalimat sudah punya [S]-[P], tetapi posisi penjelas atau tanda koma memicu dua arti berbeda.",
-      "visual": null
+      "nama_variasi": "Menghilangkan Makna Ganda (Ambiguitas) Akibat Urutan Kata",
+      "kategori_variasi": "Variasi",
+      "stimulus_mini": "Perhatikan kalimat berikut:\n\"Petugas bea cukai memeriksa tas penumpang dari luar negeri yang rusak berat di pintu kedatangan.\"",
+      "tebak_cepat": {
+        "pertanyaan": "Jika yang dimaksud rusak berat adalah tasnya, perbaikan manakah yang menghilangkan makna ganda tersebut?",
+        "opsi": [
+          "A. Petugas bea cukai memeriksa tas penumpang dari luar negeri yang rusak berat.",
+          "B. Petugas bea cukai memeriksa tas yang rusak berat milik penumpang dari luar negeri di pintu kedatangan.",
+          "C. Petugas bea cukai memeriksa tas penumpang di pintu kedatangan yang rusak berat dari luar negeri."
+        ],
+        "jawaban_benar_index": 1,
+        "penjelasan_kilat": "Dengan memindahkan penjelas **yang rusak berat** tepat di belakang kata *tas* dan menambahkan kata *milik*, pembaca langsung tahu bahwa tasnya yang rusak, bukan penumpang atau luar negerinya."
+      },
+      "bedah_pola_markdown": "Makna ganda muncul ketika frasa penjelas (*yang rusak berat*) diletakkan terlalu jauh dari kata yang dijelaskan sehingga menempel ke kata benda lain (*luar negeri* atau *penumpang*).\n\n1. **Temukan sasaran penjelas:** Soal menegaskan bahwa yang rusak berat adalah **tas**.\n2. **Tempelkan langsung di belakang sasaran:** Pindahkan *yang rusak berat* tepat setelah kata *tas* → *tas yang rusak berat*.\n3. **Perjelas batas kepemilikan:** Sisipkan kata **milik** sebelum *penumpang dari luar negeri*, lalu pertahankan keterangan tempat *di pintu kedatangan* di akhir kalimat.\n\nOpsi A masih ambigu sekaligus membuang keterangan *di pintu kedatangan*, sedangkan Opsi C justru membuat *pintu kedatangan* terkesan rusak berat.",
+      "kunci_pembeda": "**Jebakan:** Memindahkan posisi keterangan secara acak tanpa mengecek apakah penjelasnya kini malah menempel ke kata benda lain yang salah."
     },
     {
       "nomor_variasi": 5,
-      "nama_variasi": "Mengevaluasi Kalimat Bebas Kesalahan Ejaan, Tanda Baca, dan Keefektifan",
-      "kategori_variasi": "Inti",
-      "stimulus_mini": "Meskipun curah hujan tinggi, namun distribusi logistik ke wilayah terdampak banjir tetap berjalan lancar.",
-      "bedah_pola_markdown": "Soal tipe ini menguji tiga hal sekaligus: kelengkapan [S]-[P], tanda baca koma, serta ejaan baku **EYD V** dan **KBBI VI**. Satu kesalahan kecil saja langsung membuat opsi jawaban gugur.\n\n| Status | Audit Tiga Lapis (Struktur, Tanda Baca, Ejaan) |\n| :--- | :--- |\n| **Salah** | *Meskipun curah hujan tinggi* [Anak], ***namun*** *distribusi logistik ke wilayah terdampak banjir tetap berjalan lancar* [Induk]. |\n| **Benar** | *Meskipun curah hujan tinggi* [Anak], *distribusi logistik ke wilayah terdampak banjir tetap berjalan lancar* [Induk]. |\n\n**Daftar Cek Cepat:**\n1. **Kata Hubung Ganda:** Buang *namun* atau *tetapi* jika awal kalimat sudah memakai kata hubung bertingkat (*meskipun, walaupun, karena, jika*).\n2. **Tanda Koma:** Pastikan ada koma setelah anak kalimat yang mendahului induk kalimat, dan **jangan taruh koma** sebelum kata *bahwa*.\n3. **Ejaan & Kata Baku:** Cek penulisan *di-* (dipisah untuk tempat, digabung untuk kata kerja pasif) serta kata baku KBBI VI (*risiko, analisis, praktik*).",
-      "kunci_pembeda": "Menuntut ketelitian menyeluruh pada struktur kalimat, tanda baca, dan ejaan secara bersamaan.",
-      "visual": null
+      "nama_variasi": "Mengevaluasi Kalimat Bebas Kesalahan (Struktur, Ejaan, dan Tanda Baca)",
+      "kategori_variasi": "Variasi",
+      "stimulus_mini": "Perhatikan tiga kalimat berikut:\n(1) Meskipun jadwal penerbangan sempat tertunda, namun seluruh penumpang tetap menunggu dengan tenang.\n(2) Oleh karena itu, manajemen bandara segera memodifikasi sistem antrean bagasi.\n(3) Teknisi bandara melakukan pengecekan mesin, perbaikan radar, dan memasang lampu landasan.",
+      "tebak_cepat": {
+        "pertanyaan": "Kalimat manakah yang sepenuhnya bebas kesalahan struktur, ejaan, dan tanda baca?",
+        "opsi": [
+          "A. Kalimat (1) saja.",
+          "B. Kalimat (3) saja.",
+          "C. Kalimat (2) saja."
+        ],
+        "jawaban_benar_index": 2,
+        "penjelasan_kilat": "Kalimat (1) memakai kata hubung ganda (*Meskipun... namun*), kalimat (3) rinciannya tidak sejajar (*pengecekan, perbaikan, memasang*), sedangkan kalimat (2) tepat di struktur, koma, dan ejaan baku (*antrean*)."
+      },
+      "bedah_pola_markdown": "Soal evaluasi kalimat utuh di PBM selalu menggabungkan beberapa jenis kesalahan sekaligus. Gunakan **sapuan 3 lapis** agar tidak ada cacat mikro yang lolos:\n\n1. **Lapis Struktur & Hubungan:** Cek kalimat (1) → ada pasangan kata hubung ganda **Meskipun... namun**. Cukup pakai salah satu, jadi (1) gugur.\n2. **Lapis Kesejajaran Bentuk:** Cek kalimat (3) → daftar rincian mencampur kata benda (*pengecekan*, *perbaikan*) dengan kata kerja (*memasang*). Seharusnya **pemasangan**, jadi (3) gugur.\n3. **Lapis EYD V & KBBI VI:** Cek kalimat (2) → tanda koma setelah *Oleh karena itu* tepat, kata *memodifikasi* dan *antrean* (bukan *antrian*) baku, serta pola `S-P-O` utuh.\n\nDengan urutan sapuan ini, kamu bisa menggugurkan empat opsi pengecoh dalam hitungan detik.",
+      "kunci_pembeda": "**Jebakan:** Hanya mengecek ejaan kata yang terlihat asing, lalu meloloskan kalimat yang punya kata hubung ganda atau rincian tidak sejajar."
     }
   ],
+  "ringkasan_kontras_cepat_markdown": "1. **Subjek Terhalang Kata Depan vs. Subjek Utuh:**\n   - **Salah:** \"**Untuk** para pendaftar beasiswa wajib mengunggah transkrip nilai.\" → Kata *Untuk* membuat kalimat kehilangan Subjek.\n   - **Benar:** \"**Para pendaftar beasiswa** wajib mengunggah transkrip nilai.\" → Tanpa kata depan, pasangan `S-P` langsung utuh.\n\n2. **Terjemahan Kaku `di mana` vs. Penghubung Baku `tempat`:**\n   - **Salah:** \"Kami meninjau laboratorium **di mana** vaksin baru itu diuji.\" → Kata tanya *di mana* tidak baku sebagai penghubung.\n   - **Benar:** \"Kami meninjau laboratorium **tempat** vaksin baru itu diuji.\" → Memakai kata *tempat* sesuai kaidah baku.\n\n3. **Frasa Ambigu vs. Frasa Satu Tafsir:**\n   - **Salah:** \"Rumah sakit jiwa **baru** di kota itu segera dibuka.\" → Memicu dua tafsir: bangunannya yang baru atau penyakit jiwanya yang baru.\n   - **Benar:** \"**Gedung baru** rumah sakit jiwa di kota itu segera dibuka.\" → Penjelas *baru* langsung menunjuk gedungnya secara tegas.",
   "zona_3_uji_pemahaman": [
     {
       "nomor_soal": 1,
       "menguji_variasi_ke": [
         1,
-        3
+        2
       ],
-      "tipe_soal_utbk": "Standard MC (5 Opsi)",
-      "pertanyaan_markdown": "Perhatikan kalimat berikut!\n\n> *Berdasarkan hasil audit lingkungan menunjukkan bahwa kawasan pesisir di mana mangrove ditebang secara ilegal mengalami abrasi parah selama lima tahun terakhir.*\n\nPerbaikan yang paling tepat untuk kalimat tersebut tanpa mengubah makna aslinya adalah ....",
+      "tipe_soal_utbk": "PG_5",
+      "pertanyaan_markdown": "Perhatikan kalimat berikut.\n\n> \"Berdasarkan hasil evaluasi teknis tim konsultan independen menyatakan bahwa banyak pabrik-pabrik semen mampu menekan biaya listrik hingga dua puluh persen per bulan agar supaya operasional tetap hemat.\"\n\n**Perbaikan kalimat manakah yang paling efektif tanpa mengubah makna kalimat asal?**",
       "opsi_jawaban": [
-        "A. Hasil audit lingkungan menunjukkan bahwa kawasan pesisir tempat mangrove ditebang secara ilegal mengalami abrasi parah selama lima tahun terakhir.",
-        "B. Berdasarkan hasil audit lingkungan menunjukkan bahwa kawasan pesisir tempat mangrove ditebang secara ilegal mengalami abrasi parah.",
-        "C. Hasil audit lingkungan menunjukkan bahwa kawasan pesisir di mana mangrove ditebang secara ilegal mengalami abrasi parah selama lima tahun terakhir.",
-        "D. Berdasarkan hasil audit lingkungan, kawasan pesisir yang mangrove ditebang secara ilegal mengalami abrasi parah selama lima tahun terakhir.",
-        "E. Audit lingkungan menunjukkan bahwa kawasan pesisir tempat mangrove ditebang mengalami abrasi parah selama lima tahun terakhir."
+        "A. Hasil evaluasi teknis tim konsultan independen menyatakan bahwa banyak pabrik semen mampu menekan biaya listrik agar operasional tetap hemat.",
+        "B. Berdasarkan hasil evaluasi teknis tim konsultan independen, menyatakan bahwa banyak pabrik semen mampu menekan biaya listrik hingga dua puluh persen per bulan agar operasional tetap hemat.",
+        "C. Hasil evaluasi teknis tim konsultan independen menyatakan bahwa banyak pabrik-pabrik semen mampu menekan biaya listrik hingga dua puluh persen per bulan agar operasional tetap hemat.",
+        "D. Hasil evaluasi teknis tim konsultan independen menyatakan bahwa banyak pabrik semen mampu menekan biaya listrik hingga dua puluh persen per bulan agar operasional tetap hemat.",
+        "E. Hasil evaluasi teknis tim konsultan independen menyatakan bahwa banyak pabrik semen mampu menekan biaya listrik hingga dua puluh persen per bulan agar supaya operasional tetap hemat."
       ],
-      "kunci_jawaban": "A",
-      "bedah_cepat_markdown": "**Langkah 1:** Buang kata depan *berdasarkan* di awal kalimat agar *hasil audit lingkungan* menjadi Subjek [S] bagi predikat *menunjukkan* [P].\n**Langkah 2:** Ganti kata tanya *di mana* dengan kata **tempat** karena merujuk pada lokasi (*kawasan pesisir*).\n**Kenapa Opsi Lain Salah:**\n- **B & E:** Menghilangkan informasi asli (*selama lima tahun terakhir* / *secara ilegal*).\n- **C:** Masih mempertahankan kata *di mana*.\n- **D:** Kata hubung *yang* tidak pas untuk menggantikan keterangan lokasi.",
-      "visual": null
+      "kunci_jawaban": "D",
+      "bedah_cepat_markdown": "Kalimat asal memiliki tiga cacat sekaligus: kata depan *Berdasarkan* menghilangkan Subjek, frasa *banyak pabrik-pabrik* mengalami jamak ganda, dan *agar supaya* merupakan sinonim berjejer. **Opsi D** membetulkan ketiganya secara bersih sekaligus menjaga seluruh informasi asli (*hingga dua puluh persen per bulan*) tetap utuh.\n\n- **Opsi A** salah karena membuang informasi kuantitatif penting (*hingga dua puluh persen per bulan*) sehingga makna kalimat asal menyusut.\n- **Opsi B** salah karena masih mempertahankan kata *Berdasarkan* di awal kalimat sehingga predikat *menyatakan* tetap tidak memiliki Subjek.\n- **Opsi C** salah karena masih menyisakan jamak ganda *banyak pabrik-pabrik*.\n- **Opsi E** salah karena masih menyisakan pasangan kata mubazir *agar supaya*."
     },
     {
       "nomor_soal": 2,
       "menguji_variasi_ke": [
-        2,
-        5
+        3,
+        4
       ],
-      "tipe_soal_utbk": "Standard MC (5 Opsi)",
-      "pertanyaan_markdown": "Manakah kalimat di bawah ini yang memenuhi kaidah ejaan, tanda baca, dan keefektifan kalimat sesuai EYD Edisi V?",
+      "tipe_soal_utbk": "PG_5",
+      "pertanyaan_markdown": "Perhatikan kalimat berikut.\n\n> \"Kurator memeriksa lemari kayu jati berisi koleksi naskah kuno abad kelima belas yang lapuk di ruang penyimpanan, di mana ruangan tersebut baru dilengkapi pengatur kelembapan.\"\n\n**Jika yang dimaksud lapuk adalah lemari kayu jatinya, perbaikan kalimat manakah yang paling tepat untuk menghilangkan makna ganda sekaligus memperbaiki kata penghubungnya?**",
       "opsi_jawaban": [
-        "A. Walaupun anggaran penelitian terbatas, tetapi tim riset tetap melanjutkan uji klinis tahap kedua.",
-        "B. Para peneliti-peneliti muda itu mempresentasikan hasil analisis dampak mikroplastik di pesisir utara.",
-        "C. Laporan keuangan tersebut menjelaskan tentang penyebab turunnya daya beli masyarakat pada kuartal ketiga.",
-        "D. Sebelum memublikasikan data survei, tim editor memverifikasi keabsahan seluruh sampel responden.",
-        "E. Pakar ekonomi mengingatkan, bahwa kenaikan suku bunga acuan berpotensi menekan sektor manufaktur."
+        "A. Kurator memeriksa lemari kayu jati berisi koleksi naskah kuno abad kelima belas yang lapuk di ruang penyimpanan yang mana baru dilengkapi pengatur kelembapan.",
+        "B. Kurator memeriksa lemari kayu jati yang lapuk berisi koleksi naskah kuno abad kelima belas di ruang penyimpanan yang baru dilengkapi pengatur kelembapan.",
+        "C. Kurator memeriksa lemari kayu jati berisi koleksi naskah kuno yang lapuk dari abad kelima belas di ruang penyimpanan yang baru dilengkapi pengatur kelembapan.",
+        "D. Kurator memeriksa lemari kayu jati yang lapuk berisi koleksi naskah kuno abad kelima belas di ruang penyimpanan di mana baru dilengkapi pengatur kelembapan.",
+        "E. Kurator memeriksa lemari kayu jati yang lapuk berisi koleksi naskah kuno abad kelima belas di ruang penyimpanan tempat ruangan tersebut baru dilengkapi pengatur kelembapan."
       ],
-      "kunci_jawaban": "D",
-      "bedah_cepat_markdown": "Kalimat **D** sudah lengkap berpola [K] + [S] + [P] + [O], memakai tanda koma setelah anak kalimat di awal, serta menulis kata berimbuhan secara luluh dan baku (*memublikasikan* dan *memverifikasi*).\n**Letak Kesalahan Opsi Lain:**\n- **A:** Kata hubung ganda (*walaupun ... tetapi*).\n- **B:** Penjamakan ganda (*para peneliti-peneliti*).\n- **C:** Pemborosan kata *tentang* setelah kata kerja aktif transitif *menjelaskan*.\n- **E:** Tanda koma tidak boleh muncul sebelum kata *bahwa*.",
-      "visual": null
+      "kunci_jawaban": "B",
+      "bedah_cepat_markdown": "Untuk memastikan makna *lapuk* hanya menunjuk pada lemari, pindahkan frasa *yang lapuk* tepat di belakang *lemari kayu jati*. Selain itu, ganti pola terjemahan asing *di mana ruangan tersebut* dengan kata hubung baku **yang** tanpa mengulang subjek *ruangan tersebut*. Kedua perbaikan ini terpenuhi secara bersih pada **Opsi B**.\n\n- **Opsi A** salah karena penjelas *yang lapuk* masih menempel di belakang *abad kelima belas* (tetap ambigu) dan masih memakai terjemahan tak baku *yang mana*.\n- **Opsi C** salah karena meletakkan *yang lapuk* tepat setelah *koleksi naskah kuno*, sehingga mengubah makna seolah naskahnya yang lapuk.\n- **Opsi D** salah karena masih mempertahankan kata tanya *di mana* sebagai penghubung di tengah kalimat.\n- **Opsi E** salah karena frasa *tempat ruangan tersebut* mengulang makna lokasi secara mubazir dan membuat susunan klausa tidak baku."
     },
     {
       "nomor_soal": 3,
       "menguji_variasi_ke": [
+        1,
         2,
-        4
+        5
       ],
-      "tipe_soal_utbk": "Isian Singkat",
-      "pertanyaan_markdown": "Bacalah paragraf berikut dengan saksama!\n\n(1) Dinas Kesehatan setempat gencar menyosialisasikan pencegahan demam berdarah sejak awal musim hujan. (2) Petugas puskesmas membagikan bubuk abate kepada warga di setiap kelurahan. (3) Anak ketua RT yang baru sembuh dari demam berdarah itu ikut membantu mendata rumah warga yang memiliki penampungan air terbuka. (4) Kegiatan pemberantasan sarang nyamuk tersebut dilakukan demi untuk menekan angka penularan secara signifikan.\n\nKalimat bernomor berapakah yang mengandung pemborosan kata (pleonasme) sehingga tidak efektif? *(Tuliskan angkanya saja)*",
-      "opsi_jawaban": [],
-      "kunci_jawaban": "4",
-      "bedah_cepat_markdown": "Kalimat **(4)** tidak efektif karena memakai dua kata hubung bersinonim secara berjejer, yaitu ***demi untuk***. Cukup pilih salah satu (*demi* atau *untuk*) agar kalimatnya hemat.\n**Cek Kalimat Lain:**\n- **Kalimat (1) & (2):** Sudah efektif dan baku (peluluhan *menyosialisasikan* sudah tepat).\n- **Kalimat (3):** Konteks *ikut membantu mendata* menegaskan bahwa yang baru sembuh adalah anak ketua RT, sehingga tidak memicu makna ganda.",
-      "visual": null
+      "tipe_soal_utbk": "PG_5",
+      "pertanyaan_markdown": "**Manakah kalimat berikut yang sepenuhnya efektif serta bebas dari kesalahan ejaan dan tanda baca sesuai EYD V dan KBBI VI?**",
+      "opsi_jawaban": [
+        "A. Walaupun gelombang laut cukup tinggi, namun para nelayan tetap menyalurkan hasil tangkapan ke tempat pelelangan ikan.",
+        "B. Pengurus koperasi itu telah mengkoordinasi kegiatan pencatatan bobot ikan, pengemasan es balok, dan pengiriman menuju kota.",
+        "C. Seluruh awak kapal-kapal penangkap tuna wajib mematuhi prosedur keselamatan kerja sebelum berlayar ke perairan lepas.",
+        "D. Program modernisasi pelabuhan perikanan meliputi pembangunan ruang pendingin, perbaikan dermaga, dan melatih petugas sortir.",
+        "E. Dengan demikian, pengelola pelabuhan segera memperbarui sistem pendingin agar distribusi ikan segar berlangsung lancar."
+      ],
+      "kunci_jawaban": "E",
+      "bedah_cepat_markdown": "**Opsi E** lolos seluruh uji tiga lapis: tanda koma setelah kata hubung antarkalimat *Dengan demikian* tepat sesuai EYD V, seluruh kata baku menurut KBBI VI (*memperbarui*, *sistem*, *distribusi*), struktur `S-P-O-K` lengkap, hemat, dan tidak bermakna ganda.\n\n- **Opsi A** salah karena memakai kata hubung ganda (*Walaupun... namun*) dalam satu kalimat.\n- **Opsi B** salah karena bentuk *mengkoordinasi* tidak baku menurut KBBI VI (huruf *k* luluh menjadi *mengoordinasi*).\n- **Opsi C** salah karena mengandung pemborosan jamak ganda (*Seluruh awak kapal-kapal*; seharusnya *Seluruh awak kapal*).\n- **Opsi D** salah karena daftar rinciannya tidak sejajar: *pembangunan* dan *perbaikan* berupa kata benda, sedangkan *melatih* berupa kata kerja (seharusnya *pelatihan*)."
     }
   ]
 }
