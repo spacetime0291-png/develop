@@ -1,187 +1,282 @@
 {
   "kode_subbab": "ppu-01-02",
-  "subtes": "Subtes 2: Pengetahuan dan Pemahaman Umum (PPU)",
-  "bab": "Bab 1: Makna dan Relasi Kata",
+  "subtes": "PPU",
+  "bab": "Makna dan Relasi Kata",
   "judul_subbab": "Sinonim, Antonim, Homonim, dan Polisemi",
   "klasifikasi_materi": "INTI",
-  "indikator_klasifikasi_web": "Inti (Prioritas Utama UTBK)",
   "zona_1_peta_taktis": {
     "estimasi_menit_baca": 7,
     "frekuensi_utbk": "Sangat Tinggi",
     "exam_hook": {
-      "pertanyaan_pemantik": "Dalam kalimat 'Tim peneliti membedah akar persoalan kemiskinan kota', apakah kata 'akar' bermakna bagian tumbuhan di dalam tanah?",
+      "pertanyaan_pemantik": "Pada kalimat 'Para peneliti menelusuri akar persoalan kemacetan di kawasan pelabuhan', makna kata akar setara dengan kata bercetak tebal pada kalimat mana?",
       "opsi_cepat": [
-        "Ya, arti utama di kamus selalu berlaku",
-        "Tidak, satu kata bisa bercabang makna sesuai konteks"
+        "Pekerja taman memangkas akar beringin yang menembus trotoar.",
+        "Panitia mencari akar perselisihan dua kelompok suporter sebelum laga final."
       ],
       "jawaban_benar_index": 1,
-      "penjelasan_kilat": "Di subtes PPU UTBK, satu kata sering punya banyak cabang makna atau bentuk yang mirip. Kalau kamu cuma mengandalkan arti pertama di kamus, kamu bakal gampang terjebak saat membandingkan makna antarkalimat."
+      "penjelasan_kilat": "Pada kedua kalimat tersebut, kata 'akar' bermakna pangkal atau sebab utama suatu masalah. Sementara itu, 'akar beringin' merujuk pada bagian tumbuhan di dalam tanah."
     },
-    "konsep_inti_markdown": "**Relasi makna kata di UTBK** menguji kejelianmu menangkap hubungan arti antarkata dalam bacaan baku sesuai KBBI VI:\n\n* **Sinonim Kontekstual:** Kata pengganti yang pas dipakai dalam satu kalimat tanpa mengubah nuansa maknanya.\n* **Antonim Kontekstual:** Lawan kata yang jenis katanya sama dan bertentangan arah dalam konteks kalimat tersebut.\n* **Polisemi vs Homonim:** Polisemi adalah satu kata dengan banyak cabang makna terkait; homonim adalah dua kata berbeda yang kebetulan sama ejaan atau bunyinya.\n* **Medan Makna:** Kumpulan kata yang berada dalam satu payung topik atau bidang ilmu yang sama.",
-    "radar_jebakan_utbk": [
-      "Memilih sinonim kamus yang artinya mirip, tetapi berbeda jenis kata (misalnya kata kerja diganti kata benda) atau merusak pasangan kata yang lazim.",
-      "Mengira dua kata homonim berasal dari satu kata yang sama hanya karena tulisannya identik, padahal entri kamus dan maknanya terpisah."
-    ],
-    "stimulus_utama_bersama": null,
-    "visual": null,
-    "detail_materi_lengkap": {
-      "judul_blok": "Katalog Kaidah Relasi Makna Kata (KBBI VI)",
-      "subjudul_ringkas": "Panduan praktis memahami sinonim, antonim, polisemi, homonim, dan medan makna untuk menaklukkan soal PPU UTBK-SNBT.",
-      "mode_tampilan": "katalog_kaidah",
+    "konsep_inti_markdown": "Soal relasi makna di PPU menguji ketepatan memilih padanan dan lawan kata yang cocok dengan konteks kalimat, sekaligus membedakan satu kata bercabang makna (polisemi) dari dua kata berbeda yang kebetulan mirip ejaan atau bunyinya.",
+    "tabel_garis_besar": {
+      "judul": "Empat Prinsip Uji Relasi Makna Kata",
+      "catatan_atas_markdown": "",
       "label_kolom": {
-        "kolom_1": "Aturan / Kaidah",
-        "kolom_2": "Contoh Benar (1 Kalimat)",
-        "kolom_3": "Bentuk Salah / Jebakan UTBK"
+        "kolom_1": "Relasi Makna & Contoh",
+        "kolom_2": "Cara Uji & Jebakan"
+      },
+      "baris": [
+        {
+          "nama_pola": "Sinonim Kontekstual",
+          "simbol": "≈",
+          "contoh": "**mengatasi** ≈ **menanggulangi** krisis pangan",
+          "cara_baca": "Masukkan kata pengganti ke kalimat; jenis kata, nuansa, dan keformalannya wajib tetap selaras.",
+          "aturan_salah": "Memilih padanan yang berbeda jenis kata atau merusak kesantunan laras bahasa.",
+          "contoh_salah": "Mengganti kata kerja *menanggulangi* dengan kata benda *penanggulangan*."
+        },
+        {
+          "nama_pola": "Antonim Kontekstual",
+          "simbol": "↔",
+          "contoh": "**skeptis** ↔ **optimistis** terhadap rencana baru",
+          "cara_baca": "Tangkap penanda pertentangan kalimat lalu pilih lawan kata yang sejajar jenis kata dan topiknya.",
+          "aturan_salah": "Memasangkan lawan kata yang berbeda jenis kata atau melenceng dari topik paragraf.",
+          "contoh_salah": "Memasangkan kata sifat *statis* dengan kata benda *dinamika* (seharusnya *dinamis*)."
+        },
+        {
+          "nama_pola": "Polisemi (Satu Kata Bercabang)",
+          "simbol": "1 kata → N makna",
+          "contoh": "**kepala** sekolah, **kepala** dingin, **kepala** pusing",
+          "cara_baca": "Satu entri kata punya beberapa cabang arti yang masih terhubung; cocokkan lewat objek dan situasinya.",
+          "aturan_salah": "Menyamakan dua kalimat hanya karena memakai kata yang sama meski cabang maknanya beda.",
+          "contoh_salah": "Menyamakan *kepala sekolah* (pemimpin) dengan *kepala pusing* (bagian tubuh)."
+        },
+        {
+          "nama_pola": "Homonim, Homofon, & Homograf",
+          "simbol": "2 kata terpisah",
+          "contoh": "**bisa** (racun/mampu), **sanksi/sangsi**, **teras** (inti/serambi)",
+          "cara_baca": "Cek dua entri kamus berbeda: sama ejaan-lafal (homonim), sama lafal (homofon), sama ejaan (homograf).",
+          "aturan_salah": "Mengira dua kata homonim masih punya hubungan arti seperti polisemi.",
+          "contoh_salah": "Menganggap *bisa* (racun ular) dan *bisa* (mampu) berasal dari satu makna dasar."
+        }
+      ],
+      "catatan_bawah_markdown": ""
+    },
+    "detail_materi_lengkap": {
+      "judul_blok": "List Lengkap Materi",
+      "subjudul_ringkas": "",
+      "label_kolom": {
+        "kolom_1": "Relasi & Ciri",
+        "kolom_2": "Contoh Penerapan Kalimat",
+        "kolom_3": "Catatan Pembeda & Pengecoh"
       },
       "kelompok": [
         {
-          "nama_kelompok": "Sinonim dan Antonim Kontekstual",
-          "ringkasan_kelompok": "Aturan memilih padanan dan lawan kata yang cocok jenis kata serta nuansa kalimatnya.",
-          "buka_default": true,
+          "nama_kelompok": "Sinonim & Antonim Kontekstual",
+          "buka_default": false,
+          "ringkasan_kelompok": "",
           "butir": [
             {
-              "judul_poin": "Sinonim Harus Selaras Nuansa dan Keformalannya",
-              "penjelasan_singkat": "Kata pengganti wajib punya nilai rasa, tingkat keformalan, dan pasangan kata yang cocok dengan isi kalimat.",
-              "contoh_penerapan": "Kebijakan fiskal itu memicu **akselerasi** (padanan: **percepatan**) pertumbuhan ekonomi nasional secara signifikan pada kuartal ketiga.",
-              "jebakan_atau_catatan": "Mengganti kata *wafat* menjadi *mati* untuk tokoh terhormat merusak kesantunan dan laras bahasa baku.",
-              "visual": null
+              "judul_poin": "Kesetaraan jenis kata pada sinonim",
+              "penjelasan_singkat": "Kata kerja diganti kata kerja, kata benda diganti kata benda",
+              "contoh_penerapan": "Kata uji: **menghemat** ≈ **mengefisienkan** (bukan *penghematan*)\nKalimat: *Pabrik itu berupaya **menghemat** pemakaian listrik pada jam sibuk.*",
+              "jebakan_atau_catatan": "- Opsi pengecoh sering memakai kata dasar sama tetapi berbeda jenis kata.\n- Jika predikat aktif diganti kata benda, struktur kalimat langsung rusak."
             },
             {
-              "judul_poin": "Sinonim Wajib Punya Jenis Kata Setara",
-              "penjelasan_singkat": "Kata pengganti harus menempati posisi dan jenis kata yang sama persis dengan kata asalnya.",
-              "contoh_penerapan": "Pemerintah berupaya **menanggulangi** (padanan: **mengatasi**) krisis pangan melalui subsidi pupuk bagi petani kecil.",
-              "jebakan_atau_catatan": "Mengganti kata kerja *menanggulangi* dengan kata benda *penanggulangan* membuat kalimat kehilangan predikat aktifnya.",
-              "visual": null
+              "judul_poin": "Keselarasan laras & kesantunan",
+              "penjelasan_singkat": "Padanan wajib cocok dengan suasana resmi atau santai teks",
+              "contoh_penerapan": "Kata uji: **berpulang** ≈ **meninggal** untuk tokoh terhormat (bukan *tewas* atau *mati*)\nKalimat: *Tokoh pendidikan nasional itu **berpulang** pada usia delapan puluh tahun.*",
+              "jebakan_atau_catatan": "- *Tewas* lazim dipakai untuk korban bencana atau kecelakaan, bukan meninggal karena usia.\n- Uji rasa bahasa setelah kata pengganti dimasukkan ke kalimat."
             },
             {
-              "judul_poin": "Antonim Mengikuti Arah Argumen Paragraf",
-              "penjelasan_singkat": "Lawan kata dalam teks opini ditentukan oleh arah sikap penulis, bukan sekadar hafalan kamus lepas.",
-              "contoh_penerapan": "Alih-alih bersikap **skeptis** terhadap inovasi digital, investor justru tampak **optimistis** menanamkan modalnya.",
-              "jebakan_atau_catatan": "Memilih kata *percaya* sebagai lawan *skeptis* kurang tepat karena tidak sejajar secara nuansa sikap.",
-              "visual": null
+              "judul_poin": "Antonim mutlak vs bertingkat",
+              "penjelasan_singkat": "Tanpa kondisi tengah vs memiliki tingkatan perbandingan",
+              "contoh_penerapan": "Kata uji: **hidup ↔ mati** (mutlak); **panas ↔ dingin** (bertingkat, ada *hangat* dan *sejuk*)\nKalimat: *Suhu ruang penyimpanan dijaga agar tidak terlalu **panas** ataupun terlalu **dingin**.*",
+              "jebakan_atau_catatan": "- Pada antonim bertingkat, lawan kata dapat dibandingkan dengan *lebih* atau *paling*.\n- Pada antonim mutlak, penyangkalan salah satu sisi langsung menunjuk sisi lawannya."
             },
             {
-              "judul_poin": "Antonim Mutlak vs Antonim Bertingkat",
-              "penjelasan_singkat": "Antonim mutlak tidak mengenal kondisi tengah, sedangkan antonim bertingkat punya gradasi perbandingan di antaranya.",
-              "contoh_penerapan": "Status kelulusan seleksi bersifat mutlak antara **lulus** atau **gugur** tanpa kategori menengah.",
-              "jebakan_atau_catatan": "Menganggap *mahal* lawan mutlak *murah*, padahal masih ada tingkatan tengah seperti *terjangkau* atau *sedang*.",
-              "visual": null
+              "judul_poin": "Antonim arah argumen lewat konjungsi",
+              "penjelasan_singkat": "Kata penghubung perlawanan menunjuk lawan kata secara langsung",
+              "contoh_penerapan": "Kata uji: *alih-alih ... justru ...* — **melandai ↔ melonjak**\nKalimat: *Alih-alih **melandai**, harga beras di pasar induk justru **melonjak** pekan ini.*",
+              "jebakan_atau_catatan": "- Tandai kata *namun*, *padahal*, *sebaliknya*, atau *alih-alih* untuk memetakan arah pertentangan.\n- Pilih lawan kata yang tetap berada di dalam satu topik bahasan."
             }
           ]
         },
         {
-          "nama_kelompok": "Polisemi, Homonim, Homofon, dan Homograf",
-          "ringkasan_kelompok": "Cara membedakan satu kata bercabang makna dengan dua kata berbeda yang kebetulan mirip bentuknya.",
+          "nama_kelompok": "Polisemi (Satu Kata, Banyak Cabang Makna)",
           "buka_default": false,
+          "ringkasan_kelompok": "",
           "butir": [
             {
-              "judul_poin": "Polisemi Makna Lugas dan Makna Kias Terkait",
-              "penjelasan_singkat": "Satu entri kata di kamus memiliki beberapa cabang makna yang masih terhubung secara logis atau kiasan.",
-              "contoh_penerapan": "**Kepala** sekolah itu memimpin rapat dengan **kepala** dingin demi meredam konflik internal guru.",
-              "jebakan_atau_catatan": "Mengira *kepala* (bagian tubuh) dan *kepala* (pemimpin) adalah dua kata terpisah, padahal satu entri kamus.",
-              "visual": null
+              "judul_poin": "Polisemi dari bagian tubuh",
+              "penjelasan_singkat": "Posisi atau fungsi bagian tubuh dipinjam ke benda lain",
+              "contoh_penerapan": "Kata uji: **kaki** atlet (anggota tubuh), **kaki** meja (penopang bawah), **kaki** gunung (bagian bawah gunung)\nKalimat: *Desa wisata itu terletak tepat di **kaki** gunung berapi yang subur.*",
+              "jebakan_atau_catatan": "- Ketiganya masih terhubung benang merah makna 'bagian paling bawah atau penopang'.\n- Saat mencocokkan makna, bedakan benda hidup, perabot, dan bentang alam."
             },
             {
-              "judul_poin": "Polisemi Lintas Bidang Ilmu",
-              "penjelasan_singkat": "Makna kata polisemi bisa bergeser mengikuti bidang ilmu tertentu, tetapi tetap membawa inti konsep dasarnya.",
-              "contoh_penerapan": "**Akar** pohon beringin itu menghujam tanah, persis **akar** masalah kemiskinan yang sulit dicabut.",
-              "jebakan_atau_catatan": "Menyamakan konteks *akar* (bagian tumbuhan) dengan *akar* (operasi matematika) saat mencari makna sepadan.",
-              "visual": null
+              "judul_poin": "Polisemi pada kata kerja umum",
+              "penjelasan_singkat": "Makna kata kerja bercabang mengikuti objek di belakangnya",
+              "contoh_penerapan": "Kata uji: **membuka** pintu (menggeser penutup), **membuka** cabang (mendirikan), **membuka** rahasia (mengungkapkan)\nKalimat: *Perusahaan roti itu **membuka** cabang baru di tiga kota pelabuhan.*",
+              "jebakan_atau_catatan": "- Ganti kata kerja dengan frasa definisi pendek lalu tes ke tiap kalimat opsi.\n- Jangan tertipu oleh kesamaan subjek manusia pada dua kalimat berbeda."
             },
             {
-              "judul_poin": "Homonim Murni (Sama Lafal dan Ejaan)",
-              "penjelasan_singkat": "Dua kata dari entri kamus berbeda yang kebetulan identik tulisan dan bunyinya tanpa hubungan arti.",
-              "contoh_penerapan": "**Bisa** ular kobra sangat mematikan, tetapi dokter **bisa** menetralkannya dengan serum khusus.",
-              "jebakan_atau_catatan": "Menganggap *bisa* (racun) dan *bisa* (mampu) satu kata yang sama, padahal tercatat pada entri berbeda.",
-              "visual": null
+              "judul_poin": "Polisemi pada kata sifat",
+              "penjelasan_singkat": "Sifat fisik meluas ke kemampuan indra atau ucapan",
+              "contoh_penerapan": "Kata uji: pisau **tajam** (mudah memotong), ingatan **tajam** (kuat), kritik **tajam** (keras/menohok)\nKalimat: *Pengamat tata kota menyampaikan kritik **tajam** terhadap rencana pelebaran jalan.*",
+              "jebakan_atau_catatan": "- Inti sifatnya sama-sama kuat dan langsung mengenai sasaran, tetapi penerapannya berbeda.\n- *Pisau tajam* (fisik) tidak semakna dengan *kritik tajam* (ucapan)."
             },
             {
-              "judul_poin": "Homofon (Sama Lafal, Beda Ejaan dan Makna)",
-              "penjelasan_singkat": "Pasangan kata yang bunyi pengucapannya sama persis, tetapi penulisan huruf dan maknanya berbeda.",
-              "contoh_penerapan": "**Massa** demonstran berkumpul di depan gedung DPR menyuarakan aspirasi **masa** depan buruh.",
-              "jebakan_atau_catatan": "Tertukar menulis *sanksi* (hukuman) menjadi *sangsi* (ragu) saat menyunting kalimat baku UTBK.",
-              "visual": null
-            },
-            {
-              "judul_poin": "Homograf (Sama Ejaan, Beda Lafal dan Makna)",
-              "penjelasan_singkat": "Pasangan kata dengan susunan huruf identik, tetapi berbeda cara pengucapan vokal dan artinya.",
-              "contoh_penerapan": "Pejabat **teras** kementerian itu berdiskusi santai di **teras** rumah dinas sambil minum teh.",
-              "jebakan_atau_catatan": "Melafalkan kedua kata *teras* secara sama sehingga gagal membedakan makna pejabat inti dan serambi.",
-              "visual": null
+              "judul_poin": "Pembeda cepat polisemi vs homonim",
+              "penjelasan_singkat": "Cek ada tidaknya benang merah arti antarkalimat",
+              "contoh_penerapan": "Kata uji: **jalan** raya & **jalan** keluar (polisemi: sama-sama jalur) vs **buku** bacaan & **buku** bambu (homonim: beda total)\nKalimat: *Forum musyawarah akhirnya menemukan **jalan** keluar bagi sengketa lahan.*",
+              "jebakan_atau_catatan": "- Jika dua arti masih bisa dijelaskan lewat perumpamaan, itu polisemi.\n- Jika sama sekali tidak ada keterkaitan arti, keduanya adalah homonim."
             }
           ]
         },
         {
-          "nama_kelompok": "Medan Makna dan Pengelompokan Leksikal",
-          "ringkasan_kelompok": "Cara mengelompokkan kosakata berdasarkan kedekatan topik, bidang ilmu, atau anggota sejenis.",
+          "nama_kelompok": "Homonim, Homofon, & Homograf",
           "buka_default": false,
+          "ringkasan_kelompok": "",
           "butir": [
             {
-              "judul_poin": "Medan Makna Kolokasi (Satu Bidang Ilmu)",
-              "penjelasan_singkat": "Kelompok kata yang sering muncul berdampingan dalam satu bidang profesi, aktivitas, atau keilmuan.",
-              "contoh_penerapan": "Dalam laporan pertanian, kata **irigasi**, **gulma**, **hama**, dan **panen** berada dalam satu medan makna agraria.",
-              "jebakan_atau_catatan": "Memasukkan kata *inflasi* ke kelompok pertanian hanya karena muncul di dalam paragraf yang sama.",
-              "visual": null
+              "judul_poin": "Homonim murni (sama ejaan & lafal)",
+              "penjelasan_singkat": "Tulisan dan bunyi identik, tetapi entri kamus berbeda",
+              "contoh_penerapan": "Kata uji: **hak** sepatu (bagian belakang alas kaki) vs **hak** warga (kewenangan sah); **bulan** purnama vs **bulan** Maret\nKalimat: *Setiap konsumen memiliki **hak** memperoleh informasi komposisi produk secara jelas.*",
+              "jebakan_atau_catatan": "- Tidak ada hubungan makna kias antara kedua kata tersebut.\n- Di kamus, homonim dicatat dengan angka kecil berbeda (misalnya *hak* 1 dan *hak* 2)."
             },
             {
-              "judul_poin": "Medan Makna Seperangkat (Anggota Setara)",
-              "penjelasan_singkat": "Kumpulan kata yang membagi satu konsep besar menjadi anggota-anggota yang tingkatannya sejajar.",
-              "contoh_penerapan": "Kata **Selasa**, **Rabu**, dan **Kamis** terikat dalam satu medan makna nama hari.",
-              "jebakan_atau_catatan": "Menggabungkan *Januari* (nama bulan) bersama *Senin* (nama hari) sebagai satuan waktu yang setara.",
-              "visual": null
+              "judul_poin": "Homofon (sama lafal, beda ejaan)",
+              "penjelasan_singkat": "Bunyi ucapan sama persis, tetapi huruf penulisannya berbeda",
+              "contoh_penerapan": "Kata uji: **bank** (lembaga keuangan) vs **bang** (kakak laki-laki); **massa** (kumpulan orang) vs **masa** (waktu)\nKalimat: ***Massa** pendukung berkumpul tertib di lapangan sejak pagi hari.*",
+              "jebakan_atau_catatan": "- Pengecoh UTBK sering menukar ejaan *massa* menjadi *masa* pada kalimat berita.\n- Selalu cocokkan ejaan huruf dengan arti yang dimaksud kalimat."
+            },
+            {
+              "judul_poin": "Homograf (sama ejaan, beda lafal)",
+              "penjelasan_singkat": "Susunan huruf sama persis, tetapi lafal huruf e berbeda",
+              "contoh_penerapan": "Kata uji: **apel** (buah /é/) vs **apel** (upacara /ê/); **mental** (batin /é/) vs **mental** (terpental /ê/)\nKalimat: *Seluruh pegawai mengikuti **apel** pagi di halaman kantor sebelum rapat dimulai.*",
+              "jebakan_atau_catatan": "- Lafalkan kalimat dalam hati untuk menangkap perbedaan bunyi *e* (seperti pada *enak* vs *emas*).\n- Karena lafalnya berbeda, pasangan ini bukan homonim murni."
+            },
+            {
+              "judul_poin": "Homofon rawan tertukar di soal UTBK",
+              "penjelasan_singkat": "Pasangan beda satu huruf yang sering salah pakai",
+              "contoh_penerapan": "Kata uji: **syarat** (ketentuan) vs **sarat** (penuh muatan)\nKalimat: *Kapal kayu itu berlayar **sarat** muatan hasil bumi menuju pelabuhan kota.*",
+              "jebakan_atau_catatan": "- Menulis *syarat muatan* adalah salah kaprah yang sangat sering dipakai sebagai pengecoh.\n- Ingat singkat: *syarat* = ketentuan, *sarat* = penuh berisi."
             }
           ]
         }
       ]
-    }
+    },
+    "radar_jebakan_utbk": [
+      "Dua kata yang bersinonim di kamus belum tentu saling menggantikan di kalimat: 'melihat' dan 'menonton' memang dekat, tetapi kalimat 'dokter menonton pasien' langsung janggal karena nuansa dan pasangannya berbeda.",
+      "Antonim tidak boleh melompat keluar dari bidang pembicaraan: lawan kata 'surplus' dalam laporan neraca perdagangan adalah 'defisit', bukan 'kemiskinan'.",
+      "Hati-hati membedakan homonim dan homograf pada kata berhuruf 'e': 'tahu' (makanan) vs 'tahu' (paham) adalah homonim karena lafalnya sama, sedangkan 'kecap' (bumbu) vs 'kecap' (mencicipi) adalah homograf karena lafalnya berbeda."
+    ]
   },
   "zona_2_variasi_inti": [
     {
       "nomor_variasi": 1,
-      "nama_variasi": "Sinonim Kontekstual (Mengganti Kata dalam Kalimat Tanpa Mengubah Nuansa Makna)",
-      "kategori_variasi": "Inti",
-      "stimulus_mini": "Kementerian Kesehatan berupaya **mengakselerasi** pemerataan fasilitas medis di wilayah terpencil agar kualitas layanan publik meningkat.",
-      "bedah_pola_markdown": "**Cara Berpikir Cepat:**\nLihat posisi kata **mengakselerasi** di kalimat ini. Kata tersebut berperan sebagai predikat aktif (kata kerja berimbuhan *meN-*) yang artinya *mempercepat*. Jadi, kata penggantinya wajib berupa kata kerja aktif baku yang cocok dipakai dalam berita resmi.\n\n| Salah (Before) | Benar (After - EYD V & KBBI VI) |\n| :--- | :--- |\n| Pemerintah **mengebut** (*kata tidak baku/cakapan*) pemerataan fasilitas medis. | Pemerintah **mempercepat** (*padanan baku formal*) pemerataan fasilitas medis. |\n| Kebijakan itu **akselerasi** (*salah jenis kata benda*) distribusi logistik. | Kebijakan itu **mengakselerasi** (*tepat jenis kata kerja*) distribusi logistik. |\n\n**Langkah Eksekusi:** Masukkan langsung setiap opsi pilihan ke dalam kalimat soal. Coret opsi yang jenis katanya berubah, bahasanya terlalu santai, atau membuat makna kalimat bergeser.",
-      "kunci_pembeda": "Memilih kata pengganti dengan jenis kata dan tingkat keformalan yang sama persis agar isi kalimat tetap utuh.",
-      "visual": null
+      "nama_variasi": "Sinonim Kontekstual Tanpa Mengubah Jenis Kata dan Nuansa",
+      "kategori_variasi": "Variasi",
+      "stimulus_mini": "Perhatikan kalimat berikut: 'Kementerian Perhubungan berupaya **mengakselerasi** pembangunan jalur kereta barang agar biaya logistik antarpulau menurun.'",
+      "tebak_cepat": {
+        "pertanyaan": "Kata pengganti manakah yang paling tepat menggantikan kata mengakselerasi tanpa merusak struktur maupun laras kalimat?",
+        "opsi": [
+          "percepatan",
+          "mempercepat",
+          "mengebut"
+        ],
+        "jawaban_benar_index": 1,
+        "penjelasan_kilat": "'Mengakselerasi' adalah kata kerja aktif baku pada teks resmi. Hanya 'mempercepat' yang sama-sama kata kerja aktif dan berlaras resmi, sedangkan 'percepatan' kata benda dan 'mengebut' ragam cakapan."
+      },
+      "kontras_salah_benar": [
+        {
+          "label": "Menjaga jenis kata & laras resmi sinonim",
+          "salah": "Kementerian Perhubungan berupaya percepatan / mengebut pembangunan jalur kereta.",
+          "benar": "Kementerian Perhubungan berupaya mempercepat pembangunan jalur kereta.",
+          "ubah_apa": "Ganti ke kata kerja aktif berlaras resmi ('mempercepat') agar sejenis dengan 'mengakselerasi'."
+        }
+      ],
+      "bedah_pola_markdown": "Memilih sinonim kontekstual tidak cukup berhenti pada kemiripan arti dasar. Ada dua saringan wajib: **jenis kata harus sama** dan **laras bahasa harus selaras** dengan kalimat aslinya.\n\nPada kalimat di atas, **mengakselerasi** menduduki jabatan predikat aktif (*meN-*) dalam ragam berita resmi. Opsi *percepatan* gugur karena berubah menjadi kata benda, sedangkan *mengebut* gugur karena bernuansa santai/cakapan. Hanya **mempercepat** yang lolos kedua saringan tersebut.",
+      "kunci_pembeda": "Masukkan opsi langsung ke posisi kata asli: sinonim yang benar menjaga struktur kalimat, jenis kata, dan tingkat keformalan tetap utuh."
     },
     {
       "nomor_variasi": 2,
-      "nama_variasi": "Antonim atau Lawan Kata Kontekstual dalam Paragraf Argumentatif",
-      "kategori_variasi": "Inti",
-      "stimulus_mini": "Walaupun kebijakan insentif pajak awalnya diprediksi memicu **ekspansi** industri manufaktur, tingginya suku bunga global justru menyebabkan **kontraksi** produksi.",
-      "bedah_pola_markdown": "**Cara Berpikir Cepat:**\nTangkap sinyal pertentangan dari kata penghubung *walaupun* dan *justru*. Kalimat pertama bicara soal **ekspansi** (perluasan usaha), lalu klausa berikutnya membalik keadaan menjadi **kontraksi** (penyusutan produksi). Keduanya bertolak belakang dalam satu topik yang sama, yaitu pertumbuhan ekonomi.\n\n| Salah (Before) | Benar (After - EYD V & KBBI VI) |\n| :--- | :--- |\n| Lawan kata **ekspansi** diartikan sebagai **inflasi** (*kenaikan harga umum*). | Lawan kata **ekspansi** dalam konteks pertumbuhan adalah **kontraksi** (*penyusutan*). |\n| Lawan kata **statis** (*kata sifat*) dipasangkan dengan **dinamika** (*kata benda*). | Lawan kata **statis** (*kata sifat*) yang sejajar adalah **dinamis** (*kata sifat*). |\n\n**Langkah Eksekusi:** Tandai kata penghubung perlawanan (*namun*, *sebaliknya*, *padahal*), pahami topik paragrafnya, lalu pilih lawan kata yang jenis katanya setara.",
-      "kunci_pembeda": "Menemukan lawan kata lewat penanda pertentangan kalimat dan memastikan jenis katanya sejajar di dalam topik bacaan.",
-      "visual": null
+      "nama_variasi": "Antonim Kontekstual dalam Paragraf Argumentatif",
+      "kategori_variasi": "Variasi",
+      "stimulus_mini": "Perhatikan kalimat berikut: 'Meskipun insentif ekspor awalnya diprediksi mendorong **ekspansi** pabrik tekstil, lonjakan biaya bahan baku justru memicu **kontraksi** produksi.'",
+      "tebak_cepat": {
+        "pertanyaan": "Berdasarkan sinyal pertentangan dalam kalimat tersebut, lawan kata paling tepat untuk ekspansi dalam konteks pertumbuhan industri adalah ....",
+        "opsi": [
+          "inflasi",
+          "stagnasi",
+          "kontraksi"
+        ],
+        "jawaban_benar_index": 2,
+        "penjelasan_kilat": "Konjungsi 'meskipun ... justru ...' mempertentangkan perluasan kapasitas ('ekspansi') dengan penyusutan atau pengecilan produksi ('kontraksi'). Sementara 'inflasi' merujuk kenaikan harga dan 'stagnasi' berarti diam/mandek."
+      },
+      "kontras_salah_benar": [
+        {
+          "label": "Menyelaraskan lawan kata dengan topik argumen",
+          "salah": "Memasangkan ekspansi (perluasan produksi) dengan inflasi (kenaikan harga umum).",
+          "benar": "Memasangkan ekspansi (perluasan produksi) dengan kontraksi (penyusutan produksi).",
+          "ubah_apa": "Gunakan petunjuk 'meskipun ... justru ...' untuk mencari arah kebalikan pada variabel yang sama."
+        }
+      ],
+      "bedah_pola_markdown": "Pada paragraf argumentatif, antonim kontekstual hampir selalu ditandai kata penghubung perlawanan seperti *meskipun*, *namun*, *sebaliknya*, atau *justru*. Tandai dulu variabel yang sedang dibicarakan penulis.\n\nDi kalimat ini, variabelnya adalah ukuran produksi industri: **ekspansi** berarti perluasan, maka kebalikan langsungnya adalah **kontraksi** (penyusutan). Pilihan *stagnasi* hanya berarti berhenti bergerak (netral), sedangkan *inflasi* membahas kenaikan harga, bukan ukuran produksi.",
+      "kunci_pembeda": "Temukan penanda pertentangan kalimat, kunci variabel yang dibahas, lalu pilih lawan kata yang berlawanan arah dan sejenis kata."
     },
     {
       "nomor_variasi": 3,
-      "nama_variasi": "Polisemi (Menentukan Kalimat Lain yang Menggunakan Kata X dengan Makna yang Sama)",
-      "kategori_variasi": "Inti",
-      "stimulus_mini": "Lembaga survei nasional **menurunkan** tim peneliti lapangan untuk memverifikasi akurasi data kemiskinan ekstrem di kawasan pesisir.",
-      "bedah_pola_markdown": "**Cara Berpikir Cepat:**\nJangan hanya melihat kata **menurunkan**, tetapi intip objek di belakangnya: *tim peneliti lapangan*. Karena objeknya adalah sekelompok petugas, **menurunkan** di sini berarti *mengirimkan atau menugaskan personel ke lapangan*. Cabang makna inilah yang harus kamu cari di pilihan jawaban.\n\n| Salah (Before) | Benar (After - EYD V & KBBI VI) |\n| :--- | :--- |\n| Disamakan dengan: *Bank sentral **menurunkan** suku bunga acuan* (*mengurangi angka*). | Sejajar dengan: *Kementerian **menurunkan** tim relawan ke lokasi bencana* (*menugaskan*). |\n| Disamakan dengan: *Petugas **menurunkan** bendera merah putih* (*memindahkan ke bawah*). | Sejajar dengan: *Kepolisian **menurunkan** personel pengamanan* (*mengerahkan petugas*). |\n\n**Langkah Eksekusi:** Ganti kata target di soal dengan frasa definisi pendek sesuai objeknya, lalu coba masukkan definisi itu ke setiap kalimat opsi.",
-      "kunci_pembeda": "Mencocokkan cabang makna satu kata dengan cara melihat kesamaan jenis objek dan situasi kalimatnya.",
-      "visual": null
+      "nama_variasi": "Polisemi: Mencocokkan Cabang Makna yang Sama Antar-Kalimat",
+      "kategori_variasi": "Variasi",
+      "stimulus_mini": "Perhatikan kalimat berikut: 'Badan meteorologi **menurunkan** tim pengamat lapangan untuk memeriksa kondisi stasiun pemantau cuaca di pesisir selatan.'",
+      "tebak_cepat": {
+        "pertanyaan": "Kalimat manakah yang menggunakan kata menurunkan dengan cabang makna yang sama seperti kalimat di atas?",
+        "opsi": [
+          "Lembaga kemanusiaan menurunkan regu penyelamat ke wilayah terdampak longsor.",
+          "Bank sentral menurunkan suku bunga acuan sebesar seperempat persen.",
+          "Petugas upacara menurunkan bendera merah putih tepat pukul enam sore."
+        ],
+        "jawaban_benar_index": 0,
+        "penjelasan_kilat": "Objek di belakangnya sama-sama sekelompok petugas ('tim pengamat' dan 'regu penyelamat'), sehingga 'menurunkan' bermakna mengerahkan atau menugaskan personel ke lapangan."
+      },
+      "kontras_salah_benar": [
+        {
+          "label": "Mencocokkan cabang makna polisemi lewat objek",
+          "salah": "Menyamakan 'menurunkan tim pengamat' dengan 'menurunkan suku bunga' (mengurangi angka).",
+          "benar": "Menyamakan 'menurunkan tim pengamat' dengan 'menurunkan regu penyelamat' (mengerahkan petugas).",
+          "ubah_apa": "Ganti kata target dengan definisi pendek ('mengerahkan petugas') lalu uji kecocokannya pada tiap opsi."
+        }
+      ],
+      "bedah_pola_markdown": "Soal polisemi meminta kamu mencari kalimat lain yang memakai kata sama pada **cabang makna yang identik**. Langkah tercepatnya adalah memeriksa objek tepat di belakang kata target, lalu merumuskan definisi pendek dua-tiga kata.\n\nPada stimulus, objeknya adalah *tim pengamat lapangan*, sehingga **menurunkan** bermakna *mengerahkan petugas*. Saat definisi itu diuji ke opsi, hanya kalimat *regu penyelamat* yang cocok, sedangkan *suku bunga* bermakna *mengurangi nilai* dan *bendera* bermakna *memindahkan ke bawah*.",
+      "kunci_pembeda": "Rumuskan definisi pendek sesuai objek kalimat soal, lalu tes definisi yang sama ke setiap pilihan jawaban."
     },
     {
       "nomor_variasi": 4,
       "nama_variasi": "Homonim, Homofon, dan Homograf dalam Perbandingan Dua Kalimat",
-      "kategori_variasi": "Pengayaan",
-      "stimulus_mini": "Kalimat (1): *Dalam **rapat** koordinasi pagi ini, ketua panitia meminta seluruh anggota menjaga barisan tetap **rapat**.* Kalimat (2): *Pejabat **teras** kementerian duduk di **teras** gedung utama.*",
-      "bedah_pola_markdown": "**Cara Berpikir Cepat:**\nBedakan tiga jebakan kemiripan kata di KBBI VI. **Homonim** punya tulisan dan bunyi sama, tetapi artinya tidak nyambung sama sekali (*rapat* 'pertemuan' vs *rapat* 'berdekatan'). **Homograf** punya tulisan sama, tetapi pengucapan dan artinya beda (*teras* /têras/ 'pejabat inti' vs *teras* /téras/ 'serambi depan'). **Homofon** bunyinya sama, tetapi hurufnya beda (*massa* vs *masa*).\n\n| Salah (Before) | Benar (After - EYD V & KBBI VI) |\n| :--- | :--- |\n| *Timnas bermain **seri** (lafal /sêri/) pada laga **seri** (lafal /séri/) penutup* dianggap satu arti. | Kata **seri** adalah **homograf** dengan pelafalan dan arti berbeda sesuai KBBI VI. |\n| Penulisan *kerumunan **masa*** (*waktu*) tertukar dengan ***massa*** (*kumpulan orang*). | Penulisan baku **homofon** membedakan **massa** (*kumpulan orang*) dan **masa** (*waktu*). |\n\n**Langkah Eksekusi:** Ucapkan kedua kata dalam hati dan cek konteks kalimatnya untuk memastikan apakah keduanya berasal dari entri kamus yang berbeda.",
-      "kunci_pembeda": "Membedakan dua entri kata terpisah yang kebetulan sama tulisannya (homograf), sama bunyinya (homofon), atau sama keduanya (homonim).",
-      "visual": null
-    },
-    {
-      "nomor_variasi": 5,
-      "nama_variasi": "Pengelompokan Kata Berdasarkan Kemiripan Medan Makna dalam Satu Teks",
-      "kategori_variasi": "Inti",
-      "stimulus_mini": "Dalam ekosistem perbankan digital, nasabah kini memantau **likuiditas**, **portofolio**, **dividen**, dan **imbal hasil** melalui satu aplikasi terpadu.",
-      "bedah_pola_markdown": "**Cara Berpikir Cepat:**\nPerhatikan empat istilah yang dicetak tebal: **likuiditas**, **portofolio**, **dividen**, dan **imbal hasil**. Semuanya bernaung di bawah satu payung topik yang sama, yaitu dunia keuangan dan investasi. Di soal UTBK, kamu biasanya diminta mencari satu kata lain yang satu rumpun atau membuang satu kata yang menyimpang.\n\n| Salah (Before) | Benar (After - EYD V & KBBI VI) |\n| :--- | :--- |\n| Memasukkan kata **inflasi** (*ekonomi makro*) ke daftar instrumen investasi (*saham, obligasi, **dividen***). | Mengelompokkan *saham, obligasi, **dividen**, **portofolio*** sebagai satu rumpun investasi. |\n| Istilah medis ditulis tidak baku: ***diagnosa*** dan ***analisa*** laboratorium. | Istilah satu rumpun medis ditulis baku sesuai KBBI VI: ***diagnosis*** dan ***analisis***. |\n\n**Langkah Eksekusi:** Tentukan payung tema utama dari kata-kata yang dikelompokkan, lalu cari kata yang berbagi ciri khusus pada tema tersebut.",
-      "kunci_pembeda": "Mengelompokkan kata-kata yang berada dalam satu payung bidang ilmu atau ranah konsep yang sama.",
-      "visual": null
+      "kategori_variasi": "Variasi",
+      "stimulus_mini": "Perhatikan dua kalimat berikut:\n(1) Dalam **rapat** anggaran pagi ini, panitia meminta jarak antarkursi disusun lebih **rapat**.\n(2) Atlet itu menjaga **seri** skor hingga **seri** terakhir kejuaraan.",
+      "tebak_cepat": {
+        "pertanyaan": "Hubungan pasangan kata bercetak tebal pada kalimat (1) dan kalimat (2) berturut-turut adalah ....",
+        "opsi": [
+          "homofon dan polisemi",
+          "homonim dan homograf",
+          "polisemi dan homofon"
+        ],
+        "jawaban_benar_index": 1,
+        "penjelasan_kilat": "Pada kalimat (1), 'rapat' (pertemuan) dan 'rapat' (berdekatan) sama ejaan serta lafalnya namun beda entri arti (homonim). Pada kalimat (2), 'seri' (imbang) dan 'seri' (rangkaian) sama ejaannya namun beda pelafalan huruf 'e' (homograf)."
+      },
+      "kontras_salah_benar": [
+        {
+          "label": "Membedakan homonim murni vs homograf",
+          "salah": "Menganggap 'seri' (imbang) dan 'seri' (rangkaian) sebagai homonim karena tulisannya sama.",
+          "benar": "Mengelompokkan 'seri' (imbang) dan 'seri' (rangkaian) sebagai homograf karena lafal huruf 'e'-nya berbeda.",
+          "ubah_apa": "Uji pelafalan dalam hati: sama bunyi = homonim, beda bunyi 'e' = homograf."
+        }
+      ],
+      "bedah_pola_markdown": "Tiga istilah kemiripan kata mudah dibedakan lewat dua cek cepat: **lihat hurufnya** dan **dengar bunyinya**. Jika tulisan sama, bunyi sama, dan artinya tidak terhubung sama sekali, itu **homonim** (seperti *rapat* pertemuan vs *rapat* berdekatan).\n\nJika tulisan sama tetapi cara melafalkan huruf *e*-nya berbeda, itu **homograf** (seperti *seri* imbang berbunyi seperti *emas* vs *seri* rangkaian berbunyi seperti *enak*). Sementara itu, **homofon** bunyinya sama persis tetapi ejaan hurufnya berbeda.",
+      "kunci_pembeda": "Cek ejaan dan lafal berurutan: sama huruf & bunyi = homonim, sama huruf beda bunyi = homograf, beda huruf sama bunyi = homofon."
     }
   ],
+  "ringkasan_kontras_cepat_markdown": "- **Sinonim tepat vs. salah jenis kata/laras:** **merancang kebijakan** sejajar dengan **menyusun kebijakan** (sama-sama kata kerja baku), bukan *penyusunan kebijakan* (kata benda) atau *bikin kebijakan* (ragam santai).\n- **Polisemi vs. homonim:** **bunga** taman dan **bunga** bank masih berbagi benang merah makna tambahan yang berkembang (polisemi), sedangkan **genting** (atap rumah) dan **genting** (keadaan darurat) berasal dari dua kata terpisah tanpa hubungan arti (homonim).\n- **Homonim vs. homograf:** **genting** (atap) dan **genting** (darurat) sama ejaan sekaligus sama bunyinya (homonim), sedangkan **sedan** (isak tangis) dan **sedan** (jenis mobil) sama ejaannya tetapi berbeda pelafalan huruf *e* (homograf).",
   "zona_3_uji_pemahaman": [
     {
       "nomor_soal": 1,
@@ -189,55 +284,51 @@
         1,
         2
       ],
-      "tipe_soal_utbk": "Standard MC (5 Opsi)",
-      "pertanyaan_markdown": "Bacalah kutipan teks berikut dengan saksama!\n\n> (1) Penerapan teknologi irigasi tetes terbukti mampu **mengoptimalkan** penggunaan air di lahan pertanian kering. (2) Efisiensi ini menjadi solusi strategis di tengah **kelangkaan** pasokan air bersih yang kerap melanda wilayah sentra pangan saat musim kemarau panjang.\n\nKata **mengoptimalkan** pada kalimat (1) dapat digantikan dengan kata .... tanpa mengubah makna kalimat, sedangkan lawan kata dari **kelangkaan** pada kalimat (2) dalam konteks bacaan adalah ....",
+      "tipe_soal_utbk": "PG_5",
+      "pertanyaan_markdown": "Perhatikan kalimat berikut:\n\n> *Dalam ulasan buku sejarah ekonomi yang ditulis Dimas, ia menilai langkah pemerintah **mereduksi** ketergantungan impor merupakan kebijakan **progresif**, bukan langkah mundur yang menghambat industri.*\n\nSinonim kontekstual yang paling tepat untuk kata **mereduksi** dan antonim kontekstual yang paling tepat untuk kata **progresif** pada kalimat tersebut berturut-turut adalah ....",
       "opsi_jawaban": [
-        "A. memaksimalkan; kelimpahan",
-        "B. memperbanyak; kekeringan",
-        "C. meningkatkan; keterbatasan",
-        "D. memanfaatkan; kecukupan",
-        "E. menyempurnakan; kekurangan"
+        "A. pengurangan; tradisional",
+        "B. memangkas habis; konservatif",
+        "C. mengurangi; regresif",
+        "D. meniadakan; stagnan",
+        "E. penyusutan; reaksioner"
       ],
-      "kunci_jawaban": "A",
-      "bedah_cepat_markdown": "Mari kita uji satu per satu ke dalam kalimatnya. Pada kalimat (1), kata kerja **mengoptimalkan** (menjadikan paling baik atau maksimal) paling pas digantikan dengan **memaksimalkan** karena jenis kata dan nuansanya sama persis. Selanjutnya, pada kalimat (2), kata benda **kelangkaan** menggambarkan kondisi air yang sangat terbatas sehingga lawan katanya yang tepat adalah **kelimpahan** (kondisi berlimpah atau sangat banyak). **Opsi B**, **C**, dan **E** justru memuat kata yang artinya searah dengan kelangkaan, sedangkan **opsi D** menggeser makna optimal menjadi sekadar memakai. Jadi, jawaban yang paling tepat adalah **A**.",
-      "visual": null
+      "kunci_jawaban": "C",
+      "bedah_cepat_markdown": "Kata **mereduksi** merupakan kata kerja aktif bermakna mengurangi atau memotong sebagian, sehingga padanan kontekstual yang sejenis dan tepat nuansanya adalah **mengurangi**. Sementara itu, **progresif** (maju/meningkat) dipertentangkan langsung dengan frasa *langkah mundur*, sehingga lawan kata yang paling sejajar secara makna dan jenis kata sifat adalah **regresif** (mundur) pada Opsi C.\n\n- **Opsi A** salah karena *pengurangan* adalah kata benda (tidak sejajar dengan kata kerja aktif *mereduksi*), dan *tradisional* tidak berlawanan langsung dengan *langkah maju vs mundur*.\n- **Opsi B** salah karena *memangkas habis* bermakna terlalu ekstrem (menghilangkan total), sedangkan *mereduksi* hanya berarti mengurangi.\n- **Opsi D** salah karena *meniadakan* bermakna menghapus seluruhnya, dan *stagnan* berarti berhenti/mandek (bukan mundur).\n- **Opsi E** salah karena *penyusutan* adalah kata benda (berbeda jenis kata dari *mereduksi*)."
     },
     {
       "nomor_soal": 2,
       "menguji_variasi_ke": [
-        3,
-        4
+        3
       ],
-      "tipe_soal_utbk": "Standard MC (5 Opsi)",
-      "pertanyaan_markdown": "Perhatikan kalimat berikut!\n\n> \"Pemerintah pusat berencana **membuka** jalur distribusi logistik baru guna menekan disparitas harga bahan pokok di kawasan timur Indonesia.\"\n\nKata **membuka** pada kalimat di atas memiliki makna yang PALING SEPADAN dengan kata bercetak tebal pada kalimat ....",
+      "tipe_soal_utbk": "PG_5",
+      "pertanyaan_markdown": "Perhatikan kutipan laporan yang disalin Rani berikut:\n\n> *Sejak awal tahun, penerbit itu mulai **menggarap** pasar pembaca remaja melalui seri novel grafis.*\n\nKalimat manakah yang menggunakan kata **menggarap** dengan cabang makna yang paling sama dengan kutipan tersebut?",
       "opsi_jawaban": [
-        "A. Petugas bendungan **membuka** pintu air utama saat debit sungai melampaui batas aman.",
-        "B. Kementerian Perdagangan resmi **membuka** akses ekspor komoditas olahan laut ke pasar Eropa.",
-        "C. Peneliti lapangan **membuka** kemasan sampel tanah sebelum memasukkannya ke alat uji.",
-        "D. Moderator **membuka** sesi diskusi panel dengan membacakan profil singkat para narasumber.",
-        "E. Warga pesisir mulai **membuka** lahan tambak udang baru di sekitar muara sungai."
+        "A. Petani di lereng bukit **menggarap** dua petak sawah tadah hujan sejak fajar.",
+        "B. Kelompok mahasiswa itu **menggarap** tugas akhir di laboratorium hingga larut malam.",
+        "C. Sutradara muda tersebut sedang **menggarap** film dokumenter tentang jalur rempah.",
+        "D. Pekerja bengkel **menggarap** rangka sepeda lipat pesanan pelanggan dari luar kota.",
+        "E. Perusahaan aplikasi lokal kini serius **menggarap** segmen pelanggan usaha mikro di daerah."
       ],
-      "kunci_jawaban": "B",
-      "bedah_cepat_markdown": "Kunci menjawab soal polisemi ada pada objek yang mengikuti kata kerjanya. Pada kalimat soal, kata **membuka** diikuti objek nonfisik berupa *jalur distribusi logistik baru*, sehingga artinya *merintis atau menyediakan jalan akses baru*. Makna yang sama persis muncul pada **opsi B**, karena kata **membuka** diikuti objek *akses ekspor* (menyediakan jalan masuk perdagangan). Sementara itu, **opsi A** dan **C** bermakna menyingkap penutup fisik, **opsi D** bermakna memulai acara, dan **opsi E** bermakna menggarap lahan. Maka, jawaban yang tepat adalah **B**.",
-      "visual": null
+      "kunci_jawaban": "E",
+      "bedah_cepat_markdown": "Pada kalimat soal, objek di belakang kata **menggarap** adalah *pasar pembaca remaja*, sehingga maknanya adalah menyasar, mengelola, dan mengembangkan target pasar atau kelompok konsumen tertentu. Cabang makna yang persis sama muncul pada Opsi E (*menggarap segmen pelanggan usaha mikro*).\n\n- **Opsi A** salah karena **menggarap** sawah bermakna mengolah lahan pertanian secara fisik.\n- **Opsi B** salah karena **menggarap** tugas akhir bermakna menyelesaikan pekerjaan akademik.\n- **Opsi C** salah karena **menggarap** film dokumenter bermakna memproduksi suatu karya.\n- **Opsi D** salah karena **menggarap** rangka sepeda bermakna merakit atau membuat barang fisik."
     },
     {
       "nomor_soal": 3,
       "menguji_variasi_ke": [
-        5
+        4
       ],
-      "tipe_soal_utbk": "Standard MC (5 Opsi)",
-      "pertanyaan_markdown": "Bacalah paragraf berikut!\n\n> (1) Percepatan transisi menuju energi bersih mendorong industri otomotif mengembangkan kendaraan listrik berbasis baterai litium. (2) Inovasi tersebut bertujuan menekan **emisi** karbon sekaligus mengurangi ketergantungan pada bahan bakar fosil. (3) Selain itu, pembangunan stasiun pengisian daya cepat terus diperluas di berbagai ruas jalan tol utama.\n\nKata yang memiliki kesamaan ranah makna dengan kata **emisi** pada kalimat (2) dalam konteks pelestarian lingkungan adalah ....",
+      "tipe_soal_utbk": "PG_5",
+      "pertanyaan_markdown": "Fajar membandingkan dua kalimat berikut saat menyunting naskah majalah:\n\n> (1) Di pinggir **kali** kecil itu, pengukur debit mencatat kenaikan air hingga tiga **kali** lipat.\n> (2) Lantai teras sudah **keset** setelah dipel, lalu Fajar menaruh **keset** sabut kelapa di depan pintu.\n\nBerdasarkan hubungan bentuk tulisan, pelafalan, dan maknanya, pasangan kata bercetak tebal pada kalimat (1) dan kalimat (2) berturut-turut menunjukkan hubungan ....",
       "opsi_jawaban": [
-        "A. residu",
-        "B. baterai",
-        "C. inovasi",
-        "D. infrastruktur",
-        "E. distribusi"
+        "A. homonim pada kalimat (1) dan homograf pada kalimat (2)",
+        "B. polisemi pada kalimat (1) dan homonim pada kalimat (2)",
+        "C. homograf pada kalimat (1) dan homofon pada kalimat (2)",
+        "D. homofon pada kalimat (1) dan polisemi pada kalimat (2)",
+        "E. polisemi pada kalimat (1) dan homograf pada kalimat (2)"
       ],
       "kunci_jawaban": "A",
-      "bedah_cepat_markdown": "Dalam konteks lingkungan pada teks di atas, kata **emisi** berarti pancaran atau gas buangan hasil pembakaran ke udara. Jadi, kita mencari kata yang masuk ke dalam payung makna *zat sisa atau buangan*. Kata **residu** (ampas atau zat sisa proses industri dan kimia) berada dalam rumpun makna yang sama dengan emisi. Sebaliknya, **baterai** merujuk pada komponen penyimpan daya, **inovasi** merujuk pada pembaruan teknologi, **infrastruktur** merujuk pada sarana fisik, dan **distribusi** merujuk pada penyaluran barang. Dengan demikian, jawaban yang tepat adalah **A**.",
-      "visual": null
+      "bedah_cepat_markdown": "Pada kalimat (1), **kali** (sungai kecil) dan **kali** (kelipatan/pengali) memiliki tulisan dan pelafalan yang sama persis, tetapi berasal dari dua entri makna yang tidak berhubungan sama sekali sehingga merupakan **homonim**. Pada kalimat (2), **keset** (tidak licin/kering) dan **keset** (alas pembersih kaki) memiliki ejaan huruf identik tetapi pelafalan huruf *e*-nya berbeda sehingga merupakan **homograf** (Opsi A).\n\n- **Opsi B** salah karena *kali* (sungai) dan *kali* (kelipatan) tidak memiliki benang merah makna (bukan polisemi), serta *keset* berbeda lafal (bukan homonim murni).\n- **Opsi C** salah karena *kali* pada kalimat (1) dilafalkan sama persis (bukan homograf), dan *keset* pada kalimat (2) ejaannya sama (bukan homofon).\n- **Opsi D** salah karena homofon menuntut perbedaan ejaan huruf, sedangkan kedua kata pada kalimat (1) ejaannya identik.\n- **Opsi E** salah karena kedua kata *kali* pada kalimat (1) adalah dua entri terpisah tanpa hubungan arti, bukan polisemi."
     }
   ]
 }
