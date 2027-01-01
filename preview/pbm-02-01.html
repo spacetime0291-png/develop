@@ -2154,6 +2154,264 @@
       border: 1px solid rgba(245, 158, 11, 0.35);
     }
     html.dark .v3-isian-fb.is-warn { color: #FCD34D; }
+    .v3-hp-orient-txt { margin-bottom: 10px; }
+    .v3-hp-map-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .v3-hp-map-btn {
+      appearance: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      text-align: left;
+      padding: 8px 9px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-strong);
+      font-size: calc(12.5px * var(--font-scale));
+      font-weight: 700;
+      line-height: 1.28;
+      min-width: 0;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+    html.dark .v3-hp-map-btn {
+      background: #132038;
+      border-color: rgba(56, 189, 248, 0.28);
+      color: #E2E8F0;
+    }
+    .v3-hp-map-btn:hover { border-color: var(--accent); }
+    .v3-hp-map-btn:active { transform: scale(0.985); }
+    .v3-hp-map-no {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(56, 189, 248, 0.16);
+      color: #0369A1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+      font-weight: 800;
+    }
+    html.dark .v3-hp-map-no {
+      background: rgba(56, 189, 248, 0.22);
+      color: #7DD3FC;
+    }
+    .v3-hp-map-lbl {
+      overflow-wrap: break-word;
+      min-width: 0;
+    }
+    .v3-hp-panel { display: none; flex-direction: column; gap: 11px; }
+    .v3-hp-panel.active { display: flex; }
+    .v3-hp-block {
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 11px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+    html.dark .v3-hp-block {
+      background: #0F172A;
+      border-color: #1E293B;
+    }
+    .v3-hp-block.is-rule {
+      border-color: rgba(14, 165, 233, 0.45);
+      background: rgba(14, 165, 233, 0.05);
+    }
+    html.dark .v3-hp-block.is-rule {
+      border-color: rgba(56, 189, 248, 0.35);
+      background: rgba(14, 116, 144, 0.11);
+    }
+    .v3-hp-block.is-utbk {
+      border-color: rgba(245, 158, 11, 0.42);
+    }
+    html.dark .v3-hp-block.is-utbk {
+      border-color: rgba(251, 191, 36, 0.3);
+    }
+    .v3-hp-block-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .v3-hp-step-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: calc(11px * var(--font-scale));
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      background: rgba(148, 163, 184, 0.2);
+      color: var(--text-strong);
+    }
+    .v3-hp-step-pill.is-blue {
+      background: rgba(14, 165, 233, 0.18);
+      color: #0369A1;
+    }
+    html.dark .v3-hp-step-pill.is-blue {
+      background: rgba(56, 189, 248, 0.2);
+      color: #7DD3FC;
+    }
+    .v3-hp-step-pill.is-green {
+      background: rgba(16, 185, 129, 0.18);
+      color: #047857;
+    }
+    html.dark .v3-hp-step-pill.is-green {
+      background: rgba(34, 197, 94, 0.2);
+      color: #4ADE80;
+    }
+    .v3-hp-block-title {
+      font-size: calc(13.5px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text-strong);
+    }
+    .v3-hp-formula {
+      overflow-x: auto;
+      max-width: 100%;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-align: center;
+      font-size: calc(14px * var(--font-scale));
+    }
+    html.dark .v3-hp-formula {
+      background: #0B1120;
+      border-color: #1E293B;
+    }
+    .v3-hp-rule-text { font-size: calc(13.5px * var(--font-scale)); line-height: 1.55; }
+    .v3-hp-cond, .v3-hp-mini, .v3-hp-wrong {
+      font-size: calc(12.8px * var(--font-scale));
+      line-height: 1.48;
+      padding: 6px 9px;
+      border-radius: 8px;
+      border-left: 3px solid var(--border-strong);
+      background: var(--surface);
+    }
+    html.dark .v3-hp-cond { background: rgba(15, 23, 42, 0.85); border-left-color: #64748B; }
+    .v3-hp-mini { border-left-color: #10B981; background: rgba(16, 185, 129, 0.08); }
+    html.dark .v3-hp-mini { background: rgba(20, 83, 45, 0.22); border-left-color: #22C55E; }
+    .v3-hp-wrong { border-left-color: #EF4444; background: rgba(239, 68, 68, 0.08); }
+    html.dark .v3-hp-wrong { background: rgba(127, 29, 29, 0.24); border-left-color: #EF4444; }
+    .v3-hp-tag-lbl { font-weight: 800; color: var(--text-strong); }
+    .v3-hp-tag-lbl.is-ok { color: #047857; }
+    html.dark .v3-hp-tag-lbl.is-ok { color: #4ADE80; }
+    .v3-hp-tag-lbl.is-err { color: #B91C1C; }
+    html.dark .v3-hp-tag-lbl.is-err { color: #FCA5A5; }
+    .v3-hp-soal {
+      font-size: calc(13.8px * var(--font-scale));
+      line-height: 1.55;
+      color: var(--text-strong);
+    }
+    .v3-hp-steps { display: flex; flex-direction: column; gap: 6px; }
+    .v3-hp-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      min-width: 0;
+    }
+    html.dark .v3-hp-step { background: #0B1120; border-color: #1E293B; }
+    .v3-hp-step-no {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      margin-top: 1px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.2);
+      color: var(--text-strong);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .v3-hp-step-body { flex: 1 1 auto; min-width: 0; }
+    .v3-hp-step-math {
+      overflow-x: auto;
+      max-width: 100%;
+      font-size: calc(13.6px * var(--font-scale));
+      color: var(--text-strong);
+    }
+    .v3-hp-step-why {
+      margin-top: 2px;
+      font-size: calc(12px * var(--font-scale));
+      color: var(--text-muted);
+      line-height: 1.38;
+    }
+    .v3-hp-result {
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      font-size: calc(13.4px * var(--font-scale));
+      font-weight: 700;
+      color: #065F46;
+    }
+    html.dark .v3-hp-result { color: #6EE7B7; }
+    .v3-hp-res-lbl { font-weight: 800; }
+    .v3-hp-taktis {
+      padding: 8px 10px;
+      border-radius: 9px;
+      border-left: 3px solid #F59E0B;
+      background: rgba(245, 158, 11, 0.1);
+      font-size: calc(12.8px * var(--font-scale));
+      line-height: 1.48;
+    }
+    html.dark .v3-hp-taktis {
+      background: rgba(245, 158, 11, 0.12);
+      border-left-color: #FBBF24;
+    }
+    .v3-hp-taktis-head {
+      font-weight: 800;
+      color: #B45309;
+      margin-bottom: 3px;
+    }
+    html.dark .v3-hp-taktis-head { color: #FCD34D; }
+    .v3-hp-taktis-cond { font-weight: 600; color: var(--text-muted); }
+    .v3-hp-cek {
+      border: 1.5px solid rgba(16, 185, 129, 0.38);
+      border-radius: 12px;
+      padding: 11px;
+      background: rgba(16, 185, 129, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    html.dark .v3-hp-cek {
+      background: rgba(20, 83, 45, 0.14);
+      border-color: rgba(34, 197, 94, 0.36);
+    }
+    .v3-hp-cek-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .v3-hp-cek-fb {
+      display: none;
+      padding: 9px 10px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      font-size: calc(13px * var(--font-scale));
+      line-height: 1.5;
+    }
+    html.dark .v3-hp-cek-fb { background: #0B1120; }
+    .v3-hp-cek-fb.open { display: block; }
   </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -2193,7 +2451,7 @@
 <section class="v3-zone" aria-labelledby="zona3-title"><div class="v3-z3-head"><span class="v3-eyebrow-muted" style="text-transform:uppercase;letter-spacing:.05em;font-weight:700;">Zona 3 &bull; Active Recall</span><h2 id="zona3-title">Uji Pemahaman (3 Soal Sulit &mdash; 5 Opsi UTBK)</h2></div><div class="v3-card v3-card-stack v3-soal-card" data-soal-no="1" data-kunci="C"><div class="v3-soal-head"><div class="v3-badge-row"><span class="v3-tag slate">Soal 1</span><span class="v3-tag blue">PG 5 Opsi</span></div><span class="v3-status-pill"></span></div><div class="v3-md"><p>Damar sedang menyunting laporan operasional transportasi antarkota. Manakah kalimat berikut yang penggunaan tanda komanya seluruhnya tepat sesuai EYD V?</p></div><div class="v3-soal-opts"><button type="button" class="v3-quiz-opt" data-quiz-key="A"><span class="v3-quiz-badge">A</span><span class="v3-quiz-text v3-inline">Jadwal keberangkatan kapal digeser, karena gelombang laut di selat itu masih tinggi.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="B"><span class="v3-quiz-badge">B</span><span class="v3-quiz-text v3-inline">Pengelola pelabuhan menyatakan, bahwa seluruh penumpang akan mendapat penginapan darurat.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="C"><span class="v3-quiz-badge">C</span><span class="v3-quiz-text v3-inline">Meskipun curah hujan di hulu meningkat, debit air bendungan masih aman, sedangkan pintu air tetap dipantau.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="D"><span class="v3-quiz-badge">D</span><span class="v3-quiz-text v3-inline">Petugas menambah dua armada cadangan, sehingga antrean penumpang di terminal dapat segera terurai.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="E"><span class="v3-quiz-badge">E</span><span class="v3-quiz-text v3-inline">Karena jalur utama masih ditutup sementara waktu perjalanan logistik menjadi lebih lama, daripada biasanya.</span></button></div><div><button type="button" class="v3-acc-btn" aria-expanded="false"><span class="v3-acc-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Pembahasan &amp; Analisis Pengecoh</span></span><svg class="v3-acc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="v3-acc-body"><div class="v3-kunci-line">Kunci Jawaban: <span>C</span></div><div class="v3-md"><p>Pada Opsi C, anak kalimat <em>Meskipun curah hujan di hulu meningkat</em> mendahului induk sehingga wajib diikuti koma, dan kata hubung pertentangan <em>sedangkan</em> di tengah kalimat tepat didahului koma.</p><ul><li><strong>Opsi A</strong> salah karena induk kalimat mendahului anak kalimat, sehingga tanda koma sebelum <em>karena</em> harus dihapus.</li><li><strong>Opsi B</strong> salah karena tanda koma dilarang diletakkan sebelum kata hubung <em>bahwa</em>.</li><li><strong>Opsi D</strong> salah karena tanda koma dilarang diletakkan sebelum kata hubung <em>sehingga</em>.</li><li><strong>Opsi E</strong> salah karena justru kehilangan koma setelah anak kalimat <em>Karena jalur utama masih ditutup sementara</em> dan keliru menaruh koma sebelum <em>daripada</em>.</li></ul></div></div></div></div><div class="v3-card v3-card-stack v3-soal-card" data-soal-no="2" data-kunci="A"><div class="v3-soal-head"><div class="v3-badge-row"><span class="v3-tag slate">Soal 2</span><span class="v3-tag blue">PG 5 Opsi</span></div><span class="v3-status-pill"></span></div><div class="v3-md"><p>Selvi memeriksa naskah rilis pers festival kuliner daerah sebelum dicetak. Manakah kalimat berikut yang penulisan tanda komanya paling tepat sesuai EYD V?</p></div><div class="v3-soal-opts"><button type="button" class="v3-quiz-opt" data-quiz-key="A"><span class="v3-quiz-badge">A</span><span class="v3-quiz-text v3-inline">Festival kuliner itu menampilkan soto, gudeg, dan rawon. Akan tetapi, Bu Nita, ketua panitia pelaksana, tetap membatasi kuota stan.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="B"><span class="v3-quiz-badge">B</span><span class="v3-quiz-text v3-inline">Festival kuliner itu menampilkan soto, gudeg dan rawon. Akan tetapi, Bu Nita, ketua panitia pelaksana, tetap membatasi kuota stan.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="C"><span class="v3-quiz-badge">C</span><span class="v3-quiz-text v3-inline">Festival kuliner itu menampilkan soto, gudeg, dan rawon, namun Bu Nita, ketua panitia pelaksana tetap membatasi kuota stan.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="D"><span class="v3-quiz-badge">D</span><span class="v3-quiz-text v3-inline">Festival kuliner itu menampilkan soto, gudeg, dan rawon. Akan tetapi Bu Nita, ketua panitia pelaksana, tetap membatasi kuota stan.</span></button><button type="button" class="v3-quiz-opt" data-quiz-key="E"><span class="v3-quiz-badge">E</span><span class="v3-quiz-text v3-inline">Festival kuliner itu menampilkan soto, gudeg, dan rawon. Dengan demikian, Bu Nita, ketua panitia pelaksana tetap membatasi kuota stan.</span></button></div><div><button type="button" class="v3-acc-btn" aria-expanded="false"><span class="v3-acc-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Pembahasan &amp; Analisis Pengecoh</span></span><svg class="v3-acc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="v3-acc-body"><div class="v3-kunci-line">Kunci Jawaban: <span>A</span></div><div class="v3-md"><p>Opsi A memenuhi ketiga kaidah EYD V sekaligus: rincian tiga unsur memakai koma sebelum <em>dan</em> (<em>soto, gudeg, dan rawon</em>), penghubung antarkalimat <em>Akan tetapi,</em> berdiri setelah titik dan diikuti koma, serta keterangan tambahan <em>ketua panitia pelaksana</em> diapit sepasang koma.</p><ul><li><strong>Opsi B</strong> salah karena menghilangkan koma sebelum <em>dan</em> pada rincian tiga unsur (<em>soto, gudeg dan rawon</em>).</li><li><strong>Opsi C</strong> salah karena memakai <em>namun</em> di tengah kalimat (seharusnya awal kalimat baru diikuti koma) dan lupa koma penutup setelah <em>pelaksana</em>.</li><li><strong>Opsi D</strong> salah karena menghilangkan tanda koma wajib sesudah penghubung antarkalimat <em>Akan tetapi</em>.</li><li><strong>Opsi E</strong> salah karena kehilangan koma penutup pada keterangan tambahan setelah kata <em>pelaksana</em>.</li></ul></div></div></div></div><div class="v3-card v3-card-stack v3-soal-card" data-soal-no="3" data-kunci="3"><div class="v3-soal-head"><div class="v3-badge-row"><span class="v3-tag slate">Soal 3</span><span class="v3-tag blue">Isian Singkat</span></div><span class="v3-status-pill"></span></div><div class="v3-md"><p>Guntur sedang menyunting lima kalimat pengumuman seminar berikut:</p><p>(1) Atas kehadiran seluruh peserta panitia menyampaikan penghargaan setinggi-tingginya.</p><p>(2) &quot;Jangan lupa membawa kartu tanda pengenal!&quot;, seru koordinator acara.</p><p>(3) Di ruang auditorium utama, Prof. Hendra Wijaya, M.Si., menyerahkan piagam kepada tiga pemenang.</p><p>(4) Surat undangan resmi itu diterbitkan di Solo, 9 Agustus, 2026.</p><p>(5) Rapat koordinasi itu dihadiri wakil dekan, dan kepala laboratorium.</p><p>Tuliskan satu angka nomor kalimat yang penggunaan tanda komanya sudah 100% tepat sesuai EYD V!</p></div><div class="v3-soal-opts"><div class="v3-isian-hint">Tuliskan 1 angka saja (contoh: 2).</div><div class="v3-isian-row"><input type="text" class="v3-isian-input" data-isian-input placeholder="Ketik jawabanmu di sini..." autocomplete="off" spellcheck="false" /><button type="button" class="v3-isian-btn" data-isian-submit>Cek</button></div><div class="v3-isian-fb" data-isian-fb></div></div><div><button type="button" class="v3-acc-btn" aria-expanded="false"><span class="v3-acc-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Pembahasan &amp; Analisis Pengecoh</span></span><svg class="v3-acc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="v3-acc-body"><div class="v3-kunci-line">Kunci Jawaban: <span>3</span></div><div class="v3-md"><p>Kalimat (3) tepat seluruhnya: keterangan awal <em>Di ruang auditorium utama,</em> diikuti koma, gelar depan <em>Prof.</em> ditulis tanpa koma setelahnya, dan gelar belakang <em>M.Si.</em> diapit koma sebelum predikat <em>menyerahkan</em> (selaras dengan struktur aposisi gelar belakang).</p><ul><li><strong>Kalimat (1)</strong> salah karena keterangan awal <em>Atas kehadiran seluruh peserta</em> belum dipisahkan tanda koma dari subjek <em>panitia</em>.</li><li><strong>Kalimat (2)</strong> salah karena menambahkan koma setelah tanda seru (!) pada penutup kutipan langsung.</li><li><strong>Kalimat (4)</strong> salah karena menaruh koma di antara nama bulan dan tahun (<em>9 Agustus, 2026</em> seharusnya <em>9 Agustus 2026</em>).</li><li><strong>Kalimat (5)</strong> salah karena menaruh koma sebelum <em>dan</em> padahal rinciannya hanya dua unsur (<em>wakil dekan dan kepala laboratorium</em>).</li></ul></div></div></div></div></section>
       <footer class="v3-page-footer">
         <a href="index.html" class="v3-back-footer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Kembali ke Daftar Preview</span></a>
-        <span class="v3-meta-foot">content/pbm/pbm-02-01.json &middot; 2026-12-31 01:36 WIB</span>
+        <span class="v3-meta-foot">content/pbm/pbm-02-01.json &middot; 2027-01-01 09:35 WIB</span>
       </footer>
     </article>
   </main>
@@ -2545,6 +2803,68 @@
           else openBox();
         });
         if (closeBtn) closeBtn.addEventListener('click', () => closeBox(true));
+      });
+
+      document.querySelectorAll('[data-jump-var]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = btn.getAttribute('data-jump-var');
+          const tabBtn = document.querySelector('.v3-tab-btn[data-var-idx="' + idx + '"]');
+          const card = document.getElementById('v3-var-card');
+          if (tabBtn) tabBtn.click();
+          if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      document.querySelectorAll('[data-hp-cek-idx]').forEach((box) => {
+        const varIdx = box.getAttribute('data-hp-cek-idx');
+        const correctIdx = Number(box.getAttribute('data-correct-idx') ?? -1);
+        const opts = box.querySelectorAll('[data-hp-opt]');
+        const fb = box.querySelector('[data-hp-fb]');
+        const status = box.querySelector('[data-hp-status]');
+        const revealBtn = box.querySelector('[data-hp-reveal]');
+        const readPill = document.getElementById('v3-read-count');
+        const markRead = () => {
+          const tab = document.querySelector('.v3-tab-btn[data-var-idx="' + varIdx + '"]');
+          if (tab) tab.classList.add('is-read');
+          if (readPill) {
+            const total = document.querySelectorAll('.v3-tab-btn[data-var-idx]').length;
+            const done = document.querySelectorAll('.v3-tab-btn[data-var-idx].is-read').length;
+            readPill.textContent = done + '/' + total + ' Selesai';
+          }
+        };
+        opts.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const picked = Number(btn.getAttribute('data-hp-opt'));
+            const isOk = picked === correctIdx;
+            opts.forEach((b) => {
+              const bi = Number(b.getAttribute('data-hp-opt'));
+              b.classList.remove('is-correct', 'is-correct-soft', 'is-wrong');
+              if (bi === picked) b.classList.add(isOk ? 'is-correct' : 'is-wrong');
+              else if (bi === correctIdx) b.classList.add('is-correct-soft');
+            });
+            if (status) {
+              status.classList.add('show');
+              status.classList.toggle('ok', isOk);
+              status.classList.toggle('bad', !isOk);
+              status.innerHTML = isOk ? '&#10003; Benar!' : '&#10005; Kurang Tepat';
+            }
+            if (fb) fb.classList.add('open');
+            if (revealBtn) revealBtn.classList.add('hidden');
+            markRead();
+          });
+        });
+        if (revealBtn) {
+          revealBtn.addEventListener('click', () => {
+            opts.forEach((b) => {
+              if (Number(b.getAttribute('data-hp-opt')) === correctIdx && !b.classList.contains('is-correct')) {
+                b.classList.add('is-correct-soft');
+              }
+            });
+            if (fb) fb.classList.add('open');
+            revealBtn.classList.add('hidden');
+            markRead();
+          });
+        }
       });
     })();
   </script>
