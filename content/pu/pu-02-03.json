@@ -5,24 +5,24 @@
   "judul_subbab": "Penarikan Kesimpulan (Modus Ponens, Modus Tollens, Silogisme)",
   "klasifikasi_materi": "INTI",
   "zona_1_peta_taktis": {
-    "estimasi_menit_baca": 10,
+    "estimasi_menit_baca": 8,
     "frekuensi_utbk": "Sangat Tinggi",
     "exam_hook": {
       "pertanyaan_pemantik": "Aturan gedung perkantoran berbunyi: \"Jika pintu darurat terbuka, sirene lantai dua berbunyi.\"\n\nSiang ini sirene lantai dua terdengar berbunyi. Apakah pintu darurat pasti dalam keadaan terbuka?",
       "opsi_cepat": [
-        "A. Ya, pintu darurat pasti terbuka",
-        "B. Belum tentu pintu darurat terbuka"
+        "A. Ya, pintu darurat pasti terbuka.",
+        "B. Belum tentu pintu darurat terbuka."
       ],
       "jawaban_benar_index": 1,
-      "penjelasan_kilat": "**B.** Terjadinya akibat (sirene berbunyi) tidak menjamin sebab (pintu darurat terbuka) pasti terjadi. Aturan *jika–maka* hanya bekerja satu arah—sirene bisa saja berbunyi karena sensor asap aktif atau uji berkala teknisi."
+      "penjelasan_kilat": "Terjadinya akibat (sirene berbunyi) tidak menjamin sebab (pintu darurat terbuka) pasti terjadi. Aturan *jika–maka* hanya bekerja satu arah—sirene bisa saja berbunyi karena sensor asap aktif atau uji berkala teknisi."
     },
     "tabel_garis_besar": {
       "judul": "Gambaran Garis Besar",
-      "catatan_atas_markdown": "Penanda singkat: `[P]` = syarat awal, `[Q]`/`[R]` = akibat, `¬` = tidak/ingkaran, `∧` = dan, `∨` = atau, `→` = jika ... maka, `∴` = maka/simpulan.",
+      "catatan_atas_markdown": "Penanda singkat: `¬` = tidak/ingkaran, `∧` = dan, `∨` = atau, `→` = jika ... maka, `∴` = maka/simpulan.",
       "label_kolom": {
         "kolom_1": "Pola & Contoh",
         "kolom_2": "Cara Baca",
-        "kolom_3": "Jebakan / Salahnya"
+        "kolom_3": "Dilanggar / Salah Jika"
       },
       "baris": [
         {
@@ -44,10 +44,10 @@
         {
           "nama_pola": "Silogisme Berantai",
           "simbol": "P → Q, Q → R ∴ P → R",
-          "contoh": "\"Jika hujan [P], jalan licin [Q]; jika licin [Q], macet [R]\" ∴ \"Jika hujan [P], macet [R].\"",
+          "contoh": "\"Jika stok tipis [P], harga naik [Q]; jika harga naik [Q], permintaan turun [R]\" ∴ \"Jika stok tipis [P], permintaan turun [R].\"",
           "cara_baca": "Sambungkan panah searah dari pangkal ke ujung akhir.",
           "aturan_salah": "Membalik arah panah dari ujung akhir ke pangkal.",
-          "contoh_salah": "\"Jika jalan macet, berarti hari ini hujan.\""
+          "contoh_salah": "\"Jika permintaan turun, berarti stok tipis.\""
         },
         {
           "nama_pola": "Pilihan Wajib (Disjungtif)",
@@ -60,26 +60,26 @@
         {
           "nama_pola": "Jalan Buntu 1: Membenarkan Akibat",
           "simbol": "P → Q, Q ∴ belum pasti",
-          "contoh": "\"Jika hujan [P], jalan basah [Q].\" Fakta: jalan basah [Q] ∴ belum tentu hujan.",
+          "contoh": "\"Jika pipa bocor [P], dinding lembap [Q].\" Fakta: dinding lembap [Q] ∴ belum tentu pipa bocor.",
           "cara_baca": "Akibat bisa muncul dari faktor lain; panah tidak bisa ditarik balik.",
           "aturan_salah": "Langsung memastikan sebab terjadi hanya karena akibat muncul.",
-          "contoh_salah": "\"Jalan basah, berarti pasti baru saja hujan.\""
+          "contoh_salah": "\"Dinding lembap, berarti pipa pasti bocor.\""
         },
         {
           "nama_pola": "Jalan Buntu 2: Menyangkal Sebab",
           "simbol": "P → Q, ¬P ∴ belum pasti",
-          "contoh": "\"Jika hujan [P], jalan basah [Q].\" Fakta: tidak hujan [¬P] ∴ belum tentu kering.",
+          "contoh": "\"Jika pipa bocor [P], dinding lembap [Q].\" Fakta: pipa tidak bocor [¬P] ∴ dinding belum tentu kering.",
           "cara_baca": "Syarat awal gagal tidak otomatis membatalkan akibat.",
           "aturan_salah": "Langsung memastikan akibat batal saat syarat tidak terpenuhi.",
-          "contoh_salah": "\"Tidak hujan, berarti jalan pasti kering.\""
+          "contoh_salah": "\"Pipa tidak bocor, berarti dinding pasti kering.\""
         }
       ],
-      "catatan_bawah_markdown": "**Catatan Tambahan Saat Menarik Kesimpulan:**\n- Saat menarik mundur (Tollens) syarat majemuk `(A ∧ B) → C` dari fakta `¬C`, kata hubung **dan** wajib berubah menjadi **atau** (`¬A ∨ ¬B`).\n- Jika aturan berlaku untuk **setiap/semua** anggota tetapi fakta hanya menyebut **sebagian**, simpulannya wajib berhenti di **sebagian**."
+      "catatan_bawah_markdown": "**Aturan Tambahan Penting:**\n- Saat menarik mundur syarat majemuk `(A ∧ B) → C` dari fakta `¬C`, kata hubung **dan** berubah menjadi **atau** (`¬A ∨ ¬B`).\n- Jika aturan berlaku untuk **setiap/semua** anggota tetapi fakta hanya menyebut **sebagian**, simpulannya wajib berhenti di **sebagian**."
     },
-    "konsep_inti_markdown": "### Gambaran Garis Besar\n\n| Pola & Contoh | Cara Baca | Jebakan / Salahnya |\n| --- | --- | --- |\n| **Modus Ponens (`P → Q, P ∴ Q`)** — \"Jika hujan [P], latihan batal [Q].\" Fakta: hujan [P] ∴ latihan batal [Q]. | Syarat depan terjadi, akibat pasti ikut terjadi. | Menyangkal akibat padahal syarat terpenuhi. Salah: \"Hari ini hujan, latihan tetap berjalan.\" |\n| **Modus Tollens (`P → Q, ¬Q ∴ ¬P`)** — \"Jika hujan [P], latihan batal [Q].\" Fakta: latihan berjalan [¬Q] ∴ tidak hujan [¬P]. | Akibat tidak terjadi, syarat depan pasti tidak terjadi. | Lupa mengingkari syarat depan. Salah: \"Latihan tidak batal, berarti hari ini hujan.\" |\n| **Silogisme Berantai (`P → Q, Q → R ∴ P → R`)** — \"Jika hujan [P], jalan licin [Q]; jika licin [Q], macet [R]\" ∴ \"Jika hujan [P], macet [R].\" | Sambungkan panah searah dari pangkal ke ujung akhir. | Membalik arah panah dari akhir ke pangkal. Salah: \"Jika jalan macet, berarti hari ini hujan.\" |\n| **Pilihan Wajib (`P ∨ Q, ¬P ∴ Q`)** — \"Rapat daring [P] atau luring [Q].\" Fakta: daring batal [¬P] ∴ rapat luring [Q]. | Pada kalimat *atau*, satu pilihan gugur memaksa pilihan lain terjadi. | Mengira satu pilihan terpenuhi otomatis membatalkan pilihan lain. Salah: \"Rapat daring berjalan, berarti luring pasti batal.\" |\n| **Jalan Buntu 1: Membenarkan Akibat (`P → Q, Q ∴ belum pasti`)** — \"Jika hujan [P], jalan basah [Q].\" Fakta: jalan basah [Q] ∴ belum tentu hujan. | Akibat bisa muncul dari faktor lain; panah tidak bisa ditarik balik. | Langsung memastikan sebab terjadi. Salah: \"Jalan basah, berarti pasti baru saja hujan.\" |\n| **Jalan Buntu 2: Menyangkal Sebab (`P → Q, ¬P ∴ belum pasti`)** — \"Jika hujan [P], jalan basah [Q].\" Fakta: tidak hujan [¬P] ∴ belum tentu kering. | Syarat awal gagal tidak otomatis membatalkan akibat. | Langsung memastikan akibat ikut batal. Salah: \"Tidak hujan, berarti jalan pasti kering.\" |",
+    "konsep_inti_markdown": "Soal penarikan kesimpulan menguji ketepatanmu mengolah premis dan aturan menjadi simpulan yang sah. Bedakan langkah yang benar-benar pasti dari jebakan jalan buntu agar tidak terpeleset asumsi di luar teks.",
     "radar_jebakan_utbk": [
-      "Menarik kesimpulan pasti dari dua jalan buntu (**membenarkan akibat** `Q` atau **menyangkal sebab** `¬P`), serta lupa mengubah kata hubung **`dan` ↔ `atau`** saat menarik mundur syarat majemuk.",
-      "Menganggap terpenuhinya satu pilihan pada kalimat **`atau`** otomatis menggugurkan pilihan lainnya, atau melompat dari fakta **`sebagian`** menjadi kesimpulan **`semua`**."
+      "Menganggap pernyataan *\"tidak naik\"* otomatis berarti *\"turun\"* saat menarik mundur (padahal nilainya bisa stabil), atau menyisipkan asumsi di luar premis.",
+      "Lupa melepas kata *tidak* pada klausa negatif saat ditarik mundur—ingkaran dari *\"tidak memiliki X\"* adalah *\"memiliki X\"*, bukan tetap negatif."
     ]
   },
   "zona_2_variasi_inti": [
@@ -87,14 +87,16 @@
       "nomor_variasi": 1,
       "nama_variasi": "Modus Ponens & Tollens pada Klausa Negatif",
       "kategori_variasi": "Variasi",
-      "stimulus_mini": "Dinas perhubungan menetapkan bahwa kendaraan niaga dilarang melintasi jembatan tua apabila tidak memiliki surat uji kelayakan yang masih berlaku. Pada pemeriksaan pagi ini, truk logistik PT Baruna diizinkan melintasi jembatan tua tersebut.\n\n**Pertanyaan:** Simpulan manakah yang pasti benar mengenai truk logistik PT Baruna?",
+      "stimulus_mini": "Dinas perhubungan menetapkan bahwa kendaraan niaga dilarang melintasi jembatan tua apabila tidak memiliki surat uji kelayakan yang masih berlaku. Pada pemeriksaan pagi ini, truk logistik PT Baruna diizinkan melintasi jembatan tua tersebut.",
       "tebak_cepat": {
         "opsi": [
           "A. Truk tersebut tidak memiliki surat uji kelayakan, tetapi mendapat pengecualian petugas.",
           "B. Truk tersebut belum tentu memiliki surat uji kelayakan yang masih berlaku.",
           "C. Truk tersebut memiliki surat uji kelayakan yang masih berlaku."
         ],
-        "jawaban_benar_index": 2
+        "jawaban_benar_index": 2,
+        "pertanyaan": "Simpulan manakah yang pasti benar mengenai truk logistik PT Baruna?",
+        "penjelasan_kilat": "Pola *apabila* menaruh syarat di depan: `Tidak punya surat (¬S) → Dilarang melintas (D)`. Karena truk diizinkan melintas (`¬D`), Tollens membatalkan kedua negasi (`¬(¬S) ≡ S`) sehingga truk pasti memiliki surat uji kelayakan."
       },
       "bedah_pola_markdown": "**Pembahasan:** *Truk tersebut memiliki surat uji kelayakan yang masih berlaku.* Letakkan syarat yang menempel pada kata *apabila* di sisi depan panah: `Tidak punya surat uji (¬S) → Dilarang melintas (D)`. Karena faktanya truk diizinkan melintas (`¬D`, akibat tidak terjadi), Modus Tollens mengingkari syarat depan: ingkaran dari *tidak memiliki surat uji* saling meniadakan (`¬(¬S) ≡ S`) sehingga menjadi **memiliki surat uji kelayakan yang masih berlaku**.",
       "kunci_pembeda": "**Jebakan:** Salah arah membaca kata *apabila* (mengira *dilarang melintas* sebagai syarat awal) atau lupa melepas kata *tidak* saat mengingkari klausa yang sudah negatif."
@@ -103,14 +105,16 @@
       "nomor_variasi": 2,
       "nama_variasi": "Dua Jalan Buntu Panah (Tidak Dapat Dipastikan)",
       "kategori_variasi": "Variasi",
-      "stimulus_mini": "Apabila sebuah perusahaan rintisan menerima pendanaan tahap seri A, perusahaan tersebut membuka kantor cabang di luar Pulau Jawa. Laporan tahunan mencatat bahwa PT Lentera Data tidak menerima pendanaan tahap seri A tahun ini.\n\n**Pertanyaan:** Simpulan manakah yang pasti benar mengenai pembukaan kantor cabang PT Lentera Data?",
+      "stimulus_mini": "Apabila sebuah perusahaan rintisan menerima pendanaan tahap seri A, perusahaan tersebut membuka kantor cabang di luar Pulau Jawa. Laporan tahunan mencatat bahwa PT Lentera Data tidak menerima pendanaan tahap seri A tahun ini.",
       "tebak_cepat": {
         "opsi": [
           "A. Tidak dapat disimpulkan apakah PT Lentera Data membuka kantor cabang di luar Pulau Jawa.",
           "B. PT Lentera Data pasti tidak membuka kantor cabang di luar Pulau Jawa tahun ini.",
           "C. PT Lentera Data tetap membuka kantor cabang dengan menggunakan modal internal."
         ],
-        "jawaban_benar_index": 0
+        "jawaban_benar_index": 0,
+        "pertanyaan": "Simpulan manakah yang pasti benar mengenai pembukaan kantor cabang PT Lentera Data?",
+        "penjelasan_kilat": "Aturan `Seri A → Buka cabang` tidak menyebut pendanaan seri A sebagai satu-satunya jalan ekspansi. Saat syarat depan gagal (`¬P`), status buka cabang tetap terbuka—tidak dapat dipastikan."
       },
       "bedah_pola_markdown": "**Pembahasan:** *Tidak dapat disimpulkan apakah PT Lentera Data membuka kantor cabang di luar Pulau Jawa.* Aturan satu arah `Terima seri A (P) → Buka cabang (Q)` tidak menyebut pendanaan seri A sebagai satu-satunya cara berekspansi. Saat syarat depan tidak terjadi (`¬P`), status akibat di belakang (`Q`) tetap terbuka—perusahaan bisa batal buka cabang, tetapi bisa juga tetap membuka cabang lewat jalur lain.",
       "kunci_pembeda": "**Jebakan:** Mengira syarat yang tidak terpenuhi otomatis membatalkan akibat (*menyangkal sebab*), atau mengarang alasan baru (seperti \"pasti memakai modal internal\") yang tidak disebut premis."
@@ -119,14 +123,16 @@
       "nomor_variasi": 3,
       "nama_variasi": "Pilihan Wajib (\"Atau\") vs. Jebakan Pilihan Terpenuhi",
       "kategori_variasi": "Variasi",
-      "stimulus_mini": "Untuk mengikuti ujian akhir praktikum, setiap mahasiswa wajib menyerahkan laporan tertulis atau mempresentasikan prototipe alat di hadapan dosen. Catatan asisten laboratorium menunjukkan Dika tidak menyerahkan laporan tertulis, sedangkan Hana menyerahkan laporan tertulis tepat waktu.\n\n**Pertanyaan:** Jika Dika dan Hana sama-sama berhak mengikuti ujian akhir, simpulan manakah yang pasti benar?",
+      "stimulus_mini": "Untuk mengikuti ujian akhir praktikum, setiap mahasiswa wajib menyerahkan laporan tertulis atau mempresentasikan prototipe alat di hadapan dosen. Catatan asisten laboratorium menunjukkan Dika tidak menyerahkan laporan tertulis, sedangkan Hana menyerahkan laporan tertulis tepat waktu.",
       "tebak_cepat": {
         "opsi": [
           "A. Dika mempresentasikan prototipe alat, dan Hana pasti tidak mempresentasikan prototipe alat.",
           "B. Dika mempresentasikan prototipe alat, sedangkan Hana belum tentu tidak mempresentasikan prototipe alat.",
           "C. Baik Dika maupun Hana belum dapat dipastikan apakah mempresentasikan prototipe alat."
         ],
-        "jawaban_benar_index": 1
+        "jawaban_benar_index": 1,
+        "pertanyaan": "Jika Dika dan Hana sama-sama berhak mengikuti ujian akhir, simpulan manakah yang pasti benar?",
+        "penjelasan_kilat": "Pada syarat **atau** (`L ∨ P`), gugurnya laporan Dika memaksanya melakukan presentasi. Karena *atau* bersifat inklusif, terpenuhinya laporan Hana tidak otomatis membatalkan presentasinya."
       },
       "bedah_pola_markdown": "**Pembahasan:** *Dika mempresentasikan prototipe alat, sedangkan Hana belum tentu tidak mempresentasikan prototipe alat.* Pada kewajiban berbentuk **atau** (`Laporan ∨ Presentasi`), gugurnya satu pilihan memaksa pilihan tersisa terpenuhi—karena Dika tidak menyerahkan laporan (`¬L`), ia pasti melakukan presentasi (`P`). Sebaliknya, kata **atau** dalam logika bersifat inklusif (boleh keduanya), sehingga fakta Hana sudah menyerahkan laporan (`L`) tidak otomatis membuatnya batal presentasi.",
       "kunci_pembeda": "**Jebakan:** Menganggap kata *atau* selalu berarti \"hanya boleh satu pilihan\", sehingga keliru memastikan Hana tidak melakukan presentasi."
@@ -135,14 +141,16 @@
       "nomor_variasi": 4,
       "nama_variasi": "Rantai Syarat Berurutan & Tarik Mundur",
       "kategori_variasi": "Variasi",
-      "stimulus_mini": "Penurunan populasi fitoplankton menyebabkan stok ikan pelagis menyusut tajam. Stok ikan pelagis yang menyusut tajam memicu kenaikan harga ikan laut di pasar tradisional. Sementara itu, suhu permukaan laut yang naik drastis membuat populasi fitoplankton menurun. Bulan ini, harga ikan laut di pasar tradisional tercatat tidak mengalami kenaikan.\n\n**Pertanyaan:** Simpulan manakah yang pasti benar berdasarkan rangkaian informasi tersebut?",
+      "stimulus_mini": "Penurunan populasi fitoplankton menyebabkan stok ikan pelagis menyusut tajam. Stok ikan pelagis yang menyusut tajam memicu kenaikan harga ikan laut di pasar tradisional. Sementara itu, suhu permukaan laut yang naik drastis membuat populasi fitoplankton menurun. Bulan ini, harga ikan laut di pasar tradisional tercatat tidak mengalami kenaikan.",
       "tebak_cepat": {
         "opsi": [
           "A. Harga ikan laut di pasar tradisional mengalami penurunan drastis bulan ini.",
-          "B. Populasi fitoplankton meningkat tajam sehingga pasokan ikan melimpah.",
-          "C. Suhu permukaan laut tidak mengalami kenaikan drastis."
+          "B. Suhu permukaan laut tidak mengalami kenaikan drastis.",
+          "C. Populasi fitoplankton meningkat tajam sehingga pasokan ikan melimpah."
         ],
-        "jawaban_benar_index": 2
+        "jawaban_benar_index": 1,
+        "pertanyaan": "Simpulan manakah yang pasti benar berdasarkan rangkaian informasi tersebut?",
+        "penjelasan_kilat": "Susun rantai searah `Suhu naik drastis → Fitoplankton turun → Stok menyusut → Harga naik`. Karena harga tidak naik (`¬S`), tarik mundur Tollens memastikan suhu permukaan laut tidak naik drastis."
       },
       "bedah_pola_markdown": "**Pembahasan:** *Suhu permukaan laut tidak mengalami kenaikan drastis.* Urutkan kalimat yang teracak menjadi satu rantai panah searah: `Suhu laut naik drastis (P) → Fitoplankton turun (Q) → Stok ikan menyusut (R) → Harga ikan naik (S)`. Karena ujung akhir tidak terjadi (`¬S`), tarik mundur penyangkalannya lewat Modus Tollens berantai (`¬S → ¬R → ¬Q → ¬P`), sehingga suhu permukaan laut dipastikan **tidak naik drastis** (`¬P`).",
       "kunci_pembeda": "**Jebakan:** Menyamakan *tidak naik* dengan *turun drastis* (padahal bisa stabil), atau melompat ke klaim peningkatan yang tidak pernah dibahas di premis."
@@ -151,14 +159,16 @@
       "nomor_variasi": 5,
       "nama_variasi": "Tarik Mundur pada Syarat Majemuk \"Dan\" & Batas Angka",
       "kategori_variasi": "Variasi",
-      "stimulus_mini": "Suatu batch obat herbal dinyatakan lolos uji mutu jika kadar airnya tidak melebihi 10% dan jumlah cemaran mikrobanya di bawah 100 koloni per gram. Hasil pemeriksaan terbaru menyatakan bahwa batch ke-14 tidak lolos uji mutu.\n\n**Pertanyaan:** Simpulan manakah yang pasti benar tentang batch ke-14 tersebut?",
+      "stimulus_mini": "Suatu batch obat herbal dinyatakan lolos uji mutu jika kadar airnya tidak melebihi 10% dan jumlah cemaran mikrobanya di bawah 100 koloni per gram. Hasil pemeriksaan terbaru menyatakan bahwa batch ke-14 tidak lolos uji mutu.",
       "tebak_cepat": {
         "opsi": [
           "A. Kadar airnya melebihi 10% atau jumlah cemaran mikrobanya minimal 100 koloni per gram.",
           "B. Kadar airnya melebihi 10% dan jumlah cemaran mikrobanya minimal 100 koloni per gram.",
           "C. Kadar airnya melebihi 10% atau jumlah cemaran mikrobanya lebih dari 100 koloni per gram."
         ],
-        "jawaban_benar_index": 0
+        "jawaban_benar_index": 0,
+        "pertanyaan": "Simpulan manakah yang pasti benar tentang batch ke-14 tersebut?",
+        "penjelasan_kilat": "Ingkaran dari `(Air ≤ 10% ∧ Mikroba < 100)` mengubah **dan** menjadi **atau** serta menggeser batas angka secara tepat: `Air > 10%` (melebihi 10%) atau `Mikroba ≥ 100` (minimal 100)."
       },
       "bedah_pola_markdown": "**Pembahasan:** *Kadar airnya melebihi 10% atau jumlah cemaran mikrobanya minimal 100 koloni per gram.* Aturan berbentuk `(Air ≤ 10% ∧ Mikroba < 100) → Lolos`. Saat akibat gagal (`¬Lolos`), ingkari seluruh syarat depan: kata **dan** wajib berubah menjadi **atau**, ingkaran `≤ 10%` adalah `> 10%` (melebihi 10%), dan ingkaran `< 100` adalah `≥ 100` (minimal 100). Cukup salah satu parameter melanggar batas, batch sudah tidak lolos.",
       "kunci_pembeda": "**Jebakan:** Membiarkan kata *dan* tetap utuh seolah kedua syarat pasti gagal bersamaan, atau menggeser batas `< 100` menjadi `> 100` sehingga melewatkan angka tepat 100."
@@ -167,14 +177,16 @@
       "nomor_variasi": 6,
       "nama_variasi": "Penarikan Kesimpulan Pola \"Hanya Jika\" & \"Kecuali\"",
       "kategori_variasi": "Variasi",
-      "stimulus_mini": "Peraturan bandara menyatakan bahwa penumpang boleh masuk ruang tunggu prioritas hanya jika memegang tiket kelas bisnis. Selain itu, seluruh barang bawaan kabin wajib diperiksa secara manual, kecuali telah melewati pemindai sinar-X jalur cepat. Pagi ini, Nadia tidak memegang tiket kelas bisnis dan barang bawaannya belum melewati pemindai sinar-X jalur cepat.\n\n**Pertanyaan:** Simpulan manakah yang pasti benar mengenai Nadia pagi ini?",
+      "stimulus_mini": "Peraturan bandara menyatakan bahwa penumpang boleh masuk ruang tunggu prioritas hanya jika memegang tiket kelas bisnis. Selain itu, seluruh barang bawaan kabin wajib diperiksa secara manual, kecuali telah melewati pemindai sinar-X jalur cepat. Pagi ini, Nadia tidak memegang tiket kelas bisnis dan barang bawaannya belum melewati pemindai sinar-X jalur cepat.",
       "tebak_cepat": {
         "opsi": [
           "A. Nadia belum tentu dilarang masuk ruang tunggu prioritas, tetapi barangnya wajib diperiksa secara manual.",
-          "B. Nadia tidak boleh masuk ruang tunggu prioritas, dan barang bawaannya wajib diperiksa secara manual.",
-          "C. Nadia tidak boleh masuk ruang tunggu prioritas, sedangkan pemeriksaan manual barangnya belum dapat dipastikan."
+          "B. Nadia tidak boleh masuk ruang tunggu prioritas, sedangkan pemeriksaan manual barangnya belum dapat dipastikan.",
+          "C. Nadia tidak boleh masuk ruang tunggu prioritas, dan barang bawaannya wajib diperiksa secara manual."
         ],
-        "jawaban_benar_index": 1
+        "jawaban_benar_index": 2,
+        "pertanyaan": "Simpulan manakah yang pasti benar mengenai Nadia pagi ini?",
+        "penjelasan_kilat": "*Hanya jika* berarti `Masuk → Tiket bisnis` (Tollens pada `¬Tiket` menghasilkan *tidak boleh masuk*). *Kecuali* berarti `Belum sinar-X → Periksa manual` (Ponens memastikan *wajib diperiksa manual*)."
       },
       "bedah_pola_markdown": "**Pembahasan:** *Nadia tidak boleh masuk ruang tunggu prioritas, dan barang bawaannya wajib diperiksa secara manual.* Petakan arah panah kedua pola khusus terlebih dahulu. Pola *hanya jika* berarti `Masuk ruang tunggu → Tiket bisnis`; karena Nadia tidak memegang tiket bisnis (`¬Tiket bisnis`), Modus Tollens memastikan ia **tidak boleh masuk ruang tunggu prioritas**. Pola *kecuali* berarti `Belum lewat sinar-X → Wajib periksa manual`; karena faktanya belum lewat sinar-X, Modus Ponens memastikan **barang bawaannya wajib diperiksa secara manual**.",
       "kunci_pembeda": "**Jebakan:** Salah arah memetakan *hanya jika* menjadi `Tiket bisnis → Masuk`, lalu mengira ketiadaan tiket bisnis adalah jalan buntu menyangkal sebab."
@@ -183,14 +195,16 @@
       "nomor_variasi": 7,
       "nama_variasi": "Gabungan Rantai Syarat & Pilihan \"Atau\" (2 Langkah)",
       "kategori_variasi": "Variasi",
-      "stimulus_mini": "Setiap laporan audit keuangan yang sah harus ditandatangani oleh direktur utama atau disahkan melalui rapat umum pemegang saham. Apabila laporan disahkan melalui rapat umum pemegang saham, risalah rapat wajib diunggah ke portal keterbukaan publik dalam 24 jam. Hingga tenggat 24 jam berlalu, tidak ada risalah rapat yang diunggah untuk laporan audit PT Sinar Karya yang sah.\n\n**Pertanyaan:** Simpulan manakah yang pasti benar mengenai laporan audit PT Sinar Karya?",
+      "stimulus_mini": "Setiap laporan audit keuangan yang sah harus ditandatangani oleh direktur utama atau disahkan melalui rapat umum pemegang saham. Apabila laporan disahkan melalui rapat umum pemegang saham, risalah rapat wajib diunggah ke portal keterbukaan publik dalam 24 jam. Hingga tenggat 24 jam berlalu, tidak ada risalah rapat yang diunggah untuk laporan audit PT Sinar Karya yang sah.",
       "tebak_cepat": {
         "opsi": [
           "A. Laporan audit tersebut batal disahkan dan ditolak oleh direktur utama.",
-          "B. Direktur utama belum menandatangani laporan, tetapi rapat umum tetap sah.",
-          "C. Laporan audit tersebut ditandatangani oleh direktur utama."
+          "B. Laporan audit tersebut ditandatangani oleh direktur utama.",
+          "C. Direktur utama belum menandatangani laporan, tetapi rapat umum tetap sah."
         ],
-        "jawaban_benar_index": 2
+        "jawaban_benar_index": 1,
+        "pertanyaan": "Simpulan manakah yang pasti benar mengenai laporan audit PT Sinar Karya?",
+        "penjelasan_kilat": "Tidak adanya risalah rapat memastikan laporan tidak disahkan lewat RUPS (Tollens). Karena laporan tetap sah, satu-satunya jalur tersisa pada syarat **atau** adalah ditandatangani direktur utama."
       },
       "bedah_pola_markdown": "**Pembahasan:** *Laporan audit tersebut ditandatangani oleh direktur utama.* Kerjakan secara bertahap. **Langkah 1 (Modus Tollens):** karena tidak ada risalah rapat yang diunggah (`¬Unggah`), aturan `Disahkan RUPS → Unggah risalah` memastikan laporan tidak disahkan lewat RUPS (`¬RUPS`). **Langkah 2 (Pilihan Wajib):** pada syarat sah `Tanda tangan dirut ∨ Disahkan RUPS`, gugurnya jalur RUPS (`¬RUPS`) memaksa satu-satunya jalur tersisa terpenuhi, yaitu **ditandatangani oleh direktur utama**.",
       "kunci_pembeda": "**Jebakan:** Berhenti setelah langkah pertama lalu menyimpulkan laporan audit langsung gugur total, padahal masih ada jalur alternatif di kalimat *atau*."
@@ -199,20 +213,22 @@
       "nomor_variasi": 8,
       "nama_variasi": "Aturan \"Setiap\" + Fakta \"Sebagian\" (Batas Kuantor)",
       "kategori_variasi": "Variasi",
-      "stimulus_mini": "Setiap peneliti yang terlibat dalam proyek pemetaan terumbu karang wajib memiliki sertifikat selam tingkat lanjut. Diketahui bahwa sebagian mahasiswa biologi laut Universitas Cendrawasih terlibat dalam proyek pemetaan terumbu karang, dan sebagian lainnya tidak memiliki sertifikat selam tingkat lanjut.\n\n**Pertanyaan:** Simpulan manakah yang pasti benar berdasarkan informasi tersebut?",
+      "stimulus_mini": "Setiap peneliti yang terlibat dalam proyek pemetaan terumbu karang wajib memiliki sertifikat selam tingkat lanjut. Diketahui bahwa sebagian mahasiswa biologi laut Universitas Cendrawasih terlibat dalam proyek pemetaan terumbu karang, dan sebagian lainnya tidak memiliki sertifikat selam tingkat lanjut.",
       "tebak_cepat": {
         "opsi": [
           "A. Sebagian mahasiswa biologi laut Universitas Cendrawasih tidak terlibat dalam proyek pemetaan terumbu karang.",
           "B. Semua mahasiswa biologi laut Universitas Cendrawasih memiliki sertifikat selam tingkat lanjut.",
           "C. Semua mahasiswa biologi laut yang memiliki sertifikat selam tingkat lanjut pasti terlibat dalam proyek pemetaan terumbu karang."
         ],
-        "jawaban_benar_index": 0
+        "jawaban_benar_index": 0,
+        "pertanyaan": "Simpulan manakah yang pasti benar berdasarkan informasi tersebut?",
+        "penjelasan_kilat": "Aturan *setiap* berlaku bagi tiap individu: `Terlibat → Bersertifikat`. Kelompok *sebagian lainnya* yang tidak bersertifikat (`¬S`) pasti tidak terlibat (Tollens), dan simpulan tetap dibatasi kata **sebagian**."
       },
       "bedah_pola_markdown": "**Pembahasan:** *Sebagian mahasiswa biologi laut Universitas Cendrawasih tidak terlibat dalam proyek pemetaan terumbu karang.* Aturan umum *setiap* bekerja seperti panah `Terlibat proyek (K) → Punya sertifikat (S)` bagi setiap individu. Untuk kelompok *sebagian lainnya* yang tidak memiliki sertifikat (`¬S`), Modus Tollens memastikan kelompok tersebut **tidak terlibat dalam proyek pemetaan terumbu karang** (`¬K`). Karena faktanya hanya mencakup sebagian mahasiswa, simpulan wajib berhenti di kata **sebagian**.",
       "kunci_pembeda": "**Jebakan:** Melompat dari premis *sebagian* menjadi kesimpulan *semua*, atau membalik arah panah menjadi `Punya sertifikat → Terlibat proyek`."
     }
   ],
-  "ringkasan_kontras_cepat_markdown": "1. **Empat fakta berbeda pada satu aturan `\"Jika hujan, latihan dibatalkan\"` (`P → Q`):**\n   - **Sah (Modus Ponens):** `\"Hari ini hujan\"` (`P`) → **Latihan pasti dibatalkan** (`Q`).\n   - **Sah (Modus Tollens):** `\"Latihan tidak dibatalkan\"` (`¬Q`) → **Pasti tidak hujan** (`¬P`).\n   - **Jalan Buntu (Membenarkan Akibat):** `\"Latihan dibatalkan\"` (`Q`) → **Belum tentu hujan** (bisa batal karena alasan lain).\n   - **Jalan Buntu (Menyangkal Sebab):** `\"Tidak hujan\"` (`¬P`) → **Latihan belum tentu berjalan** (hujan bukan satu-satunya penyebab batal).\n\n2. **Beda fakta gugur vs. terpenuhi pada pilihan wajib `\"Bayar tunai atau QRIS\"` (`P ∨ Q`):**\n   - **Satu pilihan gugur (`¬P`):** `\"Tidak bayar tunai\"` → **Wajib pakai QRIS** (`Q`).\n   - **Satu pilihan terpenuhi (`P`):** `\"Sudah bayar tunai\"` → **Belum tentu tidak pakai QRIS** (kata *atau* bersifat inklusif).\n\n3. **Beda tarik mundur (Tollens) pada syarat majemuk `\"Dan\"` vs. `\"Atau\"`:**\n   - **Syarat `\"Dan\"` (`(A ∧ B) → C`, fakta `¬C`):** Hasilnya **`atau`** (`¬A ∨ ¬B`) — cukup salah satu syarat gagal.\n   - **Syarat `\"Atau\"` (`(A ∨ B) → C`, fakta `¬C`):** Hasilnya **`dan`** (`¬A ∧ ¬B`) — kedua syarat pasti gagal bersamaan.",
+  "ringkasan_kontras_cepat_markdown": "1. **Empat fakta berbeda pada aturan `\"Jika tamu membawa undangan VIP, staf mengarahkannya ke baris depan\"` (`P → Q`):**\n   - **Sah (Modus Ponens & Tollens):** `\"Membawa undangan VIP\"` → **Pasti diarahkan ke baris depan**; `\"Tidak diarahkan ke baris depan\"` → **Pasti tidak membawa undangan VIP**.\n   - **Jalan buntu (tak pasti):** `\"Diarahkan ke baris depan\"` → **Belum tentu membawa undangan VIP** (bisa karena kursi depan kosong); `\"Tidak membawa undangan VIP\"` → **Belum tentu tidak diarahkan ke baris depan**.\n\n2. **Beda fakta gugur vs. terpenuhi pada pilihan wajib `\"Mengikuti kelas tambahan atau proyek mandiri\"` (`K ∨ M`):**\n   - **Satu pilihan gugur (`¬K`):** `\"Tidak ikut kelas tambahan\"` → **Wajib mengerjakan proyek mandiri** (`M`).\n   - **Satu pilihan terpenuhi (`K`):** `\"Ikut kelas tambahan\"` → **Belum tentu tidak mengerjakan proyek mandiri** (kata *atau* tetap boleh keduanya).\n\n3. **Beda tarik mundur (Tollens) pada syarat majemuk `\"Dan\"` vs. `\"Atau\"` (fakta akibat gagal `¬C`):**\n   - **Syarat `\"Dan\"` (`(A ∧ B) → C`):** Berubah menjadi **`atau`** (`¬A ∨ ¬B`) — cukup satu syarat gagal.\n   - **Syarat `\"Atau\"` (`(A ∨ B) → C`):** Berubah menjadi **`dan`** (`¬A ∧ ¬B`) — kedua syarat pasti gagal bersamaan.",
   "zona_3_uji_pemahaman": [
     {
       "nomor_soal": 1,
@@ -221,7 +237,7 @@
         5,
         6
       ],
-      "tipe_soal_utbk": "PG 5 Opsi",
+      "tipe_soal_utbk": "PG_5",
       "pertanyaan_markdown": "Prosedur kepelabuhanan menetapkan bahwa jika kedalaman alur pasang minimal 12 meter dan kecepatan angin dermaga tidak melebihi 25 knot, kapal kargo diizinkan langsung bersandar di dermaga utama. Selain itu, bongkar muat derek otomatis dilakukan hanya jika pengiriman peti kemas ke gudang berikat dimulai pada shift yang sama. Sementara itu, apabila kapal kargo diizinkan langsung bersandar di dermaga utama, bongkar muat derek otomatis langsung dilakukan.\n\nPada pemantauan sore ini, pengiriman peti kemas KM Samudra 07 ke gudang berikat belum dimulai pada shift yang sama. **Manakah simpulan yang pasti benar mengenai kondisi KM Samudra 07 sore ini?**",
       "opsi_jawaban": [
         "A. Kedalaman alur pasang kurang dari 12 meter dan kecepatan angin dermaga melebihi 25 knot sehingga kapal gagal bersandar.",
@@ -240,7 +256,7 @@
         6,
         7
       ],
-      "tipe_soal_utbk": "PG 5 Opsi",
+      "tipe_soal_utbk": "PG_5",
       "pertanyaan_markdown": "Sistem pendingin pusat data Menara Cakra dialihkan ke generator cadangan, kecuali pasokan listrik gardu induk stabil. Setiap kali sistem pendingin dialihkan ke generator cadangan, ruang server wajib mengaktifkan mode hemat daya atau membuka katup ventilasi darurat. Apabila katup ventilasi darurat dibuka, lampu indikator merah di ruang kendali menyala. Di sisi lain, jika suhu ruang server melampaui 28°C, ruang server mengaktifkan mode hemat daya.\n\nMalam ini, pasokan listrik gardu induk tidak stabil, sementara lampu indikator merah di ruang kendali terpantau padam. **Manakah simpulan yang pasti benar mengenai kondisi pusat data Menara Cakra malam ini?**",
       "opsi_jawaban": [
         "A. Ruang server mengaktifkan mode hemat daya dan suhu ruang server dipastikan melampaui 28°C.",
@@ -259,7 +275,7 @@
         3,
         8
       ],
-      "tipe_soal_utbk": "PG 5 Opsi",
+      "tipe_soal_utbk": "PG_5",
       "pertanyaan_markdown": "Setiap peserta sertifikasi auditor lingkungan yang tidak menyerahkan laporan studi kasus lapangan akan dinyatakan gugur pada tahap verifikasi berkas. Selain itu, setiap peserta yang lolos tahap verifikasi berkas wajib mengikuti ujian praktik pemetaan risiko atau wawancara panel ahli. Pada gelombang tahun ini, sebagian peserta asal Kalimantan lolos tahap verifikasi berkas, tetapi tidak mengikuti wawancara panel ahli.\n\n**Manakah simpulan yang pasti benar mengenai peserta sertifikasi pada gelombang tahun ini?**",
       "opsi_jawaban": [
         "A. Semua peserta asal Kalimantan telah menyerahkan laporan studi kasus lapangan serta mengikuti ujian praktik pemetaan risiko.",
